@@ -274,16 +274,22 @@ def saveProject():
     if pf.PF.filename is not None:
         print("Saving Project contents: %s" % pf.PF.contents())
         pf.GUI.setBusy()
+        # Always put the current version is projects saved from file menu!
+        pf.PF.signature = pf.fullVersion()
         pf.PF.save()
         pf.GUI.setBusy(False)
 
 
 def saveAsProject():
+    """Save the current project under a new name.
+
+    A new project file is created, with the contents of the  current project.
+    The new project file becaomes the current one.
+    """
     proj = openProject(pf.PF.filename, exist=False, access=['w'], default='w')
     if proj is not None: # even if empty
         pf.PF.filename = proj.filename
         pf.PF.gzip = proj.gzip
-        pf.PF.signature = proj.signature  # put new signature inside
         saveProject()
     if pf.PF.filename is not None:
         updateSettings({
