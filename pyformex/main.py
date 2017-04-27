@@ -324,7 +324,7 @@ def migrateUserConfig():
     """
     if not os.path.exists(pf.cfg['userprefs']):
         # Check old place
-        olduserprefs = os.path.join(homedir, '.pyformex', 'pyformexrc')
+        olduserprefs = os.path.join(pf.cfg['homedir'], '.pyformex', 'pyformexrc')
         if os.path.exists(olduserprefs):
             print("Migrating your user preferences\n  from %s\n  to %s" % (olduserprefs, pf.cfg['userprefs']))
             # We move the user config from HOME/.pyformex/.pyformexrc
