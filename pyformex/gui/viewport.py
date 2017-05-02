@@ -101,6 +101,12 @@ _PICK_ADD = SHIFT
 _PICK_REMOVE = CTRL
 
 
+def modifierFlag(mod):
+    try:
+        return _modifiers[_modifiername.index(mod)]
+    except:
+        return NONE
+
 def modifierName(mod):
     try:
         return _modifiername[_modifiers.index(mod)]
@@ -383,8 +389,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 self.mousefnc[mod][button] = None
                 self.mousefncsaved[mod][button] = []
         # Initial mouse funcs are dynamic handling
-        # ALT and META are initially same as NONE and should never be changed
-        for mod in (NONE, ALT, META):
+        # Also some odifier keys are bound to mouse movement operations
+        # These can be used during picking operations
+
+        for mod in set([NONE] + [ modifierFlag(modname) for modname in pf.cfg['gui/mouse_mov_mod'] ]):
             self.setMouse(LEFT, self.dynarot, mod)
             self.setMouse(MIDDLE, self.dynapan, mod)
             self.setMouse(RIGHT, self.dynazoom, mod)
