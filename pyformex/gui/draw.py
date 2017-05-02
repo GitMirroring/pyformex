@@ -339,6 +339,8 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
       through the :func:`utils.fileDescription` function to create the
       actual filter set. If multiple filters are included, the user can
       select the appropriate one from the dialog.
+    - `exist`: bool: if True, the filename must exist. The default (False) will
+      allow a new file to be created or an existing to be used.
     - `multi`: bool. If True, allows the user to pick multiple file names
       in a single operation.
     - `compr`: bool. If True, the specified pattern will be extended with
