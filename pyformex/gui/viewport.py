@@ -89,9 +89,10 @@ NONE = QtCore.Qt.NoModifier
 SHIFT = QtCore.Qt.ShiftModifier
 CTRL = QtCore.Qt.ControlModifier
 ALT = QtCore.Qt.AltModifier
-ALLMODS = SHIFT | CTRL | ALT
-_modifiers = [NONE, SHIFT, CTRL, ALT]
-_modifiername = ['NONE', 'SHIFT', 'CTRL', 'ALT']
+META = QtCore.Qt.MetaModifier
+ALLMODS = SHIFT | CTRL | ALT | META
+_modifiers = [NONE, SHIFT, CTRL, ALT, META]
+_modifiername = ['NONE', 'SHIFT', 'CTRL', 'ALT', 'META']
 
 # modifiers for picking actions
 # TODO: this should be made configurable
@@ -382,8 +383,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 self.mousefnc[mod][button] = None
                 self.mousefncsaved[mod][button] = []
         # Initial mouse funcs are dynamic handling
-        # ALT is initially same as NONE and should never be changed
-        for mod in (NONE, ALT):
+        # ALT and META are initially same as NONE and should never be changed
+        for mod in (NONE, ALT, META):
             self.setMouse(LEFT, self.dynarot, mod)
             self.setMouse(MIDDLE, self.dynapan, mod)
             self.setMouse(RIGHT, self.dynazoom, mod)
@@ -1372,7 +1373,9 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.statex, self.statey = e.x(), self.height()-e.y()
         self.button = e.button()
         self.mod = e.modifiers() & ALLMODS
-        #pf.debug("PRESS BUTTON %s WITH MODIFIER %s" % (self.button,self.mod))
+        #imod = int(self.mod)
+        #bmod = "{:032b}".format(imod)
+        #print("PRESS BUTTON %s WITH MODIFIER %s(%s)" % (self.button,bmod,imod))
         func = self.getMouseFunc()
         if func:
             func(self.statex, self.statey, PRESS)
