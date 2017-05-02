@@ -3068,6 +3068,64 @@ def quadrilateral(x, n1, n2):
     return M
 
 
+def continuousCurves(c0,c1):
+    """Make sure the two curves are continuous.
+
+    Ensures that the end point of curve c0 and the start point of curve c1
+    are coincident.
+    This is done by replacing these two points with their mean value.
+    """
+    c0.coords[-1] = c1.coords[0] = 0.5 * (c0.coords[-1] + c1.coords[0])
+
+
+def triangleQuadMesh(P0,C0,n,P0wgt=1.0):
+    """Create a quad Mesh over a triangular region
+
+    The triangle can have a single non-straight edge. The domain is
+    described by a curve and a point. The straight lines between the
+    curve ends and the point are the other two sides.
+
+    Parameters:
+
+    - `P0`: a point
+    - `C`: a curve
+    - `ndiv`: a tuple of 3 int's. The quad kernel near the point will
+      have n0*n1 elements (n0 to the start of the curve, n1 to the end.
+      The zone near the curve has n0+n1 elements along the curve, and
+      n2 elements perpendicular to the curve.
+    """
+    from pyformex.plugins.curve import PolyLine
+    # Make sure we have PolyLines
+    C = [
+        PolyLine([P0,C0.coords[0]]),
+        C0.approx(),
+        PolyLine([C0.coords[-1],P0]),
+        ]
+    # Make sure the end points are connected
+    ( continuousCurves(C[i],C[(i+1)%3]) for i in range(3) )
+    # Number of divisions along each side
+    n = array(n)
+    nt = array([n[0]+n[2],n[1]+n[0],n[2]+n[1]])
+    # Divide the three sides
+    C = [C[i].approx(nseg=nt[i],equidistant=True) for i in range(3)]
+    # Split the curves in two parts
+    C = [C[i].split(n[i]) for i in range(3)]
+    # Create the center point
+    P1 = Coords.concatenate([Ci[1].coords[0] for Ci in C]).mean(axis=0)
+    if P0wgt > 0.0:
+        P1 = (3.*P1 + P0wgt*P0) / (3.+P0wgt)
+    # Create the central PolyLines
+    D = [PolyLine([C[i][1].coords[0],P1]).approx(nseg=n[(i+1)%3],equidistant=True)  for i in range(3)]
+    # Create the submeshes
+    M = [ Ci.toMesh().connect(Di.toMesh(),div=ni) for Ci,Di,ni in [
+        (C[0][0],D[2],n[1]),
+        (C[1][0],D[0],n[2]),
+        (C[1][1],D[2].reverse(),n[2]),
+        ]]
+    # Concatenate Meshes
+    return Mesh.concatenate(M)
+
+
 def quarterCircle(n1, n2):
     """Create a mesh of quadrilaterals filling a quarter circle.
 
