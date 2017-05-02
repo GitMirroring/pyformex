@@ -1903,6 +1903,42 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
     # for compatibility:
     renumberElems = reorder
 
+    #
+    # Should we create some general 'masked mesh' class?
+    #
+    def connectedElements(self,startat,mask,level=0):
+        """Return the elements reachable from startat.
+
+        Finds the elements which can be reached from startat by walking along
+        a mask (a subset of elements). Walking is possible over nodes, edges or faces,
+        as specified in level.
+
+        - `startat`: int or array_like, int.
+        - `level`: int. Specify how elements can be reached:
+          via node (0), edge (1) or face (2).
+        - `mask`: a boolean array or index flagging the elements
+          which are to be considered walkable.
+        """
+        startat = asarray(startat).reshape(-1)
+        if len(intersect1d(startat, arange(self.nelems()))) < len(startat):
+            raise ValueError("wrong elem index found in startat, outside range 0 - %d" % self.nelems())
+
+        mask = asarray(mask)
+        if mask.dtype == bool:
+            if len(mask)!=self.nelems():
+                raise ValueError("if it is an array of boolean mask should have all elements %d, got %d" % (self.nelems(), len(mask)))
+            mask = where(mask)[0]
+        if len(intersect1d(mask, arange(self.nelems()))) < len(mask):
+            raise ValueError("wrong elem index found in mask, outside range 0 - %d" % self.nelems())
+
+        startat = intersect1d(startat, mask)
+        if len(startat) == 0:
+            return []
+
+        startat = findIndex(mask, startat)
+        return mask[self.select(mask).reachableFrom(startat,level=level)]
+
+
 ##############################################################
     #
     # Connection, Extrusion, Sweep, Revolution
@@ -2408,9 +2444,9 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
              M = self
         else:
             try:
-                print("CONVERT TO %s" % base)
                 M = self.shallowCopy(prop=arange(self.nelems())).convert(base)
             except:
+                print("CONVERSION TO %s FAILED!" % base)
                 return None
 
         V = levelVolumes(M.coords[M.elems])
