@@ -984,6 +984,17 @@ class PolyLine(Curve):
         return length(self.vectors())
 
 
+    def cumLengths(self):
+        """Return the cumulative length of the curve for all vertices."""
+        return concatenate([[0.],self.lengths().cumsum()])
+
+
+    def relLengths(self):
+        """Return the relative length of the curve for all vertices."""
+        cumlen = self.cumLengths()
+        return cumlen / cumlen[-1]
+
+
     def atLength(self, div):
         """Returns the parameter values at given relative curve length.
 
@@ -995,8 +1006,7 @@ class PolyLine(Curve):
         The function returns a list with the parameter values for the points
         at the specified relative lengths.
         """
-        lens = self.lengths().cumsum()
-        rlen = concatenate([[0.], lens/lens[-1]]) # relative length
+        rlen = self.relLengths()
         if isInt(div):
             div = arange(div+1) / float(div)
         else:
