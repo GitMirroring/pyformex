@@ -264,7 +264,7 @@ class Curve(Geometry):
         """
         if split is None:
             split = list(range(1, self.nparts))
-        elif isinstance(split, int):
+        elif arraytools.isInt(split):
             split = [split]
         start = [0] + split
         end = split + [self.nparts]
