@@ -227,6 +227,7 @@ def read_stl_bin(fn):
         x[i] = np.fromfile(file=fil, dtype=at.Float, count=12).reshape(4, 3)
         fil.read(2)
 
+
     print("Reading binary .STL %s" % fn)
     fil = open(fn, 'rb')
     head = fil.read(80)
@@ -234,13 +235,14 @@ def read_stl_bin(fn):
         raise ValueError("%s looks like an ASCII STL file!" % fn)
     i = head.find('COLOR=')
     if i >= 0 and i <= 70:
+        print("HAS COLOR")
         color = np.fromstring(head[i+6:i+10], dtype=np.uint8, count=4)
     else:
         color = None
 
     ntri = np.fromfile(file=fil, dtype=at.Int, count=1)[0]
     print("Number of triangles: %s" % ntri)
-    x = np.zeros((ntri, 4, 3), dtype=np.Float)
+    x = np.zeros((ntri, 4, 3), dtype=at.Float)
     #nbytes = 12*4 + 2
     [ addTriangle(it) for it in range(ntri) ]
     print("Finished reading binary stl")
