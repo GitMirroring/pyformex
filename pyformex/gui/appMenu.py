@@ -36,6 +36,8 @@ from pyformex import utils
 from pyformex import olist
 from pyformex import script
 from pyformex.gui import menu
+from pyformex.gui.menus import Settings, Actions
+
 
 catname = 'apps.cat'
 
@@ -666,8 +668,6 @@ class AppMenu(menu.Menu):
 
 ############### The pyFormex App menu ############################
 
-from pyformex.gui.prefMenu import setDirs
-
 
 def createAppMenu(mode='app',parent=None,before=None):
     """Create the menu(s) with pyFormex apps
@@ -709,13 +709,13 @@ def createAppMenu(mode='app',parent=None,before=None):
 
     appmenu.insertItems([
         ('---', None),
-        (_('&Configure %s Paths'%Mode), setDirs, {'data':'%sdirs'%mode}),
+        (_('&Configure %s Paths'%Mode), Settings.setDirs, {'data':'%sdirs'%mode}),
         (_('&Reload %s Menu'%Mode), reloadMenu, {'data':mode}),
         ])
     if mode == 'app':
         appmenu.insertItems([
             (_('&List loaded Apps'), script.printLoadedApps),
-            (_('&Unload Current App'), menu.unloadCurrentApp),
+            (_('&Unload Current App'), Actions.unloadCurrentApp),
             ])
 
     return appmenu

@@ -26,14 +26,14 @@
 """
 from __future__ import absolute_import, division, print_function
 
+import os
+from gettext import gettext as _
+
 import pyformex as pf
 from pyformex import zip,utils
 from pyformex.gui import widgets, toolbar, draw
 from pyformex.main import savePreferences
 from pyformex.gui.draw import _I, _G, _T
-
-import os
-from gettext import gettext as _
 
 
 def updateSettings(res,save=None):
@@ -95,7 +95,7 @@ def settings():
     """Interactively change the pyformex settings.
 
     Creates a dialog to change (most of) the pyformex user configuration.
-    To change the canvas setttings, use viewportMenu.canvasSettings.
+    To change the canvas setttings, use menus.Viewport.canvasSettings.
     """
     from pyformex.opengl import canvas
     from pyformex import plugins
@@ -701,22 +701,18 @@ def reloadAndUnwatchPreferences():
         reloadPreferences()
 
 
-MenuData = [
-    (_('&Settings'), [
-        (_('&Settings Dialog'), settings),
-        (_('&Debug'), setDebug),
-        (_('&Options'), setOptions),
-        (_('&Draw Wait'), setDrawWait),
-        (_('&Rendering Params'), setRendering),
-        (_('&Reset to My Defaults'), resetDefaults),
-        (_('&Reset to Factory Defaults'), resetFactory),
-        ('---', None),
-        (_('&Edit Preferences File'), editPreferences),
-        (_('&Save Preferences'), saveAndUnwatchPreferences),
-        (_('&Reload Preferences'), reloadAndUnwatchPreferences),
-        ]),
-    ]
-
-
+MenuData = (_('&Settings'), [
+    (_('&Settings Dialog'), settings),
+    (_('&Debug'), setDebug),
+    (_('&Options'), setOptions),
+    (_('&Draw Wait'), setDrawWait),
+    (_('&Rendering Params'), setRendering),
+    (_('&Reset to My Defaults'), resetDefaults),
+    (_('&Reset to Factory Defaults'), resetFactory),
+    ('---', None),
+    (_('&Edit Preferences File'), editPreferences),
+    (_('&Save Preferences'), saveAndUnwatchPreferences),
+    (_('&Reload Preferences'), reloadAndUnwatchPreferences),
+    ])
 
 # End

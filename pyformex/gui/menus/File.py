@@ -29,9 +29,9 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex import utils, project
 
-from pyformex.gui import widgets, draw, image
-from pyformex.gui.draw import _I, _G
-from pyformex.gui.prefMenu import updateSettings
+from .Settings import updateSettings
+from .. import widgets, draw, image
+from ..draw import _I, _G
 
 import os, shutil
 from gettext import gettext as _
@@ -96,20 +96,29 @@ def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
 
 
 def readProjectFile(fn):
+    """Read a project from file fn
+
+    Returns the loaded Project if succesful, else None.
+    """
     if os.path.exists(fn):
-        proj = project.Project(fn, access='wr')
-        return proj
-    else:
-        return None
+        try:
+            proj = project.Project(fn, access='wr')
+            return proj
+        except:
+            pass
+
+    pf.warning("The project file '%s' could not be loaded" % fn)
+    return None
 
 
 def setProject(proj):
     """Make the specified project the current project.
 
     proj is an open project.
-    If a filename, the project file is opened.
 
     .. note: The remainder is obsolete
+
+    If a filename, the project file is opened.
 
     The user is asked for a Project file name and the access modalities.
     Depending on the results of the dialog:
@@ -659,8 +668,7 @@ def abortRecording():
     stopRecording(6)
 
 
-
-MenuData = [
+MenuData = (_('&File'), [
     ## (_('&Open project'),openProject),
     (_('&Start new project'), createProject),
     (_('&Open existing project'), openExistingProject),
@@ -706,8 +714,6 @@ MenuData = [
         ]),
     (_('---2'), None),
     (_('E&xit'), draw.closeGui),
-]
-
-#onExit(closeProject)
+    ])
 
 # End

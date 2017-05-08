@@ -39,7 +39,7 @@ _techniques = ['rectangular', 'seed', 'layout']
 
 from pyformex.gui.draw import *
 from pyformex.plugins.mesh_ext import *
-from pyformex.gui.viewportMenu import clearAll
+from pyformex.gui.menus.Viewport import clearAll
 
 
 def run():

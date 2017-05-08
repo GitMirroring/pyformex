@@ -72,92 +72,6 @@ def command():
         print("Command: %s" % cmd)
         exec(cmd)
 
-##################### database tools ##########################
-
-def _init_():
-    global database, _drawables
-    database = pf.GUI.database
-    _drawables = pf.GUI.selection['geometry']
-
-
-def printall():
-    """Print all global variable names."""
-    print(listAll(sort=True))
-
-
-def printval():
-    """Print selected global variables."""
-    database.ask()
-    database.printval()
-
-
-def printbbox():
-    """Print selected global variables."""
-    database.ask()
-    database.printbbox()
-
-
-def keep_():
-    """Forget global variables."""
-    database.ask()
-    database.keep()
-
-
-def forget_():
-    """Forget global variables."""
-    database.ask()
-    database.forget()
-
-
-def create():
-    """Create a new global variable with default initial contents."""
-    res = askItems([('name', '')])
-    if res:
-        name = res['name']
-        if name in database:
-            warning("The variable named '%s' already exists!")
-        else:
-            export({name:'__initial__'})
-
-
-def edit():
-    """Edit a global variable."""
-    database.ask(mode='single')
-    F = database.check(single=True)
-    if F is not None:
-        name = database.names[0]
-        if hasattr(F, 'edit'):
-            # Call specialized editor
-            F.edit(name)
-        else:
-            # Use general editor
-            res = askItems([(name, repr(F), 'text')])
-            if res:
-                print(res)
-                pf.PF.update(res)
-
-
-def rename_():
-    """Rename a global variable."""
-    database.ask(mode='single')
-    F = database.check(single=True)
-    if F is not None:
-        oldname = database.names[0]
-        res = askItems([('Name', oldname)], caption = 'Rename variable')
-        if res:
-            name = res['Name']
-            export({name:F})
-            database.forget()
-            database.set(name)
-
-
-def delete_all():
-    printall()
-    if ack("Are you sure you want to unrecoverably delete all global variables?"):
-        forgetAll()
-
-
-
 
 def dos2unix():
     fn = askFilename(multi=True)
@@ -173,7 +87,6 @@ def unix2dos():
         for f in fn:
             print("Converting file to DOS: %s" % f)
             utils.unix2dos(f)
-
 
 
 ##################### planes ##########################
@@ -501,10 +414,9 @@ def _create_point():
     - left click returns a single point
 
     You need the perspective OFF, otherwise it will set it OFF for you and re-run the function.
-    
+
     This function should not be used directly, but through the create_point().
     """
-    from pyformex.plugins.tools_menu import isPerspective
     while True:
         print ('left click somewhere on the screen')
         print ('ESC to escape')
@@ -530,7 +442,7 @@ def _create_point():
 
 
 # GDS: maybe change the projectOnSurface() in coords.py
-def projectOnSurface2(p,**args):  
+def projectOnSurface2(p,**args):
     """Wrap around projectOnSurface
     that returns empty list instead of error"""
     try:
@@ -541,7 +453,7 @@ def projectOnSurface2(p,**args):
 
 def isNoneOrEmpty(p):
     """Check if p is None or an empty list.
-    
+
     Returns:
     - True if p is None or an empty list,
     - False if p is a non-empty list,
@@ -562,7 +474,7 @@ def create_point(obj = None):
     The object needs to be converted into a TriSurface.
     If you want to create a point on multiple objects, first convert all objects to TriSurface
     objects and then sum them.
-    
+
     You can exit in 3 ways:
     - you can escape the create_point without creating a point by pushing ESC on Keyboard: None is returned
     - right click or ENTER returns an empty list []
@@ -584,10 +496,10 @@ def create_point(obj = None):
 
 def create_points(color=0, obj=None):
     """Create points on visible objects.
-    
+
     Points are picked on the surface of a single object, a list of objects
     or of all visible objects (default).
-    It returns all the points in the order they were picked 
+    It returns all the points in the order they were picked
     and a variable indicating how  you have exited:
     - you can escape the create_points by pushing ESC on Keyboard: None is returned
     - right mouse click or ENTER returns an empty list []
@@ -665,22 +577,22 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
     """2D distance between 2 points based on current camera
 
     The first point (p0) can be given as input.
-    
+
     It prints the 2D distance and also the horizontal
     and vertical components based on the current camera.
-    
-    It returns the drawn object to be used to undraw, 
+
+    It returns the drawn object to be used to undraw,
     the 2D distance vector on camera plane,
     the 3D distance vector on global coordinate system.
-    
+
     Push on ESC or right mouse click or ENTER to interrupt.
     """
     args = [p0, p1, drawopt] # only needed in case you rotate the camera between first and second point
-    
+
     if drawopt is None:
         col = mycolor(0)
         drawopt = dict(color=col,bbox='last', view=None)
-        
+
     D = []
     if p0 is None:
         print ('starting point')
@@ -722,7 +634,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     Push on ESC to terminate, otherwise it repeats.
     """
     args = [p0, p1, p2, drawopt] # only needed in case you rotate the camera between first and second point
-    
+
     if drawopt is None:
         col = mycolor(0)
         drawopt = dict(color=col,bbox='last', view=None)
@@ -1124,22 +1036,7 @@ _menu = 'Tools'
 
 def create_menu():
     """Create the Tools menu."""
-    _init_()
     MenuData = [
-        ('Global &Variables', [
-            ('  &List All', printall),
-            ('  &Select', database.ask),
-            ('  &Print Value', printval),
-            ('  &Print BBox', printbbox),
-            ('  &Draw', _drawables.ask),
-            ('  &Create', create),
-            ('  &Change Value', edit),
-            ('  &Rename', rename_),
-            ('  &Keep', keep_),
-            ('  &Delete', forget_),
-            ('  &Delete All', delete_all),
-            ]),
-        ("---", None),
         ('&Execute pyFormex command', command),
         ("&DOS to Unix", dos2unix, dict(tooltip="Convert a text file from DOS to Unix line terminators")),
         ("&Unix to DOS", unix2dos),

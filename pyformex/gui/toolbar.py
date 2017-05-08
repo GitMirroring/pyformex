@@ -86,7 +86,7 @@ def removeButton(toolbar, button):
 def addActionButtons(toolbar):
     """Add the script action buttons to the toolbar."""
     from pyformex.gui import draw
-    from pyformex.gui import fileMenu
+    from pyformex.gui.menus import File
     action = {}
     avail_buttons = [
         ( "Play", "next", draw.play, False ),
@@ -94,7 +94,7 @@ def addActionButtons(toolbar):
         ## ( "Step", "nextstop", draw.step, False ),
         ( "Continue", "ff", draw.fforward, False ),
         ( "Stop", "stop", draw.raiseExit, False ),
-        ( "Edit", "pencil", fileMenu.editApp, False ),
+        ( "Edit", "pencil", File.editApp, False ),
         ( "Info", "info", draw.showDoc, False ),
         ]
     # Filter configured buttons
@@ -116,21 +116,21 @@ def addCameraButtons(toolbar):
     #  2 : function
     # optional:
     #  3 : REPEAT  (default True)
-    from pyformex.gui import cameraMenu
-    buttons = [ [ "Rotate left", "rotleft", cameraMenu.rotLeft ],
-                [ "Rotate right", "rotright", cameraMenu.rotRight ],
-                [ "Rotate up", "rotup", cameraMenu.rotUp ],
-                [ "Rotate down", "rotdown", cameraMenu.rotDown ],
-                [ "Twist left", "twistleft", cameraMenu.twistLeft ],
-                [ "Twist right", "twistright", cameraMenu.twistRight ],
-                [ "Translate left", "left", cameraMenu.panLeft ],
-                [ "Translate right", "right", cameraMenu.panRight ],
-                [ "Translate down", "down", cameraMenu.panDown ],
-                [ "Translate up", "up", cameraMenu.panUp ],
-                [ "Zoom Out", "zoomout", cameraMenu.dollyOut ],
-                [ "Zoom In", "zoomin", cameraMenu.dollyIn ],
-                [ "Zoom Rectangle", "zoomrect", cameraMenu.zoomRectangle, False ],
-                [ "Zoom All", "zoomall", cameraMenu.zoomAll, False ],
+    from pyformex.gui.menus import Camera
+    buttons = [ [ "Rotate left", "rotleft", Camera.rotLeft ],
+                [ "Rotate right", "rotright", Camera.rotRight ],
+                [ "Rotate up", "rotup", Camera.rotUp ],
+                [ "Rotate down", "rotdown", Camera.rotDown ],
+                [ "Twist left", "twistleft", Camera.twistLeft ],
+                [ "Twist right", "twistright", Camera.twistRight ],
+                [ "Translate left", "left", Camera.panLeft ],
+                [ "Translate right", "right", Camera.panRight ],
+                [ "Translate down", "down", Camera.panDown ],
+                [ "Translate up", "up", Camera.panUp ],
+                [ "Zoom Out", "zoomout", Camera.dollyOut ],
+                [ "Zoom In", "zoomin", Camera.dollyIn ],
+                [ "Zoom Rectangle", "zoomrect", Camera.zoomRectangle, False ],
+                [ "Zoom All", "zoomall", Camera.zoomAll, False ],
                 ]
     for but in buttons:
         icon = widgets.pyformexIcon(but[1])

@@ -78,7 +78,7 @@ fortune = 'fortune -s' # command to generate a fortune cookie
 scriptdirs = [ ('Examples','') ]
 appdirs = [ ('Examples','') ]
 # subdirectories to search for source files (for --search option)
-sourcedirs = ['gui', 'plugins', 'apps', 'examples', 'lib', 'opengl', 'legacy']
+sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'examples', 'lib', 'opengl', 'legacy']
 # searchdirs are the paths outside pyformex also searched with --search option
 searchdirs = [ ]
 
@@ -138,6 +138,8 @@ rst2html = True      # rst text is converted to html for nice display
 
 interpreter = ''     # set to 'Python' or 'IPython' to add interactive console
 console = 'b'        # 'b' is board, 'c' is console, 'bc' is both
+
+menu = [ 'File', 'Settings', 'Viewport', 'Camera', 'Actions', 'Globals' ]
 
 prefsmenu = True     # add settings menu menu
 viewportmenu = True  # add viewport menu

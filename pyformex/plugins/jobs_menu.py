@@ -58,7 +58,7 @@ access to the host system.
 
 
 def configure():
-    from pyformex.gui.prefMenu import updateSettings
+    from pyformex.gui.menus.Settings import updateSettings
 
     dia = None
 

@@ -26,11 +26,11 @@
 """
 from __future__ import absolute_import, division, print_function
 
+from gettext import gettext as _
+
 from pyformex.gui import draw, toolbar
 from pyformex.gui.guifunc import viewport_function
 from pyformex.plugins.cameratools import showCameraTool
-
-from gettext import gettext as _
 
 @viewport_function
 def zoomIn(*args,**kargs):
@@ -103,7 +103,7 @@ def zoomRectangle(*args,**kargs):
         pass
 
 
-MenuData = [
+MenuData = (_('&Camera'),[
     (_('&LocalAxes'), draw.setLocalAxes),
     (_('&GlobalAxes'), draw.setGlobalAxes),
     (_('&Projection'), toolbar.setProjection),
@@ -137,7 +137,7 @@ MenuData = [
     ('---', None),
     (_('&Report'), reportCamera),
     (_('&Settings'), showCameraTool),
-    ]
+    ])
 
 
 # End

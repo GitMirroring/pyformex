@@ -27,13 +27,14 @@ This module defines the functions of the Viewport menu.
 """
 from __future__ import absolute_import, division, print_function
 
+from gettext import gettext as _
+
 import pyformex as pf
 from pyformex import utils
-from pyformex.gui import widgets, draw, prefMenu
+from pyformex.gui import widgets, draw
 from pyformex.opengl import canvas
 from pyformex.gui.draw import _I
-
-from gettext import gettext as _
+from .Settings import updateSettings
 
 
 def setTriade():
@@ -115,7 +116,7 @@ def setBackground(mode, color1, color2, color3, color4, showimage, image, _save_
     pf.canvas.setBackground(color=color, image=image)
     pf.canvas.update()
     if _save_:
-        prefMenu.updateSettings({
+        updateSettings({
             'canvas/bgmode':mode,
             'canvas/bgcolor':color,
             'canvas/bgimage':image,
@@ -197,7 +198,7 @@ def canvasSettings():
             print(res)
             res['_save_'] = save
             del res['canvas/viewport']
-            prefMenu.updateSettings(res)
+            updateSettings(res)
 
     def acceptAndSave():
         accept(save=True)
@@ -359,43 +360,41 @@ def showObjectDialog(show=True):
 
 
 
-MenuData = [
-    (_('&Viewport'), [
-        (_('&Clear'), draw.clear),
-        (_('&Clear All'), clearAll),
-        (_('&Axes Triade'), setTriade),
-#        (_('&Transparency'),setOpacity),
-        (_('&Background Color'), setBgColor),
-        (_('&Foreground Color'), setFgColor),
-        (_('&Highlight Color'), setSlColor),
-        (_('Line&Width'), setLineWidth),
-        (_('&Canvas Size'), setCanvasSize),
-        (_('&Canvas Settings'), canvasSettings),
-        (_('&Global Draw Options'), drawOptions),
-        (_('&Camera Settings'), cameraSettings),
-        (_('&OpenGL Settings'), openglSettings),
-        ## ('&OpenGL Settings',
-        ##  [('&Flat',canvas.glFlat),
-        ##   ('&Smooth',canvas.glSmooth),
-        ##   ('&Culling',canvas.glCulling),
-        ##   ('&No Culling',canvas.glNoCulling),
-        ##   ('&Line Smoothing On',lineSmoothOn),
-        ##   ('&Line Smoothing Off',lineSmoothOff),
-        ##   ('&Polygon Line',canvas.glLine),
-        ##   ('&Polygon Fill',canvas.glFill),
-        ##   ('&Polygon Front Fill',canvas.glFrontFill),
-        ##   ('&Polygon Back Fill',canvas.glBackFill),
-        ##   ('&Polygon Front and Back Fill',canvas.glBothFill),
-        ##   ]),
-        (_('&Redraw'), draw.redraw),
-        (_('&Object Dialog'), showObjectDialog),
-        (_('&Reset viewport'), draw.reset),
-        (_('&Reset layout'), singleViewport),
-        (_('&Change viewport layout'), viewportLayout),
-        (_('&Add new viewport'), draw.addViewport),
-        (_('&Remove last viewport'), draw.removeViewport),
-        ]),
-    ]
+MenuData = (_('&Viewport'), [
+    (_('&Clear'), draw.clear),
+    (_('&Clear All'), clearAll),
+    (_('&Axes Triade'), setTriade),
+    #        (_('&Transparency'),setOpacity),
+    (_('&Background Color'), setBgColor),
+    (_('&Foreground Color'), setFgColor),
+    (_('&Highlight Color'), setSlColor),
+    (_('Line&Width'), setLineWidth),
+    (_('&Canvas Size'), setCanvasSize),
+    (_('&Canvas Settings'), canvasSettings),
+    (_('&Global Draw Options'), drawOptions),
+    (_('&Camera Settings'), cameraSettings),
+    (_('&OpenGL Settings'), openglSettings),
+    ## ('&OpenGL Settings',
+    ##  [('&Flat',canvas.glFlat),
+    ##   ('&Smooth',canvas.glSmooth),
+    ##   ('&Culling',canvas.glCulling),
+    ##   ('&No Culling',canvas.glNoCulling),
+    ##   ('&Line Smoothing On',lineSmoothOn),
+    ##   ('&Line Smoothing Off',lineSmoothOff),
+    ##   ('&Polygon Line',canvas.glLine),
+    ##   ('&Polygon Fill',canvas.glFill),
+    ##   ('&Polygon Front Fill',canvas.glFrontFill),
+    ##   ('&Polygon Back Fill',canvas.glBackFill),
+    ##   ('&Polygon Front and Back Fill',canvas.glBothFill),
+    ##   ]),
+    (_('&Redraw'), draw.redraw),
+    (_('&Object Dialog'), showObjectDialog),
+    (_('&Reset viewport'), draw.reset),
+    (_('&Reset layout'), singleViewport),
+    (_('&Change viewport layout'), viewportLayout),
+    (_('&Add new viewport'), draw.addViewport),
+    (_('&Remove last viewport'), draw.removeViewport),
+    ])
 
 
 # End

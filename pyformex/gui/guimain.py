@@ -28,6 +28,9 @@ and starting the pyFormex GUI.
 """
 from __future__ import absolute_import, division, print_function
 
+import sys,os
+import types
+import warnings
 
 import pyformex as pf
 from pyformex import utils
@@ -39,14 +42,12 @@ software.checkModule('pyopengl', fatal=True)
 
 from pyformex.gui import (
     signals, QtCore, QtGui,
-    menu, cameraMenu, fileMenu, appMenu, prefMenu, viewportMenu,
+    menu, appMenu,
     toolbar, viewport, guifunc, draw, widgets, drawlock, views,
     )
+from pyformex.gui.menus import File, Settings, Viewport, Globals
 from pyformex.opengl import canvas
 from pyformex.gui.qtutils import *
-
-import sys,os
-import warnings
 
 
 def hasDRI():
@@ -156,8 +157,8 @@ def toggleAppScript():
         else:
             if pf.warning("This script is not in an application directory.\n\nYou should add the directory path '%s' to the application paths before you can run this file as an application." % path, actions=['Not this time', 'Add this directory now']).startswith('Add'):
                 #print("Adding directory %s" % path)
-                from pyformex.gui.prefMenu import addAppdir
-                addAppdir(path, dircfg='appdirs')
+                #from pyformex.gui.menus.Settings import addAppdir
+                Settings.addAppdir(path, dircfg='appdirs')
                 draw.showInfo('Added the path %s' % path)
 
     else:
@@ -218,6 +219,23 @@ class FileWatcher(QtCore.QFileSystemWatcher):
 ## The GUI ##
 #############
 
+def getMenuData(name):
+    modname = 'pyformex.gui.menus.'+name
+    print("Importing %s menu" % name)
+    __import__(modname)
+    module = sys.modules[modname]
+    return module.MenuData
+
+    # try:
+    #     print("Importing %s menu" % name)
+    #     __import__('pyformex.plugins.menus.'+name)
+    # except:
+    #     print("Could not load menu '%s'" % name)
+    # module = globals().get(name, None)
+    # if isinstance(module, types.ModuleType) and hasattr(module, 'MenuData'):
+    #     return module.MenuData
+
+
 
 class Gui(QtGui.QMainWindow):
     """Implements a GUI for pyformex."""
@@ -251,8 +269,9 @@ class Gui(QtGui.QMainWindow):
         #self.statusbar.setFixedHeight(32)
         #self.statusbar.setContentsMargins(0,0,0,0)
         #widgets.addEffect(self.statusbar,color=(255,0,0))
-        self.curproj = widgets.ButtonBox('Project:', [('None', fileMenu.openExistingProject)])
-        self.curfile = widgets.ButtonBox('', [('Script:', toggleAppScript), ('None', fileMenu.openScript)])
+        from pyformex.gui.menus import File
+        self.curproj = widgets.ButtonBox('Project:', [('None', File.openExistingProject)])
+        self.curfile = widgets.ButtonBox('', [('Script:', toggleAppScript), ('None', File.openScript)])
         self.curdir = widgets.ButtonBox('Cwd:', [('None', draw.askDirname)])
         self.canPlay = False
         self.canEdit = False
@@ -305,8 +324,8 @@ class Gui(QtGui.QMainWindow):
         self.box.setLayout(self.boxlayout)
 
         # Create the top menu
-        pf.debug('Creating Menus', pf.DEBUG.GUI)
-        menudata = menu.createMenuData()
+        pf.debug('Creating Menus: %s' % pf.cfg['gui/menu'], pf.DEBUG.GUI)
+        menudata = [ getMenuData(key) for key in pf.cfg['gui/menu'] ]
         self.menu.insertItems(menudata)
         # ... and the toolbar
         self.actions = toolbar.addActionButtons(self.toolbar)
@@ -360,7 +379,7 @@ class Gui(QtGui.QMainWindow):
             toolbar.addShrinkButton(self.modebar)
 
         if self.modebar:
-            toolbar.addButton(self.modebar,"Popup dialog to interactively change object rendering",'objects',viewportMenu.showObjectDialog)
+            toolbar.addButton(self.modebar,"Popup dialog to interactively change object rendering",'objects',Viewport.showObjectDialog)
 
         ###############  VIEWS menu ################
         if pf.cfg['gui/viewmenu']:
@@ -1039,6 +1058,7 @@ def exitDialog():
     """Show the exit dialog to the user.
 
     """
+    from pyformex.gui.menus import File
     confirm = pf.cfg['gui/exitconfirm']
     ## print "confirm = %s" % confirm
     ## print "pf.PF.filename = %s" % pf.PF.filename
@@ -1067,12 +1087,12 @@ def exitDialog():
 
     save = save_opts.index(res['save'])
     if save == 0:
-        fileMenu.saveProject()
+        File.saveProject()
     elif save == 1:
-        fileMenu.saveAsProject()
+        File.saveAsProject()
 
     if not res['reopen']:
-        fileMenu.closeProject(save=False, clear=False)
+        File.closeProject(save=False, clear=False)
 
     return True
 
@@ -1464,6 +1484,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
 
     # Create databases
     createDatabases()
+    # Link them in Globals menu
+    Globals._init_(pf.GUI.database,pf.GUI.selection['geometry'])
+
 
     # Plugin menus
     if splash is not None:
@@ -1534,14 +1557,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     if pf.cfg['openlastproj']:
         fn = pf.cfg['curproj']
         if fn:
-            try:
-                proj = fileMenu.readProjectFile(fn)
-                fileMenu.setProject(proj)
-            except:
-                # Avoid crashes from a faulty project file
-                # TODO: should we push this up to fileMenu.readProjectFile ?
-                #
-                print("Could not load the current project %s" % fn)
+            proj = File.readProjectFile(fn)
+            if proj:
+                File.setProject(proj)
     #
     pf.debug("GUI Started", pf.DEBUG.GUI)
     return 0
@@ -1581,7 +1599,7 @@ def runGUI():
         pf.debug("Setting workdir to %s" % pf.cfg['workdir'], pf.DEBUG.INFO)
     except:
         # Save the current dir as workdir
-        prefMenu.updateSettings({'workdir':os.getcwd(),'_save_':True})
+        Settings.updateSettings({'workdir':os.getcwd(),'_save_':True})
     # correctly display the current workdir
     pf.GUI.setcurdir()
 
