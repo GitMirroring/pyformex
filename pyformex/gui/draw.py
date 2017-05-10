@@ -1183,7 +1183,7 @@ def showURL(url):
 
     - `url`: url to load
     """
-    from pyformex.gui.helpMenu import help
+    from pyformex.gui.menus.Help import help
     help(url)
 
 
