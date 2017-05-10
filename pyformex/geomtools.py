@@ -1348,7 +1348,8 @@ def averageNormals(coords,elems,atNodes=False,treshold=None):
     at the nodes is returned.
     """
     if treshold is not None:
-        print("AVERAGE NORMALS THRESHOLD IS NOT IMPLEMENTED!")
+        # TODO: AVERAGE NORMALS THRESHOLD IS NOT IMPLEMENTED!
+        pass
     normals = polygonNormals(coords[elems])
     normals,cnt = nodalSum(normals, elems, coords.shape[0])
     # No need to take average, since we are going to normalize anyway
