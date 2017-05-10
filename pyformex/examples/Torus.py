@@ -41,7 +41,7 @@ def run():
     F = Formex('l:164', [1, 2, 3])
     clear();draw(F);pause()
     print("Replicate it into a rectangular pattern")
-    F = F.replic2(m, n, 1, 1)
+    F = F.replicm((m, n))
     clear();draw(F);pause()
     print("Fold the rectangle into a tube")
     G = F.translate(2, 1).cylindrical([2, 1, 0], [1., 360./n, 1.])

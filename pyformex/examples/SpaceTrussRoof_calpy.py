@@ -70,13 +70,13 @@ def run():
     #Creating the model
     ###################
 
-    top = (Formex("1").replic2(nx-1, ny, 1, 1) + Formex("2").replic2(nx, ny-1, 1, 1)).scale(dx)
+    top = (Formex("1").replicm((nx-1, ny)) + Formex("2").replicm((nx, ny-1))).scale(dx)
     top.setProp(3)
-    bottom = (Formex("1").replic2(nx, ny+1, 1, 1) + Formex("2").replic2(nx+1, ny, 1, 1)).scale(dx).translate([-dx/2, -dx/2, -ht])
+    bottom = (Formex("1").replicm((nx, ny+1)) + Formex("2").replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
     bottom.setProp(0)
     T0 = Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
     T4 = bottom.select([0, 1, nx, nx+1])  # 4 nodes of corner module of bottom deck
-    dia = connect([T0, T4]).replic2(nx, ny, dx, dx)
+    dia = connect([T0, T4]).replicm((nx, ny), (dx, dx))
     dia.setProp(1)
 
     F = (top+bottom+dia)
@@ -91,24 +91,24 @@ def run():
     #Creating FE-model
     ###################
 
-    mesh = F.toMesh()
+    M = F.toMesh()
 
     ###############
     #Creating elemsets
     ###################
-    # Remember: elements in mesh are in the same order as elements in F
-    topbar = where(F.prop==3)[0]
-    bottombar = where(F.prop==0)[0]
-    diabar = where(F.prop==1)[0]
+    # Remember: elements in mesh are in the same order as elements in M
+    topbar = where(M.prop==3)[0]
+    bottombar = where(M.prop==0)[0]
+    diabar = where(M.prop==1)[0]
 
     ###############
     #Creating nodesets
     ###################
 
-    nnod = mesh.nnodes()
+    nnod = M.ncoords()
     nlist = arange(nnod)
     count = zeros(nnod)
-    for n in mesh.elems.flat:
+    for n in M.elems.flat:
         count[n] += 1
     field = nlist[count==8]
     topedge = nlist[count==7]
@@ -137,7 +137,7 @@ def run():
          P.elemProp(diabar, section=circ20, eltype='T3D2'), \
          ]
 
-    # Since all elems have same characteristics, we could just have used:
+    # Since all elements have same characteristics, we could just have used:
     #   P.elemProp(section=circ20,elemtype='T3D2')
     # But putting the elems in three sets allows for separate postprocessing
 
@@ -156,7 +156,7 @@ def run():
     matnr = zeros_like(F.prop)
     for i, p in enumerate(props):
         matnr[p.set] = i+1
-    matnod = concatenate([matnr.reshape((-1, 1)), mesh.elems+1], axis=-1)
+    matnod = concatenate([matnr.reshape((-1, 1)), M.elems+1], axis=-1)
     ndof = bcon.max()
 
     # loads
@@ -191,7 +191,7 @@ def run():
     sys.stdout = outfile
     print("# File created by pyFormex on %s" % time.ctime())
     print("# Script name: %s" % pf.scriptName)
-    displ, frc = truss3d.static(mesh.coords, bcon, mats, matnod, loads, Echo=True)
+    displ, frc = truss3d.static(M.coords, bcon, mats, matnod, loads, Echo=True)
     print("# Analysis finished on %s" % time.ctime())
     sys.stdout = stdout_saved
     outfile.close()
@@ -225,7 +225,7 @@ def run():
             cval = array([CS.color(v) for v in val])
             clear()
             linewidth(3)
-            draw(mesh, color=cval)
+            draw(M, color=cval)
             drawText('Normal force in the truss members', (300, 50), size=14)
             CLA = ColorLegend(CS, 100, 10, 10, 30, 200, size=14)
             decorate(CLA)
@@ -235,8 +235,8 @@ def run():
         def deformed_plot(dscale=100.):
             """Shows a deformed plot with deformations scaled with a factor scale."""
             # deformed structure
-            dnodes = mesh.coords + dscale * displ[:,:, 0]
-            deformed = Mesh(dnodes, mesh.elems, mesh.prop)
+            dnodes = M.coords + dscale * displ[:,:, 0]
+            deformed = Mesh(dnodes, M.elems, M.prop)
             FA = draw(deformed, bbox='last', view=None, wait=False)
             TA = drawText('Deformed geometry (scale %.2f)' % dscale, (300, 50), size=24)
             return FA, TA
@@ -256,7 +256,7 @@ def run():
         def getOptimscale():
             """Determine an optimal scale for displaying the deformation"""
             siz0 = F.sizes()
-            dF = Formex(displ[:,:, 0][mesh.elems])
+            dF = Formex(displ[:,:, 0][M.elems])
             #clear(); draw(dF,color=black)
             siz1 = dF.sizes()
             return niceNumber(1./(siz1/siz0).max())

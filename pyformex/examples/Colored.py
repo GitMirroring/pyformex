@@ -52,11 +52,8 @@ def run():
     delay(0)
     i=0
     for shape in Shapes:
-        F = Formex(shape).replic2(4, 2)
+        F = Formex(shape).replicm((4, 2))
         color3 = resize(color2, F.shape) # full color
-        #print F.shape,color3
-        #print [ GLcolor(c) for c in color3]
-        #continue
         for c in [ color0, color1, color2, color3]:
             for mode in Rendermode:
                 clear()

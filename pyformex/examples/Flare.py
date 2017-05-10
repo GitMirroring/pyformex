@@ -68,7 +68,7 @@ def run():
     globals().update(res)
 
     # Construct the geometry
-    F = Formex('3:.12.34', [0, 1]).replic2(m, n, 1, 1)
+    F = Formex('3:.12.34', [0, 1]).replicm((m, n)))
     if f0:
         F = addFlares(F)
 

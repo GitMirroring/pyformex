@@ -101,7 +101,7 @@ def run():
 
     palette = pf.canvas.settings.colormap
     ncolors = len(palette)
-    F = Formex('4:0123').replic2(ncolors,1).setProp(arange(ncolors)).toMesh()
+    F = Formex('4:0123').replicm((ncolors,1)).setProp(arange(ncolors)).toMesh()
     G = [ F.trl(1,(1+i)*F.sizes()[1]) for i in range(4) ]
     for i in range(4):
         G[i].attrib(name='G%s'%i,texture=image,texmode=i,alpha=0.5)

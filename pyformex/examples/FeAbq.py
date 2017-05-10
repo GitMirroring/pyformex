@@ -104,8 +104,8 @@ def run():
         baseA = Formex(base(4))
         baseB = Formex(base(4))
 
-    A = baseA.replic2(na, ma, 1, 1).setProp(pa)
-    B = baseB.replic2(nb, mb, 1, 1).translate([na, 0, 0]).setProp(pb)
+    A = baseA.replicm((na, ma)).setProp(pa)
+    B = baseB.replicm((nb, mb)).translate([na, 0, 0]).setProp(pb)
     # Change every second element of B to property pb1
     B.prop[arange(B.prop.size) % 2 == 1] = pb1
     print(B.prop)

@@ -100,9 +100,9 @@ def SquaresAndCircles():
     """
     resetview([0.6, 0.6, 0.6])
     B, H = 16, 16
-    F = Formex('4:0123').replic2(B, H, 1.2, 1.2)
+    F = Formex('4:0123').replicm((B, H), (1.2, 1.2))
     R = 0.2/sqrt(2.)
-    G = sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replic2(B-1, H-1, 1.2, 1.2)
+    G = sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
     draw(F, color=random.rand(3)/2)
     draw(G)
@@ -184,7 +184,7 @@ def HowManyColors():
     resetview()
     magenta, orange, cyan = array([1., 0., 1.]), array([1., 0.6, 0.]), array([0., 1., 0.6])
     b, h, B, H = 10, 0.5, 11, 99
-    F = Formex('4:0123').scale([b, h, 1]).replic2(B, H, b, h)
+    F = Formex('4:0123').scale([b, h, 1]).replicm((B, H), (b, h))
     col = resize(magenta, (H, B, 3))
     for i in range(H):
         for j in range(B):
@@ -261,9 +261,9 @@ def MotionInducedBlindness():
     draw(points, color=random.rand(3), marksize=10)
     col=random.rand(3)
     if back=='Tiles':
-        F = shape('plus').replic2(11, 11, 3, 3).translate([-15, -15, 0])
+        F = shape('plus').replic((11, 11), (3, 3)).translate([-15, -15, 0])
     elif back=='Structured points':
-        F = Formex([[0, 0, 0]]).replic2(30, 30, 1).translate([-15, -15, 0])
+        F = Formex([[0, 0, 0]]).replic((30, 30)).translate([-15, -15, 0])
     else:
         F = Formex(random.rand((nr, 3))).scale([30, 30, 0]).translate([-15, -15, 0])
     # TODO: fix this example to get an integer value here
@@ -341,8 +341,8 @@ def CirclesAndLines():
     c = circle(a1=5)
     C = c
     for i in range(2, nc+1): C += c.scale(i)
-    C = C.replic2(n, m, 2*nc, 2*nc)
-    lines = lines.replic2(n, m, 2*nc, 2*nc)
+    C = C.replicm((n, m), (2*nc, 2*nc))
+    lines = lines.replicm((n, m), (2*nc, 2*nc))
     draw(C, linewidth=2, color=random.rand(3))
     draw(lines, linewidth=3, color=random.rand(3))
 
@@ -388,7 +388,7 @@ def Cussion():
     b, h = 17, 17
     if b%2==0: b+=1
     if h%2==0: h+=1
-    chess = Formex('4:0123').replic2(b, h, 1, 1).translate([-b/2+0.5, -h/2+0.5, 0])
+    chess = Formex('4:0123').replicm((b, h)).translate([-b/2+0.5, -h/2+0.5, 0])
     col=[random.rand(3), random.rand(3)]
     sq1 = Formex('4:0123').scale([0.25, 0.25, 1]).translate([-0.45, 0.2, 0])
     sq2 = Formex('4:0123').scale([0.25, 0.25, 1]).translate([0.2, -0.45, 0])
@@ -425,8 +425,8 @@ def CrazyCircles():
     F = f.copy()
     for i in range(1, n):
         F += f.scale([1+i*0.5, 1+i*0.5, 1])
-    F1 = F.replic2(5, 5, n+1, n+1)
-    F2 = F.replic2(4, 4, n+1, n+1).translate([(n+1)/2, (n+1)/2, 0])
+    F1 = F.replicm((5, 5), (n+1, n+1))
+    F2 = F.replicm((4, 4), (n+1, n+1)).translate([(n+1)/2, (n+1)/2, 0])
     draw(F1+F2, color=col)
 
 

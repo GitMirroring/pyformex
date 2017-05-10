@@ -64,7 +64,7 @@ def run():
     frame += dakligger.translate([0, yf[-1], 0])
     draw(frame)
 
-    structure = frame.replic2(2, 6, 12., 3., 0, 2)
+    structure = frame.replicm((2, 6), (12., 3.), (0, 2))
     clear()
     draw(structure)
     view('top')

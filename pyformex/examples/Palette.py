@@ -40,8 +40,8 @@ def run():
     flat()
     palette = pf.canvas.settings.colormap
     ncolors = len(palette)
-    F = Formex('4:0123').replic2(ncolors//2, 2).setProp(arange(ncolors))
-    G = Formex('4:0123').replic2(ncolors+1, ncolors-1).setProp(arange(ncolors))
+    F = Formex('4:0123').replicm((ncolors//2, 2)).setProp(arange(ncolors))
+    G = Formex('4:0123').replicm((ncolors+1, ncolors-1)).setProp(arange(ncolors))
     draw(align([F, G], '|00', offset=[1., 0., 0.]))
 
 

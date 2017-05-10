@@ -65,7 +65,7 @@ from pyformex.gui.draw import *
 def run():
     layout(4)
     F0 = Formex('3:012934', [1, 3])
-    F1 = F0.replic2(3, 2)
+    F1 = F0.replicm((3, 2))
     F2 = F1 + F1.reflect(1)
     F3 = F2 + F2.rotate(180., 1)
 

@@ -48,11 +48,11 @@ def run():
 
     if beam:
         # Create a grid of beam elements
-        a1 = Formex('l:2').replic2(m+1, n, 1, 1, 0, 1) + \
-             Formex('l:1').replic2(m, n+1, 1, 1, 0, 1)
+        a1 = Formex('l:2').replicm((m+1, n)) + \
+             Formex('l:1').replicm((m, n+1))
     else:
         # Create a grid of quad elements
-        a1 = Formex('4:0123').replic2(m, n, 1, 1, 0, 1)
+        a1 = Formex('4:0123').replicm((m, n))
 
     draw(a1, view='front')
     p = array(a1.center())

@@ -737,7 +737,7 @@ def drawImage3D(image,nx=0,ny=0,pixel='dot'):
         F = Formex('4:0123')
     else:
         F = Formex('1:0')
-    F = F.replic2(nx, ny).centered()
+    F = F.replicm((nx, ny)).centered()
     F._imageshape_ = (nx,ny)
 
     # Draw the grid using the image colors
@@ -797,11 +797,11 @@ def drawField(fld,comp=0,scale='RAINBOW',symmetric_scale=False,cvalues=None,**ka
       that is to be drawn.
     - `scale`: one of the color palettes defined in :mod:`colorscale`.
       If an empty string is specified, the scale is not drawn.
-    - `symmetric_scale`: bool : if `True` the mid value of the color scale will 
+    - `symmetric_scale`: bool : if `True` the mid value of the color scale will
       be set to the value corresponding to the middle value of the `fld` data range.
       If `False` the mid value of the color scale will be set to 0.0 if the range
       extends over negative and positive values.
-    - `cvalues`: None or list : specify the values between which to span the 
+    - `cvalues`: None or list : specify the values between which to span the
       color palette. If `None` the min , max and mid values are taken from
       the field data. If `list` the values can be defined by the user as a list
       of 2 values (min, max) or 3 values (min, mid, max).

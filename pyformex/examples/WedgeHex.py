@@ -54,7 +54,7 @@ def run():
 
     # create a 2D xy mesh
     nx, ny = 6, 2
-    G = simple.rectangle(1, 1, 1., 1.).replic2(nx, ny)
+    G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny))
     M = G.toMesh()
     draw(M, color='red')
 

@@ -1033,13 +1033,23 @@ maxprop  = %s
 
 
     def replicm(self,n,t=(1.0,1.0,1.0),d=(0,1,2)):
-        """Replicate repeatedly in many directions.
+        """Replicate in multiple global axis directions.
 
-        n: tuple: number of replications in subsequent directions
-        t: tuple: steps in subsequent directions
-        d: tuple: subsequent directions
+        Parameters:
 
-        The three tuples shouls have the same length.
+        - `n`: tuple/list of ints: the number of replications in subsequent
+          directions
+        - `t`: tuple/list of floats: the step sizes in subsequent directions
+        - `d`: tuple/list of ints (0..2): subsequent axis directions
+
+        Note that while normally the tuples should have the same length, the
+        operation will also work if they are of unequal length, but only the
+        shortest length will be observed. This makes it easy to use the default
+        values of length 3 even with a replication in only two directions.
+
+        >>> print(Formex([origin()]).replicm((2,2)))
+        {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}
+
         """
         P = self
         for ni,ti,di in zip(n,t,d):

@@ -71,7 +71,7 @@ def select_geom(geom, nplex, eltype):
         x = Points[nplex]
     else:
         x = Points[eltype]
-    F = Formex([x], eltype=eltype).replic2(2, 2, 2., 2.)
+    F = Formex([x], eltype=eltype).replicm((2, 2), (2., 2.))
     if geom == 'Formex':
         return F
     else:

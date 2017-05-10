@@ -40,31 +40,27 @@ from pyformex import simple
 
 def hex_mesh():
     nx, ny, nz = 3, 2, 2
-    F = simple.cuboid().replic2(nx, ny).replic(nz, 1., 2)
+    F = simple.cuboid().replicm((nx, ny,nz))
     F += F.trl([nx, ny, 0])
     F += F.trl([2*nx, 2*ny, nz])
     return F.toMesh()
 
 def quad_mesh():
     nx, ny = 3, 2
-    F = Formex('4:0123').replic2(nx, ny)
+    F = Formex('4:0123').replicm((nx, ny))
     F += F.trl([nx, ny, 0.])
     return F.toMesh()
 
 def tri_mesh():
     return quad_mesh().convert('tri3')
 
-def hex_mesh_orig():
-    x, y, z = 10, 10, 8
-    F = simple.cuboid().replic2(x, x).replic(z, 1., 2)
-    F += F.trl([x, y, z])
+def hex_mesh_orig(nx=10,ny=10,nz=8):
+    F = simple.cuboid().replicm((nx, ny, nz))
+    F += F.trl([nx, ny, nz])
     return F.toMesh()
 
 def hex_mesh_huge():
-    nx, ny, nz = 20, 20, 8
-    F = simple.cuboid().replic2(nx, ny).replic(nz, 1., 2)
-    F += F.trl([nx, ny, nz])
-    return F.toMesh()
+    return hex_mesh_orig(20,20,8)
 
 def quad_mesh_orig():
     F = hex_mesh_orig()

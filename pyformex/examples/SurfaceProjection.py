@@ -57,7 +57,7 @@ def makeGrid(nx, ny, eltype):
     The grid is scaled to unit size and centered.
     """
     elem = getattr(elements, eltype)
-    return elem.toFormex().replic2(nx, ny).resized(1.).centered()
+    return elem.toFormex().replicm((nx, ny)).resized(1.).centered()
 
 
 def drawImage(grid, base, patch):
@@ -111,7 +111,7 @@ def run():
     nx, ny = px*kx, py*ky # pixels
     print('The image is reconstructed with %d x %d pixels'%(nx, ny))
 
-    F = Formex('4:0123').replic2(nx, ny).centered()
+    F = Formex('4:0123').replicm((nx, ny)).centered()
     if image is None:
         print("Loading image")
         image = loadImage(filename)

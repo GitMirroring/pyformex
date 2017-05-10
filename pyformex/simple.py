@@ -356,7 +356,7 @@ def sphere3(nx, ny, r=1, bot=-90., top=90.):
     base = Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
                    [[1, 1, 0], [0, 1, 0], [0, 0, 0]]],
                   [1, 2])
-    grid = base.replic2(nx, ny, 1, 1)
+    grid = base.replicm((nx, ny), (1., 1.))
     s = float(top - bot) / ny
     return grid.translate([0, bot / s, 1]).spherical(scale=[360. / nx, s, r])
 
@@ -374,9 +374,9 @@ def sphere2(nx, ny, r=1, bot=-90, top=90):
     angles (measured in degrees from 0 at north pole to 180 at south pole.
     """
     base = Formex('l:543', [1, 2, 3])           # single cell
-    d = base.select([0]).replic2(nx, ny, 1, 1)   # all diagonals
-    m = base.select([1]).replic2(nx, ny, 1, 1)   # all meridionals
-    h = base.select([2]).replic2(nx, ny + 1, 1, 1)  # all horizontals
+    d = base.select([0]).replicm((nx, ny))      # all diagonals
+    m = base.select([1]).replicm((nx, ny))      # all meridionals
+    h = base.select([2]).replicm((nx, ny + 1))  # all horizontals
     grid = m + d + h
     s = float(top - bot) / ny
     return grid.translate([0, bot / s, 1]).spherical(scale=[360. / nx, s, r])

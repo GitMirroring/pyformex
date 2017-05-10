@@ -54,21 +54,22 @@ def run():
     #Creating the model
     ###################
 
-    top = (Formex("1").replic2(nx-1, ny, 1, 1) + Formex("2").replic2(nx, ny-1, 1, 1)).scale(dx)
+    top = (Formex("1").replicm((nx-1, ny)) + Formex("2").replicm((nx, ny-1))).scale(dx)
     top.setProp(3)
-    bottom = (Formex("1").replic2(nx, ny+1, 1, 1) + Formex("2").replic2(nx+1, ny, 1, 1)).scale(dx).translate([-dx/2, -dx/2, -ht])
+    bottom = (Formex("1").replicm((nx, ny+1)) + Formex("2").replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
     bottom.setProp(0)
     T0 = Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
     T4 = bottom.select([0, 1, nx, nx+1])  # 4 nodes of corner module of bottom deck
-    dia = connect([T0, T4]).replic2(nx, ny, dx, dx)
+    dia = connect([T0, T4]).replicm((nx, ny), (dx, dx))
     dia.setProp(1)
 
     F = (top+bottom+dia)
 
     # Show upright
     createView('myview1', (0., -90., 0.))
-    clear();linewidth(1);draw(F, view='myview1')
-
+    clear()
+    linewidth(1)
+    draw(F, view='myview1')
 
     ############
     #Creating FE-model
@@ -79,17 +80,17 @@ def run():
     ###############
     #Creating elemsets
     ###################
-    # Remember: elems are in the same order as elements in F
-    topbar = where(F.prop==3)[0]
-    bottombar = where(F.prop==0)[0]
-    diabar = where(F.prop==1)[0]
+    # Remember: elements in mesh are in the same order as elements in F
+    topbar = where(M.prop==3)[0]
+    bottombar = where(M.prop==0)[0]
+    diabar = where(M.prop==1)[0]
 
     ###############
     #Creating nodesets
     ###################
 
-    nnod=M.ncoords()
-    nlist=arange(nnod)
+    nnod = M.ncoords()
+    nlist = arange(nnod)
     count = zeros(nnod)
     for n in M.elems.flat:
         count[n] += 1
@@ -98,8 +99,8 @@ def run():
     topcorner = nlist[count==6]
     bottomedge = nlist[count==5]
     bottomcorner = nlist[count==3]
-    support = concatenate([bottomedge, bottomcorner])
     edge =  concatenate([topedge, topcorner])
+    support = concatenate([bottomedge, bottomcorner])
 
     ########################
     #Defining and assigning the properties

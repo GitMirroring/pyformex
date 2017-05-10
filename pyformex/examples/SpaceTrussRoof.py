@@ -51,15 +51,15 @@ def createRoof():
     ncy = ny//m + 1  # and in y-direction
 
 
-    bot = (Formex("1").replic2(nx, ny+1, 1, 1) + Formex("2").replic2(nx+1, ny, 1, 1)).scale(dx)
+    bot = (Formex("1").replicm((nx, ny+1)) + Formex("2").replicm((nx+1, ny))).scale(dx)
     bot.setProp(3)
-    top = (Formex("1").replic2(nx+1, ny+2, 1, 1) + Formex("2").replic2(nx+2, ny+1, 1, 1)).scale(dx).translate([-dx/2, -dx/2, ht])
+    top = (Formex("1").replicm((nx+1, ny+2)) + Formex("2").replicm((nx+2, ny+1))).scale(dx).translate([-dx/2, -dx/2, ht])
     top.setProp(0)
     T0 = Formex(4*[[[0, 0, 0]]]) # 4 times the corner of the bottom deck
     T4 = top.select([0, 1, nx+1, nx+2]) # 4 nodes of corner module of top deck
-    dia = connect([T0, T4]).replic2(nx+1, ny+1, dx, dx)
+    dia = connect([T0, T4]).replicm((nx+1, ny+1), (dx, dx))
     dia.setProp(1)
-    col = (Formex([[[0, 0, -colht], [0, 0, 0]]]).replic2(ncx, 2, m, ny) + Formex([[[0, m, -colht], [0, m, 0]]]).replic2(2, ncy-2, nx, m)).scale([dx, dx, 1])
+    col = (Formex([[[0, 0, -colht], [0, 0, 0]]]).replicm((ncx, 2), (m, ny)) + Formex([[[0, m, -colht], [0, m, 0]]]).replicm((2, ncy-2), (nx, m))).scale([dx, dx, 1])
     col.setProp(2)
 
     roof = top+bot+dia+col

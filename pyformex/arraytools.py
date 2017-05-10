@@ -959,11 +959,17 @@ def stack(al,axis=0):
 
 
 def concat(al,axis=0):
-    """Smart array concatenation ignoring empty arrays"""
+    """Smart array concatenation ignoring empty arrays
+
+    >>> concat([array([0,1]),array([]),array([2,3])])
+    array([0, 1, 2, 3])
+
+    """
+    al = [a for a in al if a.size > 0]
     if len(al) > 0:
-        return concatenate([a for a in al if a.size > 0], axis=axis)
+        return concatenate(al, axis=axis)
     else:
-        return []
+        return array([])
 
 
 def minmax(a,axis=-1):

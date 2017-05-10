@@ -54,8 +54,8 @@ def schwedler():
     a = ny*float(top)/(base-top)
     e1 = Formex('l:54', [1, 3]) # diagonals and meridionals
     e2 = Formex('l:1', 0)      # horizontals
-    f1 = e1.replic2(nx, ny, 1, 1)
-    f2 = e2.replic2(nx, ny+1, 1, 1)
+    f1 = e1.replicm((nx, ny))
+    f2 = e2.replicm((nx, ny+1))
     g = (f1+f2).translate([0, a, 1]).spherical(scale=[360./nx, base/(ny+a), rd], colat=True)
     return g
 

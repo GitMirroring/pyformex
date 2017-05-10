@@ -55,7 +55,7 @@ def run():
     tc = FontTexture.default().texCoords(text)
     #print("%s * %s = %s = %s" % (l,w,l*w,len(text)))
     cell = Formex('4:0123')
-    strip = cell.replic2(l, w, 1., 1.).translate(1, -0.5*w)
+    strip = cell.replicm((l, w)).translate(1, -0.5*w)
     TA = draw(strip, color='orange', bkcolor='red',texture=ft,texcoords=tc,texmode=2)
 
 

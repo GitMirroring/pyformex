@@ -136,7 +136,7 @@ def cpQuarterLumen(lumb, centp, edgesq=0.75, diag=0.6*2**0.5, verbos=False):
     ncold=grid16[[0, 12, 15, 3]]#old coord
     fx=arcsh//6
     sc=array([1./fx, 1./fx, 0.])
-    grid16=Formex([grid16]).replic2(fx, fx, 1., 1.).scale(sc)[:]
+    grid16=Formex([grid16]).replicm((fx, fx)).scale(sc)[:]
     gridint= Isopar('quad4', nc0, ncold).transform(grid16)#4 internal grids
     xa0=Coords.interpolate(Coords(ncold[[3]]), Coords(ncold[[2]]), div=3*fx)
     xa1=Coords.interpolate(Coords(ncold[[2]]), Coords(ncold[[1]]), div=3*fx)

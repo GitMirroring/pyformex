@@ -59,7 +59,7 @@ def run():
     # - draw 20 squares
     # - fill with specific text
     # - put this object on top
-    G = Formex('4:0123').replic2(10,2).scale(20).rot(30).trl([150,50,0])
+    G = Formex('4:0123').replicm((10,2)).scale(20).rot(30).trl([150,50,0])
     text = [ ' pyFormex ','  rules!  ' ]
     text = text[1] + text[0]
     tc = FontTexture.default().texCoords(text)

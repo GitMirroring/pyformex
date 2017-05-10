@@ -102,7 +102,7 @@ class DoubleHelixStent(object):
         base = base.translate(-base.bbox()[0])
         # Create the full pattern by replication
         dx, dy = base.bbox()[1][:2]
-        F = base.replic2(nx, ny, dx, dy)
+        F = base.replicm((nx, ny), (dx, dy))
         # fold it into a cylinder
         self.F = F.translate([0., 0., r]).cylindrical(dir=[2, 0, 1], scale=[1., 360./(nx*dx), p/nx/dy])
         self.ny = ny

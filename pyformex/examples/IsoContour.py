@@ -69,7 +69,7 @@ def run():
     #color = color[130:176,100:146] # uncomment to pick a part from the image
     ny,nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1,3)
-    F = Formex('1:0').replic2(nx, ny)
+    F = Formex('1:0').replicm((nx, ny))
     FA = draw(F, color=color, colormap=colortable, nolight=True)
     FA.alpha = 0.5
 
