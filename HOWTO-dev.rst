@@ -376,6 +376,32 @@ Finally, got to the master and merge the NEW branch in it::
   git merge new
 
 
+Adding tags
+...........
+
+Tags come in two sorts: annotated and lightweight (unannotated).
+Always create annotated tags if you intend to push them to the repository.
+You can use lightweight tags for your local repository.
+
+All published versions should get a tag. If it is a release, the tag should
+be 'release-RELEASE', else just 'RELEASE', where RELEASE is defined in the
+RELEASE file.
+
+To show which tags are annotated or not::
+
+  git for-each-ref refs/tags
+
+The tags marked 'tag' are annotated, those marked 'commmit' are not.
+
+- convert lightweight tag to annotated::
+
+  git tag
+
+
+
+
+
+
 Structure of the pyFormex repository
 ====================================
 After you checked out the trunk, you will find the following in the top

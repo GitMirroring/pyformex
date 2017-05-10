@@ -228,104 +228,90 @@ def searchIndex():
         showURL("file://%s/doc/html/search.html?q=%s&check_keywords=yes&area=default" % (pf.cfg['pyformexdir'], res['text']))
 
 
-def createMenuData():
-    """Returns the help menu data"""
-    DocsMenuData = [(k, help, {'data':v}) for k, v in pf.cfg['help/docs']]
-    Docs2MenuData = [(k, draw.showFile, {'data':v}) for k, v in pf.cfg['help/docs2']]
-    LinksMenuData = [(k, showURL, {'data':v}) for k, v in pf.cfg['help/links']]
 
-    try:
-        MenuData = [
-            DocsMenuData[0],
-            ('---', None),
-            ] + DocsMenuData[1:] + [
-            (_('&Search in index'), searchIndex),
-            (_('&Search in source'), searchText),
-            (_('&Current Application'), draw.showDoc),
-            ('---', None),
-            ] + Docs2MenuData + [
-            (_('&Detected Software'), detected),
-            (_('&OpenGL Format'), opengl),
-            (_('&Fortune Cookie'), cookie),
-            (_('&Favourite Links'), LinksMenuData),
-            (_('&People'), developers),
-            (_('&About'), about),
-            ]
-    except:
-        MenuData = []
+DocsMenuData = [(k, help, {'data':v}) for k, v in pf.cfg['help/docs']]
+Docs2MenuData = [(k, draw.showFile, {'data':v}) for k, v in pf.cfg['help/docs2']]
+LinksMenuData = [(k, showURL, {'data':v}) for k, v in pf.cfg['help/links']]
 
-    if pf.installtype in 'SG':
-        pyformexdir = pf.cfg['pyformexdir']
-        devtodo = os.path.join(pyformexdir, "..", "TODO")
-        devhowto = os.path.join(pyformexdir, "..", "HOWTO-dev.rst")
-        devapp = os.path.join(pyformexdir, "..", "scripts-apps.rst")
-        devextra = os.path.join(pyformexdir, "..", "install-extra.rst")
-        devopengl = os.path.join(pyformexdir, "..", "OPENGL-dev.rst")
-        #print pf.refcfg.help['developer']
-        developer = [
-            ('Developer HOWTO', devhowto),
-            ('New OPENGL engine', devopengl),
-            ('Scripts versus Apps', devapp),
-            ('pyFormex TODO list', devtodo),
-            ('Installation of extra software', devextra),
-            ('Numpy documentation guidelines', 'http://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt'),
-            ('re-structured text (reST)', 'http://docutils.sourceforge.net/rst.html')
-            ]
+MenuData = (_('&Help'),[
+    DocsMenuData[0],
+    ('---', None),
+    ] + DocsMenuData[1:] + [
+    (_('&Search in index'), searchIndex),
+    (_('&Search in source'), searchText),
+    (_('&Current Application'), draw.showDoc),
+    ('---', None),
+    ] + Docs2MenuData + [
+    (_('&Detected Software'), detected),
+    (_('&OpenGL Format'), opengl),
+    (_('&Fortune Cookie'), cookie),
+    (_('&Favourite Links'), LinksMenuData),
+    (_('&People'), developers),
+    (_('&About'), about),
+    ])
 
 
-        DevLinksMenuData = [(k, showFileOrURL, {'data':v}) for k, v in developer]
-        MenuData += [
-            ('---', None),
-            (_('&Developer Guidelines'), DevLinksMenuData),
-            ]
-
-        def install_external(pkgdir, prgname):
-            extdir = os.path.join(pf.cfg['pyformexdir'], 'extra', pkgdir)
-            P = utils.system("cd %s; make && gksu make install" % extdir, shell=True)
-            if P.sta:
-                info = P.out
-            else:
-                if utils.hasExternal(prgname, force=True):
-                    info = "Succesfully installed %s" % pkgdir
-                else:
-                    info ="You should now restart pyFormex!"
-            draw.showInfo(info)
-            return P.sta
-
-        def install_dxfparser():
-            install_external('dxfparser', 'pyformex-dxfparser')
-
-        def install_postabq():
-            install_external('postabq', 'pyformex-postabq')
-
-        def install_gts():
-            install_external('gts', 'gtsinside')
+def DevLinksMenuData():
+    """Define extra help items for developer version"""
+    pyformexdir = pf.cfg['pyformexdir']
+    devtodo = os.path.join(pyformexdir, "..", "TODO")
+    devhowto = os.path.join(pyformexdir, "..", "HOWTO-dev.rst")
+    devapp = os.path.join(pyformexdir, "..", "scripts-apps.rst")
+    devextra = os.path.join(pyformexdir, "..", "install-extra.rst")
+    devopengl = os.path.join(pyformexdir, "..", "OPENGL-dev.rst")
+    #print pf.refcfg.help['developer']
+    developer = [
+        ('Developer HOWTO', devhowto),
+        ('New OPENGL engine', devopengl),
+        ('Scripts versus Apps', devapp),
+        ('pyFormex TODO list', devtodo),
+        ('Installation of extra software', devextra),
+        ('Numpy documentation guidelines', 'http://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt'),
+        ('re-structured text (reST)', 'http://docutils.sourceforge.net/rst.html')
+        ]
+    # Note : all option values are files or urls
+    return [(k, showFileOrURL, {'data':v}) for k, v in developer]
 
 
-        MenuData.append((_('&Install Externals'), [
-            (_('dxfparser'), install_dxfparser, {'tooltip':"Install dxfparser: requires libdxflib-dev!"}),
-            (_('postabq'), install_postabq),
-            (_('gts'), install_gts),
-            ]))
+################### extra software installers ##################
+
+def install_external(pkgdir, prgname):
+    extdir = os.path.join(pf.cfg['pyformexdir'], 'extra', pkgdir)
+    P = utils.system("cd %s; make && gksu make install" % extdir, shell=True)
+    if P.sta:
+        info = P.out
+    else:
+        if utils.hasExternal(prgname, force=True):
+            info = "Succesfully installed %s" % pkgdir
+        else:
+            info ="You should now restart pyFormex!"
+    draw.showInfo(info)
+    return P.sta
+
+def install_dxfparser():
+    install_external('dxfparser', 'pyformex-dxfparser')
+
+def install_postabq():
+    install_external('postabq', 'pyformex-postabq')
+
+def install_gts():
+    install_external('gts', 'gtsinside')
 
 
-        # DEV: Leave the following commented code as an example
 
-        ## #
-        ## # Test of the exit function
-        ## #
+if pf.installtype in 'SG':
 
-        ## def testExit():
-        ##     import guimain
-        ##     ret = guimain.exitDialog()
-        ##     print "ExitDialog returned: %s" % ret
+    MenuData[1].extend([
+        ('---', None),
+        (_('&Developer Guidelines'), DevLinksMenuData()),
+        ])
 
-        ## MenuData.append((_('&Test Functions'),[
-        ##     (_('test exit'),testExit),
-        ##     ]))
+    MenuData[1].append((_('&Install Externals'), [
+        (_('dxfparser'), install_dxfparser, {'tooltip':"Install dxfparser: requires libdxflib-dev!"}),
+        (_('postabq'), install_postabq),
+        (_('gts'), install_gts),
+        ]))
 
-
-    return MenuData
 
 
 # End
