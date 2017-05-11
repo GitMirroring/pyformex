@@ -369,6 +369,8 @@ class WebGL(object):
         contr = []
         if 'visible' in control:
             contr.append((attrib.name, 'visible', 'visible'))
+        if actor.visible is not None :
+            attrib.visible = actor.visible
         drawables.append(attrib)
         controllers = contr + controllers
 
@@ -433,6 +435,8 @@ class WebGL(object):
                 s += "%s.cullface = '%s';\n" % (name, attr.cullface)
             if attr.magicmode is not None:
                 s += "%s.magicmode = '%s';\n" % (name, str(bool(attr.magicmode)).lower())
+            if attr.visible is not None:
+                s += "%s.visible = %s;\n" % (name, str(bool(attr.visible)).lower())
             if len(attr.children) == 0:
                 s += "r.add(%s);\n" % name
             s += "\n"
