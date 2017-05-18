@@ -784,9 +784,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
         #~ draw(lines,color='red')
         #~ draw(self)
         #~ exit()
-
-    checkArray(q,shape=q2.shape)
-
+        
     if atol:
         self = self.toFormex().shrink(1+atol).toMesh()
 
