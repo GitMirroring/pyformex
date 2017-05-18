@@ -42,7 +42,7 @@ _techniques = ['webgl']
 
 from pyformex.gui.draw import *
 
-from pyformex.simple import sphere, sector, cylinder
+from pyformex import simple
 from pyformex.mydict import Dict
 from pyformex.plugins.webgl import WebGL
 from pyformex.opengl.objectdialog import objectDialog
@@ -57,11 +57,16 @@ def createGeometry():
     on the objects.
     """
     # A sphere
-    S = sphere().scale(1.2)
+    S = simple.sphere().scale(1.2)
+
     # A Cone
-    T = sector(1.0, 360., 6, 36, h=1.0, diag='u').toSurface().scale(1.5).reverse()
+    T = simple.sector(1.0, 360., 6, 36, h=1.0, diag='u').toSurface().scale(1.5).reverse()
+
     # A Cylinder
-    C = cylinder(1.2, 1.5, 24, 4, diag='u').toSurface().trl([0.5, 0.5, 0.5]).reverse()
+    C = simple.cylinder(1.2, 1.5, 24, 4, diag='u').toSurface().trl([0.5, 0.5, 0.5]).reverse()
+
+    # A Cube
+    D = simple.cuboid().scale(3)
 
     # Add some rendering attributes. These attributes will be used
     # when doing default drawing. The attributes will also be exported
@@ -93,12 +98,19 @@ def createGeometry():
         alpha = 1.0,
         )
 
+    D.attrib(
+        name = 'Cube',
+        caption = 'A cube',
+        color = 'yellow',
+        visible = False,
+        )
+
     # Style 2: alternately, you can directly set the values as attributes
     # on the created attrib. This style is mostly used to modify or add
     # some attribute afterwards.
     T.attrib.alpha = 0.6
 
-    return List([S,T,C])
+    return List([S,T,C,D])
 
 
 def run():

@@ -310,8 +310,10 @@ class WebGL(object):
                         # skip the fake cbo buffer
                         pass
                     else:
-                        color = np.asarray(attrib.cbo).reshape(-1, 3)
-                        obj.attrib(color=color[elems])
+                        # !!!! QUICK FIX for correctly reading colors
+                        #      from the fewgl.js, which only has RGB no RGBA
+                        color = np.asarray(attrib.cbo).reshape(-1, 4)
+                        obj.attrib(color=color[elems,:3])
                 #print("WRITING %s" % attrib.name)
                 Geometry.write(obj, attrib.file, sep=self.sep)
 
