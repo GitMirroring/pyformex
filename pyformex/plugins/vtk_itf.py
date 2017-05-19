@@ -751,7 +751,10 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
     from pyformex.formex import connect
     from pyformex.gui.draw import draw
 
-
+    
+    
+    q = asarray(q).reshape(-1,3)
+    q2 = asarray(q2).reshape(-1,3)
 
     if method=='line':
         # expand the segments to ensure to be in the bbox of self.
@@ -1239,8 +1242,8 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
 
     """
     from vtk import mutable,vtkPolyDataNormals, vtkCellLocator, vtkGenericCell
-    from pyformex.arraytools import length
-
+    from pyformex.arraytools import length,dotpr
+    
     point = zeros([3])
 
     self = convert2VPD(self,clean=False)
@@ -1256,6 +1259,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
         normals = Update(normals)
         #~ normals = self.GetPointData().GetNormals()
         normals = normals.GetOutput().GetCellData().GetNormals()
+    #~ print(normals)
 
     loc = vtkCellLocator()
     loc.SetDataSet(ref)
@@ -1282,12 +1286,13 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
         dist[1].append((distanceVector).tolist())
 
         cellnids.append(loc.FindCell(closestPoint))
-        nxcell.append(normals.GetTuple3(cellnids[-1]))
+        if normals is not None:
+            nxcell.append(normals.GetTuple3(cellnids[-1]))
 
     dist[2] = asarray(dist[0]).copy()
-    nxcell = asarray(nxcell)
-    from pyformex.arraytools import dotpr
-    dist[2][where(dotpr(nxcell,dist[1])<=normtol)]*=-1
+    if normals is not None:
+        nxcell = asarray(nxcell)
+        dist[2][where(dotpr(nxcell,dist[1])<=normtol)] *= -1
 
     dist=[asarray(d) for d in dist]
 
