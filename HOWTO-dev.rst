@@ -1484,7 +1484,7 @@ version is not enough. Proceed only when everything works fine.
    make lib
    svn ci -m 'Bump version after release'
 
-Well, that was easy, uh? ~)_do build
+Well, that was easy, uh? ~)
 
 
 Change the pyFormex website
@@ -1589,6 +1589,24 @@ They will need to be tuned for the release.
 - If OK, build final (signed)::
 
     _do clean unpack final | tee log
+
+- List contents (example) ::
+
+    dpkg --contents pyformex_1.0.4-a3-1_all.deb
+
+- Put on local mini-dinstall repository::
+
+    dput local pyformex_1.0.4-a3-1_amd64.changes
+
+- Completely rework a version::
+
+    rm -rf  *1.0.4-a3*
+
+- Sync our local repo with public on bumps.ugent.be::
+
+    rsync /srv/packages/deb bumps.ugent.be:/srv/packages -av
+
+The following should currently not be used.
 
 - upload to Debian mentors::
 

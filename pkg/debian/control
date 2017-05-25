@@ -26,10 +26,11 @@ Depends: ${misc:Depends},
 	 python-pyside.qtopengl | python-qt4-gl,
 	 python-opengl,
 	 libglu1-mesa,
+	 libfreetype6,
 	 libjs-jquery,
 	 libjs-underscore
-Recommends: pyformex-lib, admesh, imagemagick, libgl2ps0, libgts-bin
-Suggests: units
+Recommends: pyformex-lib, pyformex-extra, admesh, imagemagick, libgl2ps0, libgts-bin
+Suggests: units, tetgen
 Description: program to create 3D geometry from Python scripts
  pyFormex can be used to generate, transform and manipulate large
  geometrical models of 3D structures by sequences of mathematical operations.
@@ -82,7 +83,7 @@ Depends: ${misc:Depends},
 	 libgts-0.7-5,
 	 libgts-bin,
 	 libglib2.0-0,
-	 libdxflib-2.5.0.0
+	 libdxflib3 | libdxflib-2.5.0.0
 Description: program to create 3D geometry from Python scripts (extras)
  pyFormex can be used to generate, transform and manipulate large
  geometrical models of 3D structures by sequences of mathematical operations.

@@ -206,6 +206,7 @@ def run_setup(with_cext):
           packages=[
               'pyformex',
               'pyformex.gui',
+              'pyformex.gui.menus',
               'pyformex.lib',
               'pyformex.opengl',
               'pyformex.plugins',

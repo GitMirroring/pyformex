@@ -8,7 +8,7 @@ export DH_OPTIONS
 
 DPKG_EXPORT_BUILDFLAGS = 1
 include /usr/share/dpkg/buildflags.mk
-
+DEB_BUILD_OPTIONS=noddebs
 
 %:
 	dh $@ --with python2
