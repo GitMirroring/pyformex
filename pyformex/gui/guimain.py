@@ -221,7 +221,7 @@ class FileWatcher(QtCore.QFileSystemWatcher):
 
 def getMenuData(name):
     modname = 'pyformex.gui.menus.'+name
-    print("Importing %s menu" % name)
+    #print("Importing %s menu" % name)
     __import__(modname)
     module = sys.modules[modname]
     return module.MenuData
