@@ -40,6 +40,10 @@ from pyformex.plugins.tools import *
 from pyformex.trisurface import TriSurface
 from pyformex.geomtools import rotationAngle
 
+from pyformex.gui.menus import Globals
+
+# We the the Global drawables in e.g picking functions
+_drawables = Globals.drawable
 
 
 def editFormex(F, name):
