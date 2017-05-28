@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. mesh — Finite element meshes in pyFormex. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>7. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="8. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
     <link rel="prev" title="6. opengl.colors — Playing with colors." href="opengl.colors.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -606,7 +608,7 @@ switched off by setting <cite>compact=False</cite>.</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.connectedTo">
-<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.connectedTo" title="Permalink to this definition">¶</a></dt>
+<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>entities</em>, <em>level=0</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.connectedTo" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select the elements connected to specific lower entities.</p>
 <p><cite>entities</cite>: int or array_like, int. Entity selector.
 <cite>level</cite>: int. Entity level. Default 0 (nodes).</p>
@@ -1215,7 +1217,8 @@ the following predefined strings:<ul>
 </ul>
 <p>Returns a Mesh equivalent with self but with the elements ordered as
 specified.</p>
-<p>See also: <code class="xref py py-meth docutils literal"><span class="pre">Connectivity.reorder()</span></code></p>
+<p><code class="xref py py-meth docutils literal"><span class="pre">Connectivity.renumberElems()</span></code> is a deprecated alias for
+<code class="xref py py-meth docutils literal"><span class="pre">Connectivity.reorder()</span></code></p>
 </dd></dl>
 
 <dl class="method">
@@ -1235,7 +1238,24 @@ the following predefined strings:<ul>
 </ul>
 <p>Returns a Mesh equivalent with self but with the elements ordered as
 specified.</p>
-<p>See also: <code class="xref py py-meth docutils literal"><span class="pre">Connectivity.reorder()</span></code></p>
+<p><code class="xref py py-meth docutils literal"><span class="pre">Connectivity.renumberElems()</span></code> is a deprecated alias for
+<code class="xref py py-meth docutils literal"><span class="pre">Connectivity.reorder()</span></code></p>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.connectedElements">
+<code class="descname">connectedElements</code><span class="sig-paren">(</span><em>startat</em>, <em>mask</em>, <em>level=0</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.connectedElements" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the elements reachable from startat.</p>
+<p>Finds the elements which can be reached from startat by walking along
+a mask (a subset of elements). Walking is possible over nodes, edges or faces,
+as specified in level.</p>
+<ul class="simple">
+<li><cite>startat</cite>: int or array_like, int.</li>
+<li><cite>level</cite>: int. Specify how elements can be reached:
+via node (0), edge (1) or face (2).</li>
+<li><cite>mask</cite>: a boolean array or index flagging the elements
+which are to be considered walkable.</li>
+</ul>
 </dd></dl>
 
 <dl class="method">
@@ -1630,7 +1650,7 @@ for details.</li>
 
 <dl class="method">
 <dt id="mesh.Mesh.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -1647,7 +1667,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -1682,7 +1702,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1897,7 +1917,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.Mesh.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -2173,12 +2193,56 @@ will become sparsely populated.</li>
 </ul>
 <p>Returns a list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
 The values are in ascending order, starting with 0.0 and ending with 1.0.</p>
+<p>See also :func: <cite>seed1</cite> for an analogue function with attractor at
+one end and equidistant points at the other.</p>
 <p>See also :func: <cite>smartSeed</cite> for an analogue function accepting a variety
 of input.</p>
 <p>Example:</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">))</span>
 <span class="go">[ 0.      0.0639  0.3362  0.6638  0.9361  1.    ]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="mesh.seed1">
+<code class="descclassname">mesh.</code><code class="descname">seed1</code><span class="sig-paren">(</span><em>n</em>, <em>nuni=0</em>, <em>e0=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.seed1" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a list of seed values.</p>
+<p>A seed list is a list of float values in the range 0.0 to 1.0.
+It can be used to subdivide a line segment or to seed nodes
+along lines for meshing purposes.</p>
+<p>This function divides the unit interval in <cite>n</cite> parts, resulting
+in <cite>n+1</cite> seed values. While the intervals are by default of equal
+length, the <cite>nuni</cite> and <cite>e0</cite> can be used to create unevenly spaced
+seed values.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>n</cite>: positive integer: the number of elements (yielding <cite>n+1</cite>
+parameter values).</li>
+<li><cite>nuni</cite>: 0..n-1: number of intervals at the end of the range that
+will have equal length. If n &lt; 2, this funnction is equivalent
+with seed(n,e0,0.0).</li>
+<li><cite>e0</cite> : float: attractor for the start of the range.
+A value larger than zero will attract the points closer to the
+startpoint, while a negative value will repulse them.</li>
+</ul>
+<p>Returns a list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
+The values are in ascending order, starting with 0.0 and ending with 1.0.</p>
+<p>See also :func: <cite>seed</cite> for an analogue function with attractors at
+both ends of the range.</p>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">[ 0.    0.04  0.16  0.36  0.64  1.  ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">-</span><span class="n">S</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[ 0.04  0.12  0.2   0.28  0.36]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">[ 0.      0.0435  0.1739  0.3913  0.6957  1.    ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">-</span><span class="n">S</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[ 0.0435  0.1304  0.2174  0.3043  0.3043]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2204,6 +2268,16 @@ user wants to control the seeds: automatically created or self specified.</p>
 this can be useful when creating seeds over multiple adjacent
 intervals.</li>
 </ul>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">[ 0.   0.2  0.4  0.6  0.8  1. ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)))</span>
+<span class="go">[ 0.      0.01    0.1092  0.3701  0.7504  1.    ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.8</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]))</span>
+<span class="go">[0.0, 0.2, 0.3, 0.4, 0.8, 1.0]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -2219,8 +2293,9 @@ the second parametric direction of the element</li>
 <li>&#8216;seed2&#8217; : int or list of floats . It specifies divisions along
 the t parametric direction of the element</li>
 </ul>
-<p>If these parametes are integer values the divisions will be equally
+<p>If these parameters are integer values the divisions will be equally
 spaced between 0 and 1.</p>
+<p>Example:</p>
 </dd></dl>
 
 <dl class="function">
@@ -2246,7 +2321,9 @@ first parametric direction of the element</li>
 <li>&#8216;seed1&#8217; : int or list of floats . It specifies divisions along
 the second parametric direction of the element</li>
 </ul>
-<p>If these parametes are integer values the divisions will be equally spaced between  0 and 1</p>
+<p>If these parameters are integer values the divisions will be equally
+spaced between  0 and 1</p>
+<p>This is equivalent with <cite>gridpoints(seed0, seed1)</cite>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -2267,7 +2344,9 @@ first parametric direction of the element</li>
 <li>&#8216;seed1&#8217; : int or list of floats . It specifies divisions along
 the second parametric direction of the element</li>
 </ul>
-<p>If these parametes are integer values the divisions will be equally spaced between  0 and 1</p>
+<p>If these parameters are integer values the divisions will be equally
+spaced between  0 and 1</p>
+<p>This is equivalent with <cite>gridpoints(seed0, seed1)</cite>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -2281,12 +2360,21 @@ the second parametric direction of the element</li>
 <dt id="mesh.quadgrid">
 <code class="descclassname">mesh.</code><code class="descname">quadgrid</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1</em>, <em>roll=0</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.quadgrid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a quadrilateral mesh of unit size with the specified seeds.</p>
-<p>The seeds are a monotonously increasing series of parametric values
-in the range 0..1. They define the positions of the nodes in the
-parametric directions 0, resp. 1.
-Normally, the first and last values of the seeds are 0., resp. 1.,
-leading to a unit square grid.</p>
-<p>The seeds are usually generated with the seed() function.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>seed0</cite>,`seed1`: seeds for the elements along the parametric directions
+0 and 1. Each can be one of the following:<ul>
+<li>an integer number, specifying the number of equally sized elements
+along that direction,</li>
+<li>a tuple (n,) or (n,e0) or (n,e0,e1), to be used as parameters in the
+<a class="reference internal" href="#mesh.seed" title="mesh.seed"><code class="xref py py-func docutils literal"><span class="pre">mesh.seed()</span></code></a> function,</li>
+<li>a list of monotonously increasing float values in the range 0.0 to 1.0,
+specifying the relative positions of the nodes. Normally, the first and
+last values of the seeds are 0. and 1., leading to a unit square grid.</li>
+</ul>
+</li>
+</ul>
+<p>The node and element numbers vary first in the x, then in the y direction.</p>
 </dd></dl>
 
 <dl class="function">
@@ -2316,21 +2404,8 @@ spaced between  0 and 1</p>
 <dt id="mesh.rectangle">
 <code class="descclassname">mesh.</code><code class="descname">rectangle</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>nl</em>, <em>nw</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.rectangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a plane rectangular mesh of quad4 elements.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li>nl,nw: seeds for the elements along the length, width of the rectangle.
-They should one of the following:<ul>
-<li>an integer number, specifying the number of equally sized elements
-along that direction,</li>
-<li>a tuple (n,) or (n,e0) or (n,e0,e1), to be used as parameters in the
-<a class="reference internal" href="#mesh.seed" title="mesh.seed"><code class="xref py py-func docutils literal"><span class="pre">mesh.seed()</span></code></a> function,</li>
-<li>a list of float values in the range 0.0 to 1.0, specifying the relative
-position of the seeds. The values should be ordered and the first and
-last values should be 0.0 and 1.0.</li>
-</ul>
-</li>
-<li>L,W: length,width of the rectangle.</li>
-</ul>
+<p>Parameters:
+- <cite>L</cite>,`W`: length,width of the rectangle.</p>
 </dd></dl>
 
 <dl class="function">
@@ -2338,25 +2413,18 @@ last values should be 0.0 and 1.0.</li>
 <code class="descclassname">mesh.</code><code class="descname">rectangleWithHole</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>r</em>, <em>nr</em>, <em>nl</em>, <em>nw=None</em>, <em>e0=0.0</em>, <em>eltype='quad4'</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.rectangleWithHole" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a quarter of rectangle with a central circular hole.</p>
 <p>Parameters:</p>
-<ul>
-<li><p class="first"><cite>L</cite>: float. Length of the (quarter) rectangle</p>
-</li>
-<li><p class="first"><cite>W</cite>: float. Width of the (quarter) rectangle</p>
-</li>
-<li><p class="first"><cite>r</cite>: float. Radius of the hole</p>
-</li>
-<li><p class="first"><cite>nr</cite>: integer. Number of elements over radial direction</p>
-</li>
-<li><p class="first"><cite>nl</cite>: integer. Number of elements over tangential direction along L</p>
-</li>
+<ul class="simple">
+<li><cite>L</cite>: float. Length of the (quarter) rectangle</li>
+<li><cite>W</cite>: float. Width of the (quarter) rectangle</li>
+<li><cite>r</cite>: float. Radius of the hole</li>
+<li><cite>nr</cite>: integer. Number of elements over radial direction</li>
+<li><cite>nl</cite>: integer. Number of elements over tangential direction along L</li>
 <li><dl class="first docutils">
 <dt><cite>nw</cite>: integer. Number of elements over tangential direction along W.</dt>
-<dd><p class="first last">If None (default), it will be set equal to nl.</p>
-</dd>
+<dd>If None (default), it will be set equal to nl.</dd>
 </dl>
 </li>
-<li><p class="first"><cite>e0</cite>: float. Concentration factor for elements in the radial direction</p>
-</li>
+<li><cite>e0</cite>: float. Concentration factor for elements in the radial direction</li>
 </ul>
 <p>Returns a Mesh</p>
 </dd></dl>
@@ -2373,6 +2441,33 @@ last values should be 0.0 and 1.0.</li>
 </ul>
 <p>Returns a Mesh of quads filling the quadrilateral defined  by the four
 points <cite>x</cite>.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="mesh.continuousCurves">
+<code class="descclassname">mesh.</code><code class="descname">continuousCurves</code><span class="sig-paren">(</span><em>c0</em>, <em>c1</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.continuousCurves" title="Permalink to this definition">¶</a></dt>
+<dd><p>Make sure the two curves are continuous.</p>
+<p>Ensures that the end point of curve c0 and the start point of curve c1
+are coincident.
+This is done by replacing these two points with their mean value.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="mesh.triangleQuadMesh">
+<code class="descclassname">mesh.</code><code class="descname">triangleQuadMesh</code><span class="sig-paren">(</span><em>P0</em>, <em>C0</em>, <em>n</em>, <em>P0wgt=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.triangleQuadMesh" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a quad Mesh over a triangular region</p>
+<p>The triangle can have a single non-straight edge. The domain is
+described by a curve and a point. The straight lines between the
+curve ends and the point are the other two sides.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>P0</cite>: a point</li>
+<li><cite>C</cite>: a curve</li>
+<li><cite>ndiv</cite>: a tuple of 3 int&#8217;s. The quad kernel near the point will
+have n0*n1 elements (n0 to the start of the curve, n1 to the end.
+The zone near the curve has n0+n1 elements along the curve, and
+n2 elements perpendicular to the curve.</li>
+</ul>
 </dd></dl>
 
 <dl class="function">
@@ -2416,7 +2511,7 @@ border mesh).</p>
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2424,9 +2519,9 @@ border mesh).</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

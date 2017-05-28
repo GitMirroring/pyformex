@@ -1132,7 +1132,7 @@ class Coords(ndarray):
         Returns an object identical to the input but having global coordinates
         equal to the coordinates of the input object in the cs CoordSys.
 
-        This is the inverse transformation of :method:`fromCS`.
+        This is the inverse transformation of :func:`fromCS`.
         """
         return self.trl(-cs.trl).rot(cs.rot.transpose())
 
@@ -1148,7 +1148,7 @@ class Coords(ndarray):
         same way as the global axes have been transformed to obtain the
         CoordSys cs.
 
-        This is the inverse transformation of :method:`toCS`.
+        This is the inverse transformation of :func:`toCS`.
 
         """
         return self.rot(cs.rot).trl(cs.trl)

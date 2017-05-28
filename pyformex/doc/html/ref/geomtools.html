@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>18. geomtools — Basic geometrical operations. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>18. geomtools — Basic geometrical operations. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="19. inertia — Compute inertia related quantities of geometrical models." href="inertia.html" />
     <link rel="prev" title="17. geomfile — Handling pyFormex Geometry Files" href="geomfile.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="geomfile.html" title="17. geomfile — Handling pyFormex Geometry Files"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -136,7 +138,7 @@ Coords and Geometry classes and subclasses.</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">intersectionPointsLWL</span>    <span class="o">-&gt;</span> <span class="n">intersectLineWithLine</span>
 <span class="n">intersectionTimesLWL</span>     <span class="o">-&gt;</span> <span class="n">intersectLineWithLine</span>
 <span class="n">intersectionPointsLWP</span>    <span class="o">-&gt;</span> <span class="n">intersectLineWithPlane</span>
-<span class="n">intersectionTimesLWP</span>     <span class="o">-&gt;</span> <span class="n">intersectLineWithPlaneTimes</span>
+<span class="n">intersectionTimesLWP</span>     <span class="o">-&gt;</span> <span class="n">intersectLineWithPlane</span>
 </pre></div>
 </div>
 <p>Planned renaming of functions:</p>
@@ -305,9 +307,10 @@ it if he so wishes.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="geomtools.intersectionTimesLWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesLWP</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionTimesLWP" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the intersection of lines (q,m) with planes (p,n).</p>
+<dt id="geomtools.intersectLineWithPlane">
+<code class="descclassname">geomtools.</code><code class="descname">intersectLineWithPlane</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>times=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectLineWithPlane" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find the intersection of lines (q,m) and planes (p,n)</p>
+<p>Return the intersection points of lines (q,m) and planes (p,n).</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>q</cite>,`m`: (nq,3) shaped arrays of points and vectors (<cite>mode=all</cite>)
@@ -323,15 +326,32 @@ all planes (p,n) or <cite>pair</cite> for pairwise intersections.</li>
 such that the intersection points are given by q+t*m.</p>
 <p>Notice that the result will contain an INF value for lines that are
 parallel to the plane.</p>
-</dd></dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="p">,</span><span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]]</span>
+</pre></div>
+</div>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">[[  2.   3.]</span>
+<span class="go"> [  1.   2.]</span>
+<span class="go"> [ inf   0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">[[[  2.   0.   0.]</span>
+<span class="go">  [  3.   0.   0.]]</span>
 
-<dl class="function">
-<dt id="geomtools.intersectionPointsLWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsLWP</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionPointsLWP" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the intersection points of lines (q,m) with planes (p,n).</p>
-<p>This is like intersectionTimesLWP but returns a (nq,np,3) shaped
-(<cite>mode=all</cite>) array of intersection points instead of the
-parameter values.</p>
+<span class="go"> [[  0.   2.   0.]</span>
+<span class="go">  [  0.   3.   0.]]</span>
+
+<span class="go"> [[ nan  nan  inf]</span>
+<span class="go">  [  0.   0.   3.]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">[[ 2.  0.  0.]</span>
+<span class="go"> [ 0.  3.  0.]]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -826,12 +846,12 @@ If succesful, returns an (nelems,) shaped float array.</p>
 <dl class="function">
 <dt id="geomtools.inertialDirections">
 <code class="descclassname">geomtools.</code><code class="descname">inertialDirections</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.inertialDirections" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the directions of the dimension of a Coords based of inertia.</p>
+<dd><p>Return the directions and dimension of a Coords based of inertia.</p>
 <ul class="simple">
 <li><cite>x</cite>: a Coords-like array</li>
 </ul>
-<p>Returns a tuple of the direction vectors and the sizes  along the direction
-and the cross directions. The arrays are ordered from the smallest to the largest direction.</p>
+<p>Returns a tuple of the principal direction vectors and the sizes along
+these directions, ordered from the smallest to the largest direction.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1134,7 +1154,7 @@ triangles.</p>
         <li class="right" >
           <a href="geomfile.html" title="17. geomfile — Handling pyFormex Geometry Files"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1142,9 +1162,9 @@ triangles.</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

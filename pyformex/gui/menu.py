@@ -28,8 +28,6 @@ the pyFormex GUI menu system.
 """
 from __future__ import absolute_import, division, print_function
 
-#print("Importing menu")
-
 import pyformex as pf
 from pyformex import (
     zip, utils, script,

@@ -47,7 +47,7 @@ mail = os.environ.get('MAIL', "%s@%s" % (user, host))
 
 
 import smtplib
-import email.Message
+from email import Message
 import sys
 
 def userInput(*args,**kargs):

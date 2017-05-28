@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>76. opengl.sanitize — Sanitize data before rendering. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>75. opengl.sanitize — Sanitize data before rendering. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,10 +49,12 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
-    <link rel="next" title="77. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.scene.html" />
-    <link rel="prev" title="75. opengl.renderer — opengl/renderer.py" href="opengl.renderer.html" />
+    <link rel="next" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.scene.html" />
+    <link rel="prev" title="74. opengl.renderer — opengl/renderer.py" href="opengl.renderer.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
   </head>
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -75,12 +77,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.scene.html" title="77. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes."
+          <a href="opengl.scene.html" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="opengl.renderer.html" title="75. opengl.renderer — opengl/renderer.py"
+          <a href="opengl.renderer.html" title="74. opengl.renderer — opengl/renderer.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -90,9 +92,9 @@
    
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">76. <code class="docutils literal"><span class="pre">opengl.sanitize</span></code> &#8212; Sanitize data before rendering.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-opengl-sanitize">76.1. Classes defined in module opengl.sanitize</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-opengl-sanitize">76.2. Functions defined in module opengl.sanitize</a></li>
+<li><a class="reference internal" href="#">75. <code class="docutils literal"><span class="pre">opengl.sanitize</span></code> &#8212; Sanitize data before rendering.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-opengl-sanitize">75.1. Classes defined in module opengl.sanitize</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-opengl-sanitize">75.2. Functions defined in module opengl.sanitize</a></li>
 </ul>
 </li>
 </ul>
@@ -100,10 +102,10 @@
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="opengl.renderer.html"
-                        title="previous chapter">75. <code class="docutils literal"><span class="pre">opengl.renderer</span></code> &#8212; opengl/renderer.py</a></p>
+                        title="previous chapter">74. <code class="docutils literal"><span class="pre">opengl.renderer</span></code> &#8212; opengl/renderer.py</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="opengl.scene.html"
-                        title="next chapter">77. <code class="docutils literal"><span class="pre">opengl.scene</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a></p>
+                        title="next chapter">76. <code class="docutils literal"><span class="pre">opengl.scene</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a></p>
   
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
@@ -126,7 +128,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-opengl.sanitize">
-<span id="opengl-sanitize-sanitize-data-before-rendering"></span><span id="sec-ref-opengl-sanitize"></span><h1>76. <a class="reference internal" href="#module-opengl.sanitize" title="opengl.sanitize: Sanitize data before rendering."><code class="xref py py-mod docutils literal"><span class="pre">opengl.sanitize</span></code></a> &#8212; Sanitize data before rendering.<a class="headerlink" href="#module-opengl.sanitize" title="Permalink to this headline">¶</a></h1>
+<span id="opengl-sanitize-sanitize-data-before-rendering"></span><span id="sec-ref-opengl-sanitize"></span><h1>75. <a class="reference internal" href="#module-opengl.sanitize" title="opengl.sanitize: Sanitize data before rendering."><code class="xref py py-mod docutils literal"><span class="pre">opengl.sanitize</span></code></a> &#8212; Sanitize data before rendering.<a class="headerlink" href="#module-opengl.sanitize" title="Permalink to this headline">¶</a></h1>
 <p>The pyFormex drawing functions were designed to require a minimal knowledge
 of OpenGL and rendering principles in general. They allow the user to specify
 rendering attributes in a simple, user-friendly, sometimes even sloppy way.
@@ -135,10 +137,10 @@ strict attributes required by the OpenGl rendering engine.</p>
 <p>These functions are generally not intended for direct used by the user, but
 for use in the opengl rendering functions.</p>
 <div class="section" id="classes-defined-in-module-opengl-sanitize">
-<h2>76.1. Classes defined in module opengl.sanitize<a class="headerlink" href="#classes-defined-in-module-opengl-sanitize" title="Permalink to this headline">¶</a></h2>
+<h2>75.1. Classes defined in module opengl.sanitize<a class="headerlink" href="#classes-defined-in-module-opengl-sanitize" title="Permalink to this headline">¶</a></h2>
 </div>
 <div class="section" id="functions-defined-in-module-opengl-sanitize">
-<h2>76.2. Functions defined in module opengl.sanitize<a class="headerlink" href="#functions-defined-in-module-opengl-sanitize" title="Permalink to this headline">¶</a></h2>
+<h2>75.2. Functions defined in module opengl.sanitize<a class="headerlink" href="#functions-defined-in-module-opengl-sanitize" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.sanitize.saneFloat">
 <code class="descclassname">opengl.sanitize.</code><code class="descname">saneFloat</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.sanitize.saneFloat" title="Permalink to this definition">¶</a></dt>
@@ -172,20 +174,26 @@ The input value of color can be either of the following:</p>
 <li>None: indicates that the default color will be used,</li>
 <li>a single color value in a format accepted by colors.GLcolor,</li>
 <li>a tuple or list of such colors,</li>
-<li>an (3,) shaped array of RGB values, ranging from 0.0 to 1.0,</li>
+<li>a (3,) shaped array of RGB values, ranging from 0.0 to 1.0,</li>
 <li>an (n,3) shaped array of RGB values,</li>
+<li>a (4,) shaped array of RGBA values, ranging from 0.0 to 1.0,</li>
+<li>an (n,4) shaped array of RGBA values,</li>
 <li>an (n,) shaped array of integer color indices.</li>
 </ul>
 <p>The return value is one of the following:
 - None, indicating no color (current color will be used),
-- a float array with shape (3,), indicating a single color,
-- a float array with shape (n,3), holding a collection of colors,
+- a float array with shape (3/4,), indicating a single color,
+- a float array with shape (n,3/4), holding a collection of colors,
 - an integer array with shape (n,), holding color index values.</p>
 <p>!! Note that a single color can not be specified as integer RGB values.
 A single list of integers will be interpreted as a color index !
 Turning the single color into a list with one item will work though.
 [[ 0, 0, 255 ]] will be the same as [ &#8216;blue&#8217; ], while
 [ 0,0,255 ] would be a color index with 3 values.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">saneColor</span><span class="p">(</span><span class="s1">&#39;red&#39;</span><span class="p">))</span>
+<span class="go">[ 1.  0.  0.]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -241,12 +249,12 @@ unless color is an integer array, meaning a color index.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.scene.html" title="77. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes."
+          <a href="opengl.scene.html" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes."
              >next</a> |</li>
         <li class="right" >
-          <a href="opengl.renderer.html" title="75. opengl.renderer — opengl/renderer.py"
+          <a href="opengl.renderer.html" title="74. opengl.renderer — opengl/renderer.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -254,9 +262,9 @@ unless color is an integer array, meaning a color index.</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

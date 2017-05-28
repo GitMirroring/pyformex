@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>12. utils — A collection of miscellaneous utility functions. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>12. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="13. varray — Working with variable width tables." href="varray.html" />
     <link rel="prev" title="11. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -190,23 +192,6 @@ things to the file, and close it. The file can be read back similarly:</p>
 </pre></div>
 </div>
 <dl class="method">
-<dt id="utils.File.close">
-<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.close" title="Permalink to this definition">¶</a></dt>
-<dd><p>Close the File.</p>
-<p>This can be used to close the File if it was not opened using a
-<cite>with</cite> statement. It performs the following:</p>
-<ul class="simple">
-<li>The underlying file object is closed.</li>
-<li>If the file was opened in write or append mode and compression is
-requested, the file is compressed.</li>
-<li>If a temporary file was in use and delete_temp is True,
-the temporary file is deleted.</li>
-</ul>
-<p>See the documentation for the <a class="reference internal" href="#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">File</span></code></a> class for an example of
-its use.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="utils.File.open">
 <code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.open" title="Permalink to this definition">¶</a></dt>
 <dd><p>Open the File in the requested mode.</p>
@@ -218,6 +203,23 @@ to read from or write to the File. It performs the following:</p>
 <li>For reading a compressed file, decompress the file to a temporary
 file and open the temporary file for reading.</li>
 <li>For writing a compressed file, open a tem[porary file for writing.</li>
+</ul>
+<p>See the documentation for the <a class="reference internal" href="#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">File</span></code></a> class for an example of
+its use.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.File.close">
+<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.close" title="Permalink to this definition">¶</a></dt>
+<dd><p>Close the File.</p>
+<p>This can be used to close the File if it was not opened using a
+<cite>with</cite> statement. It performs the following:</p>
+<ul class="simple">
+<li>The underlying file object is closed.</li>
+<li>If the file was opened in write or append mode and compression is
+requested, the file is compressed.</li>
+<li>If a temporary file was in use and delete_temp is True,
+the temporary file is deleted.</li>
 </ul>
 <p>See the documentation for the <a class="reference internal" href="#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">File</span></code></a> class for an example of
 its use.</p>
@@ -264,13 +266,15 @@ names.</p>
 </pre></div>
 </div>
 <dl class="method">
-<dt id="utils.NameSequence.files">
-<code class="descname">files</code><span class="sig-paren">(</span><em>sort=&lt;function hsorted&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.files" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a (sorted) list of files matching the name pattern.</p>
-<p>A function may be specified to sort/filter the list of file names.
-The function should take a list of filenames as input. The output
-of the function is returned. The default sort function will sort
-the filenames in a human order.</p>
+<dt id="utils.NameSequence.next">
+<code class="descname">next</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.next" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the next name in the sequence</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.NameSequence.peek">
+<code class="descname">peek</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.peek" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the next name in the sequence without incrementing.</p>
 </dd></dl>
 
 <dl class="method">
@@ -283,15 +287,13 @@ UNIX-like shell command to select all the generated file names.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="utils.NameSequence.next">
-<code class="descname">next</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.next" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the next name in the sequence</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="utils.NameSequence.peek">
-<code class="descname">peek</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.peek" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the next name in the sequence without incrementing.</p>
+<dt id="utils.NameSequence.files">
+<code class="descname">files</code><span class="sig-paren">(</span><em>sort=&lt;function hsorted&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.files" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a (sorted) list of files matching the name pattern.</p>
+<p>A function may be specified to sort/filter the list of file names.
+The function should take a list of filenames as input. The output
+of the function is returned. The default sort function will sort
+the filenames in a human order.</p>
 </dd></dl>
 
 </dd></dl>
@@ -317,27 +319,27 @@ UNIX-like shell command to select all the generated file names.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="utils.DictDiff.changed">
-<code class="descname">changed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.changed" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the keys for which the value has changed</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="utils.DictDiff.equal">
-<code class="descname">equal</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.equal" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return True if both dicts are equivalent</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="utils.DictDiff.removed">
 <code class="descname">removed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.removed" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys in past_dict but not in current_dict</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="utils.DictDiff.changed">
+<code class="descname">changed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.changed" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the keys for which the value has changed</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="utils.DictDiff.unchanged">
 <code class="descname">unchanged</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.unchanged" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys with same value in both dicts</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.DictDiff.equal">
+<code class="descname">equal</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.equal" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if both dicts are equivalent</p>
 </dd></dl>
 
 </dd></dl>
@@ -347,7 +349,7 @@ UNIX-like shell command to select all the generated file names.</p>
 <h2>12.2. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="utils.warning">
-<code class="descclassname">utils.</code><code class="descname">warning</code><span class="sig-paren">(</span><em>message</em>, <em>level=&lt;type 'exceptions.UserWarning'&gt;</em>, <em>stacklevel=3</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.warning" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">warning</code><span class="sig-paren">(</span><em>message</em>, <em>level=&lt;class 'UserWarning'&gt;</em>, <em>stacklevel=3</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.warning" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to add a warning to a function.</p>
 <p>Adding this decorator to a function will warn the user with the
 supplied message when the decorated function gets executed for
@@ -577,6 +579,7 @@ his filters himself.</li>
 <span class="go">all = &#39;All files (*)&#39;</span>
 <span class="go">ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
 <span class="go">gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
+<span class="go">dcm = &#39;DICOM images (*.dcm)&#39;</span>
 <span class="go">dxf = &#39;AutoCAD .dxf files (*.dxf)&#39;</span>
 <span class="go">dxfall = &#39;AutoCAD .dxf or converted(*.dxf *.dxftext)&#39;</span>
 <span class="go">dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
@@ -1092,6 +1095,21 @@ call this function when pyFormex is starting up.</p>
 <code class="descclassname">utils.</code><code class="descname">strNorm</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.strNorm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Normalize a string.</p>
 <p>Text normalization removes all &#8216;&amp;&#8217; characters and converts it to lower case.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">strNorm</span><span class="p">(</span><span class="s2">&quot;&amp;MenuItem&quot;</span><span class="p">)</span>
+<span class="go">&#39;menuitem&#39;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.slugify">
+<code class="descclassname">utils.</code><code class="descname">slugify</code><span class="sig-paren">(</span><em>text</em>, <em>delim='-'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.slugify" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a string into a URL-ready readable ascii text.</p>
+<p>Example:
+&gt;&gt;&gt; slugify(&#8220;<a class="reference external" href="http://example.com/blog/[Some">http://example.com/blog/[Some</a>] _ Article&#8217;s Title&#8211;&#8221;)
+&#8216;http-example-com-blog-some-article-s-title&#8217;
+&gt;&gt;&gt; slugify(&#8220;&amp;MenuItem&#8221;)
+&#8216;menuitem&#8217;</p>
 </dd></dl>
 
 <dl class="function">
@@ -1113,6 +1131,11 @@ will be underlined to make it appear as a header.</p>
 <p>Adds a new line of text below the first line of s. The new line
 has the same length as the first, but all characters are equal to
 the specified char.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">underlineHeader</span><span class="p">(</span><span class="s2">&quot;Hello World&quot;</span><span class="p">))</span>
+<span class="go">Hello World</span>
+<span class="go">-----------</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1123,6 +1146,51 @@ the specified char.</p>
 <li><cite>adjust</cite>: &#8216;l&#8217;, &#8216;c&#8217; or &#8216;r&#8217;: makes the text lines be adjusted to the
 left, center or right.</li>
 </ul>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">framedText</span><span class="p">(</span><span class="s2">&quot;Hello World,</span><span class="se">\n</span><span class="s2">This is me calling&quot;</span><span class="p">,</span><span class="n">adjust</span><span class="o">=</span><span class="s1">&#39;c&#39;</span><span class="p">))</span>
+<span class="go">##########################</span>
+<span class="go">##     Hello World,     ##</span>
+<span class="go">##  This is me calling  ##</span>
+<span class="go">##########################</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.prefixText">
+<code class="descclassname">utils.</code><code class="descname">prefixText</code><span class="sig-paren">(</span><em>text</em>, <em>prefix</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.prefixText" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a prefix to all lines of a text.</p>
+<ul class="simple">
+<li><cite>text</cite>: multiline string</li>
+<li><cite>prefix</cite>: string: prefix to insert at the start of all lines of text.</li>
+</ul>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">prefixText</span><span class="p">(</span><span class="s2">&quot;line1</span><span class="se">\n</span><span class="s2">line2&quot;</span><span class="p">,</span><span class="s2">&quot;** &quot;</span><span class="p">))</span>
+<span class="go">** line1</span>
+<span class="go">** line2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.versaText">
+<code class="descclassname">utils.</code><code class="descname">versaText</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.versaText" title="Permalink to this definition">¶</a></dt>
+<dd><p>Versatile text creator</p>
+<p>This functions converts any input into a (multiline) string.
+Currently, different inputs are treated as follows:</p>
+<ul class="simple">
+<li>string: return as is,</li>
+<li>function: use the output of the function as input,</li>
+<li>anything else: use str() or repr() on the object.</li>
+</ul>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">versaText</span><span class="p">(</span><span class="s2">&quot;Me&quot;</span><span class="p">)</span>
+<span class="go">&#39;Me&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">versaText</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">&#39;1&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">versaText</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;Me&quot;</span><span class="p">))</span>
+<span class="go">&#39;2&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">versaText</span><span class="p">({</span><span class="mi">1</span><span class="p">:</span><span class="s2">&quot;Me&quot;</span><span class="p">})</span>
+<span class="go">&quot;{1: &#39;Me&#39;}&quot;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1219,14 +1287,14 @@ microlevel execution time.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.is_pyFormex">
-<code class="descclassname">utils.</code><code class="descname">is_pyFormex</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_pyFormex" title="Permalink to this definition">¶</a></dt>
+<dt id="utils.is_script">
+<code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.is_script">
-<code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
+<dt id="utils.is_pyFormex">
+<code class="descclassname">utils.</code><code class="descname">is_pyFormex</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_pyFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
 </dd></dl>
 
@@ -1419,21 +1487,6 @@ printing of some special key values.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.formatDict">
-<code class="descclassname">utils.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.formatDict" title="Permalink to this definition">¶</a></dt>
-<dd><p>Format a dict in Python source representation.</p>
-<p>Each (key,value) pair is formatted on a line of the form:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">value</span>
-</pre></div>
-</div>
-<p>If all the keys are strings containing only characters that are
-allowed in Python variable names, the resulting text is a legal
-Python script to define the items in the dict. It can be stored
-on a file and executed.</p>
-<p>This format is the storage format of the Config class.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="utils.stuur">
 <code class="descclassname">utils.</code><code class="descname">stuur</code><span class="sig-paren">(</span><em>x</em>, <em>xval</em>, <em>yval</em>, <em>exp=2.5</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.stuur" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns a (non)linear response on the input x.</p>
@@ -1450,7 +1503,10 @@ is returned.</p>
 <dt id="utils.listAllFonts">
 <code class="descclassname">utils.</code><code class="descname">listAllFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.listAllFonts" title="Permalink to this definition">¶</a></dt>
 <dd><p>List all fonts known to the system.</p>
-<p>Returns a list of path names to all the font files found on the system.</p>
+<p>Returns a sorted list of path names to all the font files
+found on the system.</p>
+<p>This uses fontconfig and will produce a warning if fontconfig is not
+installed.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1469,6 +1525,14 @@ is returned.</p>
 <dt id="utils.defaultMonoFont">
 <code class="descclassname">utils.</code><code class="descname">defaultMonoFont</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.defaultMonoFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a default monospace font for the system.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.currentScript">
+<code class="descclassname">utils.</code><code class="descname">currentScript</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.currentScript" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the text of the script in execution, if any.</p>
+<p>If a script file is currently being executed, returns the text of that
+script, else returns an empty string.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1525,7 +1589,7 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1533,9 +1597,9 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

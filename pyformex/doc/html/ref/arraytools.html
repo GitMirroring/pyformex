@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. arraytools — A collection of numerical array utilities. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>3. arraytools — A collection of numerical array utilities. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="4. script — Basic pyFormex script functions" href="script.html" />
     <link rel="prev" title="2. formex — Formex algebra in Python" href="formex.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -163,10 +165,45 @@ numpy integer or floating type.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="arraytools.stringar">
+<code class="descclassname">arraytools.</code><code class="descname">stringar</code><span class="sig-paren">(</span><em>s</em>, <em>a</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.stringar" title="Permalink to this definition">¶</a></dt>
+<dd><p>Format a string followed by an indented array.</p>
+<p>Formats a string s and an array a for proper alignment in printing.
+Returns a multiline string where the first line consists of the
+string s and the first line of the formatted array, and the next lines
+hold the remainder of the array lines, properly indented to align with
+the first line of the array.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringar</span><span class="p">(</span><span class="s2">&quot;Indented array: &quot;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
+<span class="go">Indented array: [[0 1]</span>
+<span class="go">                 [2 3]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.printar">
+<code class="descclassname">arraytools.</code><code class="descname">printar</code><span class="sig-paren">(</span><em>s</em>, <em>a</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.printar" title="Permalink to this definition">¶</a></dt>
+<dd><p>Print a string followed by an indented array.</p>
+<p>Print a string s and an array a with proper alignment.
+The string and the first row of the array are printed on a
+single line. The next rows of the array are printed below with
+proper indentation to align with the first row of the array.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">printar</span><span class="p">(</span><span class="s2">&quot;Indented array: &quot;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">Indented array: [[0 1]</span>
+<span class="go">                 [2 3]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="arraytools.powers">
 <code class="descclassname">arraytools.</code><code class="descname">powers</code><span class="sig-paren">(</span><em>x</em>, <em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.powers" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute all the powers of x from zero up to n</p>
-<p>Returns a list of arrays with same shape as x</p>
+<p>Returns a list of arrays with same shape as x.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">powers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">[1, 2, 4, 8, 16, 32]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -345,18 +382,15 @@ A and B should be broadcast compatible.</p>
 <code class="descclassname">arraytools.</code><code class="descname">stretch</code><span class="sig-paren">(</span><em>a</em>, <em>range=(0</em>, <em>1)</em>, <em>axis=None</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.stretch" title="Permalink to this definition">¶</a></dt>
 <dd><p>Stretch the values of an array to fill the given range.</p>
 <p>Parameters:</p>
-<ul>
-<li><p class="first"><cite>a</cite>: array_like. Input data.</p>
-</li>
+<ul class="simple">
+<li><cite>a</cite>: array_like. Input data.</li>
 <li><dl class="first docutils">
 <dt><cite>range</cite>: tuple (min,max). The lower and upper bounds of the range.</dt>
-<dd><p class="first last">Default is (0,1).</p>
-</dd>
+<dd>Default is (0,1).</dd>
 </dl>
 </li>
-<li><p class="first"><cite>axis</cite>: if specified, each slice along the specified axis is
-independently stretched to the give range.</p>
-</li>
+<li><cite>axis</cite>: if specified, each slice along the specified axis is
+independently stretched to the give range.</li>
 </ul>
 <p>Returns an array of the same type and size as the input array, but in which
 the values have been linearly stretched to fill the specified range.</p>
@@ -400,6 +434,14 @@ the values have been linearly stretched to fill the specified range.</p>
 <dt id="arraytools.abat">
 <code class="descclassname">arraytools.</code><code class="descname">abat</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.abat" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the matrix product a * b * at</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.atba">
+<code class="descclassname">arraytools.</code><code class="descname">atba</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.atba" title="Permalink to this definition">¶</a></dt>
+<dd><p>Compute the matrix product at * b * a</p>
+<p>This multiplication typically occurs when rotating a symmetric tensor b
+to axes defined by the rotation matrix a.</p>
 </dd></dl>
 
 <dl class="function">
@@ -508,11 +550,34 @@ The result is returned as an array.</p>
 <dt id="arraytools.rotmat">
 <code class="descclassname">arraytools.</code><code class="descname">rotmat</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.rotmat" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a rotation matrix defined by 3 points in space.</p>
-<p>x is an array of 3 points.
-After applying the resulting rotation matrix to the global axes,
-the 0 axis becomes // to the vectors x0-x1,
-the 1 axis lies in the plane x0,x1,x2 and is orthogonal to x0-x1,
-and the 3 axis is orthogonal to the plane x0,x1,x2.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>x</cite>: array-like (3,3): A set of three non-colinear points.</li>
+</ul>
+<p>Returns a rotation matrix (3,3) which transforms the global axes
+to a new (orthonormal) coordinate system with the following properties:</p>
+<ul class="simple">
+<li>the origin is at point x0,</li>
+<li>the 0 axis is along the direction x1-x0</li>
+<li>the 1 axis is in the plane (x0,x1,x2) with x2 lying at the positive side.</li>
+</ul>
+<p>Note that the rows of the rotation matrix represent the unit vectors
+of the resulting coordinate system.</p>
+<p>Note also that the coodinates of some points in the the rotated axes
+are obtained by the reverse transformation, i.e. multiplying the
+points with the transpose of the obtained matrix.</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">,</span><span class="n">c</span> <span class="o">=</span> <span class="n">sind</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="n">cosd</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">R</span> <span class="o">=</span> <span class="n">rotmat</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="n">c</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+<span class="go">[[ 0.87  0.5   0.  ]</span>
+<span class="go"> [-0.5   0.87  0.  ]</span>
+<span class="go"> [ 0.   -0.    1.  ]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">array</span><span class="p">([[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mi">3</span><span class="o">*</span><span class="n">s</span><span class="p">,</span><span class="mi">3</span><span class="o">*</span><span class="n">c</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="n">R</span><span class="p">))</span>
+<span class="go">[[ 1.73  1.    0.  ]</span>
+<span class="go"> [-0.    3.    3.  ]]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -728,6 +793,10 @@ and is the first axis by default.</p>
 <dt id="arraytools.concat">
 <code class="descclassname">arraytools.</code><code class="descname">concat</code><span class="sig-paren">(</span><em>al</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.concat" title="Permalink to this definition">¶</a></dt>
 <dd><p>Smart array concatenation ignoring empty arrays</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">([</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]),</span><span class="n">array</span><span class="p">([]),</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])])</span>
+<span class="go">array([0, 1, 2, 3])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1817,7 +1886,7 @@ that issue and prints the full array nicely aligned.</p>
 
 <dl class="function">
 <dt id="arraytools.fmtData1d">
-<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;type 'str'&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;class 'str'&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format data in lines with maximum npl items.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1886,7 +1955,7 @@ root is returned. Else, an error is raised.</p>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1894,9 +1963,9 @@ root is returned. Else, an error is raised.</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

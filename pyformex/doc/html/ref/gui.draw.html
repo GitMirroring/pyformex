@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. gui.draw — Create 3D graphical representations. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="6. opengl.colors — Playing with colors." href="opengl.colors.html" />
     <link rel="prev" title="4. script — Basic pyFormex script functions" href="script.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -342,6 +344,8 @@ narrow down the selection possibilities. The <cite>filter</cite> argument is pas
 through the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal"><span class="pre">utils.fileDescription()</span></code></a> function to create the
 actual filter set. If multiple filters are included, the user can
 select the appropriate one from the dialog.</li>
+<li><cite>exist</cite>: bool: if True, the filename must exist. The default (False) will
+allow a new file to be created or an existing to be used.</li>
 <li><cite>multi</cite>: bool. If True, allows the user to pick multiple file names
 in a single operation.</li>
 <li><cite>compr</cite>: bool. If True, the specified pattern will be extended with
@@ -983,12 +987,19 @@ or sets of points. If sets, they should be of the same size.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawMarks">
-<code class="descclassname">gui.draw.</code><code class="descname">drawMarks</code><span class="sig-paren">(</span><em>X</em>, <em>M</em>, <em>color='black'</em>, <em>leader=''</em>, <em>ontop=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawMarks" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawMarks</code><span class="sig-paren">(</span><em>X</em>, <em>M</em>, <em>color='black'</em>, <em>prefix=''</em>, <em>ontop=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawMarks" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw a list of marks at points X.</p>
-<p>X is a Coords array.
-M is a list with the same length as X.
-The string representation of the marks are drawn at the corresponding
-3D coordinate.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>X</cite>: Coords.</li>
+<li><cite>M</cite>: list of length X.ncoords(). The string representation of the
+items in the list are drawn at the corresponding 3D coordinate of X.</li>
+<li><cite>prefix</cite>: string. If specified, it is prepended to all drawn strings.</li>
+<li><cite>ontop</cite>: bool. If True, the marks are drawn on top, meaning they will
+all be visible, even those drawn at points hidden by the geometry.
+If False, hidden marks can be hidden by the drawn geometry.</li>
+</ul>
+<p>Other parameters can be passed to the <code class="xref py py-class docutils literal"><span class="pre">actors.TextArray</span></code> class.</p>
 </dd></dl>
 
 <dl class="function">
@@ -999,15 +1010,23 @@ The string representation of the marks are drawn at the corresponding
 
 <dl class="function">
 <dt id="gui.draw.drawNumbers">
-<code class="descclassname">gui.draw.</code><code class="descname">drawNumbers</code><span class="sig-paren">(</span><em>F</em>, <em>numbers=None</em>, <em>color='black'</em>, <em>trl=None</em>, <em>offset=0</em>, <em>leader=''</em>, <em>ontop=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawNumbers" title="Permalink to this definition">¶</a></dt>
-<dd><p>Draw numbers on all elements of F.</p>
-<p>numbers is an array with F.nelems() integer numbers.
-If no numbers are given, the range from 0 to nelems()-1 is used.
-Normally, the numbers are drawn at the centroids of the elements.
-A translation may be given to put the numbers out of the centroids,
-e.g. to put them in front of the objects to make them visible,
-or to allow to view a mark at the centroids.
-If an offset is specified, it is added to the shown numbers.</p>
+<code class="descclassname">gui.draw.</code><code class="descname">drawNumbers</code><span class="sig-paren">(</span><em>G</em>, <em>numbers=None</em>, <em>color='black'</em>, <em>trl=None</em>, <em>offset=0</em>, <em>prefix=''</em>, <em>ontop=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawNumbers" title="Permalink to this definition">¶</a></dt>
+<dd><p>Draw numbers on all elements of a Geometry G.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>G</cite>: Geometry like (Coords, Formex, Mesh)</li>
+<li><cite>numbers</cite>: int array of length F.nelems(). If not specified,
+the range from 0 to F.nelems()-1 is used.</li>
+<li><cite>color</cite>: color to be used in drawing the numbers.</li>
+<li><cite>trl</cite>: If unspecified, the numbers are drawn at the centroids of
+the elements. A translation (x,y,z) may be given to put the numbers
+out of the centroids, e.g. to put them in front of the objects to
+make them visible, or to allow to view a mark at the centroids.</li>
+<li><cite>offset</cite>: int. If specified, this value is added to the numbers. This is
+an easy ways to compare the drawing with systems using base 1 numbering.</li>
+<li><cite>prefix</cite>: string. If specified, it is added before every drawn number.</li>
+</ul>
+<p>Other parameters are passed to the <a class="reference internal" href="#gui.draw.drawMarks" title="gui.draw.drawMarks"><code class="xref py py-func docutils literal"><span class="pre">drawMarks()</span></code></a> function.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1031,7 +1050,7 @@ or to allow to view a mark at the vertices.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawBbox">
-<code class="descclassname">gui.draw.</code><code class="descname">drawBbox</code><span class="sig-paren">(</span><em>F</em>, <em>color='black'</em>, <em>linewidth=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawBbox" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawBbox</code><span class="sig-paren">(</span><em>F</em>, <em>color='black'</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawBbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw the bounding box of the geometric object F.</p>
 <p>F is any object that has a <cite>bbox</cite> method.
 Returns the drawn Annotation.</p>
@@ -1159,7 +1178,7 @@ fills the background.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawField">
-<code class="descclassname">gui.draw.</code><code class="descname">drawField</code><span class="sig-paren">(</span><em>fld</em>, <em>comp=0</em>, <em>scale='RAINBOW'</em>, <em>symmetric_scale=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawField" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawField</code><span class="sig-paren">(</span><em>fld</em>, <em>comp=0</em>, <em>scale='RAINBOW'</em>, <em>symmetric_scale=False</em>, <em>cvalues=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.drawField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw intensity of a scalar field over a Mesh.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1168,6 +1187,14 @@ fills the background.</p>
 that is to be drawn.</li>
 <li><cite>scale</cite>: one of the color palettes defined in <code class="xref py py-mod docutils literal"><span class="pre">colorscale</span></code>.
 If an empty string is specified, the scale is not drawn.</li>
+<li><cite>symmetric_scale</cite>: bool : if <cite>True</cite> the mid value of the color scale will
+be set to the value corresponding to the middle value of the <cite>fld</cite> data range.
+If <cite>False</cite> the mid value of the color scale will be set to 0.0 if the range
+extends over negative and positive values.</li>
+<li><cite>cvalues</cite>: None or list : specify the values between which to span the
+color palette. If <cite>None</cite> the min , max and mid values are taken from
+the field data. If <cite>list</cite> the values can be defined by the user as a list
+of 2 values (min, max) or 3 values (min, mid, max).</li>
 <li><cite>**kargs</cite>: any not-recognized keyword parameters are passed to the
 draw function to draw the Geometry.</li>
 </ul>
@@ -1429,7 +1456,7 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1437,9 +1464,9 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

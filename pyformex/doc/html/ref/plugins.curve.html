@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>38. plugins.curve — Definition of curves in pyFormex. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>38. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="39. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
     <link rel="prev" title="37. plugins.ccxinp —" href="plugins.ccxinp.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="plugins.ccxinp.html" title="37. plugins.ccxinp —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -586,7 +588,7 @@ for details.</li>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -603,7 +605,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -638,7 +640,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -876,7 +878,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1040,11 +1042,25 @@ for symmetry with other Curve classes. If specified, it will override
 the <cite>coords</cite> argument.</p>
 <dl class="method">
 <dt id="plugins.curve.PolyLine.close">
-<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.close" title="Permalink to this definition">¶</a></dt>
+<code class="descname">close</code><span class="sig-paren">(</span><em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close a PolyLine.</p>
-<p>If the PolyLine is already closed, it is returned unchanged.
-Else it is closed by adding a segment from the last to the first
-point (even if these are coincident).</p>
+<p>If the PolyLine is already closed, this does nothing.
+Else it is closed by one of two methods, depending on the distance
+between the start and end points of the PolyLine:</p>
+<ul class="simple">
+<li>if the distance is smaller than atol, the last point is removed and
+the last segment now connects the penultimate point with the first
+one, leaving the number of segments unchanged and the number of points
+decreased by one;</li>
+<li>if the distance is not smaller than atol, a new segment is added
+connecting the last point with the first, resulting in a curve with
+one more segment and the number of points unchanged.
+Since the default value for atol is 0.0, this is the default
+behavior for all PolyLines.</li>
+</ul>
+<p>Returns True if the PolyLine was closed without adding a segment.</p>
+<p>The return value can be used to reopen the PolyLine while keeping all
+segments (see <a class="reference internal" href="#plugins.curve.PolyLine.open" title="plugins.curve.PolyLine.open"><code class="xref py py-meth docutils literal"><span class="pre">open()</span></code></a>).</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
 <p class="last">This method changes the PolyLine inplace.</p>
@@ -1053,16 +1069,26 @@ point (even if these are coincident).</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.open">
-<code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.open" title="Permalink to this definition">¶</a></dt>
+<code class="descname">open</code><span class="sig-paren">(</span><em>keep_last=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.open" title="Permalink to this definition">¶</a></dt>
 <dd><p>Open a closed PolyLine.</p>
-<p>If the PolyLine is closed, it is opened by removing the last segment.
-Else, it is returned unchanged.</p>
+<p>If the PolyLine is not closed, this does nothing.</p>
+<p>Else, the PolyLine is opened in one of two ways:</p>
+<ul class="simple">
+<li>if keep_last is True, the PolyLine is opened by adding a last
+point equal to the first, and keeping the number of segments
+unchanged;</li>
+<li>if False, the PolyLine is opened by removing the last segment,
+keeping the number of points unchanged. This is the default
+behavior.</li>
+</ul>
+<p>There is no return value.</p>
+<p>If a closed PolyLine is opened with keep_last=True, the first and
+last point will coincide. In order to close it again, a positive
+atol value needs to be used in <a class="reference internal" href="#plugins.curve.PolyLine.close" title="plugins.curve.PolyLine.close"><code class="xref py py-meth docutils literal"><span class="pre">close()</span></code></a>.</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
 <p class="last">This method changes the PolyLine inplace.</p>
 </div>
-<p>Use <a class="reference internal" href="#plugins.curve.PolyLine.split" title="plugins.curve.PolyLine.split"><code class="xref py py-meth docutils literal"><span class="pre">split()</span></code></a> if you want to open the PolyLine without losing
-a segment.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1147,6 +1173,18 @@ segment starting from the last.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="plugins.curve.PolyLine.cumLengths">
+<code class="descname">cumLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cumLengths" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the cumulative length of the curve for all vertices.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.curve.PolyLine.relLengths">
+<code class="descname">relLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.relLengths" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the relative length of the curve for all vertices.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="plugins.curve.PolyLine.atLength">
 <code class="descname">atLength</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.atLength" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the parameter values at given relative curve length.</p>
@@ -1174,7 +1212,7 @@ at the specified relative lengths.</p>
 <dl class="method">
 <dt id="plugins.curve.PolyLine.cutWithPlane">
 <code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cutWithPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the parts of the polyline at one or both sides of a plane.</p>
+<dd><p>Return the parts of the PolyLine at one or both sides of a plane.</p>
 <p>If side is &#8216;+&#8217; or &#8216;-&#8216;, return a list of PolyLines with the parts at
 the positive or negative side of the plane.</p>
 <p>For any other value, returns a tuple of two lists of PolyLines,
@@ -1474,7 +1512,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -1491,7 +1529,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -1526,7 +1564,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1865,7 +1903,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -2355,7 +2393,7 @@ segment starting from the last.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Line.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -2372,7 +2410,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Line.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -2381,11 +2419,25 @@ For a Mesh, this is equivalent with select(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Line.close">
-<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.close" title="Permalink to this definition">¶</a></dt>
+<code class="descname">close</code><span class="sig-paren">(</span><em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close a PolyLine.</p>
-<p>If the PolyLine is already closed, it is returned unchanged.
-Else it is closed by adding a segment from the last to the first
-point (even if these are coincident).</p>
+<p>If the PolyLine is already closed, this does nothing.
+Else it is closed by one of two methods, depending on the distance
+between the start and end points of the PolyLine:</p>
+<ul class="simple">
+<li>if the distance is smaller than atol, the last point is removed and
+the last segment now connects the penultimate point with the first
+one, leaving the number of segments unchanged and the number of points
+decreased by one;</li>
+<li>if the distance is not smaller than atol, a new segment is added
+connecting the last point with the first, resulting in a curve with
+one more segment and the number of points unchanged.
+Since the default value for atol is 0.0, this is the default
+behavior for all PolyLines.</li>
+</ul>
+<p>Returns True if the PolyLine was closed without adding a segment.</p>
+<p>The return value can be used to reopen the PolyLine while keeping all
+segments (see <a class="reference internal" href="#plugins.curve.Line.open" title="plugins.curve.Line.open"><code class="xref py py-meth docutils literal"><span class="pre">open()</span></code></a>).</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
 <p class="last">This method changes the PolyLine inplace.</p>
@@ -2435,7 +2487,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Line.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -2480,9 +2532,15 @@ The returned object inherits the matching properties.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="plugins.curve.Line.cumLengths">
+<code class="descname">cumLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.cumLengths" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the cumulative length of the curve for all vertices.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="plugins.curve.Line.cutWithPlane">
 <code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.cutWithPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the parts of the polyline at one or both sides of a plane.</p>
+<dd><p>Return the parts of the PolyLine at one or both sides of a plane.</p>
 <p>If side is &#8216;+&#8217; or &#8216;-&#8216;, return a list of PolyLines with the parts at
 the positive or negative side of the plane.</p>
 <p>For any other value, returns a tuple of two lists of PolyLines,
@@ -2706,16 +2764,26 @@ numbers and t the local parameter values (between 0 and 1).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Line.open">
-<code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.open" title="Permalink to this definition">¶</a></dt>
+<code class="descname">open</code><span class="sig-paren">(</span><em>keep_last=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.open" title="Permalink to this definition">¶</a></dt>
 <dd><p>Open a closed PolyLine.</p>
-<p>If the PolyLine is closed, it is opened by removing the last segment.
-Else, it is returned unchanged.</p>
+<p>If the PolyLine is not closed, this does nothing.</p>
+<p>Else, the PolyLine is opened in one of two ways:</p>
+<ul class="simple">
+<li>if keep_last is True, the PolyLine is opened by adding a last
+point equal to the first, and keeping the number of segments
+unchanged;</li>
+<li>if False, the PolyLine is opened by removing the last segment,
+keeping the number of points unchanged. This is the default
+behavior.</li>
+</ul>
+<p>There is no return value.</p>
+<p>If a closed PolyLine is opened with keep_last=True, the first and
+last point will coincide. In order to close it again, a positive
+atol value needs to be used in <a class="reference internal" href="#plugins.curve.Line.close" title="plugins.curve.Line.close"><code class="xref py py-meth docutils literal"><span class="pre">close()</span></code></a>.</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
 <p class="last">This method changes the PolyLine inplace.</p>
 </div>
-<p>Use <a class="reference internal" href="#plugins.curve.Line.split" title="plugins.curve.Line.split"><code class="xref py py-meth docutils literal"><span class="pre">split()</span></code></a> if you want to open the PolyLine without losing
-a segment.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2807,6 +2875,12 @@ input PolyLine.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="plugins.curve.Line.relLengths">
+<code class="descname">relLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.relLengths" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the relative length of the curve for all vertices.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="plugins.curve.Line.replace">
 <code class="descname">replace</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.replace" title="Permalink to this definition">¶</a></dt>
 <dd><p>Apply &#8216;replace&#8217; transformation to the Geometry object.</p>
@@ -2866,7 +2940,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Line.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -3590,7 +3664,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -3607,7 +3681,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -3642,7 +3716,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -3989,7 +4063,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -4468,7 +4542,7 @@ required to compute curve lengths.</li>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -4485,7 +4559,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -4520,7 +4594,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -4860,7 +4934,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -5342,7 +5416,7 @@ at the specified relative lengths.</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -5359,7 +5433,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -5394,7 +5468,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -5821,7 +5895,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -6323,7 +6397,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline2.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -6340,7 +6414,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline2.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -6375,7 +6449,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline2.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -6722,7 +6796,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline2.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -7185,7 +7259,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.NaturalSpline.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -7202,7 +7276,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.NaturalSpline.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -7237,7 +7311,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.NaturalSpline.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -7584,7 +7658,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.NaturalSpline.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -8047,7 +8121,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc3.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -8064,7 +8138,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc3.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -8099,7 +8173,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc3.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -8446,7 +8520,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc3.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -8880,7 +8954,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -8897,7 +8971,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -8932,7 +9006,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -9279,7 +9353,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Arc.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -9749,7 +9823,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Spiral.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -9766,7 +9840,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Spiral.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -9801,7 +9875,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Spiral.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -10148,7 +10222,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Spiral.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -10530,7 +10604,7 @@ computed values.</p>
         <li class="right" >
           <a href="plugins.ccxinp.html" title="37. plugins.ccxinp —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -10538,9 +10612,9 @@ computed values.</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

@@ -1,5 +1,5 @@
 .. $Id$
-  
+
 ..
   This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,21 +8,21 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2015 (C) Benedict Verhegghe (benedict.verhegghe@feops.com)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: links.inc
 
@@ -32,12 +32,13 @@
 Configuring pyFormex
 ********************
 
-Many aspects of pyFormex can be configured to better suit the user's needs and likings.
-These can range from merely cosmetic changes to important extensions of the
-functionality. As is written in a scripting language and distributed as source,
-the user can change every single aspect of the program. And the GNU-GPL license
-under which the program is distributed guarantees that you have access to the
-source and are allowed to change it.
+Many aspects of pyFormex can be configured to better suit the user's
+needs and likings.  These can range from merely cosmetic changes to
+important extensions of the functionality. As is written in a
+scripting language and distributed as source, the user can change
+every single aspect of the program. And the GNU-GPL license under
+which the program is distributed guarantees that you have access to
+the source and are allowed to change it.
 
 Most users however will only want to change minor aspects of the program, and
 would rather not have to delve into the source to do just that. Therefore we
@@ -202,4 +203,3 @@ Section ``[gui]``
   extensions from a different place, the autorun script can be used.
 
 .. End
-

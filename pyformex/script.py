@@ -536,10 +536,10 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
     Parameters:
 
     - `appname`: name of the module in Python dot notation. The module should
-    live in a path included the the a file holding a pyFormex script.
+      live in a path included the the a file holding a pyFormex script.
 
     - `argv`: list of arguments. This variable can be changed by the app
-    and the resulting argv will be returned to the caller.
+      and the resulting argv will be returned to the caller.
 
     Returns the exit value of the run function. A zero value is supposed
     to mean a normal exit.

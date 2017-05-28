@@ -30,6 +30,7 @@ This code was based on ideas found on the PyQwt mailing list.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
@@ -37,7 +38,6 @@ from pyformex.gui import QtGui
 QImage = QtGui.QImage
 QColor = QtGui.QColor
 
-import numpy as np
 from pyformex import utils
 
 
@@ -367,7 +367,7 @@ _dicom_slope = 1
 #     readDicom = loadImage_dicom
 
 
-if utils.checkModule('gdcm'):
+if utils.checkModule('gdcm') or pf.sphinx:
 
 
     def loadImage_gdcm(filename):

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>pyFormex reference manual &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>pyFormex reference manual &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    './',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="_static/jquery.js"></script>
     <script type="text/javascript" src="_static/underscore.js"></script>
     <script type="text/javascript" src="_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="index.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="index.html" />
     <link rel="next" title="1. coords — A structured collection of 3D coordinates." href="ref/coords.html" />
     <link rel="prev" title="pyFormex example scripts" href="examples.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
@@ -59,8 +61,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -79,7 +81,7 @@
         <li class="right" >
           <a href="examples.html" title="pyFormex example scripts"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
@@ -132,7 +134,7 @@
 <span id="cha-reference"></span><h1>pyFormex reference manual<a class="headerlink" href="#pyformex-reference-manual" title="Permalink to this headline">¶</a></h1>
 <div class="topic">
 <p class="topic-title first">Abstract</p>
-<p>This is the reference manual for pyFormex 1.0.3-a2.
+<p>This is the reference manual for pyFormex 1.0.4-a3.
 It describes most of the classes and functions
 defined in the pyFormex modules. It was built automatically from
 the pyFormex sources and is therefore the ultimate reference
@@ -236,7 +238,7 @@ path, these modules are in no way different from other pyFormex modules.</p>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.dxf.html">40. <code class="docutils literal"><span class="pre">plugins.dxf</span></code> &#8212; Read/write geometry in DXF format.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.export.html">41. <code class="docutils literal"><span class="pre">plugins.export</span></code> &#8212; Classes and functions for exporting geometry in various formats.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe.html">42. <code class="docutils literal"><span class="pre">plugins.fe</span></code> &#8212; Finite Element Models in pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_abq.html">43. <code class="docutils literal"><span class="pre">plugins.fe_abq</span></code> &#8212;</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_abq.html">43. <code class="docutils literal"><span class="pre">plugins.fe_abq</span></code> &#8212; Export finite element models in Abaqus™ input file format.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_post.html">44. <code class="docutils literal"><span class="pre">plugins.fe_post</span></code> &#8212; A class for holding results from Finite Element simulations.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.flavia.html">45. <code class="docutils literal"><span class="pre">plugins.flavia</span></code> &#8212;</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.imagearray.html">46. <code class="docutils literal"><span class="pre">plugins.imagearray</span></code> &#8212; Convert bitmap images into numpy arrays.</a></li>
@@ -261,7 +263,6 @@ path, these modules are in no way different from other pyFormex modules.</p>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.units.html">65. <code class="docutils literal"><span class="pre">plugins.units</span></code> &#8212; A Python wrapper for unit conversion of physical quantities.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.web.html">66. <code class="docutils literal"><span class="pre">plugins.web</span></code> &#8212; Tools to access files from the web</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/plugins.webgl.html">67. <code class="docutils literal"><span class="pre">plugins.webgl</span></code> &#8212; View and manipulate 3D models in your browser.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.calpy_itf.html">68. <code class="docutils literal"><span class="pre">plugins.calpy_itf</span></code> &#8212; Calpy interface for pyFormex.</a></li>
 </ul>
 </div>
 </div>
@@ -270,18 +271,18 @@ path, these modules are in no way different from other pyFormex modules.</p>
 <p>These modules are responsible for rendering the 3D models and depend on OpenGL. Currently, pyFormex contains two rendering engines. The new engine&#8217;s modules are located under pyformex/opengl.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.camera.html">69. <code class="docutils literal"><span class="pre">opengl.camera</span></code> &#8212; OpenGL camera handling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.canvas.html">70. <code class="docutils literal"><span class="pre">opengl.canvas</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.decors.html">71. <code class="docutils literal"><span class="pre">opengl.decors</span></code> &#8212; Decorations for the OpenGL canvas.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.drawable.html">72. <code class="docutils literal"><span class="pre">opengl.drawable</span></code> &#8212; OpenGL rendering objects for the new OpenGL2 engine.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.matrix.html">73. <code class="docutils literal"><span class="pre">opengl.matrix</span></code> &#8212; opengl/matrix.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.objectdialog.html">74. <code class="docutils literal"><span class="pre">opengl.objectdialog</span></code> &#8212; Interactive modification of the rendered scene</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.renderer.html">75. <code class="docutils literal"><span class="pre">opengl.renderer</span></code> &#8212; opengl/renderer.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.sanitize.html">76. <code class="docutils literal"><span class="pre">opengl.sanitize</span></code> &#8212; Sanitize data before rendering.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.scene.html">77. <code class="docutils literal"><span class="pre">opengl.scene</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.shader.html">78. <code class="docutils literal"><span class="pre">opengl.shader</span></code> &#8212; OpenGL shader programs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.textext.html">79. <code class="docutils literal"><span class="pre">opengl.textext</span></code> &#8212; Text rendering on the OpenGL canvas.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.texture.html">80. <code class="docutils literal"><span class="pre">opengl.texture</span></code> &#8212; Texture rendering.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.camera.html">68. <code class="docutils literal"><span class="pre">opengl.camera</span></code> &#8212; OpenGL camera handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.canvas.html">69. <code class="docutils literal"><span class="pre">opengl.canvas</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.decors.html">70. <code class="docutils literal"><span class="pre">opengl.decors</span></code> &#8212; Decorations for the OpenGL canvas.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.drawable.html">71. <code class="docutils literal"><span class="pre">opengl.drawable</span></code> &#8212; OpenGL rendering objects for the new OpenGL2 engine.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.matrix.html">72. <code class="docutils literal"><span class="pre">opengl.matrix</span></code> &#8212; opengl/matrix.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.objectdialog.html">73. <code class="docutils literal"><span class="pre">opengl.objectdialog</span></code> &#8212; Interactive modification of the rendered scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.renderer.html">74. <code class="docutils literal"><span class="pre">opengl.renderer</span></code> &#8212; opengl/renderer.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.sanitize.html">75. <code class="docutils literal"><span class="pre">opengl.sanitize</span></code> &#8212; Sanitize data before rendering.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.scene.html">76. <code class="docutils literal"><span class="pre">opengl.scene</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.shader.html">77. <code class="docutils literal"><span class="pre">opengl.shader</span></code> &#8212; OpenGL shader programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.textext.html">78. <code class="docutils literal"><span class="pre">opengl.textext</span></code> &#8212; Text rendering on the OpenGL canvas.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.texture.html">79. <code class="docutils literal"><span class="pre">opengl.texture</span></code> &#8212; Texture rendering.</a></li>
 </ul>
 </div>
 </div>
@@ -314,15 +315,15 @@ were used in the implementation of other modules, but can also be useful
 elsewhere.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/olist.html">81. <code class="docutils literal"><span class="pre">olist</span></code> &#8212; Some convenient shortcuts for common list operations.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/mydict.html">82. <code class="docutils literal"><span class="pre">mydict</span></code> &#8212;</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/odict.html">83. <code class="docutils literal"><span class="pre">odict</span></code> &#8212; Specialized dictionary types.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/attributes.html">84. <code class="docutils literal"><span class="pre">attributes</span></code> &#8212; Attributes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/collection.html">85. <code class="docutils literal"><span class="pre">collection</span></code> &#8212; Tools for handling collections of elements belonging to multiple parts.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/config.html">86. <code class="docutils literal"><span class="pre">config</span></code> &#8212; A general yet simple configuration class.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/flatkeydb.html">87. <code class="docutils literal"><span class="pre">flatkeydb</span></code> &#8212; Flat Text File Database.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/sendmail.html">88. <code class="docutils literal"><span class="pre">sendmail</span></code> &#8212; sendmail.py: a simple program to send an email message</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/timer.html">89. <code class="docutils literal"><span class="pre">timer</span></code> &#8212; A timer class.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/olist.html">80. <code class="docutils literal"><span class="pre">olist</span></code> &#8212; Some convenient shortcuts for common list operations.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/mydict.html">81. <code class="docutils literal"><span class="pre">mydict</span></code> &#8212;</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/odict.html">82. <code class="docutils literal"><span class="pre">odict</span></code> &#8212; Specialized dictionary types.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/attributes.html">83. <code class="docutils literal"><span class="pre">attributes</span></code> &#8212; Attributes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/collection.html">84. <code class="docutils literal"><span class="pre">collection</span></code> &#8212; Tools for handling collections of elements belonging to multiple parts.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/config.html">85. <code class="docutils literal"><span class="pre">config</span></code> &#8212; A general yet simple configuration class.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/flatkeydb.html">86. <code class="docutils literal"><span class="pre">flatkeydb</span></code> &#8212; Flat Text File Database.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/sendmail.html">87. <code class="docutils literal"><span class="pre">sendmail</span></code> &#8212; sendmail.py: a simple program to send an email message</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/timer.html">88. <code class="docutils literal"><span class="pre">timer</span></code> &#8212; A timer class.</a></li>
 </ul>
 </div>
 </div>
@@ -349,16 +350,16 @@ elsewhere.</p>
         <li class="right" >
           <a href="examples.html" title="pyFormex example scripts"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

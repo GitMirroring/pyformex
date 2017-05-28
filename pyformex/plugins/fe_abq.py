@@ -226,6 +226,7 @@ class Command(object):
     """A class to format a keyword block in an INP file.
 
     Parameters (all are optional, except for `cmd`):
+
     - `cmd`: string, starting with an Abaqus keyword. The `cmd` string may
       include already formatted options. It will be converted to upper case
       and put as is after the initial '*' character.
@@ -470,6 +471,7 @@ def fmtMaterial(mat):
     - localdir (opt): int: number of local directions.
 
     'USER':
+
     - depvar (opt): list. The first item in the list is the number of solution
       dependent variables. Further items are optional and are to specify
       output names for (some of) solution dependent state variables. Each
@@ -802,7 +804,7 @@ def fmtSolidSection(section ,setname):
 
     See also `class:Command` for accepted parameters.
 
-    Instructions for use:
+    Instructions for use::
 
       mat1 = {'name':'mat1' , 'density':  1e-09 , 'elasticity': 'linear' , 'constants': [1000., 0.3]}
       P = PropertyDB()
@@ -812,7 +814,7 @@ def fmtSolidSection(section ,setname):
       sec_control_extra = '*SECTION CONTROLS , NAME=%s , HOURGLASS=ENHANCED\n1.,1.,1.'%control_name
 
       section1 = ElemSection(sectiontype='SOLID' , name='section1' , material=mat1 , \
-        options=sec_control_opt , extra=sec_control_extra)
+      options=sec_control_opt , extra=sec_control_extra)
       P.elemProp(set=arange(10),name='elset1',eltype='C3D8R',section=section1)
 
     Examples:
@@ -904,6 +906,7 @@ def fmtBeamSection(section, setname):
     """Format a beam section for the named element set.
 
     Note that there are two Beam section keywords:
+
     - BEAM SECTION
     - BEAM GENERAL SECTION: this is formatted by a separate function,
       currently selected if no material name is specified
@@ -1285,6 +1288,7 @@ def fmtSurface(prop):
     Recognized keys:
 
     - set: string, list of strings or list of integers.
+
         - string : name of an existing set.
         - list of integers: list of elements/nodes of the surface.
         - list of strings: list of existing set names.
@@ -1300,7 +1304,7 @@ def fmtSurface(prop):
 
     - options (opt): string that is added as is to the command line.
 
-    Example:
+    Example::
 
       # This allow specifying a surface from an existing set of surface elements
       P.Prop(set='quad_set'  ,name='quad_surface',surftype='element',label='SPOS')
@@ -1719,6 +1723,7 @@ def fmtBoundary(prop):
     Recognized keys:
 
     - bound : either of:
+
       - a string, representing a standard set of boundary conditions
       - a list of 6 integer values (0 or 1) corresponding with the 6
         degrees of freedom UX,UY,UZ,RX,RY,RZ. The dofs corresponding

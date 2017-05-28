@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>19. inertia — Compute inertia related quantities of geometrical models. &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>19. inertia — Compute inertia related quantities of geometrical models. &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="../index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="20. fileread — Read geometry from file in a whole number of formats." href="fileread.html" />
     <link rel="prev" title="18. geomtools — Basic geometrical operations." href="geomtools.html" />
@@ -60,8 +62,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -80,7 +82,7 @@
         <li class="right" >
           <a href="geomtools.html" title="18. geomtools — Basic geometrical operations."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -143,8 +145,8 @@ of collections of simple geometric data: points, lines, triangles, tetrahedrons.
 <dl class="class">
 <dt id="inertia.Tensor">
 <em class="property">class </em><code class="descclassname">inertia.</code><code class="descname">Tensor</code><a class="headerlink" href="#inertia.Tensor" title="Permalink to this definition">¶</a></dt>
-<dd><p>A second order symmetric(!) shaped tensor in 3D vector space.</p>
-<p>This is a new class under design. Only use for developemnt!</p>
+<dd><p>A second order symmetric(!) tensor in 3D vector space.</p>
+<p>This is a new class under design. Only use for development!</p>
 <p>The Tensor class provides conversion between full matrix (3,3) shape
 and contracted vector (6,) shape.
 It can e.g. be used to store an inertia tensor or a stress or strain
@@ -210,23 +212,22 @@ unsorted.</li>
 are guaranteed to form a right-handed coordinate system.
 Otherwise, lef-handed systems may result)</li>
 </ul>
-<p>Returns a tuple (prin,axes) where</p>
+<p>Returns a tuple (prin,csys) where</p>
 <ul class="simple">
 <li><cite>prin</cite>: is a (3,) array with the principal values,</li>
-<li><cite>axes</cite>: is a (3,3) array with the rotation matrix that
-rotates the global axes to the principal axes. This also
-means that the columns of axes are the unit vectors along
-the principal directions.</li>
+<li><cite>csys</cite>: is a CoordSys with the principal coordinate system. The
+attribute csys.axes provides the unit vectors of the axes, and
+csys.ctr gives the origin.</li>
 </ul>
 <p>Example:</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">19.</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.3</span><span class="p">,</span> <span class="mf">11.8</span><span class="p">,</span> <span class="mf">6.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.7</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">principal</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="go">[ 11.62  -9.   -25.32]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[-0.03 -0.62 -0.78]</span>
-<span class="go"> [ 0.86  0.38 -0.33]</span>
-<span class="go"> [ 0.5  -0.69  0.53]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">axes</span><span class="p">)</span>
+<span class="go">[[-0.03  0.86  0.5 ]</span>
+<span class="go"> [-0.62  0.38 -0.69]</span>
+<span class="go"> [-0.78 -0.33  0.53]]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -340,23 +341,22 @@ unsorted.</li>
 are guaranteed to form a right-handed coordinate system.
 Otherwise, lef-handed systems may result)</li>
 </ul>
-<p>Returns a tuple (prin,axes) where</p>
+<p>Returns a tuple (prin,csys) where</p>
 <ul class="simple">
 <li><cite>prin</cite>: is a (3,) array with the principal values,</li>
-<li><cite>axes</cite>: is a (3,3) array with the rotation matrix that
-rotates the global axes to the principal axes. This also
-means that the columns of axes are the unit vectors along
-the principal directions.</li>
+<li><cite>csys</cite>: is a CoordSys with the principal coordinate system. The
+attribute csys.axes provides the unit vectors of the axes, and
+csys.ctr gives the origin.</li>
 </ul>
 <p>Example:</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">19.</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.3</span><span class="p">,</span> <span class="mf">11.8</span><span class="p">,</span> <span class="mf">6.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.7</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">principal</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="go">[ 11.62  -9.   -25.32]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[-0.03 -0.62 -0.78]</span>
-<span class="go"> [ 0.86  0.38 -0.33]</span>
-<span class="go"> [ 0.5  -0.69  0.53]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">axes</span><span class="p">)</span>
+<span class="go">[[-0.03  0.86  0.5 ]</span>
+<span class="go"> [-0.62  0.38 -0.69]</span>
+<span class="go"> [-0.78 -0.33  0.53]]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -547,7 +547,7 @@ in case you do not need the inertia tensor.</p>
         <li class="right" >
           <a href="geomtools.html" title="18. geomtools — Basic geometrical operations."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -555,9 +555,9 @@ in case you do not need the inertia tensor.</p>
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

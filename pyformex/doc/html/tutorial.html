@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>pyFormex tutorial &mdash; pyFormex 1.0.3-a2 documentation</title>
+    <title>pyFormex tutorial &#8212; pyFormex 1.0.4-a3 documentation</title>
 
     
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    './',
-        VERSION:     '1.0.3-a2',
+        VERSION:     '1.0.4-a3',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -49,7 +49,9 @@
     <script type="text/javascript" src="_static/jquery.js"></script>
     <script type="text/javascript" src="_static/underscore.js"></script>
     <script type="text/javascript" src="_static/doctools.js"></script>
-    <link rel="top" title="pyFormex 1.0.3-a2 documentation" href="index.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="index.html" />
     <link rel="next" title="pyFormex user guide" href="user-guide.html" />
     <link rel="prev" title="Installing pyFormex" href="install.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
@@ -59,8 +61,8 @@
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="http://www.nongnu.org/pyformex/_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="http://www.nongnu.org/pyformex/_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -79,7 +81,7 @@
         <li class="right" >
           <a href="install.html" title="Installing pyFormex"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
@@ -366,7 +368,7 @@ up your favorite editor with a pyFormex script template like the one below.</p>
 <span class="c1"># When executing a script in GUI mode, the global variable __name__ is set</span>
 <span class="c1"># to &#39;draw&#39;, thus the run method defined above will be executed.</span>
 
-<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running as a script&quot;</span><span class="p">)</span>
     <span class="n">run</span><span class="p">()</span>
 
@@ -1023,7 +1025,7 @@ scripts) the text file <code class="docutils literal"><span class="pre">square.t
 </pre></div>
 </div>
 <p>Then create and execute the following script.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">chdir</span><span class="p">(</span><span class="n">__file__</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">chdir</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
 <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="s1">&#39;square.txt&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">,</span><span class="n">nplex</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">draw</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 </pre></div>
@@ -1277,7 +1279,7 @@ The following code was used to create the four images in
 figure <a class="reference internal" href="#fig-props"><span class="std std-ref">A Formex with property numbers drawn as colors. From left to right:
 wireframe, flat, flat (transparent), flatwire (transparent).</span></a> above.</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">gui.image</span>
-<span class="n">chdir</span><span class="p">(</span><span class="n">__file__</span><span class="p">)</span>
+<span class="n">chdir</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
 <span class="n">reset</span><span class="p">()</span>
 <span class="n">bgcolor</span><span class="p">(</span><span class="n">white</span><span class="p">)</span>
 <span class="n">linewidth</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
@@ -1565,16 +1567,16 @@ arrays are the same, within a small tolerance.</p>
         <li class="right" >
           <a href="install.html" title="Installing pyFormex"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.3-a2 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
         &copy; Copyright 2004-2015, Benedict Verhegghe.
     </span>
-      Last updated on Sep 29, 2016.
+      Last updated on May 27, 2017.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.5.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

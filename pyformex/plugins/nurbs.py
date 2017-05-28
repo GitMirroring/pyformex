@@ -1429,14 +1429,7 @@ class NurbsSurface(Geometry4):
 
         Parameters:
 
-        - `ndiv`: number of divisions of the parametric space
-        If no `nseg` is given, the curve is approximated by a PolyLine
-        through equidistant `ndiv+1` point in parameter space. These points
-        may be far from equidistant in Cartesian space.
-
-        If `nseg` is given, a second approximation is computed with `nseg`
-        straight segments of nearly equal length. The lengths are computed
-        based on the first approximation with `ndiv` segments.
+        - `ndiv`: number of divisions of the parametric space.
         """
         from pyformex.mesh import Mesh, quad4_els
         if ndiv is None:

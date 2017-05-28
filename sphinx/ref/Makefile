@@ -49,7 +49,7 @@ OPENGLMODULES= $(addprefix opengl., \
   textext texture \
   )
 PLUGINMODULES= $(addprefix plugins., \
-   calpy_itf cameratools ccxdat ccxinp curve datareader dxf export \
+  cameratools ccxdat ccxinp curve datareader dxf export \
   fe fe_abq fe_post flavia \
   imagearray isopar isosurface lima neu_exp nurbs objects \
   partition plot2d polygon polynomial \

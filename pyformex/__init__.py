@@ -257,6 +257,8 @@ class options:
     debuglevel = 0  # Make sure we can use
     uselib = False # initial default to keep sphinx happy
 
+# Are we importing from Sphinx doc generator?
+sphinx = installtype == 'G' and 'sphinx' in sys.modules
 
 
 print_help = None  # the function to print(the pyformex help text (pyformex -h))
