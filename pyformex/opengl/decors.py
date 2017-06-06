@@ -233,7 +233,7 @@ class ColorLegend(Actor):
             for (y,v) in zip (ypos,vals):
                 #print(y,v,yok)
                 if y >= yok:
-                    t = textext.Text(("%%.%df" % self.dec) % (v*self.scale), (x,y), size=size, gravity=gravity, color='black')
+                    t = textext.Text(("%%.%df" % self.dec) % (v*self.scale), (x,y), size=size, gravity=gravity)
                     self.children.append(t)
                     yok = y + dh
 
