@@ -160,7 +160,7 @@ class ColorLegend(Actor):
     The `ColorScale` example script provides opportunity to experiment with
     different settings.
     """
-    def __init__(self,colorscale,ncolors,x,y,w,h,ngrid=0,linewidth=None,nlabel=-1,size=18,font=None,dec=2,scale=0,lefttext=False,**kargs):
+    def __init__(self,colorscale,ncolors,x,y,w,h,ngrid=0,linewidth=None,nlabel=-1,size=18,font=None,textcolor=None,dec=2,scale=0,lefttext=False,**kargs):
         """Initialize the ColorLegend."""
         from pyformex.gui import colorscale as cs
         self.cl = cs.ColorLegend(colorscale,ncolors)
@@ -207,6 +207,9 @@ class ColorLegend(Actor):
             fh = self.font.height
             pf.debug("FONT HEIGHT %s" % fh,pf.DEBUG.DRAW)
 
+            if textcolor is None:
+                textcolor = pf.canvas.settings['fgcolor']
+
             if self.lefttext:
                 x = F.coords[0,0,0] - self.xgap
                 gravity = 'W'
@@ -233,7 +236,7 @@ class ColorLegend(Actor):
             for (y,v) in zip (ypos,vals):
                 #print(y,v,yok)
                 if y >= yok:
-                    t = textext.Text(("%%.%df" % self.dec) % (v*self.scale), (x,y), size=size, gravity=gravity)
+                    t = textext.Text(("%%.%df" % self.dec) % (v*self.scale), (x,y), size=size, gravity=gravity, color=textcolor)
                     self.children.append(t)
                     yok = y + dh
 

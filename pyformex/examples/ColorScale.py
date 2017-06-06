@@ -61,6 +61,7 @@ input_data = [
         _I('scale', 0, text='Scaling exponent'),
         _I('lefttext', True, text='Text left of colorscale'),
         _I('textsize', 18, text='Text height'),
+        _I('textcolor', pf.canvas.settings['fgcolor'], text='Text color', itemtype='color'),
         _I('header', 'Currently not displayed', text='Header', enabled=False),
         _I('gravity', 'Notused', text='Gravity', enabled=False),
         ]),
@@ -113,13 +114,13 @@ def show():
 
 
     # ok, now draw it
-    drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, x, y, w, h)
+    drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, GLcolor(textcolor), x, y, w, h)
 
 
-def drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, x, y, w, h):
+def drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, textcolor, x, y, w, h):
     """Draw a color scale with the specified parameters"""
     CS = ColorScale(palet, minval, maxval, midval=medval, exp=maxexp, exp2=minexp)
-    CLA = ColorLegend(CS, ncolors,x, y, w, h, ngrid=ngrid, linewidth=linewidth, nlabel=nlabel, size=textsize, dec=dec, scale=scale, lefttext=lefttext)
+    CLA = ColorLegend(CS, ncolors,x, y, w, h, ngrid=ngrid, linewidth=linewidth, nlabel=nlabel, size=textsize, dec=dec, scale=scale, lefttext=lefttext, textcolor=textcolor)
     drawActor(CLA)
 
 
