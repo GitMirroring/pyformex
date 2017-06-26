@@ -821,12 +821,11 @@ class Geometry(object):
 
         It is a convenient shorthand for::
 
-          readGeomFile(filename, 1).values()[0]
+          next(readGeomFile(filename, 1).values())
         """
         from pyformex.script import readGeomFile
         res = readGeomFile(filename,1)
-        return res.values()[0]
-
+        return next(iter(res.values()))
 
 
 # End
