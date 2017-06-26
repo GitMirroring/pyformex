@@ -1884,7 +1884,7 @@ def writeSet(fil,type,name,set,ofs=1):
     fil.write("*%s,%s=%s\n" % (type, type, name))
     set = asarray(set)
     fl = False
-    if set.dtype.kind == 'S':
+    if set.dtype.kind in 'SU':
         # we have set names
         for i in set:
             fil.write('%s\n' % i)
@@ -2896,7 +2896,7 @@ Script: %s
 
         print("Writing steps")
         for step in self.steps:
-            fil.write(fmtSectionHeading("STEP %s" % (step.name if step.name else '')))
+            fil.write(fmtSectionHeading("STEP" + (" %s" % step.name if step.name else '')))
             step.write(fil, self.prop, out=self.out, res=self.res, resfreq=Result.nintervals, timemarks=Result.timemarks)
 
         if filename is not None:
