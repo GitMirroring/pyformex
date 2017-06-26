@@ -143,8 +143,7 @@ def play(scr,glob=None):
     If a dict `glob` is specified, it will be update with the turtle
     module's globals() after each turtle command.
     """
-    import string
-    for line in string.split(scr, ";"):
+    for line in scr.split(';'):
         if line:
             if glob:
                 glob.update(globals())

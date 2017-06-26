@@ -159,7 +159,7 @@ def run():
     clear()
     wireframe()
     linewidth(2)
-    keys = limas.keys()
+    keys = list(limas.keys())
     #keys.sort()
     choices = ['__all__', '__custom__'] + keys
 
