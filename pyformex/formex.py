@@ -1682,11 +1682,11 @@ def cut3AtPlane(F,p,n,side='',atol=None,newprops=None):
         if F_cut.nelems() != 0:
             if nplanes == 1:
                 if side == '+':
-                    F_pos += cutElements3AtPlane(F_cut, p[i], n[i], newprops, side, atol)
+                    F_pos += cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
                 elif side == '-':
-                    F_neg += cutElements3AtPlane(F_cut, p[i], n[i], newprops, side, atol)
+                    F_neg += cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
                 elif side == '':
-                    cut_pos, cut_neg = cutElements3AtPlane(F_cut, p[i], n[i], newprops, side, atol)
+                    cut_pos, cut_neg = cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
                     F_pos += cut_pos
                     F_neg += cut_neg
             elif nplanes > 1:
