@@ -79,6 +79,9 @@ def detect(trypaths=None):
 
 def check(trypaths=None):
     """Warn the user that calpy was not found."""
+    if pf.PY3:
+        return False
+
     if calpy_path is None:
         detect(trypaths)
 
