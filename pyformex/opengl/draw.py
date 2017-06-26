@@ -1074,7 +1074,7 @@ def colorindex(color):
 def renderModes():
     """Return a list of predefined render profiles."""
     from pyformex.opengl.canvas import CanvasSettings
-    return CanvasSettings.RenderProfiles.keys()
+    return list(CanvasSettings.RenderProfiles.keys())
 
 
 def renderMode(mode,light=None):
