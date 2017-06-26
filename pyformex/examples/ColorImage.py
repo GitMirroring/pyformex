@@ -108,7 +108,7 @@ def run():
         viewer,   # image previewing widget
         _I('nx', w, text='width'),
         _I('ny', h, text='height'),
-        _I('transform', itemtype='vradio', choices=transforms.keys()),
+        _I('transform', itemtype='vradio', choices=tuple(transforms.keys())),
         ])
 
 

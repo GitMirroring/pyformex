@@ -112,6 +112,7 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 
 if PY3:
     from pyformex.compat_3k import *
+    startup_messages += py3_warning
 else:
     from pyformex.compat_2k import *
 

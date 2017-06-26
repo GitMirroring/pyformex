@@ -52,6 +52,8 @@ def isosurface(data,level,nproc=-1,tet=0):
     Returns an (ntr,3,3) array defining the triangles of the isosurface.
     The result may be empty (if level is outside the data range).
     """
+    if nproc is None:
+        nproc = -1
     if nproc < 1:
         nproc = cpu_count()
 
@@ -94,6 +96,8 @@ def isoline(data,level,nproc=-1):
     segments of the isocontour.
     The result may be empty (if level is outside the data range).
     """
+    if nproc is None:
+        nproc = -1
     if nproc < 1:
         nproc = cpu_count()
 

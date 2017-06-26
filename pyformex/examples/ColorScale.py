@@ -44,7 +44,7 @@ input_data = [
     _I('maxval', 12.0, text='Maximum value'),
     _I('medval', 0.0, text='Medium value'),
     _I('minval', -6.0, text='Minimum value'),
-    _I('palet', text='Predefined color palette', choices=Palette.keys()),
+    _I('palet', text='Predefined color palette', value='RAINBOW', choices=list(Palette.keys())),
     _G('custom', text='Custom Color palette', items=[
         _I('maxcol', [1., 0., 0.], text='Maximum color', itemtype='color'),
         _I('medcol', [1., 1., 0.], text='Medium color', itemtype='color'),

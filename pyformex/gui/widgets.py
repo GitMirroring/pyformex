@@ -607,10 +607,13 @@ class InputList(InputItem):
     are returned. This option sets single==False.
     """
 
+
     def __init__(self,name,default=[],choices=[],sort=False,single=False,check=False,fast_sel=False,maxh=-1,*args,**kargs):
         """Initialize the input item."""
+        if not isinstance(choices,(list,tuple)):
+            raise ValueError("Choices should be a list or tuple")
         if len(choices) == 0:
-            raise ValueError("List input expected choices!")
+            raise ValueError("List of choices should not empty.")
         self._choices_ = [ str(s) for s in choices ]
         self.input = ListWidget(maxh=maxh)
 
@@ -724,8 +727,10 @@ class InputCombo(InputItem):
 
     def __init__(self,name,value,choices=[],onselect=None,func=None,*args,**kargs):
         """Initialize the input item."""
+        if not isinstance(choices,(list,tuple)):
+            raise ValueError("Choices should be a list or tuple")
         if len(choices) == 0:
-            raise ValueError("Selection expected choices!")
+            raise ValueError("List of choices should not empty.")
         if value is None:
             value = choices[0]
         if value not in choices:
@@ -783,6 +788,10 @@ class InputRadio(InputItem):
 
     def __init__(self,name,value,choices=[],direction='h',*args,**kargs):
         """Initialize the input item."""
+        if not isinstance(choices,(list,tuple)):
+            raise ValueError("Choices should be a list or tuple")
+        if len(choices) == 0:
+            raise ValueError("List of choices should not empty.")
         if value is None:
             value = choices[0]
         elif value not in choices:
@@ -852,6 +861,10 @@ class InputPush(InputItem):
 
     def __init__(self,name,value=None,choices=[],direction='h',count=0,icon=None,iconsonly=False,func=None,*args,**kargs):
         """Initialize the input item."""
+        if not isinstance(choices,(list,tuple)):
+            raise ValueError("Choices should be a list or tuple")
+        if len(choices) == 0:
+            raise ValueError("List of choices should not empty.")
         if value is None:
             value = choices[0]
         elif value not in choices:
@@ -1782,7 +1795,13 @@ class InputDialog(QtGui.QDialog):
         if not 'value' in item:
             # no value: try to find one
             if 'choices' in item:
-                item['value'] = item['choices'][0]
+                choices = item['choices']
+                if not isinstance(choices,(list,tuple)):
+                    raise ValueError("Choices should be a list or tuple")
+                if len(choices) == 0:
+                    raise ValueError("List of choices should not empty.")
+                # First item
+                item['value'] = choices[0]
             # DO NOT USE A TEST  if self.store:  HERE
             # THAT DOES NOT SEEM TO WORK: ALWAYS RETURNS FALSE
             try:

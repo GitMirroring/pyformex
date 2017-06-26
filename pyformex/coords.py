@@ -2307,7 +2307,7 @@ class Coords(ndarray):
         from pyformex.plugins import scipy_itf
         points = self.points()
         if dir is not None and isInt(dir):
-            ind = range(3)
+            ind = list(range(3))
             ind.remove(dir)
             points = points[:,ind]
         hull = scipy_itf.convexHull(points)
