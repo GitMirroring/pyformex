@@ -306,6 +306,8 @@ class BaseMenu(object):
                     a.print_report()
 
 
+################################ Menu ##################################
+
 class Menu(BaseMenu, QtGui.QMenu):
     """A popup/pulldown menu."""
 
@@ -353,6 +355,8 @@ class Menu(BaseMenu, QtGui.QMenu):
         self.parent.removeItem(self.title())
 
 
+################################ MenuBar ##################################
+
 class MenuBar(BaseMenu, QtGui.QMenuBar):
     """A menu bar allowing easy menu creation."""
 
@@ -366,7 +370,7 @@ class MenuBar(BaseMenu, QtGui.QMenuBar):
         return self._title
 
 
-###################### Action List ############################################
+###################### Action List #########################################
 
 class Communicate(QtCore.QObject):
     CLICKED = Signal(str)

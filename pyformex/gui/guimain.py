@@ -221,7 +221,6 @@ class FileWatcher(QtCore.QFileSystemWatcher):
 
 def getMenuData(name):
     modname = 'pyformex.gui.menus.'+name
-    #print("Importing %s menu" % name)
     __import__(modname)
     module = sys.modules[modname]
     return module.MenuData
@@ -323,20 +322,18 @@ class Gui(QtGui.QMainWindow):
         #self.splitter.setSizes([(800,200),(800,600)])
         self.box.setLayout(self.boxlayout)
 
-        # Create the top menu
+        ################# MENU ###########################
         pf.debug('Creating Menus: %s' % pf.cfg['gui/menu'], pf.DEBUG.GUI)
         menudata = [ getMenuData(key) for key in pf.cfg['gui/menu'] ]
         self.menu.insertItems(menudata)
-        # ... and the toolbar
-        self.actions = toolbar.addActionButtons(self.toolbar)
-
-        # timeout button
-        toolbar.addTimeoutButton(self.toolbar)
-
         self.menu.show()
 
-        # Define Toolbars
 
+        # Define Toolbar contents
+
+        self.actions = toolbar.addActionButtons(self.toolbar)
+        # timeout button
+        toolbar.addTimeoutButton(self.toolbar)
         pf.debug('Creating Toolbars', pf.DEBUG.GUI)
         self.camerabar = self.updateToolBar('camerabar', 'Camera ToolBar')
         self.modebar = self.updateToolBar('modebar', 'RenderMode ToolBar')
