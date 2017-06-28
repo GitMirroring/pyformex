@@ -536,7 +536,7 @@ def create_points(color=0, obj=None):
         if isNoneOrEmpty(p):
             undraw(D)
             break
-        s = '%s'%p
+        s = '%s'%array2string(p, separator=',')
         cprint (s, color=col) # print in color on pyFormex message board
         D+=[
         draw(p, **drawopt),
@@ -544,6 +544,9 @@ def create_points(color=0, obj=None):
         ]
         P.append(p)
         color+=1
+    s = "*** Point 3D report ***\n"
+    s+=array2string(asarray(P), separator=',')
+    print(s)
     return Coords.concatenate(P), p
 
 
