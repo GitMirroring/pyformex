@@ -422,8 +422,6 @@ def _create_point():
     This function should not be used directly, but through the create_point().
     """
     while True:
-        print ('left click somewhere on the screen')
-        print ('ESC to escape')
         p = pf.canvas.idraw(mode='point', npoints=1, zplane=0., func=None, coords=None, preview=True)
         if pf.canvas.draw_accepted == False:
             warning('you want to ESCAPE the drawing functionality')
@@ -438,7 +436,7 @@ def _create_point():
                     showInfo("You can not pick 2D points if perspective is on. Please re-pick now.")
                     perspective(False)
                 else:
-                    print ('one point created by left click')
+                    #~ print ('one point created by left click')
                     return p
             else:
                 print (p)
@@ -527,6 +525,10 @@ def create_points(color=0, obj=None):
     # now pick points on the surface
     D = []
     P = []
+    s = "*** Point 3D report ***\n"
+    s+='left click somewhere on the screen\n'
+    s+='ESC to escape\n'
+    print(s)
     while True:
         col = mycolor(color)
         drawopt = dict(color=col,bbox='last', view=None)
@@ -534,8 +536,7 @@ def create_points(color=0, obj=None):
         if isNoneOrEmpty(p):
             undraw(D)
             break
-        s = "*** Point 3D report ***\n"
-        s += '%s'%p
+        s = '%s'%p
         cprint (s, color=col) # print in color on pyFormex message board
         D+=[
         draw(p, **drawopt),
