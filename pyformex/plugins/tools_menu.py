@@ -485,14 +485,15 @@ def create_point(obj = None):
     """
     if obj is None:
         return _create_point()
-    S = obj.toSurface()
+    if not(isinstance(obj,TriSurface)):
+        obj = obj.toSurface()
     p = _create_point()
     if isNoneOrEmpty(p):
         return p
-    p = projectOnSurface2(p,S=S, dir=getCameraCS().w)
+    p = projectOnSurface2(p,S=obj, dir=getCameraCS().w)
     if len(p) > 0:
         return p
-    return create_point(S)
+    return create_point(obj)
 
 
 def create_points(color=0, obj=None):
