@@ -481,14 +481,21 @@ def checkWorkdir():
 logfile = None     # the log file
 
 
-def printMessage(s):
+def printMessage(s,**kargs):
     """Print a message on the message board.
 
+    Parameters:
+
+    - `s`: string to print
+    - `kargs`: more keyword arguments are passed to meth:`MessageBpard.write`.
+
+    This function forces an update of the GUI, so that the output message is
+    guaranteed to be visible.
     If a logfile was opened, the message is also written to the log file.
     """
     if logfile is not None:
         logfile.write(str(s)+'\n')
-    pf.GUI.board.write(str(s))
+    pf.GUI.board.write(str(s),**kargs)
     pf.GUI.update()
     pf.app.processEvents()
 

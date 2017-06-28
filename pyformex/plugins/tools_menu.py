@@ -242,17 +242,16 @@ def pickSinglePoint(pickable=None):
             showInfo("Invalid picking: try again")
 
 
+# TODO: This is BAD
+# - who decides which colors do not look good? For which user?
+# - who says these color names will always exist?
+# - better is to just use a color index, and let the default palette (which
+#   can be replaced by the user) decide the actual color.
+
 def mycolor(i):
     """remove white and other not good looking colors from colors.palette.keys()  """
     mycolors = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow',  'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', ]
     return mycolors[ i%(len(mycolors)) ]
-
-
-def cprint(txt,color='black'):
-    """
-    Print on message board a  colored text
-    """
-    pf.GUI.board.write(txt,color=color)
 
 
 def pointlabels(color=0):
@@ -320,7 +319,7 @@ def query_distances(color=0):
                 s += "actor %s, point %s: [%s, %s, %s] %s \n" % (k, p, d[0], d[1], d[2], ld)
                 D+=[drawMarks([(p0+x[p])*0.5], ['%.2e'%ld], size=20, mode='smooth',**drawopt)]
                 D+=[draw(Formex([[p0, x[p]]]), linewidth=3, **drawopt)]
-        cprint (s, color=col) # print in color on pyFormex message board
+        printMessage(s, color=col) # print in color on pyFormex message board
         color+=1
 
 ## GDS: in tools.py the reportAngles is no longer used
@@ -354,7 +353,7 @@ def query_angle(color=0):
         angle, n = angle[0], n[0]
         s = "*** Angle report ***\n"
         s += '%s degrees around rotation axis [%s, %s, %s]'%(angle, n[0], n[1], n[2])
-        cprint (s, color=col) # print in color on pyFormex message board
+        printMessage(s, color=col) # print in color on pyFormex message board
         D += [
         draw(Formex([[p1, p2]]), linewidth=3, **drawopt),
         drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, mode='smooth',**drawopt)
@@ -537,7 +536,7 @@ def create_points(color=0, obj=None):
             undraw(D)
             break
         s = '%s'%array2string(p, separator=',')
-        cprint (s, color=col) # print in color on pyFormex message board
+        printMessage(s, color=col) # print in color on pyFormex message board
         D+=[
         draw(p, **drawopt),
         drawMarks([p,], [color,], size=20, mode='smooth',**drawopt) # smooth is needed for drawMarks
@@ -572,7 +571,7 @@ def query_point2D(color=0):
         b, c, d = p[0]*CS.u, p[0]*CS.u + p[1]*CS.v, p[1]*CS.v
         s = "*** Point 2D report ***\n"
         s += 'H %f V %f'%(p[0], p[1])
-        cprint (s, color=col) # print in color on pyFormex message board
+        printMessage(s, color=col) # print in color on pyFormex message board
         D+=[
         draw(P, **drawopt),
         draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
@@ -627,7 +626,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
     d = length(p1-p0)
     s = "*** Distance 2D report ***\n"
     s += "[H %s, V %s] %s \n" % (h1-h0, v1-v0, d)
-    cprint (s, color=drawopt['color']) # print in color on pyFormex message board
+    printMessage(s, color=drawopt['color']) # print in color on pyFormex message board
     D+=[
     drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, mode='smooth',**drawopt),
     draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
@@ -685,7 +684,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     angle = angle[0]
     s = "*** Angle 2D report ***\n"
     s += '%s degrees around camera axis'%angle
-    cprint (s, color=drawopt['color']) # print in color on pyFormex message board
+    printMessage(s, color=drawopt['color']) # print in color on pyFormex message board
     D += [draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
     D += [draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
     D += [drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, mode='smooth',**drawopt)]
@@ -1083,6 +1082,8 @@ def create_menu():
             ('&Actor dialog', actor_dialog),
             ]),
         ('&Edit Points', edit_points),
+        ('&Create points',create_points),
+        ('&Create labels',pointlabels),
         ("&Remove Highlights", removeHighlight),
         ("---", None),
         ('&Query', [
@@ -1095,8 +1096,6 @@ def create_menu():
             ('&Point 2D', query_point2D),
             ('&Distances 2D', query_distances2D),
             ('&Angles 2D', query_angles2D),
-            ('&Point labels',pointlabels),
-            ('&Create points',create_points),
             ]),
         ("---", None),
         ('&Reload', reload_menu),
