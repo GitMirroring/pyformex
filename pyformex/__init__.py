@@ -315,6 +315,7 @@ except:
 
 DEBUG = DebugLevels
 
+
 def debugLevel(sl):
     lev = 0
     for l in sl:
@@ -331,7 +332,7 @@ def debug(s,level=DEBUG.ALL):
             raise
         pass
     except:
-        print("DEBUG(%s): %s" % (level, str(s)))
+        print("DEBUG(%s): %s" % (level, s))
 
 def debugt(s, level):
     """Print a debug message with timer"""
