@@ -147,7 +147,19 @@ def run():
     patch = makeGrid(kx, ky, 'Quad4').toMesh()
     d0 = drawImage(mH0, base, patch)
 
-    pts = mH0.coords.projectOnSurface(T, [0., 0., 1.], '-f')
+    # Direction of projection
+    v = [0., 0., 1.]
+    pts, ind = mH0.coords.projectOnSurface(T, v, missing='r', return_indices=True)
+    if pts.npoints() < mH0.coords.npoints():
+        # translate the points that miss the surface in projection
+        # over the maximum distance of projected points (in -z direction)
+        x = mH0.coords.reshape(-1,3)
+        d = length(x[ind] - pts)
+        x = x.trl(v,-d.max())
+        # fill in the projected points
+        x[ind] = pts
+        pts = x
+
     dp = draw(pts, marksize=6, color='white')
     mH2 = Formex(pts.reshape(-1, 8, 3))
 

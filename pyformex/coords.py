@@ -1631,36 +1631,42 @@ class Coords(ndarray):
         return f
 
 
-    def projectOnSurface(self,S,dir=0,missing='error', return_indices=False):
+    def projectOnSurface(self,S,dir=0,missing='e',return_indices=False):
         """Project the Coords on a triangulated surface.
 
-        The points of the Coords are projected in the specified direction dir
-        onto the surface S.
+        The points of the Coords are projected in the specified direction `dir`
+        onto the surface S. If a point has multiple projecions in the direction,
+        the one most closest to the original is returned.
 
         Parameters:
 
         - `S`: TriSurface: any triangulated surface
         - `dir`: int or vector: specifies the direction of the projection
-        - `missing`: float value or a string. Specifies a distance to set
-          the position of the projection point in cases where the projective
-          line does not cut the surface. The sign of the distance is taken
-          into account. If specified as a string, it should be one of the
-          strings 'c', 'f', or 'm', possibly preceded by a '+' or '-'.
-          The distance will then be taken equal to the closest,
-          the furthest, or the mean distance of a point to its projection,
-          and applied in positive or negative direction as specified.
-          Any other value of missing will result in an error if some point
-          does not have any projection. An error will also be raised if not
-          a single point projection intersects the surface.
-        - `return_indices`: if True, also returns an index of the points that
-          have a projection on the surface.
+        - `missing`: one of the characters 'o', 'r' or 'e'. Specifies how
+          to treat cases where the proijective line does not intersect the
+          surface.
 
-        Returns:
+          - 'o': return the original point
+          - 'r': remove the point from the result. Use `return_indices` = True)
+            to find out which original points correspond with the projections.
+          - 'e': raise an exception (default).
+        - `return_indices`: if True, also returns the indices of the points
+          that have a projection on the surface.
 
-          A Coords with the same shape as the input. If `return_indices`
-          is True, also returns an index of the points that have a projection
-          on the surface. This index is a sequential one, no matter what the
-          shape of the input Coords is.
+        On success, returns:
+
+        - a Coords with the projections of the input points on the surface.
+          With `missing` = 'o', this will have the same shape as the input,
+          but some points might not actually lie on the surface.
+          With `missing` = 'r', the shape will be (npoints,3) and the number
+          of points may be less than the input.
+        - if `return_indices` is True, also returns an index of the points that
+          have a projection on the surface. In the case of `missing`=='r',
+          this gives the indices of the orginal points corresponding with the
+          projections. In the case of `missing`=='o', this can be used to check
+          which points are located on the surface.
+          The index is sequential, no matter what the shape of the input
+          Coords is.
 
         >>> from pyformex import simple
         >>> S = simple.sphere().scale(2)
@@ -1717,34 +1723,18 @@ class Coords(ndarray):
         cuts = [ p.points()[p.closestToPoint(xi)] for p, xi in zip(cuts, x[cutid]) ]
         cuts = Coords.concatenate(cuts)
 
-        if cuts.size == 0:
-            raise ValueError("The projection does not intersect with the surface")
         if cuts.shape[0] < x.shape[0]:
-            # fill in missing values or raise error
-            if isinstance(missing, float):
-                d = missing
-            elif missing[1] in 'cfm':
-                d = length(x[cutid] - cuts)
-                if missing[1]=='c':
-                    d = d.min()
-                elif missing[1]=='f':
-                    d = d.max()
-                elif missing[1]=='m':
-                    d = 0.5*(d.min()+d.max())
-                if missing[0] == '-':
-                    d *= -1.
-                x = x.trl(d*dir)
-                x[cutid] = cuts
-            else:
+            if missing == 'e':
                 raise ValueError("The projection of some point(s) in the specified direction does not cut the surface")
-        else:
-            x = cuts
+            elif missing == 'o':
+                x = x.copy()
+                x[cutid] = cuts
+                cuts = x.reshape(self.shape)
 
-        x = x.reshape(self.shape)
         if return_indices:
-            return x, cutid
+            return cuts, cutid
         else:
-            return x
+            return cuts
 
 
     # Extra transformations implemented by plugins
