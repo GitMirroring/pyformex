@@ -331,8 +331,6 @@ class CanvasMouseHandler(object):
 ################# Single Interactive OpenGL Canvas ###############
 
 
-
-
 class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     """A canvas for OpenGL rendering.
 
@@ -964,7 +962,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.DONE.connect(self.accept_draw)
         self.CANCEL.connect(self.cancel_draw)
         self.drawmode = mode
-        self.zplane = zplane
+        self.zplane = float(zplane)
         self.drawing = Coords(coords)
 
     def finish_draw(self):
@@ -1022,6 +1020,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         elif action == RELEASE:
             self.drawn = self.unproject(x, y, self.zplane)
+            self.drawn = Coords(self.drawn).reshape(-1, 3)
             self.selection_busy = False
 
 

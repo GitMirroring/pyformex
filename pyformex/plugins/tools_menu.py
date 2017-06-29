@@ -110,6 +110,7 @@ def editPlane(plane, name):
 
 Plane.edit = editPlane
 
+
 def exportDrawPlane(P,name):
     export({name:P})
     draw(P,name=name,mode='flatwire')
@@ -166,7 +167,7 @@ def createPlaneVisual3Points():
             warning("You have to pick exactly three points.")
 
 
-################# Create Selection ###################
+################# Pick and Query ###################
 
 selection = None
 
@@ -203,7 +204,9 @@ def query_points():
 # GDS: what is query_edges suppose to return? The 2 points of an edge and the element?
 def query_edges():
     query('edge')
-# TODO: Should be adapted to new picked actor index !
+
+
+    # TODO: Should be adapted to new picked actor index !
 def pickSinglePoint(pickable=None):
     """Pick a single point and return Actor index, Actor type, Point index and Point coordinates.
 
@@ -240,6 +243,58 @@ def pickSinglePoint(pickable=None):
             return k, A.getType(), p, x[p]
         else:
             showInfo("Invalid picking: try again")
+
+
+##################### Create Points and Labels ###################
+
+def highlightDrawing(points, mode):
+    """Highlight a temporary drawing on the canvas.
+
+    pts is an array of points.
+    mode is a dummy argument.
+    """
+    pf.canvas.scene.removeHighlighted()
+    draw(points,bbox='last',highlight=True)
+
+
+def createPointsOnSurface(S,npoints=-1,func=highlightDrawing):
+    """Interactively create points on a given TriSurface.
+
+    Parameters:
+
+    - 'S': a TriSurface. This function does not draw the surface.
+      For convenience in locating the points, the surface can be drawn
+      beforehand. Perspective mode will be switched off though, so if
+      your current drawing has perspective on, the view will slightly change.
+    - `npoints`: number of points to create. If < 0, an unlimited number
+      of points can be created.
+    - `func`: a function that is called after each mouse click to display the
+      already created points.
+
+    After calling this function, the user gets in an interactive mode where
+    each mouse click will generate a point at the clicked (x,y) values and on
+    a z-plane located in front of the surface S. Each clicked point is drawn.
+    When the required number of points is reached or the user stops the
+    interactive mode, the created points are projected on the surface and the
+    array of projected points is returned. Points that do not project onto
+    the surface are discarded.
+
+    Returns a Coords with points on the surface (if interaction was stopped
+    by clicking the right mouse button or pressing the ENTER key) or None if
+    the ESC  button was pressed.
+    """
+    from .draw2d import draw2D
+    perspective(False)
+    if not isinstance(S,TriSurface):
+        raise ValueError("Expected a TriSurface as argument")
+    # Use a z value guaranteeing the closest point to the viewer
+    zmax = S.center()[2] + 0.5*S.dsize()
+    P = draw2D(mode='point',npoints=npoints,zvalue=zmax,func=highlightDrawing,coords=None,preview=None)
+    pf.canvas.scene.removeHighlighted()
+    if P.npoints() > 0:
+        Q,i = P.projectOnSurface(S, dir=getCameraCS().w, missing='f',return_indices=True)
+        P = Q[i]
+    return P
 
 
 # TODO: This is BAD
@@ -406,6 +461,9 @@ def isPerspective():
     import pyformex as pf
     cam = pf.canvas.camera
     return cam.perspective
+
+
+########################## DEPRECATED #######################
 
 
 def _create_point():

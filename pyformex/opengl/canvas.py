@@ -1111,18 +1111,18 @@ class Canvas(object):
 
 
 
-#    def addHighlight(self, itemlist):
-#        """Add a highlight or a list thereof to the 3D scene."""
-#        self.highlights.add(itemlist)
-#
-#    def removeHighlight(self,itemlist=None):
-#        """Remove a highlight or a list thereof from the 3D scene.
-#
-#        Without argument, removes all highlights from the scene.
-#        """
-#        if itemlist is None:
-#            itemlist = self.highlights[:]
-#        self.highlights.delete(itemlist)
+    # def addHighlight(self, itemlist):
+    #     """Add a highlight or a list thereof to the 3D scene"""
+    #     self.highlights.add(itemlist)
+
+    # def removeHighlight(self,itemlist=None):
+    #     """Remove a highlight or a list thereof from the 3D scene.
+
+    #     Without argument, removes all highlights from the scene.
+    #     """
+    #     if itemlist is None:
+    #         itemlist = self.highlights[:]
+    #     self.highlights.delete(itemlist)
 
 
     def addAny(self, itemlist):

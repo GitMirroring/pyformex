@@ -225,6 +225,24 @@ class Scene(object):
             self._bbox = None
 
 
+    def drawn(self, obj):
+        """List the graphical representations of the given object.
+
+        Returns a list with the actors that point to the specifief object.
+        """
+        print(id(obj))
+        print([id(a.object) for a in self.actors])
+        return [ a for a in self.actors if a.object is obj ]
+
+
+    def removeDrawn(self, obj):
+        """Remove all graphical representations of the given object.
+
+        Removes all actors returned by :meth:`drawn(obj)`.
+        """
+        self.removeAny(self.drawn(obj))
+
+
     def clear(self,sticky=False):
         """Clear the whole scene"""
         self.actors.clear(sticky)
@@ -249,6 +267,16 @@ class Scene(object):
             actors = self.actors
         for actor in actors:
             actor.removeHighlight()
+
+
+    def highlighted(self):
+        """List highlighted actors"""
+        return [ a for a in self.actors if a.highlighted() ]
+
+
+    def removeHighlighted(self):
+        """Remove the highlighted actors."""
+        self.removeAny(self.highlighted())
 
 
     def printTotals(self):

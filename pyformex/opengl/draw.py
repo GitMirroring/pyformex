@@ -240,7 +240,7 @@ def draw(F,
       - `allviews`: currently not used
 
       - `highlight`: bool. If True, the object(s) will not be drawn as
-        normal geometry, but as highlights (usually on top of other geometry),
+        normal geometry, but as highlight (usually on top of other geometry),
         making them removeable by the remove highlight functions
 
       - `silent`: bool. If True (default), non-drawable objects will be
@@ -299,18 +299,19 @@ def draw(F,
     The values are the contributions of the red, green and blue components.
     """
 
-    def showActor(actor,highlight):
-        """Add an actor or a highlight to the scene"""
-        if highlight:
-            pf.canvas.addHighlight(actor)
-        else:
-            pf.canvas.addActor(actor)
+#     def showActor(actor,highlight):
+#         """Add an actor or a highlight to the scene"""
+#         if highlight:
+# ###            pf.canvas.addHighlight(actor)
+#             pf.canvas.addActor(actor)
+#         else:
+#             pf.canvas.addActor(actor)
 
 
     if clear is not None:
         kargs['clear_'] = clear
 
-    draw_options = [ 'silent','shrink','clear_','view','highlight','bbox',
+    draw_options = [ 'silent','shrink','clear_','view','bbox',
                      'allviews' ]
 
     # For simplicity of the code, put objects to draw always in a list
@@ -369,7 +370,7 @@ def draw(F,
 
             if actor is not None and not single:
                 # Immediately show the new actor
-                showActor(actor,opts.highlight)
+                pf.canvas.addActor(actor)
 
         if single or not isinstance(F, list):
             # Return a single actor
@@ -380,7 +381,7 @@ def draw(F,
 
         if single and actor is not None:
             # Draw all actors in a single shot
-            showActor(actor,opts.highlight)
+            pf.canvas.addAdctor(actor)
 
         view = opts.view
         bbox = opts.bbox

@@ -392,6 +392,28 @@ def export_webgl():
             F.webgl(fn)
             pf.GUI.setBusy(False)
 
+
+def createPointsOnSurface():
+    """Interactively create points on the selected TriSurface.
+
+    """
+    from . import tools_menu
+    from . import geometry_menu as gm
+    S = selection.check(single=True)
+    if S:
+        P = tools_menu.createPointsOnSurface(S)
+        draw(P,color=red)
+        pname = gm.autoName('coords').peek()
+        res = askItems([
+            _I('name', pname, text='Name for storing the object'),
+            ])
+        if res:
+            name = res['name']
+            if name == pname:
+                gm.autoName('coords').next()
+            export({name:P})
+        return P
+
 #
 # Operations with surface type, border, ...
 #
@@ -1153,7 +1175,7 @@ def create_volume():
         M = S.tetgen(quality=True)
         export({'tetmesh':M})
         selection.set([])
-        from pyformex.plugins import geometry_menu as gm
+        from . import geometry_menu as gm
         gm.selection.set(['tetmesh'])
 
 
@@ -1291,7 +1313,7 @@ def createCube():
                     ])
     if res:
         name = res['name']
-        S = Cube()
+        S = simple.Cube()
         export({name:S})
         selection.set([name])
         selection.draw()
@@ -1407,6 +1429,8 @@ def intersection():
         draw(SC, color=red, linewidth=3)
 
 
+################## misc functions ##################
+
 def voxelize():
     """Voxelize"""
     pass
@@ -1423,6 +1447,7 @@ def remesh():
 #
 # TODO This should be moved to vmtk_itf module,
 # a function writing a message could be kept here
+# OR, test whether we have vmtk, and act accordingly
 #
 def centerline():
     S = selection.check(single=True)
@@ -1458,17 +1483,20 @@ def create_menu():
         ("&Convert to Formex", toFormex),
         ("&Convert from Formex", fromFormex),
         ("&Convert from Mesh", fromMesh),
-        ("&Export Surface Model", export_surface),
-        ("&Export as STL", export_stl),
-        ("&Export as WebGL", export_webgl),
+        ("&Export",
+            [("&Export Surface Model", export_surface),
+            ("&Export as STL", export_stl),
+            ("&Export as WebGL", export_webgl),
+            ]),
         ("---", None),
         ("&Create surface",
-         [('&Cube', createCube),
-          ('&Sphere', createSphere),
+            [('&Cube', createCube),
+            ('&Sphere', createSphere),
           ]),
         ("&Merge Selection", merge),
         ("&Fix Normals", fixNormals),
         ("&Reverse Normals", reverseNormals),
+        ("&Create Points on Surface", createPointsOnSurface),
         #("&Set Property",selection.setProp),
         ("---", None),
         ("Print &Information",
@@ -1536,7 +1564,7 @@ def create_menu():
           ## ("&Smooth surface",smooth),
           ("&Boolean operation on two surfaces", boolean),
           ("&Intersection curve of two surfaces", intersection),
-          ("&Voxelize the volume insisde a surface", voxelize),
+#          ("&Voxelize the volume inside a surface", voxelize),
           ]),
         ('&VMTK functions',
          [('&Quality remesh surface', remesh),

@@ -166,16 +166,14 @@ def highlightDrawing(points, mode):
     pf.canvas.update()
 
 
-def drawPoints2D(mode,npoints=-1,zvalue=0.,coords=None):
-    """Draw a 2D opbject in the xy-plane with given z-value"""
-    if mode not in draw_mode_2d:
-        return
-    return draw2D(mode, npoints=npoints, zvalue=zvalue, coords=coords)
+def drawPoints2D(npoints=-1,zvalue=0.,coords=None):
+    """Draw points in 2D on the xy-plane with given z-value"""
+    return draw2D(mode='point', npoints=npoints, zvalue=zvalue, coords=coords)
 
 
 def drawObject2D(mode,npoints=-1,zvalue=0.,coords=None):
     """Draw a 2D opbject in the xy-plane with given z-value"""
-    points = drawPoints2D(mode, npoints=npoints, zvalue=zvalue, coords=coords)
+    points = draw2D(mode, npoints=npoints, zvalue=zvalue, coords=coords)
     return drawnObject(points, mode=mode)
 
 
@@ -193,7 +191,7 @@ the_zvalue = 0.
 
 def draw_object(mode,npoints=-1,zvalue=the_zvalue):
     print("z value = %s" % zvalue)
-    points = drawPoints2D(mode, npoints=-1, zvalue=zvalue)
+    points = draw2D(mode, npoints=-1, zvalue=zvalue)
     if points is None:
         return
     #print("POINTS %s" % points)

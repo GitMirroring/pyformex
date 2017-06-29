@@ -939,6 +939,15 @@ class Actor(BaseActor):
             self.drawable.insert(0, wires)
 
 
+    def highlighted(self):
+        """Return True if the Actor is highlighted.
+
+        The highlight can be full (self.highlight=1) or partial
+        (self._highlight is not None).
+        """
+        return self.highlight == 1 or self._highlight is not None
+
+
     def removeHighlight(self):
         """Remove the highlight for the current actor.
 
@@ -951,7 +960,7 @@ class Actor(BaseActor):
             self._highlight = None
 
 
-    def addHighlight(self):
+    def setHighlight(self):
         """Add full highlighting of the actor.
 
         This makes the whole actor being drawn in the highlight color.
