@@ -143,7 +143,8 @@ class Shader(object):
         'diffcolor',
         'speccolor',
         'lightdir',
-        'offset3'
+        'offset3',
+        'highlightColor',
     ]
 
     uniforms = uniforms_int + uniforms_float +  uniforms_vec3 + [

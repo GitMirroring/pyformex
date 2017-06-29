@@ -53,6 +53,7 @@ uniform bool picking;
 uniform bool alphablend;     // Switch transparency on/off
 uniform int rendertype;
 uniform vec3 offset3;        // offset for rendertype 1
+uniform vec3 highlightColor; // Color used for highlighting
 
 uniform int drawface;        // Which side of the face to draw (0,1,2)
 uniform int useObjectColor;  // 0 = no, 1 = single color, 2 = twosided color
@@ -91,7 +92,7 @@ void main()
 
     if (highlight) {
       // Highlight color, currently hardwired yellow
-      fragmentColor = vec3(1.,1.,0.);
+      fragmentColor = highlightColor;
     } else if (useObjectColor == 2 && drawface == -1) {
       // Object color, front and back have different color, backside
       fragmentColor = objectBkColor;

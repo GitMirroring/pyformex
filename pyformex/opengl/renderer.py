@@ -107,6 +107,7 @@ class Renderer(object):
         self.shader.uniformInt('rgbamode', 0)
         self.shader.uniformVec3('objectColor', self.canvas.settings.fgcolor)
         self.shader.uniformVec3('objectBkColor', self.canvas.settings.fgcolor)
+        self.shader.uniformVec3('highlightColor', self.canvas.settings.slcolor)
         self.shader.uniformFloat('pointsize', self.canvas.settings.pointsize)
         self.loadLightProfile()
 
