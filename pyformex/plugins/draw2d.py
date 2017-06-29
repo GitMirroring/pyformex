@@ -67,22 +67,31 @@ def toggle_preview(onoff=None):
     _preview = onoff
 
 
-def draw2D(mode='point',npoints=-1,zplane=0.,coords=None,func=None):
-    """Enter interactive drawing mode and return the line drawing.
+def draw2D(mode='point',npoints=-1,zvalue=0.,zplane=None,func=None,coords=None,preview=None):
+    """Enter interactive drawing mode and return the 2D drawing.
 
-    See viewport.py for more details.
+    Drawing is done on a plane perpendicular to the camera axis, at a specified
+    z value. If zplane is specified, it is used directly. Else, it is computed
+    from projecting the point [0.,0.,zvalue]. Specifying zvalue is in
+    most cases easier for the user.
+    See meth:`QtCanvas.idraw` for more details.
     This function differs in that it provides default displaying
     during the drawing operation and a button to stop the drawing operation.
 
-    The drawing can be edited using the methods 'undo', 'clear' and 'close',
-    which are presented in a combobox.
+    (TODO) The drawing can be edited using the methods 'undo', 'clear' and
+    'close', which are presented in a combobox.
     """
     if pf.canvas.drawmode is not None:
         warning("You need to finish the previous drawing operation first!")
         return
     if func is None:
         func = highlightDrawing
-    return pf.canvas.idraw(mode, npoints, zplane, func, coords, _preview)
+    if preview is None:
+        preview = _preview
+    if zplane is None:
+        x, y, zplane = pf.canvas.project(0., 0., zvalue)
+        print('Projected z = %s' % zplane)
+    return pf.canvas.idraw(mode, npoints, zplane, func, coords, preview)
 
 
 obj_params = {}
@@ -130,11 +139,13 @@ def highlightDrawing(points, mode):
     from pyformex.opengl import actors
     pf.canvas.removeHighlight()
     PA = draw(points,bbox='last')
-    PA.addHighlight()
+    if PA:
+        PA.setHighlight()
     obj = drawnObject(points, mode=mode)
     if obj is not None:
         OA = draw(obj,bbox='last')
-        OA.addHighlight()
+        if OA:
+            OA.setHighlight()
 
     ## #print points[-1]
     ## PA = actors.GeomActor(Formex(points))
@@ -152,16 +163,14 @@ def highlightDrawing(points, mode):
     ##         OA = actors.GeomActor(F, color=pf.canvas.settings.slcolor)
     ##     OA.specular=0.0
     ##     pf.canvas.addHighlight(OA)
-    ## pf.canvas.update()
+    pf.canvas.update()
 
 
 def drawPoints2D(mode,npoints=-1,zvalue=0.,coords=None):
     """Draw a 2D opbject in the xy-plane with given z-value"""
     if mode not in draw_mode_2d:
         return
-    x, y, z = pf.canvas.project(0., 0., zvalue)
-    print('Projected z = %s' % z)
-    return draw2D(mode, npoints=npoints, zplane=z, coords=coords)
+    return draw2D(mode, npoints=npoints, zvalue=zvalue, coords=coords)
 
 
 def drawObject2D(mode,npoints=-1,zvalue=0.,coords=None):
@@ -182,17 +191,17 @@ def selectObject(mode=None):
 
 the_zvalue = 0.
 
-def draw_object(mode,npoints=-1):
-    print("z value = %s" % the_zvalue)
-    points = drawPoints2D(mode, npoints=-1, zvalue=the_zvalue)
+def draw_object(mode,npoints=-1,zvalue=the_zvalue):
+    print("z value = %s" % zvalue)
+    points = drawPoints2D(mode, npoints=-1, zvalue=zvalue)
     if points is None:
         return
-    print("POINTS %s" % points)
+    #print("POINTS %s" % points)
     obj = drawnObject(points, mode=mode)
     if obj is None:
         pf.canvas.removeHighlight()
         return
-    print("OBJECT IS %s" % obj)
+    print("OBJECT IS %s:\n%s" % (mode,obj))
     res = askItems([
         _I('name', autoname[mode].peek(), text='Name for storing the object'),
         _I('color', 'blue', 'color', text='Color for the object'),
