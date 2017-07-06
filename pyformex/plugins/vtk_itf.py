@@ -751,8 +751,6 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
     from pyformex.formex import connect
     from pyformex.gui.draw import draw
 
-    
-    
     q = asarray(q).reshape(-1,3)
     q2 = asarray(q2).reshape(-1,3)
 
@@ -769,12 +767,16 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
         # target bbox has been chosen after various resolution tests
         lines = connect([q,q2],eltype='line2')
         off = lines.toMesh().lengths().min()
+
         bbl = principalBbox(lines)
-        bbs = principalBbox(self).scale(1.+atol)
+        bbs = principalBbox(self.coords)
+        # The bbox is scale x 2. this is need to avoid some numerical error which may give a too short line cut
+        bbs = bbs.trl(-bbs.center()).scale(2).trl(bbs.center())
         d = distance(bbs.coords, bbl.coords).max()
 
         lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(int(20*2*(d+off)/off/bbs.sizes().max()))
-        verts = vtkCut(lines,implicitdata=bbs,method='boxplanes')
+        
+        verts = vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
         if verts is None:
             return
 
@@ -783,14 +785,11 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
 
         q = verts.coords[verts.elems[idprops[:,0]]].squeeze()
         q2 = verts.coords[verts.elems[idprops[:,1]]].squeeze()
-        #~ lines=connect([q,q2],eltype='line2').toMesh()
-        #~ draw(lines,color='red')
-        #~ draw(self)
-        #~ exit()
+        
         
     if atol:
         self = self.toFormex().shrink(1+atol).toMesh()
-
+    
     vsurf = convert2VPD(self, clean=False)
     loc = vtkOBBTree()
     loc.SetDataSet(vsurf)
