@@ -610,8 +610,10 @@ class InputList(InputItem):
 
     def __init__(self,name,default=[],choices=[],sort=False,single=False,check=False,fast_sel=False,maxh=-1,*args,**kargs):
         """Initialize the input item."""
-        if not isinstance(choices,(list,tuple)):
-            raise ValueError("Choices should be a list or tuple")
+        try:
+            choices = list(choices)
+        except:
+            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         self._choices_ = [ str(s) for s in choices ]
@@ -727,8 +729,10 @@ class InputCombo(InputItem):
 
     def __init__(self,name,value,choices=[],onselect=None,func=None,*args,**kargs):
         """Initialize the input item."""
-        if not isinstance(choices,(list,tuple)):
-            raise ValueError("Choices should be a list or tuple")
+        try:
+            choices = list(choices)
+        except:
+            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         if value is None:
@@ -788,8 +792,10 @@ class InputRadio(InputItem):
 
     def __init__(self,name,value,choices=[],direction='h',*args,**kargs):
         """Initialize the input item."""
-        if not isinstance(choices,(list,tuple)):
-            raise ValueError("Choices should be a list or tuple")
+        try:
+            choices = list(choices)
+        except:
+            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         if value is None:
@@ -861,8 +867,10 @@ class InputPush(InputItem):
 
     def __init__(self,name,value=None,choices=[],direction='h',count=0,icon=None,iconsonly=False,func=None,*args,**kargs):
         """Initialize the input item."""
-        if not isinstance(choices,(list,tuple)):
-            raise ValueError("Choices should be a list or tuple")
+        try:
+            choices = list(choices)
+        except:
+            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         if value is None:

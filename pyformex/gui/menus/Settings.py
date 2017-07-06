@@ -238,7 +238,7 @@ def settings():
             _T('GUI', [
                 _G('Appearance', appearance),
                 _G('Components', toolbars+actionbuttons+[
-                    _I('gui/console', gui_console_options[pf.cfg['gui/console']], itemtype='hradio', choices=gui_console_options.values(), text="Board"),
+                    _I('gui/console', gui_console_options[pf.cfg['gui/console']], itemtype='hradio', choices=list(gui_console_options.values()), text="Board"),
                     _I('gui/redirect', pf.cfg['gui/redirect']),
                     _I('gui/coordsbox'),
                     _I('gui/showfocus', pf.cfg['gui/showfocus']),
@@ -394,7 +394,7 @@ def setRendering():
         accept()
 
     def createDialog():
-        matnames = pf.GUI.materials.keys()
+        matnames = list(pf.GUI.materials.keys())
         mat = vp.material
         print("createDialog: %s" % vp.settings.lighting)
 
