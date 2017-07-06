@@ -594,6 +594,8 @@ def create_points(color=0, obj=None):
         if isNoneOrEmpty(p):
             undraw(D)
             break
+        else:
+            p = p.squeeze()
         s = '%s'%array2string(p, separator=',')
         printMessage(s, color=col) # print in color on pyFormex message board
         D+=[
