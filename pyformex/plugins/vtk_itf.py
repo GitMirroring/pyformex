@@ -1225,7 +1225,7 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
 # TODO
 # - verify against vmtkDistanceOfPoints
 # - add the multiprocessing option like vmtkDistanceOfPoints
-def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
+def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False):
     """Computes the distance of object from a reference object ref
 
     Parameters:
@@ -1236,13 +1236,16 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
         If not specified, otherwise normals are computed using vtkPolyDataNormals.
     - `loctol`: float. Tolerance for the locator precision.
     - `normtol`: float. Tolerance for the signed distance vector.
-
+    - `return_cellids`: boolean. If True an array containing the cell ids of the `ref`
+        closest to each point of `self`
+    
+    
     Returns a tuple with the distances, distance vectors, and signed distances.
 
     """
     from vtk import mutable,vtkPolyDataNormals, vtkCellLocator, vtkGenericCell
     from pyformex.arraytools import length,dotpr
-    
+
     point = zeros([3])
 
     self = convert2VPD(self,clean=False)
@@ -1256,20 +1259,20 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
         normals.ComputeCellNormalsOn()
         normals=SetInput(normals,ref)
         normals = Update(normals)
-        #~ normals = self.GetPointData().GetNormals()
         normals = normals.GetOutput().GetCellData().GetNormals()
-    #~ print(normals)
 
+    
     loc = vtkCellLocator()
     loc.SetDataSet(ref)
     loc.SetTolerance(loctol)
     loc.BuildLocator()
     loc=Update(loc)
-
+    
     dist=[[],[],[]]
     cellnids=[]
     nxcell=[]
-
+    hitcellid=[]
+    
     for i in range(npts):
         self.GetPoint(i,point)
         celltmp = vtkGenericCell()
@@ -1278,26 +1281,33 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5):
         disttmp = mutable(0.)
         closestPoint = zeros([3])
         loc.FindClosestPoint(point,closestPoint,celltmp,cellidtmp,subid,disttmp)
+
         distanceVector = closestPoint-point
         distance = length(distanceVector)
 
         dist[0].append(distance)
         dist[1].append((distanceVector).tolist())
+    
+        cellnids.append(int(cellidtmp))
+        #~ hitcellid.append(loc.FindCell(closestPoint)
 
-        cellnids.append(loc.FindCell(closestPoint))
         if normals is not None:
             nxcell.append(normals.GetTuple3(cellnids[-1]))
 
     dist[2] = asarray(dist[0]).copy()
+    nxcell = asarray(nxcell)
+    cellnids = asarray(cellnids)
+    hitcellid = asarray(hitcellid)
+    
     if normals is not None:
-        nxcell = asarray(nxcell)
         dist[2][where(dotpr(nxcell,dist[1])<=normtol)] *= -1
 
     dist=[asarray(d) for d in dist]
-
-    return dist
-
-
+    if not(return_cellids):
+        return dist
+    else:
+        return dist,cellnids
+        
 def meshQuality(self,measure):
     """Compute the quality of the elements using a given metric.
 
