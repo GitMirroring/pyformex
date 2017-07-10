@@ -622,6 +622,7 @@ class PolyLine(Curve):
                 raise ValueError("Only Formices with plexitude 1 or 2 can be converted to PolyLine")
 
         else:
+            # This allows any Coords initialization, e.g. with a pattern string!
             coords = Coords(coords)
 
         if coords.ndim != 2 or coords.shape[1] != 3 or coords.shape[0] < 2:
@@ -824,15 +825,45 @@ class PolyLine(Curve):
             return d
 
 
+    def cosAngles(self):
+        """Return the cosinus of the angles between subsequent segments.
+
+        Returns an array of floats in the range [-1.0..1.0]. The value
+        at index i is the cosinus of the angle between the segment i and
+        the segment i-1. The number of floats is always equal to the number
+        of points.
+
+        If the curve is not closed, the first value is the cosinus of the
+        angle between the last and the first segment, while the last value
+        is always equal to 1.0.
+
+        Where a curve has two subsequent coincident points, the value for the
+        the first point will be 1.0. Where a curve has more than two
+        subsequent coincident points, NAN values will result.
+
+        Examples:
+
+        >>> C1 = PolyLine('01567')
+        >>> C2 = PolyLine('01567',closed=True)
+        >>> C3 = PolyLine('015674')
+        >>> print(C1.cosAngles())
+        [-0.71  0.71  0.    0.    1.  ]
+        >>> print(C2.cosAngles())
+        [ 0.    0.71  0.    0.    0.71]
+        >>> print(C3.cosAngles())
+        [ 0.    0.71  0.    0.    0.71  1.  ]
+        """
+        d = self.directions()
+        return vectorPairCosAngle(roll(d, 1, axis=0), d)
+
+
     def _compensate(self,end=0,cosangle=0.5):
         """_Compensate an end discontinuity over a piece of curve.
 
         An end discontinuity in the curve is smeared out over a part of
         the curve where no sharp angle occur with cosangle < 0.5
         """
-        v = self.vectors()
-        print("VECTORS", v)
-        cosa = vectorPairCosAngle(roll(v, 1, axis=0), v)
+        cosa = self.cosAngles()
         print("COSA", cosa)
         L = self.lengths()
         if end < 0:
