@@ -58,7 +58,7 @@ class Curve(Geometry):
     Attributes:
 
     - `coords`: coordinates of points defining the curve
-    - `parts`:  number of parts (e.g. straight segments of a polyline)
+    - `nparts`:  number of parts (e.g. straight segments of a polyline)
     - `closed`: is the curve closed or not
     - `range`: [min,max], range of the parameter: default 0..1
 
@@ -263,12 +263,21 @@ class Curve(Geometry):
         Returns a list of open curves of the same type as the original.
         """
         if split is None:
-            split = list(range(1, self.nparts))
-        elif arraytools.isInt(split):
-            split = [split]
-        start = [0] + split
-        end = split + [self.nparts]
-        return [ self.parts(j, k) for j, k in zip(start, end) ]
+            split = arange(1, self.nparts)
+        else:
+            if arraytools.isInt(split):
+                split = [split]
+            split = unique(split)
+        if self.closed:
+            if split[-1] != split[0]+self.nparts:
+                split = concatenate([split,[split[0]]])
+        else:
+            if split[0] != 0:
+                split = concatenate([[0],split])
+            if split[-1] != self.nparts:
+                split = concatenate([split,[self.nparts]])
+        print(split)
+        return [ self.parts(j, k) for j, k in zip(split[:-1],split[1:]) ]
 
 
     def length(self):
@@ -857,6 +866,28 @@ class PolyLine(Curve):
         return vectorPairCosAngle(roll(d, 1, axis=0), d)
 
 
+    def splitByAngle(self,cosangle=0.0):
+        """Split a curve at points with high change of direction.
+
+        Parameters:
+
+        - `cosangle`: float: threshold value for the cosinus of the angle
+          between subsequent segment vectors. The curve will be split at
+          all points where the value of :meth:`cosAngles` is (algebraicallly)
+          lower than or equal to this threshold value. The default value will
+          split the curve where the direction changes with more than 90
+          degrees. A value 1.0 will split the curve at all points. A value
+          of -1.0 will only split where the curve direction exactly reverses.
+
+        Returns a list of PolyLines, where each PolyLine has limited direction
+        changes. Major changes in direction occur between the PolyLines.
+
+        """
+        w = where(self.cosAngles() <= cosangle)[0]
+        print("Split at %s" % w)
+        return self.split(w)
+
+
     def _compensate(self,end=0,cosangle=0.5):
         """_Compensate an end discontinuity over a piece of curve.
 
@@ -1062,11 +1093,22 @@ class PolyLine(Curve):
     def parts(self, j, k):
         """Return a PolyLine containing only segments j to k (k not included).
 
+        j and k should be in the range [0:nparts]. For an open curve j < k.
+        For a closed curve a value k<=j is allowed, to get parts spanning
+        the point 0 as a single (open) PolyLine.
+
         The resulting PolyLine is always open.
         """
         start = j
         end = k + 1
-        return PolyLine(control=self.coords[start:end], closed=False)
+        if start < end:
+            coords = self.coords[start:end]
+        else:
+            if self.closed:
+                coords = concatenate([self.coords[start:],self.coords[:end]])
+            else:
+                raise ValueError("For open curves k>j is required")
+        return PolyLine(control=coords, closed=False)
 
 
     def cutWithPlane(self,p,n,side=''):
