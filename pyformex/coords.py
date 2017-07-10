@@ -124,6 +124,12 @@ class Coords(ndarray):
     >>> print(X)
     [[ 0.  1.  2.]
      [ 0.  4.  9.]]
+    >>> print(Coords('0123'))
+    [[ 0.  0.  0.]
+     [ 1.  0.  0.]
+     [ 1.  1.  0.]
+     [ 0.  1.  0.]]
+
     """
     #
     # :DEV
@@ -148,6 +154,8 @@ class Coords(ndarray):
         else:
             # turn the data into an array, and copy if requested
             # DO NOT ADD ndmin=1 HERE ! (see below)
+            if isinstance(data,str):
+                data = pattern(data,aslist=True)
             ar = array(data, dtype=dtyp, copy=copy)
 
         #
