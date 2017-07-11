@@ -142,8 +142,8 @@ class Mesh(Geometry):
             try:
                 # initialize from a single object
                 if isinstance(coords, Coords):
-                    coords = Formex(coords)
-                if isinstance(coords, Mesh):
+                    M = Mesh(coords,arange(coords.ncoords()))
+                elif isinstance(coords, Mesh):
                     M = coords
                 else:
                     M = coords.toMesh()
