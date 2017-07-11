@@ -268,6 +268,8 @@ class Curve(Geometry):
             if arraytools.isInt(split):
                 split = [split]
             split = unique(split)
+        if len(split) == 0:
+            return [ self.copy() ]
         if self.closed:
             if split[-1] != split[0]+self.nparts:
                 split = concatenate([split,[split[0]]])
@@ -276,7 +278,6 @@ class Curve(Geometry):
                 split = concatenate([[0],split])
             if split[-1] != self.nparts:
                 split = concatenate([split,[self.nparts]])
-        print(split)
         return [ self.parts(j, k) for j, k in zip(split[:-1],split[1:]) ]
 
 
@@ -866,7 +867,7 @@ class PolyLine(Curve):
         return vectorPairCosAngle(roll(d, 1, axis=0), d)
 
 
-    def splitByAngle(self,cosangle=0.0):
+    def splitByAngle(self,cosangle=0.0,angle=None,angle_spec=DEG):
         """Split a curve at points with high change of direction.
 
         Parameters:
@@ -878,13 +879,19 @@ class PolyLine(Curve):
           split the curve where the direction changes with more than 90
           degrees. A value 1.0 will split the curve at all points. A value
           of -1.0 will only split where the curve direction exactly reverses.
+        - `angle`: float: if specified, cosangle will be computed from
+          cosd(angle,angle_spec)
+        - `angle_spec`: float: units used for the angle. Thiis is the number
+          of radians for 1 unit.
 
         Returns a list of PolyLines, where each PolyLine has limited direction
         changes. Major changes in direction occur between the PolyLines.
 
         """
+        if isFloat(angle):
+            cosangle = cosd(angle,angle_spec)
         w = where(self.cosAngles() <= cosangle)[0]
-        print("Split at %s" % w)
+        #print("Split at %s" % w)
         return self.split(w)
 
 
