@@ -184,7 +184,7 @@ wheelzoom = 'area'    # action performed by the wheel ('area', 'dolly', 'lens')
 # - add to selection
 # - remove from selection
 # Available modifier names are 'NONE', 'SHIFT', 'CTRL', 'ALT', 'META'
-mouse_mod_move = [ 'ALT', 'META' ]
+mouse_mod_move = [ 'NONE', 'ALT', 'META' ]
 mouse_mod_set = 'SHIFT'
 mouse_mod_add = 'NONE'
 mouse_mod_remove = 'CTRL'
