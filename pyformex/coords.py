@@ -2036,6 +2036,15 @@ class Coords(ndarray):
         return (x, s.reshape(self.shape[:-1]))
 
 
+    def unique(self,**kargs):
+        """Returns the unique points after fusing.
+
+        This works just like :meth:`fuse` and takes the same arguments,
+        but only returns the first argument.
+        """
+        return self.fuse(**kargs)[0]
+
+
     def adjust(self,**kargs):
         """Find (almost) identical nodes and adjust them to be identical.
 
