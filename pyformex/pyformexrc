@@ -178,8 +178,16 @@ wheelzoomfactor = -0.25  # enlargement factor for the wheelzoom
 dynazoom = ['area','dolly']     # preferred zoom technique ('area', 'dolly', 'lens' or 'none')
 wheelzoom = 'area'    # action performed by the wheel ('area', 'dolly', 'lens')
 
-# Which modifier keys are to be used to handle mouse movement during picking
-mouse_mov_mod = [ 'ALT', 'META' ]
+# Which modifier keys are to be used during picking to
+# - move (pan, rotate, zoom)
+# - set selection
+# - add to selection
+# - remove from selection
+# Available modifier names are 'NONE', 'SHIFT', 'CTRL', 'ALT', 'META'
+mouse_mod_move = [ 'ALT', 'META' ]
+mouse_mod_set = 'NONE'
+mouse_mod_add = 'SHIFT'
+mouse_mod_remove = 'CTRL'
 
 startup_warning = 'warn_default_gl'
 easter_egg = True

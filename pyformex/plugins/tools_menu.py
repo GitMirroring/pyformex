@@ -206,43 +206,207 @@ def query_edges():
     query('edge')
 
 
-    # TODO: Should be adapted to new picked actor index !
-def pickSinglePoint(pickable=None):
-    """Pick a single point and return Actor index, Actor type, Point index and Point coordinates.
+##################### operations on picked objects #####################
 
-    A point is selected with left click and accepted (returned) with right click or ENTER.
-    If your selection is empty it asks you to re-select until you get a valid selection.
-    You can escape the picking without selecting a point by pushing Cancel on GUI
-    or ESC on Keyboard. In this case a None is returned.
+def report_selection():
+    if selection is None:
+        warning("You need to pick something first.")
+        return
+    print(report(selection))
 
-    Examples:
-    obj1.attrib.pickable = True # default
-    obj2.attrib(pickable=False)
-    draw(obj1)
-    draw(obj2)
-    pic = pickSinglePoint() # you can only pick points of obj1
 
-    OR
+def edit_point(pt):
+    x, y, z = pt
+    dia = None
+    def close():
+        dia.close()
+    def accept():
+        dia.acceptData()
+        res = dia.results
+        return [ res[i] for i in 'xyz' ]
 
-    D = draw(obj)
-    pic = pickSinglePoint(pickable=[obj,])
+    dia = widgets.InputDialog(
+        items = [_I(x=x, y=y, z=z),]
+        )
+    dia.show()
+
+
+def edit_points(K):
+    if K.obj_type == 'point':
+        for k in K.keys():
+            o = pf.canvas.actors[k].object
+            n =  _drawables.names[k]
+            ind = K[k]
+            print("CHANGING points %s of object %s" % (ind, n))
+            print(o[ind])
+
+
+def setpropCollection(K, prop):
+    """Set the property of a collection.
+
+    prop should be a single non-negative integer value or None.
+    If None is given, the prop attribute will be removed from the objects
+    in collection even the non-selected items.
+    If a selected object does not have a setProp method, it is ignored.
+    """
+    if K.obj_type == 'actor':
+        obj = [ pf.canvas.actors[i] for i in K.get(-1, []) ]
+        for o in obj:
+            if hasattr(o, 'setProp'):
+                o.setProp(prop)
+
+    elif K.obj_type in ['element', 'point']:
+        for k in K.keys():
+            a = pf.canvas.actors[k]
+            o = a.object
+            ## print "SETPROP ACTOR %s" % type(o)
+            ## print _drawables
+            ## n = _drawables.names[k]
+            ## print "SETPROP DRAWABLE %s" % n
+            ## O = named(n)
+            ## print 'From actor: %s' % id(o)
+            ## print 'From name: %s' % id(O)
+            ## if id(o) != id(O):
+            ##     raise RuntimeError("The id of the drawn object does not match the selection"
+            if prop is None:
+                o.setProp(prop)
+            elif hasattr(o, 'setProp'):
+                if not hasattr(o, 'prop') or o.prop is None:
+                    o.setProp(0)
+                o.prop[K[k]] = prop
+                o.setProp(o.prop)
+                a.setColor(o.prop)
+                ## a.redraw(mode=pf.canvas.rendermode) # GDS this redraw does not exist
+                pf.canvas.removeActor([a]) # GDS
+                pf.canvas.addActor(a) # GDS
+
+
+def setprop_selection():
+    """Set the property of the current selection.
+
+    A property value is asked from the user and all items in the selection
+    that have property have their value set to it.
+    """
+    if selection is None:
+        warning("You need to pick something first.")
+        return
+    print(selection)
+    res = askItems([['property', 0]],
+                   caption = 'Set Property Number for Selection (negative value to remove)')
+    if res:
+        prop = int(res['property'])
+        if prop < 0:
+            prop = None
+        setpropCollection(selection, prop)
+        removeHighlight()
+
+
+def focus_selection(K=None):
+    """Focus on the specified or current selection.
 
     """
-    while True:
-        print ('pick one single point')
-        K = pick(mode='point',filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
-        if pf.canvas.selection_accepted == False:
-            warning('you want to ESCAPE the picking functionality')
-            return None
-        elif len(K.keys()) == 1 and len(K[K.keys()[0]]) == 1:
-            k = K.keys()[0]
-            v = K[k]
-            p = v[0]
-            A = pf.canvas.actors[k]
-            x = A.object.points()
-            return k, A.getType(), p, x[p]
-        else:
-            showInfo("Invalid picking: try again")
+    removeHighlight()
+    if K is None:
+        K = selection
+    if K is None:
+        warning("You need to pick some points first.")
+        return
+    print(K)
+    if K.obj_type != 'point':
+        warning("You need to pick some points first.")
+        return
+    X = []
+    for k in K.keys():
+        a = pf.canvas.actors[k]
+        o = a.object
+        x = o.coords[K[k]]
+        X.append(x.center())
+    X = Coords(X).center()
+    focus(X)
+
+
+def grow_selection():
+    if selection is None:
+        warning("You need to pick something first.")
+        return
+    print(selection)
+    res = askItems([('mode', 'node', 'radio', ['node', 'edge']),
+                    ('nsteps', 1),
+                    ],
+                   caption = 'Grow method',
+                   )
+    if res:
+        growCollection(selection,**res)
+    print(selection)
+    pf.canvas.highlightElements(selection)
+
+
+def partition_selection():
+    """Partition the current selection and show the result."""
+    if selection is None:
+        warning("You need to pick something first.")
+        return
+    if not selection.obj_type in ['actor', 'element']:
+        warning("You need to pick actors or elements.")
+        return
+    for A in pf.canvas.actors:
+        if not A.getType() == TriSurface:
+            warning("Currently I can only partition TriSurfaces." )
+            return
+    partitionCollection(selection)
+    pf.canvas.highlightPartitions(selection)
+
+
+def get_partition():
+    """Select some partitions from the current selection and show the result."""
+    if selection is None:
+        warning("You need to pick something first.")
+        return
+    if not selection.obj_type in ['partition']:
+        warning("You need to partition the selection first.")
+        return
+    res = askItems([['property', [1]]],
+                 caption='Partition property')
+    if res:
+        prop = res['property']
+        getPartition(selection, prop)
+        pf.canvas.highlightPartitions(selection)
+
+
+def export_selection():
+    if selection is None:
+        warning("You need to pick something first.")
+        return
+    sel = getCollection(selection)
+    if len(sel) == 0:
+        warning("Nothing to export!")
+        return
+    options = ['List', 'Single items']
+    default = options[0]
+    if len(sel) == 1:
+        default = options[1]
+    res = askItems([
+        _I('Export with name', ''),
+        _I('Export as', default, itemtype='radio', choices=options),
+        ])
+    if res:
+        name = res['Export with name']
+        opt = res['Export as'][0]
+        if opt == 'L':
+            export({name:sel})
+        elif opt == 'S':
+            export(dict([ (name+"-%s"%i, v) for i, v in enumerate(sel)]))
+
+
+def actor_dialog():
+    print("actor_dialog")
+    if selection is None or not selection.obj_type == 'actor':
+        warning("You need to pick some actors first.")
+        return
+
+    actors = [ pf.canvas.actors[i] for i in selection.get(-1, []) ]
+    print("Creating actor dialog for %s actors" % len(actors))
+    actorDialog(selection.get(-1, []))
 
 
 ##################### Create Points and Labels ###################
@@ -464,6 +628,50 @@ def isPerspective():
 
 
 ########################## DEPRECATED #######################
+
+# These functions are deprecated because they seem to solve a single
+# user's needs and are not general enough or do not cooperate well with
+# the other tools or do not use the same design principles.
+# Please use standard tools instead, combining, improving them where needed.
+# (In short, these funnctions do too much at once).
+
+    # TODO: Should be adapted to new picked actor index !
+def pickSinglePoint(pickable=None):
+    """Pick a single point and return Actor index, Actor type, Point index and Point coordinates.
+
+    A point is selected with left click and accepted (returned) with right click or ENTER.
+    If your selection is empty it asks you to re-select until you get a valid selection.
+    You can escape the picking without selecting a point by pushing Cancel on GUI
+    or ESC on Keyboard. In this case a None is returned.
+
+    Examples:
+    obj1.attrib.pickable = True # default
+    obj2.attrib(pickable=False)
+    draw(obj1)
+    draw(obj2)
+    pic = pickSinglePoint() # you can only pick points of obj1
+
+    OR
+
+    D = draw(obj)
+    pic = pickSinglePoint(pickable=[obj,])
+
+    """
+    while True:
+        print ('pick one single point')
+        K = pick(mode='point',filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
+        if pf.canvas.selection_accepted == False:
+            warning('you want to ESCAPE the picking functionality')
+            return None
+        elif len(K.keys()) == 1 and len(K[K.keys()[0]]) == 1:
+            k = K.keys()[0]
+            v = K[k]
+            p = v[0]
+            A = pf.canvas.actors[k]
+            x = A.object.points()
+            return k, A.getType(), p, x[p]
+        else:
+            showInfo("Invalid picking: try again")
 
 
 def _create_point():
@@ -787,207 +995,6 @@ def query_angles2D(color=0):
             break
         D+=res[0]
         color+=1
-
-
-def report_selection():
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    print(report(selection))
-
-
-def edit_point(pt):
-    x, y, z = pt
-    dia = None
-    def close():
-        dia.close()
-    def accept():
-        dia.acceptData()
-        res = dia.results
-        return [ res[i] for i in 'xyz' ]
-
-    dia = widgets.InputDialog(
-        items = [_I(x=x, y=y, z=z),]
-        )
-    dia.show()
-
-
-def edit_points(K):
-    if K.obj_type == 'point':
-        for k in K.keys():
-            o = pf.canvas.actors[k].object
-            n =  _drawables.names[k]
-            ind = K[k]
-            print("CHANGING points %s of object %s" % (ind, n))
-            print(o[ind])
-
-
-def setpropCollection(K, prop):
-    """Set the property of a collection.
-
-    prop should be a single non-negative integer value or None.
-    If None is given, the prop attribute will be removed from the objects
-    in collection even the non-selected items.
-    If a selected object does not have a setProp method, it is ignored.
-    """
-    if K.obj_type == 'actor':
-        obj = [ pf.canvas.actors[i] for i in K.get(-1, []) ]
-        for o in obj:
-            if hasattr(o, 'setProp'):
-                o.setProp(prop)
-
-    elif K.obj_type in ['element', 'point']:
-        for k in K.keys():
-            a = pf.canvas.actors[k]
-            o = a.object
-            ## print "SETPROP ACTOR %s" % type(o)
-            ## print _drawables
-            ## n = _drawables.names[k]
-            ## print "SETPROP DRAWABLE %s" % n
-            ## O = named(n)
-            ## print 'From actor: %s' % id(o)
-            ## print 'From name: %s' % id(O)
-            ## if id(o) != id(O):
-            ##     raise RuntimeError("The id of the drawn object does not match the selection"
-            if prop is None:
-                o.setProp(prop)
-            elif hasattr(o, 'setProp'):
-                if not hasattr(o, 'prop') or o.prop is None:
-                    o.setProp(0)
-                o.prop[K[k]] = prop
-                o.setProp(o.prop)
-                a.setColor(o.prop)
-                ## a.redraw(mode=pf.canvas.rendermode) # GDS this redraw does not exist
-                pf.canvas.removeActor([a]) # GDS
-                pf.canvas.addActor(a) # GDS
-
-
-def setprop_selection():
-    """Set the property of the current selection.
-
-    A property value is asked from the user and all items in the selection
-    that have property have their value set to it.
-    """
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    print(selection)
-    res = askItems([['property', 0]],
-                   caption = 'Set Property Number for Selection (negative value to remove)')
-    if res:
-        prop = int(res['property'])
-        if prop < 0:
-            prop = None
-        setpropCollection(selection, prop)
-        removeHighlight()
-
-
-def focus_selection(K=None):
-    """Focus on the specified or current selection.
-
-    """
-    removeHighlight()
-    if K is None:
-        K = selection
-    if K is None:
-        warning("You need to pick some points first.")
-        return
-    print(K)
-    if K.obj_type != 'point':
-        warning("You need to pick some points first.")
-        return
-    X = []
-    for k in K.keys():
-        a = pf.canvas.actors[k]
-        o = a.object
-        x = o.coords[K[k]]
-        X.append(x.center())
-    X = Coords(X).center()
-    focus(X)
-
-
-def grow_selection():
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    print(selection)
-    res = askItems([('mode', 'node', 'radio', ['node', 'edge']),
-                    ('nsteps', 1),
-                    ],
-                   caption = 'Grow method',
-                   )
-    if res:
-        growCollection(selection,**res)
-    print(selection)
-    pf.canvas.highlightElements(selection)
-
-
-def partition_selection():
-    """Partition the current selection and show the result."""
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    if not selection.obj_type in ['actor', 'element']:
-        warning("You need to pick actors or elements.")
-        return
-    for A in pf.canvas.actors:
-        if not A.getType() == TriSurface:
-            warning("Currently I can only partition TriSurfaces." )
-            return
-    partitionCollection(selection)
-    pf.canvas.highlightPartitions(selection)
-
-
-def get_partition():
-    """Select some partitions from the current selection and show the result."""
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    if not selection.obj_type in ['partition']:
-        warning("You need to partition the selection first.")
-        return
-    res = askItems([['property', [1]]],
-                 caption='Partition property')
-    if res:
-        prop = res['property']
-        getPartition(selection, prop)
-        pf.canvas.highlightPartitions(selection)
-
-
-def export_selection():
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    sel = getCollection(selection)
-    if len(sel) == 0:
-        warning("Nothing to export!")
-        return
-    options = ['List', 'Single items']
-    default = options[0]
-    if len(sel) == 1:
-        default = options[1]
-    res = askItems([
-        _I('Export with name', ''),
-        _I('Export as', default, itemtype='radio', choices=options),
-        ])
-    if res:
-        name = res['Export with name']
-        opt = res['Export as'][0]
-        if opt == 'L':
-            export({name:sel})
-        elif opt == 'S':
-            export(dict([ (name+"-%s"%i, v) for i, v in enumerate(sel)]))
-
-
-def actor_dialog():
-    print("actor_dialog")
-    if selection is None or not selection.obj_type == 'actor':
-        warning("You need to pick some actors first.")
-        return
-
-    actors = [ pf.canvas.actors[i] for i in selection.get(-1, []) ]
-    print("Creating actor dialog for %s actors" % len(actors))
-    actorDialog(selection.get(-1, []))
 
 
 ###############################################################

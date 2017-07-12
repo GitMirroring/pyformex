@@ -94,13 +94,6 @@ ALLMODS = SHIFT | CTRL | ALT | META
 _modifiers = [NONE, SHIFT, CTRL, ALT, META]
 _modifiername = ['NONE', 'SHIFT', 'CTRL', 'ALT', 'META']
 
-# modifiers for picking actions
-# TODO: this should be made configurable
-_PICK_SET = NONE
-_PICK_ADD = SHIFT
-_PICK_REMOVE = CTRL
-
-
 def modifierFlag(mod):
     try:
         return _modifiers[_modifiername.index(mod)]
@@ -112,6 +105,12 @@ def modifierName(mod):
         return _modifiername[_modifiers.index(mod)]
     except:
         return 'UNKNOWN'
+
+# mouse modifiers used during picking actions
+_PICK_MOVE = [ modifierFlag(i) for i in pf.cfg['gui/mouse_mod_move'] ]
+_PICK_SET = modifierFlag(pf.cfg['gui/mouse_mod_set'])
+_PICK_ADD = modifierFlag(pf.cfg['gui/mouse_mod_add'])
+_PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
 
 
 ############### OpenGL Format #################################
@@ -387,10 +386,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 self.mousefnc[mod][button] = None
                 self.mousefncsaved[mod][button] = []
         # Initial mouse funcs are dynamic handling
-        # Also some odifier keys are bound to mouse movement operations
+        # Also some modifier keys are bound to mouse movement operations
         # These can be used during picking operations
 
-        for mod in set([NONE] + [ modifierFlag(modname) for modname in pf.cfg['gui/mouse_mov_mod'] ]):
+        for mod in set(_PICK_MOVE):
             self.setMouse(LEFT, self.dynarot, mod)
             self.setMouse(MIDDLE, self.dynapan, mod)
             self.setMouse(RIGHT, self.dynazoom, mod)
