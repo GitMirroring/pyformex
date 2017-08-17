@@ -218,10 +218,11 @@ class Drawable(Attributes):
             if self.vertexColor is not None:
                 #print("Shader suffix:[%s]" %  pf.options.shader)
                 if pf.options.shader == 'alpha':
-                    self.alpha = 0.5
+                    if self.alpha is None:
+                        self.alpha = 0.5
                     if self.vertexColor.shape[-1] == 3:
                         # Expand to 4 !!!
-                        self.vertexColor = at.growAxis(self.vertexColor,1,fill=0.5)
+                        self.vertexColor = at.growAxis(self.vertexColor,1,fill=self.alpha)
                 self.cbo = VBO(self.vertexColor.astype(float32))
                 if pf.options.shader == 'alpha':
                     size_report("Created cbo VBO",self.cbo)
