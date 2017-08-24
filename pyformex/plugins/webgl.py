@@ -598,7 +598,6 @@ r.render();
         if self.jsfile:
             htmlname = utils.changeExt(self.jsfile.name, '.html')
             self.jsfile.close()
-            body = ''
 
             if createdby:
                 if isinstance(createdby, int):
