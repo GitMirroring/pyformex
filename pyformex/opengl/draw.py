@@ -381,7 +381,7 @@ def draw(F,
 
         if single and actor is not None:
             # Draw all actors in a single shot
-            pf.canvas.addAdctor(actor)
+            pf.canvas.addActor(actor)
 
         view = opts.view
         bbox = opts.bbox
