@@ -1154,7 +1154,7 @@ def inertialDirections(x):
     I = x.inertia()
     Iprin, Iaxes = I.principal()
     C = I.ctr
-    X = x.trl(-C).rot(Iaxes)
+    X = x.trl(-C).rot(Iaxes.T)
     sizes = X.sizes()
     i = argsort(sizes)
     return Iaxes[i], sizes[i]
