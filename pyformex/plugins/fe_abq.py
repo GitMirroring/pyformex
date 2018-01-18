@@ -458,9 +458,13 @@ def fmtMaterial(mat):
 
     'HYPERELASTIC': has a required key 'model':
 
-    - model: one of 'OGDEN', 'POLYNOMIAL' or 'REDUCED POLYNOMIAL'
+    - model: one of 'OGDEN', 'POLYNOMIAL' or 'REDUCED POLYNOMIAL'. The number
+      of constants to be specified depends on the model and the order. The
+      temperature should not be included in the temperature.
     - order (opt): order of the model. If omitted, it is calculated from the
       number of constants specified.
+    - temp (opt): temperature at which these constants are valid. If omitted,
+      temperature is set to 0.0 degrees.
     - testdata:
 
     'ANISOTROPIC HYPERELASTIC': has a required key 'model':
@@ -569,26 +573,35 @@ def fmtMaterial(mat):
     elif elasticity == 'hyperelastic':
         model = mat.model.lower()
         order = mat.order
+        nconst = len(constants)
         if order is None:
-            nconst = len(constants)
             if model == 'ogden':
                 order = nconst // 3
-                mconst = 3*order
-
             elif model == 'polynomial':
                 order = (isqrt(25+8*nconst)-5) // 2
-                mconst = ((order+1)*(order+2)) // 2 + order - 1
-
             elif model  == 'reduced polynomial':
                 order = nconst // 2
-                mconst = 2*order
-
             else:
-                mconst = nconst
-                print('Sorry, number of constants for material %s is not checked' % model)
+                raise ValueError('Can not compute order for hyperelastic material, %s model' % model)
+        # required number of constants (not including the temp)
+        if model == 'ogden':
+            mconst = 3*order
+        elif model == 'polynomial':
+            mconst = ((order+1)*(order+2)) // 2 - 1 + order
+        elif model  == 'reduced polynomial':
+            mconst = 2*order
+        else:
+            mconst = nconst
+            print('For hyperelastic material, %s model, the number of constants is not checked' % model)
 
-            if mconst != nconst:
-                raise ValueError("Wrong number of material constants (%s) for order (%s) of %s model" % (nconst,mconst,model))
+        if mconst != nconst:
+            raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
+
+        # add the temperature constant
+        temp = float(mat.temp)
+        if temp is None:
+            temp = 0.0
+        constants = np.concatenate([constants,[temp]])
 
         cmd = Command('HYPERELASTIC',mat.model)
         if order is not None:
