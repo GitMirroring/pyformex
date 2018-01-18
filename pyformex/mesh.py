@@ -1205,10 +1205,9 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
           :func:`splitProp`) and do the fuse operation per part.
           Elements for which the value of `nparts` is negative will not
           be involved in the fuse operations.
-        - `nodes`: int array-like: a list of nod numbers. If specified,
+        - `nodes`: int array-like: a list of node numbers. If specified,
           only these nodes will be involved in the fuse operation. This
-          option can not be specified together when the `parts` option
-          is used.
+          option can not be used together with the `parts` option.
         - Extra arguments for tuning the fuse operation are passed to the
           :meth:`Coords:fuse` method.
 

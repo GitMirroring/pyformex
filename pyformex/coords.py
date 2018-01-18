@@ -1946,7 +1946,7 @@ class Coords(ndarray):
 
         - `coords`: the unique points as a :class:`Coords` object with shape
           (npoints,3),
-        - `elems`: an int array holding an index in the unique
+        - `index`: an int array holding an index in the unique
           coordinates array for each of the original nodes. The shape of
           the index array is equal to the shape of the input coords array
           minus the last dimension (also given by self.pshape()).
@@ -2065,8 +2065,8 @@ class Coords(ndarray):
            [ 1.1  1.   0. ]]
 
         """
-        coords,elems = self.fuse(**kargs)
-        return coords[elems]
+        coords,index = self.fuse(**kargs)
+        return coords[index]
 
 
     def match(self,coords,**kargs):
