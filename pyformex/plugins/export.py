@@ -38,16 +38,31 @@ class ObjFile(object):
     This class exports a mesh in Wavefront OBJ format
     (see `<http://en.wikipedia.org/wiki/Wavefront_.obj_file>`_).
 
+    The class instantiator takes a filename as parameter.
+    Normally, the file name should end in '.obj', but anything is accepted.
+    The ObjFile instance is a Context Manage
+
     Usage::
 
-      fil = ObjFile(PATH_TO_OBJFILE)
-      fil.write(MESH)
-      fil.close()
+      with ObjFile(PATH_TO_OBJFILE) as fil:
+          fil.write(MESH)
+
     """
 
     def __init__(self, filename):
-        self.file = open(filename, 'w')
-        self.file.write("# .obj file written by %s\n" % pf.Version())
+        self.filename = filename
+
+
+    def __enter__(self):
+        self.fil = open(self.filename, 'w')
+        self.fil.write("# .obj file written by %s\n" % pf.Version())
+        return self
+
+
+    def __exit__(self, *args):
+        self.fil.write('# End\n')
+        self.fil.close()
+
 
     def write(self,mesh,name=None):
         """Write a mesh to file in .obj format.
@@ -56,22 +71,17 @@ class ObjFile(object):
         coords and elems attributes.
         """
         if name is not None:
-            self.file.write("o %s\n" % str(name))
+            self.fil.write("o %s\n" % str(name))
 
         for v in mesh.coords:
-            self.file.write("v %s %s %s\n" % tuple(v))
+            self.fil.write("v %s %s %s\n" % tuple(v))
 
         # element code: p(oint), l(ine) or f(ace)
         nplex = mesh.elems.shape[1]
         code = { 1:'p', 2:'l' }.get(nplex, 'f')
         s = code+(' %s'*nplex)+'\n'
         for e in mesh.elems+1:   # .obj format starts at 1
-            self.file.write(s % tuple(e))
-
-    def close(self):
-        self.file.write('# End\n')
-        self.file.close()
-        self.file = None
+            self.fil.write(s % tuple(e))
 
 
 # End

@@ -162,9 +162,8 @@ def writeOBJ(fn, mesh, name=None):
     from pyformex.plugins.export import ObjFile
     if name is None and hasattr(mesh,'attrib'):
         name = mesh.attrib.name
-    fil = ObjFile(fn)
-    fil.write(mesh,name)
-    fil.close()
+    with ObjFile(fn) as fil:
+        fil.write(mesh,name)
 
 
 # Output of surface file formats
