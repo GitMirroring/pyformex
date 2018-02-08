@@ -871,7 +871,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
 
     D = []
     if p0 is None:
-        print ('starting point')
+        #~ print ('starting point')
         p0 = create_point()
     if isNoneOrEmpty(p0):
         undraw(D)
@@ -880,7 +880,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
     h0,v0 = p0c[:2]
     D += [draw(p0, **drawopt)]
     if p1 is None:
-        print ('end point')
+        #~ print ('end point')
         p1 = create_point()
     if isNoneOrEmpty(p1):
         undraw(D)
@@ -893,8 +893,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
         undraw(D)
         return query_distance2D(*args)
     d = length(p1-p0)
-    s = "*** Distance 2D report ***\n"
-    s += "[H %s, V %s] %s \n" % (h1-h0, v1-v0, d)
+    s = array2string(array([h1-h0, v1-v0, d] ), separator=',')
     printMessage(s, color=drawopt['color']) # print in color on pyFormex message board
     D+=[
     drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, mode='smooth',**drawopt),
@@ -968,6 +967,12 @@ def query_distances2D(color=0):
     Push on ESC or right mouse click or ENTER to terminate, otherwise it repeats.
     """
     D = []
+    dist = []
+    s = "\n*** Distance 2D ***\n"
+    s += 'Left Mouse Click to pickstarting point , then ending point.\n'
+    s += 'Press ESC or Right Click to escape functionality\n\n'
+    s += "[Horizontal Distance , Vertical Distance , Total Distance]\n"
+    print(s)
     while True:
         col = mycolor(color)
         drawopt = dict(color=col,bbox='last', view=None)
@@ -977,6 +982,12 @@ def query_distances2D(color=0):
             break
         D+=res[0]
         color+=1
+        dist.append(res[1].tolist()+[length(res[2])])
+    s = "\n*** Distance 2D report ***\n"
+    s += "[Horizontal Distance , Vertical Distance , Total Distance]\n"
+    s += array2string(asarray(dist), separator=',')
+    print(s)
+
 
 
 def query_angles2D(color=0):
@@ -986,6 +997,7 @@ def query_angles2D(color=0):
     Push on ESC to terminate, otherwise it repeats.
     """
     D = []
+    dist = []
     while True:
         col = mycolor(color)
         drawopt = dict(color=col,bbox='last', view=None)
@@ -995,7 +1007,7 @@ def query_angles2D(color=0):
             break
         D+=res[0]
         color+=1
-
+    
 
 ###############################################################
 
