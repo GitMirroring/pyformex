@@ -829,6 +829,12 @@ def query_point2D(color=0):
     Push on ESC to terminate, otherwise it repeats.
     """
     D = []
+    s = "*** Point 2D report ***\n"
+    s += 'left click somewhere on the screen\n'
+    s += 'Press ESC or Right Click to escape functionality\n\n'
+    s += "[Horizontal Coordinate , Vertical Coordinate]\n"
+    print(s)
+    points = []
     while True:
         col = mycolor(color)
         drawopt = dict(color=col,bbox='last', view=None)
@@ -837,17 +843,21 @@ def query_point2D(color=0):
             undraw(D)
             break
         p, CS = toCameraCS(P)
+        p = p[:2]
         b, c, d = p[0]*CS.u, p[0]*CS.u + p[1]*CS.v, p[1]*CS.v
-        s = "*** Point 2D report ***\n"
-        s += 'H %f V %f'%(p[0], p[1])
-        printMessage(s, color=col) # print in color on pyFormex message board
+        s = array2string(p, separator=',')
+        printMessage(s, color=drawopt['color']) # print in color on pyFormex message board
         D+=[
         draw(P, **drawopt),
         draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
         drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, mode='smooth',**drawopt) # smooth is needed for drawMarks
         ]
         color+=1
-
+        points.append(p)
+    s = "*** Point 2D report ***\n"
+    s += "[Horizontal Coordinate , Vertical Coordinate]\n"
+    s += array2string(asarray(points), separator=',')
+    print(s)
 
 def query_distance2D(p0=None, p1=None, drawopt=None):
     """2D distance between 2 points based on current camera
