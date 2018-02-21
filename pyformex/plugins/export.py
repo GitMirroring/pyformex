@@ -24,11 +24,16 @@
 
 """Classes and functions for exporting geometry in various formats.
 
+- ObjFile: wavefront .obj format
+- PlyFile: .ply format
 
+These classes do not necessarily implement all features of the specified
+formats. They are usually fitted to export and sometimes imports simple
+mesh format geometries.
 """
 from __future__ import absolute_import,division, print_function
 
-
+import sys
 import pyformex as pf
 
 
@@ -36,11 +41,11 @@ class ObjFile(object):
     """Export a mesh in OBJ format.
 
     This class exports a mesh in Wavefront OBJ format
-    (see `<http://en.wikipedia.org/wiki/Wavefront_.obj_file>`_).
+    (see `<https://en.wikipedia.org/wiki/Wavefront_.obj_file>`_).
 
     The class instantiator takes a filename as parameter.
     Normally, the file name should end in '.obj', but anything is accepted.
-    The ObjFile instance is a Context Manage
+    The ObjFile instance is a context manager.
 
     Usage::
 
@@ -81,6 +86,77 @@ class ObjFile(object):
         code = { 1:'p', 2:'l' }.get(nplex, 'f')
         s = code+(' %s'*nplex)+'\n'
         for e in mesh.elems+1:   # .obj format starts at 1
+            self.fil.write(s % tuple(e))
+
+
+
+class PlyFile(object):
+    """Export a mesh in PLY format.
+
+    This class exports a mesh in Polygon File Format
+    (see `<https://en.wikipedia.org/wiki/PLY_(file_format)`_).
+
+    The class instantiator takes a filename as parameter.
+    Normally, the file name should end in '.ply', but anything is accepted.
+    The PlyFile instance is a context manager.
+
+    Usage::
+
+      with PlyFile(PATH_TO_PLYFILE) as fil:
+          fil.write(MESH)
+
+    """
+
+    def __init__(self, filename, binary=False):
+        self.filename = filename
+        self.binary = binary
+
+
+    def __enter__(self):
+        self.fil = open(self.filename, 'w')
+        if self.binary:
+            fmt = 'binary_' + sys.byteorder + '_endian 1.0'
+        else:
+            fmt = 'ascii 1.0'
+
+        self.fil.write("""ply
+format %s 1.0
+comment .ply file written by %s
+""" % (fmt, pf.Version())
+        return self
+
+
+    def __exit__(self, *args):
+        self.fil.close()
+
+
+    def write(self,mesh,name=None):
+        """Write a mesh to file in .ply format.
+
+        mesh is a Mesh instance or another object having compatible
+        coords and elems attributes.
+        """
+        if name is not None:
+            self.fil.write("comment name=%s\n" % str(name))
+
+        self.fil.write("""element vertex %s
+property float x
+property float y
+property float z
+
+element face %s
+property list uchar int vertex_indices
+end_header
+""" % (mesh.ncoords(), mesh.nelems()))
+
+        for v in mesh.coords:
+            self.fil.write("v %s %s %s\n" % tuple(v))
+
+        # element code: p(oint), l(ine) or f(ace)
+        nplex = mesh.elems.shape[1]
+        code = { 1:'p', 2:'l' }.get(nplex, 'f')
+        s = code+(' %s'*nplex)+'\n'
+        for e in mesh.elems+1:   # .ply format starts at 1
             self.fil.write(s % tuple(e))
 
 
