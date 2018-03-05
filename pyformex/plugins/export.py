@@ -35,6 +35,7 @@ from __future__ import absolute_import,division, print_function
 
 import sys
 import pyformex as pf
+import numpy as np
 
 
 class ObjFile(object):
@@ -120,9 +121,9 @@ class PlyFile(object):
             fmt = 'ascii 1.0'
 
         self.fil.write("""ply
-format %s 1.0
+format %s
 comment .ply file written by %s
-""" % (fmt, pf.Version())
+""" %(fmt, pf.Version()))
         return self
 
 
@@ -130,33 +131,65 @@ comment .ply file written by %s
         self.fil.close()
 
 
-    def write(self,mesh,name=None):
+    def write(self,mesh,name=None,color_table= None):
         """Write a mesh to file in .ply format.
 
         mesh is a Mesh instance or another object having compatible
         coords and elems attributes.
+        name is the output file name 
+        colortable is a list of 2 elements. The first entry is a string taht can assume
+        2 values 'v' or 'e', to indicate whether the color table represents nodal or 
+        element values. The second entry is an array of shape (ncoords,3) or
+        (nelems,3) of interger RGB values between 0 and 255. If RGB values 
+        are passed as float between 0 and 1, they will be converted to RGB integers.
         """
         if name is not None:
             self.fil.write("comment name=%s\n" % str(name))
-
+        
+        coords = mesh.coords.astype('object')
+        els = mesh.elems.astype('object')
+        nplex = mesh.elems.shape[1]
+        el_type = {2:'edge'}.get(nplex, 'face')
+        vcol_type = ecol_type = ''
+        if el_type == 'edge':
+            eprop_type = """property int vertex1
+property int vertex2
+"""
+        else:  
+            eprop_type = """property list uchar int vertex_indices
+"""
+            
+        if color_table is not None:
+            color_location, color_table = color_table
+            if not(color_table.dtype == int): 
+                color_table = (255*color_table.clip(0.,1.)).astype(np.int32)
+            # float can be added but they are implemented yet
+            cprop_type = {}.get(color_table.dtype, 'uchar')
+            cprop_types = """property %s red
+property %s green
+property %s blue
+"""%((cprop_type,)*3)
+            if color_location == 'v':
+                vcol_type = cprop_types
+                coords = np.hstack([coords, color_table])
+            if color_location == 'e':
+                ecol_type = cprop_types
+                els = np.hstack([els, color_table])
         self.fil.write("""element vertex %s
 property float x
 property float y
 property float z
+%selement %s %s
+%s%send_header
+""" % (mesh.ncoords(), vcol_type, el_type, mesh.nelems(), eprop_type, ecol_type))
 
-element face %s
-property list uchar int vertex_indices
-end_header
-""" % (mesh.ncoords(), mesh.nelems()))
 
-        for v in mesh.coords:
-            self.fil.write("v %s %s %s\n" % tuple(v))
-
-        # element code: p(oint), l(ine) or f(ace)
-        nplex = mesh.elems.shape[1]
-        code = { 1:'p', 2:'l' }.get(nplex, 'f')
-        s = code+(' %s'*nplex)+'\n'
-        for e in mesh.elems+1:   # .ply format starts at 1
+        for v in coords:
+            self.fil.write('%s '*coords.shape[1]%tuple(v) +'\n')
+            
+        code = {2:'' }.get(nplex, '%s '%nplex)
+        s = code+('%s '*els.shape[1])+'\n'
+        for e in els: 
             self.fil.write(s % tuple(e))
 
 
