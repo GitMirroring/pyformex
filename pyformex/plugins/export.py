@@ -161,8 +161,8 @@ property int vertex2
             
         if color_table is not None:
             color_location, color_table = color_table
-            if not(color_table.dtype == int): 
-                color_table = (255*color_table.clip(0.,1.)).astype(np.int32)
+            if not(np.issubclass_(color_table.dtype.type, np.integer)):
+                color_table = (255*color_table.clip(0.,1.)).astype(np.integer)
             # float can be added but they are implemented yet
             cprop_type = {}.get(color_table.dtype, 'uchar')
             cprop_types = """property %s red
