@@ -141,7 +141,7 @@ class ColorScale(object):
 
 
 class ColorLegend(object):
-    """A colorlegend divides a in a number of subranges.
+    """A colorlegend divides a ColorScale in a number of subranges.
 
     Parameters:
 
@@ -153,6 +153,8 @@ class ColorLegend(object):
     is divided in ``n/2`` subranges. In each case the legend has ``n``
     subranges limited by ``n+1`` values. The ``n`` colors of the legend
     correspond to the middle value of each subrange.
+
+    See also :class:`opengl.decors.ColorLegend`.
     """
 
     def __init__(self, colorscale, n):

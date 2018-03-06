@@ -105,13 +105,13 @@ class ColorLegend(Actor):
     guide to decode the colors. The ColorLegend decoration provides
     such a color legend. This class only provides the visual details of
     the scale. The conversion of the numerical values to the matching colors
-    is provided by the :class:`colorscale.ColorLegend` class.
+    is provided by the :class:`colorscale.ColorScale` class.
 
     Parameters:
 
     - `colorscale`: a :class:`colorscale.ColorScale` instance providing
       conversion between numerical values and colors
-    - `colorlegend`: int: the number of different colors to use.
+    - `ncolors`: int: the number of different colors to use.
     - `x,y,w,h`: four integers specifying the position and size of the
       color bar rectangle
     - `ngrid`: int: number of intervals for the grid lines to be shown.
@@ -141,8 +141,7 @@ class ColorLegend(Actor):
 
     Some practical guidelines:
 
-    - The number of colors is defined by the ``colorlegend`` argument.
-    - Large numbers of colors result inb a quasi continuous color scheme.
+    - Large numbers of colors result in a quasi continuous color scheme.
     - With a high number of colors, grid lines disturb the image, so either
       use ``ngrid=0`` or ``ngrid=`` to only draw a border around the colors.
     - With a small number of colors, set ``ngrid = len(colorlegend.colors)``
@@ -153,9 +152,9 @@ class ColorLegend(Actor):
     - When using both grid lines and labels, set both ``ngrid`` and ``nlabel``
       to the same number or make one a multiple of the other. Not doing so
       may result in a very confusing picture.
-    - The best practices are to use either a low number of colors (<=20) and
-      the default ``ngrid`` and ``nlabel``, or a high number of colors (>=200)
-      and the default values or a low value for ``nlabel``.
+    - The best practice is to either use a low number of colors (<=20) and
+      the default ``ngrid`` and ``nlabel``, or to use a high number of colors
+      (>=200) and the default values or a low value for ``nlabel``.
 
     The `ColorScale` example script provides opportunity to experiment with
     different settings.
