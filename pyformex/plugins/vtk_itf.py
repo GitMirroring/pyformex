@@ -525,7 +525,10 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
     if checkMesh:
         if not checkClean(mesh):
             utils.warn("warn_writevtp_notclean")
-
+        dupl = mesh.elems.listDuplicate()
+        if len(dupl)>0:
+            utils.warn("warn_writevtp_duplicates", data=(np.array2string(dupl, separator=',')))
+            
     ftype = os.path.splitext(fn)[1]
     ftype = ftype.strip('.').lower()
     if writernm is None:
