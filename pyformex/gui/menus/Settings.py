@@ -665,7 +665,7 @@ def editPreferences():
     pyFormex. This will remain active until the user selects the
     'File->Save Preferences Now' option from the GUI.
     """
-    from ..main import savePreferences
+    from pyformex.main import savePreferences
     if pf.preffile is None:
         pf.warning("You have no writable preferences file")
         return
