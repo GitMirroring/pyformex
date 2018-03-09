@@ -532,10 +532,10 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
     ftype = os.path.splitext(fn)[1]
     ftype = ftype.strip('.').lower()
     if writernm is None:
-        if ftype=='vtp':
+        if ftype == 'vtp':
             writer = vtkXMLPolyDataWriter()
             lvtk = convert2VPD(mesh, clean=True) # also clean=False?
-        elif ftype=='vtk':
+        elif ftype == 'vtk':
             writer = vtkDataSetWriter()
             lvtk = convert2VTU(mesh)
         else:
@@ -554,24 +554,24 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
         if fielddata[k].shape[0]!=mesh.nelems():
             print((fielddata[k].shape,))
             utils.warn("warn_writevtp_shape")
-        fielddata = array2VTK(fielddata[k],vtype)
-        fielddata.SetName(k)
-        lvtk.GetFieldData().AddArray(fielddata)
+        vtkdata = array2VTK(fielddata[k],vtype)
+        vtkdata.SetName(k)
+        lvtk.GetFieldData().AddArray(vtkdata)
     for k in celldata.keys(): # same numbering of mesh.elems
         vtype = vtkDoubleArray().GetDataType()
         if celldata[k].shape[0]!=mesh.nelems():
             utils.warn("warn_writevtp_shape")
-        celldata = array2VTK(celldata[k],vtype)
-        celldata.SetName(k)
-        lvtk.GetCellData().AddArray(celldata)
+        vtkdata = array2VTK(celldata[k],vtype)
+        vtkdata.SetName(k)
+        lvtk.GetCellData().AddArray(vtkdata)
     for k in pointdata.keys(): # same numbering of mesh.coords
         vtype = vtkDoubleArray().GetDataType()
         if pointdata[k].shape[0]!=mesh.ncoords(): # mesh should be clean!!
             print((pointdata[k].shape, mesh.ncoords()))
             utils.warn("warn_writevtp_shape2")
-        pointdata = array2VTK(pointdata[k],vtype)
-        pointdata.SetName(k)
-        lvtk.GetPointData().AddArray(pointdata)
+        vtkdata = array2VTK(pointdata[k],vtype)
+        vtkdata.SetName(k)
+        lvtk.GetPointData().AddArray(vtkdata)
     #~ print(('************lvtk', lvtk))
     writer = SetInput(writer,lvtk)
     writer.SetFileName(fn)
