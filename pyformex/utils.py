@@ -322,6 +322,7 @@ file_description = OrderedDict([
     ('neu', 'Gambit Neutral files (*.neu)'),
     ('obj', 'Wavefront OBJ files (*.obj)'),
     ('off', 'Geomview object files (*.off)'),
+    ('ply', 'Stanford Polygon File Format files (*.ply)'),
     ('pgf', 'pyFormex geometry files (*.pgf)'),
     ('png', 'PNG images (*.png)'),
     ('postproc', 'Postproc scripts (*_post.py *.post)'),

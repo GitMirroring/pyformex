@@ -166,6 +166,20 @@ def writeOBJ(fn, mesh, name=None):
         fil.write(mesh,name)
 
 
+def writePLY(fn, mesh, comment=None):
+    """Write a mesh to a file in PLY format.
+
+    Parameters:
+
+    - `fn`: file name, by preference ending on '.ply'
+    - `mesh`: a Mesh
+    - `comment`: an extra comment to add in the file header.
+    """
+    from pyformex.plugins.export import PlyFile
+    with PlyFile(fn) as fil:
+        fil.write(mesh,comment)
+
+
 # Output of surface file formats
 
 def writeGTS(fn, coords, edges, faces):

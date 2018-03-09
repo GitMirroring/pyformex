@@ -73,8 +73,8 @@ class ObjFile(object):
     def write(self,mesh,name=None):
         """Write a mesh to file in .obj format.
 
-        mesh is a Mesh instance or another object having compatible
-        coords and elems attributes.
+        `mesh` is a Mesh instance or another object having compatible
+        coords and elems attributes. `name` is an optional name of the object.
         """
         if name is not None:
             self.fil.write("o %s\n" % str(name))
@@ -131,21 +131,27 @@ comment .ply file written by %s
         self.fil.close()
 
 
-    def write(self,mesh,name=None,color_table= None):
+    def write(self,mesh,comment=None,color_table= None):
         """Write a mesh to file in .ply format.
 
-        mesh is a Mesh instance or another object having compatible
-        coords and elems attributes.
-        name is the output file name 
-        colortable is a list of 2 elements. The first entry is a string taht can assume
-        2 values 'v' or 'e', to indicate whether the color table represents nodal or 
-        element values. The second entry is an array of shape (ncoords,3) or
-        (nelems,3) of interger RGB values between 0 and 255. If RGB values 
-        are passed as float between 0 and 1, they will be converted to RGB integers.
-        """
-        if name is not None:
-            self.fil.write("comment name=%s\n" % str(name))
-        
+        Parameters:
+
+        - `mesh`: a Mesh instance or another object having compatible
+          coords and elems attributes.
+        - `comment`: an extra comment written into the output file.
+        - `color_table`: BEWARE! THIS IS SUBJECT TO CHANGES!
+
+        color_table currentlyis a list of 2 elements. The first entry
+        is a string that can assume 2 values 'v' or 'e', to indicate
+        whether the color table represents nodal or element
+        values. The second entry is an array of shape (ncoords,3) or
+        (nelems,3) of interger RGB values between 0 and 255. If RGB
+        values are passed as float between 0 and 1, they will be
+        converted to RGB integers.
+"""
+        if comment is not None:
+            self.fil.write("comment %s\n" % str(comment))
+
         coords = mesh.coords.astype('object')
         els = mesh.elems.astype('object')
         nplex = mesh.elems.shape[1]
@@ -155,10 +161,10 @@ comment .ply file written by %s
             eprop_type = """property int vertex1
 property int vertex2
 """
-        else:  
+        else:
             eprop_type = """property list uchar int vertex_indices
 """
-            
+
         if color_table is not None:
             color_location, color_table = color_table
             if not(np.issubclass_(color_table.dtype.type, np.integer)):
@@ -186,10 +192,10 @@ property float z
 
         for v in coords:
             self.fil.write('%s '*coords.shape[1]%tuple(v) +'\n')
-            
+
         code = {2:'' }.get(nplex, '%s '%nplex)
         s = code+('%s '*els.shape[1])+'\n'
-        for e in els: 
+        for e in els:
             self.fil.write(s % tuple(e))
 
 

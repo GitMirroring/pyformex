@@ -316,7 +316,8 @@ def writeGeometry(obj,filename,filetype=None,sep=' ',shortlines=False,compr=Fals
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
     elif ext in utils.fileExtensions('obj',compr=compr) or \
-             ext in utils.fileExtensions('off',compr=compr) :
+             ext in utils.fileExtensions('off',compr=compr) or \
+             ext in utils.fileExtensions('ply',compr=compr) :
         for name in obj:
             # There is only one because of the single selection mode
             mesh = obj[name]
@@ -330,6 +331,8 @@ def writeGeometry(obj,filename,filetype=None,sep=' ',shortlines=False,compr=Fals
                 filewrite.writeOBJ(filename,mesh)
             elif ext in utils.fileExtensions('off',compr=compr):
                 filewrite.writeOFF(filename,mesh)
+            elif ext in utils.fileExtensions('ply',compr=compr):
+                filewrite.writePLY(filename,mesh)
             nobj += 1
 
     else:
@@ -362,6 +365,8 @@ def exportOff():
     exportGeometry(['off'], mode='single')
 def exportObj():
     exportGeometry(['obj'], mode='single')
+def exportPly():
+    exportGeometry(['ply'], mode='single')
 
 
 def convertGeometryFile():
@@ -1181,6 +1186,7 @@ def create_menu():
             ("pyFormex Geometry File with short lines", exportPgfShortlines),
             (utils.fileDescription('obj'), exportObj),
             (utils.fileDescription('off'), exportOff),
+            (utils.fileDescription('ply'), exportPly),
             ]),
         ("&Select ", [
             ('Any', set_selection),
