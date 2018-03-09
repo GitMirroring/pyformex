@@ -36,9 +36,9 @@ from __future__ import absolute_import, division, print_function
 py3_warning = """
 #####################################################################
 ##  Warning! This is an experimental Python3 version of pyFormex.  ##
-##  It is only meant for development and debugging purposes.       ##
-##  It is not functional yet. For production purposes, use the     ##
-##  Python2 version.                                               ##
+##  While most things will work correctly, you should be aware of  ##
+##  this and pay extra attention to warnings and messages.         ##
+##  For production purposes, we recommend the Python2 version.     ##
 #####################################################################
 """
 print(py3_warning)
