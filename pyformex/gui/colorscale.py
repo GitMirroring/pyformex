@@ -29,11 +29,16 @@ from pyformex import zip
 
 from pyformex.opengl.colors import *
 from pyformex.utils import stuur
+import matplotlib.pyplot as plt
+import numpy as np
 
 # predefined color palettes
 Palette = {
     'RAINBOW': [[-2., 0., 2.], [0., 2., 0.], [2., 0., -2.]],
     'IRAINBOW': [[2., 0., -2.], [0., 2., 0.], [-2., 0., 2.]],
+    'HOT': [[0.,0.,-2], [1., 0.,-1], [1.,2.,1.]],
+    'VIRIDIS': plt.get_cmap('viridis')(np.arange(256))[(0,127,255),:-1],
+    'PLASMA': plt.get_cmap('plasma')(np.arange(256))[(0,127,255),:-1],
     'RGB': [ red, green, blue ],
     'BGR': [ blue, green, red ],
     'RWB': [ red, white, blue ],
