@@ -166,8 +166,9 @@ def listAll(clas=None,like=None,filtr=None,dic=None,sort=False):
     if filtr is not None:
         names = [ n for n in names if filtr(n) ]
     if sort:
-        names.sort()
-    return names
+        names = sorted(names)
+    # TODO: can/should we return an iterator instead?
+    return list(names)
 
 
 def named(name):
