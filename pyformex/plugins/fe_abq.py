@@ -598,9 +598,9 @@ def fmtMaterial(mat):
             raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
 
         # add the temperature constant
-        temp = float(mat.temp)
         if temp is None:
             temp = 0.0
+        temp = float(mat.temp)
         constants = np.concatenate([constants,[temp]])
 
         cmd = Command('HYPERELASTIC',mat.model)
