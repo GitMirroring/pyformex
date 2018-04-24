@@ -581,8 +581,6 @@ def fmtMaterial(mat):
                 order = (isqrt(25+8*nconst)-5) // 2
             elif model  == 'reduced polynomial':
                 order = nconst // 2
-            else:
-                raise ValueError('Can not compute order for hyperelastic material, %s model' % model)
         # required number of constants (not including the temp)
         if model == 'ogden':
             mconst = 3*order
@@ -598,9 +596,11 @@ def fmtMaterial(mat):
             raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
 
         # add the temperature constant
-        if temp is None:
+        
+        if mat.temp is None:
             temp = 0.0
-        temp = float(mat.temp)
+        else:
+            temp = float(mat.temp)
         constants = np.concatenate([constants,[temp]])
 
         cmd = Command('HYPERELASTIC',mat.model)
@@ -2686,7 +2686,7 @@ class AbqData(object):
         self.extra = extra
 
 
-    def write(self,jobname=None,group_by_eset=True,group_by_group=False,comment=None,header='',create_part=False):
+    def write(self,jobname=None,group_by_eset=True,group_by_group=False,subsets=True,comment=None,header='',create_part=False):
         """Write an Abaqus input (INP) file.
 
         - `jobname`: relative or absolute path name of the exported Abaqus INP
@@ -2721,8 +2721,7 @@ class AbqData(object):
             fil.write(fmtComment(comment))
         fil.write(fmtHeading("""Model: %s     Date: %s      Created by pyFormex
 Script: %s
-%s
-""" % (jobname, datetime.now(), pf.scriptName, header)))
+%s""" % (jobname, datetime.now(), pf.scriptName, header)))
 
         if create_part:
             fil.write("*PART, name=Part-0\n")
@@ -2781,23 +2780,29 @@ Script: %s
                     gl, gr = self.model.splitElems(pset)
                     elems = self.model.getElems(gr)
                     for i, elnrs, els in zip(range(len(gl)), gl, elems):
-                        grpname = Eset('grp', i)
-                        subsetname = Eset(p.nr, 'grp', i, setname)
-                        print("GROUP NAME %s" % grpname)
-                        print("SUBSET NAME %s" % subsetname)
-                        nels = len(els)
-                        # Translate element connectivity to Abaqus order
+                        
                         if els.eltype in AbqConnectivity:
                             els = els[:,AbqConnectivity[els.eltype]]
+                        nels = len(els)
+                        # Translate element connectivity to Abaqus order
+
                         if nels > 0:
-                            print("Writing %s elements from group %s" % (nels, i))
-                            writeElems(fil, els, p.eltype, name=subsetname, eid=elnrs, nofs=self.nofs, eofs=self.eofs)
-                            nelems += nels
-                            if group_by_eset:
-                                writeSet(fil, 'ELSET', setname, [subsetname])
-                            if group_by_group:
-                                print("write grpset %s: %s" % (grpname, subsetname))
-                                writeSet(fil, 'ELSET', grpname, [subsetname])
+                            if not(group_by_eset or group_by_group) and not(subsets):
+                                print("Writing %s elements from set %s" % (nels, setname))
+                                writeElems(fil, els, p.eltype, name=setname, eid=elnrs, nofs=self.nofs, eofs=self.eofs)
+                            else:
+                                grpname = Eset('grp', i)
+                                subsetname = Eset(p.nr, 'grp', i, setname)
+                                print("GROUP NAME %s" % grpname)
+                                print("SUBSET NAME %s" % subsetname)
+                                print("Writing %s elements from group %s" % (nels, i))
+                                writeElems(fil, els, p.eltype, name=subsetname, eid=elnrs, nofs=self.nofs, eofs=self.eofs)
+                                nelems += nels
+                                if group_by_eset:
+                                    writeSet(fil, 'ELSET', setname, [subsetname])
+                                if group_by_group:
+                                    print("write grpset %s: %s" % (grpname, subsetname))
+                                    writeSet(fil, 'ELSET', grpname, [subsetname])
                 else:
                     writeSet(fil, 'ELSET', p.name, p.set, ofs=self.eofs)
 
