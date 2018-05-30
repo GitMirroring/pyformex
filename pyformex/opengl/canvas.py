@@ -199,6 +199,14 @@ def glPolygonOffset(value):
         GL.glPolygonOffset(value, value)
 
 
+def glViewport():
+    """Return the current OpenGL Viewport
+
+    Returns a tuple x,y,w,h spcifying the position and size of the
+    current OpenGL viewport (in pixels).
+    """
+    return GL.glGetIntegerv(GL.GL_VIEWPORT)
+
 
 ############### OpenGL Lighting #################################
 
@@ -557,12 +565,24 @@ class Canvas(object):
     """A canvas for OpenGL rendering.
 
     The Canvas is a class holding all global data of an OpenGL scene rendering.
-    This includes colors, line types, rendering mode.
-    It also keeps lists of the actors and decorations in the scene.
-    The canvas has a Camera object holding important viewing parameters.
-    Finally, it stores the lighting information.
+    It always contains a Scene with the actors and decorations that are drawn
+    on the canvas. The canvas has a Camera holding the viewing parameters
+    needed to project the scene on the canvas.
+    Settings like colors, line types, rendering mode and the lighting
+    information are gathered in a CanvasSettings object.
+    There are attributes for some special purpose decorations (Triade, Grid)
+    that can not be handled by the standard drawing and Scene changing
+    functions.
 
-    It does not however contain the viewport size and position.
+    The Canvas class does not however contain the viewport size and position.
+    The class is intended as a mixin to be used by some OpenGL widget class
+    that will hold this information (such as the QtCanvas class).
+
+    Important note: the Camera object is not initalized by the class
+    initialization. The derived class initialization should therefore
+    explicitely call the `initCamera` method before trying to draw anything
+    to the canvas. This is because initializing the camera requires a working
+    OpenGL format, which is only established by the derived OpenGL widget.
     """
 
     def __init__(self,settings={}):
@@ -574,6 +594,7 @@ class Canvas(object):
         self.highlights = ItemList(self)
         self.camera = None
         self.triade = None
+        self.grid = None
         self.settings = CanvasSettings(**settings)
         self.mode2D = False
         self.rendermode = None
@@ -917,6 +938,49 @@ class Canvas(object):
 
         """
         return self.triade is not None and self.triade in self.scene.decorations
+
+
+    def setGrid(self,grid=None):
+        """Set the canvas Grid for this canvas.
+
+        Display the Grid on the current viewport.
+        The Grid is a 2D grid fixed to the canvas.
+        See also: :meth:`removeGrid`, :meth:`hasGrid`
+
+        Parameters:
+
+        - `grid`: None or Actor: The Actor to be displayed as grid. This will
+          normall be a Grid2D Actor.
+        """
+        if self.grid:
+            self.removeGrid()
+        if grid:
+            self.grid = grid
+        if self.grid:
+            self.addAny(self.grid)
+
+
+    def removeGrid(self):
+        """Remove the Grid from the canvas.
+
+        Remove the Grid from the current viewport.
+        The Grid is a 2D grid fixed to the canvas.
+        See also: :meth:`setGrid`, :meth:`hasGrid`
+
+        """
+        if self.hasGrid():
+            self.removeAny(self.grid)
+
+
+    def hasGrid(self):
+        """Check if the canvas has a Grid displayed.
+
+        Return True if the Grid is currently displayed.
+        The Grid is a 2D grid fixed to the canvas.
+        See also: :meth:`setGrid`, :meth:`removeGrid`
+
+        """
+        return self.grid is not None and self.grid in self.scene.decorations
 
 
     def initCamera(self):

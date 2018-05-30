@@ -36,13 +36,14 @@ from pyformex import utils
 from pyformex import coords
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex,connect
-from pyformex.arraytools import normalize
+from pyformex.arraytools import normalize, isInt
 
 from pyformex.gui import toolbar
 from pyformex.gui import image
-from pyformex.opengl import colors
 
-from pyformex.opengl import actors
+from . import colors
+from . import actors
+from . import decors
 
 from pyformex.script import getcfg, named
 
@@ -952,11 +953,76 @@ def setTriade(on=None,pos='lb',siz=50,triade=None):
             triade = candy.Axes(reverse=False)
         elif triade == 'man':
             triade = Formex.read(os.path.join(pf.cfg['datadir'],'man.pgf'))
-            print(type(triade))
-            print(triade.attrib)
+            #print(type(triade))
+            #print(triade.attrib)
         pf.canvas.setTriade(pos,siz,triade)
     else:
         pf.canvas.removeTriade()
+    pf.canvas.update()
+    pf.app.processEvents()
+
+
+def setGrid(on=None,d=None,s=None,**kargs):
+    """Toggle the display of the canvas grid on or off.
+
+    This is a convenient feature to display a grid on the canvas.
+
+    Parameters:
+
+    - `on`: boolean. If True, the grid is displayed. If
+      False, it is removed. The default (None) toggles between on and off.
+      The remaining parameters are only used on enabling the grid.
+    - `d`: None, int or (int,int). Distance in pixels between the grid lines.
+      A tuple of two values specifies the distance in x,y direction. If not
+      specified, the previous grid is used, or a default grid with d=100
+      is created.
+    - `s`: None, int or (int,int). Half the size of the grid in pixels. A tuple
+      of two values specifies size in x,y direction. If not specified the size
+      is set equal to the current openGL canvas size.
+
+    The grid is currently centered on the canvas, but we intend to add
+    parameters to align it on any of the corners.
+
+    Extra drawing parameters may be added to influence the appearence of the
+    grid. An example::
+
+      setGrid(d=200,linewidth=3,color=red,ontop=True)
+    """
+    if on is None:
+        # toggle
+        on = not pf.canvas.hasGrid()
+    if on:
+        # show grid
+        w,h = pf.canvas.width(),pf.canvas.height()
+        x,y = w//2,h//2
+        if s is None:
+            s = (w,h)
+        if d is None:
+            # reuse or default
+            if pf.canvas.grid is None:
+                # create default
+                d = 100
+            else:
+                # reuse previous
+                grid = None
+        if d is not None:
+            # create grid
+            if isInt(d):
+                dx,dy = d,d
+            else:
+                dx,dy = d
+            if isInt(s):
+                sx,sy = s,s
+            else:
+                sx,sy = s
+            nx,ny = int(np.ceil(float(sx)/dx/2)), int(np.ceil(float(sy)/dy/2))
+            x0,y0 = x-nx*dx, y-ny*dy
+            x1,y1 = x+nx*dx, y+ny*dy
+            grid = decors.Grid2D(x0,y0,x1,y1,2*nx,2*ny,rendertype=2,**kargs)
+        pf.canvas.setGrid(grid)
+    else:
+        # hide grid
+        pf.canvas.removeGrid()
     pf.canvas.update()
     pf.app.processEvents()
 
@@ -1221,6 +1287,7 @@ def canvasSize(width, height):
 def clear_canvas(sticky=False):
     pf.canvas.removeAll(sticky)
     pf.canvas.triade = None
+    pf.canvas.grid = None
     pf.canvas.clearCanvas()
 
 
