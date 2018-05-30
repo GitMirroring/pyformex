@@ -330,7 +330,7 @@ def create_grid():
             c = bbox(obj).center()
             ox = c + ox
 
-        planes = 'f' if showplanes else 'n'
+        planes = 'f' if showplane else 'n'
         grid = Grid(nx=(nx, ny, 0), ox=ox, dx=(dx, dy, 0.), linewidth=lwidth, linecolor=lcolor, planes=planes, planecolor=pcolor, alpha=0.3)
         remove_grid()
         pf.canvas._grid = draw(grid)
