@@ -29,7 +29,6 @@ from pyformex import zip
 
 from pyformex.opengl.colors import *
 from pyformex.utils import stuur
-import matplotlib.pyplot as plt
 import numpy as np
 
 # predefined color palettes
@@ -37,8 +36,6 @@ Palette = {
     'RAINBOW': [[-2., 0., 2.], [0., 2., 0.], [2., 0., -2.]],
     'IRAINBOW': [[2., 0., -2.], [0., 2., 0.], [-2., 0., 2.]],
     'HOT': [[0.,0.,-2], [1., 0.,-1], [1.,2.,1.]],
-    'VIRIDIS': plt.get_cmap('viridis')(np.arange(256))[(0,127,255),:-1],
-    'PLASMA': plt.get_cmap('plasma')(np.arange(256))[(0,127,255),:-1],
     'RGB': [ red, green, blue ],
     'BGR': [ blue, green, red ],
     'RWB': [ red, white, blue ],
@@ -49,7 +46,15 @@ Palette = {
     'BWG': [ blue, white, green ],
     'BW': [ black, None, white ],
     'WB': [ white, grey(0.5), black ],
+    # From matplotlib:
+    'PLASMA': [[ 0.050383, 0.029803, 0.527975],
+               [ 0.794549, 0.275770, 0.473117],
+               [ 0.940015, 0.975158, 0.131326]],
+    'VIRIDIS': [[0.267004, 0.004874, 0.329415],
+                [0.128729, 0.563265, 0.551229],
+                [0.993248, 0.906157, 0.143936]],
 }
+
 
 class ColorScale(object):
     """Mapping floating point values into colors.
