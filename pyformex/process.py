@@ -143,12 +143,16 @@ class Process(subprocess.Popen):
         On return, the following attributes of the Process are set:
 
         - `sta`: alias for the Popen.returncode (0 for normal exit, -15
-          for terminated, -9 for killed).
+          for terminated, -9 for killed, 127 if command can not be run).
         - `out`,`err`: the stdout and stderr as returned by the
           Popen.communicate method.
         - `timedout`: True if a timeout was specified and the process timed
           out, otherwise False.
         """
+        # Catch errors from popen: Command can not be run
+        if self.failed:
+            return
+
         self.timeout = timeout
         self.timedout = False
         if timeout and float(timeout) > 0.0:
