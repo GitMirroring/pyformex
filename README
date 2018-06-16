@@ -93,7 +93,7 @@ all basic prerequisites and their dependencies with the command::
 
 If you want to compile the acceleration library (which is highly recommended) you also need the header files::
 
-  apt-get install python-dev libgl1-mesa-dev libglu1-mesa-dev
+  apt-get install gcc python-dev libgl1-mesa-dev libglu1-mesa-dev
 
 Install the extras::
 

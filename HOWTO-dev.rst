@@ -1312,9 +1312,9 @@ together with an install procedure. This is primarily targeted at normal
 users that want a stable system and are not doing development work.
 
 Distribution of pyFormex is done in the form of a 'tarball' (.tar.gz) archive.
-You need to have `python-git` and `python-docutils` installed to create the
-distribution tarball. Also, you need to create a subdirectory `dist` in
-your pyFormex source tree.
+You need to have `python-git`, `python-docutils` and `rst2pdf` installed to
+create the distribution tarball.
+Also, you need to create a subdirectory `dist` in your pyFormex source tree.
 
 Before creating an official distribution, update your tree and commit your
 last modifications. Then, in the top directory of your git repo, do ::
