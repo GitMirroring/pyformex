@@ -56,7 +56,7 @@ elif sys.version_info >= (3, 0):
 import manifest
 
 # pyFormex release
-__RELEASE__ = '1.0.4-a4'
+__RELEASE__ = '1.0.5-a1'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
@@ -107,8 +107,8 @@ class build_py(_build_py):
                 self.copy_file(
                     os.path.join(src_dir, filename), target,
                     preserve_mode = (
-                        filename.startswith('bin/') # or
-#                        filename.startswith('extra/')
+                        filename.startswith('bin/') or
+                        filename.endswith('.sh')
                         )
                     )
         print("Package data built!")

@@ -1524,6 +1524,7 @@ They will need to be tuned for the release.
 - Install needed software packages for the build process::
 
     apt-get install debhelper devscripts python-all-dev
+    apt-get install libgts-dev libglib2.0-dev libdxflib-dev
 
   Furthermore you also need to have installed all dependencies for the build,
   as declared in the variables `Build-Depends` and `Build-Depends-Indep` in
@@ -1538,12 +1539,12 @@ They will need to be tuned for the release.
   file. If the package to be created is for a new pyFormex version/release,
   use::
 
-    _do prepare
+    ./_do prepare
 
   If the new package is a fix for the previous package of the same pyFormex
   release, use::
 
-    _do preparefix
+    ./_do preparefix
 
   Then carefully edit the changelog file, respecting all whitespace.
 
@@ -1553,7 +1554,7 @@ They will need to be tuned for the release.
 
 - Unpack latest release::
 
-    _do unpack
+    ./_do unpack
 
   This unpacks the latest source
   distribution (from the `dist/` or `dist/pyformex/` subdirectory) in
@@ -1572,7 +1573,7 @@ They will need to be tuned for the release.
 
 - Build the packages::
 
-    _do build | tee log
+    ./_do build | tee log
 
   This will build the python modules,
   the compiled libraries and the extra binaries under a path
@@ -1584,11 +1585,11 @@ They will need to be tuned for the release.
 
 - Test installing and running of the packages::
 
-    _do install
+    ./_do install
 
 - If OK, build final (signed)::
 
-    _do clean unpack final | tee log
+    ./_do clean unpack final | tee log
 
 - List contents (example) ::
 
