@@ -1601,14 +1601,15 @@ def runGUI():
     pf.GUI.setcurdir()
 
     pf.interactive = True
-    pf.debug("Start main loop", pf.DEBUG.INFO)
 
     if pf.cfg.get('gui/easter_egg', True) and False:
+        pf.debug("Show easter egg", pf.DEBUG.INFO)
         try:
             draw.playScript(easter_egg.decode('base64'))
         except:
             pass
 
+    pf.debug("Start main loop", pf.DEBUG.INFO)
     res = pf.app.exec_()
     pf.debug("Exit main loop with value %s" % res, pf.DEBUG.INFO)
     return res

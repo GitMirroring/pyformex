@@ -199,7 +199,7 @@ def run_setup(with_cext):
           description='program to create 3D geometry from Python scripts',
           long_description=long_description,
           author='Benedict Verhegghe',
-          author_email='benedict.verhegghe@feops.com',
+          author_email='benedict.verhegghe@ugent.be',
           url='http://pyformex.org',
           download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % __RELEASE__,
           license='GNU General Public License (GPL)',

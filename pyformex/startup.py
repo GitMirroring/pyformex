@@ -45,7 +45,7 @@ from __future__ import absolute_import, division, print_function
 import sys,os
 #print("Initial sys.path: %s" % sys.path)
 _bindir = sys.path[0]
-
+#print("bindir: %s" % _bindir)
 
 # In case we execute the pyformex script from inside the
 # pyformex package dir: add the parent to the front of sys.path
@@ -58,6 +58,7 @@ if _bindir.endswith('pyformex'):
 
 try:
     import pyformex
+    #print(pyformex.__file__)
 except:
     print("Could not import pyformex.")
     print("This probably means that pyFormex was not properly installed.")
