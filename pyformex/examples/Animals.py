@@ -27,13 +27,11 @@ Show models of animals retrieved over the web.
 """
 from __future__ import absolute_import, division, print_function
 
-_status = 'checked'
+_status = 'failed'
 _level = 'advanced'
 _topics = ['geometry']
 _techniques = ['vtk', 'web']
 
-from pyformex import utils
-utils.requireModule('vtk')
 from pyformex.gui.draw import *
 from pyformex.plugins.web import show3d
 
@@ -68,6 +66,11 @@ animals = {
 def run():
     resetAll()
     smooth()
+    from pyformex import utils
+    try:
+        utils.requireModule('vtk')
+    except:
+        return
     res = ask("""..
 
 Animals

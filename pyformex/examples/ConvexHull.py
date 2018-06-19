@@ -56,7 +56,10 @@ def run():
     X = Coords(randomNoise((n,3)))
     draw(X)
 
-    ch = X.convexHull(return_mesh=True)
+    try:
+        ch = X.convexHull(return_mesh=True)
+    except:
+        return
     draw(ch,color=yellow)
 
     ch2 = [ X.convexHull(i,return_mesh=True).setProp(1+i) for i in range(3) ]
