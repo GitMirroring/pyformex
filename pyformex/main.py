@@ -85,35 +85,58 @@ def remove_pyFormex(pyformexdir, executable):
         print("It looks like you are running pyFormex directly from a source tree at %s. I will not remove it. If you have enough privileges, you can just remove the whole source tree from the file system." % pyformexdir)
         return
 
+    # If we get here, this is probably an install from tarball release
+
+    # Remove the installation
+    import glob
+    #print("pyformexdir = %s" % pyformexdir)
+    prefixdir = os.path.commonprefix(['/usr/local', pyformexdir])
+    #print(pyformexdir, prefixdir)
+    bindir = os.path.join(prefixdir,'bin')
+    egginfo = "%s-%s*.egg-info" % (pyformexdir, pf.__version__.replace('-a', '_a'))
+    #print(egginfo)
+    egginfo = glob.glob(egginfo)
+    #print("egginfo = %s" % egginfo)
+    script = os.path.join(bindir, 'pyformex')
+    scripts = [ script ] + glob.glob(script+'-*')
+    gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth' ]
+    scripts += [ os.path.join(bindir, g) for g in gtsexe ]
+    scripts = [ p for p in scripts if os.path.exists(p) ]
+    datadir = os.path.join(prefixdir, 'share')
+    #print("datadir = %s" % datadir)
+    data = utils.prefixFiles(datadir+'/man/man1', [
+        'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
+        'gtscoarsen.1', 'gtsinside.1', 'gtsrefine.1', 'gtsset.1',
+        'gtssmooth.1'])
+    data += utils.prefixFiles(datadir, [
+        'applications/pyformex.desktop',
+        'pixmaps/pyformex-64x64.png',
+        'pixmaps/pyformex.xpm',
+        ])
+    data = [ p for p in data if os.path.exists(p) ]
+    other_files = scripts + egginfo + data
+    #print(other_files)
     print("""
 BEWARE!
-This procedure will remove the complete pyFormex installation!
-You should only use this on a pyFormex installed with 'python setup.py install'.
-If you continue, pyFormex will exit and you will not be able to run it again.
-The pyFormex installation is in: %s
-The pyFormex executable script is: %s
-You will need proper permissions to actually delete the files.
-""" % (pyformexdir, executable))
+This procedure will remove:
+- the complete pyFormex installation in %s,
+- the pyFormex executable(s) (%s) in %s,
+- some pyFormex data files (%s) in %s.
+You should only use this on a pyFormex installed from a source .tar.gz release
+with the command 'python setup.py install'.
+You need proper permissions to actually delete the files.
+After succesful removal, you will not be able to run this pyFormex again,
+unless you re-install it.
+""" % (
+    pyformexdir,
+    ', '.join([ os.path.basename(p) for p in scripts ]), bindir,
+    ', '.join([ os.path.basename(p) for p in data ]), datadir
+    ))
+
     s = pf.userInput("Are you sure you want to remove pyFormex? yes/NO: ")
     if s == 'yes':
-        bindir = os.path.dirname(executable)
-        import glob
-        script = os.path.join(bindir, 'pyformex')
-        scripts = glob.glob(script+'-*')
-        extra_gts = [ 'gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth' ]
-        extra = [ os.path.join(bindir, p) for p in extra_gts ]
-        egginfo = "%s-%s*.egg-info" % (pyformexdir, pf.__version__.replace('~', '_'))
-        egginfo = glob.glob(egginfo)
-        prefixdir = os.path.commonprefix(['/usr/local', pyformexdir])
-        print(pyformexdir, prefixdir)
-        datadir = os.path.join(prefixdir, 'share')
-        data = utils.prefixFiles(datadir, ['man/man1/pyformex.1',
-                                          'applications/pyformex.desktop',
-                                          'pixmaps/pyformex-64x64.png',
-                                          'pixmaps/pyformex.xpm'])
-        other_files = [ script ] + scripts + extra + egginfo + data
-        print("Removing pyformex tree %s" % pyformexdir)
-        print("Removing other files %s" % other_files)
+        print("Removing pyformex tree: %s" % pyformexdir)
+        print("Removing other files: %s" % other_files)
         utils.removeTree(pyformexdir)
         for f in other_files:
             if os.path.exists(f):
