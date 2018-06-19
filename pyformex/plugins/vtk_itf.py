@@ -528,7 +528,7 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
         dupl = mesh.elems.listDuplicate()
         if len(dupl)>0:
             utils.warn("warn_writevtp_duplicates", data=(np.array2string(dupl, separator=',')))
-            
+
     ftype = os.path.splitext(fn)[1]
     ftype = ftype.strip('.').lower()
     if writernm is None:
@@ -675,9 +675,9 @@ def pointInsideObject(S,P,tol=0.,check_surface=True):
     - `S`: a TriSurface specifying a closed surface
     - `P`: a Coords (npts,3) specifying npts points
     - `tol`: a tolerance applied on matching float values
-    - `check_surface`: bool.  A boolean flag to first check whether the surface is 
+    - `check_surface`: bool.  A boolean flag to first check whether the surface is
        a closed manifold. If True and the surface is not a closed manifold, all points
-       will be marked outside. Note that if this check is not performed and the surface 
+       will be marked outside. Note that if this check is not performed and the surface
        is not closed, the results are undefined.
 
     Returns a bool array with True/False for points inside/outside the surface.
@@ -699,7 +699,7 @@ def pointInsideObject(S,P,tol=0.,check_surface=True):
         enclosed_pts.SetSurfaceData(vps)
     enclosed_pts.SetCheckSurface(check_surface)
     enclosed_pts = Update(enclosed_pts)
-    inside_arr = enclosed_pts.GetOutput().GetPointData().GetArray('SelectedPoints')        
+    inside_arr = enclosed_pts.GetOutput().GetPointData().GetArray('SelectedPoints')
     enclosed_pts.ReleaseDataFlagOn()
     enclosed_pts.Complete()
     del enclosed_pts
@@ -778,7 +778,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
         d = distance(bbs.coords, bbl.coords).max()
 
         lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(int(20*2*(d+off)/off/bbs.sizes().max()))
-        
+
         verts = vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
         if verts is None:
             return
@@ -788,11 +788,11 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
 
         q = verts.coords[verts.elems[idprops[:,0]]].squeeze()
         q2 = verts.coords[verts.elems[idprops[:,1]]].squeeze()
-        
-        
+
+
     if atol:
         self = self.toFormex().shrink(1+atol).toMesh()
-    
+
     vsurf = convert2VPD(self, clean=False)
     loc = vtkOBBTree()
     loc.SetDataSet(vsurf)
@@ -871,8 +871,8 @@ def transform(source, trMat4x4):
     """Apply a 4x4 transformation
 
     Apply a 4x4 transformation matrix array to `source` whcih can be
-    a Geometry surface or Coords class. 
-    
+    a Geometry surface or Coords class.
+
     Returns a copy of the source object with transformed coordinates
     """
 
@@ -1241,8 +1241,8 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     - `normtol`: float. Tolerance for the signed distance vector.
     - `return_cellids`: boolean. If True an array containing the cell ids of the `ref`
         closest to each point of `self`
-    
-    
+
+
     Returns a tuple with the distances, distance vectors, and signed distances.
 
     """
@@ -1264,18 +1264,18 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
         normals = Update(normals)
         normals = normals.GetOutput().GetCellData().GetNormals()
 
-    
+
     loc = vtkCellLocator()
     loc.SetDataSet(ref)
     loc.SetTolerance(loctol)
     loc.BuildLocator()
     loc=Update(loc)
-    
+
     dist=[[],[],[]]
     cellnids=[]
     nxcell=[]
     hitcellid=[]
-    
+
     for i in range(npts):
         self.GetPoint(i,point)
         celltmp = vtkGenericCell()
@@ -1290,7 +1290,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
 
         dist[0].append(distance)
         dist[1].append((distanceVector).tolist())
-    
+
         cellnids.append(int(cellidtmp))
         #~ hitcellid.append(loc.FindCell(closestPoint)
 
@@ -1301,7 +1301,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     nxcell = asarray(nxcell)
     cellnids = asarray(cellnids)
     hitcellid = asarray(hitcellid)
-    
+
     if normals is not None:
         dist[2][where(dotpr(nxcell,dist[1])<=normtol)] *= -1
 
@@ -1310,7 +1310,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
         return dist
     else:
         return dist,cellnids
-        
+
 def meshQuality(self,measure):
     """Compute the quality of the elements using a given metric.
 
@@ -1406,32 +1406,32 @@ def octree(surf,tol=0.0,npts=1,return_levels = False):
 
 
 
-    
+
 def delaunay2D(object, alpha=0.0, tol=0.001,offset = 1.25, bound_tri=False,constraints=None):
     """Constructs a 2D Delaunay triangulation from a Coords object or a Geometry.
-    
+
     Parameters:
-    
+
     - `object`: Coords or Geometry (or subclasses).
     - `alpha`: float. Specify alpha (or distance) value to control output of this filter.
         If alpha == 0, the output is a convex hull. If non-zero alpha distance value is
-        specified will give concave hull.(The notion of alpha value is derived from 
-        Edelsbrunner's work on "alpha shapes".) 
-    - `tol`: float. Specify a tolerance to control discarding of closely spaced points. 
+        specified will give concave hull.(The notion of alpha value is derived from
+        Edelsbrunner's work on "alpha shapes".)
+    - `tol`: float. Specify a tolerance to control discarding of closely spaced points.
     - `offset`: float. Specify a multiplier to control the size of the initial, bounding
       Delaunay triangulation.
-    - `bound_tri`: boolean. Boolean controls whether bounding triangulation points 
-      (and associated triangles) are included in the output. 
-    - `constraints`: Geometry (or subclasses). Specify the source object used 
-      to specify constrained edges and loops. If set, and lines/polygons are defined, a 
-      constrained triangulation is created. The lines/polygons are assumed to reference 
+    - `bound_tri`: boolean. Boolean controls whether bounding triangulation points
+      (and associated triangles) are included in the output.
+    - `constraints`: Geometry (or subclasses). Specify the source object used
+      to specify constrained edges and loops. If set, and lines/polygons are defined, a
+      constrained triangulation is created. The lines/polygons are assumed to reference
       points in the input point set (i.e. point ids are identical in the input and source).
-      Note that this method does not connect the pipeline. See SetSourceConnection 
+      Note that this method does not connect the pipeline. See SetSourceConnection
       for connecting the pipeline.
 
     Returns a list of Geometry (or subclass).Usually the output is a triangle mesh,
-    but if a non-zero alpha distance value is specified the utput may result in arbitrary 
-    combinations of triangles, lines, and vertices. 
+    but if a non-zero alpha distance value is specified the utput may result in arbitrary
+    combinations of triangles, lines, and vertices.
     """
     from vtk import vtkDelaunay2D
     chull = vtkDelaunay2D()
@@ -1449,36 +1449,36 @@ def delaunay2D(object, alpha=0.0, tol=0.001,offset = 1.25, bound_tri=False,const
     eltyps=['point','line2','tri3']
     meshes=[]
     for els in elems:
-        meshes.append(Mesh(coords,els, eltype=eltyps[els.shape[1]-1] )) 
+        meshes.append(Mesh(coords,els, eltype=eltyps[els.shape[1]-1] ))
     return meshes
-    
-    
+
+
 @utils.deprecated_by('convexHull','delaunay3D')
 def convexHull(object):
-    pass    
-    
-    
+    pass
+
+
 def delaunay3D(object, alpha=0.0, tol=0.001,offset=2.5, bound_tri=False):
     """Constructs a 3D Delaunay triangulation from a Coords object or a Geometry.
-    
+
     Parameters:
-    
+
     - `object`: Coords or Geometry (or subclasses).
     - `alpha`: float. Specify alpha (or distance) value to control output of this filter.
         If alpha == 0, the output is a convex hull. If non-zero alpha distance value is
-        specified will give concave hull.(The notion of alpha value is derived from 
-        Edelsbrunner's work on "alpha shapes".) 
-    - `tol`: float. Specify a tolerance to control discarding of closely spaced points. 
+        specified will give concave hull.(The notion of alpha value is derived from
+        Edelsbrunner's work on "alpha shapes".)
+    - `tol`: float. Specify a tolerance to control discarding of closely spaced points.
     - `offset`: float. Specify a multiplier to control the size of the initial, bounding
       Delaunay triangulation.
-    - `bound_tri`: boolean. Boolean controls whether bounding triangulation points 
-      (and associated triangles) are included in the output. 
+    - `bound_tri`: boolean. Boolean controls whether bounding triangulation points
+      (and associated triangles) are included in the output.
 
     Returns a list of Geometry (or subclass).Usually the output is a tetrahedral mesh,
-    but if a non-zero alpha distance value is specified the utput may result in arbitrary 
-    combinations of tetrahedrons, triangles, lines, and vertices. 
+    but if a non-zero alpha distance value is specified the utput may result in arbitrary
+    combinations of tetrahedrons, triangles, lines, and vertices.
     """
-    
+
     from vtk import vtkDelaunay3D
     chull = vtkDelaunay3D()
     chull = SetInput(chull,convert2VPD(object))
@@ -1493,7 +1493,7 @@ def delaunay3D(object, alpha=0.0, tol=0.001,offset=2.5, bound_tri=False):
     eltyps=['point','line2','tri3','tet4']
     meshes=[]
     for els in elems:
-        meshes.append(Mesh(coords,els, eltype=eltyps[els.shape[1]-1] )) 
+        meshes.append(Mesh(coords,els, eltype=eltyps[els.shape[1]-1] ))
     return meshes
 
 def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
@@ -1624,6 +1624,10 @@ def import3ds(fn, vtkcolor='color'):
     archive3d.net
     archibase.net
     """
+    if vtk.VTK_MAJOR_VERSION > 5:
+        pf.warning("3DS import currently only works with VTK <= 5, and your have VTK %s" % vtk.VTK_MAJOR_VERSION)
+        return
+
     from vtk import vtk3DSImporter
     importer = vtk3DSImporter()
     #~ importer.ComputeNormalsOn()
