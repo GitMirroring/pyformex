@@ -1,5 +1,4 @@
 #!/bin/sh
-# $Id$
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -56,21 +55,22 @@ fi
 python="python$PYVER"
 $ECHO "Python interpreter: $python"
 
-[ -f "$scriptdir/startup.py" ] && {
+if [ -f "$scriptdir/startup.py" ]; then
     # If we are executing the pyformex script from a pyFormex source tree,
     # make sure we always use the pyformex from that tree.
     #MYPYTHONPATH="$(dirname $scriptdir)"
     #[ -n "$PYTHONPATH" ] && MYPYTHONPATH="$MYPYTHONPATH:$PYTHONPATH"
     #$ECHO "MYPYTHONPATH=$MYPYTHONPATH"
-    exec $python $scriptdir/startup.py "$script" "$@"
-}
-
+    set exec $python $scriptdir/startup.py "$script" "$@"
+else
+    # We are executing the script from an installed bin directory
+    set exec $python -s -m pyformex.startup "$script" "$@"
+fi
 if [ "$ECHO" = "echo" ]; then
-    printf "Executing command: exec $python -m pyformex.startup"
+    printf 'Executing command:\n'
     printf '"%b" ' "$@"
     printf '\n'
 fi
-
-exec $python -m pyformex.startup "$script" "$@"
+"$@"
 
 # End
