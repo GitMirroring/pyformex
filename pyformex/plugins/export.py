@@ -95,7 +95,7 @@ class PlyFile(object):
     """Export a mesh in PLY format.
 
     This class exports a mesh in Polygon File Format
-    (see `<https://en.wikipedia.org/wiki/PLY_(file_format)`_).
+    (see `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_).
 
     The class instantiator takes a filename as parameter.
     Normally, the file name should end in '.ply', but anything is accepted.

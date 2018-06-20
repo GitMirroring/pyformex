@@ -261,7 +261,6 @@ class options:
 # Are we importing from Sphinx doc generator?
 sphinx = installtype == 'G' and 'sphinx' in sys.modules
 
-
 print_help = None  # the function to print(the pyformex help text (pyformex -h))
 
 PF = {}            # explicitely exported globals

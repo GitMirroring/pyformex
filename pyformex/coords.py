@@ -1664,14 +1664,14 @@ class Coords(ndarray):
         On success, returns:
 
         - a Coords with the projections of the input points on the surface.
-          With `missing` = 'o', this will have the same shape as the input,
+          With `missing='o'`, this will have the same shape as the input,
           but some points might not actually lie on the surface.
-          With `missing` = 'r', the shape will be (npoints,3) and the number
+          With `missing='r'`, the shape will be (npoints,3) and the number
           of points may be less than the input.
         - if `return_indices` is True, also returns an index of the points that
-          have a projection on the surface. In the case of `missing`=='r',
+          have a projection on the surface. In the case of `missing='r'`,
           this gives the indices of the orginal points corresponding with the
-          projections. In the case of `missing`=='o', this can be used to check
+          projections. In the case of `missing='o'`, this can be used to check
           which points are located on the surface.
           The index is sequential, no matter what the shape of the input
           Coords is.
