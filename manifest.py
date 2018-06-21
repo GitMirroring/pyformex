@@ -136,6 +136,7 @@ DATA_FILES = listTree(
         'hesperia-nieve\.prop',
         'horse\.off',
         'horse\.pgf',
+        'mark_cross\.png',
         'materials\.db',
         'sections\.db',
         'splines\.pgf',

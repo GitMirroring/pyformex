@@ -173,7 +173,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=
             pf.warning("Size of image data (%s) does not match the reported dimensions: %s x %s = %s" % (ar.size, w, h, w*h))
 
     else:
-        raise ValueError("qimage2numpy only supports 32bit and 8bit images")
+        raise ValueError("qimage2numpy only supports 32bit and 8bit images. Your qimage format is %s" % image.format())
 
     # Put upright as expected
     if flip:
