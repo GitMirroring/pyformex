@@ -135,7 +135,7 @@ def draw(F,
       - a list or nested list of any of the above items.
 
       The possibility of a nested list means that any complex collections
-      of geometry can be drawn in a single operations. The (nested) list
+      of geometry can be drawn in a single operation. The (nested) list
       is recursively flattened, replacing string values by the corresponding
       value from the pyFormex global variables dictionary, until a single list
       of drawable objects results. Next the undrawable items are removed
@@ -144,8 +144,9 @@ def draw(F,
     - `clear`: clear the scene before drawing.
     - `single`: specifies the type of result if `F` is a list.
       If False, a flat list with all Actors for all Geometries in F is returned.
-      It True, a single Actor corresponding with F[0] is returned, with the
-      Actors for F[1:] set as its children.
+      If True, a single Actor is returned, corresponding with F[0] (in the
+      flattened list). The other actors in the flattened list are set as its
+      children.
 
     The remaining parameters are the default drawing parameters to be used.
     They will apply unless overridden by attributes set in the Geometry
@@ -300,15 +301,6 @@ def draw(F,
     The values are the contributions of the red, green and blue components.
     """
 
-#     def showActor(actor,highlight):
-#         """Add an actor or a highlight to the scene"""
-#         if highlight:
-# ###            pf.canvas.addHighlight(actor)
-#             pf.canvas.addActor(actor)
-#         else:
-#             pf.canvas.addActor(actor)
-
-
     if clear is not None:
         kargs['clear_'] = clear
 
@@ -320,6 +312,7 @@ def draw(F,
         FL = F
     else:
         FL = [ F ]
+        single = True
 
     # Flatten the list, replacing named objects with their value
     FL = flatten(FL)
@@ -351,17 +344,19 @@ def draw(F,
         setView(opts.view)
 
     pf.GUI.setBusy()
-    pf.app.processEvents()
 
     try:
+        # Catch errors to make sure we can reset busy cursor
+
+        pf.app.processEvents()
 
         actors = []
 
         # loop over the objects
-        for F in FL:
+        for Fi in FL:
 
             # Create the actor
-            actor = F.actor(**kargs)
+            actor = Fi.actor(**kargs)
             if single and len(actors) > 0:
                 # append the new actor to the children of the first
                 actors[0].children.append(actor)
@@ -373,16 +368,12 @@ def draw(F,
                 # Immediately show the new actor
                 pf.canvas.addActor(actor)
 
-        if single or not isinstance(F, list):
+        if single:
             # Return a single actor
-            actor = actors[0] if len(actors) > 0 else None
-        else:
-            # Return the whole actor list
-            actor = actors
-
-        if single and actor is not None:
-            # Draw all actors in a single shot
-            pf.canvas.addActor(actor)
+            actors = actors[0] if len(actors) > 0 else None
+            if actors is not None:
+                # Draw all actors in a single shot
+                pf.canvas.addActor(actors)
 
         view = opts.view
         bbox = opts.bbox
@@ -421,7 +412,7 @@ def draw(F,
         pf.GUI.setBusy(False)
 
     # Return the created Actor(s)
-    return actor
+    return actors
 
 
 def _setFocus(object, bbox, view):
