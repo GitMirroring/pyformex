@@ -92,6 +92,10 @@ def renderVTK(object,color=[0.,0.,0.],bkg=[1.,1.,1.]):
     del renWin, iren
 
 def run():
+    try:
+        utils.requireModule('vtk')
+    except:
+        return
     S = TriSurface.read(getcfg('datadir')+'/horse.off')
     pause(msg="Use the Play button to proceed, close the VTK window to finish.")
     renderVTK(S,color=[0.1,0.4,0.2],bkg=[0,0,0])
