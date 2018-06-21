@@ -2660,7 +2660,10 @@ class FileDialog(QtGui.QFileDialog):
             ret = [ str(r) for r in ret ]
         if self.fileMode() != QtGui.QFileDialog.ExistingFiles:
             # not multiple selection
-            ret = ret[0]
+            if len(ret) > 0:
+                ret = ret[0]
+            else:
+                ret = None
             ## if self.return_dir:
             ##     # requested directory but have file
             ##     ret = os.path.dirname(ret)
