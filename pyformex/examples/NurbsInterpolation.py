@@ -96,12 +96,14 @@ point_patterns = [
     'ABCDABCD',
     ]
 
+point_ids = utils.hsorted(point_sets.keys()) + point_patterns
+
 
 def drawNurbs(points,degree,strategy,Clear=False):
     if Clear:
         clear()
 
-    print("Selected poin t set: %s" % points)
+    print("Selected point set: %s" % points)
     if points in point_sets:
         X = Coords(point_sets[points])
     else:
@@ -135,19 +137,23 @@ def showAll():
     dialog.acceptData()
     res = dialog.results
     export({'_Nurbs_data_':res})
-    for points in predefined:
+    for points in point_ids:
         print(res)
         res['points'] = points
         drawNurbs(**res)
+        sleep(1)
 
 
 def timeOut():
-    showAll()
-    wait()
-    close()
+    try:
+        showAll()
+        wait()
+    finally:
+        close()
+
 
 data_items = [
-    _I('points', text='Point set', choices=utils.hsorted(point_sets.keys()) + point_patterns ),
+    _I('points', text='Point set', choices=point_ids ),
     _I('degree', 3),
     _I('strategy', 0.5),
     _I('Clear', True),
