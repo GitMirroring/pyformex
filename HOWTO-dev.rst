@@ -284,20 +284,20 @@ Quick overview
   directory that should not be in the repository. If you want to see the
   untracked files as well, use `git su` (or `git status`).
 
-- Pull in the changes from the remote repository (like `svn up`)::
+- Pull in the changes from the remote repository::
 
     git pull
 
   Make sure you have a clean working directory (i.e. no changes) before
   doing that.
 
-- Commit your changes to the remote repository (like `svn ci`). This is now
+- Commit your changes to the remote repository. This is now
   a two-step (or even 3-step) procedure. First you commit the changes to
   your local copy of the repository::
 
     git commit -a
 
-  Like before with `svn ci`, you will need to specify a commit message.
+  You will need to specify a commit message.
 
   Next you can push your changes up to the remote repository::
 
@@ -665,7 +665,7 @@ Create the pyFormex acceleration library
 ========================================
 Most of the pyFormex source code is written in the Python scripting language: this allows for quick development, elegant error recovery and powerful interfacing with other software. The drawback is that it may be slow for loop operations over large data sets. In pyFormex, that problem has largely been solved by using **Numpy**, which handles most such operations by a call to a (fast) compiled C-library.
 
-Some bottlenecks remained however, and therefore we have developed our own compiled C-libraries to further speed up some tasks. While we try to always provide Python equivalents for all the functions in the library, the penalty for using those may be quite high, and we recommend everyone to always try to use the compiled libraries. Therefore, after creating a new local svn tree, you should first proceed to compiling these libraries.
+Some bottlenecks remained however, and therefore we have developed our own compiled C-libraries to further speed up some tasks. While we try to always provide Python equivalents for all the functions in the library, the penalty for using those may be quite high, and we recommend everyone to always try to use the compiled libraries. Therefore, after creating a new local git tree, you should first proceed to compiling these libraries.
 
 Prerequisites for compiling the libraries
 -----------------------------------------
@@ -681,14 +681,14 @@ under the same names on Debian derivatives and Ubuntu and derivatives.
 Creating the libraries
 ----------------------
 The source for the libraries are the '.c' files in the `pyformex/lib`
-directory of your svn tree. You will find there also the equivalent
+directory of your git tree. You will find there also the equivalent
 Python implementations. To compile the liraries, got to ``TOPDIR`` and execute
 the command::
 
   make lib
 
 Note that this command is executed automatically when you run pyFormex directly
-from the SVN sources (sse below). This is to ensure that you pick up any changes made to
+from the git sources (see below). This is to ensure that you pick up any changes made to
 the library. If compilation of the libraries during startup fails,
 
 
@@ -721,9 +721,9 @@ repository checkout). You can also use a relative path, but this should be
 as seen from the ``~/bin`` directory.
 
 After starting a new terminal, you should be able to just enter the command
-``pyformex`` to run your svn version from anywhere.
+``pyformex`` to run your git version from anywhere.
 
-When pyformex starts up from the svn source, it will first check that the
+When pyformex starts up from the git source, it will first check that the
 compiled acceleration libraries are not outdated, and if they are, pyformex
 will try to recompile them by invoking the 'make lib' command from the
 parent directory. This is to avoid nasty crashes when the implementation of
@@ -1085,7 +1085,7 @@ PEP8 is a Python Enhancement Proposal holding general recommendations
 for Python coding style. The *pep8* command will check conformance of
 your code to this guide. There is however no unanimous consent on what
 is good style. Therefore we will not enforce all recommendations.
-We will for example allow comments line starting with two hash marks (##),
+We will for example allow comment lines starting with two hash marks (##),
 for the following reasons:
 
 - *emacs* uses '##' to comment out regions (which themselves might contain
@@ -1098,7 +1098,7 @@ Therefore, the recommended way to execute pep8 is::
   pep8 --ignore=E265 myfile.py
 
 This will produce a list of fixes (mostly whitespace) which you should
-implement. You can use *autopep8* to help you.
+consider implementing. You can use *autopep8* to help you.
 
 Creating beautified code with autopep8
 --------------------------------------
@@ -1154,64 +1154,29 @@ Creating pyFormex documentation
 
 The pyFormex documentation (as well as the website) are created by the
 **Sphinx** system from source files written in ReST (ReStructuredText).
-The source files are in the ``sphinx`` directory of your svn tree and
-have an extension ``.rst``.
+Therefore, you need to have Sphinx installed on your system in order to
+build the documentation. You will also need `dvipng`.
 
-Install Sphinx
---------------
-You need a (slightly) patched version of Sphinx. The patch adds a small
-functionality leaving normal operation intact.
-Therefore, if you have root
-access, we advise to just patch a normally installed version of Sphinx.
-
-- First, install the required packages. On Debian GNU/Linux do ::
+Install Sphinx and dvipng
+-------------------------
+On Debian GNU/Linux and derivates, just do ::
 
     apt-get install dvipng python-sphinx
 
-- Then patch the sphinx installation. Find out where the installed Sphinx
-  package resides. On Debian this is ``/usr/share/pyshared/sphinx``.
-  The pyformex source tree contains the required patch in a file
-  ``sphinx/sphinx-1.1.3-bv.diff``. It was created for Sphinx 1.1.3 but will
-  probably work for slightly older or newer versions as well.
-  Do the following as root::
-
-    cd /usr/share/pyshared/sphinx
-    patch -p1 --dry-run < TOPDIR/sphinx/sphinx-1.1.3-bv.diff
-
-  This will only test the patching. If all hunks succeed, run the
-  command again without the '--dry-run'::
-
-    patch -p1 < ???/pyformex/sphinx/sphinx-1.1.3-bv.diff
-
-The patched version allows you to specify a negative number for the
-`:numbered:` option in a toctree. See the following extract from `refman.rst`
-for an example::
-
-  .. toctree::
-     :maxdepth: 1
-     :numbered: -1
-
-This means that the modules listed thereafter will be descended 1 level deep
-and be numbered one level deep. But unlike the default working of sphinx (with
-positive value), the modules in different toctrees in the same document are
-numbered globally over the document, instead of restarting at 1 for every
-toctree.
-
-
 Writing documentation source files
 ----------------------------------
-Documentation is written in ReST (ReStructuredText). The source files are
-in the ``sphinx`` directory of your svn tree and have an extension ``.rst``.
+
+pyFormex documentation is written in ReST (ReStructuredText).
+The source files are in the ``sphinx`` directory of your git tree
+and have an extension ``.rst``.
 
 When you create a new .rst files with the following header::
 
-  .. $Id$
-  .. pyformex documentation --- chaptername
   ..
   .. include:: defines.inc
   .. include:: links.inc
   ..
-  .. _cha:partname:
+  .. _cha:chaptername:
 
 Replace in this header chaptername with the documentation chapter name.
 
@@ -1229,8 +1194,8 @@ The source .rst files in the ``sphinx/ref`` directory are automatically
 generated with the ``py2rst.py`` script. They will generate the pyFormex
 reference manual automatically from the docstrings in the Python
 source files of pyFormex. Never add or change any of the .rst files in
-``sphinx/ref`` directly. Also, these files should *not* be added to the
-svn repository.
+``sphinx/ref`` directly. Also, these files should *not* be added into the
+git repository.
 
 
 Adding image files
@@ -1269,7 +1234,7 @@ from the ``sphinx`` directory (though some work from the ``TOPDIR`` as well).
    make html
 
   This will generate the documentation in `sphinx/_build/html`, but
-  these files are *not* in the svn tree and will not be used in the
+  these files are *not* in the git tree and will not be used in the
   pyFormex **Help** system, nor can they be made available to the public
   directly.
   Check the correctness of the generated files by pointing your
@@ -1284,12 +1249,12 @@ from the ``sphinx`` directory (though some work from the ``TOPDIR`` as well).
   can check afterwards what needs to be fixed.
 
 - When the generated documentation seems ok, include the files into
-  the pyFormex SVN tree (under ``pyformex/doc/html``) and thus into
+  the pyFormex git tree (under ``pyformex/doc/html``) and thus into
   the **Help** system of pyFormex ::
 
    make incdoc
 
-  Note: If you created any *new* files, do not forget to ``svn add`` them.
+  Note: If you created any *new* files, do not forget to ``git add`` them.
 
 - A PDF version of the full manual can be created with ::
 
@@ -1418,16 +1383,6 @@ version is not enough. Proceed only when everything works fine.
 
    git commit -a -m "Creating release ..."
 
-- Set the revision number in stats/pyformex-release.fdb. Compute it from the
-  latest and add the increment from the pyFormex version::
-
-    pyFormex 0.9.0 (0.8.9r5-249-ga162aca)
-                            ^^^
-
-  In this example we have 249 past release 0.8.9 (actually 0.8.9-r5, but this
-  had the same revision number as 0.8.9). Release 0.8.9 was revision 2557,
-  thus the new revision number is 2557 + 249 = 2806.
-
 - Create a Tag ::
 
    make tag
@@ -1482,7 +1437,7 @@ version is not enough. Proceed only when everything works fine.
 
    make bumpversion
    make lib
-   svn ci -m 'Bump version after release'
+   git ci -m 'Bump version after release'
 
 Well, that was easy, uh? ~)
 
