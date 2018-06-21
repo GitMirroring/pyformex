@@ -9,4 +9,3 @@ DOCVERSION=1.0
 # We should not create Debian packages for -a versions
 #
 RELEASE=${VERSION}-a1
-

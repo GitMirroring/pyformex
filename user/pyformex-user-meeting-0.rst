@@ -1,14 +1,13 @@
 .. This may look like plain text, but really is -*- rst -*-
   
 ..
-  This file is part of the pyFormex project.
+  This file is part of pyFormex.
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: http://pyformex.org
-  Project page:  https://savannah.nongnu.org/projects/pyformex/
-  Copyright (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+  Project page:  http://savannah.nongnu.org/projects/pyformex/
+  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
   Distributed under the GNU General Public License version 3 or later.
-  
   
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -24,7 +23,6 @@
   along with this program.  If not, see http://www.gnu.org/licenses/.
   
   
-
 ====================================
 pyFormex User Meeting 0 (2008-02-07)
 ====================================

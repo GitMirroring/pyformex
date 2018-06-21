@@ -1,11 +1,11 @@
 # $Id$
 ##
-##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
+##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2015 (C) Benedict Verhegghe (benedict.verhegghe@feops.com)
+##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -42,6 +42,8 @@ SPHINXDIR= sphinx
 SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/*.py) \
 	$(wildcard ${PYFORMEXDIR}/gui/*.py) \
+	$(wildcard ${PYFORMEXDIR}/gui/menu/*.py) \
+	$(wildcard ${PYFORMEXDIR}/opengl/*.py) \
 	$(wildcard ${PYFORMEXDIR}/plugins/*.py) \
 	$(wildcard ${LIBDIR}/*.py) \
 
@@ -68,7 +70,7 @@ EXAMPLES= \
 	$(wildcard ${PYFORMEXDIR}/examples/*.py) \
 	$(wildcard ${PYFORMEXDIR}/examples/Demos/*.py) \
 
-EXAMPLEDATA= $(wildcard ${DATADIR}/*.db)
+EXAMPLEDATA= $(wildcard ${DATADIR}/*.db) $(wildcard ${DATADIR}/*/README)
 
 DOCSOURCE= \
 	$(wildcard ${SPHINXDIR}/*.rst) \
@@ -107,6 +109,7 @@ STATICSTAMPABLE= Description History HOWTO-dev.rst add_Id \
 
 STATICDIRS= pyformex/data/README pyformex/icons/README \
 	pyformex/lib/README \
+	pyformex/doc/html/README \
 	screenshots/README \
 	sphinx/images/README sphinx/static/scripts/README \
 	website/README website/images/README website/src/README \
@@ -210,13 +213,13 @@ printstampable:
 	@for f in ${STAMPABLE}; do echo $$f; done
 
 Stamp.static: Stamp.template
-	${STAMP} -t$< header='This file is part of the pyFormex project.' -s$@
+	${STAMP} -t$< header='This file is part of pyFormex.' -s$@
 
 stampstatic: Stamp.static
 	${STAMP} -t$< -i ${STATICSTAMPABLE}
 
 Stamp.staticdir: Stamp.template
-	${STAMP} -t$< header='The files in this directory are part of the pyFormex project.' -s$@
+	${STAMP} -t$< header='The files in this directory are part of pyFormex.' -s$@
 
 stampstaticdirs: Stamp.staticdir
 	${STAMP} -t$< -i ${STATICDIRS}

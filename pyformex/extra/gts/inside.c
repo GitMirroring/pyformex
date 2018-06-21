@@ -1,11 +1,11 @@
 // $Id$
 //
-//  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
+//  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 //  pyFormex is a tool for generating, manipulating and transforming 3D
 //  geometrical models by sequences of mathematical operations.
 //  Home page: http://pyformex.org
 //  Project page:  http://savannah.nongnu.org/projects/pyformex/
-//  Copyright 2004-2015 (C) Benedict Verhegghe (benedict.verhegghe@feops.com)
+//  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
 //  Distributed under the GNU General Public License version 3 or later.
 //
 //  This program is free software: you can redistribute it and/or modify
@@ -148,7 +148,7 @@ int main (int argc, char * argv[])
   tree1 = gts_bb_tree_surface (s1);
   is_open1 = gts_surface_volume (s1) < 0. ? TRUE : FALSE;
 
-  /* scan file 2 for points and determine if it they are inside surface */
+  /* scan file 2 for points and determine if they are inside surface */
   while ( fscanf(fptr, "%lg %lg %lg", &x, &y, &z) == 3 ) {
     P.x = x; P.y = y; P.z = z;
     is_inside = gts_point_is_inside_surface(&P,tree1,is_open1);
