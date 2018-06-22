@@ -650,6 +650,7 @@ def processReportOptions():
     ret = False
 
     if pf.options.docmodule is not None:
+        pf.sphinx = True # Flag to pyformex_gts
         for a in pf.options.docmodule:
             doc_module(a)
         # This is an all_exclusive option !!

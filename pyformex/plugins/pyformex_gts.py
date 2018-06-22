@@ -35,7 +35,7 @@ import os
 from pyformex.multi import multitask
 
 # No warning when in sphinx/docmodule mode
-if not pf.sphinx and pf.options.docmodule is None:
+if not pf.sphinx:
     if not utils.hasExternal('gts-bin'):
         utils.warn("error_no_gts_bin")
     if not utils.hasExternal('gts-extra'):
