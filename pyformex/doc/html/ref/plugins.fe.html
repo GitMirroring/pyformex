@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>42. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>42. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
     <link rel="prev" title="41. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="plugins.export.html" title="41. plugins.export — Classes and functions for exporting geometry in various formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -294,7 +294,7 @@ for details.</li>
 
 <dl class="method">
 <dt id="plugins.fe.Model.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -311,7 +311,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.fe.Model.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -346,7 +346,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.fe.Model.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -523,7 +523,7 @@ to define the geometry.</p>
 <p>This reads a single object (the object) from a PGF file
 and returns it.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -583,7 +583,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.fe.Model.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -862,7 +862,7 @@ for details.</li>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
@@ -879,7 +879,7 @@ For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
@@ -914,7 +914,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1091,7 +1091,7 @@ to define the geometry.</p>
 <p>This reads a single object (the object) from a PGF file
 and returns it.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1151,7 +1151,7 @@ the maximum size are not rescaled.</p>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1385,15 +1385,15 @@ element numbers as value.</p>
         <li class="right" >
           <a href="plugins.export.html" title="41. plugins.export — Classes and functions for exporting geometry in various formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>67. plugins.webgl — View and manipulate 3D models in your browser. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>67. plugins.webgl — View and manipulate 3D models in your browser. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="68. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
     <link rel="prev" title="66. plugins.web — Tools to access files from the web" href="plugins.web.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="plugins.web.html" title="66. plugins.web — Tools to access files from the web"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -200,6 +200,15 @@ Currently, this includes files with name patterns NAME.html*, NAME.js*
 NAME_*.pgf* and NAME_*.stl*.</li>
 </ul>
 <dl class="method">
+<dt id="plugins.webgl.WebGL.addActor">
+<code class="descname">addActor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.addActor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add an actor to the model.</p>
+<p>The actor&#8217;s drawable objects are added to the WebGL model
+as a list.
+The actor&#8217;s controller attributes are added to the controller gui.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="plugins.webgl.WebGL.addScene">
 <code class="descname">addScene</code><span class="sig-paren">(</span><em>name=None</em>, <em>camera=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.addScene" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add the current OpenGL scene to the WebGL model.</p>
@@ -224,59 +233,18 @@ will be used. If dict the camera values will be taken from the dictionary.</li>
 </dd></dl>
 
 <dl class="method">
-<dt id="plugins.webgl.WebGL.addActor">
-<code class="descname">addActor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.addActor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add an actor to the model.</p>
-<p>The actor&#8217;s drawable objects are added to the WebGL model
-as a list.
-The actor&#8217;s controller attributes are added to the controller gui.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.setCamera">
-<code class="descname">setCamera</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.setCamera" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the camera position and direction.</p>
-<p>This takes two (optional) keyword parameters:</p>
-<ul class="simple">
-<li><cite>position=</cite>: specify a list of 3 coordinates. The camera will
-be positioned at that place, and be looking at the origin.
-This should be set to a proper distance from the scene to get
-a decent result on first display.</li>
-<li><cite>upvector=</cite>: specify a list of 3 components of a vector indicating
-the upwards direction of the camera. The default is [0.,1.,0.].</li>
-</ul>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.format_actor">
-<code class="descname">format_actor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_actor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Export an actor in Javascript format for fewgl.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.format_gui_controller">
-<code class="descname">format_gui_controller</code><span class="sig-paren">(</span><em>name</em>, <em>attr</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui_controller" title="Permalink to this definition">¶</a></dt>
-<dd><p>Format a single controller</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.format_gui">
-<code class="descname">format_gui</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create the controller GUI script</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.start_js">
-<code class="descname">start_js</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.start_js" title="Permalink to this definition">¶</a></dt>
-<dd><p>Export the start of the js file.</p>
+<dt id="plugins.webgl.WebGL.export">
+<code class="descname">export</code><span class="sig-paren">(</span><em>body=''</em>, <em>createdby=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.export" title="Permalink to this definition">¶</a></dt>
+<dd><p>Finish the export by creating the html file.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>name</cite>: string: the name of the model that will be shown
-by default when displaying the webgl html page</li>
+<li><cite>body</cite>: an HTML section to be put in the body</li>
+<li><cite>createdby</cite>: int. If not zero, a logo &#8216;Created by pyFormex&#8217;
+will appear on the page. If &gt; 0, it specifies the width of the
+logo field. If &lt; 0, the logo will be displayed on its natural
+width.</li>
 </ul>
-<p>This function should only be executed once, before any
-other export functions. It is called automatically by
-the first call to exportScene.</p>
+<p>Returns the full path of the create html file.</p>
 </dd></dl>
 
 <dl class="method">
@@ -295,18 +263,50 @@ exporter.</li>
 </dd></dl>
 
 <dl class="method">
-<dt id="plugins.webgl.WebGL.export">
-<code class="descname">export</code><span class="sig-paren">(</span><em>body=''</em>, <em>createdby=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.export" title="Permalink to this definition">¶</a></dt>
-<dd><p>Finish the export by creating the html file.</p>
+<dt id="plugins.webgl.WebGL.format_actor">
+<code class="descname">format_actor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_actor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Export an actor in Javascript format for fewgl.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.format_gui">
+<code class="descname">format_gui</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the controller GUI script</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.format_gui_controller">
+<code class="descname">format_gui_controller</code><span class="sig-paren">(</span><em>name</em>, <em>attr</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui_controller" title="Permalink to this definition">¶</a></dt>
+<dd><p>Format a single controller</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.setCamera">
+<code class="descname">setCamera</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.setCamera" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the camera position and direction.</p>
+<p>This takes two (optional) keyword parameters:</p>
+<ul class="simple">
+<li><cite>position=</cite>: specify a list of 3 coordinates. The camera will
+be positioned at that place, and be looking at the origin.
+This should be set to a proper distance from the scene to get
+a decent result on first display.</li>
+<li><cite>upvector=</cite>: specify a list of 3 components of a vector indicating
+the upwards direction of the camera. The default is [0.,1.,0.].</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.start_js">
+<code class="descname">start_js</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.start_js" title="Permalink to this definition">¶</a></dt>
+<dd><p>Export the start of the js file.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>body</cite>: an HTML section to be put in the body</li>
-<li><cite>createdby</cite>: int. If not zero, a logo &#8216;Created by pyFormex&#8217;
-will appear on the page. If &gt; 0, it specifies the width of the
-logo field. If &lt; 0, the logo will be displayed on its natural
-width.</li>
+<li><cite>name</cite>: string: the name of the model that will be shown
+by default when displaying the webgl html page</li>
 </ul>
-<p>Returns the full path of the create html file.</p>
+<p>This function should only be executed once, before any
+other export functions. It is called automatically by
+the first call to exportScene.</p>
 </dd></dl>
 
 </dd></dl>
@@ -382,15 +382,15 @@ are not callable.</p>
         <li class="right" >
           <a href="plugins.web.html" title="66. plugins.web — Tools to access files from the web"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

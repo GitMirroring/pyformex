@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="2. formex — Formex algebra in Python" href="formex.html" />
     <link rel="prev" title="pyFormex reference manual" href="../refman.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -210,6 +210,11 @@ convenience.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="go">[[ 0.  1.  2.]</span>
 <span class="go"> [ 0.  4.  9.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">))</span>
+<span class="go">[[ 0.  0.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 1.  1.  0.]</span>
+<span class="go"> [ 0.  1.  0.]]</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -407,7 +412,7 @@ along that axis.</p>
 
 <dl class="method">
 <dt id="coords.Coords.inertia">
-<code class="descname">inertia</code><span class="sig-paren">(</span><em>mass=None</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inertia</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns inertia related quantities of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1123,34 +1128,42 @@ No points of the <a class="reference internal" href="#coords.Coords" title="coor
 
 <dl class="method">
 <dt id="coords.Coords.projectOnSurface">
-<code class="descname">projectOnSurface</code><span class="sig-paren">(</span><em>S</em>, <em>dir=0</em>, <em>missing='error'</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.projectOnSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descname">projectOnSurface</code><span class="sig-paren">(</span><em>S</em>, <em>dir=0</em>, <em>missing='e'</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.projectOnSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Project the Coords on a triangulated surface.</p>
-<p>The points of the Coords are projected in the specified direction dir
-onto the surface S.</p>
+<p>The points of the Coords are projected in the specified direction <cite>dir</cite>
+onto the surface S. If a point has multiple projecions in the direction,
+the one most closest to the original is returned.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>S</cite>: TriSurface: any triangulated surface</li>
 <li><cite>dir</cite>: int or vector: specifies the direction of the projection</li>
-<li><cite>missing</cite>: float value or a string. Specifies a distance to set
-the position of the projection point in cases where the projective
-line does not cut the surface. The sign of the distance is taken
-into account. If specified as a string, it should be one of the
-strings &#8216;c&#8217;, &#8216;f&#8217;, or &#8216;m&#8217;, possibly preceded by a &#8216;+&#8217; or &#8216;-&#8216;.
-The distance will then be taken equal to the closest,
-the furthest, or the mean distance of a point to its projection,
-and applied in positive or negative direction as specified.
-Any other value of missing will result in an error if some point
-does not have any projection. An error will also be raised if not
-a single point projection intersects the surface.</li>
-<li><cite>return_indices</cite>: if True, also returns an index of the points that
-have a projection on the surface.</li>
+<li><cite>missing</cite>: one of the characters &#8216;o&#8217;, &#8216;r&#8217; or &#8216;e&#8217;. Specifies how
+to treat cases where the proijective line does not intersect the
+surface.<ul>
+<li>&#8216;o&#8217;: return the original point</li>
+<li>&#8216;r&#8217;: remove the point from the result. Use <cite>return_indices</cite> = True)
+to find out which original points correspond with the projections.</li>
+<li>&#8216;e&#8217;: raise an exception (default).</li>
 </ul>
-<p>Returns:</p>
-<blockquote>
-<div>A Coords with the same shape as the input. If <cite>return_indices</cite>
-is True, also returns an index of the points that have a projection
-on the surface. This index is a sequential one, no matter what the
-shape of the input Coords is.</div></blockquote>
+</li>
+<li><cite>return_indices</cite>: if True, also returns the indices of the points
+that have a projection on the surface.</li>
+</ul>
+<p>On success, returns:</p>
+<ul class="simple">
+<li>a Coords with the projections of the input points on the surface.
+With <cite>missing=&#8217;o&#8217;</cite>, this will have the same shape as the input,
+but some points might not actually lie on the surface.
+With <cite>missing=&#8217;r&#8217;</cite>, the shape will be (npoints,3) and the number
+of points may be less than the input.</li>
+<li>if <cite>return_indices</cite> is True, also returns an index of the points that
+have a projection on the surface. In the case of <cite>missing=&#8217;r&#8217;</cite>,
+this gives the indices of the orginal points corresponding with the
+projections. In the case of <cite>missing=&#8217;o&#8217;</cite>, this can be used to check
+which points are located on the surface.
+The index is sequential, no matter what the shape of the input
+Coords is.</li>
+</ul>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">sphere</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">pattern</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">)</span>
@@ -1298,7 +1311,7 @@ value.</li>
 <ul class="simple">
 <li><cite>coords</cite>: the unique points as a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object with shape
 (npoints,3),</li>
-<li><cite>elems</cite>: an int array holding an index in the unique
+<li><cite>index</cite>: an int array holding an index in the unique
 coordinates array for each of the original nodes. The shape of
 the index array is equal to the shape of the input coords array
 minus the last dimension (also given by self.pshape()).</li>
@@ -1333,6 +1346,14 @@ shift value equal to shift+0.25.</p>
 <span class="go">[0 0 1]</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="method">
+<dt id="coords.Coords.unique">
+<code class="descname">unique</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.unique" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the unique points after fusing.</p>
+<p>This works just like <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal"><span class="pre">fuse()</span></code></a> and takes the same arguments,
+but only returns the first argument.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1832,15 +1853,15 @@ All the kwargs parameters are used to set <cite>positionCoordsObj</cite> functio
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

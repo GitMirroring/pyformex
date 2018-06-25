@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>12. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>12. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="13. varray — Working with variable width tables." href="varray.html" />
     <link rel="prev" title="11. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -192,23 +192,6 @@ things to the file, and close it. The file can be read back similarly:</p>
 </pre></div>
 </div>
 <dl class="method">
-<dt id="utils.File.open">
-<code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.open" title="Permalink to this definition">¶</a></dt>
-<dd><p>Open the File in the requested mode.</p>
-<p>This can be used to open a File object outside a <cite>with</cite>
-statement. It returns a Python file object that can be used
-to read from or write to the File. It performs the following:</p>
-<ul class="simple">
-<li>If no compression is used, ope the file in the requested mode.</li>
-<li>For reading a compressed file, decompress the file to a temporary
-file and open the temporary file for reading.</li>
-<li>For writing a compressed file, open a tem[porary file for writing.</li>
-</ul>
-<p>See the documentation for the <a class="reference internal" href="#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">File</span></code></a> class for an example of
-its use.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="utils.File.close">
 <code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close the File.</p>
@@ -220,6 +203,23 @@ its use.</p>
 requested, the file is compressed.</li>
 <li>If a temporary file was in use and delete_temp is True,
 the temporary file is deleted.</li>
+</ul>
+<p>See the documentation for the <a class="reference internal" href="#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">File</span></code></a> class for an example of
+its use.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.File.open">
+<code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.open" title="Permalink to this definition">¶</a></dt>
+<dd><p>Open the File in the requested mode.</p>
+<p>This can be used to open a File object outside a <cite>with</cite>
+statement. It returns a Python file object that can be used
+to read from or write to the File. It performs the following:</p>
+<ul class="simple">
+<li>If no compression is used, ope the file in the requested mode.</li>
+<li>For reading a compressed file, decompress the file to a temporary
+file and open the temporary file for reading.</li>
+<li>For writing a compressed file, open a tem[porary file for writing.</li>
 </ul>
 <p>See the documentation for the <a class="reference internal" href="#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">File</span></code></a> class for an example of
 its use.</p>
@@ -266,15 +266,13 @@ names.</p>
 </pre></div>
 </div>
 <dl class="method">
-<dt id="utils.NameSequence.next">
-<code class="descname">next</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.next" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the next name in the sequence</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="utils.NameSequence.peek">
-<code class="descname">peek</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.peek" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the next name in the sequence without incrementing.</p>
+<dt id="utils.NameSequence.files">
+<code class="descname">files</code><span class="sig-paren">(</span><em>sort=&lt;function hsorted&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.files" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a (sorted) list of files matching the name pattern.</p>
+<p>A function may be specified to sort/filter the list of file names.
+The function should take a list of filenames as input. The output
+of the function is returned. The default sort function will sort
+the filenames in a human order.</p>
 </dd></dl>
 
 <dl class="method">
@@ -287,13 +285,15 @@ UNIX-like shell command to select all the generated file names.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="utils.NameSequence.files">
-<code class="descname">files</code><span class="sig-paren">(</span><em>sort=&lt;function hsorted&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.files" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a (sorted) list of files matching the name pattern.</p>
-<p>A function may be specified to sort/filter the list of file names.
-The function should take a list of filenames as input. The output
-of the function is returned. The default sort function will sort
-the filenames in a human order.</p>
+<dt id="utils.NameSequence.next">
+<code class="descname">next</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.next" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the next name in the sequence</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.NameSequence.peek">
+<code class="descname">peek</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.peek" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the next name in the sequence without incrementing.</p>
 </dd></dl>
 
 </dd></dl>
@@ -319,27 +319,27 @@ the filenames in a human order.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="utils.DictDiff.removed">
-<code class="descname">removed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.removed" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the keys in past_dict but not in current_dict</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="utils.DictDiff.changed">
 <code class="descname">changed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.changed" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys for which the value has changed</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="utils.DictDiff.unchanged">
-<code class="descname">unchanged</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.unchanged" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the keys with same value in both dicts</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="utils.DictDiff.equal">
 <code class="descname">equal</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.equal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if both dicts are equivalent</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.DictDiff.removed">
+<code class="descname">removed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.removed" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the keys in past_dict but not in current_dict</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="utils.DictDiff.unchanged">
+<code class="descname">unchanged</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.unchanged" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the keys with same value in both dicts</p>
 </dd></dl>
 
 </dd></dl>
@@ -349,7 +349,7 @@ the filenames in a human order.</p>
 <h2>12.2. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="utils.warning">
-<code class="descclassname">utils.</code><code class="descname">warning</code><span class="sig-paren">(</span><em>message</em>, <em>level=&lt;class 'UserWarning'&gt;</em>, <em>stacklevel=3</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.warning" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">warning</code><span class="sig-paren">(</span><em>message</em>, <em>level=&lt;type 'exceptions.UserWarning'&gt;</em>, <em>stacklevel=3</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.warning" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to add a warning to a function.</p>
 <p>Adding this decorator to a function will warn the user with the
 supplied message when the decorated function gets executed for
@@ -1287,14 +1287,14 @@ microlevel execution time.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.is_script">
-<code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
+<dt id="utils.is_pyFormex">
+<code class="descclassname">utils.</code><code class="descname">is_pyFormex</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_pyFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.is_pyFormex">
-<code class="descclassname">utils.</code><code class="descname">is_pyFormex</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_pyFormex" title="Permalink to this definition">¶</a></dt>
+<dt id="utils.is_script">
+<code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
 </dd></dl>
 
@@ -1589,15 +1589,15 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>70. opengl.decors — Decorations for the OpenGL canvas. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>70. opengl.decors — Decorations for the OpenGL canvas. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine." href="opengl.drawable.html" />
     <link rel="prev" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.canvas.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="opengl.canvas.html" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -140,13 +140,6 @@ can be useful additions to a geometry scene rendering.</p>
 <p>A bounding box is a hexaeder in global axes. The hexaeder is
 drawn in wireframe mode with default color black.</p>
 <dl class="method">
-<dt id="opengl.decors.BboxActor.addHighlight">
-<code class="descname">addHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.BboxActor.addHighlight" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add full highlighting of the actor.</p>
-<p>This makes the whole actor being drawn in the highlight color.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="opengl.decors.BboxActor.addHighlightElements">
 <code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.BboxActor.addHighlightElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected elements. Default is all.</p>
@@ -177,6 +170,14 @@ drawn in wireframe mode with default color black.</p>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.BboxActor.highlighted">
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.BboxActor.highlighted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if the Actor is highlighted.</p>
+<p>The highlight can be full (self.highlight=1) or partial
+(self._highlight is not None).</p>
 </dd></dl>
 
 <dl class="method">
@@ -258,6 +259,13 @@ this method is called on each mode change.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="opengl.decors.BboxActor.setHighlight">
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.BboxActor.setHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add full highlighting of the actor.</p>
+<p>This makes the whole actor being drawn in the highlight color.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="opengl.decors.BboxActor.setLineStipple">
 <code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.BboxActor.setLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
@@ -309,13 +317,6 @@ selected elements</p>
 <em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Rectangle</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 2D-rectangle on the canvas.</p>
 <dl class="method">
-<dt id="opengl.decors.Rectangle.addHighlight">
-<code class="descname">addHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle.addHighlight" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add full highlighting of the actor.</p>
-<p>This makes the whole actor being drawn in the highlight color.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="opengl.decors.Rectangle.addHighlightElements">
 <code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle.addHighlightElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected elements. Default is all.</p>
@@ -346,6 +347,14 @@ selected elements</p>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.Rectangle.highlighted">
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle.highlighted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if the Actor is highlighted.</p>
+<p>The highlight can be full (self.highlight=1) or partial
+(self._highlight is not None).</p>
 </dd></dl>
 
 <dl class="method">
@@ -427,6 +436,13 @@ this method is called on each mode change.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="opengl.decors.Rectangle.setHighlight">
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle.setHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add full highlighting of the actor.</p>
+<p>This makes the whole actor being drawn in the highlight color.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="opengl.decors.Rectangle.setLineStipple">
 <code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle.setLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
@@ -484,13 +500,6 @@ endpoints of the line</li>
 <li><cite>kargs</cite>: keyword arguments to be passed to the <code class="xref py py-class docutils literal"><span class="pre">Actor</span></code>.</li>
 </ul>
 <dl class="method">
-<dt id="opengl.decors.Line.addHighlight">
-<code class="descname">addHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Line.addHighlight" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add full highlighting of the actor.</p>
-<p>This makes the whole actor being drawn in the highlight color.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="opengl.decors.Line.addHighlightElements">
 <code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Line.addHighlightElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected elements. Default is all.</p>
@@ -521,6 +530,14 @@ endpoints of the line</li>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.Line.highlighted">
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Line.highlighted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if the Actor is highlighted.</p>
+<p>The highlight can be full (self.highlight=1) or partial
+(self._highlight is not None).</p>
 </dd></dl>
 
 <dl class="method">
@@ -602,6 +619,13 @@ this method is called on each mode change.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="opengl.decors.Line.setHighlight">
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Line.setHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add full highlighting of the actor.</p>
+<p>This makes the whole actor being drawn in the highlight color.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="opengl.decors.Line.setLineStipple">
 <code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Line.setLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
@@ -659,13 +683,6 @@ of the 2 endpoints of the n lines. The third coordinate is ignored.</li>
 <li><cite>kargs</cite>: keyword arguments to be passed to the <code class="xref py py-class docutils literal"><span class="pre">Actor</span></code>.</li>
 </ul>
 <dl class="method">
-<dt id="opengl.decors.Lines.addHighlight">
-<code class="descname">addHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Lines.addHighlight" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add full highlighting of the actor.</p>
-<p>This makes the whole actor being drawn in the highlight color.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="opengl.decors.Lines.addHighlightElements">
 <code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Lines.addHighlightElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected elements. Default is all.</p>
@@ -696,6 +713,14 @@ of the 2 endpoints of the n lines. The third coordinate is ignored.</li>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.Lines.highlighted">
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Lines.highlighted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if the Actor is highlighted.</p>
+<p>The highlight can be full (self.highlight=1) or partial
+(self._highlight is not None).</p>
 </dd></dl>
 
 <dl class="method">
@@ -777,6 +802,13 @@ this method is called on each mode change.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="opengl.decors.Lines.setHighlight">
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Lines.setHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add full highlighting of the actor.</p>
+<p>This makes the whole actor being drawn in the highlight color.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="opengl.decors.Lines.setLineStipple">
 <code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Lines.setLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
@@ -828,13 +860,6 @@ selected elements</p>
 <em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Grid2D</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>nx=1</em>, <em>ny=1</em>, <em>lighting=False</em>, <em>rendertype=2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 2D-grid on the canvas.</p>
 <dl class="method">
-<dt id="opengl.decors.Grid2D.addHighlight">
-<code class="descname">addHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D.addHighlight" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add full highlighting of the actor.</p>
-<p>This makes the whole actor being drawn in the highlight color.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="opengl.decors.Grid2D.addHighlightElements">
 <code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D.addHighlightElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected elements. Default is all.</p>
@@ -865,6 +890,14 @@ selected elements</p>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.Grid2D.highlighted">
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D.highlighted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if the Actor is highlighted.</p>
+<p>The highlight can be full (self.highlight=1) or partial
+(self._highlight is not None).</p>
 </dd></dl>
 
 <dl class="method">
@@ -946,6 +979,13 @@ this method is called on each mode change.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="opengl.decors.Grid2D.setHighlight">
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D.setHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add full highlighting of the actor.</p>
+<p>This makes the whole actor being drawn in the highlight color.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="opengl.decors.Grid2D.setLineStipple">
 <code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D.setLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
@@ -994,19 +1034,19 @@ selected elements</p>
 
 <dl class="class">
 <dt id="opengl.decors.ColorLegend">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">ColorLegend</code><span class="sig-paren">(</span><em>colorscale</em>, <em>ncolors</em>, <em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>, <em>ngrid=0</em>, <em>linewidth=None</em>, <em>nlabel=-1</em>, <em>size=18</em>, <em>font=None</em>, <em>dec=2</em>, <em>scale=0</em>, <em>lefttext=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">ColorLegend</code><span class="sig-paren">(</span><em>colorscale</em>, <em>ncolors</em>, <em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>, <em>ngrid=0</em>, <em>linewidth=None</em>, <em>nlabel=-1</em>, <em>size=18</em>, <em>font=None</em>, <em>textcolor=None</em>, <em>dec=2</em>, <em>scale=0</em>, <em>lefttext=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend" title="Permalink to this definition">¶</a></dt>
 <dd><p>A labeled colorscale legend.</p>
 <p>When showing the distribution of some variable over a domain by means
 of a color encoding, the viewer expects some labeled colorscale as a
 guide to decode the colors. The ColorLegend decoration provides
 such a color legend. This class only provides the visual details of
 the scale. The conversion of the numerical values to the matching colors
-is provided by the <code class="xref py py-class docutils literal"><span class="pre">colorscale.ColorLegend</span></code> class.</p>
+is provided by the <code class="xref py py-class docutils literal"><span class="pre">colorscale.ColorScale</span></code> class.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>colorscale</cite>: a <code class="xref py py-class docutils literal"><span class="pre">colorscale.ColorScale</span></code> instance providing
 conversion between numerical values and colors</li>
-<li><cite>colorlegend</cite>: int: the number of different colors to use.</li>
+<li><cite>ncolors</cite>: int: the number of different colors to use.</li>
 <li><cite>x,y,w,h</cite>: four integers specifying the position and size of the
 color bar rectangle</li>
 <li><cite>ngrid</cite>: int: number of intervals for the grid lines to be shown.
@@ -1036,8 +1076,7 @@ color bar. The default is to draw the labels at the right.</li>
 </ul>
 <p>Some practical guidelines:</p>
 <ul class="simple">
-<li>The number of colors is defined by the <code class="docutils literal"><span class="pre">colorlegend</span></code> argument.</li>
-<li>Large numbers of colors result inb a quasi continuous color scheme.</li>
+<li>Large numbers of colors result in a quasi continuous color scheme.</li>
 <li>With a high number of colors, grid lines disturb the image, so either
 use <code class="docutils literal"><span class="pre">ngrid=0</span></code> or <code class="docutils literal"><span class="pre">ngrid=</span></code> to only draw a border around the colors.</li>
 <li>With a small number of colors, set <code class="docutils literal"><span class="pre">ngrid</span> <span class="pre">=</span> <span class="pre">len(colorlegend.colors)</span></code>
@@ -1048,19 +1087,12 @@ this illusion.</li>
 <li>When using both grid lines and labels, set both <code class="docutils literal"><span class="pre">ngrid</span></code> and <code class="docutils literal"><span class="pre">nlabel</span></code>
 to the same number or make one a multiple of the other. Not doing so
 may result in a very confusing picture.</li>
-<li>The best practices are to use either a low number of colors (&lt;=20) and
-the default <code class="docutils literal"><span class="pre">ngrid</span></code> and <code class="docutils literal"><span class="pre">nlabel</span></code>, or a high number of colors (&gt;=200)
-and the default values or a low value for <code class="docutils literal"><span class="pre">nlabel</span></code>.</li>
+<li>The best practice is to either use a low number of colors (&lt;=20) and
+the default <code class="docutils literal"><span class="pre">ngrid</span></code> and <code class="docutils literal"><span class="pre">nlabel</span></code>, or to use a high number of colors
+(&gt;=200) and the default values or a low value for <code class="docutils literal"><span class="pre">nlabel</span></code>.</li>
 </ul>
 <p>The <cite>ColorScale</cite> example script provides opportunity to experiment with
 different settings.</p>
-<dl class="method">
-<dt id="opengl.decors.ColorLegend.addHighlight">
-<code class="descname">addHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend.addHighlight" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add full highlighting of the actor.</p>
-<p>This makes the whole actor being drawn in the highlight color.</p>
-</dd></dl>
-
 <dl class="method">
 <dt id="opengl.decors.ColorLegend.addHighlightElements">
 <code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend.addHighlightElements" title="Permalink to this definition">¶</a></dt>
@@ -1092,6 +1124,14 @@ different settings.</p>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.ColorLegend.highlighted">
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend.highlighted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return True if the Actor is highlighted.</p>
+<p>The highlight can be full (self.highlight=1) or partial
+(self._highlight is not None).</p>
 </dd></dl>
 
 <dl class="method">
@@ -1170,6 +1210,13 @@ this method is called on each mode change.</p>
 <dt id="opengl.decors.ColorLegend.setColor">
 <code class="descname">setColor</code><span class="sig-paren">(</span><em>color=None</em>, <em>colormap=None</em>, <em>ncolors=1</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend.setColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the color of the Drawable.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.decors.ColorLegend.setHighlight">
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend.setHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add full highlighting of the actor.</p>
+<p>This makes the whole actor being drawn in the highlight color.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1267,15 +1314,15 @@ and the last, resulting in a box, &#8216;a&#8217; draws all planes,
         <li class="right" >
           <a href="opengl.canvas.html" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="6. opengl.colors — Playing with colors." href="opengl.colors.html" />
     <link rel="prev" title="4. script — Basic pyFormex script functions" href="script.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -138,6 +138,12 @@ to import it.</p>
 </div>
 <div class="section" id="functions-defined-in-module-gui-draw">
 <h2>5.2. Functions defined in module gui.draw<a class="headerlink" href="#functions-defined-in-module-gui-draw" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="gui.draw.exitGui">
+<code class="descclassname">gui.draw.</code><code class="descname">exitGui</code><span class="sig-paren">(</span><em>res=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.exitGui" title="Permalink to this definition">¶</a></dt>
+<dd><p>Terminate the GUI with a given status.</p>
+</dd></dl>
+
 <dl class="function">
 <dt id="gui.draw.closeGui">
 <code class="descclassname">gui.draw.</code><code class="descname">closeGui</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.closeGui" title="Permalink to this definition">¶</a></dt>
@@ -406,9 +412,16 @@ user canceled the operation, or the change parameter was set to False.</p>
 
 <dl class="function">
 <dt id="gui.draw.printMessage">
-<code class="descclassname">gui.draw.</code><code class="descname">printMessage</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.printMessage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">printMessage</code><span class="sig-paren">(</span><em>s</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.printMessage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Print a message on the message board.</p>
-<p>If a logfile was opened, the message is also written to the log file.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>s</cite>: string to print</li>
+<li><cite>kargs</cite>: more keyword arguments are passed to meth:<cite>MessageBpard.write</cite>.</li>
+</ul>
+<p>This function forces an update of the GUI, so that the output message is
+guaranteed to be visible.
+If a logfile was opened, the message is also written to the log file.</p>
 </dd></dl>
 
 <dl class="function">
@@ -787,7 +800,7 @@ or another object having a proper <cite>actor</cite> method),</li>
 <li>a list or nested list of any of the above items.</li>
 </ul>
 <p>The possibility of a nested list means that any complex collections
-of geometry can be drawn in a single operations. The (nested) list
+of geometry can be drawn in a single operation. The (nested) list
 is recursively flattened, replacing string values by the corresponding
 value from the pyFormex global variables dictionary, until a single list
 of drawable objects results. Next the undrawable items are removed
@@ -798,8 +811,9 @@ single pass, with the same options and default drawing attributes.</p>
 </li>
 <li><p class="first"><cite>single</cite>: specifies the type of result if <cite>F</cite> is a list.
 If False, a flat list with all Actors for all Geometries in F is returned.
-It True, a single Actor corresponding with F[0] is returned, with the
-Actors for F[1:] set as its children.</p>
+If True, a single Actor is returned, corresponding with F[0] (in the
+flattened list). The other actors in the flattened list are set as its
+children.</p>
 </li>
 </ul>
 <p>The remaining parameters are the default drawing parameters to be used.
@@ -895,7 +909,7 @@ setting by specifyin <cite>wait=False</cite>. This means that the <em>next</em> 
 operation does not have to wait.</li>
 <li><cite>allviews</cite>: currently not used</li>
 <li><cite>highlight</cite>: bool. If True, the object(s) will not be drawn as
-normal geometry, but as highlights (usually on top of other geometry),
+normal geometry, but as highlight (usually on top of other geometry),
 making them removeable by the remove highlight functions</li>
 <li><cite>silent</cite>: bool. If True (default), non-drawable objects will be
 silently ignored. If set False, an error is raised if an object
@@ -1274,6 +1288,33 @@ following are available:</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="gui.draw.setGrid">
+<code class="descclassname">gui.draw.</code><code class="descname">setGrid</code><span class="sig-paren">(</span><em>on=None</em>, <em>d=None</em>, <em>s=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.setGrid" title="Permalink to this definition">¶</a></dt>
+<dd><p>Toggle the display of the canvas grid on or off.</p>
+<p>This is a convenient feature to display a grid on the canvas.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>on</cite>: boolean. If True, the grid is displayed. If
+False, it is removed. The default (None) toggles between on and off.
+The remaining parameters are only used on enabling the grid.</li>
+<li><cite>d</cite>: None, int or (int,int). Distance in pixels between the grid lines.
+A tuple of two values specifies the distance in x,y direction. If not
+specified, the previous grid is used, or a default grid with d=100
+is created.</li>
+<li><cite>s</cite>: None, int or (int,int). Half the size of the grid in pixels. A tuple
+of two values specifies size in x,y direction. If not specified the size
+is set equal to the current openGL canvas size.</li>
+</ul>
+<p>The grid is currently centered on the canvas, but we intend to add
+parameters to align it on any of the corners.</p>
+<p>Extra drawing parameters may be added to influence the appearence of the
+grid. An example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">setGrid</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span><span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">red</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="gui.draw.annotate">
 <code class="descclassname">gui.draw.</code><code class="descname">annotate</code><span class="sig-paren">(</span><em>annot</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.draw.annotate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw an annotation.</p>
@@ -1456,15 +1497,15 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 # pyFormex documentation build configuration file, created by
 # sphinx-quickstart on Fri Aug 21 15:05:14 2009.
 #
@@ -274,7 +275,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'pyFormex'
-copyright = u'2004-2015, Benedict Verhegghe'
+copyright = u'2004-2018, Benedict Verhegghe'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

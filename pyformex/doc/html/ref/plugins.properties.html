@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>58. plugins.properties — General framework for attributing properties to geometrical elements. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>58. plugins.properties — General framework for attributing properties to geometrical elements. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions." href="plugins.pyformex_gts.html" />
     <link rel="prev" title="57. plugins.postproc — Postprocessing functions" href="plugins.postproc.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="plugins.postproc.html" title="57. plugins.postproc — Postprocessing functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -138,21 +138,21 @@ Properties can be attributed to a set of geometrical elements.</p>
 <em class="property">class </em><code class="descclassname">plugins.properties.</code><code class="descname">Database</code><span class="sig-paren">(</span><em>data={}</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing properties in a database.</p>
 <dl class="method">
-<dt id="plugins.properties.Database.readDatabase">
-<code class="descname">readDatabase</code><span class="sig-paren">(</span><em>filename</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database.readDatabase" title="Permalink to this definition">¶</a></dt>
-<dd><p>Import all records from a database file.</p>
-<p>For now, it can only read databases using flatkeydb.
-args and kargs can be used to specify arguments for the
-FlatDB constructor.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="plugins.properties.Database.get">
 <code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database.get" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the value for key or a default.</p>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.properties.Database.readDatabase">
+<code class="descname">readDatabase</code><span class="sig-paren">(</span><em>filename</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database.readDatabase" title="Permalink to this definition">¶</a></dt>
+<dd><p>Import all records from a database file.</p>
+<p>For now, it can only read databases using flatkeydb.
+args and kargs can be used to specify arguments for the
+FlatDB constructor.</p>
 </dd></dl>
 
 <dl class="method">
@@ -300,6 +300,15 @@ It should not be specified for rigid sections.</dd>
 </dd>
 </dl>
 <dl class="method">
+<dt id="plugins.properties.ElemSection.addMaterial">
+<code class="descname">addMaterial</code><span class="sig-paren">(</span><em>material</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.addMaterial" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create or replace the material properties of the element.</p>
+<p>If the argument is a dict, it will be added to the global MaterialDB.
+If the argument is a string, this string will be used as a key to
+search in the global MaterialDB.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="plugins.properties.ElemSection.addSection">
 <code class="descname">addSection</code><span class="sig-paren">(</span><em>section</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.addSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create or replace the section properties of the element.</p>
@@ -312,15 +321,6 @@ search in the global SectionDB.</p>
 <dt id="plugins.properties.ElemSection.computeSection">
 <code class="descname">computeSection</code><span class="sig-paren">(</span><em>section</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.computeSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the section characteristics of specific sections.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.ElemSection.addMaterial">
-<code class="descname">addMaterial</code><span class="sig-paren">(</span><em>material</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.addMaterial" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create or replace the material properties of the element.</p>
-<p>If the argument is a dict, it will be added to the global MaterialDB.
-If the argument is a string, this string will be used as a key to
-search in the global MaterialDB.</p>
 </dd></dl>
 
 <dl class="method">
@@ -449,24 +449,6 @@ geometrical model.</p>
 specified on creating the property database. If not specified, default
 ones are created from the files distributed with pyFormex.</p>
 <dl class="method">
-<dt id="plugins.properties.PropertyDB.setMaterialDB">
-<code class="descname">setMaterialDB</code><span class="sig-paren">(</span><em>aDict</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.setMaterialDB" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the materials database to an external source</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.PropertyDB.setSectionDB">
-<code class="descname">setSectionDB</code><span class="sig-paren">(</span><em>aDict</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.setSectionDB" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the sections database to an external source</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.PropertyDB.print">
-<code class="descname">print</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.print" title="Permalink to this definition">¶</a></dt>
-<dd><p>Print the property database</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="plugins.properties.PropertyDB.Prop">
 <code class="descname">Prop</code><span class="sig-paren">(</span><em>kind=''</em>, <em>tag=None</em>, <em>set=None</em>, <em>name=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.Prop" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a new property, empty by default.</p>
@@ -492,49 +474,11 @@ without checking.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="plugins.properties.PropertyDB.getProp">
-<code class="descname">getProp</code><span class="sig-paren">(</span><em>kind=''</em>, <em>rec=None</em>, <em>tag=None</em>, <em>attr=[]</em>, <em>noattr=[]</em>, <em>delete=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.getProp" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return all properties of type kind matching tag and having attr.</p>
-<p>kind is either &#8216;&#8217;, &#8216;n&#8217;, &#8216;e&#8217; or &#8216;m&#8217;
-If rec is given, it is a list of record numbers or a single number.
-If a tag or a list of tags is given, only the properties having a
-matching tag attribute are returned.</p>
-<p>attr and noattr are lists of attributes. Only the properties having
-all the attributes in attr and none of the properties in noattr are
-returned.
-Attributes whose value is None are treated as non-existing.</p>
-<p>If delete==True, the returned properties are removed from the database.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="plugins.properties.PropertyDB.delProp">
 <code class="descname">delProp</code><span class="sig-paren">(</span><em>kind=''</em>, <em>rec=None</em>, <em>tag=None</em>, <em>attr=[]</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.delProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Delete properties.</p>
 <p>This is equivalent to getProp() but the returned properties
 are removed from the database.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.PropertyDB.nodeProp">
-<code class="descname">nodeProp</code><span class="sig-paren">(</span><em>prop=None</em>, <em>set=None</em>, <em>name=None</em>, <em>tag=None</em>, <em>cload=None</em>, <em>bound=None</em>, <em>displ=None</em>, <em>veloc=None</em>, <em>accel=None</em>, <em>csys=None</em>, <em>ampl=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.nodeProp" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a new node property, empty by default.</p>
-<p>A node property can contain any combination of the following fields:</p>
-<ul class="simple">
-<li>tag: an identification tag used to group properties (this is e.g.
-used to flag Step, increment, load case, ...)</li>
-<li>set: a single number or a list of numbers identifying the node(s)
-for which this property will be set, or a set name
-If None, the property will hold for all nodes.</li>
-<li>cload: a concentrated load: a list of 6 float values
-[FX,FY,FZ,MX,MY,MZ] or a list of (dofid,value) tuples.</li>
-<li>displ,veloc,accel: prescribed displacement, velocity or
-acceleration: a list of 6 float values [UX,UY,UZ,RX,RY,RZ] or
-a list of tuples (dofid,value)</li>
-<li>bound: a boundary condition: a string, a list of 6 codes (0/1), or
-a list of tuples (dofid, value)</li>
-<li>csys: a CoordSystem</li>
-<li>ampl: the name of an Amplitude</li>
-</ul>
 </dd></dl>
 
 <dl class="method">
@@ -567,6 +511,62 @@ in the Model.</li>
 <p>This is the equivalent of the dict get method, except that it
 returns only the default value if the key was not found in self,
 and there is no _default_ method or it raised a KeyError.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.properties.PropertyDB.getProp">
+<code class="descname">getProp</code><span class="sig-paren">(</span><em>kind=''</em>, <em>rec=None</em>, <em>tag=None</em>, <em>attr=[]</em>, <em>noattr=[]</em>, <em>delete=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.getProp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return all properties of type kind matching tag and having attr.</p>
+<p>kind is either &#8216;&#8217;, &#8216;n&#8217;, &#8216;e&#8217; or &#8216;m&#8217;
+If rec is given, it is a list of record numbers or a single number.
+If a tag or a list of tags is given, only the properties having a
+matching tag attribute are returned.</p>
+<p>attr and noattr are lists of attributes. Only the properties having
+all the attributes in attr and none of the properties in noattr are
+returned.
+Attributes whose value is None are treated as non-existing.</p>
+<p>If delete==True, the returned properties are removed from the database.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.properties.PropertyDB.nodeProp">
+<code class="descname">nodeProp</code><span class="sig-paren">(</span><em>prop=None</em>, <em>set=None</em>, <em>name=None</em>, <em>tag=None</em>, <em>cload=None</em>, <em>bound=None</em>, <em>displ=None</em>, <em>veloc=None</em>, <em>accel=None</em>, <em>csys=None</em>, <em>ampl=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.nodeProp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a new node property, empty by default.</p>
+<p>A node property can contain any combination of the following fields:</p>
+<ul class="simple">
+<li>tag: an identification tag used to group properties (this is e.g.
+used to flag Step, increment, load case, ...)</li>
+<li>set: a single number or a list of numbers identifying the node(s)
+for which this property will be set, or a set name
+If None, the property will hold for all nodes.</li>
+<li>cload: a concentrated load: a list of 6 float values
+[FX,FY,FZ,MX,MY,MZ] or a list of (dofid,value) tuples.</li>
+<li>displ,veloc,accel: prescribed displacement, velocity or
+acceleration: a list of 6 float values [UX,UY,UZ,RX,RY,RZ] or
+a list of tuples (dofid,value)</li>
+<li>bound: a boundary condition: a string, a list of 6 codes (0/1), or
+a list of tuples (dofid, value)</li>
+<li>csys: a CoordSystem</li>
+<li>ampl: the name of an Amplitude</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.properties.PropertyDB.print">
+<code class="descname">print</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.print" title="Permalink to this definition">¶</a></dt>
+<dd><p>Print the property database</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.properties.PropertyDB.setMaterialDB">
+<code class="descname">setMaterialDB</code><span class="sig-paren">(</span><em>aDict</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.setMaterialDB" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the materials database to an external source</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.properties.PropertyDB.setSectionDB">
+<code class="descname">setSectionDB</code><span class="sig-paren">(</span><em>aDict</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.setSectionDB" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the sections database to an external source</p>
 </dd></dl>
 
 <dl class="method">
@@ -720,15 +720,15 @@ such as ndarrays.</p>
         <li class="right" >
           <a href="plugins.postproc.html" title="57. plugins.postproc — Postprocessing functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

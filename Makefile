@@ -185,7 +185,7 @@ bumprelease:
 revision:
 	sed -i "s|__revision__ = .*|__revision__ = '$$(git describe --always)'|" ${PYFORMEXDIR}/__init__.py
 
-version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${LIBSOURCE}
+version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE}
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
 	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
@@ -193,6 +193,10 @@ ${PYFORMEXDIR}/__init__.py: RELEASE
 
 ${SPHINXDIR}/conf.py: RELEASE
 	sed -i "s|^version =.*|version = '${VERSION}'|;s|^release =.*|release = '${RELEASE}'|" $@
+	sed -i "/^copyright/s|2004-....|2004-$$(date +%Y)|" $@
+
+${SPHINXDIR}/defines.inc: RELEASE
+	sed -i "/|latest|/s|:: .*|:: ${VERSION}|;/|year|/s|:: .*|:: $$(date +%Y)|" sphinx/defines.inc
 
 setup.py: RELEASE
 	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@

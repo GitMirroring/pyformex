@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="44. plugins.fe_post — A class for holding results from Finite Element simulations." href="plugins.fe_post.html" />
     <link rel="prev" title="42. plugins.fe — Finite Element Models in pyFormex." href="plugins.fe.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -357,7 +357,7 @@ Default value is 1.</li>
 </ul>
 <dl class="method">
 <dt id="plugins.fe_abq.AbqData.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>jobname=None</em>, <em>group_by_eset=True</em>, <em>group_by_group=False</em>, <em>comment=None</em>, <em>header=''</em>, <em>create_part=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.AbqData.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>jobname=None</em>, <em>group_by_eset=True</em>, <em>group_by_group=False</em>, <em>subsets=True</em>, <em>comment=None</em>, <em>header=''</em>, <em>create_part=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.AbqData.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an Abaqus input (INP) file.</p>
 <ul class="simple">
 <li><cite>jobname</cite>: relative or absolute path name of the exported Abaqus INP
@@ -576,9 +576,13 @@ the above two values.</li>
 </ul>
 <p>&#8216;HYPERELASTIC&#8217;: has a required key &#8216;model&#8217;:</p>
 <ul class="simple">
-<li>model: one of &#8216;OGDEN&#8217;, &#8216;POLYNOMIAL&#8217; or &#8216;REDUCED POLYNOMIAL&#8217;</li>
+<li>model: one of &#8216;OGDEN&#8217;, &#8216;POLYNOMIAL&#8217; or &#8216;REDUCED POLYNOMIAL&#8217;. The number
+of constants to be specified depends on the model and the order. The
+temperature should not be included in the temperature.</li>
 <li>order (opt): order of the model. If omitted, it is calculated from the
 number of constants specified.</li>
+<li>temp (opt): temperature at which these constants are valid. If omitted,
+temperature is set to 0.0 degrees.</li>
 <li>testdata:</li>
 </ul>
 <p>&#8216;ANISOTROPIC HYPERELASTIC&#8217;: has a required key &#8216;model&#8217;:</p>
@@ -677,8 +681,7 @@ name. See the examples below.</li>
 <dt id="plugins.fe_abq.fmtSolidSection">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSolidSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSolidSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a solid section for the named element set.</p>
-<blockquote>
-<div><p>Parameters:</p>
+<p>Parameters:</p>
 <ul class="simple">
 <li><cite>section</cite>: dict: section properties</li>
 <li><cite>setname</cite>: string: element set name for which these section properties
@@ -690,21 +693,6 @@ are to be applied.</li>
 <li>thickness</li>
 </ul>
 <p>See also <cite>class:Command</cite> for accepted parameters.</p>
-<p>Instructions for use:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">mat1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;mat1&#39;</span> <span class="p">,</span> <span class="s1">&#39;density&#39;</span><span class="p">:</span>  <span class="mf">1e-09</span> <span class="p">,</span> <span class="s1">&#39;elasticity&#39;</span><span class="p">:</span> <span class="s1">&#39;linear&#39;</span> <span class="p">,</span> <span class="s1">&#39;constants&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]}</span>
-<span class="n">P</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
-
-<span class="n">control_name</span> <span class="o">=</span> <span class="s1">&#39;SEC-CTRL&#39;</span>
-<span class="n">sec_control_opt</span> <span class="o">=</span> <span class="s1">&#39;CONTROLS=</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">control_name</span>
-<span class="n">sec_control_extra</span> <span class="o">=</span> <span class="s1">&#39;*SECTION CONTROLS , NAME=</span><span class="si">%s</span><span class="s1"> , HOURGLASS=ENHANCED</span>
-</pre></div>
-</div>
-</div></blockquote>
-<p>1.,1.,1.&#8217;%control_name</p>
-<blockquote>
-<div><blockquote>
-<div>section1 = ElemSection(sectiontype=&#8217;SOLID&#8217; , name=&#8217;section1&#8217; , material=mat1 ,       options=sec_control_opt , extra=sec_control_extra)
-P.elemProp(set=arange(10),name=&#8217;elset1&#8217;,eltype=&#8217;C3D8R&#8217;,section=section1)</div></blockquote>
 <p>Examples:</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
@@ -713,15 +701,13 @@ P.elemProp(set=arange(10),name=&#8217;elset1&#8217;,eltype=&#8217;C3D8R&#8217;,s
 <span class="go">0.12</span>
 </pre></div>
 </div>
-</div></blockquote>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSolid2dSection">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSolid2dSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSolid2dSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a solid section for the named element set.</p>
-<blockquote>
-<div><p>Parameters:</p>
+<p>Parameters:</p>
 <ul class="simple">
 <li><cite>section</cite>: dict: section properties</li>
 <li><cite>setname</cite>: string: element set name for which these section properties
@@ -733,21 +719,6 @@ are to be applied.</li>
 <li>thickness</li>
 </ul>
 <p>See also <cite>class:Command</cite> for accepted parameters.</p>
-<p>Instructions for use:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">mat1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;mat1&#39;</span> <span class="p">,</span> <span class="s1">&#39;density&#39;</span><span class="p">:</span>  <span class="mf">1e-09</span> <span class="p">,</span> <span class="s1">&#39;elasticity&#39;</span><span class="p">:</span> <span class="s1">&#39;linear&#39;</span> <span class="p">,</span> <span class="s1">&#39;constants&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]}</span>
-<span class="n">P</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
-
-<span class="n">control_name</span> <span class="o">=</span> <span class="s1">&#39;SEC-CTRL&#39;</span>
-<span class="n">sec_control_opt</span> <span class="o">=</span> <span class="s1">&#39;CONTROLS=</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">control_name</span>
-<span class="n">sec_control_extra</span> <span class="o">=</span> <span class="s1">&#39;*SECTION CONTROLS , NAME=</span><span class="si">%s</span><span class="s1"> , HOURGLASS=ENHANCED</span>
-</pre></div>
-</div>
-</div></blockquote>
-<p>1.,1.,1.&#8217;%control_name</p>
-<blockquote>
-<div><blockquote>
-<div>section1 = ElemSection(sectiontype=&#8217;SOLID&#8217; , name=&#8217;section1&#8217; , material=mat1 ,       options=sec_control_opt , extra=sec_control_extra)
-P.elemProp(set=arange(10),name=&#8217;elset1&#8217;,eltype=&#8217;C3D8R&#8217;,section=section1)</div></blockquote>
 <p>Examples:</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
@@ -756,15 +727,13 @@ P.elemProp(set=arange(10),name=&#8217;elset1&#8217;,eltype=&#8217;C3D8R&#8217;,s
 <span class="go">0.12</span>
 </pre></div>
 </div>
-</div></blockquote>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSolid3dSection">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSolid3dSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSolid3dSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a solid section for the named element set.</p>
-<blockquote>
-<div><p>Parameters:</p>
+<p>Parameters:</p>
 <ul class="simple">
 <li><cite>section</cite>: dict: section properties</li>
 <li><cite>setname</cite>: string: element set name for which these section properties
@@ -776,21 +745,6 @@ are to be applied.</li>
 <li>thickness</li>
 </ul>
 <p>See also <cite>class:Command</cite> for accepted parameters.</p>
-<p>Instructions for use:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">mat1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;mat1&#39;</span> <span class="p">,</span> <span class="s1">&#39;density&#39;</span><span class="p">:</span>  <span class="mf">1e-09</span> <span class="p">,</span> <span class="s1">&#39;elasticity&#39;</span><span class="p">:</span> <span class="s1">&#39;linear&#39;</span> <span class="p">,</span> <span class="s1">&#39;constants&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]}</span>
-<span class="n">P</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
-
-<span class="n">control_name</span> <span class="o">=</span> <span class="s1">&#39;SEC-CTRL&#39;</span>
-<span class="n">sec_control_opt</span> <span class="o">=</span> <span class="s1">&#39;CONTROLS=</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">control_name</span>
-<span class="n">sec_control_extra</span> <span class="o">=</span> <span class="s1">&#39;*SECTION CONTROLS , NAME=</span><span class="si">%s</span><span class="s1"> , HOURGLASS=ENHANCED</span>
-</pre></div>
-</div>
-</div></blockquote>
-<p>1.,1.,1.&#8217;%control_name</p>
-<blockquote>
-<div><blockquote>
-<div>section1 = ElemSection(sectiontype=&#8217;SOLID&#8217; , name=&#8217;section1&#8217; , material=mat1 ,       options=sec_control_opt , extra=sec_control_extra)
-P.elemProp(set=arange(10),name=&#8217;elset1&#8217;,eltype=&#8217;C3D8R&#8217;,section=section1)</div></blockquote>
 <p>Examples:</p>
 <div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
@@ -799,7 +753,6 @@ P.elemProp(set=arange(10),name=&#8217;elset1&#8217;,eltype=&#8217;C3D8R&#8217;,s
 <span class="go">0.12</span>
 </pre></div>
 </div>
-</div></blockquote>
 </dd></dl>
 
 <dl class="function">
@@ -1637,15 +1590,15 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

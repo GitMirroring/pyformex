@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>41. plugins.export — Classes and functions for exporting geometry in various formats. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>41. plugins.export — Classes and functions for exporting geometry in various formats. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="42. plugins.fe — Finite Element Models in pyFormex." href="plugins.fe.html" />
     <link rel="prev" title="40. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="plugins.dxf.html" title="40. plugins.dxf — Read/write geometry in DXF format."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -129,6 +129,13 @@
             
   <div class="section" id="module-plugins.export">
 <span id="plugins-export-classes-and-functions-for-exporting-geometry-in-various-formats"></span><span id="sec-ref-plugins-export"></span><h1>41. <a class="reference internal" href="#module-plugins.export" title="plugins.export: Classes and functions for exporting geometry in various formats."><code class="xref py py-mod docutils literal"><span class="pre">plugins.export</span></code></a> &#8212; Classes and functions for exporting geometry in various formats.<a class="headerlink" href="#module-plugins.export" title="Permalink to this headline">¶</a></h1>
+<ul class="simple">
+<li>ObjFile: wavefront .obj format</li>
+<li>PlyFile: .ply format</li>
+</ul>
+<p>These classes do not necessarily implement all features of the specified
+formats. They are usually fitted to export and sometimes imports simple
+mesh format geometries.</p>
 <div class="section" id="classes-defined-in-module-plugins-export">
 <h2>41.1. Classes defined in module plugins.export<a class="headerlink" href="#classes-defined-in-module-plugins-export" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
@@ -136,19 +143,57 @@
 <em class="property">class </em><code class="descclassname">plugins.export.</code><code class="descname">ObjFile</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.ObjFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a mesh in OBJ format.</p>
 <p>This class exports a mesh in Wavefront OBJ format
-(see <a class="reference external" href="http://en.wikipedia.org/wiki/Wavefront_.obj_file">http://en.wikipedia.org/wiki/Wavefront_.obj_file</a>).</p>
+(see <a class="reference external" href="https://en.wikipedia.org/wiki/Wavefront_.obj_file">https://en.wikipedia.org/wiki/Wavefront_.obj_file</a>).</p>
+<p>The class instantiator takes a filename as parameter.
+Normally, the file name should end in &#8216;.obj&#8217;, but anything is accepted.
+The ObjFile instance is a context manager.</p>
 <p>Usage:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">fil</span> <span class="o">=</span> <span class="n">ObjFile</span><span class="p">(</span><span class="n">PATH_TO_OBJFILE</span><span class="p">)</span>
-<span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">MESH</span><span class="p">)</span>
-<span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">ObjFile</span><span class="p">(</span><span class="n">PATH_TO_OBJFILE</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">MESH</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="method">
 <dt id="plugins.export.ObjFile.write">
 <code class="descname">write</code><span class="sig-paren">(</span><em>mesh</em>, <em>name=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.ObjFile.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh to file in .obj format.</p>
-<p>mesh is a Mesh instance or another object having compatible
-coords and elems attributes.</p>
+<p><cite>mesh</cite> is a Mesh instance or another object having compatible
+coords and elems attributes. <cite>name</cite> is an optional name of the object.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="plugins.export.PlyFile">
+<em class="property">class </em><code class="descclassname">plugins.export.</code><code class="descname">PlyFile</code><span class="sig-paren">(</span><em>filename</em>, <em>binary=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.PlyFile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Export a mesh in PLY format.</p>
+<p>This class exports a mesh in Polygon File Format
+(see <a class="reference external" href="https://en.wikipedia.org/wiki/PLY_(file_format)">https://en.wikipedia.org/wiki/PLY_(file_format)</a>).</p>
+<p>The class instantiator takes a filename as parameter.
+Normally, the file name should end in &#8216;.ply&#8217;, but anything is accepted.
+The PlyFile instance is a context manager.</p>
+<p>Usage:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">PlyFile</span><span class="p">(</span><span class="n">PATH_TO_PLYFILE</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">MESH</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="method">
+<dt id="plugins.export.PlyFile.write">
+<code class="descname">write</code><span class="sig-paren">(</span><em>mesh</em>, <em>comment=None</em>, <em>color_table=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.PlyFile.write" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write a mesh to file in .ply format.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>mesh</cite>: a Mesh instance or another object having compatible
+coords and elems attributes.</li>
+<li><cite>comment</cite>: an extra comment written into the output file.</li>
+<li><cite>color_table</cite>: BEWARE! THIS IS SUBJECT TO CHANGES!</li>
+</ul>
+<p>color_table currentlyis a list of 2 elements. The first entry
+is a string that can assume 2 values &#8216;v&#8217; or &#8216;e&#8217;, to indicate
+whether the color table represents nodal or element
+values. The second entry is an array of shape (ncoords,3) or
+(nelems,3) of interger RGB values between 0 and 255. If RGB
+values are passed as float between 0 and 1, they will be
+converted to RGB integers.</p>
 </dd></dl>
 
 </dd></dl>
@@ -180,15 +225,15 @@ coords and elems attributes.</p>
         <li class="right" >
           <a href="plugins.dxf.html" title="40. plugins.dxf — Read/write geometry in DXF format."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>28. gui.colorscale — Color mapping of a range of values. &#8212; pyFormex 1.0.4-a3 documentation</title>
+    <title>28. gui.colorscale — Color mapping of a range of values. &#8212; pyFormex 1.0.5 documentation</title>
 
     
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
@@ -40,7 +40,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '1.0.4-a3',
+        VERSION:     '1.0.5',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  false
@@ -51,7 +51,7 @@
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.4-a3 documentation" href="../index.html" />
+    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
     <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget." href="gui.viewport.html" />
     <link rel="prev" title="27. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
@@ -82,7 +82,7 @@
         <li class="right" >
           <a href="gui.menu.html" title="27. gui.menu — Menus for the pyFormex GUI."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -169,7 +169,7 @@ to the -1, 0 and 1 values.</p>
 <dl class="class">
 <dt id="gui.colorscale.ColorLegend">
 <em class="property">class </em><code class="descclassname">gui.colorscale.</code><code class="descname">ColorLegend</code><span class="sig-paren">(</span><em>colorscale</em>, <em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.colorscale.ColorLegend" title="Permalink to this definition">¶</a></dt>
-<dd><p>A colorlegend divides a in a number of subranges.</p>
+<dd><p>A colorlegend divides a ColorScale in a number of subranges.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>colorscale</cite>: a <a class="reference internal" href="#gui.colorscale.ColorScale" title="gui.colorscale.ColorScale"><code class="xref py py-class docutils literal"><span class="pre">ColorScale</span></code></a> instance</li>
@@ -180,6 +180,7 @@ in <code class="docutils literal"><span class="pre">n</span></code> subranges; f
 is divided in <code class="docutils literal"><span class="pre">n/2</span></code> subranges. In each case the legend has <code class="docutils literal"><span class="pre">n</span></code>
 subranges limited by <code class="docutils literal"><span class="pre">n+1</span></code> values. The <code class="docutils literal"><span class="pre">n</span></code> colors of the legend
 correspond to the middle value of each subrange.</p>
+<p>See also <a class="reference internal" href="opengl.decors.html#opengl.decors.ColorLegend" title="opengl.decors.ColorLegend"><code class="xref py py-class docutils literal"><span class="pre">opengl.decors.ColorLegend</span></code></a>.</p>
 <dl class="method">
 <dt id="gui.colorscale.ColorLegend.overflow">
 <code class="descname">overflow</code><span class="sig-paren">(</span><em>oflow=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.colorscale.ColorLegend.overflow" title="Permalink to this definition">¶</a></dt>
@@ -230,15 +231,15 @@ The returned color is a tuple of three RGB values in the range 0-1.</p>
         <li class="right" >
           <a href="gui.menu.html" title="27. gui.menu — Menus for the pyFormex GUI."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.4-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2015, Benedict Verhegghe.
+        &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on May 27, 2017.
+      Last updated on Jun 25, 2018.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>

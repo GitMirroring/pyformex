@@ -1,5 +1,5 @@
 .. $Id:$    -*- rst -*-
-  
+
 ..
   This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,21 +8,21 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 What is pyFormex?
 =================
 pyFormex is a tool for generating, manipulating and transforming large
@@ -64,7 +64,8 @@ Essential:
 - PySide: http://www.pyside.org/
 
 To compile the acceleration library (highly recommended!), you will also
-need the appropriate header Python and OpenGL header files.
+need the appropriate Python and OpenGL header files, GNU make and the GNU
+compiler gcc.
 
 Further, we recommend to install the following for extended functionality:
 
@@ -89,11 +90,11 @@ Easy way to install prerequisites on Debian GNU/Linux or Ubuntu
 On Debian systems (and Debian-derivatives like Ubuntu) you can install
 all basic prerequisites and their dependencies with the command::
 
-  apt-get install python-pyside python-numpy
+  apt-get install python-pyside python-numpy libfreetype6
 
 If you want to compile the acceleration library (which is highly recommended) you also need the header files::
 
-  apt-get install gcc python-dev libgl1-mesa-dev libglu1-mesa-dev
+  apt-get install make gcc python-dev libgl1-mesa-dev libglu1-mesa-dev
 
 Install the extras::
 
@@ -195,7 +196,7 @@ git installed.
 The `GIT repository`_ on the developer site is accessible anonymously.
 The command ::
 
-  git clone git://git.savannah.nongnu.org/pyformex.git MYDIR
+  git clone https://git.savannah.nongnu.org/git/pyformex.git MYDIR
 
 will checkout the source to a local directory ``MYDIR``. Provided you have all the prerequisites installed, pyFormex can then be run directly from the checked out source with the command::
 
@@ -240,7 +241,7 @@ http://savannah.nongnu.org/support/?group=pyformex
 If you find any bugs or malfunctions in pyFormex, please submit them to
 the pyFormex Bug tracker http://savannah.nongnu.org/bugs/?group=pyformex
 
-.. _`SVN repository`: http://savannah.nongnu.org/svn/?group=pyformex
+.. _`GIT repository`: http://savannah.nongnu.org/git/?group=pyformex
 
 .. target-notes::
 
