@@ -31,12 +31,13 @@ moved here from utils.py.
 """
 from __future__ import absolute_import, division, print_function
 
-import pyformex as pf
-from pyformex.odict import OrderedDict
-from distutils.version import LooseVersion as SaneVersion
 import os
 import sys
 import re
+from distutils.version import LooseVersion as SaneVersion
+
+import pyformex as pf
+from pyformex.odict import OrderedDict
 
 # Python modules we know how to use
 # Do not include pyformex or python here: they are predefined
@@ -164,6 +165,10 @@ def requireModule(name,version=None,comp='ge'):
     Returns if the required module/version could be loaded, else an
     error is raised.
     """
+    if pf.sphinx:
+        # Do not check when building docs
+        return
+
     import operator
     ver = hasModule(name)
     if not ver:
@@ -293,6 +298,10 @@ def requireExternal(name):
 
     If the module is not available, an error is raised.
     """
+    if pf.sphinx:
+        # Do not require externals when building docs
+        return
+
     if not hasExternal(name):
         if name in known_externals:
             # Get the correct name, if different from our alias
