@@ -62,6 +62,8 @@ Essential:
 - Qt4: http://www.trolltech.com/products/qt
 - PyOpenGL: http://pyopengl.sourceforge.net/
 - PySide: http://www.pyside.org/
+- admesh
+- libgts
 
 To compile the acceleration library (highly recommended!), you will also
 need the appropriate Python and OpenGL header files, GNU make and the GNU
@@ -74,8 +76,8 @@ Further, we recommend to install the following for extended functionality:
 - python-scipy
 - units
 - imagemagick
-- admesh
-- libgts
+- tetgen
+- libdxflib3
 
 
 For the following extensions, which are not easily packaged format,
@@ -84,7 +86,6 @@ an install script is provided in this distribution.
 - calpy
 - pygl2ps
 - gts apps
-- tetgen
 
 
 
@@ -121,14 +122,27 @@ Go to the created pyformex directory::
 
   cd pyformex-VERSION
 
-Do (with root privileges) ::
+Then do (with sudo or as root)::
 
-  python setup.py install --prefix=/usr/local
+  (sudo) make install
 
-This will install pyFormex under /usr/local/. You can change the prefix
-to install in some other place.
+to build pyFormex and some extra utilitites, and install everything
+under /usr/local.
 
-After installation you can remove the directory where you unpacked the tarball.
+If you wish, you can first build everything, and only then do the
+installation. Building does not require root privileges::
+
+  make build
+  (sudo) make install
+
+The pyFormex program is build in a subdirectory `build`, while the extra
+utilities are build in their `pyformex/extra` subdirectories.
+
+The installation path for pyFormex can be changed in the file conf.py.
+
+
+After installation you can remove the whole directory where you unpacked
+the tarball and built pyFormex.
 
 The installation procedure installs everything into a single directory,
 and creates a symlink to the executable in /usr/local/bin.

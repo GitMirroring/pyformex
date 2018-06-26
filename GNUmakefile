@@ -131,6 +131,9 @@ FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
 .PHONY: dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped version tag register bumprelease bumpversion stampall stampstatic stampstaticdirs pubrelease
 
+# Include the distribution Makefile
+include Makefile
+
 ##############################
 
 default:

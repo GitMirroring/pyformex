@@ -162,7 +162,6 @@ EXTRA_FILES = listTree(
         'gts',
         'postabq',
         'pygl2ps',
-        'tetgen',
         ],
     excludefiles=['.*~$','.*\.1\.rst'],
     includefiles=[
@@ -201,6 +200,7 @@ DIST_FILES = [
     'README',
     'COPYING',
     'Description',
+    'Makefile',
     'ReleaseNotes',
     'manifest.py',
     'setup.py',
@@ -239,17 +239,12 @@ for i in OTHER_DATA:
     DIST_FILES += i[1]
 
 
-#print("# files: %s" % len(DIST_FILES))
-
 if __name__ == '__main__':
     import sys
 
     todo = sys.argv[1:]
     if not todo:
         todo = ['doc','data','dist']
-
-    #print(todo)
-    #sys.exit()
 
     for a in todo:
         if a == 'doc':
