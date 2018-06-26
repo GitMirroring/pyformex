@@ -1,4 +1,4 @@
-.. $Id: defines.inc 1094 2009-09-02 10:08:12Z bverheg $  -*- rst -*-
+.. $Id$  -*- rst -*-
   
 ..
   This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
