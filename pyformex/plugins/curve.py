@@ -263,7 +263,7 @@ class Curve(Geometry):
         Returns a list of open curves of the same type as the original.
         """
         if split is None:
-            split = arange(1, self.ncoords())
+            split = arange(1, self.nparts)
         else:
             if arraytools.isInt(split):
                 split = [split]
@@ -271,14 +271,13 @@ class Curve(Geometry):
         if len(split) == 0:
             return [ self.copy() ]
         if self.closed:
-            # FI - not sure how to handle this
             if split[-1] != split[0]+self.nparts:
                 split = concatenate([split,[split[0]]])
         else:
             if split[0] != 0:
                 split = concatenate([[0],split])
-            if split[-1] != self.ncoords():
-                split = concatenate([split,[self.ncoords()]])
+            if split[-1] != self.nparts:
+                split = concatenate([split,[self.nparts]])
         return [ self.parts(j, k) for j, k in zip(split[:-1],split[1:]) ]
 
 
