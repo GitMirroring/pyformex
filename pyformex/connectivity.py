@@ -1358,9 +1358,8 @@ class Connectivity(ndarray):
 
 ############################################################################
 
-
 # BV: This could become one of the schemes of Connectivity.reorder
-def findConnectedLineElems(elems):
+def findConnectedLineElems(elems,disconnect=None):
     """Find a single path of connected line elems.
 
     This function is intended as a helper function for
@@ -1476,17 +1475,19 @@ def findConnectedLineElems(elems):
             ind[ie] = ( je, +1 )
         elems[je] = -1 # Done with this one
         j = srt[ie][-1] # remember endpoint
-        if j == k:
+        if j == k or (disconnect is not None and j in disconnect):
             break
         ie += 1
 
         # Look for the next connected element (only thru first or last node!)
         w = where(elems[:, [0, -1]] == j)
-        #print(w)
         if w[0].size == 0:
+            # We've reached the end of a branch
+            if disconnect is not None and k in disconnect:
+                # not allowed to revert and continue past start point
+                break
             # Try reversing
             w = where(elems[:, [0, -1]] == k)
-            #print(w)
             if w[0].size == 0:
                 break
             else:
@@ -1503,7 +1504,7 @@ def findConnectedLineElems(elems):
 
 # BV: this could become a Connectivity function splitByConnection
 
-def connectedLineElems(elems,return_indices=False):
+def connectedLineElems(elems,disconnect=None,return_indices=False):
     """Partition a collection of line segments into connected polylines.
 
     The input argument is a (nelems,2) shaped array of integers.
@@ -1543,7 +1544,7 @@ def connectedLineElems(elems,return_indices=False):
       [Connectivity([[1, 0],
              [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
 
-      >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]],True)
+      >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]],return_indices=True)
       ([Connectivity([[1, 0],
              [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])], [array([[ 0, -1],
              [ 1,  1]], dtype=int32), array([[3, 1]], dtype=int32), array([[2, 1]], dtype=int32)])
@@ -1568,7 +1569,7 @@ def connectedLineElems(elems,return_indices=False):
     parts = []
     chains = []
     while elems.size != 0:
-        loop, ind = findConnectedLineElems(elems)
+        loop, ind = findConnectedLineElems(elems,disconnect)
         ind[:, 0] = elnrs[ind[:, 0]]
         parts.append(loop[(loop!=-1).any(axis=1)])
         chains.append(ind[(loop!=-1).any(axis=1)])
