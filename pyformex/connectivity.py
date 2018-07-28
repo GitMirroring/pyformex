@@ -1377,6 +1377,9 @@ def findConnectedLineElems(elems,disconnect=None):
     - `elems`: Connectivity-like. Any plexitude is allowed, but only the
       first and the last column are relevant.
 
+    - `disconnect`: optional list/array of integers: node numbers beyond
+      which resulting chain can not continue.
+
     Returns:
 
     - `con`: a Connectivity with the same shape as the input Connectivity
@@ -1507,21 +1510,45 @@ def findConnectedLineElems(elems,disconnect=None):
 def connectedLineElems(elems,disconnect=None,return_indices=False):
     """Partition a collection of line segments into connected polylines.
 
-    The input argument is a (nelems,2) shaped array of integers.
-    Each row holds the two vertex numbers of a single line segment.
+    Parameters:
 
-    The return value is a list of Connectivity tables of plexitude 2.
-    The line elements of each Connectivity are ordered to form a continuous
-    connected segment, i.e. the first vertex of each line element in a
-    table is equal to the last vertex of the previous element.
-    The connectivity tables are sorted in order of decreasing length.
+    - `elems`: integer array with shape (nelems,nplex).
+      Each row holds the vertex numbers of a single line segment if plexitude
+      `nplex`. Typically, this will be the 'elems' attribute of a Mesh of type
+      'line2' (nplex=2). But it will work as well for higher order elements
+      like 'line3'
 
-    If return_indices = True, a second list of tables is returned, with
-    the same shape as those in the first list. The tables of the second
-    list contain in the first column the original element number of the
-    entries, and in the second column a value +1 or -1 depending on
-    whether the element traversal in the connected segment is in the
-    original direction (+1) or the reverse (-1).
+    - `disconnect`: optional list/array of integers: vertex numbers where the
+      resulting polylines should be split. None of the resulting polylines
+      will have any of the listed vertex numbers as an interior vertex.
+      A polyline may however start and end at such a vertex, creating a
+      closed loop. A practical application of this is to enforce splitting
+      of the resulting polylines at all branching points, by using
+      (M is a Mesh of some 'line.' type)::
+
+        split = where(M.elems.nParents() > 2)[0]
+        lines = connectedLineElems(M.elems,disconnect=split)
+
+      The default (disconnect=None) would allow polylines to continue over
+      branch points.
+
+    - `return_indices`: bool. If True, also return indices identifying the
+      original elements contained in each of the resulting polylines.
+
+    Returns:
+
+    - a list of Connectivity tables of plexitude `nplex`. The line elements in
+      each Connectivity are ordered to form a continuous connected segment,
+      i.e. the last vertex of each line element in the table is equal to
+      the first vertex of the following element (if any).
+      The list of connectivity tables is sorted in order of decreasing length.
+
+    - if `return_indices` is True, a second return value is a list of tables
+      with the same column length as those in the first return value, and with
+      always two columns. The first column contains the original element number
+      of the entries, and the second column a value +1 or -1 depending on
+      whether the element traversal in the connected segment is in the
+      original direction (+1) or the reverse (-1).
 
     Example:
 
@@ -1552,6 +1579,10 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
       [Connectivity([[3, 0, 2],
              [2, 1, 0],
              [0, 3, 1]]), Connectivity([[4, 5, 2]])]
+      >>> connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]],
+      ...     disconnect=[0])
+      [Connectivity([[0, 1, 2],
+             [2, 0, 3]]), Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]
 
     Obviously, from the input elems table and the second return value,
     the first return value could be reconstructed::
