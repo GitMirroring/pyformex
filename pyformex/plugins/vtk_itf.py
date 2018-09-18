@@ -113,7 +113,8 @@ VTUtypes = {
 
 def SetInput(vtkobj,data):
     """ Select SetInput method according to the vtk version. After version 5
-    vtkObjects need the inpuit through SetInputData, before SetInput.
+    vtkObjects need the input through SetInputData, before version 6 it was called 
+    SetInput.
 
     Note that this applies only to vtkAlgorithm instances. In all other case
     the use of SetInput is kept. For these cases this function must not be used.
@@ -123,6 +124,20 @@ def SetInput(vtkobj,data):
         vtkobj.SetInput(data)
     else:
         vtkobj.SetInputData(data)
+    return vtkobj
+    
+    
+#FI to check when it fails and with which versions
+def AddInput(vtkobj,data):
+    """ Select AddInput method according to the vtk version. After version 5
+    vtkObjects need the input through AddInputData, before version 6 it was called 
+    AddInput.
+    """
+
+    if vtk.VTK_MAJOR_VERSION <= 5:
+        vtkobj.AddInput(data)
+    else:
+        vtkobj.AddInputData(data)
     return vtkobj
 
 
@@ -600,7 +615,7 @@ def writeVTPmany(fn,items):
         writer = vtkDataSetWriter()
         apd = vtkAppendFilter()
         vtkitems = [convert2VTU(M=m) for m in items]
-    [apd.AddInput(lvtk) for lvtk in vtkitems]
+    [AddInput(apd,lvtk) for lvtk in vtkitems]
     vtkobj = apd.GetOutput()
     writer = SetInput(writer,vtkobj)
     writer.SetFileName(fn)
