@@ -600,9 +600,7 @@ def writeVTPmany(fn,items):
         writer = vtkDataSetWriter()
         apd = vtkAppendFilter()
         vtkitems = [convert2VTU(M=m) for m in items]
-    #~ [apd.AddInput(lvtk) for lvtk in vtkitems] # it did not work with VTK 6.3.0
-    [apd.AddInputData(lvtk) for lvtk in vtkitems] # it worked with VTK 6.3.0
-    Update(apd) # this is needed after AddInputData, not after AddInput
+    [apd.AddInput(lvtk) for lvtk in vtkitems]
     vtkobj = apd.GetOutput()
     writer = SetInput(writer,vtkobj)
     writer.SetFileName(fn)
