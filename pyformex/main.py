@@ -641,6 +641,14 @@ def parseArguments(args):
     #pf.debug("Other arguments: %s" % pf.options.args, pf.DEBUG.ALL)
 
 
+def showWhereIAm():
+    """Show where pyFormex is installed"""
+    print(pf.fullVersion())
+    print("pyFormex executable: %s" % pf.executable)
+    print("pyFormex installation (%s): %s " % (pf.installtype,pf.pyformexdir))
+    print("Python sys.path: %s" % sys.path)
+
+
 def processReportOptions():
     """Process the reporting options
 
@@ -659,16 +667,14 @@ def processReportOptions():
 
     if pf.options.experimental:
         sys.path.insert(1,os.path.join(pf.pyformexdir,'experimental'))
-        pf.options.whereami = True
+        showWhereIAm()
 
     if pf.options.whereami:
-        print(pf.fullVersion())
-        print("pyFormex executable: %s" % pf.executable)
-        print("pyFormex installation (%s): %s " % (pf.installtype,pf.pyformexdir))
-        print("Python sys.path: %s" % sys.path)
+        showWhereIAm()
         ret = True
 
     if pf.options.detect:
+        showWhereIAm()
         print("Detecting installed helper software")
         print(software.reportSoftware())
         ret = True
@@ -690,6 +696,7 @@ def processReportOptions():
         ret = True
 
     if pf.options.remove:
+        showWhereIAm()
         remove_pyFormex(pf.pyformexdir, pf.executable)
         # After this option, we can not continue,
         # so this should be the last option processed
