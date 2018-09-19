@@ -115,12 +115,14 @@ class Board(QtGui.QTextEdit):
 
 
     def flush(self):
-        self.update()
+        if sys.stdout == self or sys.stderr == self:
+            self.update()
 
 
     def redirect(self, onoff):
         """Redirect standard and error output to this message board"""
         if onoff:
+            # redirect to Message board
             sys.stderr.flush()
             sys.stdout.flush()
             self.stderr = sys.stderr
@@ -128,6 +130,7 @@ class Board(QtGui.QTextEdit):
             sys.stderr = self
             sys.stdout = self
         else:
+            # redirect back to previous
             if self.stderr:
                 sys.stderr = self.stderr
             if self.stdout:
