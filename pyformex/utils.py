@@ -1024,7 +1024,10 @@ def moduleList(package='all'):
     Python module syntax, and does not include the __init__ modules
     in the packages.
     """
-    modules = [ fn[:-3].replace('pyformex/','',1).replace('/','.') for fn in sourceFiles(relative=True) ]
+    files = sourceFiles(relative=True)
+    dirname = os.path.dirname(files[0])
+    dirlen = len(dirname) + 1
+    modules = [ fn[dirlen:-3].replace('/','.') for fn in files ]
     if package == 'core':
         modules = [ m for m in modules if not '.' in m ]
     elif package != 'all':
