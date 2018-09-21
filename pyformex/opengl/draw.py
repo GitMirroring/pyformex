@@ -845,7 +845,7 @@ def drawField(fld,comp=0,scale='RAINBOW',symmetric_scale=False,cvalues=None,**ka
     cval = cval.reshape(data.shape+(3,))
     CLA = ColorLegend(CS, 256, 20, 20, 30, 200, scale=multiplier)
     drawActor(CLA)
-    decorate(drawText(fld.fldname,(20, 250),size=18,color='black'))
+    decorate(drawText("{} (1.e{})".format(fld.fldname,-multiplier),(20, 250),size=18,color='black'))
     if fld.fldtype == 'node':
         draw(fld.geometry, color=cval[fld.geometry.elems], **kargs)
     else:
