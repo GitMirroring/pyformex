@@ -33,6 +33,7 @@ vtk and pyFormex.
 from __future__ import absolute_import, division, print_function
 
 import os
+import re
 import numpy as np
 # TODO: remove the following line
 from numpy import *
@@ -56,9 +57,7 @@ from pyformex.plugins.curve import PolyLine
 software.requireModule('vtk')
 
 import vtk
-
 from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy, get_numpy_array_type, get_vtk_array_type
-from vtk import vtkXMLPolyDataReader, vtkXMLPolyDataWriter, vtkIntArray, vtkDoubleArray, vtkDataSetReader, vtkDataSetWriter, vtkPolyDataWriter
 
 # List of vtk data types
 #~ VTK_POLY_DATA 0
@@ -113,7 +112,7 @@ VTUtypes = {
 
 def SetInput(vtkobj,data):
     """ Select SetInput method according to the vtk version. After version 5
-    vtkObjects need the input through SetInputData, before version 6 it was called 
+    vtkObjects need the input through SetInputData, before version 6 it was called
     SetInput.
 
     Note that this applies only to vtkAlgorithm instances. In all other case
@@ -125,12 +124,12 @@ def SetInput(vtkobj,data):
     else:
         vtkobj.SetInputData(data)
     return vtkobj
-    
-    
+
+
 #FI to check when it fails and with which versions
 def AddInput(vtkobj,data):
     """ Select AddInput method according to the vtk version. After version 5
-    vtkObjects need the input through AddInputData, before version 6 it was called 
+    vtkObjects need the input through AddInputData, before version 6 it was called
     AddInput.
     """
 
@@ -206,8 +205,7 @@ def cleanVPD(vpd):
 
     Returns the cleaned vtkPolydata.
     """
-    from vtk import vtkCleanPolyData
-    cleaner = vtkCleanPolyData()
+    cleaner = vtk.vtkCleanPolyData()
     cleaner = SetInput(cleaner,vpd)
     cleaner = Update(cleaner)
     return  cleaner.GetOutput()
@@ -232,8 +230,7 @@ def checkClean(mesh):
 def coords2VTK(coords):
     """Convert pyFormex class Coords into VTK class vtkPoints"""
     # creating  vtk coords
-    from vtk import vtkPoints
-    pts = vtkPoints()
+    pts = vtk.vtkPoints()
     vtype = pts.GetData().GetDataType()
     coordsv = array2VTK(coords,vtype) # .copy() # deepcopy array conversion for C like array of vtk, it is necessary to avoid memry data loss
     pts.SetNumberOfPoints(len(coords))
@@ -272,8 +269,6 @@ def convert2VPD(M,clean=False):
 
     Returns a vtkPolyData.
     """
-    from vtk import vtkPolyData, vtkPoints, vtkIdTypeArray, vtkCellArray
-
     pf.debug('STARTING CONVERSION FOR DATA OF TYPE %s '%type(M),pf.DEBUG.VTK)
 
     if isinstance(M, Formex):
@@ -318,7 +313,7 @@ def convert2VPD(M,clean=False):
             raise ValueError("Error in saving  POLYS")
 
     if M.prop is not None: # convert prop numbers into vtk array
-        vtype = vtkIntArray().GetDataType()
+        vtype = vtk.vtkIntArray().GetDataType()
         vprop = array2VTK(M.prop,vtype)
         vprop.SetName('prop')
         vpd.GetCellData().AddArray(vprop)
@@ -344,13 +339,12 @@ def convert2VTU(M):
 
 
     # create the vtu
-    from vtk import vtkUnstructuredGrid
-    vtu = vtkUnstructuredGrid()
+    vtu = vtk.vtkUnstructuredGrid()
     vtu.SetPoints(pts)
     vtu.SetCells(vtuCellType, datav)
 
     if M.prop is not None: # convert prop numbers into vtk array
-        vtype = vtkIntArray().GetDataType()
+        vtype = vtk.vtkIntArray().GetDataType()
         vprop = array2VTK(M.prop,vtype)
         vprop.SetName('prop')
         vtu.GetCellData().AddArray(vprop)
@@ -371,9 +365,7 @@ def convertVPD2Triangles(vpd):
 
     Returns
     """
-    from vtk import vtkTriangleFilter
-
-    triangles = vtkTriangleFilter()
+    triangles = vtk.vtkTriangleFilter()
     triangles = SetInput(triangles,vpd)
     triangles = Update(triangles)
     return triangles.GetOutput()
@@ -548,24 +540,24 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
     ftype = ftype.strip('.').lower()
     if writernm is None:
         if ftype == 'vtp':
-            writer = vtkXMLPolyDataWriter()
+            writer = vtk.vtkXMLPolyDataWriter()
             lvtk = convert2VPD(mesh, clean=True) # also clean=False?
         elif ftype == 'vtk':
-            writer = vtkDataSetWriter()
+            writer = vtk.vtkDataSetWriter()
             lvtk = convert2VTU(mesh)
         else:
             raise ValueError('extension not recongnized')
     elif writernm == 'vtkPolyDataWriter':
-            writer = vtkPolyDataWriter()
+            writer = vtk.vtkPolyDataWriter()
             lvtk = convert2VPD(mesh, clean=True) # also clean=False?
 
     if mesh.prop is not None: # convert prop numbers into vtk array
-        vtype = vtkIntArray().GetDataType()
+        vtype = vtk.vtkIntArray().GetDataType()
         vtkprop = array2VTK(mesh.prop,vtype)
         vtkprop.SetName('prop')
         lvtk.GetCellData().AddArray(vtkprop)
     for k in fielddata.keys(): # same numbering of mesh.elems??
-        vtype = vtkDoubleArray().GetDataType()
+        vtype = vtk.vtkDoubleArray().GetDataType()
         if fielddata[k].shape[0]!=mesh.nelems():
             print((fielddata[k].shape,))
             utils.warn("warn_writevtp_shape")
@@ -573,14 +565,14 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
         vtkdata.SetName(k)
         lvtk.GetFieldData().AddArray(vtkdata)
     for k in celldata.keys(): # same numbering of mesh.elems
-        vtype = vtkDoubleArray().GetDataType()
+        vtype = vtk.vtkDoubleArray().GetDataType()
         if celldata[k].shape[0]!=mesh.nelems():
             utils.warn("warn_writevtp_shape")
         vtkdata = array2VTK(celldata[k],vtype)
         vtkdata.SetName(k)
         lvtk.GetCellData().AddArray(vtkdata)
     for k in pointdata.keys(): # same numbering of mesh.coords
-        vtype = vtkDoubleArray().GetDataType()
+        vtype = vtk.vtkDoubleArray().GetDataType()
         if pointdata[k].shape[0]!=mesh.ncoords(): # mesh should be clean!!
             print((pointdata[k].shape, mesh.ncoords()))
             utils.warn("warn_writevtp_shape2")
@@ -601,19 +593,16 @@ def writeVTPmany(fn,items):
 
     This is experimental!
     """
-    from vtk import vtkAppendPolyData
     ftype = os.path.splitext(fn)[1]
     ftype = ftype.strip('.').lower()
 
     if ftype=='vtp':
-        from vtk import vtkAppendPolyData
-        writer = vtkXMLPolyDataWriter()
-        apd=vtkAppendPolyData()
+        writer = vtk.vtkXMLPolyDataWriter()
+        apd = vtk.vtkAppendPolyData()
         vtkitems = [convert2VPD(M=m) for m in items]
     if ftype=='vtk':
-        from vtk import vtkAppendFilter
-        writer = vtkDataSetWriter()
-        apd = vtkAppendFilter()
+        writer = vtk.vtkDataSetWriter()
+        apd = vtk.vtkAppendFilter()
         vtkitems = [convert2VTU(M=m) for m in items]
     [AddInput(apd,lvtk) for lvtk in vtkitems]
     vtkobj = apd.GetOutput()
@@ -697,13 +686,10 @@ def pointInsideObject(S,P,tol=0.,check_surface=True):
 
     Returns a bool array with True/False for points inside/outside the surface.
     """
-
-    from vtk import vtkSelectEnclosedPoints
-
     vpp = convert2VPD(P)
     vps = convert2VPD(S, clean=False)
 
-    enclosed_pts = vtkSelectEnclosedPoints()
+    enclosed_pts = vtk.vtkSelectEnclosedPoints()
     enclosed_pts = SetInput(enclosed_pts,vpp)
     enclosed_pts.SetTolerance(tol)
     # according to the documentation SetSurfaceData in VTK 7 is only
@@ -762,7 +748,6 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
     - a (1,3) array with the indices of intersection point, line and
       triangle
     """
-    from vtk import vtkOBBTree, vtkPoints, vtkIdList
     from pyformex.arraytools import vectorLength,inverseIndex,checkArray
     from pyformex.geomtools import distance
     from pyformex.simple import cuboid, principalBbox
@@ -794,7 +779,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
 
         lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(int(20*2*(d+off)/off/bbs.sizes().max()))
 
-        verts = vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
+        verts = vtk.vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
         if verts is None:
             return
 
@@ -809,7 +794,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
         self = self.toFormex().shrink(1+atol).toMesh()
 
     vsurf = convert2VPD(self, clean=False)
-    loc = vtkOBBTree()
+    loc = vtk.vtkOBBTree()
     loc.SetDataSet(vsurf)
     loc.SetTolerance(0)
     loc.BuildLocator()
@@ -819,8 +804,8 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
     lineids = []
     pts = []
 
-    cellidstmp = [vtkIdList() for i in range(q.shape[0])]
-    ptstmp = [vtkPoints() for i in range(q.shape[0])]
+    cellidstmp = [vtk.vtkIdList() for i in range(q.shape[0])]
+    ptstmp = [vtk.vtkPoints() for i in range(q.shape[0])]
 
     [loc.IntersectWithLine(q[i], q2[i], ptstmp[i], cellidstmp[i] ) for i in range(q.shape[0])]
 
@@ -876,8 +861,7 @@ def convertTransform4x4ToVtk(trMat4x4):
 
     Convert a 4x4 transformation matrix array into a vtkTransform instance
     """
-    from vtk import vtkTransform
-    trMatVtk = vtkTransform()
+    trMatVtk = vtk.vtkTransform()
     [[trMatVtk.GetMatrix().SetElement(r, c, trMat4x4[r, c]) for c in range(4)] for r in range(4)]
     return trMatVtk
 
@@ -890,12 +874,9 @@ def transform(source, trMat4x4):
 
     Returns a copy of the source object with transformed coordinates
     """
-
-    from vtk import vtkTransformPolyDataFilter
-
     vtksource = convert2VPD(source)
     trMat4x4 = convertTransform4x4ToVtk(trMat4x4)
-    transformFilter = vtkTransformPolyDataFilter()
+    transformFilter = vtk.vtkTransformPolyDataFilter()
     transformFilter = SetInput(transformFilter,vtksource)
     transformFilter.SetTransform(trMat4x4)
     transformFilter = Update(transformFilter)
@@ -925,9 +906,8 @@ def _vtkCutter(self,vtkif):
     VTK implicit functions are listed here:
     http://www.vtk.org/doc/nightly/html/classvtkImplicitFunction.html
     """
-    from vtk import vtkCutter
     vtkobj = convert2VTU(self)
-    cutter = vtkCutter()
+    cutter = vtk.vtkCutter()
     cutter.SetCutFunction(vtkif)
     cutter = SetInput(cutter,vtkobj)
     cutter = Update(cutter)
@@ -970,7 +950,6 @@ def _vtkClipper(self,vtkif, insideout):
     find a way to use only this.
     This functions should not be used by the user.
     """
-    from vtk import vtkClipDataSet
     from pyformex.elements import Tet4,_default_eltype
 
     if self.elType().ndim <= 2:
@@ -978,7 +957,7 @@ def _vtkClipper(self,vtkif, insideout):
     elif self.elType().ndim == 3:
         vtkobj = convert2VTU(self)
 
-    clipper = vtkClipDataSet()
+    clipper = vtk.vtkClipDataSet()
     clipper = SetInput(clipper,vtkobj)
     clipper.SetClipFunction(vtkif)
     clipper.SetInsideOut(int(insideout))
@@ -1009,8 +988,7 @@ def _vtkClipper(self,vtkif, insideout):
 
 # Implicit Functions
 def _vtkPlane(p, n):
-    from vtk import vtkPlane
-    plane = vtkPlane()
+    plane = vtk.vtkPlane()
     plane.SetOrigin(p)
     plane.SetNormal(n)
     return plane
@@ -1026,8 +1004,7 @@ def _vtkPlanes(p,n):
     In vtkPlanes p and n need to define a convex set of planes,
     and the normals must point outside of the convex region.
     """
-    from vtk import vtkPlanes
-    planes = vtkPlanes()
+    planes = vtk.vtkPlanes()
     planes.SetNormals(array2VTK(n))
     planes.SetPoints(coords2VTK(p))
     return planes
@@ -1040,8 +1017,7 @@ def _vtkSurfacePlanes(self):
 
 
 def _vtkSphere(c, r):
-    from vtk import vtkSphere
-    sphere = vtkSphere()
+    sphere = vtk.vtkSphere()
     sphere.SetCenter(c)
     sphere.SetRadius(r)
     return sphere
@@ -1099,8 +1075,7 @@ def _vtkBox(p=None, trMat4x4=None):
     a coordinate system, a cuboid defined as hex8-element Formex
     or Mesh (in this case only 4 points are taken).
     """
-    from vtk import vtkBox
-    box = vtkBox()
+    box = vtk.vtkBox()
 
     if trMat4x4 is not None:
         if p is not None:
@@ -1261,7 +1236,6 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     Returns a tuple with the distances, distance vectors, and signed distances.
 
     """
-    from vtk import mutable,vtkPolyDataNormals, vtkCellLocator, vtkGenericCell
     from pyformex.arraytools import length,dotpr
 
     point = zeros([3])
@@ -1273,14 +1247,14 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     if normals is not None:
         normals=numpy_to_vtk(normals)
     else:
-        normals=vtkPolyDataNormals()
+        normals=vtk.vtkPolyDataNormals()
         normals.ComputeCellNormalsOn()
         normals=SetInput(normals,ref)
         normals = Update(normals)
         normals = normals.GetOutput().GetCellData().GetNormals()
 
 
-    loc = vtkCellLocator()
+    loc = vtk.vtkCellLocator()
     loc.SetDataSet(ref)
     loc.SetTolerance(loctol)
     loc.BuildLocator()
@@ -1293,10 +1267,10 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
 
     for i in range(npts):
         self.GetPoint(i,point)
-        celltmp = vtkGenericCell()
-        cellidtmp = mutable(0)
-        subid = mutable(0)
-        disttmp = mutable(0.)
+        celltmp = vtk.vtkGenericCell()
+        cellidtmp = vtk.mutable(0)
+        subid = vtk.mutable(0)
+        disttmp = vtk.mutable(0.)
         closestPoint = zeros([3])
         loc.FindClosestPoint(point,closestPoint,celltmp,cellidtmp,subid,disttmp)
 
@@ -1348,11 +1322,10 @@ def meshQuality(self,measure):
     array([ 1.])
 
     """
-    from re import split
     vtkobj = convert2VTU(self)
     quality = vtk.vtkMeshQuality()
     quality = SetInput(quality,vtkobj)
-    elname = split("\d+", self.elName())[0].capitalize()
+    elname = re.split("\d+", self.elName())[0].capitalize()
     if elname == 'Tri' :
         elname ='Triangle' # only exception
     eval('quality.Set' + elname + 'QualityMeasureTo' + measure +'()')
@@ -1371,19 +1344,18 @@ def octree(surf,tol=0.0,npts=1,return_levels = False):
     containing the location of all the hehahedroons of each level.
 
     """
-    from vtk import vtkOctreePointLocator, vtkPolyData
     from pyformex.formex import Formex
     from pyformex.connectivity import Connectivity
     from pyformex.simple import cuboid
 
     vm = convert2VPD(surf, clean=False)
-    loc = vtkOctreePointLocator()
+    loc = vtk.vtkOctreePointLocator()
     loc.SetDataSet(vm)
     loc.SetTolerance(tol)
     loc.SetMaximumPointsPerRegion(npts)
 
     loc.BuildLocator()
-    rep = vtkPolyData()
+    rep = vtk.vtkPolyData()
     loc = Update(loc)
 
     regions = []
@@ -1448,8 +1420,7 @@ def delaunay2D(object, alpha=0.0, tol=0.001,offset = 1.25, bound_tri=False,const
     but if a non-zero alpha distance value is specified the utput may result in arbitrary
     combinations of triangles, lines, and vertices.
     """
-    from vtk import vtkDelaunay2D
-    chull = vtkDelaunay2D()
+    chull = vtk.vtkDelaunay2D()
     chull = SetInput(chull,convert2VPD(object))
     chull.SetAlpha(alpha)
     chull.SetTolerance(tol)
@@ -1494,8 +1465,7 @@ def delaunay3D(object, alpha=0.0, tol=0.001,offset=2.5, bound_tri=False):
     combinations of tetrahedrons, triangles, lines, and vertices.
     """
 
-    from vtk import vtkDelaunay3D
-    chull = vtkDelaunay3D()
+    chull = vtk.vtkDelaunay3D()
     chull = SetInput(chull,convert2VPD(object))
     chull.SetAlpha(alpha)
     chull.SetTolerance(tol)
@@ -1520,15 +1490,13 @@ def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
 
     This function has been adapted from VMTK: vmtkScripts/vmtksurfacedecimation.py
     """
-    from vtk import vtkDecimatePro
     from pyformex.trisurface import TriSurface
-
 
     vpd = convert2VPD(self, clean=True)#convert pyFormex surface to vpd
     vpd = convertVPD2Triangles(vpd)
     vpd = cleanVPD(vpd)
 
-    filter = vtkDecimatePro()
+    filter = vtk.vtkDecimatePro()
     filter = SetInput(filter,vpd)
     filter.SetTargetReduction(targetReduction)
     filter.SetBoundaryVertexDeletion(boundaryVertexDeletion)
@@ -1553,12 +1521,11 @@ def coarsenPolyLine(self, target=0.5):
 
     Returns a PolyLine with a reduced number of points.
     """
-    from vtk import vtkDecimatePolylineFilter
     from pyformex.plugins.curve import PolyLine
 
     vpd = convert2VPD(self, clean=True)#convert pyFormex PolyLine to vpd
     vpd = cleanVPD(vpd)
-    filter = vtkDecimatePolylineFilter()
+    filter = vtk.vtkDecimatePolylineFilter()
     filter = SetInput(filter,vpd)
     filter.SetTargetReduction(target)
 
@@ -1615,8 +1582,7 @@ def readOBJ(fn,samePlex=True):
 
     - `fn`: filename (.obj)
     """
-    from vtk import vtkOBJReader
-    reader = vtkOBJReader()
+    reader = vtk.vtkOBJReader()
     reader.SetFileName(fn)
     reader = Update(reader)
     vpd = reader.GetOutput()
@@ -1643,8 +1609,7 @@ def import3ds(fn, vtkcolor='color'):
         pf.warning("3DS import currently only works with VTK <= 5, and your have VTK %s" % vtk.VTK_MAJOR_VERSION)
         return
 
-    from vtk import vtk3DSImporter
-    importer = vtk3DSImporter()
+    importer = vtk.vtk3DSImporter()
     #~ importer.ComputeNormalsOn()
     importer.SetFileName(fn)
     importer.Read()
