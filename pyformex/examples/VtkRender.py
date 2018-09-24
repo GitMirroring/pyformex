@@ -35,7 +35,10 @@ _topics = ['vtk','rendering']
 _techniques =  ['vtk','rendering']
 
 from pyformex.gui.draw import *
+from pyformex.plugins import vtk_itf
+vtk = vtk_itf.vtk
 
+from pyformex.arraytools import checkArray
 
 ###
 #
@@ -50,37 +53,34 @@ def renderVTK(object,color=[0.,0.,0.],bkg=[1.,1.,1.]):
       - `object`: any object convertable to vtkPolyData
       - `color`: arraylike float (3,) storing RGB color values.
     """
-    from vtk import vtkActor,vtkPolyDataMapper,vtkRenderer,vtkRenderWindow,vtkRenderWindowInteractor
-    from pyformex.plugins.vtk_itf import convert2VPD,SetInput,Update
-    from pyformex.arraytools import checkArray
 
-    vpd = convert2VPD(object)
+    vpd = vtk_itf.convert2VPD(object)
     color=checkArray(color,shape=(3,),kind='f')
     # creating the actors mapper
-    mapper = vtkPolyDataMapper()
-    mapper = SetInput(mapper,vpd)
-    mapper = Update(mapper)
+    mapper = vtk.vtkPolyDataMapper()
+    mapper = vtk_itf.SetInput(mapper,vpd)
+    mapper = vtk_itf.Update(mapper)
 
     # creating the actor
-    actor = vtkActor()
+    actor = vtk.vtkActor()
     actor.SetMapper(mapper)
     actor.GetProperty().SetColor(color)
     actor.Modified()
 
     # creating the renderer
-    ren = vtkRenderer()
+    ren = vtk.vtkRenderer()
     ren.SetBackground(bkg)
     ren.AddActor(actor)
     ren.ResetCamera()
     ren.GetActiveCamera().SetParallelProjection(1)
 
     #creating the render window
-    renWin = vtkRenderWindow()
+    renWin = vtk.vtkRenderWindow()
     renWin.SetOffScreenRendering(0)
     renWin.AddRenderer(ren)
 
     #creating the interactor
-    iren = vtkRenderWindowInteractor()
+    iren = vtk.vtkRenderWindowInteractor()
     iren.SetRenderWindow(renWin)
     iren.Initialize()
     renWin.Render()  # this update the object in the renderer
@@ -92,10 +92,10 @@ def renderVTK(object,color=[0.,0.,0.],bkg=[1.,1.,1.]):
     del renWin, iren
 
 def run():
-    try:
-        utils.requireModule('vtk')
-    except:
-        return
+    # try:
+    #     utils.requireModule('vtk')
+    # except:
+    #     return
     S = TriSurface.read(getcfg('datadir')+'/horse.off')
     pause(msg="Use the Play button to proceed, close the VTK window to finish.")
     renderVTK(S,color=[0.1,0.4,0.2],bkg=[0,0,0])

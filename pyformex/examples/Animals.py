@@ -29,11 +29,14 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'failed'
 _level = 'advanced'
-_topics = ['geometry']
+_topics = ['vtk', 'geometry']
 _techniques = ['vtk', 'web']
 
 from pyformex.gui.draw import *
 from pyformex.plugins.web import show3d
+
+from pyformex.plugins import vtk_itf
+
 
 animals = {
     'dd4e920d': 'Elephant',
@@ -67,10 +70,11 @@ def run():
     resetAll()
     smooth()
     from pyformex import utils
-    try:
-        utils.requireModule('vtk')
-    except:
-        return
+    #try:
+    #utils.requireModule('vtk')
+    #except:
+    #    return
+    checkWorkdir()
     res = ask("""..
 
 Animals
@@ -89,6 +93,8 @@ If you are not connected, you'd better cancel now.
         res = askItems([_I('animal',choices=choices)])
         if res:
             show3d(ranimals[res['animal']])
+            view('bottom')
+            zoomAll()
 
 
 if __name__ == '__draw__':

@@ -32,7 +32,7 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry','rendering']
-_techniques = ['outline','contour','vtk']
+_techniques = ['outline','contour']
 
 from pyformex.gui.draw import *
 

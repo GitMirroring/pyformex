@@ -33,6 +33,7 @@ vtk and pyFormex.
 from __future__ import absolute_import, division, print_function
 
 import os
+import sys
 import re
 import numpy as np
 # TODO: remove the following line
@@ -51,12 +52,28 @@ from pyformex.coords import Coords
 from pyformex.varray import Varray
 from pyformex.plugins.curve import PolyLine
 
-#if pf.options.experimental:
-#    import vtk_mock
+def import_vtk():
+    if pf.options.vtk == 'standard':
+        #software.requireModule('vtk')
+        import vtk
 
-software.requireModule('vtk')
+    elif pf.options.vtk == 'default': # default
+        try:
+            del sys.modules['vtk'] # Just make sure it was not already imported
+        except:
+            pass
+        import vtk_light as vtk
+        import vtk_light.util
 
-import vtk
+    else:
+        raise ValueError("Invalid value for the --vtk option")
+
+    sys.modules['vtk'] = vtk
+    return vtk
+
+vtk = import_vtk()
+print(vtk)
+print(vtk.util)
 from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy, get_numpy_array_type, get_vtk_array_type
 
 # List of vtk data types
@@ -103,11 +120,11 @@ from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy, get_numpy_array_t
 VTUtypes = {
     'point' : vtk.VTK_VERTEX,
     'line2' : vtk.VTK_LINE,
-    'tri3' : vtk.VTK_TRIANGLE,
+    'tri3'  : vtk.VTK_TRIANGLE,
     'quad4' : vtk.VTK_QUAD,
-    'tet4' : vtk.VTK_TETRA,
-    'wedge6' : vtk.VTK_WEDGE,
-    'hex8' : vtk.VTK_HEXAHEDRON,
+    'tet4'  : vtk.VTK_TETRA,
+    'wedge6': vtk.VTK_WEDGE,
+    'hex8'  : vtk.VTK_HEXAHEDRON,
     }
 
 def SetInput(vtkobj,data):
@@ -1521,8 +1538,6 @@ def coarsenPolyLine(self, target=0.5):
 
     Returns a PolyLine with a reduced number of points.
     """
-    from pyformex.plugins.curve import PolyLine
-
     vpd = convert2VPD(self, clean=True)#convert pyFormex PolyLine to vpd
     vpd = cleanVPD(vpd)
     filter = vtk.vtkDecimatePolylineFilter()
@@ -1605,10 +1620,6 @@ def import3ds(fn, vtkcolor='color'):
     archive3d.net
     archibase.net
     """
-    if vtk.VTK_MAJOR_VERSION > 5:
-        pf.warning("3DS import currently only works with VTK <= 5, and your have VTK %s" % vtk.VTK_MAJOR_VERSION)
-        return
-
     importer = vtk.vtk3DSImporter()
     #~ importer.ComputeNormalsOn()
     importer.SetFileName(fn)
@@ -1618,14 +1629,17 @@ def import3ds(fn, vtkcolor='color'):
     ML = []
     for i in range(0, actors.GetNumberOfItems()):
         act=actors.GetItemAsObject(i)
-        act.GetNextPart()
+        if vtk.VTK_MAJOR_VERSION <= 5:
+            act.GetNextPart()
+        else:
+            act.GetBounds()
         propOfActor = act.GetProperty()#print (dir(propOfActor))#print list the methods to extract the 3ds such as camera settings and colors.
         if vtkcolor == 'color':
             col = propOfActor.GetColor()#also camera and other things can be extracted!!
         elif vtkcolor == 'specular':
             col = propOfActor.GetSpecularColor()
         else:
-            raise ValueError('the color you selected in not yet implemented')
+            raise ValueError('the color you selected is not yet implemented')
         obj = act.GetMapper()
         obj = obj.GetInputAsDataSet()
         obj = Update(obj)
