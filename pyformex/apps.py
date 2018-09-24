@@ -179,34 +179,21 @@ def load(appname,refresh=False,strict=False):
         return None
 
 
-def findmodule(mod):
-    """Find the path a module would be loaded from"""
-    import sys, imp, os
-    path = sys.path
-    for i in mod.split('.'):
-        path = [imp.find_module(i, path)[1],]
-    path = path[0] if os.path.isdir(path[0]) else os.path.dirname(path[0])
-    return path
-
-
 def findAppSource(app):
     """Find the source file of an application.
 
-    app is either an imported application module or an application name.
-    In the first case the name is ectracted from the loaded module.
+    app is either an imported application module (like: pkg.mod)
+    or the corresponding application module name(like: 'pkg.mod').
+    In the first case the name is extracted from the loaded module.
     In the second case an attempt is made to find the path that the module
     would be loaded from, without actually loading the module. This can
     be used to load the source file when the application can not be loaded.
     """
     import types
-    if isinstance(app, types.ModuleType):
-        fn = app.__file__
-        if fn.endswith('.pyc'):
-            fn = fn[:-1]
+    if isinstance(app, (str,types.ModuleType)):
+        return pf.findModuleSource(app)
     else:
-        path = findmodule(app)
-        fn = os.path.join(path, app.split('.')[-1]+'.py')
-    return fn
+        raise ValueError("app shouold be a module or a module name")
 
 
 def unload(appname):
@@ -257,7 +244,7 @@ def detect(appdir):
             apps = fil.readlines()
             return [ a.strip('\n').strip() for a in apps ]
     else:
-        files = utils.listTree(appdir, listdirs=False, excludedirs=['.*'], includefiles=['.*\.py$'])
+        files = utils.listTree(appdir, listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
         apps = [ os.path.basename(f) for f in files ]
         apps = [ os.path.splitext(f)[0] for f in apps if f[0] not in '._' ]
         return sorted(apps)

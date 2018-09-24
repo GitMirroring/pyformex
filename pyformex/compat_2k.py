@@ -96,4 +96,31 @@ def isString(o):
     """Test if an object is a string (ascii or unicode)"""
     return isinstance(o,(str,unicode))
 
+
+def findModuleSource(module):
+    """Find the path of the source file of a module
+
+    module is either an imported module (pkg.mod) or a string with the module
+    name ('pkg.mod'), imported or not.
+    Returns the source file from which the module was/would be loaded when
+    imported.
+    Raises an error if the module can not be imported or
+    does not have a source file.
+    """
+    import sys, os, imp
+    if isinstance(module, str):
+        path = sys.path
+        for i in module.split('.'):
+            path = [imp.find_module(i, path)[1],]
+        path = path[0] if os.path.isdir(path[0]) else os.path.dirname(path[0])
+        fn = os.path.join(path, module.split('.')[-1]+'.py')
+
+    else:
+        fn = module.__file__
+        if fn.endswith('.pyc'):
+            fn = fn[:-1]
+
+    return fn
+
+
 # End
