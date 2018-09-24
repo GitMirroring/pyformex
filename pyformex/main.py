@@ -547,6 +547,10 @@ def parseArguments(args):
        action="store", dest="shader", default='',
        help="Force the use of an alternate GPU shader for the OpenGL rendering. If the default selected shader does not work well for your hardware, you can use this option to try one of the alternate shaders. See 'pyformex --detect' for a list of the available shaders.",
        )
+    MO("--vtk",
+       action="store", dest="vtk", default='default',
+       help="Specify which version of python-vtk to use in vtk_itf plugin. The default is an experimental trimmed version which tries to avoid incompatibilities between pyFormex and python-vtk. If you insist on using the stock python-vtk import, use the --vtk=standard option.",
+       )
     MO("--newviewports",
        action="store_true", dest="newviewports", default=False,
        help="Use the new multiple viewport canvas implementation. This is an experimental feature only intended for developers.",
@@ -743,6 +747,7 @@ def activateWarningFilters():
     """Activate the warning filters
 
     """
+    from pyformex import messages
     filterWarnings()
 
     def _format_warning(message,category,filename,lineno,line=None):
@@ -751,7 +756,6 @@ def activateWarningFilters():
         This allows the warnings being called using a simple mnemonic
         string. The full message is then found from the message module.
         """
-        from pyformex import messages
         message = messages.getMessage(message)
         message = """..
 
