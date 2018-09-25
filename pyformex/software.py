@@ -65,7 +65,7 @@ known_modules = {
     'pyqt4gl': ('PyQt4.QtOpenGL', 'PyQt4', 'QtCore', 'QT_VERSION_STR'),
     'pyside': ('PySide',),
     'scipy': (),
-    'vtk': ('', '', 'VTK_VERSION'),
+    'vtk': ('pyformex.vtk_light', 'pyformex', 'vtk_light', 'VTK_VERSION'),
      }
 
 known_externals = {
@@ -240,6 +240,7 @@ def checkModule(name,ver=(),fatal=False,quiet=False):
     if len(ver) > 0  and len(ver[0]) > 0:
         modname = ver[0]
 
+
     try:
         if not quiet:
             pf.debug(modname, pf.DEBUG.DETECT)
@@ -332,7 +333,6 @@ def checkAllExternals():
     Returns a dict with all the known externals, detected or not.
     The detected ones have a non-zero value, usually the version number.
     """
-    #print("CHECKING ALL EXTERNALS")
     [ checkExternal(n, quiet=True) for n in known_externals.keys() ]
     return the_external
 

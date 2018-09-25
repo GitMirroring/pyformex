@@ -52,28 +52,32 @@ from pyformex.coords import Coords
 from pyformex.varray import Varray
 from pyformex.plugins.curve import PolyLine
 
-def import_vtk():
-    if pf.options.vtk == 'standard':
-        #software.requireModule('vtk')
-        import vtk
-
-    elif pf.options.vtk == 'default': # default
+def delete_modules(modules):
+    """Remove modules by name"""
+    for module in modules:
         try:
-            del sys.modules['vtk'] # Just make sure it was not already imported
+            del sys.modules[module]
         except:
             pass
-        import vtk_light as vtk
-        import vtk_light.util
 
-    else:
-        raise ValueError("Invalid value for the --vtk option")
 
-    sys.modules['vtk'] = vtk
-    return vtk
+# Try to import stock vtk
+software.requireModule('vtk')
+VTK_VERSION = software.hasModule('vtk')
 
-vtk = import_vtk()
-print(vtk)
-print(vtk.util)
+if VTK_VERSION.split('.')[0] >= 6 and pf.options.vtk != 'standard':
+
+    # Use the vtk version from pyformex.vtk_light
+    import vtk_light.load
+    import vtk_light.util
+    sys.modules['vtk'] = vtk = vtk_light.load
+    sys.modules['vtk.util'] = vtk.util = vtk_light.util
+
+else:
+
+    # Use the standard version (vtk 5, or --vtk=standard option)
+    import vtk
+
 from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy, get_numpy_array_type, get_vtk_array_type
 
 # List of vtk data types

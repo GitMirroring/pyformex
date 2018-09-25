@@ -26,7 +26,7 @@ Caveats:
 Created by Prabhu Ramachandran in Feb. 2008.
 """
 
-import vtk_light as vtk
+import pyformex.vtk_light.load as vtk
 import numpy
 
 # Useful constants for VTK arrays.
