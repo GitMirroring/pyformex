@@ -161,7 +161,7 @@ class FeResult(object):
 
     def Finalize(self):
         self.nid = inverseUniqueIndex(self.nodid)
-        for k in self.elems.iterkeys():
+        for k in self.elems:
             v = asarray(self.elems[k])
             self.elems[k] = asarray(self.nid[v])
         self.modeldone = True

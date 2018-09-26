@@ -86,7 +86,7 @@ class Collection(object):
         if keys:
             for k in keys:
                 k = int(k)
-                if k in self.d.keys():
+                if k in self.d:
                     del self.d[k]
         else:
             self.d = {}
@@ -200,7 +200,7 @@ class Collection(object):
 
 
     def items(self):
-        """Return a zipped list of keys and values."""
+        """Return an iterator over (key,value) pairs."""
         return self.d.items()
 
 
@@ -209,7 +209,7 @@ class Collection(object):
             s = 'Empty Collection'
         else:
             s = ''
-            for k in self.keys():
+            for k in self:
                 s += "%s %s; " % (k, self.d[k])
             s = s.rstrip()
         return s

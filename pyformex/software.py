@@ -333,7 +333,7 @@ def checkAllExternals():
     Returns a dict with all the known externals, detected or not.
     The detected ones have a non-zero value, usually the version number.
     """
-    [ checkExternal(n, quiet=True) for n in known_externals.keys() ]
+    [ checkExternal(n, quiet=True) for n in known_externals ]
     return the_external
 
 
@@ -451,16 +451,9 @@ def reportSoftware(soft=None,header=None):
     from pyformex import utils
     notfound = '** Not Found **'
     def format_dict(d,sort=True):
-        s = ''
-        keys = d.keys()
-        if sort:
-            keys = sorted(keys)
-        for k in keys:
-            v = d[k]
-            if not v:
-                v = notfound
-            s += "  %s (%s)\n" % ( k, v)
-        return s
+        keys = sorted(d.keys()) if sort else d
+        items = [ "  {} ({})".format(k, d[k] if d[k] else notfound) for k in keys ]
+        return '\n'.join(items)
 
     if soft is None:
         soft = detectedSoftware()
@@ -475,6 +468,7 @@ def reportSoftware(soft=None,header=None):
         ]:
         s += "\n%s:\n" % desc
         s += format_dict(soft[key], sort=sort)
+        s += '\n'
     return s
 
 
@@ -602,7 +596,8 @@ def checkItem2(has,want):
 
 
 def checkDict(has, want):
-    return [ (k, has[k], want[k], checkItem2(has[k], want[k])) for k in want.keys()]
+    """Check that software dict has has the versions required in want"""
+    return [ (k, has[k], want[k], checkItem2(has[k], want[k])) for k in want ]
 
 
 def checkSoftware(req,report=False):
@@ -634,7 +629,7 @@ def registerSoftware(req):
     soft = detectedSoftware()
     reg = {}
     for k in req:
-        reg[k] = utils.selectDict(soft[k], req[k].keys())
+        reg[k] = utils.selectDict(soft[k], list(req[k].keys()))
     return reg
 
 

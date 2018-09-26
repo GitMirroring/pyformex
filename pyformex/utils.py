@@ -322,8 +322,8 @@ file_description = OrderedDict([
     ('neu', 'Gambit Neutral files (*.neu)'),
     ('obj', 'Wavefront OBJ files (*.obj)'),
     ('off', 'Geomview object files (*.off)'),
-    ('ply', 'Stanford Polygon File Format files (*.ply)'),
     ('pgf', 'pyFormex geometry files (*.pgf)'),
+    ('ply', 'Stanford Polygon File Format files (*.ply)'),
     ('png', 'PNG images (*.png)'),
     ('postproc', 'Postproc scripts (*_post.py *.post)'),
     ('pyformex', 'pyFormex scripts (*.py *.pye)'),
@@ -471,6 +471,7 @@ def fileDescription(ftype,compr=False):
     obj = 'Wavefront OBJ files (*.obj)'
     off = 'Geomview object files (*.off)'
     pgf = 'pyFormex geometry files (*.pgf)'
+    ply = 'Stanford Polygon File Format files (*.ply)'
     png = 'PNG images (*.png)'
     postproc = 'Postproc scripts (*_post.py *.post)'
     pyformex = 'pyFormex scripts (*.py *.pye)'
@@ -1884,8 +1885,13 @@ def prefixDict(d,prefix=''):
 
     The return value is a dict with all the items of d, but where the
     keys have been prefixed with the given string.
+
+    Example:
+
+    >>> prefixDict({'a':0,'b':1},'p_')
+    {'p_b': 1, 'p_a': 0}
     """
-    return dict([ (prefix+k, v) for k, v in d.items() ])
+    return dict([ (prefix+k, d[k]) for k in d ])
 
 
 def subDict(d,prefix='',strip=True):
@@ -1898,11 +1904,18 @@ def subDict(d,prefix='',strip=True):
     The return value is a dict with all the items from d whose key starts
     with prefix. The keys in the returned dict will have the prefix
     stripped off, unless strip=False is specified.
+
+    Example:
+
+    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_')
+    {'a': 0, 'b': 2}
+    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_',strip=False)
+    {'p_b': 2, 'p_a': 0}
     """
     if strip:
-        return dict([ (k.replace(prefix, '', 1), v) for k, v in d.items() if k.startswith(prefix)])
+        return dict([ (k.replace(prefix, '', 1), d[k]) for k in d if k.startswith(prefix) ])
     else:
-        return dict([ (k, v) for k, v in d.items() if k.startswith(prefix)])
+        return dict([ (k, d[k]) for k in d if k.startswith(prefix) ])
 
 
 def selectDict(d, keys, remove=False):
@@ -1965,7 +1978,16 @@ def refreshDict(d, src):
 
 
 def inverseDict(d):
-    return dict([(v, k) for k, v in d.items()])
+    """Return the inverse of a dictionary.
+
+    Returns a dict with keys and values interchanged.
+
+    Example:
+
+    >>> inverseDict({'a':0,'b':1})
+    {0: 'a', 1: 'b'}
+    """
+    return dict([(d[k], k) for k in d])
 
 
 def selectDictValues(d, values):
@@ -1997,8 +2019,13 @@ def dictStr(d,skipkeys=[]):
 
     A list of strings skipkeys kan be specified, to suppress the
     printing of some special key values.
+
+    Example:
+
+    >>> dictStr({'a':0, 'b':1, 'c':2}, ['b'])
+    "{'a': 0, 'c': 2}"
     """
-    s = [ "'%s': %r" % item for item in d.items() if item[0] not in skipkeys ]
+    s = [ "'%s': %r" % (k,d[k]) for k in d if k not in skipkeys ]
     return '{' + ', '.join(sorted(s)) + '}'
 
 
@@ -2166,8 +2193,8 @@ def interrogate(item):
         doc = doc.strip()   # Remove leading/trailing whitespace.
         firstline = doc.split('\n')[0]
         info["DOC:     "] = firstline
-    for i in info.items():
-        print("%s %s"% i)
+    for k in info:
+        print("{} {}".format(k,info[k]))
 
 
 def memory_report(keys=None):
@@ -2254,8 +2281,9 @@ def totalMemSize(o, handlers={}, verbose=False):
         if verbose:
             print(s, type(o), repr(o), file=stderr)
 
-        for typ, handler in all_handlers.items():
+        for typ in all_handlers:
             if isinstance(o, typ):
+                handler = all_handlers[typ]
                 s += sum([sizeof(i) for i in handler(o)])
                 break
         return s

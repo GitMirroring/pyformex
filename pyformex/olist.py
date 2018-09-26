@@ -201,7 +201,7 @@ def collectOnLength(items,return_indices=False):
         res, ind = {}, {}
         for i, item in enumerate(items):
             li = len(item)
-            if li in res.keys():
+            if li in res:
                 res[li].append(item)
                 ind[li].append(i)
             else:
@@ -212,7 +212,7 @@ def collectOnLength(items,return_indices=False):
         res = {}
         for item in items:
             li = len(item)
-            if li in res.keys():
+            if li in res:
                 res[li].append(item)
             else:
                 res[li] = [ item ]

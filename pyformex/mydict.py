@@ -46,7 +46,7 @@ def cascade(d, key):
     try:
         return dict.__getitem__(d, key)
     except KeyError:
-        for v in d.values():
+        for v in d:
             if isinstance(v, dict):
                 try:
                     return cascade(v, key)
@@ -318,8 +318,8 @@ class CDict(Dict):
         global _indent
         s = ""
         _indent += 2
-        for i in self.items():
-            s += '\n' + (' '*_indent) + "%s = %s" % i
+        for k in self:
+            s += '\n' + (' '*_indent) + "%s = %s" % (k,self[k])
         _indent -= 2
         return s
 
@@ -338,10 +338,7 @@ class CDict(Dict):
 
 if __name__ == '__main__':
 
-    try:
-        import cPickle as pickle
-    except:
-        import pickle
+    from pyformex import pickle
 
     global C, Cr, Cs
 
@@ -368,16 +365,12 @@ if __name__ == '__main__':
     def testpickle():
         global C
         print("Test (un)pickle")
-        f = open('test.pickle', 'w')
-        print(type(C))
-        print(C._default_)
-        pickle.dump(C, f)
-        f.close()
-        f = open('test.pickle', 'r')
-        C = pickle.load(f)
-        print(type(C))
-        print(C._default_)
-        f.close()
+        with open('test.pickle', 'wb') as f:
+            pickle.dump(C, f)
+        C = None
+        print(C)
+        with open('test.pickle', 'rb') as f:
+            C = pickle.load(f)
 
 
     C = Dict({'x':Dict({'a':1,'y':Dict({'b':5,'c':6})}),'y':Dict({'c':3,'d':4}),'d':0})

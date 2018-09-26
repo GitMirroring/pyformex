@@ -237,8 +237,8 @@ def apply_config_changes(cfg):
         ('raiseapploadexc', 'showapploaderrors'),
         ('webgl/xtkscript', 'webgl/script'),
         ]:
-        if old in cfg.keys():
-            if new not in cfg.keys():
+        if old in cfg:
+            if new not in cfg:
                 cfg[new] = cfg[old]
             del cfg[old]
 
@@ -249,7 +249,7 @@ def apply_config_changes(cfg):
         'render/material', 'canvas/propcolors', 'Save changes', 'canvas/bgmode',
         'canvas/bgcolor2', '_save_',
         ]:
-        if key in cfg.keys():
+        if key in cfg:
             print("DELETING CONFIG VARIABLE %s" % key)
             del cfg[key]
 

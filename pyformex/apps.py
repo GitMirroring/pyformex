@@ -219,7 +219,7 @@ def unload(appname):
 
 
 def listLoaded():
-    return sorted([ m for m in sys.modules.keys() if m.startswith('apps.') ])
+    return sorted([ m for m in sys.modules if m.startswith('apps.') ])
 
 
 def detect(appdir):

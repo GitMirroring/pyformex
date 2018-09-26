@@ -386,7 +386,7 @@ class FlatDB(dict):
         outfile = open(filename, mode)
         if isinstance(header, str):
             outfile.writelines(header)
-        for record in self.itervalues():
+        for record in self.values():
             s = self.beginrec+'\n'
             for (k, v) in record.items():
                 s += "  %s%s%s\n" % (k, self.key_sep, v)
@@ -401,7 +401,7 @@ class FlatDB(dict):
 
         This returns a list of primary keys of the matching records.
         """
-        return [ i for i in self.iterkeys() if key in self[i] and
+        return [ i for i in self.keys() if key in self[i] and
                  self[i][key] == value ]
 
 

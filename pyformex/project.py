@@ -400,7 +400,7 @@ class Project(TrackedDict):
         be read back immediately.
         """
         self.load(True)
-        print("GOT KEYS %s" % self.keys())
+        print("GOT KEYS %s" % list(self.keys()))
         if filename is not None:
             self.filename = filename
         self.access = 'w'

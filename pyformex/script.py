@@ -117,7 +117,7 @@ def export(dic):
 
 def export2(names, values):
     """Export a list of names and values."""
-    export(zip(names, values))
+    export(list(zip(names, values)))
 
 
 def forget(names):
@@ -143,22 +143,23 @@ def rename(oldnames, newnames):
 
 
 def listAll(clas=None,like=None,filtr=None,dic=None,sort=False):
-    """Return a list of all objects in dictionay that match criteria.
+    """Return a list of all objects in dictionary that match criteria.
 
-    - dic: a dictionary object, defaults to pyformex.PF
-    - clas: a class or list of classes: if specified, only instances of
+    - `clas`: a class or list of classes: if specified, only instances of
       this/these class(es) will be returned
-    - like: a string: if given, only object names starting with this string
+    - `like`: a string: if given, only object names starting with this string
       will be returned
-    - filtr: a function taking an object name as parameter and returning True
+    - `filtr`: a function taking an object name as parameter and returning True
       or False. If specified, only objects passing the test will be returned.
+    - `dic`: a dictionary object with strings as keys, defaults to pyformex.PF.
+    - `sort`: bool: if True, the returned list will be sorted.
 
-    The return value is a list of keys from dic.
+    The return value is a list of keys from `dic`.
     """
     if dic is None:
         dic = pf.PF
 
-    names = dic.keys()
+    names = list(dic.keys())
     if clas is not None:
         names = [ n for n in names if isinstance(dic[n], clas) ]
     if like is not None:
@@ -168,7 +169,7 @@ def listAll(clas=None,like=None,filtr=None,dic=None,sort=False):
     if sort:
         names = sorted(names)
     # TODO: can/should we return an iterator instead?
-    return list(names)
+    return names
 
 
 def named(name):

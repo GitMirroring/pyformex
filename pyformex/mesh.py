@@ -1887,9 +1887,6 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
         Returns a Mesh equivalent with self but with the elements ordered as
         specified.
-
-        :meth:`Connectivity.renumberElems` is a deprecated alias for
-        :meth:`Connectivity.reorder`
         """
         order = self.elems.reorder(order)
         if self.prop is None:
@@ -1897,10 +1894,6 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         else:
             prop = self.prop[order]
         return self.__class__(self.coords, self.elems[order], prop=prop, eltype=self.elType())
-
-
-    # for compatibility:
-    renumberElems = reorder
 
     #
     # Should we create some general 'masked mesh' class?
@@ -2372,14 +2365,7 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
             n = -n
         return self.clip(self.test(nodes=nodes, dir=n, min=p))
 
-    # GDS:
-    # 1) toSurface converts to tri3. This is not the best in case of quadratic faces:
-    #    e.g. each tri6 is converted into one single tri3, loosing the shape of it edges,
-    #    a solution could be to force toSurface to convert a tri6 to tri3-4, instead.
-    # 2) the Mesh.intersectionWithLines has the parameter `approximated` which is not
-    #    in the TriSurface.intersectionWithLines. Thus, if S is a TriSurface,
-    #    S.intersectionWithLines(q=p0,q2=p1,method='segment', approximated=True)
-    #    will raise an error.
+
     def intersectionWithLines(self, approximated=True, **kargs):
         """Return the intersections of a level-2 Mesh with lines.
 
@@ -2391,17 +2377,20 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
         eltypes, if `approximated` is True a conversion to 'tri3' is done before
         computing the intersections. This may produce an exact result,
         an approximate result or no result (if the conversion fails).
+        Of course the user can create his own approximation to a 'tri3'
+        surface first, before calling this method.
         """
         if self.elName() == 'tri3':
             p, i = self.toSurface().intersectionWithLines(**kargs)
         else:
             if approximated:
-                S = self.copy().setProp(range(self.nelems())).toSurface()
+                S = self.copy().setProp(list(range(self.nelems()))).toSurface()
                 p, i = S.intersectionWithLines(**kargs)
                 i[:, 2] = S.prop[i[:, 2]]
             else:
                 raise ValueError('Exact intersectionWithLines not implemented for %s mesh'%self.elName())
         return p, i
+
 
     def levelVolumes(self):
         """Return the level volumes of all elements in a Mesh.

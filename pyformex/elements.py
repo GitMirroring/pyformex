@@ -1139,7 +1139,7 @@ def elementTypes(ndim=None,lower=True):
     If a value is specified for ndim, only the elements with the matching
     dimensionality are returned.
     """
-    eltypes = _registered_element_types.keys()
+    eltypes = list(_registered_element_types.keys())
     if ndim is not None:
         eltypes = [ k for k in eltypes if _registered_element_types[k].ndim==ndim ]
     if lower:

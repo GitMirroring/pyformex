@@ -157,7 +157,8 @@ def filter_module(info,modname):
     return [ i for i in info if i[1].__module__ == modname]
 
 def function_key(i):
-    return i[1].func_code.co_firstlineno
+    obj = i[1]
+    return obj.__code__.co_firstlineno
 
 def class_key(i):
     obj = i[1]

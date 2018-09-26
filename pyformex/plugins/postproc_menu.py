@@ -222,7 +222,7 @@ def showModel(nodes=True,elems=True):
     print('Elements in model:')
     for k, v in DB.elems.items():
         print("%s: %s" % (k, len(v)))
-    M = [ Mesh(DB.nodes, el, eltype='quad%d'%el.shape[1], prop=i) for i, el in enumerate(DB.elems.itervalues()) ]
+    M = [ Mesh(DB.nodes, el, eltype='quad%d'%el.shape[1], prop=i) for i, el in enumerate(DB.elems.values()) ]
     if nodes:
         draw([m.coords for m in M], nolight=True)
     if elems:

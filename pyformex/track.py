@@ -104,8 +104,9 @@ def track_class_factory(cls,methods= track_methods):
     if 'hits' in new_dct:
         raise ValueError("The input class should not have an attribute 'hits'")
 
-    for key, value in new_dct.items():
+    for key in new_dct:
         if key in track_methods:
+            value = new_dct[key]
             new_value = track_decorator(value)
             new_dct[key] = new_value
     new_dct['hits'] = 0
