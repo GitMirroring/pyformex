@@ -349,7 +349,7 @@ class OtherPyConsole(Board):
             self.interpreter.locals = backup
             return True
         import re
-        if re.match('!hist\(\d+\)', command): # recall command from history
+        if re.match(r'!hist\(\d+\)', command): # recall command from history
             backup = self.interpreter.locals.copy()
             history = self.history[:]
             history.reverse()

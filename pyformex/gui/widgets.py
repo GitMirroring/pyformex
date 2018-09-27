@@ -1799,7 +1799,7 @@ class InputDialog(QtGui.QDialog):
     def add_input(self,form,prefix,**item):
         """Add a single input item to the form."""
         #print item
-        item['name'] = prefix + item.get('name', self.autoname.next())
+        item['name'] = prefix + item.get('name', next(self.autoname))
         if not 'value' in item:
             # no value: try to find one
             if 'choices' in item:

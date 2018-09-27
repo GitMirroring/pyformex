@@ -300,7 +300,7 @@ def drawOptions(d={}):
     draw.setDrawOptions(d)
     print(pf.canvas.drawoptions)
     res = draw.askItems(store=pf.canvas.drawoptions, items=[
-        _I('view', choices=['None']+pf.canvas.view_angles.keys(), tooltip="Camera viewing direction"),
+        _I('view', choices=['None']+[k for k in pf.canvas.view_angles], tooltip="Camera viewing direction"),
         _I('bbox', choices=['auto', 'last'], tooltip="Automatically focus/zoom on the last drawn object(s)"),
         _I('clear', tooltip="Clear the canvas on each drawing action"),
         _I('shrink', tooltip="Shrink all elements to make their borders better visible"),

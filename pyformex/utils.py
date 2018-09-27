@@ -1822,7 +1822,7 @@ class NameSequence(object):
     >>> N = NameSequence('abc-8x.png')
     >>> [ next(N) for i in range(3) ]
     ['abc-8x.png', 'abc-9x.png', 'abc-10x.png']
-    >>> NameSequence('abc','.png').next()
+    >>> next(NameSequence('abc','.png'))
     'abc-000.png'
     >>> N = NameSequence('/home/user/abc23','5.png')
     >>> [ next(N) for i in range(2) ]
