@@ -31,12 +31,11 @@ should be done by the interface modules.
 """
 from __future__ import absolute_import, division, print_function
 
+import re
+import numpy as np
 
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
-
-import numpy as np
-
 from pyformex.odict import OrderedDict
 
 
@@ -282,6 +281,17 @@ class ElementType(object):
         `__name__` or format the ElementType as a string.
         """
         return self.__name__.lower()
+
+
+    @classmethod
+    def family(self):
+        """Return the element family name.
+
+        The element family name is the first part of the name
+        that consists only of lower case letter.
+        """
+        m = re.match("[a-z]*",self.name())
+        return m[0] if m else ''
 
 
     @classmethod
@@ -1116,6 +1126,9 @@ def elementType(name=None,nplex=-1):
     except:
         pass
 
+    if eltype in _registered_element_types:
+        return _registered_element_types[eltype]
+
     if eltype is None:
         try:
             return _default_eltype[nplex]
@@ -1130,21 +1143,23 @@ def elementType(name=None,nplex=-1):
         pass
 
     raise ValueError("No such element type: %s" % name)
-    #return None
 
 
-def elementTypes(ndim=None,lower=True):
-    """Return the names of available elements.
+def elementTypes(ndim=None):
+    """Return the available ElementTypes matching the criteria.
 
     If a value is specified for ndim, only the elements with the matching
     dimensionality are returned.
     """
-    eltypes = list(_registered_element_types.keys())
+    eltypes = list(_registered_element_types.values())
     if ndim is not None:
-        eltypes = [ k for k in eltypes if _registered_element_types[k].ndim==ndim ]
-    if lower:
-        eltypes = [ k.lower() for k in eltypes ]
+        eltypes = [ e for e in eltypes if e.ndim == ndim ]
     return eltypes
+
+
+def elementNames(ndim=None):
+    """Return the list of element names matching the criteria"""
+    return [ e.name() for e in elementTypes(ndim=ndim) ]
 
 
 def printElementTypes(lower=False):
@@ -1155,7 +1170,7 @@ def printElementTypes(lower=False):
     """
     print("Available Element Types:")
     for ndim in range(4):
-        print("  %s-dimensional elements: %s" % (ndim, elementTypes(ndim, lower))        )
+        print("  %s-dimensional elements: %s" % (ndim, elementNames(ndim))        )
 
 
 #printElementTypes()
