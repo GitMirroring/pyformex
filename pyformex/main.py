@@ -763,8 +763,8 @@ pyFormex Warning
 ================
 %s
 
-`Called from:` %s `line:` %s
-""" % (message, filename, lineno)
+`%s called from:` %s `line:` %s
+""" % (message, category.__name__, filename, lineno)
         if line:
             message += "%s\n" % line
         return message
@@ -772,7 +772,8 @@ pyFormex Warning
     import warnings
     if pf.cfg['warnings/deprec']:
         # activate DeprecationWarning (since 2.7 default is ignore)
-        warnings.simplefilter('default', DeprecationWarning)
+        #warnings.simplefilter('default', DeprecationWarning)
+        pass
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning

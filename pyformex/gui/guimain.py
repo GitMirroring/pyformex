@@ -1421,8 +1421,8 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         print(full_message)
         res, check = draw.showMessage(full_message, level='warning', check="Do not show this warning anymore in future sessions")
         if check[0]:
-            utils.filterWarning(str(message))
-            utils.saveWarningFilter(str(message))
+            utils.filterWarning(str(message),category=category)
+            utils.saveWarningFilter(str(message),category=category)
 
     if pf.cfg['warnings/popup']:
         warnings.showwarning = show_warning

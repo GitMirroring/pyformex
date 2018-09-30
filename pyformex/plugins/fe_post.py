@@ -182,14 +182,14 @@ class FeResult(object):
         if not self.modeldone:
             self.Finalize()
         if step != self.step:
-            if step not in self.res.keys():
+            if step not in self.res:
                 self.res[step] = OrderedDict()
             self.step = step
             self.inc = None
         res = self.res[self.step]
         if inc != self.inc:
-            if inc not in res.keys():
-                res[inc] = {}
+            if inc not in res:
+                res[inc] = OrderedDict()
             self.inc = inc
         self.R = self.res[self.step][self.inc]
 
@@ -226,8 +226,8 @@ class FeResult(object):
     def Export(self):
         """Align on the last increment and export results"""
         try:
-            self.step = self.res.keys()[-1]
-            self.inc = self.res[self.step].keys()[-1]
+            self.step = list(self.res.keys())[-1]
+            self.inc = list(self.res[self.step].keys())[-1]
             self.R = self.res[self.step][self.inc]
         except:
             self.step = None
@@ -238,7 +238,7 @@ class FeResult(object):
         if self.res is None:
             print("No results")
         else:
-            print("Steps: %s" % self.res.keys())
+            print("Steps: %s" % list(self.res.keys()))
 
     def do_nothing(*arg,**kargs):
         """A do nothing function to stand in for as yet undefined functions."""
@@ -267,12 +267,14 @@ class FeResult(object):
 
     def getSteps(self):
         """Return all the step keys."""
-        return self.res.keys()
+        return list(self.res.keys())
 
     def getIncs(self, step):
         """Return all the incs for given step."""
         if step in self.res:
-            return self.res[step].keys()
+            return list(self.res[step].keys())
+        else:
+            return []
 
     def nextStep(self):
         """Skips to the start of the next step."""
