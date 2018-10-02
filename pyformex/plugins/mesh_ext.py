@@ -301,7 +301,7 @@ def edgeSpin(edges, elems, check=True):
     edgeSpin([[3,0],...],[[0,2,3]]) is [True,...]
     edgeSpin([[0,3],...],[[0,2,3],..]) is [False,...]
     """
-    n = range(elems.shape[1])
+    n = arange(elems.shape[1])
     n0 = column_stack([n,roll(n, -1, 0)] )
     spinok = [(edges == elems[:, i]).sum(axis=1)==2 for i in n0]
     spinok = array(sum(spinok, axis=0), dtype=bool)

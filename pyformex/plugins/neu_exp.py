@@ -165,7 +165,7 @@ def writeBCsets(fil, bcsets, elgeotype):
         py2neuHF = asarray([1,3,2,0])# tet faces numbering conversion (pyformex to gambit neu)
 
     if bcsets is not None:
-        for k in bcsets.keys():
+        for k in bcsets:
             print ('Writing BC set : %s\n'%k)
             fil.write('BOUNDARY CONDITIONS 2.4.6\n')
             val = bcsets[k]
@@ -207,7 +207,7 @@ def write_neu(fil, mesh, bcsets=None, heading='generated with pyFormex'):
     if bcsets is None:
         nbsets =0
     else:
-        nbsets=len(bcsets.keys())
+        nbsets=len(bcsets)
     print ('Writing %d BC sets'%nbsets)
     writeHeading(f, mesh.coords, mesh.elems, nbsets=nbsets, heading=heading)
     print('Writing %s nodes to .neu file'% len(mesh.coords))

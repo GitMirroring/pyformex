@@ -108,7 +108,7 @@ def warning(message,level=UserWarning,stacklevel=3):
             # For some reason these messages are not auto-appended to
             # the filters for the currently running program
             # Therefore we do it here explicitely
-            filterWarning(str(message),cat=level)
+            filterWarning(str(message),category=level)
             return func(*_args,**_kargs)
         if level==UserWarning:
             functools.update_wrapper(wrapper,func)
