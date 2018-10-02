@@ -549,7 +549,7 @@ def parseArguments(args):
        )
     MO("--vtk",
        action="store", dest="vtk", default='default',
-       help="Specify which version of python-vtk to use in vtk_itf plugin. The default is an experimental trimmed version which tries to avoid incompatibilities between pyFormex and python-vtk. If you insist on using the stock python-vtk import, use the --vtk=standard option.",
+       help="Specify which version of python-vtk to use in vtk_itf plugin. The value can be one of: 'standard', 'light', or 'default'. 'standard' is the version as distributed from python-vtk. 'light' is the trimmed vtk6 version as distributed with pyFormex.",
        )
     MO("--newviewports",
        action="store_true", dest="newviewports", default=False,
