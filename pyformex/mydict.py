@@ -46,7 +46,7 @@ def cascade(d, key):
     try:
         return dict.__getitem__(d, key)
     except KeyError:
-        for v in d:
+        for v in d.values():
             if isinstance(v, dict):
                 try:
                     return cascade(v, key)
@@ -297,8 +297,18 @@ class CDict(Dict):
     There is no way to guarantee in which order the (Cascading)Dict's are
     visited, so if multiple Dicts on the same level hold the same key,
     you should know yourself what you are doing.
-    """
 
+    Example:
+
+    >>> C = CDict({'a':'aa','d':{'a':'aaa','b':'bbb'}})
+    >>> print(C['a'])
+    aa
+    >>> print(C['d'])
+    {'a': 'aaa', 'b': 'bbb'}
+    >>> print(C['b'])
+    bbb
+
+    """
 
     def __init__(self,data={},default=returnNone):
         Dict.__init__(self, data, default)
