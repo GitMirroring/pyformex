@@ -262,7 +262,7 @@ class KnotVector(object):
     [3 2 3]
     >>> print(K)
     KnotVector: 0.0(3), 0.5(2), 1.0(3)
-    >>> print(K.knots())
+    >>> print([(v,m) for v,m in zip(K.val,K,mul)])
     [(0.0, 3), (0.5, 2), (1.0, 3)]
     >>> print(K.values())
     [ 0.   0.   0.   0.5  0.5  1.   1.   1. ]
@@ -301,7 +301,7 @@ class KnotVector(object):
 
 
 #    def knots(self):
-#        """Return the knots as a list of tuples (value,multiplicity)"""
+#        """Return the knots as tuples (value,multiplicity)"""
 #        return zip(self.val,self.mul)
 
 

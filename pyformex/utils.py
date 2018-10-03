@@ -1153,10 +1153,11 @@ def tempName(*args,**kargs):
 def setSaneLocale(localestring=''):
     """Set a sane local configuration for LC_NUMERIC.
 
-    `localestring` is the locale string to be set, e.g. 'en_US.UTF-8'
+    `localestring` is the locale string to be set, e.g. 'en_US.UTF-8' or 'C'
+    for no locale.
 
-    This will change the ``LC_ALL`` setting to the specified string,
-    and set the ``LC_NUMBERIC`` to 'C'.
+    Sets the ``LC_ALL`` locale to the specified string if that is not empty,
+    and (always) sets ``LC_NUMERIC`` and ``LC_COLLATE`` to 'C'.
 
     Changing the LC_NUMERIC setting is a very bad idea! It makes floating
     point values to be read or written with a comma instead of a the decimal
@@ -1166,11 +1167,12 @@ def setSaneLocale(localestring=''):
     LC_NUMERIC setting different from the standard.
 
     Because we do not want to help you shoot yourself in the foot, this
-    function always sets ``LC_NUMERIC`` back to a sane value and we
+    function always sets ``LC_NUMERIC`` back to a sane 'C' value and we
     call this function when pyFormex is starting up.
     """
     import locale
-    locale.setlocale(locale.LC_ALL, localestring)
+    if localestring:
+        locale.setlocale(locale.LC_ALL, localestring)
     locale.setlocale(locale.LC_NUMERIC, 'C')
     locale.setlocale(locale.LC_COLLATE, 'C')
 

@@ -49,6 +49,7 @@ from pyformex import utils
 
 try:
     import fontforge
+    utils.setSaneLocale()
 
 
     def intersection(self, other):
