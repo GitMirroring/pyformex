@@ -549,7 +549,7 @@ def parseArguments(args):
        )
     MO("--vtk",
        action="store", dest="vtk", default='default',
-       help="Specify which version of python-vtk to use in vtk_itf plugin. The default is an experimental trimmed version which tries to avoid incompatibilities between pyFormex and python-vtk. If you insist on using the stock python-vtk import, use the --vtk=standard option.",
+       help="Specify which version of python-vtk to use in vtk_itf plugin. The value can be one of: 'standard', 'light', or 'default'. 'standard' is the version as distributed from python-vtk. 'light' is the trimmed vtk6 version as distributed with pyFormex.",
        )
     MO("--newviewports",
        action="store_true", dest="newviewports", default=False,
@@ -763,8 +763,8 @@ pyFormex Warning
 ================
 %s
 
-`Called from:` %s `line:` %s
-""" % (message, filename, lineno)
+`%s called from:` %s `line:` %s
+""" % (message, category.__name__, filename, lineno)
         if line:
             message += "%s\n" % line
         return message
@@ -772,7 +772,8 @@ pyFormex Warning
     import warnings
     if pf.cfg['warnings/deprec']:
         # activate DeprecationWarning (since 2.7 default is ignore)
-        warnings.simplefilter('default', DeprecationWarning)
+        #warnings.simplefilter('default', DeprecationWarning)
+        pass
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning

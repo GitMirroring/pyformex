@@ -75,23 +75,23 @@ known_externals = {
 
 #  NOTE: abaqus command may hang longtime on checking the license server
 #    'abaqus': ('abaqus info=sys|head -n2|tail -n1', 'Abaqus (\S+)'),
-    'admesh': ('admesh --version', 'ADMesh - version (\S+)'),
-    'calculix': ('ccx -v', '.*version (\S+)'),
-    'calix': ('calix --version', 'CALIX-(\S+)'),
-    'calpy': ('calpy --version', 'Calpy (\S+)'),
-    'dxfparser': ('pyformex-dxfparser --version', 'dxfparser (\S+)'),
-    'ffmpeg': ('ffmpeg -version', '[fF][fF]mpeg version (\S+)'),
-    'freetype': ('freetype-config --ftversion', '(\S+)'),
-    'gts': ('gtsset -h', 'Usage(:) '),
-    'gts-bin': ('gts2stl -h', 'Usage(:) '),
-    'gts-extra': ('gtsinside -h', 'Usage(:) '),
-    'imagemagick': ('import -version', 'Version: ImageMagick (\S+)'),
-    'postabq': ('pyformex-postabq -V', 'postabq (\S+).*'),
-    'python': ('python --version', 'Python (\\S+)'),
-    'recordmydesktop': ('recordmydesktop --version', 'recordMyDesktop v(\S+)'),
-    'tetgen': ("sh -c 'tetgen -h |fgrep Version'", 'Version (\S+)'),
-    'units': ('units --version', 'GNU Units version (\S+)'),
-    'vmtk': ('vmtk --help', 'Usage(:)\s+vmtk.*'),
+    'admesh': ('admesh --version', r'ADMesh - version (\S+)'),
+    'calculix': ('ccx -v', r'.*version (\S+)'),
+    'calix': ('calix --version', r'CALIX-(\S+)'),
+    'calpy': ('calpy --version', r'Calpy (\S+)'),
+    'dxfparser': ('pyformex-dxfparser --version', r'dxfparser (\S+)'),
+    'ffmpeg': ('ffmpeg -version', r'[fF][fF]mpeg version (\S+)'),
+    'freetype': ('freetype-config --ftversion', r'(\S+)'),
+    'gts': ('gtsset -h', r'Usage(:) '),
+    'gts-bin': ('gts2stl -h', r'Usage(:) '),
+    'gts-extra': ('gtsinside -h', r'Usage(:) '),
+    'imagemagick': ('import -version', r'Version: ImageMagick (\S+)'),
+    'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
+    'python': ('python --version', r'Python (\\S+)'),
+    'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
+    'tetgen': ("sh -c 'tetgen -h |fgrep Version'", r'Version (\S+)'),
+    'units': ('units --version', r'GNU Units version (\S+)'),
+    'vmtk': ('vmtk --help', r'Usage(:)\s+vmtk.*'),
     }
 
 
@@ -358,7 +358,7 @@ def checkExternal(name,command=None,answer=None,quiet=False):
     from pyformex import utils
 
     if command is None or answer is None:
-        cmd, ans = known_externals.get(name, (name, '(.+)\n'))
+        cmd, ans = known_externals.get(name, (name, r'(.+)\n'))
         if command is None:
             command = cmd
         if answer is None:

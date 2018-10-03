@@ -1000,7 +1000,7 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
     if mode in [ 'actor', 'element', 'face', 'edge' ]:
         txt = subsel_values[pf.canvas.pick_mode_subsel]
         #subsel_button = widgets.ButtonBox('Pick by ', [(txt, _toggle_subsel_mode), ])
-        subsel_button = widgets.InputCombo('Pick by ', txt, choices=subsel_values.values(), onselect=_set_subsel_mode)
+        subsel_button = widgets.InputCombo('Pick by ', txt, choices=list(subsel_values.values()), onselect=_set_subsel_mode)
     else:
         subsel_button = None
 
@@ -1059,7 +1059,7 @@ def pickFocus():
     removeHighlight()
     if K:
         X = []
-        for k in K.keys():
+        for k in K:
             a = pf.canvas.actors[k]
             o = a.object
             x = o.points()[K[k]]
@@ -1247,6 +1247,6 @@ from pyformex.opengl.draw import *
 # Make _I, _G and _T be included when doing 'from gui.draw import *'
 #
 
-__all__ = [ n for n in globals().keys() if not n.startswith('_')] + ['_I', '_G', '_T']
+__all__ = [ n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_T']
 
 #### End

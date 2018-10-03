@@ -99,7 +99,7 @@ def initialize():
                 'svg': gl2ps.GL2PS_SVG,
                 'pgf': gl2ps.GL2PS_PGF,
                 })
-        image_formats_gl2ps = _gl2ps_types.keys()
+        image_formats_gl2ps = [ fmt for fmt in _gl2ps_types ]
         image_formats_fromeps = [ 'ppm', 'png', 'jpeg', 'rast', 'tiff',
                                      'xwd', 'y4m' ]
     pf.debug("""
@@ -227,7 +227,7 @@ if gl2ps:
             filetype = _gl2ps_types[filetype]
         else:
             s = filename.lower()
-            for ext in _gl2ps_types.keys():
+            for ext in _gl2ps_types:
                 if s.endswith('.'+ext):
                     filetype = _gl2ps_types[ext]
                     break
@@ -380,8 +380,8 @@ def save(filename=None,window=False,multi=False,hotkey=True,autosave=False,borde
 
     if multi: # Start multisave mode
         names = utils.NameSequence(name, ext)
-        if os.path.exists(names.peek()):
-            next = names.next()
+        while os.path.exists(names.peek()):
+            next(names)
         print("Start multisave mode to files: %s (%s)" % (names.name, format))
         if hotkey:
              pf.GUI.signals.SAVE.connect(saveNext)
@@ -444,7 +444,7 @@ def saveNext():
     """
     if multisave:
         names, format, quality, size, window, border, hotkey, autosave, grab = multisave
-        name = names.next()
+        name = next(names)
         save(name, window, False, hotkey, autosave, border, grab, format, quality, size, False)
 
 
@@ -530,7 +530,7 @@ def createMovie(files,encoder='convert',outfn='output',**kargs):
 
     if encoder == 'convert':
         outfile = outfn+'.gif'
-        cmd= "convert "+" ".join(["-%s %s"%k for k in kargs.items()])+" %s %s"%(files, outfile)
+        cmd= "convert "+" ".join(["-{} {}".format(k,kargs[k]) for k in kargs])+" %s %s"%(files, outfile)
     elif encoder == 'mencoder':
         outfile = outfn + '.avi'
         cmd = "mencoder \"mf://%s\" -o %s -mf fps=%s -ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate=%s" % (files, outfile, kargs['fps'], kargs['vbirate'])

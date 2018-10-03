@@ -300,19 +300,19 @@ class KnotVector(object):
         return self.mul.sum()
 
 
-    def knots(self):
-        """Return the knots as a list of tuples (value,multiplicity)"""
-        return zip(self.val,self.mul)
+#    def knots(self):
+#        """Return the knots as a list of tuples (value,multiplicity)"""
+#        return zip(self.val,self.mul)
 
 
     def values(self):
         """Return the full list of knot values"""
-        return np.concatenate([ [v]*m for v,m in self.knots()])
+        return np.concatenate([ [v]*m for v,m in zip(self.val,self.mul) ])
 
 
     def __str__(self):
         """Format the knot vector as a string."""
-        return "KnotVector: " + ", ".join(["%s(%s)" % (v,m) for v,m in self.knots()])
+        return "KnotVector: " + ", ".join(["{}({})".format(v,m) for v,m in zip(self.val,self.mul)])
 
 
     def index(self,u):

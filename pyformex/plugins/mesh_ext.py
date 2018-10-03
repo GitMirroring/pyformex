@@ -33,11 +33,17 @@ from __future__ import absolute_import, division, print_function
 from pyformex.mesh import *
 from pyformex import utils
 
+utils.warn('The plugins.mesh_ext module is deprecated and will be removed in future. If you need any of its functionality, ask the developers to port it to some other module.')
 
 ##############################################################################
 from pyformex.elements import _default_eltype
+
+# If any of these functions is useful, they should be incorporated in elements
+
+# This is incorrect and insecure
 linearElements = [_default_eltype[k].name() for k in _default_eltype] # ['line2','tri3','quad4','tet4','wedge6','hex8']
 
+# This does not work for all elements
 def elNameLinear(elname):
     """Return the linear element name
 
@@ -47,10 +53,15 @@ def elNameLinear(elname):
     i = where(i)[0][0]
     return linearElements[i]
 
+# This does not work for all elements
 def isLinear(self):
     """Return True if the element is a linear element"""
     return self.elName() in linearElements
 
+# This does not work for all elements
+# It should probably be left to the user
+# Or we have to add data to elements that specify possible
+# toLinear transforms.
 def convertToLinear(self,fuse=False):
     """Return the linear conversion of the mesh
 
@@ -58,6 +69,8 @@ def convertToLinear(self,fuse=False):
     """
     return self.convert(totype=elNameLinear(self.elName()),fuse=fuse)
 
+# Better leave this to the user
+# There is no guarantee tha we can convert to linear nor back.
 def subdivideLinear(self,ndiv,fuse=True):
     """Linear subdivision
 
@@ -71,6 +84,7 @@ def subdivideLinear(self,ndiv,fuse=True):
     return M.convert(elname,fuse=fuse)
 
 ## GDS: this should probably be the only sibdivide function exposed to the user!!!
+# We need examples to show where this is useful
 def subdivideIsopar(self, ndiv,totype=None,fuse=True):
     """Isoparametric subdivision
 
@@ -165,29 +179,6 @@ def scaledJacobian(self,scaled=True,blksize=100000):
         return Jscaled.min(axis=1)
 
 
-# REMOVED in 1.0.3
-# @utils.deprecated_by('mesh_ext Mesh.elementToNodal','Field.convert')
-# def elementToNodal(self, val):
-#     """_Compute nodal values from element values.
-
-#     Given scalar values defined on elements, finds the average values at
-#     the nodes.
-#     Returns the average values at the (maxnodenr+1) nodes.
-#     Nodes not occurring in elems will have all zero values.
-#     NB. It now works with scalar. It could be extended to vectors.
-
-#     This method is deprecated: you should use the
-#     :class:`Fields` class::
-
-#       Field(aMesh,fldtype='elemc',data=val).convert('node')
-
-#     """
-#     eval = val.reshape(-1, 1, 1)
-#     #
-#     # Do we really need to duplicate all th
-#     eval = column_stack(repeat([eval], self.nplex(), 0))#assign this area to all nodes of the elem
-#     nval = nodalSum(val=eval, elems=self.elems, avg=True, return_all=False)
-#     return nval.reshape(-1)
 
 
 # BV:
@@ -310,7 +301,7 @@ def edgeSpin(edges, elems, check=True):
     edgeSpin([[3,0],...],[[0,2,3]]) is [True,...]
     edgeSpin([[0,3],...],[[0,2,3],..]) is [False,...]
     """
-    n = range(elems.shape[1])
+    n = arange(elems.shape[1])
     n0 = column_stack([n,roll(n, -1, 0)] )
     spinok = [(edges == elems[:, i]).sum(axis=1)==2 for i in n0]
     spinok = array(sum(spinok, axis=0), dtype=bool)

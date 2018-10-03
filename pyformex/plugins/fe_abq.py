@@ -543,7 +543,7 @@ def fmtMaterial(mat):
 
     """
     materialswritten.append(mat.name)
-    if mat.keys()==['name']:
+    if set(mat.keys()) == {'name'}:
         return ''
 
     out = Command('MATERIAL',name=mat.name).out
@@ -1202,7 +1202,7 @@ def fmtInertiaSection(section,setname):
     - inertia: list of six floats: [I11, I22, I33, I12, I13, I23]
 
     """
-    cmd = Command('ROTARY INERTIA',elset=setname,data=map(float,section.inertia),options=section.options,extra=section.extra)
+    cmd = Command('ROTARY INERTIA',elset=setname,data=[float(v) for v in section.inertia],options=section.options,extra=section.extra)
     return cmd.out
 
 

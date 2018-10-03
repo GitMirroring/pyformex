@@ -103,7 +103,7 @@ def classify(appdir,pkg,nmax=0):
                     cat[k].update(v)
                 for i in v:
                     ki = '%s/%s' % (k, i)
-                    if not ki in col.keys():
+                    if ki not in col:
                         col[ki] = set()
                     col[ki].update([appname])
 

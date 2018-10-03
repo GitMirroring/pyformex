@@ -210,7 +210,7 @@ def draw_object(mode,npoints=-1,zvalue=the_zvalue):
     name = res['name']
     color = res['color']
     if name == autoname[mode].peek():
-        autoname[mode].next()
+        next(autoname[mode])
     export({name:obj})
     pf.canvas.removeHighlight()
     draw(points, color='black', nolight=True)
@@ -272,7 +272,7 @@ def splitPolyLine(c):
 
 def split_curve():
     k = pickActors(filter='single', oneshot=True)
-    if -1 not in k.keys():
+    if -1 not in k:
         return
     nr = k[-1][0]
     print("Selecting actor %s" % nr)

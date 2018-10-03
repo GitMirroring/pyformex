@@ -1149,11 +1149,7 @@ class PolyLine(Curve):
         Q = Coords() # new point from previous cutting (None at start)
 
         for j in w:
-            #print("%s -- %s" % (i,j))
-            if self.closed:
-                pts = self.coords.take(range(j,j+2),axis=0,mode='wrap')
-            else:
-                pts = self.coords[j:j+2]
+            pts = self.coords.take(range(j,j+2),axis=0,mode='wrap')
             #print("Points: %s" % pts)
             P = gt.intersectionPointsSWP(pts, p, n, mode='pair')[0]
             #print("%s -- %s cuts at %s" % (j,j+1,P))

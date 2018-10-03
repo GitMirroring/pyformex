@@ -37,7 +37,7 @@ _techniques = ['dialog', 'elements']
 
 from pyformex.gui.draw import *
 
-from pyformex.elements import elementType,elementTypes
+from pyformex.elements import elementType,elementNames
 from pyformex.mesh import Mesh
 from pyformex import utils
 from pyformex import olist
@@ -104,7 +104,7 @@ def showElement(eltype, options):
 def run():
     ElemList = []
     for ndim in [0, 1, 2, 3]:
-        ElemList += elementTypes(ndim)
+        ElemList += elementNames(ndim)
 
     res = {
         'Deformed': True,

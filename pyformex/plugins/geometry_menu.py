@@ -186,16 +186,16 @@ def readGeometry(filename,filetype=None):
 
         elif filetype in utils.fileTypes('surface'):
             surf = TriSurface.read(filename)
-            name = autoName(TriSurface).next()
+            name = next(autoName(TriSurface))
             res = {name:surf}
 
         elif filetype == 'inp':
             parts = fileread.readInpFile(filename)
             res = {}
-            color_by_part = len(parts.keys()) > 1
+            color_by_part = len(parts) > 1
             j = 0
-            for name, part in parts.items():
-                for i, mesh in enumerate(part.meshes()):
+            for name in parts:
+                for i, mesh in enumerate(part[name].meshes()):
                     p = j if color_by_part else i
                     print("Color %s" % p)
                     res["%s-%s" % (name, i)] = mesh.setProp(p)
@@ -234,7 +234,7 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
         export(res)
         print("Items read: %s" % ', '.join([ "'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
-            selection.set(res.keys())
+            selection.set(list(res.keys()))
             pf.GUI.selection['surface'].set([n for n in selection.names if isinstance(named(n), TriSurface)])
 
             if draw:
@@ -469,10 +469,10 @@ def toMesh(suffix=''):
 
     print("CONVERTING %s" % names)
     meshes =  dict([ (n, o.toMesh()) for n, o in zip(names, objects) if hasattr(o, 'toMesh')])
-    print("Converted %s" % meshes.keys())
+    print("Converted %s" % list(meshes.keys()))
     export(meshes)
 
-    selection.set(meshes.keys())
+    selection.set(list(meshes.keys()))
 
 
 def toSurface(suffix=''):
@@ -502,10 +502,10 @@ def toSurface(suffix=''):
 
     print("CONVERTING %s" % names)
     surfaces =  dict([ (n, TriSurface(o)) for n, o in zip(names, objects)])
-    print("Converted %s" % surfaces.keys())
+    print("Converted %s" % list(surfaces.keys()))
     export(surfaces)
 
-    selection.set(surfaces.keys())
+    selection.set(list(surfaces.keys()))
 
 
 #############################################
@@ -601,7 +601,7 @@ def createGrid():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = autoName(res['object type']).next()
+            name = next(autoName(res['object type']))
         F = Formex(res['base']).replic2(
             n1=res['nx'], n2=res['ny'],
             t1=res['stepx'], t2=res['stepy'],
@@ -635,7 +635,7 @@ def createRectangle():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = autoName(res['object type']).next()
+            name = next(autoName(res['object type']))
         F = simple.rectangle(
             nx=res['nx'], ny=res['ny'],
             b=res['width'], h=res['height'],
@@ -670,7 +670,7 @@ def createCylinder():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = autoName(res['object type']).next()
+            name = next(autoName(res['object type']))
 
         F = simple.cylinder(
             L=res['height'],
@@ -721,7 +721,7 @@ def createCone():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = autoName(res['object type']).next()
+            name = next(autoName(res['object type']))
 
         F = simple.sector(r=res['radius'], t=res['angle'], nr=res['div_along_radius'],
                           nt=res['div_along_circ'], h=res['height'], diag=res['diagonals'])
@@ -758,7 +758,7 @@ def createSphere():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = autoName(res['object type']).next()
+            name = next(autoName(res['object type']))
         if res['method'] in [ 'icosa', 'octa' ]:
             F = simple.sphere(res['ndiv'],base=res['method'])
             print("Surface has %s vertices and %s faces" % (F.ncoords(), F.nelems()))
@@ -1020,7 +1020,7 @@ def convertMesh():
         return
     if len(eltypes) == 1:
         fromtype = elementType(eltypes.pop())
-        choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions.keys()]
+        choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions]
         if len(choices) == 0:
             warning("Sorry, can not convert a %s mesh"%fromtype)
             return

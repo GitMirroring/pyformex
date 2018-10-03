@@ -51,9 +51,10 @@ RE_digits = re.compile(r'(\d+)')
 
 ######### WARNINGS ##############
 
-_warn_category = { 'U': UserWarning, 'D':DeprecationWarning }
+_warn_category = { 'W': Warning, 'U': UserWarning, 'D':DeprecationWarning }
 
 def saveWarningFilter(message,module='',category=UserWarning):
+    pf.debug("Save {} '{}' '{}'".format(category.__name__,message,module), pf.DEBUG.WARNING)
     cat = inverseDict(_warn_category).get(category, 'U')
     oldfilters = pf.prefcfg['warnings/filters']
     newfilters = oldfilters + [(str(message), '', cat)]
@@ -61,10 +62,15 @@ def saveWarningFilter(message,module='',category=UserWarning):
     pf.debug("Future warning filters: %s" % pf.prefcfg['warnings/filters'], pf.DEBUG.WARNING)
 
 
-def filterWarning(message,module='',cat='U',action='ignore'):
+def filterWarning(message,module='',category='U',action='ignore'):
+    """Add a warning message to the warnings filter.
+
+    category can be a Warning subclass or a key in the _warn_category dict
+    """
     import warnings
-    pf.debug("Filter Warning '%s' from module '%s' cat '%s'" % (message, module, cat), pf.DEBUG.WARNING)
-    category = _warn_category.get(cat, Warning)
+    if not isinstance(category,Warning):
+        category = _warn_category.get(category, Warning)
+    pf.debug("Warning filter: {} {} '{}' from module '{}'".format(action,category.__name__,message, module), pf.DEBUG.WARNING)
     warnings.filterwarnings(action, message, category, module)
 
 
@@ -102,7 +108,7 @@ def warning(message,level=UserWarning,stacklevel=3):
             # For some reason these messages are not auto-appended to
             # the filters for the currently running program
             # Therefore we do it here explicitely
-            filterWarning(str(message))
+            filterWarning(str(message),category=level)
             return func(*_args,**_kargs)
         if level==UserWarning:
             functools.update_wrapper(wrapper,func)
@@ -1822,7 +1828,7 @@ class NameSequence(object):
     >>> N = NameSequence('abc-8x.png')
     >>> [ next(N) for i in range(3) ]
     ['abc-8x.png', 'abc-9x.png', 'abc-10x.png']
-    >>> NameSequence('abc','.png').next()
+    >>> next(NameSequence('abc','.png'))
     'abc-000.png'
     >>> N = NameSequence('/home/user/abc23','5.png')
     >>> [ next(N) for i in range(2) ]

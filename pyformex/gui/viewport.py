@@ -280,7 +280,7 @@ class CursorShapeHandler(object):
 
     def setCursorShape(self, shape):
         """Set the cursor shape to shape"""
-        if shape not in QtCanvas.cursor_shape.keys():
+        if shape not in QtCanvas.cursor_shape:
             shape = 'default'
         self.setCursor(QtCanvas.cursor_shape[shape])
 
@@ -595,12 +595,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def getPickModes(self):
-        return self.pick_func.keys()
+        return [mode for mode in self.pick_func]
 
 
     def setCursorShape(self, shape):
         """Set the cursor shape to shape"""
-        if shape not in QtCanvas.cursor_shape.keys():
+        if shape not in QtCanvas.cursor_shape:
             shape = 'default'
         #self.setCursor(QtGui.QCursor(QtCanvas.cursor_shape[shape]))
         self.setCursor(QtCanvas.cursor_shape[shape])
@@ -861,7 +861,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     elif self.selection_filter == 'connected':
                         if self.selection_front is None or \
                                self.mod == _PICK_SET or \
-                               len(self.selection.keys()) == 0:
+                               len(self.selection) == 0:
                             self.selection_front = self.closest_pick
                             closest_actor, closest_elem = [int(i) for i in self.selection_front[0]]
                         elif self.mod == _PICK_ADD:

@@ -809,7 +809,7 @@ def inputDrawOptions():
         _draw_options.update(named(_draw_options_name))
     except:
         pass
-    res = askItems(_draw_options.items())
+    res = askItems(list(_draw_options.items()))
     if res:
         _draw_options.update(res)
         export({_draw_options_name:res})
@@ -825,7 +825,7 @@ def inputSlicingParameters():
         _slice_data.update(named(_slice_data_name))
     except:
         pass
-    res = askItems(_slice_data.items())
+    res = askItems(list(_slice_data.items()))
     if res:
         _slice_data.update(res)
         export({_slice_data_name:res})

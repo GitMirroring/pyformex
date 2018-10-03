@@ -418,7 +418,7 @@ if utils.checkModule('gdcm') or pf.sphinx:
             """
             fmt = image.GetPixelFormat()
 
-            if fmt.GetScalarType() not in get_gdcm_to_numpy_typemap().keys():
+            if fmt.GetScalarType() not in get_gdcm_to_numpy_typemap():
                 raise ValueError("Unsupported Pixel Format\n%s"%fmt)
 
             shape = (image.GetDimension(0), image.GetDimension(1))

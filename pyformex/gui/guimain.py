@@ -410,7 +410,7 @@ class Gui(QtGui.QMainWindow):
         self.saved_views_name = utils.NameSequence('View')
 
         if self.viewsMenu:
-            name = self.saved_views_name.next()
+            name = next(self.saved_views_name)
             self.menu.item('camera').addAction('Save View', self.saveView)
 
 
@@ -515,7 +515,7 @@ class Gui(QtGui.QMainWindow):
         do not have the name yet.
         """
         if name is None:
-            name = self.saved_views_name.next()
+            name = next(self.saved_views_name)
         self.saved_views[name] = (pf.canvas.camera.modelview, None)
         if name not in self.viewbtns.names():
             iconpath = utils.findIcon('userview')
@@ -1071,7 +1071,7 @@ def exitDialog():
         return True
 
     print("Project variable changes: %s" % pf.PF.hits)
-    print("pyFormex globals: %s" % pf.PF.keys())
+    print("pyFormex globals: %s" % list(pf.PF.keys()))
 
     save_opts = ['To current project file', 'Under another name', 'Do not save']
     res = draw.askItems(
@@ -1147,7 +1147,7 @@ def pidofxwin(windowid):
     # We need a new shell here, otherwise we get a 127 exit.
     #
     P = utils.system("xprop -id '%s' _NET_WM_PID" % windowid,shell=True)
-    m = re.match("_NET_WM_PID\(.*\)\s*=\s*(?P<pid>\d+)", P.out)
+    m = re.match(r"_NET_WM_PID\(.*\)\s*=\s*(?P<pid>\d+)", P.out)
     if m:
         pid = m.group('pid')
         return int(pid)
@@ -1250,7 +1250,7 @@ class Application(QtGui.QApplication):
 
 
     def getStyles(self):
-        return [str(k) for k in QtGui.QStyleFactory().keys()]
+        return [str(k) for k in QtGui.QStyleFactory()]
 
 
 def startGUI(args):
@@ -1421,8 +1421,8 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         print(full_message)
         res, check = draw.showMessage(full_message, level='warning', check="Do not show this warning anymore in future sessions")
         if check[0]:
-            utils.filterWarning(str(message))
-            utils.saveWarningFilter(str(message))
+            utils.filterWarning(str(message),category=category)
+            utils.saveWarningFilter(str(message),category=category)
 
     if pf.cfg['warnings/popup']:
         warnings.showwarning = show_warning
