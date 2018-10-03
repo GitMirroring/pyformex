@@ -89,7 +89,7 @@ known_externals = {
     'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
     'python': ('python --version', r'Python (\\S+)'),
     'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
-    'tetgen': ("sh -c 'tetgen -h |fgrep Version'", r'Version (\S+)'),
+    'tetgen': ("bash -c 'type -p tetgen'", r'(\S+)'),
     'units': ('units --version', r'GNU Units version (\S+)'),
     'vmtk': ('vmtk --help', r'Usage(:)\s+vmtk.*'),
     }
