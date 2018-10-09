@@ -519,7 +519,7 @@ def checkSelfIntersectionsWithTetgen(self,verbose=False):
     writeSurface(tmp, self.coords, self.elems)
     if verbose:
         cmd += '-V '
-    cmd=cmd+ tmp
+    cmd = cmd + tmp
     print("Checking with command\n %s" % cmd)
     P = utils.command(cmd)
     if P.sta:

@@ -209,7 +209,7 @@ class Collection(object):
             s = 'Empty Collection'
         else:
             s = ''
-            for k in self:
+            for k in self.keys():
                 s += "%s %s; " % (k, self.d[k])
             s = s.rstrip()
         return s
