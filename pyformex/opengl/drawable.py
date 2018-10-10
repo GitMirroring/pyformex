@@ -981,7 +981,7 @@ class Actor(BaseActor):
                                    linewidth=10,
                                    lighting=False,
                                    color=np.array(colors.yellow),
-opak=True)
+                                   opak=True)
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 

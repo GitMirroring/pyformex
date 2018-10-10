@@ -191,6 +191,8 @@ def pick_points(**kargs):
     set_selection('point',  **kargs)
 def pick_edges():
     set_selection('edge')
+def pick_props():
+    set_selection('prop')
 
 # GDS: the query_actors should be more interactive, like query_distances
 def query_actors():
@@ -1017,7 +1019,7 @@ def query_angles2D(color=0):
             break
         D+=res[0]
         color+=1
-    
+
 
 ###############################################################
 
@@ -1160,6 +1162,7 @@ def create_menu():
             ("&Elements", pick_elements),
             ("&Points", pick_points),
             ("&Edges", pick_edges),
+            ("&Props", pick_props),
             ]),
         ('&With picked', [
             ('&Create Report', report_selection),

@@ -30,6 +30,7 @@ to import it.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
 import pyformex as pf
 
@@ -921,7 +922,6 @@ def removeHighlight():
     pf.canvas.update()
 
 
-
 def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=None):
     """Enter interactive picking mode and return selection.
 
@@ -933,8 +933,12 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
     Parameters:
 
     - `mode`: defines what to pick : one of 'actor', 'element', 'face',
-      'edge', 'point' or 'number'.
-      'face' and 'edge' are only available for Mesh type geometry.
+      'edge', 'point' or 'prop'.
+      'actor' picks complete actors. 'element' picks elements from one or
+      more actor(s). 'face' and 'edge' pick faces, resp. edges of elements
+      (only available for Mesh objects). 'point' picks points of Formices
+      or nodes of Meshes. 'prop' is like 'element', but returns the property
+      numbers of the picked elements instead of the element numbers.
     - `filter`: one of the `selection_filters`. The default picking filter is
       activated on entering the pick mode. All available filters are
       presented in a combobox.
@@ -960,6 +964,9 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
     False means canceled (ESC key, or Cancel button). In the latter case,
     the returned Collection is always empty
     """
+    if mode == 'prop':
+        return pickProps(filter,oneshot,func,pickable,prompt)
+
     subsel_values = { 'any': 'any vertex', 'all': 'all vertices' }
 
     def _set_selection_filter(s):
@@ -1043,7 +1050,30 @@ def pickEdges(filter=None,oneshot=False,func=None):
     return pick('edge', filter, oneshot, func)
 
 
+# This could probably be moved into the canvas picking functions
+def pickProps(filter=None,oneshot=False,func=None,pickable=None,prompt=None):
+    """Pick property numbers
+
+    This is like pick('element'), but returns the (unique) property numbers
+    of the picked elements of the actors instead.
+    """
+    C = pick('element', filter, oneshot, func)
+    for a in C.keys():
+        actor = pf.canvas.actors[a]
+        object = actor.object
+        elems = C[a]
+        if hasattr(object,'prop') and object.prop is not None:
+            # Replace elem ids with unique props
+            C[a] = np.unique(object.prop[elems])
+        else:
+            # Actor with no props: delete it
+            del C.d[a]
+    C.setType('prop')
+    return C
+
+
 def pickNumbers(marks=None):
+    """Pick drawn numbers"""
     if marks:
         pf.canvas.numbers = marks
     return pf.canvas.pickNumbers()

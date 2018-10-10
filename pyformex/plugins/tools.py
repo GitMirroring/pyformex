@@ -91,6 +91,8 @@ def report(K):
             return reportPoints(K)
         elif K.obj_type == 'edge':
             return reportEdges(K)
+        elif K.obj_type == 'prop':
+            return reportProps(K)
         elif K.obj_type == 'partition':
             return reportPartitions(K)
     return ''
@@ -120,6 +122,19 @@ def reportElements(K):
             e = A.elems
         for p in v:
             s += "  Element %s: %s\n" % (p, e[p])
+    return s
+
+
+def reportProps(K):
+    s = "Property report\n"
+    for k in K.keys():
+        v = K[k]
+        A = pf.canvas.actors[k]
+        t = A.getType()
+        s += "Actor %s (type %s); Props %s\n" % (k, t, v)
+        for p in v:
+            w = where(A.object.prop == p)[0]
+            s += "  Elements with prop %s: %s\n" % (p, w)
     return s
 
 
