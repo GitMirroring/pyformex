@@ -371,7 +371,6 @@ Line3 = createElementType(
     drawgl2faces = [('line2', [ (0, 1), (1, 2) ])],
     )
 
-
 Line4 = createElementType(
     'line4', "A 4-node cubic line segment",
     ndim = 1,

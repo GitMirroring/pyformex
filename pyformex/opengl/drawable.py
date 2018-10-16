@@ -570,7 +570,6 @@ class Actor(BaseActor):
     # default names for the actors
     defaultname = utils.NameSequence('object_0')
 
-
     def __init__(self,obj,**kargs):
 
         BaseActor.__init__(self)
@@ -691,6 +690,12 @@ class Actor(BaseActor):
                 raise ValueError("Object has neither _coords nor _fcoords")
             self._fcoords = self._coords[self._elems]
         return self._fcoords
+
+
+    @property
+    def ndim(self):
+        """Return the dimensionality of the object."""
+        return self.eltype.ndim if self.eltype else min(self.object.nplex(),2)
 
 
     @property
@@ -847,7 +852,7 @@ class Actor(BaseActor):
 
         If both esel and esel are None, returns None
         """
-        if (nsel is None or nsel.size==0) and (esel is None or esel.size==0):
+        if (nsel is None or len(nsel)==0) and (esel is None or len(esel)==0):
             return None
         else:
             # The elems index defining the original elements
@@ -973,7 +978,14 @@ class Actor(BaseActor):
         """Add a highlight for the selected elements. Default is all."""
         self.removeHighlight()
         #print("ESEL",sel)
-        elems = self.subElems(nsel=self.faces,esel=sel)
+        # Can we move this into eltype after creating polygon element?
+        if self.ndim >= 2:
+            elems = self.subElems(nsel=self.faces,esel=sel)
+        elif self.ndim == 1:
+            elems = self.subElems(nsel=self.edges,esel=sel)
+        elif self.ndim == 0:
+            # a point mesh
+            elems = self.subElems(nsel=[[0]],esel=sel)
         #print("ELEMS",elems)
         self._highlight = Drawable(self,
                                    subelems=elems,
