@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
-    <link rel="next" title="30. gui.image — Saving OpenGL renderings to image files." href="gui.image.html" />
-    <link rel="prev" title="28. gui.colorscale — Color mapping of a range of values." href="gui.colorscale.html" />
+    <link rel="next" title="5. gui.image — Saving OpenGL renderings to image files." href="gui.image.html" />
+    <link rel="prev" title="3. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -77,48 +64,44 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.image.html" title="30. gui.image — Saving OpenGL renderings to image files."
+          <a href="gui.image.html" title="5. gui.image — Saving OpenGL renderings to image files."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.colorscale.html" title="28. gui.colorscale — Color mapping of a range of values."
+          <a href="gui.colorscale.html" title="3. gui.colorscale — Mapping numerical values into colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">29. <code class="docutils literal"><span class="pre">gui.viewport</span></code> &#8212; Interactive OpenGL Canvas embedded in a Qt4 widget.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-viewport">29.1. Classes defined in module gui.viewport</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-viewport">29.2. Functions defined in module gui.viewport</a></li>
+<li><a class="reference internal" href="#">4. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt4 widget.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-viewport">4.1. Classes defined in module gui.viewport</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-viewport">4.2. Functions defined in module gui.viewport</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.colorscale.html"
-                        title="previous chapter">28. <code class="docutils literal"><span class="pre">gui.colorscale</span></code> &#8212; Color mapping of a range of values.</a></p>
+                        title="previous chapter">3. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.image.html"
-                        title="next chapter">30. <code class="docutils literal"><span class="pre">gui.image</span></code> &#8212; Saving OpenGL renderings to image files.</a></p>
-  
+                        title="next chapter">5. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,13 +111,13 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.viewport">
-<span id="gui-viewport-interactive-opengl-canvas-embedded-in-a-qt4-widget"></span><span id="sec-ref-gui-viewport"></span><h1>29. <a class="reference internal" href="#module-gui.viewport" title="gui.viewport: Interactive OpenGL Canvas embedded in a Qt4 widget."><code class="xref py py-mod docutils literal"><span class="pre">gui.viewport</span></code></a> &#8212; Interactive OpenGL Canvas embedded in a Qt4 widget.<a class="headerlink" href="#module-gui.viewport" title="Permalink to this headline">¶</a></h1>
+<span id="gui-viewport-interactive-opengl-canvas-embedded-in-a-qt4-widget"></span><span id="sec-ref-gui-viewport"></span><h1>4. <a class="reference internal" href="#module-gui.viewport" title="gui.viewport: Interactive OpenGL Canvas embedded in a Qt4 widget."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.viewport</span></code></a> — Interactive OpenGL Canvas embedded in a Qt4 widget.<a class="headerlink" href="#module-gui.viewport" title="Permalink to this headline">¶</a></h1>
 <p>This module implements user interaction with the OpenGL canvas defined in
-module <code class="xref py py-mod docutils literal"><span class="pre">canvas</span></code>.
+module <code class="xref py py-mod docutils literal notranslate"><span class="pre">canvas</span></code>.
 <cite>QtCanvas</cite> is a single interactive OpenGL canvas, while <cite>MultiCanvas</cite>
 implements a dynamic array of multiple canvases.</p>
 <div class="section" id="classes-defined-in-module-gui-viewport">
-<h2>29.1. Classes defined in module gui.viewport<a class="headerlink" href="#classes-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
+<h2>4.1. Classes defined in module gui.viewport<a class="headerlink" href="#classes-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.viewport.CursorShapeHandler">
 <em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">CursorShapeHandler</code><span class="sig-paren">(</span><em>widget</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.viewport.CursorShapeHandler" title="Permalink to this definition">¶</a></dt>
@@ -170,7 +153,7 @@ implements a dynamic array of multiple canvases.</p>
 <em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">QtCanvas</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.viewport.QtCanvas" title="Permalink to this definition">¶</a></dt>
 <dd><p>A canvas for OpenGL rendering.</p>
 <p>This class provides interactive functionality for the OpenGL canvas
-provided by the <code class="xref py py-class docutils literal"><span class="pre">canvas.Canvas</span></code> class.</p>
+provided by the <code class="xref py py-class docutils literal notranslate"><span class="pre">canvas.Canvas</span></code> class.</p>
 <p>Interactivity is highly dependent on Qt4. Putting the interactive
 functions in a separate class makes it esier to use the Canvas class
 in non-interactive situations or combining it with other GUI toolsets.</p>
@@ -264,7 +247,7 @@ Default is to use as many as available.</li>
 <p>Returns the outline as a Formex of plexitude 2.</p>
 <p>Note:</p>
 <ul class="simple">
-<li>&#8216;luminance&#8217; is currently the only profile implemented.</li>
+<li>‘luminance’ is currently the only profile implemented.</li>
 <li><cite>bgcolor</cite> is currently experimental.</li>
 </ul>
 </dd></dl>
@@ -335,7 +318,7 @@ this can be used to change the filter method.</p>
 <dd><p>Interactively pick objects from the viewport.</p>
 <ul>
 <li><p class="first"><cite>mode</cite>: defines what to pick : one of
-<code class="docutils literal"><span class="pre">['actor','element','point','number','edge']</span></code></p>
+<code class="docutils literal notranslate"><span class="pre">['actor','element','point','number','edge']</span></code></p>
 </li>
 <li><p class="first"><cite>oneshot</cite>: if True, the function returns as soon as the user ends
 a picking operation. The default is to let the user
@@ -348,18 +331,18 @@ objects is passed as an argument. This can e.g. be used to highlight
 the selected objects during picking.</p>
 </li>
 <li><p class="first"><cite>filter</cite>: defines what elements to retain from the selection: one of
-<code class="docutils literal"><span class="pre">[None,'single','closest,'connected']</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">[None,'single','closest,'connected']</span></code>.</p>
 <ul>
 <li><p class="first">None (default) will return the complete selection.</p>
 </li>
-<li><p class="first">&#8216;closest&#8217; will only keep the element closest to the user.</p>
+<li><p class="first">‘closest’ will only keep the element closest to the user.</p>
 </li>
-<li><p class="first">&#8216;connected&#8217; will only keep elements connected to</p>
+<li><p class="first">‘connected’ will only keep elements connected to</p>
 <ul class="simple">
 <li>the closest element (set picked)</li>
 <li>what is already in the selection (add picked).</li>
 </ul>
-<p>Currently this only works when picking mode is &#8216;element&#8217; and
+<p>Currently this only works when picking mode is ‘element’ and
 for Actors having a partitionByConnection method.</p>
 </li>
 </ul>
@@ -406,7 +389,7 @@ preview the result before a point is created.</li>
 </ul>
 <p>The drawing operation is finished when the number of requested points
 has been reached, or when the user clicks the right mouse button or
-hits &#8216;ENTER&#8217;.
+hits ‘ENTER’.
 The return value is a (n,3) shaped Coords array.
 To know in which way the drawing was finished check
 pf.canvas.draw_accepted: True means mouse right click / ENTER,
@@ -692,7 +675,7 @@ Else, the objects are drawn in the order submitted.</p>
 <dd><p>Check if the canvas has a Grid displayed.</p>
 <p>Return True if the Grid is currently displayed.
 The Grid is a 2D grid fixed to the canvas.
-See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setGrid" title="gui.viewport.QtCanvas.setGrid"><code class="xref py py-meth docutils literal"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.removeGrid" title="gui.viewport.QtCanvas.removeGrid"><code class="xref py py-meth docutils literal"><span class="pre">removeGrid()</span></code></a></p>
+See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setGrid" title="gui.viewport.QtCanvas.setGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.removeGrid" title="gui.viewport.QtCanvas.removeGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeGrid()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -702,7 +685,7 @@ See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setGrid" ti
 <p>Return True if the Triade is currently displayed.
 The Triade is a reserved Actor displaying the orientation of
 the global axes.
-See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setTriade" title="gui.viewport.QtCanvas.setTriade"><code class="xref py py-meth docutils literal"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.removeTriade" title="gui.viewport.QtCanvas.removeTriade"><code class="xref py py-meth docutils literal"><span class="pre">removeTriade()</span></code></a></p>
+See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setTriade" title="gui.viewport.QtCanvas.setTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.removeTriade" title="gui.viewport.QtCanvas.removeTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeTriade()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -754,8 +737,8 @@ the Collection K.</p>
 <dt id="gui.viewport.QtCanvas.pick_parts">
 <code class="descname">pick_parts</code><span class="sig-paren">(</span><em>obj_type</em>, <em>store_closest=False</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.viewport.QtCanvas.pick_parts" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the list of actor parts inside the pick_window.</p>
-<p>obj_type can be &#8216;element&#8217;, &#8216;face&#8217;, &#8216;edge&#8217; or &#8216;point&#8217;.
-&#8216;face&#8217; and &#8216;edge&#8217; are only available for Mesh type geometry.</p>
+<p>obj_type can be ‘element’, ‘face’, ‘edge’ or ‘point’.
+‘face’ and ‘edge’ are only available for Mesh type geometry.</p>
 <p>The picked object numbers are stored in self.picked.
 If store_closest==True, the closest picked object is stored in as a
 tuple ( [actor,object] ,distance) in self.picked_closest</p>
@@ -782,7 +765,7 @@ By default, the full actor list is used.</p>
 <dd><p>Remove the Grid from the canvas.</p>
 <p>Remove the Grid from the current viewport.
 The Grid is a 2D grid fixed to the canvas.
-See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setGrid" title="gui.viewport.QtCanvas.setGrid"><code class="xref py py-meth docutils literal"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasGrid" title="gui.viewport.QtCanvas.hasGrid"><code class="xref py py-meth docutils literal"><span class="pre">hasGrid()</span></code></a></p>
+See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setGrid" title="gui.viewport.QtCanvas.setGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasGrid" title="gui.viewport.QtCanvas.hasGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasGrid()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -799,7 +782,7 @@ See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setGrid" ti
 <p>Remove the Triade from the current viewport.
 The Triade is a reserved Actor displaying the orientation of
 the global axes. It has special methods to draw/undraw it.
-See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setTriade" title="gui.viewport.QtCanvas.setTriade"><code class="xref py py-meth docutils literal"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasTriade" title="gui.viewport.QtCanvas.hasTriade"><code class="xref py py-meth docutils literal"><span class="pre">hasTriade()</span></code></a></p>
+See also: <a class="reference internal" href="#gui.viewport.QtCanvas.setTriade" title="gui.viewport.QtCanvas.setTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasTriade" title="gui.viewport.QtCanvas.hasTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasTriade()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -909,7 +892,7 @@ changing the camera distance.</p>
 <dd><p>Set the canvas Grid for this canvas.</p>
 <p>Display the Grid on the current viewport.
 The Grid is a 2D grid fixed to the canvas.
-See also: <a class="reference internal" href="#gui.viewport.QtCanvas.removeGrid" title="gui.viewport.QtCanvas.removeGrid"><code class="xref py py-meth docutils literal"><span class="pre">removeGrid()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasGrid" title="gui.viewport.QtCanvas.hasGrid"><code class="xref py py-meth docutils literal"><span class="pre">hasGrid()</span></code></a></p>
+See also: <a class="reference internal" href="#gui.viewport.QtCanvas.removeGrid" title="gui.viewport.QtCanvas.removeGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeGrid()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasGrid" title="gui.viewport.QtCanvas.hasGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasGrid()</span></code></a></p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>grid</cite>: None or Actor: The Actor to be displayed as grid. This will
@@ -982,12 +965,12 @@ with the old and new toggle state as a parameter.</p>
 <p>Display the Triade on the current viewport.
 The Triade is a reserved Actor displaying the orientation of
 the global axes. It has special methods to show/hide it.
-See also: <a class="reference internal" href="#gui.viewport.QtCanvas.removeTriade" title="gui.viewport.QtCanvas.removeTriade"><code class="xref py py-meth docutils literal"><span class="pre">removeTriade()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasTriade" title="gui.viewport.QtCanvas.hasTriade"><code class="xref py py-meth docutils literal"><span class="pre">hasTriade()</span></code></a></p>
+See also: <a class="reference internal" href="#gui.viewport.QtCanvas.removeTriade" title="gui.viewport.QtCanvas.removeTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeTriade()</span></code></a>, <a class="reference internal" href="#gui.viewport.QtCanvas.hasTriade" title="gui.viewport.QtCanvas.hasTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasTriade()</span></code></a></p>
 <p>Parameters:</p>
 <ul>
 <li><p class="first"><cite>pos</cite>: string of two characters. The characters define the horizontal
-(one of &#8216;l&#8217;, &#8216;c&#8217;, or &#8216;r&#8217;) and vertical (one of &#8216;t&#8217;, &#8216;c&#8217;, &#8216;b&#8217;) position
-on the camera&#8217;s viewport. Default is left-bottom.</p>
+(one of ‘l’, ‘c’, or ‘r’) and vertical (one of ‘t’, ‘c’, ‘b’) position
+on the camera’s viewport. Default is left-bottom.</p>
 </li>
 <li><p class="first"><cite>siz</cite>: float: intended size (in pixels) of the triade.</p>
 </li>
@@ -996,7 +979,7 @@ representing the global axes.</p>
 <p>If None, use the previously set triade, or set a default if no
 previous.</p>
 <p>If Geometry, use this to represent the axes. To be useful and properly
-displayed, the Geometry&#8217;s bbox should be around [(-1,-1,-1),(1,1,1)].
+displayed, the Geometry’s bbox should be around [(-1,-1,-1),(1,1,1)].
 Drawing attributes may be set on the Geometry to influence
 the appearence. This allows to fully customize the Triade.</p>
 </li>
@@ -1033,7 +1016,7 @@ value inverses the state.</p>
 <code class="descname">zoom</code><span class="sig-paren">(</span><em>f</em>, <em>dolly=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.viewport.QtCanvas.zoom" title="Permalink to this definition">¶</a></dt>
 <dd><p>Dolly zooming.</p>
 <p>Zooms in with a factor <cite>f</cite> by moving the camera closer
-to the scene. This does noet change the camera&#8217;s FOV setting.
+to the scene. This does noet change the camera’s FOV setting.
 It will change the perspective view though.</p>
 </dd></dl>
 
@@ -1081,7 +1064,7 @@ QtCanvas widgets.</p>
 ncols: number of columns
 nrows: number of rows
 pos: list holding the position and span of each viewport
-[[row,col,rowspan,colspan],...]
+[[row,col,rowspan,colspan],…]
 rstretch: list holding the stretch factor for each row
 cstretch: list holding the stretch factor for each column
 (rows/columns with a higher stretch factor take more of the
@@ -1202,7 +1185,7 @@ display lists and textures.</p>
 ncols: number of columns
 nrows: number of rows
 pos: list holding the position and span of each viewport
-[[row,col,rowspan,colspan],...]
+[[row,col,rowspan,colspan],…]
 rstretch: list holding the stretch factor for each row
 cstretch: list holding the stretch factor for each column
 (rows/columns with a higher stretch factor take more of the
@@ -1227,7 +1210,7 @@ the pos argument can be used to specify the layout of the viewports.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-gui-viewport">
-<h2>29.2. Functions defined in module gui.viewport<a class="headerlink" href="#functions-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
+<h2>4.2. Functions defined in module gui.viewport<a class="headerlink" href="#functions-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.viewport.dotpr">
 <code class="descclassname">gui.viewport.</code><code class="descname">dotpr</code><span class="sig-paren">(</span><em>v</em>, <em>w</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.viewport.dotpr" title="Permalink to this definition">¶</a></dt>
@@ -1252,7 +1235,7 @@ the pos argument can be used to specify the layout of the viewports.</p>
 <dd><p>Set the correct OpenGL format.</p>
 <p>On a correctly installed system, the default should do well.
 The default OpenGL format can be changed by command line options:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">--</span><span class="n">dri</span>   <span class="p">:</span> <span class="n">use</span> <span class="n">the</span> <span class="n">Direct</span> <span class="n">Rendering</span> <span class="n">Infrastructure</span><span class="p">,</span> <span class="k">if</span> <span class="n">available</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span><span class="n">dri</span>   <span class="p">:</span> <span class="n">use</span> <span class="n">the</span> <span class="n">Direct</span> <span class="n">Rendering</span> <span class="n">Infrastructure</span><span class="p">,</span> <span class="k">if</span> <span class="n">available</span>
 <span class="o">--</span><span class="n">nodri</span> <span class="p">:</span> <span class="n">do</span> <span class="ow">not</span> <span class="n">use</span> <span class="n">the</span> <span class="n">DRI</span>
 <span class="o">--</span><span class="n">opengl</span> <span class="p">:</span> <span class="nb">set</span> <span class="n">the</span> <span class="n">opengl</span> <span class="n">version</span>
 </pre></div>
@@ -1322,12 +1305,12 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.image.html" title="30. gui.image — Saving OpenGL renderings to image files."
+          <a href="gui.image.html" title="5. gui.image — Saving OpenGL renderings to image files."
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.colorscale.html" title="28. gui.colorscale — Color mapping of a range of values."
+          <a href="gui.colorscale.html" title="3. gui.colorscale — Mapping numerical values into colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1335,9 +1318,9 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

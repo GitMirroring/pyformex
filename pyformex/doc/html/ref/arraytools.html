@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. arraytools — A collection of numerical array utilities. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>3. arraytools — A collection of numerical array utilities. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="4. script — Basic pyFormex script functions" href="script.html" />
     <link rel="prev" title="2. formex — Formex algebra in Python" href="formex.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -82,43 +69,39 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">3. <code class="docutils literal"><span class="pre">arraytools</span></code> &#8212; A collection of numerical array utilities.</a><ul>
+<li><a class="reference internal" href="#">3. <code class="docutils literal notranslate"><span class="pre">arraytools</span></code> — A collection of numerical array utilities.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-arraytools">3.1. Classes defined in module arraytools</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-arraytools">3.2. Functions defined in module arraytools</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="formex.html"
-                        title="previous chapter">2. <code class="docutils literal"><span class="pre">formex</span></code> &#8212; Formex algebra in Python</a></p>
+                        title="previous chapter">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="script.html"
-                        title="next chapter">4. <code class="docutils literal"><span class="pre">script</span></code> &#8212; Basic pyFormex script functions</a></p>
-  
+                        title="next chapter">4. <code class="docutils literal notranslate"><span class="pre">script</span></code> — Basic pyFormex script functions</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,8 +111,8 @@
           <div class="body" role="main">
             
   <div class="section" id="module-arraytools">
-<span id="arraytools-a-collection-of-numerical-array-utilities"></span><span id="sec-ref-arraytools"></span><h1>3. <a class="reference internal" href="#module-arraytools" title="arraytools: A collection of numerical array utilities."><code class="xref py py-mod docutils literal"><span class="pre">arraytools</span></code></a> &#8212; A collection of numerical array utilities.<a class="headerlink" href="#module-arraytools" title="Permalink to this headline">¶</a></h1>
-<p>These are general utility functions that depend only on the <code class="xref py py-mod docutils literal"><span class="pre">numpy</span></code>
+<span id="arraytools-a-collection-of-numerical-array-utilities"></span><span id="sec-ref-arraytools"></span><h1>3. <a class="reference internal" href="#module-arraytools" title="arraytools: A collection of numerical array utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a> — A collection of numerical array utilities.<a class="headerlink" href="#module-arraytools" title="Permalink to this headline">¶</a></h1>
+<p>These are general utility functions that depend only on the <code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code>
 array model.</p>
 <div class="section" id="classes-defined-in-module-arraytools">
 <h2>3.1. Classes defined in module arraytools<a class="headerlink" href="#classes-defined-in-module-arraytools" title="Permalink to this headline">¶</a></h2>
@@ -173,7 +156,7 @@ Returns a multiline string where the first line consists of the
 string s and the first line of the formatted array, and the next lines
 hold the remainder of the array lines, properly indented to align with
 the first line of the array.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringar</span><span class="p">(</span><span class="s2">&quot;Indented array: &quot;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringar</span><span class="p">(</span><span class="s2">&quot;Indented array: &quot;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
 <span class="go">Indented array: [[0 1]</span>
 <span class="go">                 [2 3]]</span>
 </pre></div>
@@ -188,7 +171,7 @@ the first line of the array.</p>
 The string and the first row of the array are printed on a
 single line. The next rows of the array are printed below with
 proper indentation to align with the first row of the array.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">printar</span><span class="p">(</span><span class="s2">&quot;Indented array: &quot;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">printar</span><span class="p">(</span><span class="s2">&quot;Indented array: &quot;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">Indented array: [[0 1]</span>
 <span class="go">                 [2 3]]</span>
 </pre></div>
@@ -200,7 +183,7 @@ proper indentation to align with the first row of the array.</p>
 <code class="descclassname">arraytools.</code><code class="descname">powers</code><span class="sig-paren">(</span><em>x</em>, <em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.powers" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute all the powers of x from zero up to n</p>
 <p>Returns a list of arrays with same shape as x.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">powers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">powers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
 <span class="go">[1, 2, 4, 8, 16, 32]</span>
 </pre></div>
 </div>
@@ -220,7 +203,7 @@ list [0] + a.</p>
 If the list <cite>a</cite> holds the length of each block, the cumsum0(a) holds
 the start and end of each block in the concatenation.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cumsum0</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cumsum0</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
 <span class="go">array([0, 2, 6, 9])</span>
 </pre></div>
 </div>
@@ -232,7 +215,7 @@ the start and end of each block in the concatenation.</p>
 <dd><p>Return the sine of an angle in degrees.</p>
 <p>For convenience, this can also be used with an angle in radians,
 by specifying <cite>angle_spec=RAD</cite>.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">sind</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">sind</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">6</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">sind</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">sind</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">6</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
 <span class="go">0.5 0.5</span>
 </pre></div>
 </div>
@@ -243,8 +226,8 @@ by specifying <cite>angle_spec=RAD</cite>.</p>
 <code class="descclassname">arraytools.</code><code class="descname">cosd</code><span class="sig-paren">(</span><em>arg</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.cosd" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the cosine of an angle in degrees.</p>
 <p>For convenience, this can also be used with an angle in radians,
-by specifying <code class="docutils literal"><span class="pre">angle_spec=RAD</span></code>.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">cosd</span><span class="p">(</span><span class="mi">60</span><span class="p">),</span> <span class="n">cosd</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
+by specifying <code class="docutils literal notranslate"><span class="pre">angle_spec=RAD</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">cosd</span><span class="p">(</span><span class="mi">60</span><span class="p">),</span> <span class="n">cosd</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
 <span class="go">0.5 0.5</span>
 </pre></div>
 </div>
@@ -255,7 +238,7 @@ by specifying <code class="docutils literal"><span class="pre">angle_spec=RAD</s
 <code class="descclassname">arraytools.</code><code class="descname">tand</code><span class="sig-paren">(</span><em>arg</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.tand" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the tangens of an angle in degrees.</p>
 <p>For convenience, this can also be used with an angle in radians,
-by specifying <code class="docutils literal"><span class="pre">angle_spec=RAD</span></code>.</p>
+by specifying <code class="docutils literal notranslate"><span class="pre">angle_spec=RAD</span></code>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -264,7 +247,7 @@ by specifying <code class="docutils literal"><span class="pre">angle_spec=RAD</s
 <dd><p>Return the angle whose sine is equal to the argument.</p>
 <p>By default, the angle is returned in Degrees.
 Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arcsind</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">arcsind</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arcsind</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">arcsind</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
 <span class="go">30.0 1.57079632679</span>
 </pre></div>
 </div>
@@ -276,7 +259,7 @@ Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.</p>
 <dd><p>Return the angle whose cosine is equal to the argument.</p>
 <p>By default, the angle is returned in Degrees.
 Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arccosd</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">arccosd</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arccosd</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">arccosd</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
 <span class="go">60.0 3.14159265359</span>
 </pre></div>
 </div>
@@ -288,7 +271,7 @@ Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.</p>
 <dd><p>Return the angle whose tangens is equal to the argument.</p>
 <p>By default, the angle is returned in Degrees.
 Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arctand</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">arctand</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arctand</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">arctand</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="n">RAD</span><span class="p">))</span>
 <span class="go">45.0 -0.785398163397</span>
 </pre></div>
 </div>
@@ -301,7 +284,7 @@ Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.</p>
 <p>By default, the angle is returned in Degrees.
 Specifying <cite>angle_spec=RAD</cite> will return the angle in radians.
 This returns an angle in the range ]-180,180].</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arctand2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="o">-</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">arctand2</span><span class="p">(</span><span class="o">-</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span><span class="o">-</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span><span class="n">RAD</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">arctand2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="o">-</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">arctand2</span><span class="p">(</span><span class="o">-</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span><span class="o">-</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span><span class="n">RAD</span><span class="p">))</span>
 <span class="go">180.0 -2.35619449019</span>
 </pre></div>
 </div>
@@ -314,7 +297,7 @@ This returns an angle in the range ]-180,180].</p>
 <p>The returned number, if positive, is also the number of nonzero
 digits before the decimal point.
 If negative,it is the number of leading zeros after the decimal point.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">([</span> <span class="n">niceLogSize</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">35679.23</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.00045676</span><span class="p">]</span> <span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">([</span> <span class="n">niceLogSize</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">35679.23</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.00045676</span><span class="p">]</span> <span class="p">])</span>
 <span class="go">[1, 5, 0, -3]</span>
 </pre></div>
 </div>
@@ -328,12 +311,12 @@ If negative,it is the number of leading zeros after the decimal point.</p>
 <ul class="simple">
 <li><cite>f</cite>: a float number, whose sign is disregarded.</li>
 <li><cite>round</cite>: callable, taking and returning a float number. This function
-if used in &#8216;rounding&#8217; the input number to a close nice number. Useful
+if used in ‘rounding’ the input number to a close nice number. Useful
 functions ar ceil(default), floor and round from either the numpy or
 math modules.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">0.0837</span><span class="p">,</span> <span class="mf">0.867</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">,</span> <span class="mf">83.7</span><span class="p">,</span> <span class="mf">93.7</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">0.0837</span><span class="p">,</span> <span class="mf">0.867</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">,</span> <span class="mf">83.7</span><span class="p">,</span> <span class="mf">93.7</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">[</span> <span class="nb">str</span><span class="p">(</span><span class="n">niceNumber</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">numbers</span> <span class="p">]</span>
 <span class="go">[&#39;0.09&#39;, &#39;0.9&#39;, &#39;9.0&#39;, &#39;90.0&#39;, &#39;100.0&#39;]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">[</span> <span class="nb">str</span><span class="p">(</span><span class="n">niceNumber</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="nb">round</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">numbers</span> <span class="p">]</span>
@@ -353,7 +336,7 @@ result in the direction of the specified axis. Default is the last axis.
 Thus, if A and B are sets of vectors in their last array direction, the
 result is the dot product of vectors of A with vectors of B.
 A and B should be broadcast compatible.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">]]</span> <span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">]]</span> <span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span> <span class="p">[[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.33</span><span class="p">,</span><span class="mf">2.0</span><span class="p">]]</span> <span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">dotpr</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">))</span>
 <span class="go">[  8.  -1.  10.]</span>
@@ -395,7 +378,7 @@ independently stretched to the give range.</li>
 <p>Returns an array of the same type and size as the input array, but in which
 the values have been linearly stretched to fill the specified range.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">stretch</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">3.</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">stretch</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">3.</span><span class="p">])</span>
 <span class="go">array([ 0. ,  0.5,  1. ])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">stretch</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="nb">range</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">30</span><span class="p">))</span>
 <span class="go">array([[20, 20],</span>
@@ -426,8 +409,8 @@ the values have been linearly stretched to fill the specified range.</p>
 <code class="descclassname">arraytools.</code><code class="descname">norm</code><span class="sig-paren">(</span><em>v</em>, <em>n=2</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.norm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return thr <cite>n</cite>-norm of the vector <cite>v</cite>.</p>
 <p>Default is the quadratic norm (vector length).
-<code class="docutils literal"><span class="pre">n</span> <span class="pre">==</span> <span class="pre">1</span></code> returns the sum.
-<code class="docutils literal"><span class="pre">n&lt;=0</span></code> returns the max absolute value.</p>
+<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">==</span> <span class="pre">1</span></code> returns the sum.
+<code class="docutils literal notranslate"><span class="pre">n&lt;=0</span></code> returns the max absolute value.</p>
 </dd></dl>
 
 <dl class="function">
@@ -447,7 +430,7 @@ to axes defined by the rotation matrix a.</p>
 <dl class="function">
 <dt id="arraytools.horner">
 <code class="descclassname">arraytools.</code><code class="descname">horner</code><span class="sig-paren">(</span><em>a</em>, <em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.horner" title="Permalink to this definition">¶</a></dt>
-<dd><p>Compute the value of a polynom using Horner&#8217;s rule.</p>
+<dd><p>Compute the value of a polynom using Horner’s rule.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>a</cite>: float(n+1,nd), <cite>nd</cite>-dimensional coefficients of the polynom of
@@ -455,7 +438,7 @@ degree <cite>n</cite>, starting from lowest degree.</li>
 <li><cite>u</cite>: float(nu), parametric values where the polynom is evaluated</li>
 </ul>
 <p>Returns float(nu,nd), nd-dimensional values of the polynom.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">horner</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">3.</span><span class="p">]],[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">horner</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">3.</span><span class="p">]],[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]))</span>
 <span class="go">[[ 1.5  2.   2.5]</span>
 <span class="go"> [ 2.   3.   4. ]]</span>
 </pre></div>
@@ -471,12 +454,12 @@ degree <cite>n</cite>, starting from lowest degree.</li>
 <li><cite>A</cite>: (ndof,ndof,nsys) shaped float array.</li>
 <li><cite>b</cite>: (ndof,nrhs,nsys) shaped float array.</li>
 </ul>
-<p>Returns: a float array <cite>x</cite> with same shape as <cite>b</cite>, where <code class="docutils literal"><span class="pre">x[:,i,j]</span></code>
+<p>Returns: a float array <cite>x</cite> with same shape as <cite>b</cite>, where <code class="docutils literal notranslate"><span class="pre">x[:,i,j]</span></code>
 solves the system of linear equations A[:,:,j].x[:,i,j] = b[:,i,j].</p>
 <p>For ndof in [1,2,3], all solutions are by default computed directly and
-simultaneously. If <code class="docutils literal"><span class="pre">direct=False</span></code> is specified, a general linear
+simultaneously. If <code class="docutils literal notranslate"><span class="pre">direct=False</span></code> is specified, a general linear
 equation solver is called for each system of equations. This is also the
-method used if <code class="docutils literal"><span class="pre">ndof&gt;4</span></code>.</p>
+method used if <code class="docutils literal notranslate"><span class="pre">ndof&gt;4</span></code>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -534,7 +517,7 @@ Note that:</p>
 <p>but the latter functions calls are more efficient.
 The result is returned as an array.</p>
 <p>Examples:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rotationMatrix</span><span class="p">(</span><span class="mf">30.</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rotationMatrix</span><span class="p">(</span><span class="mf">30.</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">array([[ 0.87,  0.  , -0.5 ],</span>
 <span class="go">       [ 0.  ,  1.  ,  0.  ],</span>
 <span class="go">       [ 0.5 ,  0.  ,  0.87]])</span>
@@ -566,7 +549,7 @@ of the resulting coordinate system.</p>
 <p>Note also that the coodinates of some points in the the rotated axes
 are obtained by the reverse transformation, i.e. multiplying the
 points with the transpose of the obtained matrix.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">,</span><span class="n">c</span> <span class="o">=</span> <span class="n">sind</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="n">cosd</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">,</span><span class="n">c</span> <span class="o">=</span> <span class="n">sind</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="n">cosd</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">R</span> <span class="o">=</span> <span class="n">rotmat</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="n">c</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
 <span class="go">[[ 0.87  0.5   0.  ]</span>
@@ -597,7 +580,7 @@ points x thus that:</p>
 <p>The rotation is to be applied first and should be around the first
 point x0. The full transformation of a Coords object is thus obtained
 by:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">coords</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span><span class="o">*</span><span class="n">rot</span><span class="o">+</span><span class="n">trl</span><span class="o">+</span><span class="n">x0</span> <span class="o">=</span> <span class="n">coords</span><span class="o">*</span><span class="n">rot</span><span class="o">+</span><span class="p">(</span><span class="n">trl</span><span class="o">+</span><span class="n">x0</span><span class="o">-</span><span class="n">x0</span><span class="o">*</span><span class="n">rot</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">coords</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span><span class="o">*</span><span class="n">rot</span><span class="o">+</span><span class="n">trl</span><span class="o">+</span><span class="n">x0</span> <span class="o">=</span> <span class="n">coords</span><span class="o">*</span><span class="n">rot</span><span class="o">+</span><span class="p">(</span><span class="n">trl</span><span class="o">+</span><span class="n">x0</span><span class="o">-</span><span class="n">x0</span><span class="o">*</span><span class="n">rot</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -624,7 +607,7 @@ The angles are returned in degrees, unless angle_spec=RAD.</p>
 <dd><p>Return a rotation matrix for rotating vector vec1 to vec2.</p>
 <p>If upvec is specified, the rotation matrix will be such that the plane of
 vec2 and the rotated upvec will be parallel to the original upvec.</p>
-<p>This function is like <a class="reference internal" href="#arraytools.rotMatrix" title="arraytools.rotMatrix"><code class="xref py py-func docutils literal"><span class="pre">arraytools.rotMatrix()</span></code></a>, but allows the
+<p>This function is like <a class="reference internal" href="#arraytools.rotMatrix" title="arraytools.rotMatrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.rotMatrix()</span></code></a>, but allows the
 specification of vec1.
 The returned matrix should be used in postmultiplication to the Coords.</p>
 </dd></dl>
@@ -647,10 +630,10 @@ The axis to change, default -1 (last).</li>
 The value to set the new elements to.</li>
 </ul>
 <p>Returns an array with same dimension and type as <cite>a</cite>, but with a length along
-<cite>axis</cite> equal to <code class="docutils literal"><span class="pre">a.shape[axis]+add</span></code>. The new elements all have the
+<cite>axis</cite> equal to <code class="docutils literal notranslate"><span class="pre">a.shape[axis]+add</span></code>. The new elements all have the
 value <cite>fill</cite>.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">growAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">growAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">array([[1, 2, 3, 0, 0],</span>
 <span class="go">       [4, 5, 6, 0, 0]])</span>
 </pre></div>
@@ -676,15 +659,15 @@ new index number.</p>
 <p><cite>order</cite> can also take one of the following predefined values,
 resulting in the corresponding renumbering scheme being generated:</p>
 <ul class="simple">
-<li>&#8216;reverse&#8217;: the elements along axis are placed in reverse order</li>
-<li>&#8216;random&#8217;: the elements along axis are placed in random order</li>
+<li>‘reverse’: the elements along axis are placed in reverse order</li>
+<li>‘random’: the elements along axis are placed in random order</li>
 </ul>
 </li>
 </ul>
 <p>Returns an array with the same elements of self, where only the order
 along the specified axis has been changed.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reorderAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reorderAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[3, 1, 2],</span>
 <span class="go">       [6, 4, 5]])</span>
 </pre></div>
@@ -696,14 +679,14 @@ along the specified axis has been changed.</p>
 <code class="descclassname">arraytools.</code><code class="descname">reverseAxis</code><span class="sig-paren">(</span><em>a</em>, <em>axis=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.reverseAxis" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reverse the elements along a computed axis.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reverseAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reverseAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span><span class="mi">0</span><span class="p">)</span>
 <span class="go">array([[4, 5, 6],</span>
 <span class="go">       [1, 2, 3]])</span>
 </pre></div>
 </div>
 <p>Note that if the axis is known in advance, it may be more efficient to use
 an indexing operation:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[:,::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">[[3 2 1]</span>
 <span class="go"> [6 5 4]]</span>
@@ -718,7 +701,7 @@ an indexing operation:</p>
 <p>The new axis is inserted before the specified one. Default is to
 add it at the front.</p>
 <p>Note that if the axis number is a constant, this effect can also be
-achieved with numpy&#8217;s newaxis feature.</p>
+achieved with numpy’s newaxis feature.</p>
 </dd></dl>
 
 <dl class="function">
@@ -730,7 +713,7 @@ for the first one should have the same length. The first.
 The size of array a should be equal to that of array a, or 1 less.</p>
 <p>Returns a 1D array with intereaved values from a and b.</p>
 <p>Examples:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">interleave</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">10</span><span class="o">*</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">interleave</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">10</span><span class="o">*</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">array([ 0,  0,  1, 10,  2, 20,  3])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">interleave</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="mi">10</span><span class="o">*</span><span class="n">a</span><span class="p">))</span>
@@ -753,7 +736,7 @@ specified axis (if positive) or the specified axis minus one (if negative).</p>
 <p>Note that you can not use a negative number to multiplex if the new
 axis is the last one. To multiplex on the last dimension, use axis=a.ndim.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 <span class="go">[[0 1 2]</span>
 <span class="go"> [3 4 5]]</span>
@@ -793,7 +776,7 @@ and is the first axis by default.</p>
 <dt id="arraytools.concat">
 <code class="descclassname">arraytools.</code><code class="descname">concat</code><span class="sig-paren">(</span><em>al</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.concat" title="Permalink to this definition">¶</a></dt>
 <dd><p>Smart array concatenation ignoring empty arrays</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">([</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]),</span><span class="n">array</span><span class="p">([]),</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">([</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]),</span><span class="n">array</span><span class="p">([]),</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])])</span>
 <span class="go">array([0, 1, 2, 3])</span>
 </pre></div>
 </div>
@@ -809,7 +792,7 @@ same shape, except for the specified axis, which will have length 2.
 Along this axis are stored the minimum and maximum values along
 that axis in the input array.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">array</span><span class="p">([[</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]</span> <span class="p">],</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">array</span><span class="p">([[</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]</span> <span class="p">],</span>
 <span class="gp">... </span>           <span class="p">[</span> <span class="p">[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]</span> <span class="p">]</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">minmax</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">[[[ 0.  0.  0.]</span>
@@ -829,7 +812,7 @@ that axis in the input array.</p>
 equal size. If n &gt; nblk, returns nblk+1 integers in the range 0..n.
 If n &lt;= nblk, returns range(n+1).</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitrange</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitrange</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="go">array([0, 2, 5, 7])</span>
 </pre></div>
 </div>
@@ -846,7 +829,7 @@ than nblk, in which case a list with the original array is returned.</p>
 <p>If close==True, the elements where the array is split are included
 in both blocks delimited by the element.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitar</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="mi">3</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitar</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="mi">3</span><span class="p">)</span>
 <span class="go">[array([0, 1]), array([2, 3, 4]), array([5, 6])]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">splitar</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="mi">3</span><span class="p">,</span><span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">[array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]</span>
@@ -884,7 +867,7 @@ number of dimensions should match.
 If <cite>kind</cite> does not match, but the value is included in <cite>allow</cite>,
 conversion to the requested type is attempted.
 If <cite>size</cite> is specified, the size should exactly match.
-If &#8216;ndim&#8217; is specified, the array should have precisely ndim dimensions.</p>
+If ‘ndim’ is specified, the array should have precisely ndim dimensions.</p>
 <p>Returns the array if valid; else, an error is raised.</p>
 </dd></dl>
 
@@ -920,11 +903,11 @@ is raised. Else, the sorted list of unique values is returned.</p>
 <dt id="arraytools.readArray">
 <code class="descclassname">arraytools.</code><code class="descname">readArray</code><span class="sig-paren">(</span><em>file</em>, <em>dtype</em>, <em>shape</em>, <em>sep=' '</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.readArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read an array from an open file.</p>
-<p>This uses <code class="xref py py-func docutils literal"><span class="pre">numpy.fromfile()</span></code> to read an array with known shape and
+<p>This uses <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code> to read an array with known shape and
 data type from an open file.
 The sep parameter can be specified as in <cite>numpy.fromfile</cite>.
 If an empty string is given as separator, the data is read in
-binary mode. In that case (only) an extra &#8216;n&#8217; after the data
+binary mode. In that case (only) an extra ‘n’ after the data
 will be stripped off.</p>
 </dd></dl>
 
@@ -932,7 +915,7 @@ will be stripped off.</p>
 <dt id="arraytools.writeArray">
 <code class="descclassname">arraytools.</code><code class="descname">writeArray</code><span class="sig-paren">(</span><em>file</em>, <em>array</em>, <em>sep=' '</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.writeArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an array to an open file.</p>
-<p>This uses <code class="xref py py-func docutils literal"><span class="pre">numpy.tofile()</span></code> to write an array to an open file.
+<p>This uses <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code> to write an array to an open file.
 The sep parameter can be specified as in tofile.</p>
 </dd></dl>
 
@@ -942,7 +925,7 @@ The sep parameter can be specified as in tofile.</p>
 <dd><p>Solve a cubiq equation using a direct method.</p>
 <p>a,b,c,d are the (floating point) coefficients of a third degree
 polynomial equation:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">3</span><span class="o">+</span><span class="n">b</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">c</span><span class="o">*</span><span class="n">x</span><span class="o">+</span><span class="n">d</span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">3</span><span class="o">+</span><span class="n">b</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">c</span><span class="o">*</span><span class="n">x</span><span class="o">+</span><span class="n">d</span><span class="o">=</span><span class="mi">0</span>
 </pre></div>
 </div>
 <p>This function computes the three roots (real and complex) of this equation
@@ -983,7 +966,7 @@ r2+i*r3 en r2-i*r3, where i=sqrt(-1).</td>
 </table>
 <p>If the coefficient a==0, a ValueError is raised.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cubicEquation</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cubicEquation</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">)</span>
 <span class="go">([1.0, 1.0, 1.0], 3)</span>
 </pre></div>
 </div>
@@ -993,12 +976,12 @@ r2+i*r3 en r2-i*r3, where i=sqrt(-1).</td>
 <dt id="arraytools.uniqueOrdered">
 <code class="descclassname">arraytools.</code><code class="descname">uniqueOrdered</code><span class="sig-paren">(</span><em>ar1</em>, <em>return_index=False</em>, <em>return_inverse=False</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.uniqueOrdered" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the unique elements of an array.</p>
-<p>This works like numpy&#8217;s unique, but uses a stable sorting algorithm.
+<p>This works like numpy’s unique, but uses a stable sorting algorithm.
 The returned index may therefore hold other entries for multiply
 occurring values. In such case, uniqueOrdered returns the first
 occurrence in the flattened array.
 The unique elements and the inverse index are always the same as those
-returned by numpy&#8217;s unique.</p>
+returned by numpy’s unique.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>ar1</cite>: array_like
@@ -1022,7 +1005,7 @@ The indices to reconstruct the original array. Only provided if
 <cite>return_inverse</cite> is True.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uniq</span><span class="p">,</span><span class="n">ind</span><span class="p">,</span><span class="n">inv</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="kc">True</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">uniq</span><span class="p">)</span>
 <span class="go">[1 2 3 4 5 6 7 8]</span>
@@ -1065,10 +1048,10 @@ is the number of different values in <cite>index</cite>, and holding the origina
 values corresponding to the new value <cite>0..nval</cite>.</div></blockquote>
 <p>Remark:</p>
 <blockquote>
-<div>Use <a class="reference internal" href="#arraytools.inverseUniqueIndex" title="arraytools.inverseUniqueIndex"><code class="xref py py-func docutils literal"><span class="pre">inverseUniqueIndex()</span></code></a> to find the inverse mapping
+<div>Use <a class="reference internal" href="#arraytools.inverseUniqueIndex" title="arraytools.inverseUniqueIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">inverseUniqueIndex()</span></code></a> to find the inverse mapping
 needed to replace the values in the index by the new ones.</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">renumberIndex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">renumberIndex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([0, 5, 2, 6])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">inverseUniqueIndex</span><span class="p">(</span><span class="n">renumberIndex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">0</span><span class="p">]))[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span>
 <span class="go">array([0, 1, 2, 2, 3, 0])</span>
@@ -1100,7 +1083,7 @@ padded with <cite>False</cite> values until length <cite>n</cite>.</li>
 range(0,n) that are not included in <cite>index</cite>. If <cite>index</cite> is boolean,
 the negated <cite>index</cite> padded to or cut at length <cite>n</cite>.</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">complement</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">]))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">complement</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">]))</span>
 <span class="go">[1 3 4]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">complement</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span><span class="mi">10</span><span class="p">))</span>
 <span class="go">[1 3 4 7 8 9]</span>
@@ -1132,9 +1115,9 @@ An array with non-negative values, which all have to be unique.</li>
 <blockquote>
 <div>The inverse index translates the unique index numbers in a
 sequential index, so that
-<code class="docutils literal"><span class="pre">inverseUniqueIndex(index)[index]</span> <span class="pre">==</span> <span class="pre">arange(1+index.max())</span></code>.</div></blockquote>
+<code class="docutils literal notranslate"><span class="pre">inverseUniqueIndex(index)[index]</span> <span class="pre">==</span> <span class="pre">arange(1+index.max())</span></code>.</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inverseUniqueIndex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inverseUniqueIndex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">])</span>
 <span class="go">array([ 0, -1,  2, -1, -1,  1,  3])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">inverseUniqueIndex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">])[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">]]</span>
 <span class="go">array([0, 1, 2, 3])</span>
@@ -1156,11 +1139,11 @@ subsets (or number of elements if weight is None).</p>
 <p>The return value is an integer array of the same size of a, specifying
 for each element the index of its subset in the sorted list of subsets.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sortSubsets</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sortSubsets</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
 <span class="go">array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sortSubsets</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="n">w</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sortSubsets</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="n">w</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])</span>
 </pre></div>
 </div>
@@ -1181,7 +1164,7 @@ column, then on the second to resolve ties, etc..</p>
 <dd>be taken to obtain an array sorted by columns.</dd>
 </dl>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sortByColumns</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sortByColumns</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
 <span class="go">array([0, 3, 1, 4, 2])</span>
 </pre></div>
 </div>
@@ -1202,14 +1185,14 @@ equal. The default is to consider permutations as different.</li>
 <ul class="simple">
 <li><cite>uniq</cite>: a 1-D integer array with the numbers of the unique rows from <cite>a</cite>.
 The order of the elements in <cite>uniq</cite> is determined by the sorting
-procedure: in the current implementation this is <a class="reference internal" href="#arraytools.sortByColumns" title="arraytools.sortByColumns"><code class="xref py py-func docutils literal"><span class="pre">sortByColumns()</span></code></a>.
+procedure: in the current implementation this is <a class="reference internal" href="#arraytools.sortByColumns" title="arraytools.sortByColumns"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortByColumns()</span></code></a>.
 If <cite>permutations==True</cite>, <cite>a</cite> is sorted along its axis -1 before calling
 this sorting function.</li>
 <li><cite>uniqid</cite>: a 1-D integer array with length equal to <cite>a.shape[0]</cite> with the
 numbers of <cite>uniq</cite> corresponding to each of the rows of <cite>a</cite>.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uniqueRows</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uniqueRows</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
 <span class="go">(array([0, 3, 1, 2]), array([0, 2, 3, 1, 2]))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uniqueRows</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="n">permutations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">(array([0, 3, 1]), array([0, 2, 2, 1, 2]))</span>
@@ -1229,7 +1212,7 @@ numbers of <cite>uniq</cite> corresponding to each of the rows of <cite>a</cite>
 <p>Returns the position of the item in <cite>values</cite> that is
 nearest to <cite>target</cite>.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">argNearestValue</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.9</span><span class="p">],</span><span class="mf">0.7</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">argNearestValue</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.9</span><span class="p">],</span><span class="mf">0.7</span><span class="p">)</span>
 <span class="go">1</span>
 </pre></div>
 </div>
@@ -1239,10 +1222,10 @@ nearest to <cite>target</cite>.</p>
 <dt id="arraytools.nearestValue">
 <code class="descclassname">arraytools.</code><code class="descname">nearestValue</code><span class="sig-paren">(</span><em>values</em>, <em>target</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.nearestValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the item nearest to target.</p>
-<p><code class="docutils literal"><span class="pre">values</span></code>: a list of float values</p>
-<p><code class="docutils literal"><span class="pre">target</span></code>: a single value</p>
-<p>Returns the item in <code class="docutils literal"><span class="pre">values</span></code> values that is
-nearest to <code class="docutils literal"><span class="pre">target</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">values</span></code>: a list of float values</p>
+<p><code class="docutils literal notranslate"><span class="pre">target</span></code>: a single value</p>
+<p>Returns the item in <code class="docutils literal notranslate"><span class="pre">values</span></code> values that is
+nearest to <code class="docutils literal notranslate"><span class="pre">target</span></code>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1253,13 +1236,13 @@ nearest to <code class="docutils literal"><span class="pre">target</span></code>
 While in most cases all values in a row are unique, this is not a
 requirement. Degenerate elements may have the same node number
 appearing multiple times in the same row.</p>
-<p>This function is a wrapper around <a class="reference internal" href="varray.html#varray.inverseIndex" title="varray.inverseIndex"><code class="xref py py-func docutils literal"><span class="pre">varray.inverseIndex()</span></code></a> with
+<p>This function is a wrapper around <a class="reference internal" href="varray.html#varray.inverseIndex" title="varray.inverseIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">varray.inverseIndex()</span></code></a> with
 other default values for the optional arguments.</p>
 <p>Returns the inverse index, by default sorted and converted to a
-2D index array. See <a class="reference internal" href="varray.html#varray.inverseIndex" title="varray.inverseIndex"><code class="xref py py-func docutils literal"><span class="pre">varray.inverseIndex()</span></code></a> for the meaning
+2D index array. See <a class="reference internal" href="varray.html#varray.inverseIndex" title="varray.inverseIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">varray.inverseIndex()</span></code></a> for the meaning
 of the parameters.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inverseIndex</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inverseIndex</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
 <span class="go">array([[ 0,  1,  3],</span>
 <span class="go">       [-1,  0,  2],</span>
 <span class="go">       [-1,  1,  2],</span>
@@ -1300,7 +1283,7 @@ any single number. Shorter rows are padded with -1 values to flag
 non-existing entries.</p>
 </div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">inverseIndexOld</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">inverseIndexOld</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 <span class="go">[[ 0  1  3]</span>
 <span class="go"> [-1  0  2]</span>
@@ -1335,10 +1318,10 @@ For each number in <cite>values</cite>, the index contains the position of that 
 in the flattened <cite>target</cite>, or -1 if that number does not occur in <cite>target</cite>.
 If an element from <cite>values</cite> occurs more than once in <cite>target</cite>, it is
 currently undefined which of those positions is returned.</div></blockquote>
-<p>Remark that after <code class="docutils literal"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">findIndex(target,values)</span></code> the equality
-<code class="docutils literal"><span class="pre">target[m]</span> <span class="pre">==</span> <span class="pre">values</span></code> holds in all the non-negative positions of <cite>m</cite>.</p>
+<p>Remark that after <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">findIndex(target,values)</span></code> the equality
+<code class="docutils literal notranslate"><span class="pre">target[m]</span> <span class="pre">==</span> <span class="pre">values</span></code> holds in all the non-negative positions of <cite>m</cite>.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">findIndex</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
 <span class="go">array([-1, -1,  4,  0, -1], dtype=int32)</span>
@@ -1366,10 +1349,10 @@ For each number in <cite>values</cite>, the index contains the position of that 
 in the flattened <cite>target</cite>, or -1 if that number does not occur in <cite>target</cite>.
 If an element from <cite>values</cite> occurs more than once in <cite>target</cite>, it is
 currently undefined which of those positions is returned.</div></blockquote>
-<p>Remark that after <code class="docutils literal"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">findIndex(target,values)</span></code> the equality
-<code class="docutils literal"><span class="pre">target[m]</span> <span class="pre">==</span> <span class="pre">values</span></code> holds in all the non-negative positions of <cite>m</cite>.</p>
+<p>Remark that after <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">findIndex(target,values)</span></code> the equality
+<code class="docutils literal notranslate"><span class="pre">target[m]</span> <span class="pre">==</span> <span class="pre">values</span></code> holds in all the non-negative positions of <cite>m</cite>.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">findIndex</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
 <span class="go">array([-1, -1,  4,  0, -1], dtype=int32)</span>
@@ -1393,7 +1376,7 @@ for which to return the positions.</li>
 <li><cite>pos</cite>: list of int arrays giving the positions in <cite>gid</cite> of each group
 identifier in <cite>values</cite>.</li>
 </ul>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gid</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span> <span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gid</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">values</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">groupPositions</span><span class="p">(</span><span class="n">gid</span><span class="p">,</span><span class="n">values</span><span class="p">))</span>
 <span class="go">[array([1, 2, 5]), array([0]), array([3, 4])]</span>
@@ -1420,8 +1403,8 @@ the minimum of all values with the corresponding group identifier
 in <cite>ugid</cite>.</li>
 </ul>
 <p>After return, the minimum values corresponding to the groups in <cite>ugid</cite>
-are given by <code class="docutils literal"><span class="pre">val[minpos]</span></code>.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">val</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span> <span class="p">])</span>
+are given by <code class="docutils literal notranslate"><span class="pre">val[minpos]</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">val</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gid</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span> <span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">groupArgmin</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="n">gid</span><span class="p">))</span>
 <span class="go">(array([1, 2, 6]), array([5, 0, 3]))</span>
@@ -1499,7 +1482,7 @@ If vec1 is a unit normal, the result is also the area of the parallellogram
 <p>This is functionally equivalent with <cite>dotpr(vec1, cross(vec2, vec3))</cite>
 but is implement in a more efficient way, using the determinant formula.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">vectorTripleProduct</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">vectorTripleProduct</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span>
 <span class="gp">... </span>                    <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span>
 <span class="gp">... </span>                    <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">]])</span>
 <span class="go">array([ 1.,  8.])</span>
@@ -1531,9 +1514,9 @@ each pair of vectors (vec1,vec2).</p>
 <dd><p>Compute the determinant of 2x2 matrix</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>a</cite>: float array(...,2,2)</li>
+<li><cite>a</cite>: float array(…,2,2)</li>
 </ul>
-<p>Returns a float array(...) with the determinant of each of the
+<p>Returns a float array(…) with the determinant of each of the
 2x2 matrices in the input array.</p>
 <p>This method is faster than the generic numpy.linalg.det.</p>
 </dd></dl>
@@ -1544,13 +1527,13 @@ each pair of vectors (vec1,vec2).</p>
 <dd><p>Compute the determinant of 3x3 matrix</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>a</cite>: float array(...,3,3)</li>
+<li><cite>a</cite>: float array(…,3,3)</li>
 </ul>
-<p>Returns a float array(...) with the determinant of each of the
+<p>Returns a float array(…) with the determinant of each of the
 3x3 matrices in the input array.</p>
 <p>This method is faster than the generic numpy.linalg.det.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">det3</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">det3</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span>
 <span class="gp">... </span>      <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">]]])</span>
 <span class="go">array([ 1.,  8.])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span>
@@ -1566,13 +1549,13 @@ each pair of vectors (vec1,vec2).</p>
 <dd><p>Compute the determinant of 4x4 matrix</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>a</cite>: float array(...,4,4)</li>
+<li><cite>a</cite>: float array(…,4,4)</li>
 </ul>
-<p>Returns a float array(...) with the determinant of each of the
+<p>Returns a float array(…) with the determinant of each of the
 4x4 matrices in the input array.</p>
 <p>This method is faster than the generic numpy.linalg.det.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">det4</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">det4</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span>
 <span class="gp">... </span>      <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">]]])</span>
 <span class="go">array([  1.,  16.])</span>
 </pre></div>
@@ -1603,11 +1586,11 @@ obtained by interpolation.</p>
 <p>a is a 1-D integer array.</p>
 <p>Returns a tuple of:</p>
 <ul class="simple">
-<li>&#8216;mult&#8217;: the multiplicity of the unique values in a</li>
-<li>&#8216;uniq&#8217;: the sorted list of unique values in a</li>
+<li>‘mult’: the multiplicity of the unique values in a</li>
+<li>‘uniq’: the sorted list of unique values in a</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">multiplicity</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">multiplicity</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">(array([2, 3, 1, 1, 1, 1]), array([0, 1, 3, 4, 5, 7]))</span>
 </pre></div>
 </div>
@@ -1617,7 +1600,7 @@ obtained by interpolation.</p>
 <dt id="arraytools.histogram2">
 <code class="descclassname">arraytools.</code><code class="descname">histogram2</code><span class="sig-paren">(</span><em>a</em>, <em>bins</em>, <em>range=None</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.histogram2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the histogram of a set of data.</p>
-<p>This function is like numpy&#8217;s histogram function, but also returns
+<p>This function is like numpy’s histogram function, but also returns
 the bin index for each individual entry in the data set.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1646,7 +1629,7 @@ the elements fitting in the respective bins,</li>
 Returns the bin edges.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hist</span><span class="p">,</span><span class="n">ind</span><span class="p">,</span><span class="n">bins</span> <span class="o">=</span> <span class="n">histogram2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hist</span><span class="p">,</span><span class="n">ind</span><span class="p">,</span><span class="n">bins</span> <span class="o">=</span> <span class="n">histogram2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">hist</span><span class="p">)</span>
 <span class="go">[2 2 2 1]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ind</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
@@ -1688,7 +1671,7 @@ Returns the bin edges.</li>
 </dd>
 </dl>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="go">[[0 1]</span>
 <span class="go"> [2 3]</span>
@@ -1710,7 +1693,7 @@ Returns the bin edges.</li>
 </pre></div>
 </div>
 <p>Calculate rolling sum of first axis:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">movingView</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">movingView</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 <span class="go">[[ 6  9]</span>
 <span class="go"> [12 15]</span>
 <span class="go"> [18 21]]</span>
@@ -1745,7 +1728,7 @@ If either m0 or m1 are set and the other not, the missing value m0 or m1
 will be computed thus that the return array has a first axis with length
 a.shape[0].</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">movingAverage</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">[[ 2.  3.]</span>
 <span class="go"> [ 4.  5.]</span>
@@ -1783,11 +1766,11 @@ dividing the interval 0.0 toi 1.0 in div equal parts.</li>
 dividing the unit interval in div equal parts. If <cite>div</cite> is a list,
 just returns <cite>div</cite> as a 1D array.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="go">array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">array([ 0.25,  0.5 ,  0.75,  1.  ])</span>
 </pre></div>
 </div>
@@ -1800,7 +1783,7 @@ just returns <cite>div</cite> as a 1D array.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>n</cite>: int: number of intervals in which the range should be divided.
-The number of values returned is <code class="docutils literal"><span class="pre">n+1</span></code>.</li>
+The number of values returned is <code class="docutils literal notranslate"><span class="pre">n+1</span></code>.</li>
 <li><cite>umin</cite>, <cite>umax</cite>: float: start and end value of the interval. Default
 interval is [0.0..1.0].</li>
 </ul>
@@ -1811,7 +1794,7 @@ For n &gt; 0, both of the endpoints are included. For n=0, a single
 value at the center of the interval will be returned. For n&lt;0, an
 empty array is returned.</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uniformParamValues</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uniformParamValues</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[0.0, 0.25, 0.5, 0.75, 1.0]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uniformParamValues</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[0.5]</span>
@@ -1841,7 +1824,7 @@ maxnod+1.</li>
 <li><cite>sum</cite>: float: (nnod, nval): sum of all the values at same node</li>
 <li><cite>cnt</cite>: int: (nnod): number of values summed at each node</li>
 </ul>
-<p>See also: <a class="reference internal" href="#arraytools.nodalAvg" title="arraytools.nodalAvg"><code class="xref py py-func docutils literal"><span class="pre">nodalAvg()</span></code></a></p>
+<p>See also: <a class="reference internal" href="#arraytools.nodalAvg" title="arraytools.nodalAvg"><code class="xref py py-func docutils literal notranslate"><span class="pre">nodalAvg()</span></code></a></p>
 </dd></dl>
 
 <dl class="function">
@@ -1859,7 +1842,7 @@ maxnod+1.</li>
 </ul>
 <p>Returns the nodal average of the values at the common nodes.</p>
 <p>This is equivalent with the quotient of the two values returned
-by <a class="reference internal" href="#arraytools.nodalSum" title="arraytools.nodalSum"><code class="xref py py-func docutils literal"><span class="pre">nodalSum()</span></code></a></p>
+by <a class="reference internal" href="#arraytools.nodalSum" title="arraytools.nodalSum"><code class="xref py py-func docutils literal notranslate"><span class="pre">nodalSum()</span></code></a></p>
 </dd></dl>
 
 <dl class="function">
@@ -1874,7 +1857,7 @@ that issue and prints the full array nicely aligned.</p>
 <li><cite>label</cite>: a sting to be printed in front of the array</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">pprint</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="s1">&#39;Reshaped range = &#39;</span><span class="p">)</span>
 <span class="go">Reshaped range = [[ 0  1  2]</span>
 <span class="go">                  [ 3  4  5]</span>
@@ -1886,7 +1869,7 @@ that issue and prints the full array nicely aligned.</p>
 
 <dl class="function">
 <dt id="arraytools.fmtData1d">
-<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;type 'str'&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;class 'str'&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format data in lines with maximum npl items.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1904,7 +1887,7 @@ is the Python built-in string converter.</li>
 </ul>
 <p>Returns a string with the formatted data.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData1d</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData1d</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>
 <span class="go">0, 1, 2, 3, 4, 5, 6, 7</span>
 <span class="go">8, 9</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData1d</span><span class="p">([</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;no&#39;</span><span class="p">,</span> <span class="mf">2.50</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;yes&#39;</span><span class="p">],</span><span class="n">npl</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
@@ -1925,7 +1908,7 @@ is the Python built-in string converter.</li>
 <p>If the input integer is a perfect square, the (integer) square
 root is returned. Else, an error is raised.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">isqrt</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">isqrt</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span>
 <span class="go">6</span>
 </pre></div>
 </div>
@@ -1955,7 +1938,7 @@ root is returned. Else, an error is raised.</p>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1963,9 +1946,9 @@ root is returned. Else, an error is raised.</p>
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

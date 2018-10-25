@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>42. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>9. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
-    <link rel="next" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
-    <link rel="prev" title="41. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
+    <link rel="next" title="10. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
+    <link rel="prev" title="8. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -77,48 +64,44 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_abq.html" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
+          <a href="plugins.fe_abq.html" title="10. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.export.html" title="41. plugins.export — Classes and functions for exporting geometry in various formats."
+          <a href="plugins.export.html" title="8. plugins.export — Classes and functions for exporting geometry in various formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">42. <code class="docutils literal"><span class="pre">plugins.fe</span></code> &#8212; Finite Element Models in pyFormex.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe">42.1. Classes defined in module plugins.fe</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe">42.2. Functions defined in module plugins.fe</a></li>
+<li><a class="reference internal" href="#">9. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe">9.1. Classes defined in module plugins.fe</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe">9.2. Functions defined in module plugins.fe</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.export.html"
-                        title="previous chapter">41. <code class="docutils literal"><span class="pre">plugins.export</span></code> &#8212; Classes and functions for exporting geometry in various formats.</a></p>
+                        title="previous chapter">8. <code class="docutils literal notranslate"><span class="pre">plugins.export</span></code> — Classes and functions for exporting geometry in various formats.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.fe_abq.html"
-                        title="next chapter">43. <code class="docutils literal"><span class="pre">plugins.fe_abq</span></code> &#8212; Export finite element models in Abaqus™ input file format.</a></p>
-  
+                        title="next chapter">10. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,11 +111,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.fe">
-<span id="plugins-fe-finite-element-models-in-pyformex"></span><span id="sec-ref-plugins-fe"></span><h1>42. <a class="reference internal" href="#module-plugins.fe" title="plugins.fe: Finite Element Models in pyFormex."><code class="xref py py-mod docutils literal"><span class="pre">plugins.fe</span></code></a> &#8212; Finite Element Models in pyFormex.<a class="headerlink" href="#module-plugins.fe" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-fe-finite-element-models-in-pyformex"></span><span id="sec-ref-plugins-fe"></span><h1>9. <a class="reference internal" href="#module-plugins.fe" title="plugins.fe: Finite Element Models in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.fe</span></code></a> — Finite Element Models in pyFormex.<a class="headerlink" href="#module-plugins.fe" title="Permalink to this headline">¶</a></h1>
 <p>Finite element models are geometrical models that consist of a unique
 set of nodal coordinates and one of more sets of elements.</p>
 <div class="section" id="classes-defined-in-module-plugins-fe">
-<h2>42.1. Classes defined in module plugins.fe<a class="headerlink" href="#classes-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
+<h2>9.1. Classes defined in module plugins.fe<a class="headerlink" href="#classes-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.fe.Model">
 <em class="property">class </em><code class="descclassname">plugins.fe.</code><code class="descname">Model</code><span class="sig-paren">(</span><em>coords=None</em>, <em>elems=None</em>, <em>meshes=None</em>, <em>fuse=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model" title="Permalink to this definition">¶</a></dt>
@@ -231,14 +214,14 @@ old ones.</p>
 <code class="descname">addField</code><span class="sig-paren">(</span><em>fldtype</em>, <em>data</em>, <em>fldname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.addField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a data field to the geometry.</p>
 <p>Add a scalar or vectorial field defined over the domain of the
-Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a> instance with the specified
+Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a> instance with the specified
 parameters and adds it to the Geometry object.
 Fields stored inside a Geometry object are exported to PGF file
 whenever the object is exported.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>fldtype</cite>, <cite>data</cite>, <cite>fldname</cite>: are passed together with the
-Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a>
+Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a>
 for details.</li>
 </ul>
 </dd></dl>
@@ -246,76 +229,76 @@ for details.</li>
 <dl class="method">
 <dt id="plugins.fe.Model.addNoise">
 <code class="descname">addNoise</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.addNoise" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;addNoise&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
+<dd><p>Apply ‘addNoise’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.adjust">
 <code class="descname">adjust</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.adjust" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;adjust&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
+<dd><p>Apply ‘adjust’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.affine">
 <code class="descname">affine</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.affine" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;affine&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
+<dd><p>Apply ‘affine’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.align">
 <code class="descname">align</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.align" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;align&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
+<dd><p>Apply ‘align’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.bump" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.bump1">
 <code class="descname">bump1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.bump1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump1" title="coords.Coords.bump1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump1()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump1" title="coords.Coords.bump1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.bump2">
 <code class="descname">bump2</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.bump2" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump2&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump2" title="coords.Coords.bump2"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump2()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump2’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump2" title="coords.Coords.bump2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump2()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#plugins.fe.Model.cselect" title="plugins.fe.Model.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for more information.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.Model.clip" title="plugins.fe.Model.clip"><code class="xref py py-meth docutils literal"><span class="pre">clip()</span></code></a>.</p>
+<p>See <a class="reference internal" href="#plugins.fe.Model.cselect" title="plugins.fe.Model.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for more information.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.Model.clip" title="plugins.fe.Model.clip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clip()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.centered">
 <code class="descname">centered</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.centered" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;centered&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
+<dd><p>Apply ‘centered’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#plugins.fe.Model.select" title="plugins.fe.Model.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a> for more information.</p>
+<p>See <a class="reference internal" href="#plugins.fe.Model.select" title="plugins.fe.Model.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> for more information.</p>
 </dd></dl>
 
 <dl class="method">
@@ -329,9 +312,9 @@ For a Mesh, this is equivalent with select(sel,compact=True).</p>
 <dt id="plugins.fe.Model.convexHull">
 <code class="descname">convexHull</code><span class="sig-paren">(</span><em>dir=None</em>, <em>return_mesh=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.convexHull" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the convex hull of a Coords.</p>
-<p>This works like <code class="xref py py-meth docutils literal"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
+<p>This works like <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
 as default. It is equivalent with:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -346,7 +329,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.fe.Model.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -375,7 +358,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with all but the selected elements.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.Model.select" title="plugins.fe.Model.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a>.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.Model.select" title="plugins.fe.Model.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -393,8 +376,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.cylindrical">
 <code class="descname">cylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.cylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;cylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘cylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -407,8 +390,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.egg">
 <code class="descname">egg</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.egg" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;egg&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.egg" title="coords.Coords.egg"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.egg()</span></code></a> for details.</p>
+<dd><p>Apply ‘egg’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.egg" title="coords.Coords.egg"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.egg()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -420,15 +403,15 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.flare">
 <code class="descname">flare</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.flare" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;flare&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
+<dd><p>Apply ‘flare’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.fromCS">
 <code class="descname">fromCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.fromCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;fromCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘fromCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -450,15 +433,15 @@ to define the geometry.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.hyperCylindrical">
 <code class="descname">hyperCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.hyperCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;hyperCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.hyperCylindrical()</span></code> for details.</p>
+<dd><p>Apply ‘hyperCylindrical’ transformation to the Geometry object.</p>
+<p>See <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.hyperCylindrical()</span></code> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.isopar">
 <code class="descname">isopar</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.isopar" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;isopar&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
+<dd><p>Apply ‘isopar’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -470,60 +453,60 @@ to define the geometry.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.map">
 <code class="descname">map</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.map" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
+<dd><p>Apply ‘map’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.map1">
 <code class="descname">map1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.map1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
+<dd><p>Apply ‘map1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.mapd">
 <code class="descname">mapd</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.mapd" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;mapd&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
+<dd><p>Apply ‘mapd’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.position">
 <code class="descname">position</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.position" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;position&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
+<dd><p>Apply ‘position’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.projectOnCylinder">
 <code class="descname">projectOnCylinder</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.projectOnCylinder" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnCylinder&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnCylinder’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.projectOnPlane">
 <code class="descname">projectOnPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.projectOnPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnPlane&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnPlane’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.projectOnSphere">
 <code class="descname">projectOnSphere</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.projectOnSphere" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnSphere&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnSphere’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
 </dd></dl>
 
-<dl class="method">
+<dl class="classmethod">
 <dt id="plugins.fe.Model.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>clas</em>, <em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.read" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Geometry from a PGF file.</p>
 <p>This reads a single object (the object) from a PGF file
 and returns it.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -531,15 +514,15 @@ and returns it.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.reflect">
 <code class="descname">reflect</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.reflect" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;reflect&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.reflect()</span></code></a> for details.</p>
+<dd><p>Apply ‘reflect’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.reflect()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.replace">
 <code class="descname">replace</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.replace" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;replace&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.replace" title="coords.Coords.replace"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.replace()</span></code></a> for details.</p>
+<dd><p>Apply ‘replace’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.replace" title="coords.Coords.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.replace()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -556,34 +539,34 @@ the maximum size are not rescaled.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.rollAxes">
 <code class="descname">rollAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.rollAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rollAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘rollAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.rot">
 <code class="descname">rot</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.rot" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.rotate">
 <code class="descname">rotate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.rotate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.scale">
 <code class="descname">scale</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.scale" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;scale&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
+<dd><p>Apply ‘scale’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -600,7 +583,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with only the selected elements.</p>
-<p>See <a class="reference internal" href="#plugins.fe.Model.cselect" title="plugins.fe.Model.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
+<p>See <a class="reference internal" href="#plugins.fe.Model.cselect" title="plugins.fe.Model.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
 </dd></dl>
 
 <dl class="method">
@@ -632,7 +615,7 @@ color.</p>
 <li><p class="first"><cite>prop</cite>: a single integer value or a list/array of integer values.
 If the number of passed values is less than the number of elements,
 they wil be repeated. If you give more, they will be ignored.</p>
-<p>The special value &#8216;range&#8217; will set the property numbers
+<p>The special value ‘range’ will set the property numbers
 equal to the element number.</p>
 <p>A value None (default) removes the properties from the Geometry.</p>
 </li>
@@ -654,15 +637,15 @@ Notice that unlike most other Geometry methods, this method changes
 <dl class="method">
 <dt id="plugins.fe.Model.shear">
 <code class="descname">shear</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.shear" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;shear&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
+<dd><p>Apply ‘shear’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.spherical">
 <code class="descname">spherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.spherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;spherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘spherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -686,29 +669,29 @@ list is returned.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.superSpherical">
 <code class="descname">superSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.superSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;superSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘superSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.swapAxes">
 <code class="descname">swapAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.swapAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;swapAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘swapAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.toCS">
 <code class="descname">toCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.toCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.toCylindrical">
 <code class="descname">toCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.toCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -722,29 +705,29 @@ length self.nelems(), and converting the data type to integer.</p>
 <dl class="method">
 <dt id="plugins.fe.Model.toSpherical">
 <code class="descname">toSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.toSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.transformCS">
 <code class="descname">transformCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.transformCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;transformCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘transformCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.translate">
 <code class="descname">translate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.translate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.Model.trl">
 <code class="descname">trl</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.Model.trl" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -764,7 +747,7 @@ elements that have the property val, resp. one of the values in val.</p>
 <p>This writes the Geometry to a pyFormex Geometry File (PGF) with
 the specified name.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -787,26 +770,18 @@ FEModel could used the same coords block, resulting in an equivalent
 model as the old Model class. But the Meshes may also use different
 coords blocks, allowing to accomodate better to versatile applications.</p>
 <dl class="method">
-<dt id="plugins.fe.FEModel.nelems">
-<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.nelems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
-For the (empty) Geometry class it always returns 0.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="plugins.fe.FEModel.addField">
 <code class="descname">addField</code><span class="sig-paren">(</span><em>fldtype</em>, <em>data</em>, <em>fldname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.addField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a data field to the geometry.</p>
 <p>Add a scalar or vectorial field defined over the domain of the
-Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a> instance with the specified
+Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a> instance with the specified
 parameters and adds it to the Geometry object.
 Fields stored inside a Geometry object are exported to PGF file
 whenever the object is exported.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>fldtype</cite>, <cite>data</cite>, <cite>fldname</cite>: are passed together with the
-Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a>
+Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a>
 for details.</li>
 </ul>
 </dd></dl>
@@ -814,76 +789,76 @@ for details.</li>
 <dl class="method">
 <dt id="plugins.fe.FEModel.addNoise">
 <code class="descname">addNoise</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.addNoise" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;addNoise&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
+<dd><p>Apply ‘addNoise’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.adjust">
 <code class="descname">adjust</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.adjust" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;adjust&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
+<dd><p>Apply ‘adjust’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.affine">
 <code class="descname">affine</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.affine" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;affine&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
+<dd><p>Apply ‘affine’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.align">
 <code class="descname">align</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.align" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;align&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
+<dd><p>Apply ‘align’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.bump" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.bump1">
 <code class="descname">bump1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.bump1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump1" title="coords.Coords.bump1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump1()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump1" title="coords.Coords.bump1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.bump2">
 <code class="descname">bump2</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.bump2" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump2&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump2" title="coords.Coords.bump2"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump2()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump2’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump2" title="coords.Coords.bump2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump2()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#plugins.fe.FEModel.cselect" title="plugins.fe.FEModel.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for more information.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.FEModel.clip" title="plugins.fe.FEModel.clip"><code class="xref py py-meth docutils literal"><span class="pre">clip()</span></code></a>.</p>
+<p>See <a class="reference internal" href="#plugins.fe.FEModel.cselect" title="plugins.fe.FEModel.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for more information.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.FEModel.clip" title="plugins.fe.FEModel.clip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clip()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.centered">
 <code class="descname">centered</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.centered" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;centered&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
+<dd><p>Apply ‘centered’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#plugins.fe.FEModel.select" title="plugins.fe.FEModel.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a> for more information.</p>
+<p>See <a class="reference internal" href="#plugins.fe.FEModel.select" title="plugins.fe.FEModel.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> for more information.</p>
 </dd></dl>
 
 <dl class="method">
@@ -897,9 +872,9 @@ For a Mesh, this is equivalent with select(sel,compact=True).</p>
 <dt id="plugins.fe.FEModel.convexHull">
 <code class="descname">convexHull</code><span class="sig-paren">(</span><em>dir=None</em>, <em>return_mesh=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.convexHull" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the convex hull of a Coords.</p>
-<p>This works like <code class="xref py py-meth docutils literal"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
+<p>This works like <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
 as default. It is equivalent with:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -914,7 +889,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -943,7 +918,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with all but the selected elements.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.FEModel.select" title="plugins.fe.FEModel.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a>.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#plugins.fe.FEModel.select" title="plugins.fe.FEModel.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -961,8 +936,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.cylindrical">
 <code class="descname">cylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.cylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;cylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘cylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -975,8 +950,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.egg">
 <code class="descname">egg</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.egg" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;egg&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.egg" title="coords.Coords.egg"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.egg()</span></code></a> for details.</p>
+<dd><p>Apply ‘egg’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.egg" title="coords.Coords.egg"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.egg()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -988,15 +963,15 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.flare">
 <code class="descname">flare</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.flare" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;flare&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
+<dd><p>Apply ‘flare’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.fromCS">
 <code class="descname">fromCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.fromCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;fromCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘fromCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1018,15 +993,15 @@ to define the geometry.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.hyperCylindrical">
 <code class="descname">hyperCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.hyperCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;hyperCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.hyperCylindrical()</span></code> for details.</p>
+<dd><p>Apply ‘hyperCylindrical’ transformation to the Geometry object.</p>
+<p>See <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.hyperCylindrical()</span></code> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.isopar">
 <code class="descname">isopar</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.isopar" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;isopar&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
+<dd><p>Apply ‘isopar’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1038,60 +1013,68 @@ to define the geometry.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.map">
 <code class="descname">map</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.map" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
+<dd><p>Apply ‘map’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.map1">
 <code class="descname">map1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.map1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
+<dd><p>Apply ‘map1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.mapd">
 <code class="descname">mapd</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.mapd" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;mapd&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
+<dd><p>Apply ‘mapd’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.fe.FEModel.nelems">
+<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.nelems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the number of elements in the Geometry.</p>
+<p>This method should be re-implemented by the derived classes.
+For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.position">
 <code class="descname">position</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.position" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;position&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
+<dd><p>Apply ‘position’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.projectOnCylinder">
 <code class="descname">projectOnCylinder</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.projectOnCylinder" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnCylinder&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnCylinder’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.projectOnPlane">
 <code class="descname">projectOnPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.projectOnPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnPlane&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnPlane’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.projectOnSphere">
 <code class="descname">projectOnSphere</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.projectOnSphere" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnSphere&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnSphere’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
 </dd></dl>
 
-<dl class="method">
+<dl class="classmethod">
 <dt id="plugins.fe.FEModel.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>clas</em>, <em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.read" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Geometry from a PGF file.</p>
 <p>This reads a single object (the object) from a PGF file
 and returns it.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1099,15 +1082,15 @@ and returns it.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.reflect">
 <code class="descname">reflect</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.reflect" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;reflect&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.reflect()</span></code></a> for details.</p>
+<dd><p>Apply ‘reflect’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.reflect()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.replace">
 <code class="descname">replace</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.replace" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;replace&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.replace" title="coords.Coords.replace"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.replace()</span></code></a> for details.</p>
+<dd><p>Apply ‘replace’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.replace" title="coords.Coords.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.replace()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1124,34 +1107,34 @@ the maximum size are not rescaled.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.rollAxes">
 <code class="descname">rollAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.rollAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rollAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘rollAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.rot">
 <code class="descname">rot</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.rot" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.rotate">
 <code class="descname">rotate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.rotate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.scale">
 <code class="descname">scale</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.scale" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;scale&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
+<dd><p>Apply ‘scale’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1168,7 +1151,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with only the selected elements.</p>
-<p>See <a class="reference internal" href="#plugins.fe.FEModel.cselect" title="plugins.fe.FEModel.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
+<p>See <a class="reference internal" href="#plugins.fe.FEModel.cselect" title="plugins.fe.FEModel.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1200,7 +1183,7 @@ color.</p>
 <li><p class="first"><cite>prop</cite>: a single integer value or a list/array of integer values.
 If the number of passed values is less than the number of elements,
 they wil be repeated. If you give more, they will be ignored.</p>
-<p>The special value &#8216;range&#8217; will set the property numbers
+<p>The special value ‘range’ will set the property numbers
 equal to the element number.</p>
 <p>A value None (default) removes the properties from the Geometry.</p>
 </li>
@@ -1222,15 +1205,15 @@ Notice that unlike most other Geometry methods, this method changes
 <dl class="method">
 <dt id="plugins.fe.FEModel.shear">
 <code class="descname">shear</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.shear" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;shear&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
+<dd><p>Apply ‘shear’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.spherical">
 <code class="descname">spherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.spherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;spherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘spherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1254,29 +1237,29 @@ list is returned.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.superSpherical">
 <code class="descname">superSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.superSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;superSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘superSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.swapAxes">
 <code class="descname">swapAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.swapAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;swapAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘swapAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.toCS">
 <code class="descname">toCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.toCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.toCylindrical">
 <code class="descname">toCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.toCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1290,29 +1273,29 @@ length self.nelems(), and converting the data type to integer.</p>
 <dl class="method">
 <dt id="plugins.fe.FEModel.toSpherical">
 <code class="descname">toSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.toSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.transformCS">
 <code class="descname">transformCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.transformCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;transformCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘transformCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.translate">
 <code class="descname">translate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.translate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.trl">
 <code class="descname">trl</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.FEModel.trl" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1332,7 +1315,7 @@ elements that have the property val, resp. one of the values in val.</p>
 <p>This writes the Geometry to a pyFormex Geometry File (PGF) with
 the specified name.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1341,7 +1324,7 @@ the specified name.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-fe">
-<h2>42.2. Functions defined in module plugins.fe<a class="headerlink" href="#functions-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
+<h2>9.2. Functions defined in module plugins.fe<a class="headerlink" href="#functions-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.fe.mergedModel">
 <code class="descclassname">plugins.fe.</code><code class="descname">mergedModel</code><span class="sig-paren">(</span><em>meshes</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe.mergedModel" title="Permalink to this definition">¶</a></dt>
@@ -1380,12 +1363,12 @@ element numbers as value.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_abq.html" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
+          <a href="plugins.fe_abq.html" title="10. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.export.html" title="41. plugins.export — Classes and functions for exporting geometry in various formats."
+          <a href="plugins.export.html" title="8. plugins.export — Classes and functions for exporting geometry in various formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1393,9 +1376,9 @@ element numbers as value.</p>
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

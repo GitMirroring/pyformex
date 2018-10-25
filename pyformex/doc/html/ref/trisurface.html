@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>5. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
-    <link rel="next" title="12. utils — A collection of miscellaneous utility functions." href="utils.html" />
-    <link rel="prev" title="10. elements — Definition of elements." href="elements.html" />
+    <link rel="next" title="6. utils — A collection of miscellaneous utility functions." href="utils.html" />
+    <link rel="prev" title="4. elements — Definition of elements." href="elements.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -77,48 +64,44 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="utils.html" title="12. utils — A collection of miscellaneous utility functions."
+          <a href="utils.html" title="6. utils — A collection of miscellaneous utility functions."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="10. elements — Definition of elements."
+          <a href="elements.html" title="4. elements — Definition of elements."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">11. <code class="docutils literal"><span class="pre">trisurface</span></code> &#8212; Operations on triangulated surfaces.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-trisurface">11.1. Classes defined in module trisurface</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-trisurface">11.2. Functions defined in module trisurface</a></li>
+<li><a class="reference internal" href="#">5. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-trisurface">5.1. Classes defined in module trisurface</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-trisurface">5.2. Functions defined in module trisurface</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="elements.html"
-                        title="previous chapter">10. <code class="docutils literal"><span class="pre">elements</span></code> &#8212; Definition of elements.</a></p>
+                        title="previous chapter">4. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="utils.html"
-                        title="next chapter">12. <code class="docutils literal"><span class="pre">utils</span></code> &#8212; A collection of miscellaneous utility functions.</a></p>
-  
+                        title="next chapter">6. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,12 +111,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-trisurface">
-<span id="trisurface-operations-on-triangulated-surfaces"></span><span id="sec-ref-trisurface"></span><h1>11. <a class="reference internal" href="#module-trisurface" title="trisurface: Operations on triangulated surfaces."><code class="xref py py-mod docutils literal"><span class="pre">trisurface</span></code></a> &#8212; Operations on triangulated surfaces.<a class="headerlink" href="#module-trisurface" title="Permalink to this headline">¶</a></h1>
+<span id="trisurface-operations-on-triangulated-surfaces"></span><span id="sec-ref-trisurface"></span><h1>5. <a class="reference internal" href="#module-trisurface" title="trisurface: Operations on triangulated surfaces."><code class="xref py py-mod docutils literal notranslate"><span class="pre">trisurface</span></code></a> — Operations on triangulated surfaces.<a class="headerlink" href="#module-trisurface" title="Permalink to this headline">¶</a></h1>
 <p>A triangulated surface is a surface consisting solely of triangles.
 Any surface in space, no matter how complex, can be approximated with
 a triangulated surface.</p>
 <div class="section" id="classes-defined-in-module-trisurface">
-<h2>11.1. Classes defined in module trisurface<a class="headerlink" href="#classes-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
+<h2>5.1. Classes defined in module trisurface<a class="headerlink" href="#classes-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="trisurface.TriSurface">
 <em class="property">class </em><code class="descclassname">trisurface.</code><code class="descname">TriSurface</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface" title="Permalink to this definition">¶</a></dt>
@@ -179,7 +162,7 @@ set property values.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.getElemEdges">
 <code class="descname">getElemEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.getElemEdges" title="Permalink to this definition">¶</a></dt>
-<dd><p>Get the faces&#8217; edge numbers.</p>
+<dd><p>Get the faces’ edge numbers.</p>
 </dd></dl>
 
 <dl class="method">
@@ -211,7 +194,7 @@ This is intended mostly for use inside higher level functions.</p>
 
 <dl class="classmethod">
 <dt id="trisurface.TriSurface.read">
-<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>clas</em>, <em>fn</em>, <em>ftype=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.read" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>fn</em>, <em>ftype=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface from file.</p>
 <p>If no file type is specified, it is derived from the filename
 extension.
@@ -224,7 +207,7 @@ Currently supported file types:</p>
 <li>.smesh (Tetgen)</li>
 </ul>
 <p>Compressed (gzip or bzip2) files are also supported. Their names
-should be the normal filename with &#8216;.gz&#8217; or &#8216;.bz2&#8217; appended.
+should be the normal filename with ‘.gz’ or ‘.bz2’ appended.
 These files are uncompressed on the fly during the reading and
 the uncompressed versions are deleted after reading.</p>
 <p>The file type can be specified explicitely to handle file names
@@ -236,10 +219,10 @@ where the extension does not directly specify the file type.</p>
 <code class="descname">write</code><span class="sig-paren">(</span><em>fname</em>, <em>ftype=None</em>, <em>color=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the surface to file.</p>
 <p>If no filetype is given, it is deduced from the filename extension.
-If the filename has no extension, the &#8216;off&#8217; file type is used.
-For a file with extension &#8216;stl&#8217;, the ftype may be &#8216;stla&#8217; or &#8216;stlb&#8217;
+If the filename has no extension, the ‘off’ file type is used.
+For a file with extension ‘stl’, the ftype may be ‘stla’ or ‘stlb’
 to force ascii or binary STL format.
-The color is only useful for &#8216;stlb&#8217; format.</p>
+The color is only useful for ‘stlb’ format.</p>
 </dd></dl>
 
 <dl class="method">
@@ -276,16 +259,16 @@ The area is always positive.</p>
 <dd><p>Return the inertia properties of the enclosed volume of the surface.</p>
 <p>The surface should be a closed manifold and is supposed to be
 the border of a volume of constant density 1.</p>
-<p>Returns an <a class="reference internal" href="inertia.html#inertia.Inertia" title="inertia.Inertia"><code class="xref py py-class docutils literal"><span class="pre">inertia.Inertia</span></code></a> instance with attributes</p>
+<p>Returns an <a class="reference internal" href="inertia.html#inertia.Inertia" title="inertia.Inertia"><code class="xref py py-class docutils literal notranslate"><span class="pre">inertia.Inertia</span></code></a> instance with attributes</p>
 <ul class="simple">
 <li><cite>mass</cite>: the total mass (float)</li>
 <li><cite>ctr</cite>: the center of mass: float (3,)</li>
 <li><cite>tensor</cite>: the inertia tensor in the central axes: shape (3,3)</li>
 </ul>
 <p>This will only be correct if the surface is a closed manifold.</p>
-<p>See <a class="reference internal" href="inertia.html#module-inertia" title="inertia: Compute inertia related quantities of geometrical models."><code class="xref py py-meth docutils literal"><span class="pre">inertia()</span></code></a> for the inertia of the surface.</p>
+<p>See <a class="reference internal" href="inertia.html#module-inertia" title="inertia: Compute inertia related quantities of geometrical models."><code class="xref py py-meth docutils literal notranslate"><span class="pre">inertia()</span></code></a> for the inertia of the surface.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.simple</span> <span class="k">import</span> <span class="n">sphere</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.simple</span> <span class="k">import</span> <span class="n">sphere</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">sphere</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">I</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">volumeInertia</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">mass</span><span class="p">)</span>  
@@ -305,7 +288,7 @@ the border of a volume of constant density 1.</p>
 <code class="descname">curvature</code><span class="sig-paren">(</span><em>neighbours=1</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.curvature" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the curvature parameters at the nodes.</p>
 <p>This uses the nodes that are connected to the node via a shortest
-path of &#8216;neighbours&#8217; edges.
+path of ‘neighbours’ edges.
 Eight values are returned: the Gaussian and mean curvature, the
 shape index, the curvedness, the principal curvatures and the
 principal directions.</p>
@@ -321,13 +304,13 @@ therefore different from self.coords.inertia() and usually better
 suited for the surface, especially if the triangle areas differ a lot.</p>
 <p>Returns a tuple with the center of gravity, the principal axes of
 inertia, the principal moments of inertia and the inertia tensor.</p>
-<p>See also <a class="reference internal" href="#trisurface.TriSurface.volumeInertia" title="trisurface.TriSurface.volumeInertia"><code class="xref py py-meth docutils literal"><span class="pre">volumeInertia()</span></code></a>.</p>
+<p>See also <a class="reference internal" href="#trisurface.TriSurface.volumeInertia" title="trisurface.TriSurface.volumeInertia"><code class="xref py py-meth docutils literal notranslate"><span class="pre">volumeInertia()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.surfaceType">
 <code class="descname">surfaceType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.surfaceType" title="Permalink to this definition">¶</a></dt>
-<dd><p>Check whether the TriSurface is a manifold and if it&#8217;s closed.</p>
+<dd><p>Check whether the TriSurface is a manifold and if it’s closed.</p>
 </dd></dl>
 
 <dl class="method">
@@ -397,7 +380,7 @@ connected to them.</p>
 <code class="descname">removeNonManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.removeNonManifold" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the non-manifold edges.</p>
 <p>Removes the non-manifold edges by iteratively applying two
-<a class="reference internal" href="#trisurface.TriSurface.removeDuplicate" title="trisurface.TriSurface.removeDuplicate"><code class="xref py py-meth docutils literal"><span class="pre">removeDuplicate()</span></code></a> and <a class="reference internal" href="#trisurface.TriSurface.collapseEdge" title="trisurface.TriSurface.collapseEdge"><code class="xref py py-meth docutils literal"><span class="pre">collapseEdge()</span></code></a> until no edge
+<a class="reference internal" href="#trisurface.TriSurface.removeDuplicate" title="trisurface.TriSurface.removeDuplicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeDuplicate()</span></code></a> and <a class="reference internal" href="#trisurface.TriSurface.collapseEdge" title="trisurface.TriSurface.collapseEdge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">collapseEdge()</span></code></a> until no edge
 has more than two connected triangles.</p>
 <p>Returns the reduced surface.</p>
 </dd></dl>
@@ -432,8 +415,8 @@ part of the border of the input surface. Adding these surfaces to
 the original will create a closed surface. The surfaces will have
 property values set above those used in the parent surface.
 If the surface is already closed, an empty list is returned.</p>
-<p>There are three methods: &#8216;radial&#8217;, &#8216;planar&#8217; and &#8216;border&#8217;,
-corresponding to the methods of the <a class="reference internal" href="#trisurface.fillBorder" title="trisurface.fillBorder"><code class="xref py py-func docutils literal"><span class="pre">fillBorder()</span></code></a> function.</p>
+<p>There are three methods: ‘radial’, ‘planar’ and ‘border’,
+corresponding to the methods of the <a class="reference internal" href="#trisurface.fillBorder" title="trisurface.fillBorder"><code class="xref py py-func docutils literal notranslate"><span class="pre">fillBorder()</span></code></a> function.</p>
 </dd></dl>
 
 <dl class="method">
@@ -560,7 +543,7 @@ normal has a nan.</p>
 By default, the coords set is unaltered and will still contain
 all points, even ones that are no longer connected to any element.
 To reduce the coordinate set, set the compact argument to True
-or use the <a class="reference internal" href="#trisurface.TriSurface.compact" title="trisurface.TriSurface.compact"><code class="xref py py-meth docutils literal"><span class="pre">compact()</span></code></a> method afterwards.</p>
+or use the <a class="reference internal" href="#trisurface.TriSurface.compact" title="trisurface.TriSurface.compact"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compact()</span></code></a> method afterwards.</p>
 </dd></dl>
 
 <dl class="method">
@@ -574,7 +557,7 @@ all be connected to the new vertex.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>edg</cite>: the index of the edg to be removed. This is an index in the
-array of edges as returned by <a class="reference internal" href="#trisurface.TriSurface.getElemEdges" title="trisurface.TriSurface.getElemEdges"><code class="xref py py-meth docutils literal"><span class="pre">getElemEdges()</span></code></a>.</li>
+array of edges as returned by <a class="reference internal" href="#trisurface.TriSurface.getElemEdges" title="trisurface.TriSurface.getElemEdges"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getElemEdges()</span></code></a>.</li>
 </ul>
 <p>Returns a TriSurface with the specified edge number removed.</p>
 </dd></dl>
@@ -595,14 +578,14 @@ along their normal vector.</p>
 represent the dual mesh region around the original surface node <cite>p</cite>.
 For more info, see <a class="reference external" href="http://users.led-inc.eu/~phk/mesh-dualmesh.html">http://users.led-inc.eu/~phk/mesh-dualmesh.html</a>.</p>
 <ul class="simple">
-<li><cite>method</cite>: &#8216;median&#8217; or &#8216;voronoi&#8217;.</li>
+<li><cite>method</cite>: ‘median’ or ‘voronoi’.</li>
 </ul>
 <p>Returns:</p>
 <ul class="simple">
-<li><cite>method</cite> = &#8216;median&#8217;: the Median dual mesh and the area of the region
+<li><cite>method</cite> = ‘median’: the Median dual mesh and the area of the region
 around each node. The sum of the node-based areas is equal to the
 original surface area.</li>
-<li><cite>method</cite> = &#8216;voronoi&#8217;: the Voronoi polyeders and a None.</li>
+<li><cite>method</cite> = ‘voronoi’: the Voronoi polyeders and a None.</li>
 </ul>
 </dd></dl>
 
@@ -627,7 +610,7 @@ are marked with True.</p>
 attributes, which can be used to get the edge data with the same
 numbering as used in the returned mask. Thus, the following
 constructs a Mesh with the feature edges of a surface S:</p>
-<div class="last highlight-default"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">featureEdges</span><span class="p">()</span>
+<div class="last highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">featureEdges</span><span class="p">()</span>
 <span class="n">Mesh</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span><span class="n">S</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">p</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -647,10 +630,10 @@ angle (in degrees), will belong to the same part.</p>
 number for eacht triangle.</p>
 <p>By default the parts are assigned property numbers in decreasing
 order of the number of triangles in the part. Setting the sort
-argument to &#8216;area&#8217; will sort the parts according to decreasing
+argument to ‘area’ will sort the parts according to decreasing
 area. Any other value will return the parts unsorted.</p>
 <p>Beware that the existence of degenerate elements may cause
-unexpected results. If unsure, use the <a class="reference internal" href="#trisurface.TriSurface.removeDegenerate" title="trisurface.TriSurface.removeDegenerate"><code class="xref py py-meth docutils literal"><span class="pre">removeDegenerate()</span></code></a>
+unexpected results. If unsure, use the <a class="reference internal" href="#trisurface.TriSurface.removeDegenerate" title="trisurface.TriSurface.removeDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeDegenerate()</span></code></a>
 method first to remove those elements.</p>
 </dd></dl>
 
@@ -663,10 +646,10 @@ method first to remove those elements.</p>
 <ul class="simple">
 <li><cite>p</cite>: float, shape (3,): a point in the cutting plane</li>
 <li><cite>n</cite>: float, shape (3,): the normal vector to the plane</li>
-<li><cite>side</cite>: &#8216;&#8217;, &#8216;+&#8217; or &#8216;-&#8216;: selector of the returned parts. Default
+<li><cite>side</cite>: ‘’, ‘+’ or ‘-‘: selector of the returned parts. Default
 is to return a tuple of two surfaces, with the parts at the positive,
 resp. negative side of the plane as defined by the normal vector.
-If a &#8216;+&#8217; or &#8216;-&#8216; is specified, only the corresponding part is returned.</li>
+If a ‘+’ or ‘-‘ is specified, only the corresponding part is returned.</li>
 </ul>
 <p>Returns:</p>
 <p>A tuple of two TriSurfaces, or a single TriSurface,
@@ -689,7 +672,7 @@ p and n can be sequences of points and vector,
 allowing to cut with multiple planes.
 Both p and n have shape (3) or (npoints,3).</li>
 </ul>
-<p>The parameters are the same as in <code class="xref py py-meth docutils literal"><span class="pre">Formex.CutWithPlane()</span></code>.
+<p>The parameters are the same as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">Formex.CutWithPlane()</span></code>.
 The returned surface will have its normals fixed wherever possible.</p>
 </dd></dl>
 
@@ -707,7 +690,7 @@ property numbers such that all segments forming a single continuous
 part have the same property value.</p>
 <p>By default the parts are assigned property numbers in decreasing
 order of the number of line segments in the part. Setting the sort
-argument to &#8216;distance&#8217; will sort the parts according to increasing
+argument to ‘distance’ will sort the parts according to increasing
 distance from the point p.</p>
 <p>The splitProp() method can be used to get a list of Meshes.</p>
 </dd></dl>
@@ -729,19 +712,19 @@ property number.</p>
 <code class="descname">smooth</code><span class="sig-paren">(</span><em>method='lowpass'</em>, <em>iterations=1</em>, <em>lambda_value=0.5</em>, <em>neighbourhood=1</em>, <em>alpha=0.0</em>, <em>beta=0.2</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.smooth" title="Permalink to this definition">¶</a></dt>
 <dd><p>Smooth the surface.</p>
 <p>Returns a TriSurface which is a smoothed version of the original.
-Two smoothing methods are available: &#8216;lowpass&#8217; and &#8216;laplace&#8217;.</p>
+Two smoothing methods are available: ‘lowpass’ and ‘laplace’.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>method</cite>: &#8216;lowpass&#8217; or &#8216;laplace&#8217;</li>
+<li><cite>method</cite>: ‘lowpass’ or ‘laplace’</li>
 <li><cite>iterations</cite>: int: number of iterations</li>
 <li><cite>lambda_value</cite>: float: lambda value used in the filters</li>
 </ul>
-<p>Extra parameters for &#8216;lowpass&#8217; and &#8216;laplace&#8217;:</p>
+<p>Extra parameters for ‘lowpass’ and ‘laplace’:</p>
 <ul class="simple">
 <li><cite>neighbourhood</cite>: int: maximum number of edges followed in defining
 the node neighbourhood</li>
 </ul>
-<p>Extra parameters for &#8216;laplace&#8217;:</p>
+<p>Extra parameters for ‘laplace’:</p>
 <ul class="simple">
 <li><cite>alpha</cite>, <cite>beta</cite>: float: parameters for the laplace method.</li>
 </ul>
@@ -770,7 +753,7 @@ minimal.
 Construct a refined version of the surface.
 This uses the external program <cite>gtsrefine</cite>. The surface
 should be a closed orientable non-intersecting manifold.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>max_edges</cite>: int: stop the refining process if the number of
@@ -788,7 +771,7 @@ an edge is smaller</li>
 <dd><p>Compute the similarity with another TriSurface.</p>
 <p>Compute a quantitative measure of the similarity of the volumes
 enclosed by two TriSurfaces. Both the calling and the passed
-TriSurface should be closed manifolds (see <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal"><span class="pre">isClosedManifold()</span></code></a>).</p>
+TriSurface should be closed manifolds (see <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClosedManifold()</span></code></a>).</p>
 <p>Returns a tuple a tuple (jaccard, dice, overlap).
 If A and B are two closed manifolds, VA and VB are their respective
 volumes, VC is the volume of the intersection of A and B, and VD is
@@ -837,14 +820,14 @@ test and the (possible) reversal of the normals.</li>
 non self-intersecting manifold.</p>
 <p>This is a necessary condition for using the <cite>gts</cite> methods:
 split, coarsen, refine, boolean. (Additionally, the surface should be
-closed, wich can be checked with <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal"><span class="pre">isClosedManifold()</span></code></a>).</p>
+closed, wich can be checked with <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClosedManifold()</span></code></a>).</p>
 <p>Returns a tuple of:</p>
 <ul class="simple">
 <li>an integer return code with the value:<ul>
 <li>0: the surface is an orientable, non self-intersecting manifold.</li>
 <li>1: the created GTS file is invalid: this should normally not occur.</li>
 <li>2: the surface is not an orientable manifold. This may be due to
-misoriented normals. The <a class="reference internal" href="#trisurface.TriSurface.fixNormals" title="trisurface.TriSurface.fixNormals"><code class="xref py py-meth docutils literal"><span class="pre">fixNormals()</span></code></a> and <a class="reference internal" href="#trisurface.TriSurface.reverse" title="trisurface.TriSurface.reverse"><code class="xref py py-meth docutils literal"><span class="pre">reverse()</span></code></a>
+misoriented normals. The <a class="reference internal" href="#trisurface.TriSurface.fixNormals" title="trisurface.TriSurface.fixNormals"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fixNormals()</span></code></a> and <a class="reference internal" href="#trisurface.TriSurface.reverse" title="trisurface.TriSurface.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reverse()</span></code></a>
 methods may be used to help fixing the problem in such case.</li>
 <li>3: the surface is an orientable manifold but is
 self-intersecting. The self intersecting triangles are returned as
@@ -866,7 +849,7 @@ command.</p>
 <p>Splits the surface into connected and manifold components.
 This uses the external program <cite>gtssplit</cite>. The surface
 should be a closed orientable non-intersecting manifold.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>This method creates a series of files with given base name,
 each file contains a single connected manifold.</p>
 </dd></dl>
@@ -878,7 +861,7 @@ each file contains a single connected manifold.</p>
 <p>Construct a coarsened version of the surface.
 This uses the external program <cite>gtscoarsen</cite>. The surface
 should be a closed orientable non-intersecting manifold.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>min_edges</cite>: int: stops the coarsening process if the number of
@@ -909,7 +892,7 @@ minimal.
 Construct a refined version of the surface.
 This uses the external program <cite>gtsrefine</cite>. The surface
 should be a closed orientable non-intersecting manifold.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>max_edges</cite>: int: stop the refining process if the number of
@@ -928,14 +911,14 @@ an edge is smaller</li>
 <p>Smooth a surface by applying iterations of a Laplacian filter.
 This uses the external program <cite>gtssmooth</cite>. The surface
 should be a closed orientable non-intersecting manifold.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>lambda_value</cite>: float: Laplacian filter parameter</li>
 <li><cite>iterations</cite>: int: number of iterations</li>
 <li><cite>verbose</cite>: boolean: print statistics about the surface</li>
 </ul>
-<p>See also: <a class="reference internal" href="#trisurface.TriSurface.smoothLowPass" title="trisurface.TriSurface.smoothLowPass"><code class="xref py py-meth docutils literal"><span class="pre">smoothLowPass()</span></code></a>, <a class="reference internal" href="#trisurface.TriSurface.smoothLaplaceHC" title="trisurface.TriSurface.smoothLaplaceHC"><code class="xref py py-meth docutils literal"><span class="pre">smoothLaplaceHC()</span></code></a></p>
+<p>See also: <a class="reference internal" href="#trisurface.TriSurface.smoothLowPass" title="trisurface.TriSurface.smoothLowPass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLowPass()</span></code></a>, <a class="reference internal" href="#trisurface.TriSurface.smoothLaplaceHC" title="trisurface.TriSurface.smoothLaplaceHC"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLaplaceHC()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -947,8 +930,8 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 <li><cite>pts</cite>: a Coords or compatible.</li>
 <li><cite>method</cite>: string: method to be used for the detection. Depending on
 the software you have installed the following are possible:<ul>
-<li>&#8216;gts&#8217;: provided by pyformex-extra</li>
-<li>&#8216;vtk&#8217;: provided by python-vtk (slower)</li>
+<li>‘gts’: provided by pyformex-extra</li>
+<li>‘vtk’: provided by python-vtk (slower)</li>
 </ul>
 </li>
 <li><cite>tol</cite>: tolerance on equality of floating point values</li>
@@ -967,12 +950,12 @@ of points as obtained from pts.points().</p>
 <li><cite>n</cite>: int or (int, int, int): resolution, i.e. number of voxel cells
 to use along the three axes.
 If a single int is specified, the number of cells will be adapted
-according to the surface&#8217;s <code class="xref py py-meth docutils literal"><span class="pre">sizes()</span></code> (as the voxel cells are
+according to the surface’s <code class="xref py py-meth docutils literal notranslate"><span class="pre">sizes()</span></code> (as the voxel cells are
 always cubes). The specified number of voxels will be use along the
 largest direction.</li>
 <li><cite>bbox</cite>: float or (point,point): defines the bounding box of the volume
 that needs to be voxelized. A float specifies a relative amount to add
-to the surface&#8217;s bounding box. Note that this defines the bounding box
+to the surface’s bounding box. Note that this defines the bounding box
 of the centers of the voxels.</li>
 <li><cite>return_formex</cite>: bool; if True, also returns a Formex with the centers
 of the voxels.</li>
@@ -1009,14 +992,14 @@ resulting tetrahedral mesh is returned.</p>
 <code class="descname">addField</code><span class="sig-paren">(</span><em>fldtype</em>, <em>data</em>, <em>fldname</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.addField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a data field to the geometry.</p>
 <p>Add a scalar or vectorial field defined over the domain of the
-Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a> instance with the specified
+Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a> instance with the specified
 parameters and adds it to the Geometry object.
 Fields stored inside a Geometry object are exported to PGF file
 whenever the object is exported.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>fldtype</cite>, <cite>data</cite>, <cite>fldname</cite>: are passed together with the
-Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a>
+Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a>
 for details.</li>
 </ul>
 </dd></dl>
@@ -1025,7 +1008,7 @@ for details.</li>
 <dt id="trisurface.TriSurface.addMeanNodes">
 <code class="descname">addMeanNodes</code><span class="sig-paren">(</span><em>nodsel</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.addMeanNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add new nodes to elements by averaging existing ones.</p>
-<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#trisurface.TriSurface.selectNodes" title="trisurface.TriSurface.selectNodes"><code class="xref py py-meth docutils literal"><span class="pre">selectNodes()</span></code></a>
+<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#trisurface.TriSurface.selectNodes" title="trisurface.TriSurface.selectNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">selectNodes()</span></code></a>
 Returns a Mesh where the mean coordinates of the points in the
 selector are added to each element, thus increasing the plexitude
 by the length of the items in the selector.
@@ -1044,8 +1027,8 @@ array. The result is a Mesh with plexitude <cite>self.nplex() + nnod</cite>.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.addNoise">
 <code class="descname">addNoise</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.addNoise" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;addNoise&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
+<dd><p>Apply ‘addNoise’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1083,22 +1066,22 @@ over nodes, edges or faces, depending on the <cite>level</cite>.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.adjust">
 <code class="descname">adjust</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.adjust" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;adjust&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
+<dd><p>Apply ‘adjust’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.affine">
 <code class="descname">affine</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.affine" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;affine&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
+<dd><p>Apply ‘affine’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.align">
 <code class="descname">align</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.align" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;align&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
+<dd><p>Apply ‘align’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1113,7 +1096,7 @@ returned None.</p>
 <dt id="trisurface.TriSurface.avgNodes">
 <code class="descname">avgNodes</code><span class="sig-paren">(</span><em>nodsel</em>, <em>wts=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.avgNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create average nodes from the existing nodes of a mesh.</p>
-<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#trisurface.TriSurface.selectNodes" title="trisurface.TriSurface.selectNodes"><code class="xref py py-meth docutils literal"><span class="pre">selectNodes()</span></code></a>
+<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#trisurface.TriSurface.selectNodes" title="trisurface.TriSurface.selectNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">selectNodes()</span></code></a>
 Returns the (weighted) average coordinates of the points in the
 selector as <cite>(nelems*nnod,3)</cite> array of coordinates, where
 nnod is the length of the node selector.
@@ -1137,13 +1120,13 @@ in each of the elements of the Mesh.</p>
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
 non-intersecting manifolds.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>The boolean operations are set operations on the enclosed volumes:
-union(&#8216;+&#8217;), difference(&#8216;-&#8216;) or intersection(&#8216;*&#8217;).</p>
+union(‘+’), difference(‘-‘) or intersection(‘*’).</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>surf</cite>: a closed manifold surface</li>
-<li><cite>op</cite>: boolean operation: one of &#8216;+&#8217;, &#8216;-&#8216; or &#8216;*&#8217;.</li>
+<li><cite>op</cite>: boolean operation: one of ‘+’, ‘-‘ or ‘*’.</li>
 <li><cite>filt</cite>: a filter command to be executed on the gtsset output</li>
 <li><cite>ext</cite>: extension of the result file</li>
 <li><cite>check</cite>: boolean: check that the surfaces are not self-intersecting;
@@ -1165,7 +1148,7 @@ the property of the element to which they belong.</p>
 <p>By default, the resulting Mesh is compacted. Compaction can be
 switched off by setting <cite>compact=False</cite>.</p>
 <p>This is a convenient shorthand for</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntitiesMesh</span><span class="p">(</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntitiesMesh</span><span class="p">(</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1173,39 +1156,39 @@ switched off by setting <cite>compact=False</cite>.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.bump" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.bump1">
 <code class="descname">bump1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.bump1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump1" title="coords.Coords.bump1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump1()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump1" title="coords.Coords.bump1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.bump2">
 <code class="descname">bump2</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.bump2" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump2&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump2" title="coords.Coords.bump2"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump2()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump2’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump2" title="coords.Coords.bump2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump2()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#trisurface.TriSurface.cselect" title="trisurface.TriSurface.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for more information.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#trisurface.TriSurface.clip" title="trisurface.TriSurface.clip"><code class="xref py py-meth docutils literal"><span class="pre">clip()</span></code></a>.</p>
+<p>See <a class="reference internal" href="#trisurface.TriSurface.cselect" title="trisurface.TriSurface.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for more information.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#trisurface.TriSurface.clip" title="trisurface.TriSurface.clip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clip()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.centered">
 <code class="descname">centered</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.centered" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;centered&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
+<dd><p>Apply ‘centered’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1219,11 +1202,11 @@ The return value is a Coords object with nelems points.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#trisurface.TriSurface.select" title="trisurface.TriSurface.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a> for more information.</p>
+<p>See <a class="reference internal" href="#trisurface.TriSurface.select" title="trisurface.TriSurface.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> for more information.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1244,7 +1227,7 @@ a compacter scheme.</p>
 <p>If return_index is True, also returns an index specifying the
 index of the new nodes in the old node scheme.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">x</span><span class="p">,[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="p">,</span><span class="n">ind</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">compact</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
@@ -1273,21 +1256,21 @@ index of the new nodes in the old node scheme.</p>
 </div>
 </dd></dl>
 
-<dl class="method">
+<dl class="classmethod">
 <dt id="trisurface.TriSurface.concatenate">
-<code class="descname">concatenate</code><span class="sig-paren">(</span><em>clas</em>, <em>meshes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.concatenate" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>meshes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.concatenate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Concatenate a list of meshes of the same plexitude and eltype</p>
 <p>All Meshes in the list should have the same plexitude.
 Meshes with plexitude are ignored though, to allow empty
 Meshes to be added in.</p>
 <p>Merging of the nodes can be tuned by specifying extra arguments
-that will be passed to <code class="xref py py-meth docutils literal"><span class="pre">Coords:fuse()</span></code>.</p>
+that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords:fuse()</span></code>.</p>
 <p>If any of the meshes has property numbers, the resulting mesh will
 inherit the properties. In that case, any meshes without properties
 will be assigned property 0.
 If all meshes are without properties, so will be the result.</p>
 <p>This is a class method, and should be invoked as follows:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">Mesh</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mesh0</span><span class="p">,</span><span class="n">mesh1</span><span class="p">,</span><span class="n">mesh2</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Mesh</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mesh0</span><span class="p">,</span><span class="n">mesh1</span><span class="p">,</span><span class="n">mesh2</span><span class="p">])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1347,12 +1330,12 @@ Coords item back at the end of the list.</p>
 <li><p class="first"><cite>div</cite>: This should only be used for degree==1.</p>
 <p>With this parameter the generated connections can be further
 subdivided along the connection direction. <cite>div</cite> is either a
-single input for the <code class="xref py py-func docutils literal"><span class="pre">smartSeed()</span></code> function, or a list thereof.
+single input for the <code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code> function, or a list thereof.
 In the latter case, the length of the list should be one less
 than the length of the <cite>coordslist</cite>. Each pair of consecutive
 items from the coordinate list will be connected using the
 seeds generated by the corresponding value from <cite>div</cite>, passed to
-<code class="xref py py-func docutils literal"><span class="pre">smartSeed()</span></code> with <cite>start=1</cite> parameter. Notice that if seed
+<code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code> with <cite>start=1</cite> parameter. Notice that if seed
 values are specified directly as a list of floats, the list
 should not contain the first value (0.0), while the final value
 should be 1.0.</p>
@@ -1383,7 +1366,7 @@ which are to be considered walkable.</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.connectedTo">
-<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.connectedTo" title="Permalink to this definition">¶</a></dt>
+<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>entities</em>, <em>level=0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.connectedTo" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select the elements connected to specific lower entities.</p>
 <p><cite>entities</cite>: int or array_like, int. Entity selector.
 <cite>level</cite>: int. Entity level. Default 0 (nodes).</p>
@@ -1409,7 +1392,7 @@ the same geometry (possibly approximatively) as the original mesh.</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
 <p class="last">Conversion strategies that add new nodes may produce
-double nodes at the common border of elements. The <a class="reference internal" href="#trisurface.TriSurface.fuse" title="trisurface.TriSurface.fuse"><code class="xref py py-meth docutils literal"><span class="pre">fuse()</span></code></a>
+double nodes at the common border of elements. The <a class="reference internal" href="#trisurface.TriSurface.fuse" title="trisurface.TriSurface.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>
 method can be used to merge such coincident nodes. Specifying
 fuse=True will also enforce the fusing. This option become the
 default in future.</p>
@@ -1436,9 +1419,9 @@ for the current element type.</p>
 <dt id="trisurface.TriSurface.convexHull">
 <code class="descname">convexHull</code><span class="sig-paren">(</span><em>dir=None</em>, <em>return_mesh=True</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.convexHull" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the convex hull of a Coords.</p>
-<p>This works like <code class="xref py py-meth docutils literal"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
+<p>This works like <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
 as default. It is equivalent with:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1453,7 +1436,7 @@ all of its data independent of the former.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1482,7 +1465,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with all but the selected elements.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#trisurface.TriSurface.select" title="trisurface.TriSurface.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a>.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#trisurface.TriSurface.select" title="trisurface.TriSurface.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1500,8 +1483,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.cylindrical">
 <code class="descname">cylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;cylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘cylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1533,8 +1516,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.egg">
 <code class="descname">egg</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.egg" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;egg&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.egg" title="coords.Coords.egg"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.egg()</span></code></a> for details.</p>
+<dd><p>Apply ‘egg’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.egg" title="coords.Coords.egg"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.egg()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1556,7 +1539,7 @@ The returned object inherits the matching properties.</p>
 <p>The Mesh is extruded over a given length in the given direction.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>div</cite>: a value accepted as input by the <code class="xref py py-func docutils literal"><span class="pre">smartSeed()</span></code> function.
+<li><cite>div</cite>: a value accepted as input by the <code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code> function.
 It specifies how the extruded direction will be subdivided in
 elements.</li>
 <li><cite>dir</cite>: the direction of the extrusion: either a global axis
@@ -1595,15 +1578,15 @@ elements can be computed.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.flare">
 <code class="descname">flare</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.flare" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;flare&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
+<dd><p>Apply ‘flare’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.fromCS">
 <code class="descname">fromCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.fromCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;fromCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘fromCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1614,7 +1597,7 @@ elements can be computed.</p>
 the elements in the current front. The elements thus reached become
 the new front. An element can be reached from the current element if
 both are connected by a lower entity of the specified level. Default
-level is &#8216;point&#8217;.</p>
+level is ‘point’.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>level</cite>: hierarchy of the geometric items connecting two elements:
@@ -1623,7 +1606,7 @@ the elements of the Mesh itself make sense. There are no
 connections on the upper level.</li>
 </ul>
 <p>The remainder of the parameters are like in
-<code class="xref py py-meth docutils literal"><span class="pre">Adjacency.frontWalk()</span></code>.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Adjacency.frontWalk()</span></code>.</p>
 <p>Returns an array of integers specifying for each element in which step
 the element was reached by the walker.</p>
 </dd></dl>
@@ -1638,14 +1621,14 @@ are merged into a single node.</p>
 <ul class="simple">
 <li><cite>parts</cite>: int array-like with length equal to number of elements.
 If specified, it will be used to split the Mesh into parts (see
-<a class="reference internal" href="#trisurface.TriSurface.splitProp" title="trisurface.TriSurface.splitProp"><code class="xref py py-func docutils literal"><span class="pre">splitProp()</span></code></a>) and do the fuse operation per part.
+<a class="reference internal" href="#trisurface.TriSurface.splitProp" title="trisurface.TriSurface.splitProp"><code class="xref py py-func docutils literal notranslate"><span class="pre">splitProp()</span></code></a>) and do the fuse operation per part.
 Elements for which the value of <cite>nparts</cite> is negative will not
 be involved in the fuse operations.</li>
 <li><cite>nodes</cite>: int array-like: a list of node numbers. If specified,
 only these nodes will be involved in the fuse operation. This
 option can not be used together with the <cite>parts</cite> option.</li>
 <li>Extra arguments for tuning the fuse operation are passed to the
-<code class="xref py py-meth docutils literal"><span class="pre">Coords:fuse()</span></code> method.</li>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords:fuse()</span></code> method.</li>
 </ul>
 </dd></dl>
 
@@ -1661,7 +1644,7 @@ are connected to only one element.</p>
 for inverse lookup of the higher entity (column 0) and its local
 border part number (column 1).</p>
 <p>This is a convenient shorthand for</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntities</span><span class="p">(</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="n">return_indices</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntities</span><span class="p">(</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="n">return_indices</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1689,7 +1672,7 @@ the property of the element to which they belong.</p>
 <p>By default, the resulting Mesh is compacted. Compaction can be
 switched off by setting <cite>compact=False</cite>.</p>
 <p>This is a convenient shorthand for</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntitiesMesh</span><span class="p">(</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntitiesMesh</span><span class="p">(</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1707,7 +1690,7 @@ border of the Mesh.</p>
 <code class="descname">getCells</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.getCells" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the cells of the elements.</p>
 <p>This is a convenient function to create a table with the element
-cells. It is equivalent to <code class="docutils literal"><span class="pre">self.getLowerEntities(3,unique=True)</span></code>,
+cells. It is equivalent to <code class="docutils literal notranslate"><span class="pre">self.getLowerEntities(3,unique=True)</span></code>,
 but this also stores the result internally so that future
 requests can return it without the need for computing it again.</p>
 </dd></dl>
@@ -1718,7 +1701,7 @@ requests can return it without the need for computing it again.</p>
 <dd><p>Get the coords data.</p>
 <p>Returns the full array of coordinates stored in the Mesh object.
 Note that this may contain points that are not used in the mesh.
-<a class="reference internal" href="#trisurface.TriSurface.compact" title="trisurface.TriSurface.compact"><code class="xref py py-meth docutils literal"><span class="pre">compact()</span></code></a> will remove the unused points.</p>
+<a class="reference internal" href="#trisurface.TriSurface.compact" title="trisurface.TriSurface.compact"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compact()</span></code></a> will remove the unused points.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1726,7 +1709,7 @@ Note that this may contain points that are not used in the mesh.
 <code class="descname">getEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.getEdges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the unique edges of all the elements in the Mesh.</p>
 <p>This is a convenient function to create a table with the element
-edges. It is equivalent to <code class="docutils literal"><span class="pre">self.getLowerEntities(1,unique=True)</span></code>,
+edges. It is equivalent to <code class="docutils literal notranslate"><span class="pre">self.getLowerEntities(1,unique=True)</span></code>,
 but this also stores the result internally so that future
 requests can return it without the need for computing it again.</p>
 </dd></dl>
@@ -1743,7 +1726,7 @@ requests can return it without the need for computing it again.</p>
 <code class="descname">getFaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.getFaces" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the unique faces of all the elements in the Mesh.</p>
 <p>This is a convenient function to create a table with the element
-faces. It is equivalent to <code class="docutils literal"><span class="pre">self.getLowerEntities(2,unique=True)</span></code>,
+faces. It is equivalent to <code class="docutils literal notranslate"><span class="pre">self.getLowerEntities(2,unique=True)</span></code>,
 but this also stores the result internally so that future
 requests can return it without the need for computing it again.</p>
 </dd></dl>
@@ -1767,7 +1750,7 @@ the property of the element to which they belong.</p>
 <p>By default, the resulting Mesh is compacted. Compaction can be
 switched off by setting <cite>compact=False</cite>.</p>
 <p>This is a convenient shorthand for</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntitiesMesh</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">getFreeEntitiesMesh</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1799,11 +1782,11 @@ switched off by setting <cite>compact=False</cite>.</p>
 <dt id="trisurface.TriSurface.getLowerEntities">
 <code class="descname">getLowerEntities</code><span class="sig-paren">(</span><em>level=-1</em>, <em>unique=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.getLowerEntities" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the entities of a lower dimensionality.</p>
-<p>If the element type is defined in the <a class="reference internal" href="elements.html#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal"><span class="pre">elements</span></code></a> module,
+<p>If the element type is defined in the <a class="reference internal" href="elements.html#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> module,
 this returns a Connectivity table with the entities of a lower
 dimensionality. The full list of entities with increasing
 dimensionality  0,1,2,3 is:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;edges&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;cells&#39;</span> <span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;edges&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;cells&#39;</span> <span class="p">]</span>
 </pre></div>
 </div>
 <p>If level is negative, the dimensionality returned is relative
@@ -1815,7 +1798,7 @@ For both meshes however,  getLowerEntities(+1) returns the edges.</p>
 entities will appear multiple times. Specifying unique=True will
 return only the unique ones.</p>
 <p>The return value may be an empty table, if the element type does
-not have the requested entities (e.g. the &#8216;point&#8217; type).
+not have the requested entities (e.g. the ‘point’ type).
 If the eltype is not defined, or the requested entity level is
 outside the range 0..3, the return value is None.</p>
 </dd></dl>
@@ -1826,7 +1809,7 @@ outside the range 0..3, the return value is None.</p>
 <dd><p>Return the set of unique node numbers in the Mesh.</p>
 <p>This returns only the node numbers that are effectively used in
 the connectivity table. For a compacted Mesh, it is equivalent to
-<code class="docutils literal"><span class="pre">arange(self.nelems)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">arange(self.nelems)</span></code>.
 This function also stores the result internally so that future
 requests can return it without the need for computing it again.</p>
 </dd></dl>
@@ -1855,8 +1838,8 @@ The return value is a list of element numbers obtained by
 growing the front <cite>nsteps</cite> times.
 The <cite>mode</cite> argument specifies how a single frontal step is done:</p>
 <ul class="simple">
-<li>&#8216;node&#8217; : include all elements that have a node in common,</li>
-<li>&#8216;edge&#8217; : include all elements that have an edge in common.</li>
+<li>‘node’ : include all elements that have a node in common,</li>
+<li>‘edge’ : include all elements that have an edge in common.</li>
 </ul>
 </dd></dl>
 
@@ -1870,7 +1853,7 @@ The <cite>mode</cite> argument specifies how a single frontal step is done:</p>
 Returns an (nelems,) shaped int array with the number of the
 entities from the list that are contained in each of the elements.
 This method can be used in selector expressions like:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hits</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span><span class="n">level</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hits</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span><span class="n">level</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1878,8 +1861,8 @@ This method can be used in selector expressions like:</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.hyperCylindrical">
 <code class="descname">hyperCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.hyperCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;hyperCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.hyperCylindrical()</span></code> for details.</p>
+<dd><p>Apply ‘hyperCylindrical’ transformation to the Geometry object.</p>
+<p>See <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.hyperCylindrical()</span></code> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1896,7 +1879,7 @@ This method can be used in selector expressions like:</p>
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
 non-intersecting manifolds.
-Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal"><span class="pre">check()</span></code></a> method to find out.</p>
+Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>surf</cite>: a closed manifold surface</li>
@@ -1911,8 +1894,8 @@ if one of them is, the set of self-intersecting faces is written
 <dl class="method">
 <dt id="trisurface.TriSurface.isopar">
 <code class="descname">isopar</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.isopar" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;isopar&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
+<dd><p>Apply ‘isopar’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1920,7 +1903,7 @@ if one of them is, the set of self-intersecting faces is written
 <code class="descname">largestByConnection</code><span class="sig-paren">(</span><em>level=0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.largestByConnection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the largest connected part of the Mesh.</p>
 <p>This is equivalent with, but more efficient than</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">splitByConnection</span><span class="p">(</span><span class="n">level</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">splitByConnection</span><span class="p">(</span><span class="n">level</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1937,12 +1920,12 @@ returned None.</p>
 <dt id="trisurface.TriSurface.lengths">
 <code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.lengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the length of all elements in a level-1 Mesh.</p>
-<p>For a Mesh with eltype &#8216;line2&#8217;, the lengths are exact. For other
-eltypes, a conversion to &#8216;line2&#8217; is done before computing the lengths.
+<p>For a Mesh with eltype ‘line2’, the lengths are exact. For other
+eltypes, a conversion to ‘line2’ is done before computing the lengths.
 This may produce an exact result, an approximated result or no result
 (if the conversion fails).</p>
 <p>If succesful, returns an (nelems,) float array with the lengths.
-Returns None if the Mesh level is not 1, or the conversion to &#8216;line2&#8217;
+Returns None if the Mesh level is not 1, or the conversion to ‘line2’
 does not succeed.</p>
 </dd></dl>
 
@@ -1965,14 +1948,14 @@ does not succeed.</p>
 <li>the (signed) volume of the element if the Mesh is of level 3.</li>
 </ul>
 <p>The level volumes can be computed directly for Meshes of eltypes
-&#8216;line2&#8217;, &#8216;tri3&#8217; and &#8216;tet4&#8217; and will produce accurate results.
+‘line2’, ‘tri3’ and ‘tet4’ and will produce accurate results.
 All other Mesh types are converted to one of these before computing
 the level volumes. Conversion may result in approximation of the
 results. If conversion can not be performed, None is returned.</p>
 <p>If succesful, returns an (nelems,) float array with the level
 volumes of the elements.
 Returns None if the Mesh level is 0, or the conversion to the
-level&#8217;s base element was unsuccesful.</p>
+level’s base element was unsuccesful.</p>
 <p>Note that for level-3 Meshes, negative volumes will be returned
 for elements having a reversed node ordering.</p>
 </dd></dl>
@@ -1980,22 +1963,22 @@ for elements having a reversed node ordering.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.map">
 <code class="descname">map</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.map" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
+<dd><p>Apply ‘map’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.map1">
 <code class="descname">map1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.map1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
+<dd><p>Apply ‘map1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.mapd">
 <code class="descname">mapd</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.mapd" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;mapd&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
+<dd><p>Apply ‘mapd’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2011,7 +1994,7 @@ which are to be considered connectors between elements. If None,
 all nodes are considered connections.</li>
 </ul>
 <p>The remainder of the parameters are like in
-<code class="xref py py-meth docutils literal"><span class="pre">Adjacency.frontWalk()</span></code>.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Adjacency.frontWalk()</span></code>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2029,14 +2012,14 @@ and are both without duplicates.</p>
 <dd><p>Match nodes of coords with nodes of self.</p>
 <p>coords can be a Coords or a Mesh object
 This is a convenience function equivalent to</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>or</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>See also <code class="xref py py-meth docutils literal"><span class="pre">Coords.match()</span></code></p>
+<p>See also <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.match()</span></code></p>
 </dd></dl>
 
 <dl class="method">
@@ -2049,7 +2032,7 @@ This is a convenience function equivalent to</p>
 <dt id="trisurface.TriSurface.meanNodes">
 <code class="descname">meanNodes</code><span class="sig-paren">(</span><em>nodsel</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.meanNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create nodes from the existing nodes of a mesh.</p>
-<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#trisurface.TriSurface.selectNodes" title="trisurface.TriSurface.selectNodes"><code class="xref py py-meth docutils literal"><span class="pre">selectNodes()</span></code></a>
+<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#trisurface.TriSurface.selectNodes" title="trisurface.TriSurface.selectNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">selectNodes()</span></code></a>
 Returns the mean coordinates of the points in the selector as
 <cite>(nelems*nnod,3)</cite> array of coordinates, where nnod is the length
 of the node selector.</p>
@@ -2151,16 +2134,16 @@ is lower than 2).</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>sort</cite>: str. Weighted sorting method. It can assume values
-&#8216;number&#8217; (default), &#8216;length&#8217;, &#8216;area&#8217;, &#8216;volume&#8217;.</li>
+‘number’ (default), ‘length’, ‘area’, ‘volume’.</li>
 <li><cite>nparts</cite>: is the equivalent of parameter <cite>maxval</cite> in
-<code class="xref py py-meth docutils literal"><span class="pre">Mesh.frontWalk()</span></code>.
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.frontWalk()</span></code>.
 Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
 </ul>
 <p>The remainder of the parameters are like in
-<code class="xref py py-meth docutils literal"><span class="pre">Mesh.frontWalk()</span></code>.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.frontWalk()</span></code>.</p>
 <p>The Mesh is partitioned in parts in which all elements are
 connected. Two elements are connected if it is possible to draw a
 continuous (poly)line from a point in one element to a point in
@@ -2169,7 +2152,7 @@ The partitioning is returned as a integer array having a value
 for each element corresponding to the part number it belongs to.</p>
 <p>By default the parts are sorted in decreasing order of the number
 of elements. If you specify nparts, you may wish to switch off the
-sorting by specifying sort=&#8217;&#8216;.</p>
+sorting by specifying sort=’‘.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2178,7 +2161,7 @@ sorting by specifying sort=&#8217;&#8216;.</p>
 <dd><p>Return a Mesh with the border elements removed.</p>
 <p>If nodal is True all elements connected to a border node are removed.
 If nodal is False, it is a convenient shorthand for</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">cselect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getBorderElems</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">cselect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getBorderElems</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2186,29 +2169,29 @@ If nodal is False, it is a convenient shorthand for</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.position">
 <code class="descname">position</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.position" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;position&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
+<dd><p>Apply ‘position’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.projectOnCylinder">
 <code class="descname">projectOnCylinder</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.projectOnCylinder" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnCylinder&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnCylinder’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.projectOnPlane">
 <code class="descname">projectOnPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.projectOnPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnPlane&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnPlane’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.projectOnSphere">
 <code class="descname">projectOnSphere</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.projectOnSphere" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnSphere&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnSphere’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2259,7 +2242,7 @@ Property numbers propagate to the children. If return_indices</p>
 <ul class="simple">
 <li><cite>dir</cite>: int: direction of the reflection (default 0)</li>
 <li><cite>pos</cite>: float: offset of the mirror plane from origin (default 0.0)</li>
-<li><cite>reverse</cite>: boolean: if True, the <code class="xref py py-meth docutils literal"><span class="pre">Mesh.reverse()</span></code> method is
+<li><cite>reverse</cite>: boolean: if True, the <code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.reverse()</span></code> method is
 called after the reflection to undo the element reversal caused
 by the reflection of its coordinates. This will in most cases have
 the desired effect. If not however, the user can set this to False
@@ -2289,32 +2272,11 @@ number positions.</p>
 <p>order can also be a predefined value that will generate the node
 index automatically:</p>
 <ul class="simple">
-<li>&#8216;elems&#8217;: the nodes are number in order of their appearance in the
+<li>‘elems’: the nodes are number in order of their appearance in the
 Mesh connectivity.</li>
-<li>&#8216;random&#8217;: the nodes are numbered randomly.</li>
-<li>&#8216;front&#8217;: the nodes are numbered in order of their frontwalk.</li>
+<li>‘random’: the nodes are numbered randomly.</li>
+<li>‘front’: the nodes are numbered in order of their frontwalk.</li>
 </ul>
-</dd></dl>
-
-<dl class="method">
-<dt id="trisurface.TriSurface.renumberElems">
-<code class="descname">renumberElems</code><span class="sig-paren">(</span><em>order='nodes'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.renumberElems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Reorder the elements of a Mesh.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>order</cite>: either a 1-D integer array with a permutation of
-<code class="docutils literal"><span class="pre">arange(self.nelems())</span></code>, specifying the requested order, or one of
-the following predefined strings:<ul>
-<li>&#8216;nodes&#8217;: order the elements in increasing node number order.</li>
-<li>&#8216;random&#8217;: number the elements in a random order.</li>
-<li>&#8216;reverse&#8217;: number the elements in reverse order.</li>
-</ul>
-</li>
-</ul>
-<p>Returns a Mesh equivalent with self but with the elements ordered as
-specified.</p>
-<p><code class="xref py py-meth docutils literal"><span class="pre">Connectivity.renumberElems()</span></code> is a deprecated alias for
-<code class="xref py py-meth docutils literal"><span class="pre">Connectivity.reorder()</span></code></p>
 </dd></dl>
 
 <dl class="method">
@@ -2324,25 +2286,23 @@ specified.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>order</cite>: either a 1-D integer array with a permutation of
-<code class="docutils literal"><span class="pre">arange(self.nelems())</span></code>, specifying the requested order, or one of
+<code class="docutils literal notranslate"><span class="pre">arange(self.nelems())</span></code>, specifying the requested order, or one of
 the following predefined strings:<ul>
-<li>&#8216;nodes&#8217;: order the elements in increasing node number order.</li>
-<li>&#8216;random&#8217;: number the elements in a random order.</li>
-<li>&#8216;reverse&#8217;: number the elements in reverse order.</li>
+<li>‘nodes’: order the elements in increasing node number order.</li>
+<li>‘random’: number the elements in a random order.</li>
+<li>‘reverse’: number the elements in reverse order.</li>
 </ul>
 </li>
 </ul>
 <p>Returns a Mesh equivalent with self but with the elements ordered as
 specified.</p>
-<p><code class="xref py py-meth docutils literal"><span class="pre">Connectivity.renumberElems()</span></code> is a deprecated alias for
-<code class="xref py py-meth docutils literal"><span class="pre">Connectivity.reorder()</span></code></p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.replace">
 <code class="descname">replace</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.replace" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;replace&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.replace" title="coords.Coords.replace"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.replace()</span></code></a> for details.</p>
+<dd><p>Apply ‘replace’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.replace" title="coords.Coords.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.replace()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2378,10 +2338,10 @@ the maximum size are not rescaled.</p>
 <li>for 1D elements: reverse the traversal direction,</li>
 <li>for 2D elements: reverse the direction of the positive normal,</li>
 <li>for 3D elements: reverse inside and outside directions of the
-element&#8217;s border surface. This also changes the sign of the
-elementt&#8217;s volume.</li>
+element’s border surface. This also changes the sign of the
+elementt’s volume.</li>
 </ul>
-<p>The <a class="reference internal" href="#trisurface.TriSurface.reflect" title="trisurface.TriSurface.reflect"><code class="xref py py-meth docutils literal"><span class="pre">reflect()</span></code></a> method by default calls this method to undo
+<p>The <a class="reference internal" href="#trisurface.TriSurface.reflect" title="trisurface.TriSurface.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reflect()</span></code></a> method by default calls this method to undo
 the element reversal caused by the reflection operation.</p>
 <p>Parameters:</p>
 <p>-<cite>sel</cite>: a selector (index or True/False array)</p>
@@ -2401,34 +2361,34 @@ into volumes.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.rollAxes">
 <code class="descname">rollAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.rollAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rollAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘rollAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.rot">
 <code class="descname">rot</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.rot" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.rotate">
 <code class="descname">rotate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.rotate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.scale">
 <code class="descname">scale</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.scale" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;scale&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
+<dd><p>Apply ‘scale’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -2445,7 +2405,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with only the selected elements.</p>
-<p>See <a class="reference internal" href="#trisurface.TriSurface.cselect" title="trisurface.TriSurface.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
+<p>See <a class="reference internal" href="#trisurface.TriSurface.cselect" title="trisurface.TriSurface.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2494,7 +2454,7 @@ color.</p>
 <li><p class="first"><cite>prop</cite>: a single integer value or a list/array of integer values.
 If the number of passed values is less than the number of elements,
 they wil be repeated. If you give more, they will be ignored.</p>
-<p>The special value &#8216;range&#8217; will set the property numbers
+<p>The special value ‘range’ will set the property numbers
 equal to the element number.</p>
 <p>A value None (default) removes the properties from the Geometry.</p>
 </li>
@@ -2538,15 +2498,15 @@ with different property attributes.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.shear">
 <code class="descname">shear</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.shear" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;shear&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
+<dd><p>Apply ‘shear’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.spherical">
 <code class="descname">spherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.spherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;spherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘spherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2554,9 +2514,9 @@ with different property attributes.</p>
 <code class="descname">splitByConnection</code><span class="sig-paren">(</span><em>level=0</em>, <em>startat=0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.splitByConnection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split the Mesh into connected parts.</p>
 <p>The parameters <cite>level</cite> and <cite>startat</cite> are like in
-<code class="xref py py-meth docutils literal"><span class="pre">Mesh.frontWalk()</span></code>.
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.frontWalk()</span></code>.
 The parameter <cite>sort</cite> is like in
-<code class="xref py py-meth docutils literal"><span class="pre">Mesh.partitionByConnection()</span></code>.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.partitionByConnection()</span></code>.</p>
 <p>Returns a list of Meshes that each form a connected part.
 By default the parts are sorted in decreasing order of the number
 of elements.</p>
@@ -2615,12 +2575,12 @@ off for efficiency reasons.</p>
 <li><cite>ndiv</cite>: specifies the number (and place) of divisions (seeds)
 along the edges of the elements. Accepted type and value depend
 on the element type of the Mesh. Currently implemented:<ul>
-<li>&#8216;tri3&#8217;: ndiv is a single int value specifying the number of
+<li>‘tri3’: ndiv is a single int value specifying the number of
 divisions (of equal size) for each edge.</li>
-<li>&#8216;quad4&#8217;: ndiv is a sequence of two int values nx,ny, specifying
+<li>‘quad4’: ndiv is a sequence of two int values nx,ny, specifying
 the number of divisions along the first, resp. second
 parametric direction of the element</li>
-<li>&#8216;hex8&#8217;: ndiv is a sequence of three int values nx,ny,nz specifying
+<li>‘hex8’: ndiv is a sequence of three int values nx,ny,nz specifying
 the number of divisions along the first, resp. second and the third
 parametric direction of the element</li>
 </ul>
@@ -2633,23 +2593,23 @@ element of the original Mesh.</li>
 smaller elements of the same type.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p class="last">This is currently only implemented for Meshes of type &#8216;tri3&#8217;
-and &#8216;quad4&#8217; and &#8216;hex8&#8217; and for the derived class &#8216;TriSurface&#8217;.</p>
+<p class="last">This is currently only implemented for Meshes of type ‘tri3’
+and ‘quad4’ and ‘hex8’ and for the derived class ‘TriSurface’.</p>
 </div>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.superSpherical">
 <code class="descname">superSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.superSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;superSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘superSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.swapAxes">
 <code class="descname">swapAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.swapAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;swapAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘swapAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2693,9 +2653,9 @@ It should be one of the following:</p>
 <ul class="simple">
 <li>a single (integer) point number (&lt; the number of points in the Formex)</li>
 <li>a list of point numbers</li>
-<li>one of the special strings: &#8216;all&#8217;, &#8216;any&#8217;, &#8216;none&#8217;</li>
+<li>one of the special strings: ‘all’, ‘any’, ‘none’</li>
 </ul>
-<p>The default (&#8216;all&#8217;) will flag all the elements that have all their
+<p>The default (‘all’) will flag all the elements that have all their
 nodes between the planes x=min and x=max, i.e. the elements that
 fall completely between these planes. One of the two clipping planes
 may be left unspecified.</p>
@@ -2704,24 +2664,24 @@ may be left unspecified.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.toCS">
 <code class="descname">toCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.toCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.toCurve">
 <code class="descname">toCurve</code><span class="sig-paren">(</span><em>connect=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.toCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Mesh to a Curve.</p>
-<p>If the element type is one of &#8216;line*&#8217; types, the Mesh is converted
+<p>If the element type is one of ‘line*’ types, the Mesh is converted
 to a Curve. The type of the returned Curve is dependent on the
 element type of the Mesh:</p>
 <ul class="simple">
-<li>&#8216;line2&#8217;: PolyLine,</li>
-<li>&#8216;line3&#8217;: BezierSpline (degree 2),</li>
-<li>&#8216;line4&#8217;: BezierSpline (degree 3)</li>
+<li>‘line2’: PolyLine,</li>
+<li>‘line3’: BezierSpline (degree 2),</li>
+<li>‘line4’: BezierSpline (degree 3)</li>
 </ul>
 <p>If connect is False, this is equivalent with</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Any other type will raise an exception.</p>
@@ -2730,8 +2690,8 @@ element type of the Mesh:</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.toCylindrical">
 <code class="descname">toCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.toCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2763,8 +2723,8 @@ length self.nelems(), and converting the data type to integer.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.toSpherical">
 <code class="descname">toSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.toSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2773,10 +2733,10 @@ length self.nelems(), and converting the data type to integer.</p>
 <dd><p>Convert a Mesh to a TriSurface.</p>
 <p>Only Meshes of level 2 (surface) and 3 (volume) can be converted to a
 TriSurface. For a level 3 Mesh, the border Mesh is taken first.
-A level 2 Mesh is converted to element type &#8216;tri3&#8217; and then to a
+A level 2 Mesh is converted to element type ‘tri3’ and then to a
 TriSurface.
 The resulting TriSurface is only fully equivalent with the input
-Mesh if the latter has element type &#8216;tri3&#8217;.</p>
+Mesh if the latter has element type ‘tri3’.</p>
 <p>On success, returns a TriSurface corresponding with the input Mesh.
 If the Mesh can not be converted to a TriSurface, an error is raised.</p>
 </dd></dl>
@@ -2784,29 +2744,29 @@ If the Mesh can not be converted to a TriSurface, an error is raised.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.transformCS">
 <code class="descname">transformCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.transformCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;transformCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘transformCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.translate">
 <code class="descname">translate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.translate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.trl">
 <code class="descname">trl</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.trl" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.volumes">
 <code class="descname">volumes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.volumes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the signed volume of all the mesh elements</p>
-<p>For a &#8216;tet4&#8217; tetraeder Mesh, the volume of the elements is calculated
+<p>For a ‘tet4’ tetraeder Mesh, the volume of the elements is calculated
 as 1/3 * surface of base * height.</p>
 <p>For other Mesh types the volumes are calculated by first splitting
 the elements into tetraeder elements.</p>
@@ -2818,7 +2778,7 @@ value is None.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.webgl">
-<code class="descname">webgl</code><span class="sig-paren">(</span><em>S</em>, <em>name</em>, <em>caption=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.webgl" title="Permalink to this definition">¶</a></dt>
+<code class="descname">webgl</code><span class="sig-paren">(</span><em>name</em>, <em>caption=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.webgl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a WebGL model of a surface</p>
 <ul class="simple">
 <li><cite>S</cite>: TriSurface</li>
@@ -2841,7 +2801,7 @@ elements that have the property val, resp. one of the values in val.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-trisurface">
-<h2>11.2. Functions defined in module trisurface<a class="headerlink" href="#functions-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
+<h2>5.2. Functions defined in module trisurface<a class="headerlink" href="#functions-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="trisurface.stlConvert">
 <code class="descclassname">trisurface.</code><code class="descname">stlConvert</code><span class="sig-paren">(</span><em>stlname</em>, <em>outname=None</em>, <em>binary=False</em>, <em>options='-d'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.stlConvert" title="Permalink to this definition">¶</a></dt>
@@ -2850,21 +2810,21 @@ elements that have the property val, resp. one of the values in val.</p>
 <ul class="simple">
 <li><cite>stlname</cite>: name of an existing .stl file (either ascii or binary).</li>
 <li><cite>outname</cite>: name of the output file. The extension defines the format
-and should be one of &#8216;.off&#8217;, &#8216;.gts&#8217;, &#8216;.stl&#8217;, &#8216;.stla&#8217;, or .stlb&#8217;.
-As a convenience, if a file extension only is given (other than &#8216;.stl&#8217;),
+and should be one of ‘.off’, ‘.gts’, ‘.stl’, ‘.stla’, or .stlb’.
+As a convenience, if a file extension only is given (other than ‘.stl’),
 then the outname will be constructed by changing the extension of the
 input <cite>stlname</cite>.</li>
-<li><cite>binary</cite>: if the extension of <cite>outname</cite> is &#8216;.stl&#8217;, defines whether
+<li><cite>binary</cite>: if the extension of <cite>outname</cite> is ‘.stl’, defines whether
 the output format is a binary or ascii STL format.</li>
 </ul>
 <p>If the outname file exists and its mtime is more recent than the stlname,
 the outname file is considered uptodate and the conversion program will
 not be run.</p>
 <p>The conversion program will be choosen depending on the extension.
-This uses the external commands &#8216;admesh&#8217; or &#8216;stl2gts&#8217;.</p>
+This uses the external commands ‘admesh’ or ‘stl2gts’.</p>
 <p>The return value is a tuple of the output file name, the conversion
 program exit code (0 if succesful) and the stdout of the conversion
-program (or a &#8216;file is already uptodate&#8217; message).</p>
+program (or a ‘file is already uptodate’ message).</p>
 </dd></dl>
 
 <dl class="function">
@@ -2873,8 +2833,8 @@ program (or a &#8216;file is already uptodate&#8217; message).</p>
 <dd><p>Read a surface from .stl file.</p>
 <p>This is done by first coverting the .stl to .gts or .off format.
 The name of the intermediate file may be specified. If not, it will be
-generated by changing the extension of fn to &#8216;.gts&#8217; or &#8216;.off&#8217; depending
-on the setting of the &#8216;surface/stlread&#8217; config setting.</p>
+generated by changing the extension of fn to ‘.gts’ or ‘.off’ depending
+on the setting of the ‘surface/stlread’ config setting.</p>
 <p>Return a coords,edges,faces or a coords,elems tuple, depending on the
 intermediate format.</p>
 </dd></dl>
@@ -2885,7 +2845,7 @@ intermediate format.</p>
 <dd><p>Calculate curvature parameters at the nodes.</p>
 <p>Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
 This uses the nodes that are connected to the node via a shortest
-path of &#8216;neighbours&#8217; edges.
+path of ‘neighbours’ edges.
 Eight values are returned: the Gaussian and mean curvature, the
 shape index, the curvedness, the principal curvatures and the
 principal directions.</p>
@@ -2907,25 +2867,25 @@ border line.</li>
 <p>The return value is a TriSurface filling the hole inside the border.</p>
 <p>There are currently two fill methods available:</p>
 <ul class="simple">
-<li>&#8216;radial&#8217;: this method adds a central point and connects all border
+<li>‘radial’: this method adds a central point and connects all border
 segments with the center to create triangles.</li>
-<li>&#8216;border&#8217;: this method creates subsequent triangles by connecting the
+<li>‘border’: this method creates subsequent triangles by connecting the
 endpoints of two consecutive border segments and thus works its way
 inwards until the hole is closed. Triangles are created at the line
 segments that form the smallest angle.</li>
 </ul>
-<p>The &#8216;radial&#8217; method produces nice results if the border is relative smooth,
+<p>The ‘radial’ method produces nice results if the border is relative smooth,
 nearly convex and nearly planar. It adds an extra point though, which may
 be unwanted. On irregular 3D borders there is a high change that the
 result contains intersecting triangles.</p>
-<p>This &#8216;border&#8217; method is slower on large borders, does not introduce any
+<p>This ‘border’ method is slower on large borders, does not introduce any
 new point and has a better chance of avoiding intersecting triangles
 on irregular 3D borders.</p>
 <p>The resulting surface can be checked for intersecting triangles by the
-<code class="xref py py-meth docutils literal"><span class="pre">check()</span></code> method.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code> method.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p class="last">Because the &#8216;border&#8217; does not create any new points, the
+<p class="last">Because the ‘border’ does not create any new points, the
 returned surface will use the same point coordinate array as the input
 object.</p>
 </div>
@@ -2995,12 +2955,12 @@ nelems where the triangles of remove have been removed.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="utils.html" title="12. utils — A collection of miscellaneous utility functions."
+          <a href="utils.html" title="6. utils — A collection of miscellaneous utility functions."
              >next</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="10. elements — Definition of elements."
+          <a href="elements.html" title="4. elements — Definition of elements."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -3008,9 +2968,9 @@ nelems where the triangles of remove have been removed.</p>
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

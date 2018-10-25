@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>30. gui.image — Saving OpenGL renderings to image files. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>5. gui.image — Saving OpenGL renderings to image files. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
-    <link rel="next" title="31. gui.imageViewer — A general image viewer" href="gui.imageViewer.html" />
-    <link rel="prev" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget." href="gui.viewport.html" />
+    <link rel="next" title="6. gui.imageViewer — A general image viewer" href="gui.imageViewer.html" />
+    <link rel="prev" title="4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget." href="gui.viewport.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -77,48 +64,44 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.imageViewer.html" title="31. gui.imageViewer — A general image viewer"
+          <a href="gui.imageViewer.html" title="6. gui.imageViewer — A general image viewer"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.viewport.html" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
+          <a href="gui.viewport.html" title="4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">30. <code class="docutils literal"><span class="pre">gui.image</span></code> &#8212; Saving OpenGL renderings to image files.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-image">30.1. Classes defined in module gui.image</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-image">30.2. Functions defined in module gui.image</a></li>
+<li><a class="reference internal" href="#">5. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-image">5.1. Classes defined in module gui.image</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-image">5.2. Functions defined in module gui.image</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.viewport.html"
-                        title="previous chapter">29. <code class="docutils literal"><span class="pre">gui.viewport</span></code> &#8212; Interactive OpenGL Canvas embedded in a Qt4 widget.</a></p>
+                        title="previous chapter">4. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt4 widget.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.imageViewer.html"
-                        title="next chapter">31. <code class="docutils literal"><span class="pre">gui.imageViewer</span></code> &#8212; A general image viewer</a></p>
-  
+                        title="next chapter">6. <code class="docutils literal notranslate"><span class="pre">gui.imageViewer</span></code> — A general image viewer</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,25 +111,25 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.image">
-<span id="gui-image-saving-opengl-renderings-to-image-files"></span><span id="sec-ref-gui-image"></span><h1>30. <a class="reference internal" href="#module-gui.image" title="gui.image: Saving OpenGL renderings to image files."><code class="xref py py-mod docutils literal"><span class="pre">gui.image</span></code></a> &#8212; Saving OpenGL renderings to image files.<a class="headerlink" href="#module-gui.image" title="Permalink to this headline">¶</a></h1>
+<span id="gui-image-saving-opengl-renderings-to-image-files"></span><span id="sec-ref-gui-image"></span><h1>5. <a class="reference internal" href="#module-gui.image" title="gui.image: Saving OpenGL renderings to image files."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.image</span></code></a> — Saving OpenGL renderings to image files.<a class="headerlink" href="#module-gui.image" title="Permalink to this headline">¶</a></h1>
 <p>This module defines some functions that can be used to save the
 OpenGL rendering and the pyFormex GUI to image files. There are even
 provisions for automatic saving to a series of files and creating
 a movie from these images.</p>
 <div class="section" id="classes-defined-in-module-gui-image">
-<h2>30.1. Classes defined in module gui.image<a class="headerlink" href="#classes-defined-in-module-gui-image" title="Permalink to this headline">¶</a></h2>
+<h2>5.1. Classes defined in module gui.image<a class="headerlink" href="#classes-defined-in-module-gui-image" title="Permalink to this headline">¶</a></h2>
 </div>
 <div class="section" id="functions-defined-in-module-gui-image">
-<h2>30.2. Functions defined in module gui.image<a class="headerlink" href="#functions-defined-in-module-gui-image" title="Permalink to this headline">¶</a></h2>
+<h2>5.2. Functions defined in module gui.image<a class="headerlink" href="#functions-defined-in-module-gui-image" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.image.imageFormats">
 <code class="descclassname">gui.image.</code><code class="descname">imageFormats</code><span class="sig-paren">(</span><em>mode='w'</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.image.imageFormats" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of the valid image formats.</p>
-<p>image formats are lower case strings as &#8216;png&#8217;, &#8216;gif&#8217;, &#8216;ppm&#8217;, &#8216;eps&#8217;, etc.
+<p>image formats are lower case strings as ‘png’, ‘gif’, ‘ppm’, ‘eps’, etc.
 The available image formats are derived from the installed software.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>mode</cite>: &#8216;w&#8217; or &#8216;r&#8217;, for formats that can be written or read.</li>
+<li><cite>mode</cite>: ‘w’ or ‘r’, for formats that can be written or read.</li>
 </ul>
 </dd></dl>
 
@@ -169,7 +152,7 @@ The available image formats are derived from the installed software.</p>
 <dd><p>Determine the image format from an extension.</p>
 <p>The extension may or may not have an initial dot and may be in upper or
 lower case. The format is equal to the extension characters in lower case.
-If the supplied extension is empty, the default format &#8216;png&#8217; is returned.</p>
+If the supplied extension is empty, the default format ‘png’ is returned.</p>
 </dd></dl>
 
 <dl class="function">
@@ -189,7 +172,7 @@ fmt is the image file format</p>
 If a window is specified, the named window is saved.
 Else, the main pyFormex window is saved.</p>
 <p>If crop is given, the specified rectangle is cropped.
-If crop=&#8217;canvas&#8217;, windowname is set to main pyFormex window
+If crop=’canvas’, windowname is set to main pyFormex window
 and crop to canvas rectangle.</p>
 <p>In all cases, the GUI and current canvas are raised.</p>
 </dd></dl>
@@ -217,16 +200,16 @@ next generated file name.
 Filenames are generated by incrementing a numeric part of the name.
 If the supplied filename (after removing the extension) has a trailing
 numeric part, subsequent images will be numbered continuing from this
-number. Otherwise a numeric part &#8216;-000&#8217; will be added to the filename.</p>
+number. Otherwise a numeric part ‘-000’ will be added to the filename.</p>
 <p>If window is True, the full pyFormex window is saved.
 If window and border are True, the window decorations will be included.
 If window is False, only the current canvas viewport is saved.</p>
-<p>If grab is True, the external &#8216;import&#8217; program is used to grab the
+<p>If grab is True, the external ‘import’ program is used to grab the
 window from the screen buffers. This is required by the border and
 window options.</p>
-<p>If hotkey is True, a new image will be saved by hitting the &#8216;S&#8217; key.
+<p>If hotkey is True, a new image will be saved by hitting the ‘S’ key.
 If autosave is True, a new image will be saved on each execution of
-the &#8216;draw&#8217; function.
+the ‘draw’ function.
 If neither hotkey nor autosave are True, images can only be saved by
 executing the saveNext() function from a script.</p>
 <p>If no format is specified, it is derived from the filename extension.
@@ -251,16 +234,16 @@ next generated file name.
 Filenames are generated by incrementing a numeric part of the name.
 If the supplied filename (after removing the extension) has a trailing
 numeric part, subsequent images will be numbered continuing from this
-number. Otherwise a numeric part &#8216;-000&#8217; will be added to the filename.</p>
+number. Otherwise a numeric part ‘-000’ will be added to the filename.</p>
 <p>If window is True, the full pyFormex window is saved.
 If window and border are True, the window decorations will be included.
 If window is False, only the current canvas viewport is saved.</p>
-<p>If grab is True, the external &#8216;import&#8217; program is used to grab the
+<p>If grab is True, the external ‘import’ program is used to grab the
 window from the screen buffers. This is required by the border and
 window options.</p>
-<p>If hotkey is True, a new image will be saved by hitting the &#8216;S&#8217; key.
+<p>If hotkey is True, a new image will be saved by hitting the ‘S’ key.
 If autosave is True, a new image will be saved on each execution of
-the &#8216;draw&#8217; function.
+the ‘draw’ function.
 If neither hotkey nor autosave are True, images can only be saved by
 executing the saveNext() function from a script.</p>
 <p>If no format is specified, it is derived from the filename extension.
@@ -286,7 +269,7 @@ or not.</p>
 <p>This changes the background color of an .xpm image to the given value.
 fn is the filename of an .xpm image.
 color is a string with the new background color, e.g. in web format
-(&#8216;#FFF&#8217; or &#8216;#FFFFFF&#8217; is white). A special value &#8216;None&#8217; may be used
+(‘#FFF’ or ‘#FFFFFF’ is white). A special value ‘None’ may be used
 to set a transparent background.
 The current background color is selected from the lower left pixel.</p>
 </dd></dl>
@@ -317,20 +300,20 @@ interpreted by the shell.</li>
 This will also define the type of output file, and the extra parameters
 that can be passed. The external program has to be installed on the
 computer. The default is <cite>convert</cite>, which will create animated gif.
-Other possible values are &#8216;mencoder&#8217; and &#8216;ffmeg&#8217;, creating meg4
+Other possible values are ‘mencoder’ and ‘ffmeg’, creating meg4
 encode movies from jpeg input files.</li>
 <li><cite>outfn</cite>: string: output file name (not including the extension).
 Default is output.</li>
 </ul>
 <p>Other parameters may be passed and may be needed, depending on the
-converter program used. Thus, for the default &#8216;convert&#8217; program,
+converter program used. Thus, for the default ‘convert’ program,
 each extra keyword parameter will be translated to an option
-&#8216;-keyword value&#8217; for the command.</p>
+‘-keyword value’ for the command.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">createMovie</span><span class="p">(</span><span class="s1">&#39;images*.png&#39;</span><span class="p">,</span><span class="n">delay</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">colors</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">createMovie</span><span class="p">(</span><span class="s1">&#39;images*.png&#39;</span><span class="p">,</span><span class="n">delay</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">colors</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>will create an animated gif &#8216;output.gif&#8217;.</p>
+<p>will create an animated gif ‘output.gif’.</p>
 </dd></dl>
 
 <dl class="function">
@@ -358,12 +341,12 @@ each extra keyword parameter will be translated to an option
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.imageViewer.html" title="31. gui.imageViewer — A general image viewer"
+          <a href="gui.imageViewer.html" title="6. gui.imageViewer — A general image viewer"
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.viewport.html" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
+          <a href="gui.viewport.html" title="4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -371,9 +354,9 @@ each extra keyword parameter will be translated to an option
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

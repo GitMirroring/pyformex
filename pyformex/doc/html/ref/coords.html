@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="2. formex — Formex algebra in Python" href="formex.html" />
     <link rel="prev" title="pyFormex reference manual" href="../refman.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -82,43 +69,39 @@
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">1. <code class="docutils literal"><span class="pre">coords</span></code> &#8212; A structured collection of 3D coordinates.</a><ul>
+<li><a class="reference internal" href="#">1. <code class="docutils literal notranslate"><span class="pre">coords</span></code> — A structured collection of 3D coordinates.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-coords">1.1. Classes defined in module coords</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-coords">1.2. Functions defined in module coords</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="../refman.html"
                         title="previous chapter">pyFormex reference manual</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="formex.html"
-                        title="next chapter">2. <code class="docutils literal"><span class="pre">formex</span></code> &#8212; Formex algebra in Python</a></p>
-  
+                        title="next chapter">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,39 +111,39 @@
           <div class="body" role="main">
             
   <div class="section" id="module-coords">
-<span id="coords-a-structured-collection-of-3d-coordinates"></span><span id="sec-ref-coords"></span><h1>1. <a class="reference internal" href="#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal"><span class="pre">coords</span></code></a> &#8212; A structured collection of 3D coordinates.<a class="headerlink" href="#module-coords" title="Permalink to this headline">¶</a></h1>
-<p>The <a class="reference internal" href="#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal"><span class="pre">coords</span></code></a> module defines the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> class, which is the basic
+<span id="coords-a-structured-collection-of-3d-coordinates"></span><span id="sec-ref-coords"></span><h1>1. <a class="reference internal" href="#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal notranslate"><span class="pre">coords</span></code></a> — A structured collection of 3D coordinates.<a class="headerlink" href="#module-coords" title="Permalink to this headline">¶</a></h1>
+<p>The <a class="reference internal" href="#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal notranslate"><span class="pre">coords</span></code></a> module defines the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> class, which is the basic
 data structure in pyFormex to store the coordinates of points in a 3D space.</p>
 <p>This module implements a data class for storing large sets of 3D coordinates
 and provides an extensive set of methods for transforming these coordinates.
-Most of pyFormex&#8217;s classes which represent geometry (e.g. <code class="xref py py-class docutils literal"><span class="pre">Geometry</span></code>,
-<code class="xref py py-class docutils literal"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal"><span class="pre">Mesh</span></code>, <code class="xref py py-class docutils literal"><span class="pre">TriSurface</span></code>, <code class="xref py py-class docutils literal"><span class="pre">Curve</span></code>) use a
-<a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object to store their coordinates, and thus inherit all the
+Most of pyFormex’s classes which represent geometry (e.g. <code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code>,
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Curve</span></code>) use a
+<a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object to store their coordinates, and thus inherit all the
 transformation methods of this class.</p>
 <p>While the user will mostly use the higher level classes, he might occasionally
-find good reason to use the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> class directly as well.</p>
+find good reason to use the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> class directly as well.</p>
 <div class="section" id="classes-defined-in-module-coords">
 <h2>1.1. Classes defined in module coords<a class="headerlink" href="#classes-defined-in-module-coords" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="coords.Coords">
 <em class="property">class </em><code class="descclassname">coords.</code><code class="descname">Coords</code><a class="headerlink" href="#coords.Coords" title="Permalink to this definition">¶</a></dt>
 <dd><p>A structured collection of points in a 3D cartesian space.</p>
-<p>The <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> class is the basic data structure used throughout
+<p>The <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> class is the basic data structure used throughout
 pyFormex to store coordinates of points in a 3D space.
-It is used by other classes, such as <code class="xref py py-class docutils literal"><span class="pre">Formex</span></code>
-and <code class="xref py py-class docutils literal"><span class="pre">Surface</span></code>, which thus inherit the same transformation
+It is used by other classes, such as <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>
+and <code class="xref py py-class docutils literal notranslate"><span class="pre">Surface</span></code>, which thus inherit the same transformation
 capabilities. Applications will mostly use the higher level
 classes, which usually have more elaborated consistency checking
 and error handling.</p>
-<p><a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> is implemented as a subclass of <code class="xref py py-class docutils literal"><span class="pre">numpy.ndarray</span></code>,
+<p><a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is implemented as a subclass of <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>,
 and thus inherits all its methods and atttributes.
-The last axis of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> always has a length equal to 3.
+The last axis of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> always has a length equal to 3.
 Each set of 3 values along the last axis represents a single point
 in 3D cartesian space. The float datatype is only checked at creation
 time. It is the responsibility of the user to keep this consistent
 throughout the lifetime of the object.</p>
 <p>A new Coords object is created with the following syntax</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">Coords</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">dtyp</span><span class="o">=</span><span class="n">Float</span><span class="p">,</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Coords</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">dtyp</span><span class="o">=</span><span class="n">Float</span><span class="p">,</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Parameters:</p>
@@ -171,13 +154,13 @@ expanded to 3.
 If no data are specified, an empty Coords with shape (0,3) is created.</li>
 <li><cite>dtyp</cite>: the float datatype to be used.
 It not specified, the datatype of <cite>data</cite> is used, or the default
-<code class="xref py py-data docutils literal"><span class="pre">Float</span></code> (which is equivalent to <code class="xref py py-data docutils literal"><span class="pre">numpy.float32</span></code>).</li>
+<code class="xref py py-data docutils literal notranslate"><span class="pre">Float</span></code> (which is equivalent to <code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</li>
 <li><cite>copy</cite>: boolean.
-If <code class="docutils literal"><span class="pre">True</span></code>, the data are copied. The default setting will try to use
+If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <cite>data</cite> is a correctly shaped and
-typed <code class="xref py py-class docutils literal"><span class="pre">numpy.ndarray</span></code>.</li>
+typed <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>.</li>
 </ul>
-<p>The Coords class has the following &#8216;property&#8217; methods:</p>
+<p>The Coords class has the following ‘property’ methods:</p>
 <ul class="simple">
 <li><cite>x</cite>: the X coordinates of the points</li>
 <li><cite>y</cite>: the Y coordinates of the points</li>
@@ -191,7 +174,7 @@ typed <code class="xref py py-class docutils literal"><span class="pre">numpy.nd
 used to change (subsets of) the coordinates. They are merely a notational
 convenience.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="go">Coords([ 1.,  0.,  0.], dtype=float32)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
@@ -220,7 +203,7 @@ convenience.</p>
 <dl class="method">
 <dt id="coords.Coords.points">
 <code class="descname">points</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.points" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object as a simple set of points.</p>
+<dd><p>Returns the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object as a simple set of points.</p>
 <p>This reshapes the array to a 2-dimensional array, flattening
 the structure of the points.</p>
 </dd></dl>
@@ -228,9 +211,9 @@ the structure of the points.</p>
 <dl class="method">
 <dt id="coords.Coords.pshape">
 <code class="descname">pshape</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.pshape" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the shape of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
+<dd><p>Returns the shape of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>This is the shape of the <a class="reference external" href="http://numpy.scipy.org">NumPy</a> array with the last axis removed.
-The full shape of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> array can be obtained from
+The full shape of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> array can be obtained from
 its shape attribute.</p>
 </dd></dl>
 
@@ -251,12 +234,12 @@ its shape attribute.</p>
 <code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.bbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the bounding box of a set of points.</p>
 <p>The bounding box is the smallest rectangular volume in the global
-coordinates, such that no point of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> are outside
+coordinates, such that no point of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> are outside
 that volume.</p>
 <p>Returns a Coords object with shape(2,3): the first point contains the
 minimal coordinates, the second has the maximal ones.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">bbox</span><span class="p">())</span>
 <span class="go">[[ 0.  0.  0.]</span>
 <span class="go"> [ 3.  3.  0.]]</span>
@@ -267,16 +250,16 @@ minimal coordinates, the second has the maximal ones.</p>
 <dl class="method">
 <dt id="coords.Coords.center">
 <code class="descname">center</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.center" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the center of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
-<p>The center of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> is the center of its bbox().
-The return value is a (3,) shaped <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
+<dd><p>Returns the center of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
+<p>The center of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is the center of its bbox().
+The return value is a (3,) shaped <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">center</span><span class="p">())</span>
 <span class="go">[ 1.5  1.5  0. ]</span>
 </pre></div>
 </div>
-<p>See also: <a class="reference internal" href="#coords.Coords.centroid" title="coords.Coords.centroid"><code class="xref py py-meth docutils literal"><span class="pre">centroid()</span></code></a></p>
+<p>See also: <a class="reference internal" href="#coords.Coords.centroid" title="coords.Coords.centroid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">centroid()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -293,20 +276,20 @@ bounding box are a subset of these.</p>
 characters, one for each direction. Each character should be
 one of the following</p>
 <ul class="simple">
-<li>&#8216;-&#8216;: use the minimal value for that coordinate,</li>
-<li>&#8216;+&#8217;: use the minimal value for that coordinate,</li>
-<li>&#8216;0&#8217;: use the middle value for that coordinate.</li>
+<li>‘-‘: use the minimal value for that coordinate,</li>
+<li>‘+’: use the minimal value for that coordinate,</li>
+<li>‘0’: use the middle value for that coordinate.</li>
 </ul>
 <p>Any other character will set the corresponding coordinate to zero.</p>
-<p>A string &#8216;000&#8217; is equivalent with center(). The values &#8216;&#8212;&#8217; and
-&#8216;+++&#8217; give the points of the bounding box.</p>
+<p>A string ‘000’ is equivalent with center(). The values ‘—’ and
+‘+++’ give the points of the bounding box.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">bboxPoint</span><span class="p">(</span><span class="s1">&#39;-0+&#39;</span><span class="p">))</span>
 <span class="go">[ 0.   0.5  1. ]</span>
 </pre></div>
 </div>
-<p>See also <a class="reference internal" href="#coords.align" title="coords.align"><code class="xref py py-func docutils literal"><span class="pre">align()</span></code></a>.</p>
+<p>See also <a class="reference internal" href="#coords.align" title="coords.align"><code class="xref py py-func docutils literal notranslate"><span class="pre">align()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -320,20 +303,20 @@ element.</p>
 <dl class="method">
 <dt id="coords.Coords.average">
 <code class="descname">average</code><span class="sig-paren">(</span><em>wts=None</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.average" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns a (weighted) average of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
-<p>The average of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with one
+<dd><p>Returns a (weighted) average of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
+<p>The average of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with one
 axis less than the original, obtained by averaging all the points
 along that axis.
 The weights array can either be 1-D (in which case its length must
 be the size along the given axis) or of the same shape as a.
 Weights can be specified as a 1-D array with the length of that axis,
-or as an array with the same shape as the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.
+or as an array with the same shape as the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.
 The sum of the weights (along the specified axis if not 1-D) will
 generally be equal to 1.0.
 If wts=None, then all points are assumed to have a weight equal to
 one divided by the length of the specified axis.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span>                   <span class="p">[[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">5.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">6.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span>                   <span class="p">[[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">5.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">6.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">average</span><span class="p">())</span>
 <span class="go">[[ 2.  0.  0.]</span>
 <span class="go"> [ 3.  0.  0.]</span>
@@ -351,25 +334,25 @@ one divided by the length of the specified axis.</p>
 <dl class="method">
 <dt id="coords.Coords.centroid">
 <code class="descname">centroid</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.centroid" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the centroid of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
-<p>The centroid of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> is the point whose coordinates
+<dd><p>Returns the centroid of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
+<p>The centroid of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is the point whose coordinates
 are the mean values of all points.
-The return value is a (3,) shaped <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
+The return value is a (3,) shaped <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">centroid</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">centroid</span><span class="p">())</span>
 <span class="go">[ 1.  1.  0.]</span>
 </pre></div>
 </div>
-<p>See also: <a class="reference internal" href="#coords.Coords.center" title="coords.Coords.center"><code class="xref py py-meth docutils literal"><span class="pre">center()</span></code></a></p>
+<p>See also: <a class="reference internal" href="#coords.Coords.center" title="coords.Coords.center"><code class="xref py py-meth docutils literal notranslate"><span class="pre">center()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.sizes">
 <code class="descname">sizes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.sizes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the sizes of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
+<dd><p>Returns the sizes of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <p>Returns an array with the length of the bbox along the 3 axes.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">sizes</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">sizes</span><span class="p">())</span>
 <span class="go">[ 3.  3.  0.]</span>
 </pre></div>
 </div>
@@ -378,10 +361,10 @@ The return value is a (3,) shaped <a class="reference internal" href="#coords.Co
 <dl class="method">
 <dt id="coords.Coords.dsize">
 <code class="descname">dsize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.dsize" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns an estimate of the global size of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
+<dd><p>Returns an estimate of the global size of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <p>This estimate is the length of the diagonal of the bbox().</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">dsize</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">dsize</span><span class="p">())</span>
 <span class="go">4.24264</span>
 </pre></div>
 </div>
@@ -390,12 +373,12 @@ The return value is a (3,) shaped <a class="reference internal" href="#coords.Co
 <dl class="method">
 <dt id="coords.Coords.bsphere">
 <code class="descname">bsphere</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.bsphere" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the diameter of the bounding sphere of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
+<dd><p>Returns the diameter of the bounding sphere of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <p>The bounding sphere is the smallest sphere with center in the
-center() of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>, and such that no points of the
-<a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> are lying outside the sphere.</p>
+center() of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>, and such that no points of the
+<a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> are lying outside the sphere.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">bsphere</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">bsphere</span><span class="p">())</span>
 <span class="go">2.12132</span>
 </pre></div>
 </div>
@@ -405,28 +388,28 @@ center() of the <a class="reference internal" href="#coords.Coords" title="coord
 <dt id="coords.Coords.bboxes">
 <code class="descname">bboxes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.bboxes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the bboxes of all elements in the coords array.</p>
-<p>The returned array has shape (...,2,3). Along the -2 axis
+<p>The returned array has shape (…,2,3). Along the -2 axis
 are stored the minimal and maximal values of the Coords
 along that axis.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.inertia">
-<code class="descname">inertia</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns inertia related quantities of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
+<code class="descname">inertia</code><span class="sig-paren">(</span><em>mass=None</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns inertia related quantities of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>mass</cite>: float array with ncoords weight values. The default is to
 attribute a weight 1.0 to each point.</li>
 </ul>
-<p>Returns an <a class="reference internal" href="inertia.html#inertia.Inertia" title="inertia.Inertia"><code class="xref py py-class docutils literal"><span class="pre">inertia.Inertia</span></code></a> instance with attributes</p>
+<p>Returns an <a class="reference internal" href="inertia.html#inertia.Inertia" title="inertia.Inertia"><code class="xref py py-class docutils literal notranslate"><span class="pre">inertia.Inertia</span></code></a> instance with attributes</p>
 <ul class="simple">
 <li><cite>mass</cite>: the total mass (float)</li>
 <li><cite>ctr</cite>: the center of mass: float (3,)</li>
 <li><cite>tensor</cite>: the inertia tensor in the central axes: shape (3,3)</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Tet4</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Tet4</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">I</span> <span class="o">=</span> <span class="n">Tet4</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">inertia</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">I</span><span class="o">.</span><span class="n">tensor</span><span class="p">)</span>
 <span class="go">[[ 1.5   0.25  0.25]</span>
@@ -459,11 +442,11 @@ inertia, computed with the specified mass.</p>
 <dd><p>Return the sizes in the principal directions of the Coords.</p>
 <p>Returns an array with the length of the bbox along the 3
 principal axes. This is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">toCS</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">principalCS</span><span class="p">())</span><span class="o">.</span><span class="n">sizes</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">toCS</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">principalCS</span><span class="p">())</span><span class="o">.</span><span class="n">sizes</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">principalSizes</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">principalSizes</span><span class="p">())</span>
 <span class="go">[ 0.  0.  3.]</span>
 </pre></div>
 </div>
@@ -491,12 +474,12 @@ Coords and axes parallel to the global axes.</p>
 <li><cite>p</cite>: is a point specified by 3 coordinates.</li>
 <li><cite>n</cite>: is the normal vector to a plane, specified by 3 components.</li>
 </ul>
-<p>The return value is a float array with shape <code class="docutils literal"><span class="pre">self.pshape()</span></code> with
+<p>The return value is a float array with shape <code class="docutils literal notranslate"><span class="pre">self.pshape()</span></code> with
 the distance of each point to the plane through p and having normal n.
 Distance values are positive if the point is on the side of the
 plane indicated by the positive normal.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromPlane</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]))</span>
 <span class="go">[[ 0.  3.  0.]]</span>
 </pre></div>
@@ -513,11 +496,11 @@ plane indicated by the positive normal.</p>
 <li><cite>p</cite>: is a point on the line specified by 3 coordinates.</li>
 <li><cite>n</cite>: is a vector specifying the direction of the line through p.</li>
 </ul>
-<p>The return value is a [...] shaped array with the distance of
+<p>The return value is a […] shaped array with the distance of
 each point to the line through p with direction n.
 All distance values are positive or zero.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromLine</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]))</span>
 <span class="go">[ 0.    1.41  1.41  0.71]</span>
 </pre></div>
@@ -532,11 +515,11 @@ All distance values are positive or zero.</p>
 <ul class="simple">
 <li><cite>p</cite>: array_like (3): coordinates of a point in space</li>
 </ul>
-<p>Returns a [...] shaped array with the distance of
+<p>Returns a […] shaped array with the distance of
 each point to point p.
 All distance values are positive or zero.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromPoint</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]))</span>
 <span class="go">[[ 0.  3.  3.]]</span>
 </pre></div>
@@ -552,10 +535,10 @@ All distance values are positive or zero.</p>
 <li><cite>p</cite>: array_like (3): coordinates of a point in space</li>
 </ul>
 <p>Returns: int: the index of the point in the Coords that has the
-minimal Euclidean distance to the point &#8216;p&#8217;. Use this index
+minimal Euclidean distance to the point ‘p’. Use this index
 with self.points() to get the coordinates of that point.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">closestToPoint</span><span class="p">([</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="go">1</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">closestToPoint</span><span class="p">([</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="kc">True</span><span class="p">)</span>
@@ -581,7 +564,7 @@ instead of the distances of the extremal tangent planes.</li>
 distances of the extremal tangent planes parallel with the plane (p,n)
 to the said plane. If <cite>point</cite> is True, returns a tuple with the
 extremal tangent points instead.</p>
-<p>See also <a class="reference internal" href="#coords.Coords.directionalExtremes" title="coords.Coords.directionalExtremes"><code class="xref py py-meth docutils literal"><span class="pre">directionalExtremes()</span></code></a></p>
+<p>See also <a class="reference internal" href="#coords.Coords.directionalExtremes" title="coords.Coords.directionalExtremes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">directionalExtremes()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -592,7 +575,7 @@ extremal tangent points instead.</p>
 <p>The return value is a list of two points on the line (p,n),
 such that the planes with normal n through these points define
 the extremal tangent planes of the Coords.</p>
-<p>This is a shorthand for using <a class="reference internal" href="#coords.Coords.directionalSize" title="coords.Coords.directionalSize"><code class="xref py py-meth docutils literal"><span class="pre">directionalSize()</span></code></a> with the
+<p>This is a shorthand for using <a class="reference internal" href="#coords.Coords.directionalSize" title="coords.Coords.directionalSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">directionalSize()</span></code></a> with the
 <cite>points</cite> argument True.</p>
 </dd></dl>
 
@@ -609,9 +592,9 @@ a single integer 0..2 designating one of the coordinate axes.</p>
 <dt id="coords.Coords.test">
 <code class="descname">test</code><span class="sig-paren">(</span><em>dir=0</em>, <em>min=None</em>, <em>max=None</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.test" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flag points having coordinates between min and max.</p>
-<p>Tests the position of the points of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with respect to
+<p>Tests the position of the points of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with respect to
 one or two planes. This method is very convenient in clipping a
-<a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> in a specified direction. In most cases the clipping
+<a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> in a specified direction. In most cases the clipping
 direction is one of the global cooordinate axes, but a general
 direction may be used as well.</p>
 <p>Parameters:</p>
@@ -633,10 +616,10 @@ minimum clipping plane and below the maximum clipping plane,
 or 0 (False) otherwise.
 An unspecified clipping plane corresponds with an infinitely low or
 high value. The return value can directly be used as an index to
-obtain a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with the points satisfying the test (or not).
+obtain a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with the points satisfying the test (or not).
 See the examples below.</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">2.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">2.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
 <span class="go">[False  True False False]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
@@ -653,7 +636,7 @@ See the examples below.</div></blockquote>
 <dl class="method">
 <dt id="coords.Coords.fprint">
 <code class="descname">fprint</code><span class="sig-paren">(</span><em>fmt='%10.3e %10.3e %10.3e'</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.fprint" title="Permalink to this definition">¶</a></dt>
-<dd><p>Formatted printing of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
+<dd><p>Formatted printing of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>The supplied format should contain 3 formatting sequences for the
 three coordinates of a point.</p>
 </dd></dl>
@@ -675,11 +658,11 @@ to specify the direction(s) to scale. The default is to produce a
 homothetic scaling.
 The center of the scaling, if not specified, is the global origin.
 If a center is specified, the result is equivalent to:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="n">center</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span><span class="nb">dir</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="n">center</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span><span class="nb">dir</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">[ 2.  2.  2.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span><span class="o">.</span><span class="n">scale</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]))</span>
 <span class="go">[ 2.  3.  4.]</span>
@@ -692,7 +675,7 @@ If a center is specified, the result is equivalent to:</p>
 <dl class="method">
 <dt id="coords.Coords.translate">
 <code class="descname">translate</code><span class="sig-paren">(</span><em>dir</em>, <em>step=None</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.translate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Translate a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
+<dd><p>Translate a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Translates the Coords in the direction <cite>dir</cite> over a distance
 <cite>step * length(dir)</cite>.</p>
 <p>Parameters:</p>
@@ -710,7 +693,7 @@ be multiplied with this value. It is commonly used with unit <cite>dir</cite>
 vectors to set the translation distance.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">[ 1.  2.  1.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mf">1.</span><span class="p">))</span>
@@ -730,7 +713,7 @@ vectors to set the translation distance.</li>
 <p>Returns a Coords which is a translation thus that the center
 coincides with the origin.
 This is equivalent with:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -743,22 +726,22 @@ This is equivalent with:</p>
 of the Coords object becomes aligned with a given point.
 By default this point is the origin of the global axes.
 The bounding box alignment is done by a translation of one
-of the bounding box points (see <a class="reference internal" href="#coords.Coords.bboxPoint" title="coords.Coords.bboxPoint"><code class="xref py py-func docutils literal"><span class="pre">bboxPoint()</span></code></a>) to the
+of the bounding box points (see <a class="reference internal" href="#coords.Coords.bboxPoint" title="coords.Coords.bboxPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">bboxPoint()</span></code></a>) to the
 target point.</p>
 <p>The requested alignment is determined by a string of three characters,
 one for each of the coordinate axes. The character determines how
 the structure is aligned in the corresponding direction:</p>
 <ul class="simple">
-<li>&#8216;-&#8216;: aligned on the minimal value of the bounding box,</li>
-<li>&#8216;+&#8217;: aligned on the maximal value of the bounding box,</li>
-<li>&#8216;0&#8217;: aligned on the middle value of the bounding box.</li>
+<li>‘-‘: aligned on the minimal value of the bounding box,</li>
+<li>‘+’: aligned on the maximal value of the bounding box,</li>
+<li>‘0’: aligned on the middle value of the bounding box.</li>
 </ul>
 <p>Any other value will make the alignment in that direction unchanged.</p>
-<p>The default alignment string <code class="docutils literal"><span class="pre">'---'</span></code> results in a translation which
+<p>The default alignment string <code class="docutils literal notranslate"><span class="pre">'---'</span></code> results in a translation which
 puts all the points in the octant with all positive coordinate values.
-A string <code class="docutils literal"><span class="pre">'000'</span></code> will center the object around the origin, just like
-the (slightly faster) <a class="reference internal" href="#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal"><span class="pre">centered()</span></code></a> method.</p>
-<p>See also the <a class="reference internal" href="#coords.align" title="coords.align"><code class="xref py py-func docutils literal"><span class="pre">coords.align()</span></code></a> function for aligning objects
+A string <code class="docutils literal notranslate"><span class="pre">'000'</span></code> will center the object around the origin, just like
+the (slightly faster) <a class="reference internal" href="#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal notranslate"><span class="pre">centered()</span></code></a> method.</p>
+<p>See also the <a class="reference internal" href="#coords.align" title="coords.align"><code class="xref py py-func docutils literal notranslate"><span class="pre">coords.align()</span></code></a> function for aligning objects
 with respect to each other.</p>
 </dd></dl>
 
@@ -774,7 +757,7 @@ convenient for working on 2D-structures.</p>
 <p>As a convenience, the user may also specify a 3x3 rotation matrix,
 in which case the function rotate(mat) is equivalent to affine(mat).</p>
 <p>All rotations are performed around the point [0.,0.,0.], unless a
-rotation origin is specified in the argument &#8216;around&#8217;.</p>
+rotation origin is specified in the argument ‘around’.</p>
 </dd></dl>
 
 <dl class="method">
@@ -805,7 +788,7 @@ rotation origin is specified in the argument &#8216;around&#8217;.</p>
 <li><cite>mat</cite>: a 3x3 float matrix</li>
 <li><cite>vec</cite>: a length 3 list or array of floats</li>
 </ul>
-<p>The returned object has coordinates given by <code class="docutils literal"><span class="pre">self</span> <span class="pre">*</span> <span class="pre">mat</span> <span class="pre">+</span> <span class="pre">vec</span></code>.
+<p>The returned object has coordinates given by <code class="docutils literal notranslate"><span class="pre">self</span> <span class="pre">*</span> <span class="pre">mat</span> <span class="pre">+</span> <span class="pre">vec</span></code>.
 If <cite>mat</cite> is a rotation matrix, than the operation performs a
 rigid rotation of the object plus a translation.</p>
 </dd></dl>
@@ -816,11 +799,11 @@ rigid rotation of the object plus a translation.</p>
 <dd><p>Transform the coordinates to another CoordSys.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>cs</cite>: <a class="reference internal" href="coordsys.html#coordsys.CoordSys" title="coordsys.CoordSys"><code class="xref py py-class docutils literal"><span class="pre">coordsys.CoordSys</span></code></a></li>
+<li><cite>cs</cite>: <a class="reference internal" href="coordsys.html#coordsys.CoordSys" title="coordsys.CoordSys"><code class="xref py py-class docutils literal notranslate"><span class="pre">coordsys.CoordSys</span></code></a></li>
 </ul>
 <p>Returns an object identical to the input but having global coordinates
 equal to the coordinates of the input object in the cs CoordSys.</p>
-<p>This is the inverse transformation of <a class="reference internal" href="#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-func docutils literal"><span class="pre">fromCS()</span></code></a>.</p>
+<p>This is the inverse transformation of <a class="reference internal" href="#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-func docutils literal notranslate"><span class="pre">fromCS()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -829,19 +812,19 @@ equal to the coordinates of the input object in the cs CoordSys.</p>
 <dd><p>Transform the coordinates from another CoordSys.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>cs</cite>: <code class="xref py py-class docutils literal"><span class="pre">CoordSys</span></code></li>
+<li><cite>cs</cite>: <code class="xref py py-class docutils literal notranslate"><span class="pre">CoordSys</span></code></li>
 </ul>
 <p>Returns an object identical to the input but transformed in the
 same way as the global axes have been transformed to obtain the
 CoordSys cs.</p>
-<p>This is the inverse transformation of <a class="reference internal" href="#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-func docutils literal"><span class="pre">toCS()</span></code></a>.</p>
+<p>This is the inverse transformation of <a class="reference internal" href="#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-func docutils literal notranslate"><span class="pre">toCS()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.position">
 <code class="descname">position</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.position" title="Permalink to this definition">¶</a></dt>
 <dd><p>Position an object so that points x are aligned with y.</p>
-<p>Parameters are as for <a class="reference internal" href="arraytools.html#arraytools.trfMatrix" title="arraytools.trfMatrix"><code class="xref py py-func docutils literal"><span class="pre">arraytools.trfMatrix()</span></code></a></p>
+<p>Parameters are as for <a class="reference internal" href="arraytools.html#arraytools.trfMatrix" title="arraytools.trfMatrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.trfMatrix()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -907,7 +890,7 @@ If colat=True, the third coordinate is the colatitude (90-lat) instead.</li>
 <li><cite>n</cite>, <cite>e</cite>: parameters define exponential transformations of the
 north_south (latitude), resp. the east_west (longitude) coordinates.
 Default values of 1 result in a circle.</li>
-<li><cite>k</cite>: adds &#8216;eggness&#8217; to the shape: a difference between the northern and
+<li><cite>k</cite>: adds ‘eggness’ to the shape: a difference between the northern and
 southern hemisphere. Values &gt; 0 enlarge the southern hemishpere and
 shrink the northern.</li>
 </ul>
@@ -931,21 +914,21 @@ Default order is [0,1,2], thus the equator plane is the (x,y)-plane.</li>
 <dl class="method">
 <dt id="coords.Coords.bump1">
 <code class="descname">bump1</code><span class="sig-paren">(</span><em>dir</em>, <em>a</em>, <em>func</em>, <em>dist</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.bump1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with a one-dimensional bump.</p>
+<dd><p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with a one-dimensional bump.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>dir</cite>: specifies the axis of the modified coordinates;</li>
 <li><cite>a</cite>: is the point that forces the bumping;</li>
 <li><cite>dist</cite>: specifies the direction in which the distance is measured;</li>
 <li><cite>func</cite>: is a function that calculates the bump intensity from distance
-and should be such that <code class="docutils literal"><span class="pre">func(0)</span> <span class="pre">!=</span> <span class="pre">0</span></code>.</li>
+and should be such that <code class="docutils literal notranslate"><span class="pre">func(0)</span> <span class="pre">!=</span> <span class="pre">0</span></code>.</li>
 </ul>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.bump2">
 <code class="descname">bump2</code><span class="sig-paren">(</span><em>dir</em>, <em>a</em>, <em>func</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.bump2" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with a two-dimensional bump.</p>
+<dd><p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with a two-dimensional bump.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>dir</cite>: specifies the axis of the modified coordinates;</li>
@@ -958,7 +941,7 @@ and should be such that <code class="docutils literal"><span class="pre">func(0)
 <dl class="method">
 <dt id="coords.Coords.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>dir</em>, <em>a</em>, <em>func</em>, <em>dist=None</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.bump" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with a bump.</p>
+<dd><p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with a bump.</p>
 <p>A bump is a modification of a set of coordinates by a non-matching
 point. It can produce various effects, but one of the most common
 uses is to force a surface to be indented by some point.</p>
@@ -981,16 +964,16 @@ modification. This function is then equivalent to bump2.</li>
 <dl class="method">
 <dt id="coords.Coords.flare">
 <code class="descname">flare</code><span class="sig-paren">(</span><em>xf, f, dir=[0, 2], end=0, exp=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.flare" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a flare at the end of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> block.</p>
-<p>The flare extends over a distance <code class="docutils literal"><span class="pre">xf</span></code> at the start (<code class="docutils literal"><span class="pre">end=0</span></code>)
-or end (<code class="docutils literal"><span class="pre">end=1</span></code>) in direction <code class="docutils literal"><span class="pre">dir[0]</span></code> of the coords block,
-and has a maximum amplitude of <code class="docutils literal"><span class="pre">f</span></code> in the <code class="docutils literal"><span class="pre">dir[1]</span></code> direction.</p>
+<dd><p>Create a flare at the end of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> block.</p>
+<p>The flare extends over a distance <code class="docutils literal notranslate"><span class="pre">xf</span></code> at the start (<code class="docutils literal notranslate"><span class="pre">end=0</span></code>)
+or end (<code class="docutils literal notranslate"><span class="pre">end=1</span></code>) in direction <code class="docutils literal notranslate"><span class="pre">dir[0]</span></code> of the coords block,
+and has a maximum amplitude of <code class="docutils literal notranslate"><span class="pre">f</span></code> in the <code class="docutils literal notranslate"><span class="pre">dir[1]</span></code> direction.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.map">
 <code class="descname">map</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.map" title="Permalink to this definition">¶</a></dt>
-<dd><p>Map a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> by a 3-D function.</p>
+<dd><p>Map a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> by a 3-D function.</p>
 <p>This is one of the versatile mapping functions.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1003,7 +986,7 @@ only include numerical operations and functions understood by the
 numpy module.
 This method is one of several mapping methods. See also map1 and mapd.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]])</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="mi">3</span><span class="o">*</span><span class="n">y</span><span class="p">,</span><span class="mi">4</span><span class="o">*</span><span class="n">z</span><span class="p">]))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]])</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="mi">3</span><span class="o">*</span><span class="n">y</span><span class="p">,</span><span class="mi">4</span><span class="o">*</span><span class="n">z</span><span class="p">]))</span>
 <span class="go">[[ 2.  3.  4.]]</span>
 </pre></div>
 </div>
@@ -1032,23 +1015,23 @@ This method is one of several mapping methods. See also map and mapd.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>dir</cite>: 0, 1 or 2: the coordinate that will be replaced with
-<code class="docutils literal"><span class="pre">func(d)</span></code>, where <cite>d</cite> is calculated as the distance to <cite>point</cite>.</li>
+<code class="docutils literal notranslate"><span class="pre">func(d)</span></code>, where <cite>d</cite> is calculated as the distance to <cite>point</cite>.</li>
 <li><cite>func</cite>: a numerical function which takes one float argument and
 produce one float result. The function must be applicable on arrays,
 so it should only include numerical operations and functions
-understood by the <code class="xref py py-mod docutils literal"><span class="pre">numpy</span></code> module.</li>
+understood by the <code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code> module.</li>
 <li><cite>point</cite>: the point to where the distance <cite>d</cite> is computed.</li>
 <li><cite>dist</cite>: a list of coordinate directions that are used to compute
 the distances <cite>d</cite>. It can also be a single coordinate direction.
 The default is to use 3-D distances.</li>
 </ul>
 <p>This method is one of several mapping methods. See also
-<code class="xref py py-meth docutils literal"><span class="pre">map3()</span></code> and <a class="reference internal" href="#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal"><span class="pre">map1()</span></code></a>.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">map3()</span></code> and <a class="reference internal" href="#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">map1()</span></code></a>.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">E</span><span class="o">.</span><span class="n">mapd</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span><span class="n">E</span><span class="o">.</span><span class="n">center</span><span class="p">(),[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">E</span><span class="o">.</span><span class="n">mapd</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span><span class="n">E</span><span class="o">.</span><span class="n">center</span><span class="p">(),[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 </pre></div>
 </div>
-<p>maps <code class="docutils literal"><span class="pre">E</span></code> on a sphere with radius 10.</p>
+<p>maps <code class="docutils literal notranslate"><span class="pre">E</span></code> on a sphere with radius 10.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1064,7 +1047,7 @@ The default is to use 3-D distances.</li>
 <p>i and j are lists of axis numbers or single axis numbers.
 replace ([0,1,2],[1,2,0]) will roll the axes by 1.
 replace ([0,1],[1,0]) will swap axes 0 and 1.
-An optionally third argument may specify another <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object to take
+An optionally third argument may specify another <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object to take
 the coordinates from. It should have the same dimensions.</p>
 </dd></dl>
 
@@ -1072,7 +1055,7 @@ the coordinates from. It should have the same dimensions.</p>
 <dt id="coords.Coords.swapAxes">
 <code class="descname">swapAxes</code><span class="sig-paren">(</span><em>i</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.swapAxes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Swap coordinate axes i and j.</p>
-<p>Beware! This is different from numpy&#8217;s swapaxes() method !</p>
+<p>Beware! This is different from numpy’s swapaxes() method !</p>
 </dd></dl>
 
 <dl class="method">
@@ -1086,7 +1069,7 @@ the coordinates from. It should have the same dimensions.</p>
 <dl class="method">
 <dt id="coords.Coords.projectOnPlane">
 <code class="descname">projectOnPlane</code><span class="sig-paren">(</span><em>n=2, P=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.projectOnPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Project a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> on a plane (or planes).</p>
+<dd><p>Project a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> on a plane (or planes).</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>n</cite>: the normal direction to the plane. It can be specified either
@@ -1106,16 +1089,16 @@ three component vector.</p>
 the same shape as self, or can be reshaped to the same shape.
 This allows to project each point on its individual plane.</p>
 </div>
-<p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with same shape as the original, with all
+<p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with same shape as the original, with all
 the points projected on the specified plane(s).</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.projectOnSphere">
 <code class="descname">projectOnSphere</code><span class="sig-paren">(</span><em>radius=1.0, center=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.projectOnSphere" title="Permalink to this definition">¶</a></dt>
-<dd><p>Project <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> on a sphere.</p>
+<dd><p>Project <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> on a sphere.</p>
 <p>The default sphere is a unit sphere at the origin.
-The center of the sphere should not be part of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
+The center of the sphere should not be part of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1123,7 +1106,7 @@ The center of the sphere should not be part of the <a class="reference internal"
 <code class="descname">projectOnCylinder</code><span class="sig-paren">(</span><em>radius=1.0, dir=0, center=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.projectOnCylinder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Project the Coords on a cylinder with axis parallel to a global axis.</p>
 <p>The default cylinder has its axis along the x-axis and a unit radius.
-No points of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> should belong to the axis..</p>
+No points of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> should belong to the axis..</p>
 </dd></dl>
 
 <dl class="method">
@@ -1137,13 +1120,13 @@ the one most closest to the original is returned.</p>
 <ul class="simple">
 <li><cite>S</cite>: TriSurface: any triangulated surface</li>
 <li><cite>dir</cite>: int or vector: specifies the direction of the projection</li>
-<li><cite>missing</cite>: one of the characters &#8216;o&#8217;, &#8216;r&#8217; or &#8216;e&#8217;. Specifies how
+<li><cite>missing</cite>: one of the characters ‘o’, ‘r’ or ‘e’. Specifies how
 to treat cases where the proijective line does not intersect the
 surface.<ul>
-<li>&#8216;o&#8217;: return the original point</li>
-<li>&#8216;r&#8217;: remove the point from the result. Use <cite>return_indices</cite> = True)
+<li>‘o’: return the original point</li>
+<li>‘r’: remove the point from the result. Use <cite>return_indices</cite> = True)
 to find out which original points correspond with the projections.</li>
-<li>&#8216;e&#8217;: raise an exception (default).</li>
+<li>‘e’: raise an exception (default).</li>
 </ul>
 </li>
 <li><cite>return_indices</cite>: if True, also returns the indices of the points
@@ -1152,19 +1135,19 @@ that have a projection on the surface.</li>
 <p>On success, returns:</p>
 <ul class="simple">
 <li>a Coords with the projections of the input points on the surface.
-With <cite>missing=&#8217;o&#8217;</cite>, this will have the same shape as the input,
+With <cite>missing=’o’</cite>, this will have the same shape as the input,
 but some points might not actually lie on the surface.
-With <cite>missing=&#8217;r&#8217;</cite>, the shape will be (npoints,3) and the number
+With <cite>missing=’r’</cite>, the shape will be (npoints,3) and the number
 of points may be less than the input.</li>
 <li>if <cite>return_indices</cite> is True, also returns an index of the points that
-have a projection on the surface. In the case of <cite>missing=&#8217;r&#8217;</cite>,
+have a projection on the surface. In the case of <cite>missing=’r’</cite>,
 this gives the indices of the orginal points corresponding with the
-projections. In the case of <cite>missing=&#8217;o&#8217;</cite>, this can be used to check
+projections. In the case of <cite>missing=’o’</cite>, this can be used to check
 which points are located on the surface.
 The index is sequential, no matter what the shape of the input
 Coords is.</li>
 </ul>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">sphere</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">pattern</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -1188,10 +1171,10 @@ Coords is.</li>
 <dd><p>Perform an isoparametric transformation on a Coords.</p>
 <p>This is a convenience method to transform a Coords object through
 an isoparametric transformation. It is equivalent to:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">Isopar</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="n">oldcoords</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Isopar</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="n">oldcoords</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>See <a class="reference internal" href="plugins.isopar.html#module-plugins.isopar" title="plugins.isopar: Isoparametric transformations"><code class="xref py py-mod docutils literal"><span class="pre">plugins.isopar</span></code></a> for more details.</p>
+<p>See <a class="reference internal" href="plugins.isopar.html#module-plugins.isopar" title="plugins.isopar: Isoparametric transformations"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.isopar</span></code></a> for more details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1200,12 +1183,12 @@ an isoparametric transformation. It is equivalent to:</p>
 <dd><p>Perform a coordinate system transformation on the Coords.</p>
 <p>This method transforms the Coords object by the transformation that
 turns the initial coordinate system into the current coordinate system.</p>
-<p>currentCS and initialCS can be either <code class="xref py py-class docutils literal"><span class="pre">CoordSys</span></code> instances or
+<p>currentCS and initialCS can be either <code class="xref py py-class docutils literal notranslate"><span class="pre">CoordSys</span></code> instances or
 or (4,3) shaped Coords instances that can be used to initialize
-a <code class="xref py py-class docutils literal"><span class="pre">CoordSys</span></code> with the points argument.</p>
+a <code class="xref py py-class docutils literal notranslate"><span class="pre">CoordSys</span></code> with the points argument.</p>
 <p>If initialCS is None, the global (x,y,z) axes are used.
 For example, the default initialCS and a currentCS equal to:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span> <span class="mf">0.</span>  <span class="mf">1.</span>  <span class="mf">0.</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="mf">0.</span>  <span class="mf">1.</span>  <span class="mf">0.</span>
 <span class="o">-</span><span class="mf">1.</span>  <span class="mf">0.</span>  <span class="mf">0.</span>
  <span class="mf">0.</span>  <span class="mf">0.</span>  <span class="mf">1.</span>
  <span class="mf">0.</span>  <span class="mf">0.</span>  <span class="mf">0.</span>
@@ -1220,7 +1203,7 @@ For example, the default initialCS and a currentCS equal to:</p>
 <dd><p>Add random noise to a Coords.</p>
 <p>A random amount is added to eacho individual coordinate in the Coords.
 The difference of any coordinate from its original value will
-not be r than <code class="docutils literal"><span class="pre">asize+rsize*self.sizes().max()</span></code>. The default
+not be r than <code class="docutils literal notranslate"><span class="pre">asize+rsize*self.sizes().max()</span></code>. The default
 is to set it to 0.05 times the geometrical size of the structure.</p>
 </dd></dl>
 
@@ -1232,7 +1215,7 @@ is to set it to 0.05 times the geometrical size of the structure.</p>
 an extra first axis.
 Each component along the axis 0 is equal to the previous component
 translated over <cite>(dir,step)</cite>, where <cite>dir</cite> and <cite>step</cite> are
-interpreted just like in the <a class="reference internal" href="#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">translate()</span></code></a> method.
+interpreted just like in the <a class="reference internal" href="#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">translate()</span></code></a> method.
 The first component along the axis 0 is identical to the
 original Coords.</p>
 </dd></dl>
@@ -1309,7 +1292,7 @@ value.</li>
 </ul>
 <p>Returns a tuple of two arrays:</p>
 <ul class="simple">
-<li><cite>coords</cite>: the unique points as a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object with shape
+<li><cite>coords</cite>: the unique points as a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object with shape
 (npoints,3),</li>
 <li><cite>index</cite>: an int array holding an index in the unique
 coordinates array for each of the original nodes. The shape of
@@ -1337,7 +1320,7 @@ a different shift value (they should differ more than the tolerance).
 Specifying repeat=True will automatically do this with a second
 shift value equal to shift+0.25.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.001</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.1</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.001</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.1</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span><span class="n">e</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">fuse</span><span class="p">(</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="go">[[ 1.   1.   0. ]</span>
@@ -1352,7 +1335,7 @@ shift value equal to shift+0.25.</p>
 <dt id="coords.Coords.unique">
 <code class="descname">unique</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.unique" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the unique points after fusing.</p>
-<p>This works just like <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal"><span class="pre">fuse()</span></code></a> and takes the same arguments,
+<p>This works just like <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a> and takes the same arguments,
 but only returns the first argument.</p>
 </dd></dl>
 
@@ -1360,13 +1343,13 @@ but only returns the first argument.</p>
 <dt id="coords.Coords.adjust">
 <code class="descname">adjust</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.adjust" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find (almost) identical nodes and adjust them to be identical.</p>
-<p>This function is very much like the <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-func docutils literal"><span class="pre">fuse()</span></code></a> operation, but
+<p>This function is very much like the <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-func docutils literal notranslate"><span class="pre">fuse()</span></code></a> operation, but
 it does not fuse the close neigbours to a single point. Instead
 it adjust the coordinates of the points to be identical.</p>
-<p>The parameters are the same as for the <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-func docutils literal"><span class="pre">fuse()</span></code></a> method.</p>
+<p>The parameters are the same as for the <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-func docutils literal notranslate"><span class="pre">fuse()</span></code></a> method.</p>
 <p>Returns a Coords with the same shape as the input.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.001</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.1</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.001</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.1</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">adjust</span><span class="p">(</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">))</span>
 <span class="go">[[ 1.   1.   0. ]</span>
 <span class="go"> [ 1.   1.   0. ]</span>
@@ -1387,7 +1370,7 @@ both Coords and then fusing them.</p>
 <ul class="simple">
 <li><cite>coords</cite>: a Coords object</li>
 <li><cite>**kargs</cite>: keyword arguments that you want to pass to the
-<a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal"><span class="pre">fuse()</span></code></a> method.</li>
+<a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a> method.</li>
 </ul>
 <p>Returns a 1D int array of length <cite>coords.npoints()</cite> holding the
 index of the points in <cite>self</cite> coinciding with those in <cite>coords</cite>.
@@ -1396,7 +1379,7 @@ multiple points in <cite>self</cite> coincide with the point in <cite>coords</ci
 any of the coinciding indices may be returned. To avoid this
 ambiguity, fuse() the Coords first.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.00001</span><span class="p">],[</span><span class="mf">4.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
 <span class="go">[ 3  1 -1]</span>
@@ -1406,7 +1389,7 @@ ambiguity, fuse() the Coords first.</p>
 <span class="go">[ 3  1 -1]</span>
 </pre></div>
 </div>
-<p>See also: <a class="reference internal" href="#coords.Coords.hasMatch" title="coords.Coords.hasMatch"><code class="xref py py-meth docutils literal"><span class="pre">hasMatch()</span></code></a>.</p>
+<p>See also: <a class="reference internal" href="#coords.Coords.hasMatch" title="coords.Coords.hasMatch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasMatch()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1415,27 +1398,27 @@ ambiguity, fuse() the Coords first.</p>
 <dd><p>Find points also in another Coords object.</p>
 <p>Find the points from the passed <cite>coords</cite> object that coincide with
 (or are very close to) points of <cite>self</cite>.
-This method is very similar to <a class="reference internal" href="#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal"><span class="pre">match()</span></code></a>, but does not give
+This method is very similar to <a class="reference internal" href="#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">match()</span></code></a>, but does not give
 information about which point of <cite>self</cite> matches which point of
 <cite>coords</cite>.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>coords</cite>: a Coords object</li>
 <li><cite>**kargs</cite>: keyword arguments that you want to pass to the
-<a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal"><span class="pre">fuse()</span></code></a> method.</li>
+<a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a> method.</li>
 </ul>
 <p>Returns a 1D int array with the uhnnique sorted indices of the points
 in <cite>self</cite> that have a (nearly) matching point in <cite>coords</cite>.
 If multiple points in <cite>self</cite> coincide with the same point in
 <cite>coords</cite>, only one index will be returned for this case.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.00001</span><span class="p">],[</span><span class="mf">4.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">hasMatch</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
 <span class="go">[1 3]</span>
 </pre></div>
 </div>
-<p>See also: <a class="reference internal" href="#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal"><span class="pre">match()</span></code></a>.</p>
+<p>See also: <a class="reference internal" href="#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">match()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1445,23 +1428,23 @@ If multiple points in <cite>self</cite> coincide with the same point in
 <p>The appended coords should have matching dimensions in all
 but the first axis.</p>
 <p>Returns the concatenated Coords object, without changing the current.</p>
-<p>This is comparable to <code class="xref py py-func docutils literal"><span class="pre">numpy.append()</span></code>, but the result
-is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object, the default axis is the first one
+<p>This is comparable to <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.append()</span></code>, but the result
+is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object, the default axis is the first one
 instead of the last, and it is a method rather than a function.</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="coords.Coords.concatenate">
-<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>clas</em>, <em>L</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.concatenate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Concatenate a list of <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
-<p>All <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object in the list L should have the same shape
+<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>L</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.concatenate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Concatenate a list of <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
+<p>All <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object in the list L should have the same shape
 except for the length of the specified axis.
 This function is equivalent to the numpy concatenate, but makes
-sure the result is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object,and the default axis
+sure the result is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object,and the default axis
 is the first one instead of the last.</p>
 <p>The result is at least a 2D array, even when the list contains
 a single Coords with a single point.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="p">]))</span>
 <span class="go">[[ 1.  1.  0.]</span>
@@ -1481,9 +1464,9 @@ a single Coords with a single point.</p>
 
 <dl class="classmethod">
 <dt id="coords.Coords.fromstring">
-<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>clas</em>, <em>fil</em>, <em>sep=' '</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.fromstring" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object with data from a string.</p>
-<p>This convenience function uses the <code class="xref py py-func docutils literal"><span class="pre">numpy.fromstring()</span></code>
+<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.fromstring" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object with data from a string.</p>
+<p>This convenience function uses the <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromstring()</span></code>
 function to read coordinates from a string.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1504,8 +1487,8 @@ does not contain the expected number of values.</li>
 
 <dl class="classmethod">
 <dt id="coords.Coords.fromfile">
-<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>clas</em>, <em>fil</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.fromfile" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> from file.</p>
+<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.fromfile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> from file.</p>
 <p>This convenience function uses the numpy fromfile function to read
 the coordinates from file.
 You just have to make sure that the coordinates are read in order
@@ -1516,22 +1499,22 @@ coordinates read is a multiple of 3.</p>
 <dl class="method">
 <dt id="coords.Coords.interpolate">
 <code class="descname">interpolate</code><span class="sig-paren">(</span><em>X</em>, <em>div</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.interpolate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create interpolations between two <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a>.</p>
+<dd><p>Create interpolations between two <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>X</cite>: a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with same shape as <cite>self</cite>.</li>
+<li><cite>X</cite>: a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with same shape as <cite>self</cite>.</li>
 <li><cite>div</cite>: a list of floating point values, or an int. If an int
 is specified, a list with (div+1) values for <cite>div</cite> is created
 by dividing the interval [0..1] into <cite>div</cite> equal distances.</li>
 </ul>
 <p>Returns:</p>
 <blockquote>
-<div>A <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with an extra (first) axis, containing the
+<div>A <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with an extra (first) axis, containing the
 concatenation of the interpolations of <cite>self</cite> and <cite>X</cite> at all
 values in <cite>div</cite>.
 Its shape is (n,) + self.shape, where n is the number of values
 in <cite>div</cite>.</div></blockquote>
-<p>An interpolation of F and G at value v is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> H where
+<p>An interpolation of F and G at value v is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> H where
 each coordinate Hijk is obtained from:  Fijk = Fijk + v * (Gijk-Fijk).
 Thus, X.interpolate(Y,[0.,0.5,1.0]) will contain all points of
 X and Y and all points with mean coordinates between those of X and Y.</p>
@@ -1551,15 +1534,15 @@ is to return the 3D convex hull.</li>
 <li><cite>return_mesh</cite>: bool. If True, returns the convex hull as a
 Mesh instead of a Connectivity.</li>
 </ul>
-<p>Returns a <code class="xref py py-class docutils literal"><span class="pre">Connectivity</span></code> containing the indices of the points
+<p>Returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code> containing the indices of the points
 that constitute the convex hull of the Coords. For a 3D hull,
-the Connectivity has plexitude 3, and eltype &#8216;tri3&#8217;; for a 2D
-hull these are respectively 2 and &#8216;line2&#8217;. The values in the
+the Connectivity has plexitude 3, and eltype ‘tri3’; for a 2D
+hull these are respectively 2 and ‘line2’. The values in the
 Connectivity refer to the flattened points array as obtained from
-<a class="reference internal" href="#coords.Coords.points" title="coords.Coords.points"><code class="xref py py-meth docutils literal"><span class="pre">points()</span></code></a>.</p>
-<p>If <cite>return_mesh</cite> is True, returns a compacted <code class="xref py py-class docutils literal"><span class="pre">Mesh</span></code>
+<a class="reference internal" href="#coords.Coords.points" title="coords.Coords.points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">points()</span></code></a>.</p>
+<p>If <cite>return_mesh</cite> is True, returns a compacted <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>
 instead of the Connectivity. For a 3D hull, the Mesh will be a
-TriSurface, otherwise a Mesh of &#8216;line2&#8217; elements.</p>
+TriSurface, otherwise a Mesh of ‘line2’ elements.</p>
 <p>The returned Connectivity or Mesh will be empty if all the points
 are in a plane (dir=None) or an a line in the viewing direction
 (dir=0..2).</p>
@@ -1578,13 +1561,13 @@ convenient for working on 2D-structures.</p>
 <p>As a convenience, the user may also specify a 3x3 rotation matrix,
 in which case the function rotate(mat) is equivalent to affine(mat).</p>
 <p>All rotations are performed around the point [0.,0.,0.], unless a
-rotation origin is specified in the argument &#8216;around&#8217;.</p>
+rotation origin is specified in the argument ‘around’.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="coords.Coords.trl">
 <code class="descname">trl</code><span class="sig-paren">(</span><em>dir</em>, <em>step=None</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.trl" title="Permalink to this definition">¶</a></dt>
-<dd><p>Translate a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</p>
+<dd><p>Translate a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Translates the Coords in the direction <cite>dir</cite> over a distance
 <cite>step * length(dir)</cite>.</p>
 <p>Parameters:</p>
@@ -1602,7 +1585,7 @@ be multiplied with this value. It is commonly used with unit <cite>dir</cite>
 vectors to set the translation distance.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">[ 1.  2.  1.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mf">1.</span><span class="p">))</span>
@@ -1623,7 +1606,7 @@ vectors to set the translation distance.</li>
 an extra first axis.
 Each component along the axis 0 is equal to the previous component
 translated over <cite>(dir,step)</cite>, where <cite>dir</cite> and <cite>step</cite> are
-interpreted just like in the <a class="reference internal" href="#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">translate()</span></code></a> method.
+interpreted just like in the <a class="reference internal" href="#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">translate()</span></code></a> method.
 The first component along the axis 0 is identical to the
 original Coords.</p>
 </dd></dl>
@@ -1641,12 +1624,12 @@ original Coords.</p>
 in the global Cartesian coordinates, such that no points of the
 objects lie outside that cuboid. The resulting bounding box of the list
 of objects is the smallest bounding box that encloses all the objects
-in the list. Objects that do not have a <a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal"><span class="pre">bbox()</span></code></a> method or whose
-<a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal"><span class="pre">bbox()</span></code></a> method returns invalid values, are ignored.</p>
+in the list. Objects that do not have a <a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bbox()</span></code></a> method or whose
+<a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bbox()</span></code></a> method returns invalid values, are ignored.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>objects</cite>: a list of objects which should all have the method
-<a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal"><span class="pre">bbox()</span></code></a>, or a single such object.</li>
+<a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bbox()</span></code></a>, or a single such object.</li>
 </ul>
 <p>Returns:</p>
 <blockquote>
@@ -1654,7 +1637,7 @@ in the list. Objects that do not have a <a class="reference internal" href="#coo
 coordinate values, the second has the maximal ones of the overall
 bounding box.</div></blockquote>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bbox</span><span class="p">([</span><span class="n">Coords</span><span class="p">([</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]),</span><span class="n">Coords</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="p">])])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bbox</span><span class="p">([</span><span class="n">Coords</span><span class="p">([</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]),</span><span class="n">Coords</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="p">])])</span>
 <span class="go">Coords([[-1., -3.,  0.],</span>
 <span class="go">       [ 2.,  1.,  0.]], dtype=float32)</span>
 </pre></div>
@@ -1688,7 +1671,7 @@ bounding box.</p>
 <dt id="coords.origin">
 <code class="descclassname">coords.</code><code class="descname">origin</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coords.origin" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a single point with coordinates [0.,0.,0.].</p>
-<p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object with shape(3,) holding three zero
+<p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object with shape(3,) holding three zero
 coordinates.</p>
 </dd></dl>
 
@@ -1715,9 +1698,9 @@ y-axis up, we have the following basic moves:
 1 = East, 2 = North, 3 = West, 4 = South, 5 = NE, 6 = NW, 7 = SW, 8 = SE.</p>
 <p>Adding 16 to the ordinal of the character causes an extra move of +1. in
 the z-direction. Adding 48 causes an extra move of -1. This means that
-&#8216;ABCDEFGHI&#8217;, resp. &#8216;abcdefghi&#8217;, correspond with &#8216;123456789&#8217; with an extra
+‘ABCDEFGHI’, resp. ‘abcdefghi’, correspond with ‘123456789’ with an extra
 z +/-= 1. This gives the following schema:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span>    <span class="n">z</span><span class="o">+=</span><span class="mi">1</span>             <span class="n">z</span> <span class="n">unchanged</span>            <span class="n">z</span> <span class="o">-=</span> <span class="mi">1</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">z</span><span class="o">+=</span><span class="mi">1</span>             <span class="n">z</span> <span class="n">unchanged</span>            <span class="n">z</span> <span class="o">-=</span> <span class="mi">1</span>
 
 <span class="n">F</span>    <span class="n">B</span>    <span class="n">E</span>          <span class="mi">6</span>    <span class="mi">2</span>    <span class="mi">5</span>         <span class="n">f</span>    <span class="n">b</span>    <span class="n">e</span>
      <span class="o">|</span>                    <span class="o">|</span>                   <span class="o">|</span>
@@ -1728,19 +1711,19 @@ z +/-= 1. This gives the following schema:</p>
 <span class="n">G</span>    <span class="n">D</span>    <span class="n">H</span>          <span class="mi">7</span>    <span class="mi">4</span>    <span class="mi">8</span>         <span class="n">g</span>    <span class="n">d</span>    <span class="n">h</span>
 </pre></div>
 </div>
-<p>The special character &#8216;/&#8217; can be put before any character to make the
+<p>The special character ‘/’ can be put before any character to make the
 move without inserting the new point. You need to start
-the string with a &#8216;0&#8217; or &#8216;9&#8217; to include the origin in the output.</p>
+the string with a ‘0’ or ‘9’ to include the origin in the output.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>s</cite>: string: with the characters generating subsequent points.</li>
 <li><cite>aslist</cite>: bool: if True, the points are returned as lists of
-integer coordinates instead of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> object.</li>
+integer coordinates instead of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</li>
 </ul>
-<p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">Coords</span></code></a> with the generated points (default) or a list
+<p>Returns a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> with the generated points (default) or a list
 of tuples with 3 integer coordinates (if <cite>aslist</cite> is True).</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">pattern</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">pattern</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">))</span>
 <span class="go">[[ 0.  0.  0.]</span>
 <span class="go"> [ 1.  0.  0.]</span>
 <span class="go"> [ 1.  1.  0.]</span>
@@ -1760,7 +1743,7 @@ where each row has the length <cite>nplex</cite>.</p>
 <p>If the number of points produced by <cite>s</cite> is not a multiple of <cite>nplex</cite>,
 an error is raised.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">xpattern</span><span class="p">(</span><span class="s1">&#39;.12.34&#39;</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">xpattern</span><span class="p">(</span><span class="s1">&#39;.12.34&#39;</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">[[[ 0.  0.  0.]</span>
 <span class="go">  [ 1.  0.  0.]</span>
 <span class="go">  [ 1.  1.  0.]]</span>
@@ -1777,21 +1760,21 @@ an error is raised.</p>
 <code class="descclassname">coords.</code><code class="descname">align</code><span class="sig-paren">(</span><em>L, align, offset=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.align" title="Permalink to this definition">¶</a></dt>
 <dd><p>Align a list of geometrical objects.</p>
 <p>L is a list of geometrical objects (Coords or Geometry or subclasses
-thereof) and thus having an appropriate <code class="docutils literal"><span class="pre">align</span></code> method.
+thereof) and thus having an appropriate <code class="docutils literal notranslate"><span class="pre">align</span></code> method.
 align is a string of three characters, one for each coordinate direction,
 defining how the subsequent objects have to be aligned in that direction:</p>
 <ul class="simple">
-<li><code class="docutils literal"><span class="pre">-</span></code> : align on the minimal coordinate value</li>
-<li><code class="docutils literal"><span class="pre">+</span></code> : align on the maximal coordinate value</li>
-<li><code class="docutils literal"><span class="pre">0</span></code> : align on the middle coordinate value</li>
-<li><code class="docutils literal"><span class="pre">|</span></code> : align the minimum value on the maximal value of the previous item</li>
+<li><code class="docutils literal notranslate"><span class="pre">-</span></code> : align on the minimal coordinate value</li>
+<li><code class="docutils literal notranslate"><span class="pre">+</span></code> : align on the maximal coordinate value</li>
+<li><code class="docutils literal notranslate"><span class="pre">0</span></code> : align on the middle coordinate value</li>
+<li><code class="docutils literal notranslate"><span class="pre">|</span></code> : align the minimum value on the maximal value of the previous item</li>
 </ul>
-<p>E.g., the string <code class="docutils literal"><span class="pre">'|--'</span></code> will juxtapose the objects in the x-direction,
+<p>E.g., the string <code class="docutils literal notranslate"><span class="pre">'|--'</span></code> will juxtapose the objects in the x-direction,
 while aligning them on their minimal coordinates in the y- and z- direction.</p>
 <p>An offset may be specified to create a space between the object, instead
 of juxtaposing them.</p>
 <p>Returns: a list with the aligned objects.</p>
-<p>See also the <a class="reference internal" href="#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal"><span class="pre">Coords.align()</span></code></a> method for aligning a single object
+<p>See also the <a class="reference internal" href="#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.align()</span></code></a> method for aligning a single object
 with respect to a point.</p>
 </dd></dl>
 
@@ -1800,7 +1783,7 @@ with respect to a point.</p>
 <code class="descclassname">coords.</code><code class="descname">positionCoordsObj</code><span class="sig-paren">(</span><em>objects</em>, <em>path</em>, <em>normal=0</em>, <em>upvector=2</em>, <em>avgdir=False</em>, <em>enddir=None</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.positionCoordsObj" title="Permalink to this definition">¶</a></dt>
 <dd><p>Position a list of Coords objects along a path.</p>
 <p>At each point of the curve, a copy of the Coords object is created, with
-its origin in the curve&#8217;s point, and its normal along the curve&#8217;s direction.
+its origin in the curve’s point, and its normal along the curve’s direction.
 In case of a PolyLine, directions are pointing to the next point by default.
 If avgdir==True, average directions are taken at the intermediate points
 avgdir can also be an array like sequence of shape (N,3) to explicitely set
@@ -1820,7 +1803,7 @@ and the user should normally not specify enddir.</p>
 <dd><p>Sweep a Coords object along a path, returning a series of copies.</p>
 <p>origin and normal define the local path position and direction on the mesh.</p>
 <p>At each point of the curve, a copy of the Coords object is created, with
-its origin in the curve&#8217;s point.</p>
+its origin in the curve’s point.</p>
 <p>At each point of the curve, the original Coords object can be scaled in x
 and y direction by specifying scalex and scaley. The number of values
 specified in scalex and scaly should be equal to the number of points on
@@ -1853,7 +1836,7 @@ All the kwargs parameters are used to set <cite>positionCoordsObj</cite> functio
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1861,9 +1844,9 @@ All the kwargs parameters are used to set <cite>positionCoordsObj</cite> functio
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

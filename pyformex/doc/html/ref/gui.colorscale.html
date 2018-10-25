@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,34 +31,21 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>28. gui.colorscale — Color mapping of a range of values. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>3. gui.colorscale — Mapping numerical values into colors. &#8212; pyFormex 1.0.5-a1 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
-    <link rel="next" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget." href="gui.viewport.html" />
-    <link rel="prev" title="27. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
+    <link rel="next" title="4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget." href="gui.viewport.html" />
+    <link rel="prev" title="2. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -77,48 +64,44 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.viewport.html" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
+          <a href="gui.viewport.html" title="4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.menu.html" title="27. gui.menu — Menus for the pyFormex GUI."
+          <a href="gui.menu.html" title="2. gui.menu — Menus for the pyFormex GUI."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">28. <code class="docutils literal"><span class="pre">gui.colorscale</span></code> &#8212; Color mapping of a range of values.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-colorscale">28.1. Classes defined in module gui.colorscale</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-colorscale">28.2. Functions defined in module gui.colorscale</a></li>
+<li><a class="reference internal" href="#">3. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-colorscale">3.1. Classes defined in module gui.colorscale</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-colorscale">3.2. Functions defined in module gui.colorscale</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.menu.html"
-                        title="previous chapter">27. <code class="docutils literal"><span class="pre">gui.menu</span></code> &#8212; Menus for the pyFormex GUI.</a></p>
+                        title="previous chapter">2. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.viewport.html"
-                        title="next chapter">29. <code class="docutils literal"><span class="pre">gui.viewport</span></code> &#8212; Interactive OpenGL Canvas embedded in a Qt4 widget.</a></p>
-  
+                        title="next chapter">4. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt4 widget.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,26 +111,88 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.colorscale">
-<span id="gui-colorscale-color-mapping-of-a-range-of-values"></span><span id="sec-ref-gui-colorscale"></span><h1>28. <a class="reference internal" href="#module-gui.colorscale" title="gui.colorscale: Color mapping of a range of values."><code class="xref py py-mod docutils literal"><span class="pre">gui.colorscale</span></code></a> &#8212; Color mapping of a range of values.<a class="headerlink" href="#module-gui.colorscale" title="Permalink to this headline">¶</a></h1>
+<span id="gui-colorscale-mapping-numerical-values-into-colors"></span><span id="sec-ref-gui-colorscale"></span><h1>3. <a class="reference internal" href="#module-gui.colorscale" title="gui.colorscale: Mapping numerical values into colors."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.colorscale</span></code></a> — Mapping numerical values into colors.<a class="headerlink" href="#module-gui.colorscale" title="Permalink to this headline">¶</a></h1>
+<p>This module contains some definitions useful in the mapping of
+numerical values into colors. This is typically used to provide
+a visual representation of numerical values (e.g. a temperature plot).
+See the ‘postproc’ plugin for some applications in the representation
+of results from Finite Element simulation programs.</p>
+<ul class="simple">
+<li>ColorScale: maps scalar float values into colors.</li>
+<li>ColorLegend: subdivides a ColorScale into a number of subranges (which
+are graphically represented by the pyformex.opengl.decors.ColorLegend
+class).</li>
+<li>Palette: a dict with some predefined palettes that can be used to create
+ColorScale instances. The values in the dict are tuples of three colors,
+the middle one possibly being None (see ColorScale initialization for
+more details). The keys are strings that can be used in the ColorScale
+initialization instead of the corresponding value.
+Currently, the following palettes are defined:
+‘RAINBOW’, ‘IRAINBOW’, ‘HOT’, ‘RGB’, ‘BGR’, RWB’, ‘BWR’, ‘RWG’, ‘GWR’,
+‘GWB’, ‘BWG’, ‘BW’, ‘WB’, ‘PLASMA’, ‘VIRIDIS’.</li>
+</ul>
 <div class="section" id="classes-defined-in-module-gui-colorscale">
-<h2>28.1. Classes defined in module gui.colorscale<a class="headerlink" href="#classes-defined-in-module-gui-colorscale" title="Permalink to this headline">¶</a></h2>
+<h2>3.1. Classes defined in module gui.colorscale<a class="headerlink" href="#classes-defined-in-module-gui-colorscale" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.colorscale.ColorScale">
 <em class="property">class </em><code class="descclassname">gui.colorscale.</code><code class="descname">ColorScale</code><span class="sig-paren">(</span><em>palet='RAINBOW'</em>, <em>minval=0.0</em>, <em>maxval=1.0</em>, <em>midval=None</em>, <em>exp=1.0</em>, <em>exp2=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.colorscale.ColorScale" title="Permalink to this definition">¶</a></dt>
 <dd><p>Mapping floating point values into colors.</p>
-<p>A colorscale maps floating point values within a certain range
-into colors and can be used to provide visual representation
-of numerical values.
-This is e.g. quite useful in Finite Element postprocessing (see the
-postproc plugin).</p>
-<p>The ColorLegend class provides a way to make the ColorScale visible
-on the canvas.</p>
+<p>The ColorScale maps a range of float values minval..maxval or
+minval..midval..maxval into the corresponding color from the
+specified palette.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>palet</cite>: the color palette to be used. It is either a string or
+a tuple of three colors.  If a string, is should be one of the keys of
+the colorscale.Palette dict (see above). The full list of available
+strings can be seen in the <cite>ColorScale</cite> example.
+If a tuple of three colors, the middle one may
+be specified as None, in which case it will be set to the mean value
+of the two other colors. Each color is a tuple of 3 float values,
+corresponding to the RGB components of the color. Although OpenGL
+RGB values are limited to the range 0.0 to 1.0, it is perfectly legal
+to specify color component values outside this range here. OpenGL
+will however clip the resulting colors to the 0..1 range. This
+feature can effectively be used to construct color ranges displaying
+a wider variation of colors. for example, the built in ‘RAINBOW’
+palette has a value ((-2., 0., 2.), (0., 2., 0.), (2., 0., -2.)).
+After clipping these will correspond to the colors blue, yellow, red
+respecively.</li>
+<li><cite>minval</cite>: float: the minimum value of the scalar range. This value and
+all lower values will be mapped to the first color of the palette.</li>
+<li><cite>maxval</cite>: float: the maximum value of the scalar range. This value and
+all higher values will be mapped to the last (third) color of the palette.</li>
+<li><cite>midval</cite>: float: a value in the scalar range that will correspond to
+the middle color of the palette. It defaults to the mean value of
+<cite>minval</cite> and <cite>maxval</cite>. It can be specified to allow unequal scaling
+of both subranges of the scalar values. This is often used to set
+a middle value 0.0 when the values can have both negative and positive
+values but with rather different maximum values in both directions.</li>
+<li><cite>exp</cite>, <cite>exp2</cite>: float: exponent to allow non-linear mapping. The defaults
+provide a linear mapping between numerical values and colors, or
+rather a bilinear mapping if the (midval,middle color) is not a linear
+combination of the endpoint mappings. Still, there are cases where the
+user wants a nonlinear mapping, e.g. to have more visual accuracy in the
+higher or lower (absolute) values of the (sub)range(s). Therefore, the
+values are first linearly scaled to the -1..1 range, and then mapped
+through the nonlinear function <cite>util.stuur</cite>. The effect is that with
+both exp &gt; 1.0, more colors are used in the neighbourhood of the lowest
+value, while with exp &lt; 1.0, more colors are use around the highest
+value. When both <cite>exp</cite> and <cite>exp2</cite>, the first one holds for the upper
+halfrange, the second for the lower one. Setting both values &gt; 1.0
+thus has the effect of using more colors around the <cite>midval</cite>.</li>
+</ul>
+<p>See example: ColorScale</p>
 <dl class="method">
 <dt id="gui.colorscale.ColorScale.scale">
 <code class="descname">scale</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.colorscale.ColorScale.scale" title="Permalink to this definition">¶</a></dt>
-<dd><p>Scale a value to the range -1...1.</p>
+<dd><p>Scale a value to the range -1…1.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>val</cite>: float: numerical value to be scaled.</li>
+</ul>
 <p>If the ColorScale has only one exponent, values in the range
-mival..maxval are scaled to the range -1..+1.</p>
+self.minval..self.maxval are scaled to the range -1..+1.</p>
 <p>If two exponents were specified, scaling is done independently in
 the intervals minval..midval and midval..maxval, mapped resp. using
 exp2 and exp onto the intervals -1..0 and 0..1.</p>
@@ -157,11 +202,16 @@ exp2 and exp onto the intervals -1..0 and 0..1.</p>
 <dt id="gui.colorscale.ColorScale.color">
 <code class="descname">color</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.colorscale.ColorScale.color" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the color representing a value val.</p>
-<p>The returned color is a tuple of three RGB values in the range 0-1.
-The color is obtained by first scaling the value to the -1..1 range
-using the &#8216;scale&#8217; method, and then using that result to pick a color
-value from the palet. A palet specifies the three colors corresponding
-to the -1, 0 and 1 values.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>val</cite>: float: numerical value to be scaled.</li>
+</ul>
+<p>The returned color is a tuple of three float RGB values. Values
+may be out of the range 0..1 if any of the palette defining colors
+is.</p>
+<p>The resulting color is obtained by first scaling the value to the
+-1..1 range using the <cite>scale</cite> method, and then using that result
+to linearly interpolate between the color values of the palette.</p>
 </dd></dl>
 
 </dd></dl>
@@ -172,15 +222,15 @@ to the -1, 0 and 1 values.</p>
 <dd><p>A colorlegend divides a ColorScale in a number of subranges.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>colorscale</cite>: a <a class="reference internal" href="#gui.colorscale.ColorScale" title="gui.colorscale.ColorScale"><code class="xref py py-class docutils literal"><span class="pre">ColorScale</span></code></a> instance</li>
+<li><cite>colorscale</cite>: a <a class="reference internal" href="#gui.colorscale.ColorScale" title="gui.colorscale.ColorScale"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColorScale</span></code></a> instance</li>
 <li><cite>n</cite>: a positive integer</li>
 </ul>
-<p>For a <a class="reference internal" href="#gui.colorscale.ColorScale" title="gui.colorscale.ColorScale"><code class="xref py py-class docutils literal"><span class="pre">ColorScale</span></code></a> without <code class="docutils literal"><span class="pre">midval</span></code>, the full range is divided
-in <code class="docutils literal"><span class="pre">n</span></code> subranges; for a scale with <code class="docutils literal"><span class="pre">midval</span></code>, each of the two ranges
-is divided in <code class="docutils literal"><span class="pre">n/2</span></code> subranges. In each case the legend has <code class="docutils literal"><span class="pre">n</span></code>
-subranges limited by <code class="docutils literal"><span class="pre">n+1</span></code> values. The <code class="docutils literal"><span class="pre">n</span></code> colors of the legend
+<p>For a <a class="reference internal" href="#gui.colorscale.ColorScale" title="gui.colorscale.ColorScale"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColorScale</span></code></a> without <code class="docutils literal notranslate"><span class="pre">midval</span></code>, the full range is divided
+in <code class="docutils literal notranslate"><span class="pre">n</span></code> subranges; for a scale with <code class="docutils literal notranslate"><span class="pre">midval</span></code>, each of the two ranges
+is divided in <code class="docutils literal notranslate"><span class="pre">n/2</span></code> subranges. In each case the legend has <code class="docutils literal notranslate"><span class="pre">n</span></code>
+subranges limited by <code class="docutils literal notranslate"><span class="pre">n+1</span></code> values. The <code class="docutils literal notranslate"><span class="pre">n</span></code> colors of the legend
 correspond to the middle value of each subrange.</p>
-<p>See also <a class="reference internal" href="opengl.decors.html#opengl.decors.ColorLegend" title="opengl.decors.ColorLegend"><code class="xref py py-class docutils literal"><span class="pre">opengl.decors.ColorLegend</span></code></a>.</p>
+<p>See also <a class="reference internal" href="opengl.decors.html#opengl.decors.ColorLegend" title="opengl.decors.ColorLegend"><code class="xref py py-class docutils literal notranslate"><span class="pre">opengl.decors.ColorLegend</span></code></a>.</p>
 <dl class="method">
 <dt id="gui.colorscale.ColorLegend.overflow">
 <code class="descname">overflow</code><span class="sig-paren">(</span><em>oflow=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.colorscale.ColorLegend.overflow" title="Permalink to this definition">¶</a></dt>
@@ -206,7 +256,7 @@ The returned color is a tuple of three RGB values in the range 0-1.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-gui-colorscale">
-<h2>28.2. Functions defined in module gui.colorscale<a class="headerlink" href="#functions-defined-in-module-gui-colorscale" title="Permalink to this headline">¶</a></h2>
+<h2>3.2. Functions defined in module gui.colorscale<a class="headerlink" href="#functions-defined-in-module-gui-colorscale" title="Permalink to this headline">¶</a></h2>
 </div>
 </div>
 
@@ -226,12 +276,12 @@ The returned color is a tuple of three RGB values in the range 0-1.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.viewport.html" title="29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
+          <a href="gui.viewport.html" title="4. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget."
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.menu.html" title="27. gui.menu — Menus for the pyFormex GUI."
+          <a href="gui.menu.html" title="2. gui.menu — Menus for the pyFormex GUI."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -239,9 +289,9 @@ The returned color is a tuple of three RGB values in the range 0-1.</p>
     <span class="left">
         &copy; Copyright 2004-2018, Benedict Verhegghe.
     </span>
-      Last updated on Jun 25, 2018.
+      Last updated on Oct 25, 2018.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

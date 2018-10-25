@@ -21,7 +21,26 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Color mapping of a range of values.
+"""Mapping numerical values into colors.
+
+This module contains some definitions useful in the mapping of
+numerical values into colors. This is typically used to provide
+a visual representation of numerical values (e.g. a temperature plot).
+See the 'postproc' plugin for some applications in the representation
+of results from Finite Element simulation programs.
+
+- ColorScale: maps scalar float values into colors.
+- ColorLegend: subdivides a ColorScale into a number of subranges (which
+  are graphically represented by the pyformex.opengl.decors.ColorLegend
+  class).
+- Palette: a dict with some predefined palettes that can be used to create
+  ColorScale instances. The values in the dict are tuples of three colors,
+  the middle one possibly being None (see ColorScale initialization for
+  more details). The keys are strings that can be used in the ColorScale
+  initialization instead of the corresponding value.
+  Currently, the following palettes are defined:
+  'RAINBOW', 'IRAINBOW', 'HOT', 'RGB', 'BGR', RWB', 'BWR', 'RWG', 'GWR',
+  'GWB', 'BWG', 'BW', 'WB', 'PLASMA', 'VIRIDIS'.
 
 """
 from __future__ import absolute_import, division, print_function
@@ -33,66 +52,85 @@ import numpy as np
 
 # predefined color palettes
 Palette = {
-    'RAINBOW': [[-2., 0., 2.], [0., 2., 0.], [2., 0., -2.]],
-    'IRAINBOW': [[2., 0., -2.], [0., 2., 0.], [-2., 0., 2.]],
-    'HOT': [[0.,0.,-2], [1., 0.,-1], [1.,2.,1.]],
-    'RGB': [ red, green, blue ],
-    'BGR': [ blue, green, red ],
-    'RWB': [ red, white, blue ],
-    'BWR': [ blue, white, red ],
-    'RWG': [ red, white, green ],
-    'GWR': [ green, white, red ],
-    'GWB': [ green, white, blue ],
-    'BWG': [ blue, white, green ],
-    'BW': [ black, None, white ],
-    'WB': [ white, grey(0.5), black ],
+    'RAINBOW': ((-2., 0., 2.), (0., 2., 0.), (2., 0., -2.)),
+    'IRAINBOW': ((2., 0., -2.), (0., 2., 0.), (-2., 0., 2.)),
+    'HOT': ((0.,0.,-2), (1., 0.,-1), (1.,2.,1.)),
+    'RGB': ( red, green, blue ),
+    'BGR': ( blue, green, red ),
+    'RWB': ( red, white, blue ),
+    'BWR': ( blue, white, red ),
+    'RWG': ( red, white, green ),
+    'GWR': ( green, white, red ),
+    'GWB': ( green, white, blue ),
+    'BWG': ( blue, white, green ),
+    'BW': ( black, None, white ),
+    'WB': ( white, grey(0.5), black ),
     # From matplotlib:
-    'PLASMA': [[ 0.050383, 0.029803, 0.527975],
-               [ 0.794549, 0.275770, 0.473117],
-               [ 0.940015, 0.975158, 0.131326]],
-    'VIRIDIS': [[0.267004, 0.004874, 0.329415],
-                [0.128729, 0.563265, 0.551229],
-                [0.993248, 0.906157, 0.143936]],
+    'PLASMA': (( 0.050383, 0.029803, 0.527975),
+               ( 0.794549, 0.275770, 0.473117),
+               ( 0.940015, 0.975158, 0.131326)),
+    'VIRIDIS': ((0.267004, 0.004874, 0.329415),
+                (0.128729, 0.563265, 0.551229),
+                (0.993248, 0.906157, 0.143936)),
 }
 
 
 class ColorScale(object):
     """Mapping floating point values into colors.
 
-    A colorscale maps floating point values within a certain range
-    into colors and can be used to provide visual representation
-    of numerical values.
-    This is e.g. quite useful in Finite Element postprocessing (see the
-    postproc plugin).
+    The ColorScale maps a range of float values minval..maxval or
+    minval..midval..maxval into the corresponding color from the
+    specified palette.
 
-    The ColorLegend class provides a way to make the ColorScale visible
-    on the canvas.
+    Parameters:
+
+    - `palet`: the color palette to be used. It is either a string or
+      a tuple of three colors.  If a string, is should be one of the keys of
+      the colorscale.Palette dict (see above). The full list of available
+      strings can be seen in the `ColorScale` example.
+      If a tuple of three colors, the middle one may
+      be specified as None, in which case it will be set to the mean value
+      of the two other colors. Each color is a tuple of 3 float values,
+      corresponding to the RGB components of the color. Although OpenGL
+      RGB values are limited to the range 0.0 to 1.0, it is perfectly legal
+      to specify color component values outside this range here. OpenGL
+      will however clip the resulting colors to the 0..1 range. This
+      feature can effectively be used to construct color ranges displaying
+      a wider variation of colors. for example, the built in 'RAINBOW'
+      palette has a value ((-2., 0., 2.), (0., 2., 0.), (2., 0., -2.)).
+      After clipping these will correspond to the colors blue, yellow, red
+      respecively.
+    - `minval`: float: the minimum value of the scalar range. This value and
+      all lower values will be mapped to the first color of the palette.
+    - `maxval`: float: the maximum value of the scalar range. This value and
+      all higher values will be mapped to the last (third) color of the palette.
+    - `midval`: float: a value in the scalar range that will correspond to
+      the middle color of the palette. It defaults to the mean value of
+      `minval` and `maxval`. It can be specified to allow unequal scaling
+      of both subranges of the scalar values. This is often used to set
+      a middle value 0.0 when the values can have both negative and positive
+      values but with rather different maximum values in both directions.
+    - `exp`, `exp2`: float: exponent to allow non-linear mapping. The defaults
+      provide a linear mapping between numerical values and colors, or
+      rather a bilinear mapping if the (midval,middle color) is not a linear
+      combination of the endpoint mappings. Still, there are cases where the
+      user wants a nonlinear mapping, e.g. to have more visual accuracy in the
+      higher or lower (absolute) values of the (sub)range(s). Therefore, the
+      values are first linearly scaled to the -1..1 range, and then mapped
+      through the nonlinear function `util.stuur`. The effect is that with
+      both exp > 1.0, more colors are used in the neighbourhood of the lowest
+      value, while with exp < 1.0, more colors are use around the highest
+      value. When both `exp` and `exp2`, the first one holds for the upper
+      halfrange, the second for the lower one. Setting both values > 1.0
+      thus has the effect of using more colors around the `midval`.
+
+    See example: ColorScale
+
     """
 
     def __init__(self,palet='RAINBOW',minval=0.,maxval=1.,midval=None,exp=1.0,exp2=None):
-        """Create a colorscale to map a range of values into colors.
+        """Initialize the ColorScale.
 
-        The values range from minval to maxval (default 0.0..1.0).
-
-        A midval may be specified to set the value corresponding to
-        the midle of the color scale. It defaults to the middle value
-        of the range. It is especially useful if the range extends over
-        negative and positive values to set 0.0 as the middle value.
-
-        The palet is a list of 3 colors, corresponding to the minval,
-        midval and maxval respectively. The middle color may be given
-        as None, in which case it will be set to the middle color
-        between the first and last.
-
-        The Palette variable provides some useful predefined palets.
-        You will hardly ever need to define your own palets.
-
-        The mapping function between numerical and color values is by
-        default linear. Nonlinear mappings can be obtained by specifying
-        an exponent 'exp' different from 1.0. Mapping is done with the
-        'stuur' function from the 'utils' module.
-        If 2 exponents are given, mapping is done independently with exp
-        in the range minval..midval and with exp2 in the range midval..maxval.
         """
         if isinstance(palet, str):
             self.palet = Palette.get(palet.upper(), Palette['RGB'])
@@ -113,8 +151,12 @@ class ColorScale(object):
     def scale(self, val):
         """Scale a value to the range -1...1.
 
+        Parameters:
+
+        - `val`: float: numerical value to be scaled.
+
         If the ColorScale has only one exponent, values in the range
-        mival..maxval are scaled to the range -1..+1.
+        self.minval..self.maxval are scaled to the range -1..+1.
 
         If two exponents were specified, scaling is done independently in
         the intervals minval..midval and midval..maxval, mapped resp. using
@@ -126,17 +168,23 @@ class ColorScale(object):
         if val < self.x0:
             return stuur(val, [self.xmin, (self.x0+self.xmin)/2, self.x0], [-1., -0.5, 0.], self.exp2)
         else:
-            return stuur(val, [self.x0, (self.x0+self.xmax)/2, self.xmax], [0., 0.5, 1.0], 1./self.exp)
+            return stuur(val, [self.x0, (self.x0+self.xmax)/2, self.xmax], [0., 0.5, 1.0], self.exp)
 
 
     def color(self, val):
         """Return the color representing a value val.
 
-        The returned color is a tuple of three RGB values in the range 0-1.
-        The color is obtained by first scaling the value to the -1..1 range
-        using the 'scale' method, and then using that result to pick a color
-        value from the palet. A palet specifies the three colors corresponding
-        to the -1, 0 and 1 values.
+        Parameters:
+
+        - `val`: float: numerical value to be scaled.
+
+        The returned color is a tuple of three float RGB values. Values
+        may be out of the range 0..1 if any of the palette defining colors
+        is.
+
+        The resulting color is obtained by first scaling the value to the
+        -1..1 range using the `scale` method, and then using that result
+        to linearly interpolate between the color values of the palette.
         """
         x = self.scale(val)
         c0 = self.palet[1]
