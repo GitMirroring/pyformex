@@ -797,12 +797,16 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
         # The bbox is scale x 2. this is need to avoid some numerical error which may give a too short line cut
         bbs = bbs.trl(-bbs.center()).scale(2).trl(bbs.center())
         d = distance(bbs.coords, bbl.coords).max()
+        nsub=int(2*(1+2*(d+off)/off/bbs.sizes().max()))
 
-        lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(int(20*2*(d+off)/off/bbs.sizes().max()))
+        lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(nsub)
 
         verts = vtk.vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
         if verts is None:
             return
+        elif verts.nelems()!=q.shape[0]:
+            pf.warning('not all lines were clipped')
+            
 
         idprops = inverseIndex(verts.prop[...,None])
         idprops = idprops[(idprops==-1).sum(axis=1)==0,:]
