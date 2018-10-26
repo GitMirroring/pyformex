@@ -40,7 +40,7 @@ of results from Finite Element simulation programs.
   initialization instead of the corresponding value.
   Currently, the following palettes are defined:
   'RAINBOW', 'IRAINBOW', 'HOT', 'RGB', 'BGR', RWB', 'BWR', 'RWG', 'GWR',
-  'GWB', 'BWG', 'BW', 'WB', 'PLASMA', 'VIRIDIS'.
+  'GWB', 'BWG', 'BW', 'WB', 'PLASMA', 'VIRIDIS', 'INFERNO', 'MAGMA'.
 
 """
 from __future__ import absolute_import, division, print_function
@@ -72,6 +72,12 @@ Palette = {
     'VIRIDIS': ((0.267004, 0.004874, 0.329415),
                 (0.128729, 0.563265, 0.551229),
                 (0.993248, 0.906157, 0.143936)),
+    'INFERNO' : ((0.001462, 0.000466, 0.013866),
+                (0.735683, 0.215906, 0.330245),
+                (0.988362, 0.998364, 0.644924)),
+    'MAGMA' : ((0.001462, 0.000466, 0.013866),
+                (0.716387, 0.214982, 0.47529),
+                (0.987053, 0.991438, 0.749504)),
 }
 
 
