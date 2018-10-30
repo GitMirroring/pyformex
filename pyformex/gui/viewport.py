@@ -1430,7 +1430,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 ################# Multiple Viewports ###############
 
-class NewiMultiCanvas(QtGui.QGridLayout):
+class NewMultiCanvas(QtGui.QGridLayout):
     """An OpenGL canvas with multiple viewports and QT interaction.
 
     The MultiCanvas implements a central QT widget containing one or more
@@ -1687,14 +1687,33 @@ class MultiCanvas(FramedGridLayout):
         self.parent = parent
 
 
-    def newView(self,shared=None,settings=None):
-        """Create a new viewport
+    def newView(self,shared=True,settings=None):
+        """Create a new viewport.
 
-        If another QtCanvas instance is passed, both will share the same
-        display lists and textures.
+        If shared is True, and the MultiCanvas already has one or more
+        viewports, the new viewport will share display lists and textures
+        with the first viewport. Since pyFormex is not using display
+        lists (anymore) and textures are needed to display text, the value
+        defaults to True, and all viewports will share the same textures,
+        unless a viewport is created with a specified value for shared:
+        it can either be another viewport to share textures with, or a
+        value False or None to not share textures with any viewport. In the
+        latter case you will not be able to use text display, unless you
+        initialize the textures yourself.
+
+        settings: can be a legal CanvasSettings to initialize the viewport.
+        Default is to copy settings of the current viewport.
+
+        Returns the created viewport, which is an instance of QtCanvas.
         """
-        if shared is not None:
-            pf.debug("SHARING display lists WITH %s" % shared, pf.DEBUG.DRAW)
+        if not isinstance(shared,QtCanvas):
+            if shared and len(self.all) > 0:
+                shared = self.all[0]
+            else:
+                shared = None
+
+        # Now shared should be a QtCanvas or None
+        pf.debug("New viewport sharing textures with %s" % shared, pf.DEBUG.DRAW)
         if settings is None:
             try:
                 settings = self.current.settings
@@ -1703,7 +1722,7 @@ class MultiCanvas(FramedGridLayout):
         pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
         ##
         ## BEWARE: shared should be positional, settings should be keyword !
-        canv = QtCanvas(self.parent, shared, settings=settings)
+        canv = QtCanvas  (self.parent, shared, settings=settings)
         #print(canv.settings)
         return(canv)
 
@@ -1885,7 +1904,7 @@ Viewport %s;  Current:%s;  Settings:
             to = self.all[to]
             oldvp = self.all[vp]
             utils.warn('warn_viewport_linking')
-            newvp = self.newView(to)
+            newvp = self.newView(shared=True)
             self.all[vp] = newvp
             self.removeWidget(oldvp)
             oldvp.close()

@@ -68,13 +68,13 @@ def run():
     # draw two fields
     viewport(0)
     drawField(M.getField('distn'))
-    zoom(1.25)
+    zoomAll()
     viewport(1)
     drawField(M.getField('distc'))
-    zoom(1.25)
+    zoomAll()
     viewport(2)
     drawField(M.getField('dist'))
-    zoom(1.25)
+    zoomAll()
 
 
 if __name__ == '__draw__':
