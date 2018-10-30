@@ -1713,7 +1713,7 @@ class InputDialog(QtGui.QDialog):
                         if isinstance(src, InputBool):
                             signal = src.input.stateChanged[int]
                         elif isinstance(src, InputRadio):
-                            utils.warn('radio_enabler')
+                            utils.warn('warn_radio_enabler')
                             # BV: this does not work
                             #signal = src.input.buttonClicked[int]
                         elif isinstance(src, InputCombo):
