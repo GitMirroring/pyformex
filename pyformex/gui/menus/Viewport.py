@@ -263,33 +263,38 @@ def canvasSettings():
 
 
 def viewportLayout():
-    """Set the viewport layout."""
+    """Interactively set the viewport layout.
+
+    Creates a dialog that allows the user to set the viewport layout.
+    If the user accepts valid data, the viewport layout is changed
+    accordingly. The contents of existing viewports remaining in the
+    new layout is retained.
+    """
+    nvps = len(pf.GUI.viewports.all)
     directions = [ 'rowwise', 'columnwise' ]
-    if pf.GUI.viewports.rowwise:
-        current = directions[0]
-    else:
-        current = directions[1]
-    res = draw.askItems(
-        [_I('Number of viewports', len(pf.GUI.viewports.all)),
-         _I('Viewport layout direction', current, choices=directions),
-         _I('Number of viewports per row/column', pf.GUI.viewports.ncols),
-         ],
-        caption='Config Dialog')
+    curdir = 0 if pf.GUI.viewports.rowwise else 1
+    ncols = pf.GUI.viewports.ncols
+    nrows = (nvps+ncols-1) // ncols
+    if curdir == 1:
+        nrows,ncols = ncols,nrows
+    res = draw.askItems([
+        _I('nvps',nvps,text='Number of viewports'),
+        _I('dir',directions[curdir],text='Layout direction',choices=directions),
+        _I('ncols',ncols,text='Number of columns'),
+        _I('nrows',nrows,text='Number of rows'),
+    ], enablers=[('dir',directions[0],'ncols'),('dir',directions[1],'nrows')
+    ], caption='Viewport Config Dialog')
 
     if res:
-        pf.debug(res)
-        nvps = res['Number of viewports']
-        rowwise = res['Viewport layout direction'] == 'rowwise'
-        ncols = res['Number of viewports per row/column']
+        nvps = res['nvps']
+        rowwise = directions.index(res['dir']) == 0
         if rowwise:
+            ncols = res['ncols']
             nrows = None
         else:
-            nrows = ncols
             ncols = None
+            nrows = res['nrows']
         pf.GUI.viewports.changeLayout(nvps, ncols, nrows)
-#        if res['Store these settings as defaults']:
-#            pf.cfg.update()
-
 
 
 def drawOptions(d={}):
