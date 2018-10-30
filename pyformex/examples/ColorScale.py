@@ -28,7 +28,6 @@ Example showing the use of the 'colorscale' plugin.
 """
 from __future__ import absolute_import, division, print_function
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['FEA']
@@ -45,7 +44,8 @@ input_data = [
     _I('medval', 0.0, text='Medium value'),
     _I('minval', -6.0, text='Minimum value'),
     _I('palet', text='Predefined color palette', value='RAINBOW', choices=list(Palette.keys())),
-    _G('custom', text='Custom Color palette', items=[
+    _G('custom', text='Custom color palette', items=[
+        _I('paltype', text='Palette type', itemtype='select', choices=['3-color', '2-color']),
         _I('maxcol', [1., 0., 0.], text='Maximum color', itemtype='color'),
         _I('medcol', [1., 1., 0.], text='Medium color', itemtype='color'),
         _I('mincol', [1., 1., 1.], text='Minimum color', itemtype='color'),
@@ -74,8 +74,9 @@ input_data = [
     ]
 
 input_enablers = [
-    ('valrange', 'Minimum-Medium-Maximum', 'medval', 'medcol'),
+    ('valrange', 'Minimum-Medium-Maximum', 'medval'),
     ('custom', False, 'palet'),
+    ('paltype', '3-color', 'medcol'),
     ('autosize', False, 'size'),
     ('autopos', False, 'position'),
     ]
@@ -84,7 +85,7 @@ input_enablers = [
 dialog = None
 def show():
     """Accept the data and draw according to them"""
-    global medval, medcol, palet, minexp, grid, nlabels, dialog
+    global medval, medcol, palet, paltype, minexp, grid, nlabels, dialog
 
     clear()
     lights(False)
@@ -100,7 +101,10 @@ def show():
         minexp = None
 
     if custom:
-        palet = [GLcolor(i) for i in [mincol, medcol, maxcol]]
+        palet = tuple(GLcolor(i) for i in (mincol, medcol, maxcol))
+        if paltype == '2-color':
+            palet = (palet[0], None, palet[2])
+
 
     mw, mh = pf.canvas.getSize()
     x, y = position
@@ -185,4 +189,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

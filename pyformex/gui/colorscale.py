@@ -64,7 +64,7 @@ Palette = {
     'GWB': ( green, white, blue ),
     'BWG': ( blue, white, green ),
     'BW': ( black, None, white ),
-    'WB': ( white, grey(0.5), black ),
+    'WB': ( white, grey(0.5), black ),    # could be None or grey(0.5)
     # From matplotlib:
     'PLASMA': (( 0.050383, 0.029803, 0.527975),
                ( 0.794549, 0.275770, 0.473117),
@@ -143,7 +143,9 @@ class ColorScale(object):
         else:
             self.palet = palet
         if self.palet[1] is None:
-            self.palet[1] = [ 0.5*(p+q) for p, q in zip(self.palet[0], self.palet[2]) ]
+            first,last = self.palet[0],self.palet[2]
+            self.palet = (first, tuple(0.5*(p+q) for p, q in zip(first, last)), last)
+            print(self.palet)
         self.xmin = minval
         self.xmax = maxval
         if midval is None:
