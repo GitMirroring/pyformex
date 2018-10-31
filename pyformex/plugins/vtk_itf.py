@@ -750,7 +750,7 @@ def inside(surf,pts,tol='auto'):
     return where(pointInsideObject(surf, pts, tol))[0]
 
 
-def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorder=False):
+def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorder=False):
     """Compute the intersection of surf with lines.
 
     Parameters:
@@ -800,19 +800,20 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-6,closest=False,reorde
         nsub=int(2*(1+2*(d+off)/off/bbs.sizes().max()))
 
         lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(nsub)
-
-        verts = vtk.vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
+        verts = vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
+        
         if verts is None:
             return
-        elif verts.nelems()!=q.shape[0]:
-            pf.warning('not all lines were clipped')
-            
-
+        
         idprops = inverseIndex(verts.prop[...,None])
         idprops = idprops[(idprops==-1).sum(axis=1)==0,:]
 
-        q = verts.coords[verts.elems[idprops[:,0]]].squeeze()
-        q2 = verts.coords[verts.elems[idprops[:,1]]].squeeze()
+        if idprops.shape[0]!=q.shape[0]:
+            pf.warning('Not all lines were clipped')
+            
+        q = verts.coords[verts.elems[idprops[:,0]]].squeeze().reshape(-1,3)
+        q2 = verts.coords[verts.elems[idprops[:,1]]].squeeze().reshape(-1,3)
+
 
 
     if atol:
