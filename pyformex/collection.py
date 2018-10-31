@@ -65,6 +65,8 @@ class Collection(object):
     -1 [7]; 2 [0 3]; 3 [88];
     >>> print(a.keys())
     [-1  2  3]
+    >>> print([k for k in a])
+    [-1, 2, 3]
     >>> 2 in a
     True
 
@@ -180,6 +182,14 @@ class Collection(object):
             self.d[key] = data
         else:
             del self.d[key]
+
+
+    def __iter__(self):
+        """Return an iterator for the Collection
+
+        The iterator loops over the sorted keys.
+        """
+        return iter(self.keys())
 
 
     def __getitem__(self, key):

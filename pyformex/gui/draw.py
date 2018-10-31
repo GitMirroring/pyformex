@@ -1089,7 +1089,7 @@ def pickFocus():
     removeHighlight()
     if K:
         X = []
-        for k in list(K.keys()):
+        for k in K:
             a = pf.canvas.actors[k]
             o = a.object
             x = o.points()[K[k]]
