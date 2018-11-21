@@ -1250,7 +1250,7 @@ class Application(QtGui.QApplication):
 
 
     def getStyles(self):
-        return [str(k) for k in QtGui.QStyleFactory()]
+        return [str(k) for k in QtGui.QStyleFactory().keys()]
 
 
 def startGUI(args):
