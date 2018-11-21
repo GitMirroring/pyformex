@@ -260,7 +260,7 @@ def settings():
                 _I('render/avgnormaltreshold', pf.cfg['render/avgnormaltreshold']),
                 _I('_info_00_', itemtype='info', text='Changes to the options below will only become effective after restarting pyFormex!'),
                 _I('draw/quadline', text='Draw as quadratic lines', itemtype='list', check=True, choices=elementNames(1), tooltip='Line elements checked here will be drawn as quadratic lines whenever possible.'),
-                _I('draw/quadsurf', text='Draw as quadratic surfaces', itemtype='list', check=True, choices=elementNames(2)+elementnames(3), tooltip='Surface and volume elements checked here will be drawn as quadratic surfaces whenever possible.'),
+                _I('draw/quadsurf', text='Draw as quadratic surfaces', itemtype='list', check=True, choices=elementNames(2)+elementNames(3), tooltip='Surface and volume elements checked here will be drawn as quadratic surfaces whenever possible.'),
                 ]),
             _T('Mouse', mouse_settings),
             _T('Plugins', plugin_items),
