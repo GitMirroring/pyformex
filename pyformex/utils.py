@@ -1027,24 +1027,24 @@ def grepSource(pattern,options='',relative=True):
 
 def moduleList(package='all'):
     """Return a list of all pyFormex modules.
+
     This is like :func:`listSource`, but returns the files in a
-    Python module syntax, and does not include the __init__ modules
-    in the packages.
+    Python module syntax.
     """
     files = sourceFiles(relative=True)
     dirname = os.path.dirname(files[0])
     dirlen = len(dirname) + 1
     modules = [ fn[dirlen:-3].replace('/','.') for fn in files ]
-    if package == 'core':
-        modules = [ m for m in modules if not '.' in m ]
-    elif package != 'all':
-        modules = [ m for m in modules if m.startswith(package+'.') ]
     if pf.PY3:
         if 'compat_2k' in modules:
             modules.remove('compat_2k')
     else:
         if 'compat_3k' in modules:
             modules.remove('compat_3k')
+    if package == 'core':
+        modules = [ m for m in modules if not '.' in m ]
+    elif package != 'all':
+        modules = [ m for m in modules if m.startswith(package+'.') ]
     return modules
 
 

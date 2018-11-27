@@ -254,31 +254,13 @@ def apply_config_changes(cfg):
             del cfg[key]
 
 
-def list_modules(pkgs):
-    """List the Python modules in the specified pyFormex packages.
-
-    Parameters:
-
-    - `pkgs`: a list of pyFormex package names. The package name is a
-      subdirectory of the main pyformex package. Two special package names
-      are recognized:
-
-      - 'core': list the modules in the top level pyformex package
-      - 'all': list all pyformex packages
-
-    """
-    for subpkg in pkgs:
-        files = utils.moduleList(subpkg)
-        print('\n'.join(files))
-
-
 def run_pytest(modules):
     """Run the pytests for the specified pyFormex modules.
 
     Parameters:
 
     - `modules`: a list of pyFormex modules in Python notation,
-      relative to the pyformex package. If an empty list is supplied,
+      relative to the pyFormex package. If an empty list is supplied,
       all available pytests will be run.
 
     Test modules are stored under the path `pf.cfg['testdir']`, with the
@@ -292,8 +274,10 @@ def run_pytest(modules):
         print("Can not import pytest")
         pass
     testpath = pf.cfg['testdir']
+    print("TESTPATH={}".format(testpath))
+    args = [ '--maxfail', '10' ]
     if not modules:
-        pytest.main(testpath)
+        pytest.main(args+[testpath])
     else:
         print("Running pytests for modules %s" % modules)
         for m in modules:
@@ -302,28 +286,78 @@ def run_pytest(modules):
             path.insert(0,testpath)
             path = '/'.join(path)
             if os.path.exists(path):
-                pytest.main(path)
+                pytest.main(args+[path])
             else:
                 print("No such test module: %s" % path)
 
 
-def doctest_module(module):
-    """Run the doctests in the module's docstrings.
+def list_modules(pkgs=['all']):
+    """Return the list of pure Python modules in a pyFormex subpackage.
 
-    module is a pyFormex module dotted path. The leading pyformex.
-    may be omitted. numpy's floating point print precision is set to
-    two decimals, to allow consisten tests independent of machine precision.
+    Parameters:
+
+    - `pkgs`: a list of pyFormex subpackage names. The subpackage name is a
+      subdirectory of the main pyformex package directory.
+      Two special package names are recognized:
+
+      - 'core': returns the modules in the top level pyFormex package
+      - 'all': returns all pyFormex modules
+
+      An empty list is interpreted as ['all'].
+    """
+    modules = []
+    if pkgs==[]:
+        pkgs = ['all']
+    for subpkg in pkgs:
+        modules.extend(utils.moduleList(subpkg))
+    return modules
+
+
+def doctest_module(module):
+    """Run the doctests in a module's docstrings.
+
+    module is a pyFormex module dotted path. The leading 'pyformex.'
+    may be omitted.
     """
     import doctest
     # Note that a non-empty fromlist is needed to make the
     # __import__ function always return the imported module
     # even if a dotted path is specified
-    import numpy as np
-    np.set_printoptions(precision=2,suppress=True)
     if not module.startswith('pyformex.'):
         module = 'pyformex.' + module
     mod = __import__(module, fromlist=[None])
     return doctest.testmod(mod)
+
+
+def run_doctest(modules):
+    """Run the doctests for the specified pyFormex modules.
+
+    Doctests are tests embedded in the docstrings of the Python source.
+
+    Parameters:
+
+    - `modules`: a list of pyFormex modules in Python notation,
+      relative to the pyFormex package. If an empty list is supplied,
+      all doctests in all pyFormex modules will be run.
+
+    To allow consistent output of floats independent of machine precision,
+    numpy's floating point print precision is set to two decimals.
+    """
+    import numpy as np
+    np.set_printoptions(precision=2,suppress=True)
+    if software.compareVersion(np.version.version,'>=1.14.0'):
+        # We need to convert our doctests from 1.13 to 1.14 defaults
+        np.set_printoptions(legacy='1.13')
+    if not modules:
+        modules = ['all']
+    for mod in modules:
+        if mod in ['core','all'] or mod.endswith('.'):
+            todo = utils.moduleList(mod)
+        else:
+            todo = [ mod ]
+        for m in todo:
+            result = doctest_module(m)
+            print("Module {}: {}".format(m,result))
 
 
 def doc_module(module):
@@ -684,10 +718,7 @@ def processReportOptions():
         ret = True
 
     if pf.options.listmodules is not None:
-        if not pf.options.listmodules:
-            # Set default subpackages
-            pf.options.listmodules = [ 'core', 'lib', 'plugins', 'gui', 'opengl' ]
-        list_modules(pf.options.listmodules)
+        print('\n'.join(list_modules(pf.options.listmodules)))
         ret = True
 
     if pf.options.pytest is not None:
@@ -695,8 +726,7 @@ def processReportOptions():
         ret = True
 
     if pf.options.doctest is not None:
-        for a in pf.options.doctest:
-            doctest_module(a)
+        run_doctest(pf.options.doctest)
         ret = True
 
     if pf.options.remove:
