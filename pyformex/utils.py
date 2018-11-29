@@ -1210,6 +1210,7 @@ def slugify(text, delim='-'):
     for word in _punct_re.split(text.lower()):
         word = unicodedata.normalize('NFKD', word).encode('ascii', 'ignore')
         if word:
+            word = pf.to_str(word)
             result.append(word)
     return delim.join(result)
 
@@ -1896,8 +1897,8 @@ def prefixDict(d,prefix=''):
 
     Example:
 
-    >>> prefixDict({'a':0,'b':1},'p_')
-    {'p_b': 1, 'p_a': 0}
+    >>> prefixDict({'a':0,'b':1},'p_') == { 'p_a': 0, 'p_b': 1 }
+    True
     """
     return dict([ (prefix+k, d[k]) for k in d ])
 
@@ -1915,10 +1916,10 @@ def subDict(d,prefix='',strip=True):
 
     Example:
 
-    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_')
-    {'a': 0, 'b': 2}
-    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_',strip=False)
-    {'p_b': 2, 'p_a': 0}
+    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_') == {'a': 0, 'b': 2}
+    True
+    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_',strip=False) == {'p_a': 0, 'p_b': 2}
+    True
     """
     if strip:
         return dict([ (k.replace(prefix, '', 1), d[k]) for k in d if k.startswith(prefix) ])

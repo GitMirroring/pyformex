@@ -60,8 +60,8 @@ PY3 = sys.hexversion >= 0x03000000
 if PY3:
     # We only support 3.4+
     minimal_version = 0x03040000
-    target_version = 0x03050000
-    future_version = 0x03060000
+    target_version = 0x03060000
+    future_version = 0x03070000
 else:
     # Dropping support for pre 2.7 will help migration to 3.x
     minimal_version = 0x02070000

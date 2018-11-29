@@ -37,6 +37,7 @@ from future_builtins import zip
 
 _PY2_round = __builtins__['round']
 
+to_str = str
 
 def round(number, ndigits=None):
     """Python3 rounding behavior in Python2.

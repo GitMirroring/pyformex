@@ -57,6 +57,18 @@ zip = __builtins__['zip']
 round = __builtins__['round']
 __builtins__['unicode'] = str
 
+def to_str(s):
+    """Silently convert bytes to str.
+
+    The input is either str or bytes. The output is always str.
+    """
+    if isinstance(s,str):
+        return s
+    elif isinstance(s,bytes):
+        return bytes.decode(s)
+    else:
+        raise valueError("Input should be str or bytes")
+
 
 import pickle
 
