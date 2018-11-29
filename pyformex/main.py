@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -343,11 +343,8 @@ def run_doctest(modules):
     To allow consistent output of floats independent of machine precision,
     numpy's floating point print precision is set to two decimals.
     """
-    import numpy as np
-    np.set_printoptions(precision=2,suppress=True)
-    if software.compareVersion(np.version.version,'>=1.14.0'):
-        # We need to convert our doctests from 1.13 to 1.14 defaults
-        np.set_printoptions(legacy='1.13')
+    import numpy
+    numpy.set_printoptions(precision=2,suppress=True)
     if not modules:
         modules = ['all']
     for mod in modules:

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -297,11 +297,11 @@ class Adjacency(np.ndarray):
           ...                [-1, -1,  0, -1, -1,  5]])
           >>> a.normalize()
           Adjacency([[ 1,  2,  5],
-                 [-1,  0,  3],
-                 [-1, -1,  0],
-                 [-1, -1,  1],
-                 [-1, -1, -1],
-                 [-1, -1,  0]])
+                     [-1,  0,  3],
+                     [-1, -1,  0],
+                     [-1, -1,  1],
+                     [-1, -1, -1],
+                     [-1, -1,  0]])
         """
         return Adjacency(self)
 

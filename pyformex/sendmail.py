@@ -1,5 +1,5 @@
-#!/usr/bin/python
-# $Id$
+#!/usr/bin/env python
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D

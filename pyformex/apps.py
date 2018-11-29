@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -130,7 +130,7 @@ def checkAppdir(d):
 
     try:
         f = open(initfile, 'w')
-        f.write("""# $Id$
+        f.write("""#
 \"\"\"pyFormex application directory.
 
 Do not remove this file. It is used by pyFormex to flag the parent

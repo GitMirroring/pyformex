@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -251,7 +251,7 @@ class Connectivity(ndarray):
         Example:
 
           >>> Connectivity([[0,1,2],[0,1,1],[0,3,2]]).testDegenerate()
-          array([False,  True, False], dtype=bool)
+          array([False,  True, False])
 
         """
         srt = asarray(self.copy())
@@ -294,7 +294,7 @@ class Connectivity(ndarray):
 
         >>> Connectivity([[0,1,2],[0,1,1],[0,3,2]]).removeDegenerate()
         Connectivity([[0, 1, 2],
-               [0, 3, 2]])
+                      [0, 3, 2]])
 
         """
         return self[~self.testDegenerate()]
@@ -330,7 +330,7 @@ class Connectivity(ndarray):
         >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2]],eltype='line3')
         >>> print(C.reduceDegenerate())
         [Connectivity([[0, 1]]), Connectivity([[0, 1, 2],
-               [0, 3, 2]])]
+                      [0, 3, 2]])]
 
         """
         from pyformex.elements import elementType
@@ -482,7 +482,7 @@ class Connectivity(ndarray):
 
           >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).removeDuplicate()
           Connectivity([[0, 1, 2],
-                 [0, 3, 2]])
+                        [0, 3, 2]])
         """
         ind, ok = self.testDuplicate(permutations)
         return self[ind[ok]]
@@ -527,16 +527,16 @@ class Connectivity(ndarray):
           >>> A = Connectivity([[1,2],[2,3],[3,0],[0,1]])
           >>> A[A.reorder('reverse')]
           Connectivity([[0, 1],
-                 [3, 0],
-                 [2, 3],
-                 [1, 2]])
+                        [3, 0],
+                        [2, 3],
+                        [1, 2]])
           >>> A.reorder('nodes')
           array([3, 2, 0, 1])
           >>> A[A.reorder([2,3,0,1])]
           Connectivity([[3, 0],
-                 [0, 1],
-                 [1, 2],
-                 [2, 3]])
+                        [0, 1],
+                        [1, 2],
+                        [2, 3]])
 
         """
         if order == 'nodes':
@@ -735,35 +735,35 @@ class Connectivity(ndarray):
 
           >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e')
           Adjacency([[ 1,  2,  3],
-                 [-1,  0,  3],
-                 [-1, -1,  0],
-                 [-1,  0,  1]], dtype=int32)
+                     [-1,  0,  3],
+                     [-1, -1,  0],
+                     [-1,  0,  1]], dtype=int32)
           >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e',mask=[1,2,3,5])
           Adjacency([[ 2],
-                 [-1],
-                 [ 0],
-                 [-1]], dtype=int32)
+                     [-1],
+                     [ 0],
+                     [-1]], dtype=int32)
           >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('n')
           Adjacency([[ 1,  2,  5],
-                 [-1,  0,  3],
-                 [-1, -1,  0],
-                 [-1, -1,  1],
-                 [-1, -1, -1],
-                 [-1, -1,  0]])
+                     [-1,  0,  3],
+                     [-1, -1,  0],
+                     [-1, -1,  1],
+                     [-1, -1, -1],
+                     [-1, -1,  0]])
           >>> Connectivity([[0,1,2],[0,1,3],[2,4,5]]).adjacency('n')
           Adjacency([[-1,  1,  2,  3],
-                 [-1,  0,  2,  3],
-                 [ 0,  1,  4,  5],
-                 [-1, -1,  0,  1],
-                 [-1, -1,  2,  5],
-                 [-1, -1,  2,  4]])
+                     [-1,  0,  2,  3],
+                     [ 0,  1,  4,  5],
+                     [-1, -1,  0,  1],
+                     [-1, -1,  2,  5],
+                     [-1, -1,  2,  4]])
           >>> Connectivity([[0,1,2],[0,1,3],[2,4,5]])[[0,2]].adjacency('n')
           Adjacency([[-1, -1,  1,  2],
-                 [-1, -1,  0,  2],
-                 [ 0,  1,  4,  5],
-                 [-1, -1, -1, -1],
-                 [-1, -1,  2,  5],
-                 [-1, -1,  2,  4]])
+                     [-1, -1,  0,  2],
+                     [ 0,  1,  4,  5],
+                     [-1, -1, -1, -1],
+                     [-1, -1,  2,  5],
+                     [-1, -1,  2,  4]])
         """
         inv = self.inverse()
         if kind == 'e':
@@ -800,10 +800,10 @@ class Connectivity(ndarray):
         Example:
 
         >>> A = Adjacency([[1,2,-1],
-        ...                  [3,2,0],
-        ...                  [1,-1,3],
-        ...                  [1,2,-1],
-        ...                  [-1,-1,-1]])
+        ...                [3,2,0],
+        ...                [1,-1,3],
+        ...                [1,2,-1],
+        ...                [-1,-1,-1]])
         >>> for p in A.frontGenerator(): print(p)
         [ 0 -1 -1 -1 -1]
         [ 0  1  1 -1 -1]
@@ -932,11 +932,11 @@ class Connectivity(ndarray):
 
           >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).selectNodes([[0,1],[0,2]])
           Connectivity([[0, 1],
-                 [0, 2],
-                 [0, 2],
-                 [0, 1],
-                 [0, 3],
-                 [0, 2]])
+                        [0, 2],
+                        [0, 2],
+                        [0, 1],
+                        [0, 3],
+                        [0, 2]])
 
         """
         sel = Connectivity(selector)
@@ -980,7 +980,7 @@ class Connectivity(ndarray):
           entities (See the Element class). In that case the selector is
           constructed automatically from self.eltype.getEntities(selector).
 
-        Returns:
+        Returns a tuple:
 
         - `hi`: a :class:`Connectivity` defining the original elements
           in function of the intermediate level ones,
@@ -1012,16 +1012,17 @@ class Connectivity(ndarray):
           >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).\
           insertLevel([[0,1],[1,2],[2,0]])
           (Connectivity([[0, 3, 1],
-                 [1, 3, 0],
-                 [2, 4, 1]]), Connectivity([[0, 1],
-                 [2, 0],
-                 [0, 3],
-                 [1, 2],
-                 [3, 2]]))
-           >>> Connectivity([[0,1,2,3]]).insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+                        [1, 3, 0],
+                        [2, 4, 1]]), Connectivity([[0, 1],
+                        [2, 0],
+                        [0, 3],
+                        [1, 2],
+                        [3, 2]]))
+           >>> Connectivity([[0,1,2,3]]).\
+           insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
            (Connectivity([[1, 2, 0, 0, 0]]), Connectivity([[0, 1, 1],
-                  [0, 1, 2],
-                  [1, 2, 3]]))
+                         [0, 1, 2],
+                         [1, 2, 3]]))
         """
         from pyformex.elements import elementType
 
@@ -1078,8 +1079,8 @@ class Connectivity(ndarray):
           insertLevel([[0,1],[1,2],[2,0]])
           >>> hi.combine(lo)
           Connectivity([[0, 1, 2],
-                 [0, 2, 1],
-                 [0, 3, 2]])
+                        [0, 2, 1],
+                        [0, 3, 2]])
 
         """
         lo = Connectivity(lo)
@@ -1111,10 +1112,10 @@ class Connectivity(ndarray):
           [(0, 1), (0, 2), (1, 2)]
           >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).resolve()
           Connectivity([[0, 1],
-                 [0, 2],
-                 [0, 3],
-                 [1, 2],
-                 [2, 3]])
+                        [0, 2],
+                        [0, 3],
+                        [1, 2],
+                        [2, 3]])
 
         """
         ind = [ i for i in combinations(range(self.nplex()), 2) ]
@@ -1223,9 +1224,9 @@ class Connectivity(ndarray):
 
         >>> Connectivity([[0,1,2],[0,2,3]]).replic(2,4)
         Connectivity([[0, 1, 2],
-               [0, 2, 3],
-               [4, 5, 6],
-               [4, 6, 7]])
+                      [0, 2, 3],
+                      [4, 5, 6],
+                      [4, 6, 7]])
 
         """
         return Connectivity(concatenate([self+i*inc for i in range(n)]), eltype=self.eltype)
@@ -1554,35 +1555,35 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
 
       >>> connectedLineElems([[0,1],[1,2],[0,4],[4,2]])
       [Connectivity([[0, 1],
-             [1, 2],
-             [2, 4],
-             [4, 0]])]
+                    [1, 2],
+                    [2, 4],
+                    [4, 0]])]
 
       >>> connectedLineElems([[0,1],[1,2],[0,4]])
       [Connectivity([[2, 1],
-             [1, 0],
-             [0, 4]])]
+                    [1, 0],
+                    [0, 4]])]
 
       >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]])
       [Connectivity([[1, 0],
-             [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
+                    [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
 
       >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]])
       [Connectivity([[1, 0],
-             [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
+                    [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
 
       >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]],return_indices=True)
       ([Connectivity([[1, 0],
-             [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])], [array([[ 0, -1],
+                    [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])], [array([[ 0, -1],
              [ 1,  1]], dtype=int32), array([[3, 1]], dtype=int32), array([[2, 1]], dtype=int32)])
       >>> connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]])
       [Connectivity([[3, 0, 2],
-             [2, 1, 0],
-             [0, 3, 1]]), Connectivity([[4, 5, 2]])]
+                    [2, 1, 0],
+                    [0, 3, 1]]), Connectivity([[4, 5, 2]])]
       >>> connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]],
       ...     disconnect=[0])
       [Connectivity([[0, 1, 2],
-             [2, 0, 3]]), Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]
+                    [2, 0, 3]]), Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]
 
     Obviously, from the input elems table and the second return value,
     the first return value could be reconstructed::
@@ -1635,20 +1636,24 @@ def adjacencyArrays(elems,nsteps=1):
 
     Example:
 
-    >>> adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3)
-    [array([[0],
-           [1],
-           [2],
-           [3],
-           [4]]), Adjacency([[1, 4],
-           [0, 2],
-           [1, 3],
-           [2, 4],
-           [0, 3]]), array([[2, 3],
-           [3, 4],
-           [0, 4],
-           [0, 1],
-           [1, 2]]), array([], shape=(5, 0), dtype=int64)]
+    >>> for a in adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):
+    ...     print(a)
+    [[0]
+     [1]
+     [2]
+     [3]
+     [4]]
+    [[1 4]
+     [0 2]
+     [1 3]
+     [2 4]
+     [0 3]]
+    [[2 3]
+     [3 4]
+     [0 4]
+     [0 1]
+     [1 2]]
+    []
 
     """
     #utils.warn("depr_adjacencyArrays")

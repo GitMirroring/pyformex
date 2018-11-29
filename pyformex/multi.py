@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -69,18 +69,18 @@ def splitArgs(args,mask=None,nproc=-1,close=False):
     [(array([0, 1]), 'abcde'), (array([2]), 'abcde'), (array([3, 4]), 'abcde')]
     >>> for i in splitArgs([np.eye(5),'=>',np.arange(5)],nproc=3):
     ...     print("%s %s %s" % i)
-    [[ 1.  0.  0.  0.  0.]
-     [ 0.  1.  0.  0.  0.]] => [0 1]
-    [[ 0.  0.  1.  0.  0.]] => [2]
-    [[ 0.  0.  0.  1.  0.]
-     [ 0.  0.  0.  0.  1.]] => [3 4]
+    [[1. 0. 0. 0. 0.]
+     [0. 1. 0. 0. 0.]] => [0 1]
+    [[0. 0. 1. 0. 0.]] => [2]
+    [[0. 0. 0. 1. 0.]
+     [0. 0. 0. 0. 1.]] => [3 4]
     >>> for i in splitArgs([np.eye(5),'=>',np.arange(5)],mask=[1,0,0],nproc=3):
     ...     print("%s %s %s" % i)
-    [[ 1.  0.  0.  0.  0.]
-     [ 0.  1.  0.  0.  0.]] => [0 1 2 3 4]
-    [[ 0.  0.  1.  0.  0.]] => [0 1 2 3 4]
-    [[ 0.  0.  0.  1.  0.]
-     [ 0.  0.  0.  0.  1.]] => [0 1 2 3 4]
+    [[1. 0. 0. 0. 0.]
+     [0. 1. 0. 0. 0.]] => [0 1 2 3 4]
+    [[0. 0. 1. 0. 0.]] => [0 1 2 3 4]
+    [[0. 0. 0. 1. 0.]
+     [0. 0. 0. 0. 1.]] => [0 1 2 3 4]
 
     """
     if nproc < 0:

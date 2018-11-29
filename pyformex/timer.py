@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -48,27 +48,27 @@ class Timer(object):
 
     >>> import time
     >>> t = Timer()
-    >>> time.sleep(1.534)
+    >>> time.sleep(1.234)
     >>> r = t.read()
     >>> print(r.days, r.seconds, r.microseconds)  # doctest: +ELLIPSIS
-    0 1 53...
+    0 1 23...
     >>> t.seconds()  # doctest: +ELLIPSIS
-    1.53...
+    1.23...
     >>> t.seconds(rounded=True)
-    2
+    1
 
     Note that the precise result of microseconds will be slightly larger
     than the input sleep time. The precise result is unknown, therefore
     ellipses are shown.
 
     >>> tim = Timer(tag="First")
-    >>> time.sleep(1.53)
+    >>> time.sleep(0.13)
     >>> print(tim)
-    Timer: First: 1.53 sec.
+    Timer: First: 0.13 sec.
     >>> tim.reset(tag="Next")
-    >>> time.sleep(1.53)
+    >>> time.sleep(0.13)
     >>> print(tim)
-    Timer: Next: 1.53 sec.
+    Timer: Next: 0.13 sec.
 
     """
 

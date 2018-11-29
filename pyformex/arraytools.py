@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -168,8 +168,8 @@ def sind(arg,angle_spec=DEG):
     For convenience, this can also be used with an angle in radians,
     by specifying `angle_spec=RAD`.
 
-    >>> print(sind(30), sind(pi/6,RAD))
-    0.5 0.5
+    >>> print("{:.4f} {:.4f}".format(sind(30), sind(pi/6,RAD)))
+    0.5000 0.5000
     """
     return sin(arg*angle_spec)
 
@@ -180,8 +180,8 @@ def cosd(arg,angle_spec=DEG):
     For convenience, this can also be used with an angle in radians,
     by specifying ``angle_spec=RAD``.
 
-    >>> print(cosd(60), cosd(pi/3,RAD))
-    0.5 0.5
+    >>> print("{:.4f} {:.4f}".format(cosd(60), cosd(pi/3,RAD)))
+    0.5000 0.5000
     """
     return cos(arg*angle_spec)
 
@@ -201,8 +201,8 @@ def arcsind(arg,angle_spec=DEG):
     By default, the angle is returned in Degrees.
     Specifying `angle_spec=RAD` will return the angle in radians.
 
-    >>> print(arcsind(0.5), arcsind(1.0,RAD))
-    30.0 1.57079632679
+    >>> print("{:.1f} {:.4f}".format(arcsind(0.5), arcsind(1.0,RAD)))
+    30.0 1.5708
     """
     return arcsin(arg)/angle_spec
 
@@ -213,8 +213,8 @@ def arccosd(arg,angle_spec=DEG):
     By default, the angle is returned in Degrees.
     Specifying `angle_spec=RAD` will return the angle in radians.
 
-    >>> print(arccosd(0.5), arccosd(-1.0,RAD))
-    60.0 3.14159265359
+    >>> print("{:.1f} {:.4f}".format(arccosd(0.5), arccosd(-1.0,RAD)))
+    60.0 3.1416
     """
     return arccos(arg)/angle_spec
 
@@ -225,8 +225,8 @@ def arctand(arg,angle_spec=DEG):
     By default, the angle is returned in Degrees.
     Specifying `angle_spec=RAD` will return the angle in radians.
 
-    >>> print(arctand(1.0), arctand(-1.0,RAD))
-    45.0 -0.785398163397
+    >>> print("{:.1f} {:.4f}".format(arctand(1.0), arctand(-1.0,RAD)))
+    45.0 -0.7854
     """
     return arctan(arg)/angle_spec
 
@@ -238,8 +238,8 @@ def arctand2(sin,cos,angle_spec=DEG):
     Specifying `angle_spec=RAD` will return the angle in radians.
     This returns an angle in the range ]-180,180].
 
-    >>> print(arctand2(0.0,-1.0), arctand2(-sqrt(0.5),-sqrt(0.5),RAD))
-    180.0 -2.35619449019
+    >>> print("{:.1f} {:.4f}".format(arctand2(0.0,-1.0), arctand2(-sqrt(0.5),-sqrt(0.5),RAD)))
+    180.0 -2.3562
     """
     return arctan2(sin, cos)/angle_spec
 
@@ -299,7 +299,7 @@ def dotpr (A,B,axis=-1):
     >>> A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
     >>> B = array( [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]] )
     >>> print(dotpr(A,B))
-    [  8.  -1.  10.]
+    [ 8. -1. 10.]
 
     """
     A = asarray(A)
@@ -353,7 +353,7 @@ def stretch(a,range=(0,1),axis=None):
     Example:
 
       >>> stretch([1.,2.,3.])
-      array([ 0. ,  0.5,  1. ])
+      array([0. , 0.5, 1. ])
       >>> stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
       array([[20, 20],
              [25, 25],
@@ -444,8 +444,8 @@ def horner(a, u):
     Returns float(nu,nd), nd-dimensional values of the polynom.
 
     >>> print(horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0]))
-    [[ 1.5  2.   2.5]
-     [ 2.   3.   4. ]]
+    [[1.5 2.  2.5]
+     [2.  3.  4. ]]
 
     """
     a = asarray(a)
@@ -986,11 +986,11 @@ def minmax(a,axis=-1):
       >>> a = array([[ [1.,0.,0.], [0.,1.,0.] ],
       ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
       >>> print(minmax(a,axis=1))
-      [[[ 0.  0.  0.]
-        [ 1.  1.  0.]]
+      [[[0. 0. 0.]
+        [1. 1. 0.]]
       <BLANKLINE>
-       [[ 0.  0.  0.]
-        [ 2.  2.  0.]]]
+       [[0. 0. 0.]
+        [2. 2. 0.]]]
     """
     return stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
 
@@ -1983,7 +1983,7 @@ def vectorTripleProduct(vec1, vec2, vec3):
     >>> vectorTripleProduct([[1.,0.,0.],[2.,0.,0.]],
     ...                     [[1.,1.,0.],[2.,2.,0.]],
     ...                     [[1.,1.,1.],[2.,2.,2.]])
-    array([ 1.,  8.])
+    array([1., 8.])
     """
     vec1 = asarray(vec1)
     vec2 = asarray(vec2)
@@ -2060,10 +2060,10 @@ def det3(a):
 
     >>> det3([[[1.,0.,0.],[1.,1.,0.],[1.,1.,1.]],
     ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
-    array([ 1.,  8.])
+    array([1., 8.])
     >>> np.linalg.det([[[1.,0.,0.],[1.,1.,0.],[1.,1.,1.]],
     ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
-    array([ 1.,  8.])
+    array([1., 8.])
     """
     a = asarray(a)
     return vectorTripleProduct(a[...,0,:],a[...,1,:],a[...,2,:])
@@ -2085,7 +2085,7 @@ def det4(a):
 
     >>> det4([[[1.,0.,0.,0.],[1.,1.,0.,0.],[1.,1.,1.,0.],[1.,1.,1.,1.]],
     ...       [[2.,0.,0.,0.],[2.,2.,0.,0.],[2.,2.,2.,0.],[2.,2.,2.,2.]]])
-    array([  1.,  16.])
+    array([ 1., 16.])
     """
     a = asarray(a)
     a00 = a[...,0,0]
@@ -2333,15 +2333,15 @@ def movingAverage(a,n,m0=None,m1=None):
 
       >>> x=arange(10).reshape((5,2))
       >>> print(movingAverage(x,3))
-      [[ 2.  3.]
-       [ 4.  5.]
-       [ 6.  7.]]
+      [[2. 3.]
+       [4. 5.]
+       [6. 7.]]
       >>> print(movingAverage(x,3,2))
-      [[ 0.    1.  ]
-       [ 0.67  1.67]
-       [ 2.    3.  ]
-       [ 4.    5.  ]
-       [ 6.    7.  ]]
+      [[0.   1.  ]
+       [0.67 1.67]
+       [2.   3.  ]
+       [4.   5.  ]
+       [6.   7.  ]]
     """
     if m0 is None and m1 is None:
         ae = a
@@ -2380,10 +2380,10 @@ def unitDivisor(div,start=0):
     Example:
 
     >>> unitDivisor(4)
-    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    array([0.  , 0.25, 0.5 , 0.75, 1.  ])
 
     >>> unitDivisor(4,1)
-    array([ 0.25,  0.5 ,  0.75,  1.  ])
+    array([0.25, 0.5 , 0.75, 1.  ])
     """
     div = asarray(div).ravel()
     if div.size == 1 and div.dtype.kind=='i':

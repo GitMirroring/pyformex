@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -103,10 +103,10 @@ class ElementType(object):
 
     >>> printElementTypes()
     Available Element Types:
-      0-dimensional elements: ['Point']
-      1-dimensional elements: ['Line2', 'Line3', 'Line4']
-      2-dimensional elements: ['Tri3', 'Tri6', 'Quad4', 'Quad6', 'Quad8', 'Quad9', 'Quad12']
-      3-dimensional elements: ['Tet4', 'Tet10', 'Tet14', 'Tet15', 'Wedge6', 'Hex8', 'Hex16', 'Hex20', 'Hex27', 'Octa', 'Icosa']
+      0-dimensional elements: ['point']
+      1-dimensional elements: ['line2', 'line3', 'line4']
+      2-dimensional elements: ['tri3', 'tri6', 'quad4', 'quad6', 'quad8', 'quad9', 'quad12']
+      3-dimensional elements: ['tet4', 'tet10', 'tet14', 'tet15', 'wedge6', 'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
 
     Optional attributes:
 
