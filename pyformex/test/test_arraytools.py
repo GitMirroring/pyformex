@@ -28,8 +28,9 @@ These unittest are based on the pytest framework.
 
 """
 from __future__ import print_function
-import pyformex as pf
+import pytest
 import numpy as np
+import pyformex as pf
 from pyformex.arraytools import *
 
 def test_isInt():
@@ -53,8 +54,15 @@ def test_isNum():
     assert isNum('a') is False
     assert isNum([0,1]) is False
 
+def test_stringar():
+    assert stringar("Reshaped arange(4) = ",np.arange(4).reshape(2,2)) == "Reshaped arange(4) = [[0 1]\n                      [2 3]]"
+
+def test_printar():
+    pass
+
 def test_powers():
     assert powers(2,5) == [ 1,2,4,8,16,32 ]
+    assert powers(2.0,4) == [1.0, 2.0, 4.0, 8.0, 16.0]
 
 def test_cumsum0():
     assert (cumsum0([2,4,3]) == [0, 2, 6, 9]).all()
@@ -94,12 +102,40 @@ def test_arctand2():
     assert isclose(arctand2(0.5,sqrt(3)/2,DEG), 30)
     assert isclose(arctand2(0.5,sqrt(3)/2,RAD), pi/6)
 
-def test_niceLogSize():
-    assert niceLogSize(1.3) == 1
-    assert niceLogSize(35679.23) == 5
-    assert niceLogSize(0.4) == 0
-    assert niceLogSize(0.00045676) == -3
+@pytest.mark.parametrize('number, output', [
+    (1.3, 1),
+    (35679.23, 5),
+    (0.4, 0),
+    (0.00045676, -3),
+    ])
+def test_niceLogSize(number,output):
+    assert niceLogSize(number) == output
 
+@pytest.mark.parametrize('number, nice', [
+    (0.0837, 0.09),
+    (0.867, 0.9),
+    (8.5, 9.0),
+    (83.7, 90.0),
+    (93.7, 100.0),
+    ])
+def test_niceNumber(number,nice):
+    assert niceNumber(number) == nice
+
+@pytest.mark.parametrize('number, round, nice', [
+    (0.83, np.ceil, 0.9),
+    (0.85, np.ceil, 0.9),
+    (0.85, np.floor, 0.8),
+    (0.85, np.round, 0.8),
+    (0.95, np.round, 1.0),
+    ])
+def test_niceNumber_round(number,round,nice):
+    assert niceNumber(number,round) == nice
+
+def test_dotpr():
+    A = [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]]
+    B = [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]]
+    assert (dotpr(A,B) == array([ 8., -1., 10.])).all()
+    assert (dotpr(A,B,0) == array([ 7., 10.])).all()
 
 def test_nodalSum_Avg():
     val = np.array([

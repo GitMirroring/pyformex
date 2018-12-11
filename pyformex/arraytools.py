@@ -130,7 +130,7 @@ def cumsum0(a):
 
     - `a`: list of integers
 
-    Returns a list of len(a)+1 integers holding the cumulative sum of the
+    Returns an array with len(a)+1 integers holding the cumulative sum of the
     list [0] + a.
 
     A common use case is when concatenating some blocks of different length.
@@ -300,6 +300,8 @@ def dotpr (A,B,axis=-1):
     >>> B = array( [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]] )
     >>> print(dotpr(A,B))
     [ 8. -1. 10.]
+    >>> print(dotpr(A,B,0))
+    [ 7. 10.]
 
     """
     A = asarray(A)
@@ -312,6 +314,13 @@ def length(A,axis=-1):
 
     The components of the vectors are stored along the specified array axis
     (default axis is the last).
+
+    >>> A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
+    >>> print(length(A))
+    [1.41 1.41 5.  ]
+    >>> print(length(A,0))
+    [1.41 5.2 ]
+
     """
     A = asarray(A)
     return sqrt((A*A).sum(axis))
