@@ -1286,7 +1286,6 @@ class InputColor(InputItem):
       this argument, the fields attributes like name, value, text, can
       be retrieved.
     """
-
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
         if value is None:
@@ -3511,5 +3510,25 @@ class ImageView(QtGui.QLabel):
 
 FileSelection = FileDialog
 GeometryFileSelection = GeometryFileDialog
+
+# initialize custom colors in color dialog
+custom_colors = None
+
+def setCustomColors(col):
+    """Set QColorDialog Custom colors.
+
+    col is a list of max. 16 color values (any values accepted by
+    colors.RGBcolor
+    """
+    dia = QtGui.QColorDialog
+    custom_colors = col[:16]
+    for i,c in enumerate(custom_colors):
+        col = QtGui.QColor(*colors.RGBcolor(c)).rgb()
+        dia.setCustomColor(i, col)
+
+if not custom_colors:
+    setCustomColors(list(colors.palette.values()))
+
+
 
 # End
