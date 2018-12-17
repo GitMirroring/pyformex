@@ -33,6 +33,10 @@ import numpy as np
 import pyformex as pf
 from pyformex.arraytools import *
 
+def eq(A,B):
+    """Compare two float arrays up to 0.01 absolute tolerance"""
+    return allclose(A,B,atol=0.01)
+
 def test_isInt():
     """Test that argument is an integer number"""
     assert isInt(1) is True
@@ -137,6 +141,63 @@ def test_dotpr():
     assert (dotpr(A,B) == array([ 8., -1., 10.])).all()
     assert (dotpr(A,B,0) == array([ 7., 10.])).all()
 
+def test_length():
+    A = [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]]
+    assert allclose(length(A), [1.41, 1.41, 5. ], atol=0.01)
+    assert allclose(length(A,0), [1.41, 5.2 ], atol=0.01)
+
+def test_normalize():
+    A = [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]]
+    AN = normalize(A)
+    assert eq(AN[:2], [[0.71, 0.71],[0.8, -0.6]]) and isnan(AN[2]).all()
+    assert eq(normalize(A,ignore_zeros=True), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
+    assert eq(normalize(A,0), [[0.6, 0.71], [0.8, -0.71], [0., 0.]])
+
+def test_stretch():
+    assert eq(stretch([1.,2.,3.]), [0., 0.5, 1.])
+    assert eq(stretch(arange(6).reshape(3,2),axis=0,range=(20,30)), \
+              [[20, 20], [25, 25], [30, 30]])
+
+def test_projection():
+    A = [[2.,0.],[1.,1.],[0.,1.]]
+    assert eq(projection(A,[1.,0.]), [2., 1., 0.])
+    assert eq(projection(A,[1.,1.]), [1.41, 1.41, 0.71])
+
+def test_parallel():
+    A = [[2.,0.],[1.,1.],[0.,1.]]
+    assert eq(parallel(A,[1.,0.]), [[2., 0.], [1., 0.], [0., 0.]])
+    assert eq(parallel(A,A), [[2., 0.], [1., 1.], [0., 1.]])
+
+def test_orthog():
+    A = [[2.,0.],[1.,1.],[0.,1.]]
+    assert eq(orthog(A,[1.,0.]), [[0., 0.], [0., 1.], [0., 1.]])
+    assert eq(orthog(A,A), [[0., 0.], [0., 0.], [0., 0.]])
+
+def test_norm():
+    pass
+
+def test_abat():
+    A = array([[1.0, 2.0]])
+    B = array([[1.0,2.0], [3.0,4.0]])
+    assert eq(abat(A,B), [27.])
+
+def test_atba():
+    A = array([[1.0], [2.0]])
+    B = array([[1.0,2.0], [3.0,4.0]])
+    assert eq(atba(A,B), [27.])
+
+def test_stretch():
+    assert eq(stretch([1.,2.,3.]), [ 0. , 0.5, 1. ])
+    R = stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
+    assert eq(R, [[20, 20], [25, 25], [30, 30]])
+
+def test_horner():
+    R = horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0])
+    assert eq(R, [[1.5, 2., 2.5], [2., 3., 4.]])
+
+def test_solveMany():
+    pass
+
 def test_nodalSum_Avg():
     val = np.array([
         [[ 0.,  0.],
@@ -151,10 +212,9 @@ def test_nodalSum_Avg():
         [0, 2, 3, 1],
         [2, 4, 5, 3]])
     sum,cnt = nodalSum(val,elems)
-    assert isclose(sum,[[0,0],[1,10],[4,40],[6,60],[4,40],[5,50]]).all()
+    assert eq(sum,[[0,0],[1,10],[4,40],[6,60],[4,40],[5,50]])
     assert (cnt == [1, 1, 2, 2, 1, 1]).all()
     avg = nodalAvg(val,elems)
-    print(avg)
-    assert isclose(avg,[[0,0],[1,10],[2,20],[3,30],[4,40],[5,50]]).all()
+    assert eq(avg,[[0,0],[1,10],[2,20],[3,30],[4,40],[5,50]])
 
 # End
