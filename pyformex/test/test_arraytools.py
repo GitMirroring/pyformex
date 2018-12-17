@@ -35,7 +35,7 @@ from pyformex.arraytools import *
 
 def eq(A,B):
     """Compare two float arrays up to 0.01 absolute tolerance"""
-    return allclose(A,B,atol=0.01)
+    return allclose(A,B,atol=0.01,equal_nan=True)
 
 def test_isInt():
     """Test that argument is an integer number"""
@@ -217,4 +217,12 @@ def test_nodalSum_Avg():
     avg = nodalAvg(val,elems)
     assert eq(avg,[[0,0],[1,10],[2,20],[3,30],[4,40],[5,50]])
 
+def test_multiplex():
+    A = arange(6).reshape(2,3)
+    assert eq(multiplex(A,4), [[[0,1,2]]*4,[[3,4,5]]*4])
+    assert eq(multiplex(A,4,0), [[[0,1,2],[3,4,5]]]*4)
+    assert eq(multiplex(A,4,1), [[[0,1,2]]*4,[[3,4,5]]*4])
+    assert eq(multiplex(A,4,2), [[[0]*4,[1]*4,[2]*4],[[3]*4,[4]*4,[5]*4]])
+    assert eq(multiplex(A,4,-1), multiplex(A,4,1))
+    assert eq(multiplex(A,4,-2), multiplex(A,4,0))
 # End

@@ -32,17 +32,25 @@ from __future__ import absolute_import, division, print_function
 
 from numpy import *   # TODO: REMOVE
 
-from pyformex import zip, round
-
-
-import numpy as np
 
 from itertools import combinations, permutations
+import numpy as np
+
+from pyformex import zip, round
+
 
 
 # default float and int types
 Float = np.float32
 Int = np.int32
+
+# Some constants
+pi = np.pi
+# DEG is a multiplier to transform degrees to radians
+# RAD is a multiplier to transform radians to radians
+DEG = pi/180.
+RAD = 1.
+golden_ratio = 0.5 * (1.0 + sqrt(5.))
 
 
 def isInt(obj):
@@ -151,14 +159,6 @@ def cumsum0(a):
 ##   some math functions
 ##
 #########################
-
-# pi is defined in numpy
-# DEG is a multiplier to transform degrees to radians
-# RAD is a multiplier to transform radians to radians
-DEG = pi/180.
-RAD = 1.
-golden_ratio = 0.5 * (1.0 + sqrt(5.))
-
 
 # Convenience functions: trigonometric functions with argument in degrees
 
@@ -456,128 +456,6 @@ def abat(a,b):
     return np.dot( np.dot(a,b) , a.T )
 
 
-def atba(a,b):
-    """Compute the matrix product at * b * a
-
-    a is an (n,m) array
-    b is an (n,n) array
-
-    This multiplication typically occurs when rotating a symmetric tensor b
-    to axes defined by the rotation matrix a.
-    """
-    return np.dot( np.dot(a.T,b) , a )
-
-
-def stretch(a,range=(0,1),axis=None):
-    """Stretch the values of an array to fill the given range.
-
-    Parameters:
-
-    - `a`: array_like. Input data.
-
-    - `range`: tuple (min,max). The lower and upper bounds of the range.
-       Default is (0,1).
-
-    - `axis`: if specified, each slice along the specified axis is
-      independently stretched to the given range.
-
-    Returns an array of the same type and size as the input array, but in which
-    the values have been linearly scaleded to fill the specified range.
-
-    Example:
-
-      >>> stretch([1.,2.,3.])
-      array([ 0. , 0.5, 1. ])
-      >>> stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
-      array([[20, 20],
-             [25, 25],
-             [30, 30]])
-    """
-    a = asarray(a)
-    atype = a.dtype
-    rmin,rmax = range
-    if not rmin < rmax:
-        raise ValueError('max must be larger than min in `rng` parameter.')
-
-    amin = a.min(axis=axis)
-    amax = a.max(axis=axis)
-    sc = amax-amin
-    if atype.kind == 'i':
-        sc = sc.astype(Float)
-    b = (a-amin) / sc * (rmax-rmin) + rmin
-    if atype.kind == 'i':
-        b = b.round()
-    return b.astype(atype)
-
-
-def horner(a, u):
-    """Compute the value of a polynom using Horner's rule.
-
-    Parameters:
-
-    - `a`: float(n+1,nd), `nd`-dimensional coefficients of the polynom of
-      degree `n`, starting from lowest degree.
-    - `u`: float(nu), parametric values where the polynom is evaluated
-
-    Returns float(nu,nd), nd-dimensional values of the polynom.
-
-    >>> print(horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0]))
-    [[ 1.5 2.  2.5]
-     [ 2.  3.  4. ]]
-
-    """
-    a = asarray(a)
-    u = asarray(u).reshape(-1, 1)
-    c = a[-1]
-    for i in range(-2, -1-len(a), -1):
-        c = c * u + a[i]
-    return c
-
-
-def solveMany(A,b,direct=True):
-    """Solve many systems of linear equations.
-
-    Parameters:
-
-    - `A`: (ndof,ndof,nsys) shaped float array.
-    - `b`: (ndof,nrhs,nsys) shaped float array.
-
-    Returns: a float array `x` with same shape as `b`, where ``x[:,i,j]``
-    solves the system of linear equations A[:,:,j].x[:,i,j] = b[:,i,j].
-
-    For ndof in [1,2,3], all solutions are by default computed directly and
-    simultaneously. If ``direct=False`` is specified, a general linear
-    equation solver is called for each system of equations. This is also the
-    method used if ``ndof>4``.
-    """
-    ndof, nrhs, nsys = b.shape
-    if A.shape[:2] != (ndof, ndof):
-        raise ValueError("A(%s) and b(%s) have incompatible shape" % (A.shape, b.shape))
-
-    if ndof < 4 and direct:
-        A = addAxis(A, 2)
-        b = addAxis(b, 1)
-
-        if ndof == 1:
-            x = b[0]/A[0, 0]
-
-        elif ndof == 2:
-            denom = cross(A[:, 0], A[:, 1], axis=0)
-            As = roll(A, -1, axis=1)
-            As[:, 1] *= -1.
-            x = cross(b, As, axis=0) / denom
-
-        elif ndof == 3:
-            C = cross(roll(A, -1, axis=1), roll(A, -2, axis=1), axis=0)
-            denom = dotpr(A[:, 0], C[:, 0], axis=0)
-            x = dotpr(b, C, axis=0) / denom
-
-    else:
-        x = dstack([linalg.solve(A[:,:, i], b[:,:, i]) for i in range(nsys)])
-
-    return x
-
-
 def inside(p, mi, ma):
     """Return true if point p is inside bbox defined by points mi and ma"""
     return p[0] >= mi[0] and p[1] >= mi[1] and p[2] >= mi[2] and \
@@ -834,6 +712,42 @@ def vectorRotation(vec1,vec2,upvec=None):
     return mat
 
 
+#
+# Some useful array functions
+#
+
+def addAxis(A,axis):
+    """Add an additional axis with length 1 to an array.
+
+    The new axis is inserted before the specified one. Default is to
+    add it at the front.
+
+    Note that if the axis number is a constant, this effect can also be
+    achieved with numpy's newaxis feature.
+
+    >>> A = array([[1,2,3],[4,5,6]])
+    >>> addAxis(A,1)
+    array([[[1, 2, 3]],
+    <BLANKLINE>
+           [[4, 5, 6]]])
+    >>> addAxis(A,0).shape
+    (1, 2, 3)
+    >>> addAxis(A,1).shape
+    (2, 1, 3)
+    >>> addAxis(A,2).shape
+    (2, 3, 1)
+    >>> addAxis(A,-1).shape
+    (2, 1, 3)
+    >>> addAxis(A,-2).shape
+    (1, 2, 3)
+    """
+    # New implementation based on numpy's expand_dims
+    if axis < 0:
+        # Our old addAxis implementation was 1 off numpy's
+        axis -= 1
+    return np.expand_dims(A,axis)
+
+
 def growAxis(a,add,axis=-1,fill=0):
     """Increase the length of a single array axis.
 
@@ -938,26 +852,6 @@ def reverseAxis(a,axis=-1):
 
     """
     return reorderAxis(a, 'reverse', axis)
-
-
-def addAxis(a,axis=0):
-    """Add an additional axis with length 1 to an array.
-
-    The new axis is inserted before the specified one. Default is to
-    add it at the front.
-
-    Note that if the axis number is a constant, this effect can also be
-    achieved with numpy's newaxis feature.
-
-    >>> A = array([[1,2,3],[4,5,6]])
-    >>> addAxis(A,1)
-    array([[[1, 2, 3]],
-    <BLANKLINE>
-           [[4, 5, 6]]])
-    """
-    s = list(a.shape)
-    s[axis:axis] = [1]
-    return a.reshape(s)
 
 
 def interleave(a,b):
@@ -1080,6 +974,128 @@ def minmax(a,axis=-1):
         [ 2. 2. 0.]]]
     """
     return stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
+
+
+def atba(a,b):
+    """Compute the matrix product at * b * a
+
+    a is an (n,m) array
+    b is an (n,n) array
+
+    This multiplication typically occurs when rotating a symmetric tensor b
+    to axes defined by the rotation matrix a.
+    """
+    return np.dot( np.dot(a.T,b) , a )
+
+
+def stretch(a,range=(0,1),axis=None):
+    """Stretch the values of an array to fill the given range.
+
+    Parameters:
+
+    - `a`: array_like. Input data.
+
+    - `range`: tuple (min,max). The lower and upper bounds of the range.
+       Default is (0,1).
+
+    - `axis`: if specified, each slice along the specified axis is
+      independently stretched to the given range.
+
+    Returns an array of the same type and size as the input array, but in which
+    the values have been linearly scaleded to fill the specified range.
+
+    Example:
+
+      >>> stretch([1.,2.,3.])
+      array([ 0. , 0.5, 1. ])
+      >>> stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
+      array([[20, 20],
+             [25, 25],
+             [30, 30]])
+    """
+    a = asarray(a)
+    atype = a.dtype
+    rmin,rmax = range
+    if not rmin < rmax:
+        raise ValueError('max must be larger than min in `rng` parameter.')
+
+    amin = a.min(axis=axis)
+    amax = a.max(axis=axis)
+    sc = amax-amin
+    if atype.kind == 'i':
+        sc = sc.astype(Float)
+    b = (a-amin) / sc * (rmax-rmin) + rmin
+    if atype.kind == 'i':
+        b = b.round()
+    return b.astype(atype)
+
+
+def horner(a, u):
+    """Compute the value of a polynom using Horner's rule.
+
+    Parameters:
+
+    - `a`: float(n+1,nd), `nd`-dimensional coefficients of the polynom of
+      degree `n`, starting from lowest degree.
+    - `u`: float(nu), parametric values where the polynom is evaluated
+
+    Returns float(nu,nd), nd-dimensional values of the polynom.
+
+    >>> print(horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0]))
+    [[ 1.5 2.  2.5]
+     [ 2.  3.  4. ]]
+
+    """
+    a = asarray(a)
+    u = asarray(u).reshape(-1, 1)
+    c = a[-1]
+    for i in range(-2, -1-len(a), -1):
+        c = c * u + a[i]
+    return c
+
+
+def solveMany(A,b,direct=True):
+    """Solve many systems of linear equations.
+
+    Parameters:
+
+    - `A`: (ndof,ndof,nsys) shaped float array.
+    - `b`: (ndof,nrhs,nsys) shaped float array.
+
+    Returns: a float array `x` with same shape as `b`, where ``x[:,i,j]``
+    solves the system of linear equations A[:,:,j].x[:,i,j] = b[:,i,j].
+
+    For ndof in [1,2,3], all solutions are by default computed directly and
+    simultaneously. If ``direct=False`` is specified, a general linear
+    equation solver is called for each system of equations. This is also the
+    method used if ``ndof>4``.
+    """
+    ndof, nrhs, nsys = b.shape
+    if A.shape[:2] != (ndof, ndof):
+        raise ValueError("A(%s) and b(%s) have incompatible shape" % (A.shape, b.shape))
+
+    if ndof < 4 and direct:
+        A = addAxis(A, 2)
+        b = addAxis(b, 1)
+
+        if ndof == 1:
+            x = b[0]/A[0, 0]
+
+        elif ndof == 2:
+            denom = cross(A[:, 0], A[:, 1], axis=0)
+            As = roll(A, -1, axis=1)
+            As[:, 1] *= -1.
+            x = cross(b, As, axis=0) / denom
+
+        elif ndof == 3:
+            C = cross(roll(A, -1, axis=1), roll(A, -2, axis=1), axis=0)
+            denom = dotpr(A[:, 0], C[:, 0], axis=0)
+            x = dotpr(b, C, axis=0) / denom
+
+    else:
+        x = dstack([linalg.solve(A[:,:, i], b[:,:, i]) for i in range(nsys)])
+
+    return x
 
 
 def splitrange(n, nblk):
