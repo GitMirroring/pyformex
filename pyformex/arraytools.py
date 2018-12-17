@@ -290,11 +290,11 @@ def niceNumber(f,round=np.ceil):
 def dotpr (A,B,axis=-1):
     """Return the dot product of vectors of A and B in the direction of axis.
 
-    This multiplies the elements of the arrays A and B, and the sums the
-    result in the direction of the specified axis. Default is the last axis.
+    A and B are broadcast compatible arrays.
+    The elements of the A and B are multiplied and then summed in the direction
+    of the specified axis. Default is the last axis.
     Thus, if A and B are sets of vectors in their last array direction, the
     result is the dot product of vectors of A with vectors of B.
-    A and B should be broadcast compatible.
 
     >>> A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
     >>> B = array( [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]] )
@@ -317,9 +317,9 @@ def length(A,axis=-1):
 
     >>> A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
     >>> print(length(A))
-    [1.41 1.41 5.  ]
+    [ 1.41 1.41 5.  ]
     >>> print(length(A,0))
-    [1.41 5.2 ]
+    [ 1.41 5.2 ]
 
     """
     A = asarray(A)
@@ -331,16 +331,141 @@ def normalize(A,axis=-1,ignore_zeros=False):
 
     The components of the vectors are stored along the specified array axis
     (default axis is the last).
+    By default, a zero length vector (all components zero) will result in
+    NAN values and a warning being raised. Specifying ignore_zeros=True,
+    will silently skip zero vectors and return them unchanged.
+
+    >>> A = array( [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]] )
+    >>> print(normalize(A))
+    [[ 0.71  0.71]
+     [ 0.8  -0.6 ]
+     [  nan   nan]]
+    >>> print(normalize(A,ignore_zeros=True))
+    [[ 0.71  0.71]
+     [ 0.8  -0.6 ]
+     [ 0.    0.  ]]
+    >>> print(normalize(A,0))
+    [[ 0.6   0.71]
+     [ 0.8  -0.71]
+     [ 0.    0.  ]]
+
     """
     A = asarray(A)
     shape = list(A.shape)
     shape[axis] = 1
     Al = length(A, axis).reshape(shape)
     if ignore_zeros:
-        Al[Al==0.]=1.
+        Al[Al==0.] = 1.
 #    if (Al == 0.).any():
 #        raise ValueError("Normalization of zero vector."
     return A/Al
+
+
+def projection(A,B,axis=-1):
+    """Return the (signed) length of the projection of vector of A on B.
+
+    A and B are broadcast compatible arrays with collections of vectors.
+    The components of the vectors are stored along the specified array axis
+    (default axis is the last).
+
+    Returns an array with the length of the projection of the vectors of
+    A on the corresponding vector of B.
+
+    >>> A = [[2.,0.],[1.,1.],[0.,1.]]
+    >>> projection(A,[1.,0.])
+    array([ 2., 1., 0.])
+    >>> projection(A,[1.,1.])
+    array([ 1.41, 1.41, 0.71])
+
+    """
+    d = dotpr(A, B, axis)
+    Bl = length(B, axis)
+    if (Bl == 0.).any():
+        raise ValueError("Projection on zero vector.")
+    return d/Bl
+
+
+def parallel(A,B,axis=-1):
+    """Return the component of vector of A that is parallel to B.
+
+    A and B are broadcast compatible arrays with collections of vectors.
+    The components of the vectors are stored along the specified array axis
+    (default axis is the last).
+    Returns an array with the projection of vectors of A on the direction
+    of vectors B.
+
+    >>> A = [[2.,0.],[1.,1.],[0.,1.]]
+    >>> parallel(A,[1.,0.])
+    array([[ 2.,  0.],
+           [ 1.,  0.],
+           [ 0.,  0.]])
+    >>> parallel(A,A)
+    array([[ 2.,  0.],
+           [ 1.,  1.],
+           [ 0.,  1.]])
+
+    """
+    p = projection(A, B, axis=-1)
+    return expand_dims(p,axis) * normalize(B)
+
+
+def orthog(A,B,axis=-1):
+    """Return the component of vector of A that is orthogonal to B.
+
+    A and B are broadcast compatible arrays with collections of vectors.
+    The components of the vectors are stored along the specified array axis
+    (default axis is the last).
+
+    >>> A = [[2.,0.],[1.,1.],[0.,1.]]
+    >>> orthog(A,[1.,0.])
+    array([[ 0.,  0.],
+           [ 0.,  1.],
+           [ 0.,  1.]])
+
+    """
+    return A - parallel(A,B)
+
+
+# TODO: this should be merged with the norm2, norm, min, max fubnctions
+# from plugins.postproc
+def norm(v,n=2):
+    """Return the `n`-norm of the vector `v`.
+
+    Default is the quadratic norm (vector length).
+    ``n == 1`` returns the sum.
+    ``n<=0`` returns the max absolute value.
+    """
+    a = asarray(v).flat
+    if n == 2:
+        return sqrt((a*a).sum())
+    if n > 2:
+        return (a**n).sum()**(1./n)
+    if n == 1:
+        return a.sum()
+    if n <= 0:
+        return abs(a).max()
+    return
+
+
+def abat(a,b):
+    """Compute the matrix product a * b * at
+
+    a is an (m,n) array
+    b is an (n,n) array
+    """
+    return np.dot( np.dot(a,b) , a.T )
+
+
+def atba(a,b):
+    """Compute the matrix product at * b * a
+
+    a is an (n,m) array
+    b is an (n,n) array
+
+    This multiplication typically occurs when rotating a symmetric tensor b
+    to axes defined by the rotation matrix a.
+    """
+    return np.dot( np.dot(a.T,b) , a )
 
 
 def stretch(a,range=(0,1),axis=None):
@@ -354,15 +479,15 @@ def stretch(a,range=(0,1),axis=None):
        Default is (0,1).
 
     - `axis`: if specified, each slice along the specified axis is
-      independently stretched to the give range.
+      independently stretched to the given range.
 
     Returns an array of the same type and size as the input array, but in which
-    the values have been linearly stretched to fill the specified range.
+    the values have been linearly scaleded to fill the specified range.
 
     Example:
 
       >>> stretch([1.,2.,3.])
-      array([0. , 0.5, 1. ])
+      array([ 0. , 0.5, 1. ])
       >>> stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
       array([[20, 20],
              [25, 25],
@@ -385,62 +510,6 @@ def stretch(a,range=(0,1),axis=None):
     return b.astype(atype)
 
 
-def projection(A,B,axis=-1):
-    """Return the (signed) length of the projection of vector of A on B.
-
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
-    """
-    d = dotpr(A, B, axis)
-    Bl = length(B, axis)
-    if (Bl == 0.).any():
-        raise ValueError("Projection on zero vector.")
-    return d/Bl
-
-
-def orthog(A,B,axis=-1):
-    """Return the component of vector of A that is orthogonal to B.
-
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
-    """
-    p = projection(A, B, axis=-1)
-    return A - p * normalize(B)
-
-
-def norm(v,n=2):
-    """Return thr `n`-norm of the vector `v`.
-
-    Default is the quadratic norm (vector length).
-    ``n == 1`` returns the sum.
-    ``n<=0`` returns the max absolute value.
-    """
-    a = asarray(v).flat
-    if n == 2:
-        return sqrt((a*a).sum())
-    if n > 2:
-        return (a**n).sum()**(1./n)
-    if n == 1:
-        return a.sum()
-    if n <= 0:
-        return abs(a).max()
-    return
-
-
-def abat(a,b):
-    """Compute the matrix product a * b * at"""
-    return np.dot( np.dot(a,b) , a.T )
-
-
-def atba(a,b):
-    """Compute the matrix product at * b * a
-
-    This multiplication typically occurs when rotating a symmetric tensor b
-    to axes defined by the rotation matrix a.
-    """
-    return np.dot( np.dot(a.T,b) , a )
-
-
 def horner(a, u):
     """Compute the value of a polynom using Horner's rule.
 
@@ -453,8 +522,8 @@ def horner(a, u):
     Returns float(nu,nd), nd-dimensional values of the polynom.
 
     >>> print(horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0]))
-    [[1.5 2.  2.5]
-     [2.  3.  4. ]]
+    [[ 1.5 2.  2.5]
+     [ 2.  3.  4. ]]
 
     """
     a = asarray(a)
@@ -638,8 +707,11 @@ def rotmat(x):
     [[ 0.87  0.5   0.  ]
      [-0.5   0.87  0.  ]
      [ 0.   -0.    1.  ]]
+
+    Now rotate some vectors with this matrix:
     >>> B = array([[2.,0.,0.],[3*s,3*c,3]])
-    >>> print(dot(B,R))
+    >>> D = dot(B,R)
+    >>> print(D)
     [[ 1.73  1.    0.  ]
      [-0.    3.    3.  ]]
     """
@@ -876,6 +948,12 @@ def addAxis(a,axis=0):
 
     Note that if the axis number is a constant, this effect can also be
     achieved with numpy's newaxis feature.
+
+    >>> A = array([[1,2,3],[4,5,6]])
+    >>> addAxis(A,1)
+    array([[[1, 2, 3]],
+    <BLANKLINE>
+           [[4, 5, 6]]])
     """
     s = list(a.shape)
     s[axis:axis] = [1]
@@ -995,11 +1073,11 @@ def minmax(a,axis=-1):
       >>> a = array([[ [1.,0.,0.], [0.,1.,0.] ],
       ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
       >>> print(minmax(a,axis=1))
-      [[[0. 0. 0.]
-        [1. 1. 0.]]
+      [[[ 0. 0. 0.]
+        [ 1. 1. 0.]]
       <BLANKLINE>
-       [[0. 0. 0.]
-        [2. 2. 0.]]]
+       [[ 0. 0. 0.]
+        [ 2. 2. 0.]]]
     """
     return stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
 
@@ -1992,7 +2070,7 @@ def vectorTripleProduct(vec1, vec2, vec3):
     >>> vectorTripleProduct([[1.,0.,0.],[2.,0.,0.]],
     ...                     [[1.,1.,0.],[2.,2.,0.]],
     ...                     [[1.,1.,1.],[2.,2.,2.]])
-    array([1., 8.])
+    array([ 1., 8.])
     """
     vec1 = asarray(vec1)
     vec2 = asarray(vec2)
@@ -2058,7 +2136,7 @@ def det3(a):
 
     Parameters:
 
-    - `a`: float array(...,3,3)
+    - `a`: float array with shape (...,3,3)
 
     Returns a float array(...) with the determinant of each of the
     3x3 matrices in the input array.
@@ -2069,10 +2147,7 @@ def det3(a):
 
     >>> det3([[[1.,0.,0.],[1.,1.,0.],[1.,1.,1.]],
     ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
-    array([1., 8.])
-    >>> np.linalg.det([[[1.,0.,0.],[1.,1.,0.],[1.,1.,1.]],
-    ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
-    array([1., 8.])
+    array([ 1., 8.])
     """
     a = asarray(a)
     return vectorTripleProduct(a[...,0,:],a[...,1,:],a[...,2,:])
@@ -2342,15 +2417,15 @@ def movingAverage(a,n,m0=None,m1=None):
 
       >>> x=arange(10).reshape((5,2))
       >>> print(movingAverage(x,3))
-      [[2. 3.]
-       [4. 5.]
-       [6. 7.]]
+      [[ 2. 3.]
+       [ 4. 5.]
+       [ 6. 7.]]
       >>> print(movingAverage(x,3,2))
-      [[0.   1.  ]
-       [0.67 1.67]
-       [2.   3.  ]
-       [4.   5.  ]
-       [6.   7.  ]]
+      [[ 0.   1.  ]
+       [ 0.67 1.67]
+       [ 2.   3.  ]
+       [ 4.   5.  ]
+       [ 6.   7.  ]]
     """
     if m0 is None and m1 is None:
         ae = a
@@ -2389,10 +2464,10 @@ def unitDivisor(div,start=0):
     Example:
 
     >>> unitDivisor(4)
-    array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+    array([ 0.  , 0.25, 0.5 , 0.75, 1.  ])
 
     >>> unitDivisor(4,1)
-    array([0.25, 0.5 , 0.75, 1.  ])
+    array([ 0.25, 0.5 , 0.75, 1.  ])
     """
     div = asarray(div).ravel()
     if div.size == 1 and div.dtype.kind=='i':
