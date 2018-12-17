@@ -719,11 +719,15 @@ def vectorRotation(vec1,vec2,upvec=None):
 def addAxis(A,axis):
     """Add an additional axis with length 1 to an array.
 
-    The new axis is inserted before the specified one. Default is to
-    add it at the front.
+    Parameters:
 
-    Note that if the axis number is a constant, this effect can also be
-    achieved with numpy's newaxis feature.
+    - `A` : array
+    - `axis`: int: position in the expanded array where the new axis is
+    positioned.
+
+    This function is equivalent to numpy,expand_dims. If a negative value
+    is specified, a warning will be issued because of broken compatibility
+    with older pyFormex versions.
 
     >>> A = array([[1,2,3],[4,5,6]])
     >>> addAxis(A,1)
@@ -737,14 +741,18 @@ def addAxis(A,axis):
     >>> addAxis(A,2).shape
     (2, 3, 1)
     >>> addAxis(A,-1).shape
-    (2, 1, 3)
+    (2, 3, 1)
     >>> addAxis(A,-2).shape
+    (2, 1, 3)
+    >>> addAxis(A,-3).shape
     (1, 2, 3)
     """
     # New implementation based on numpy's expand_dims
     if axis < 0:
+        from pyformex.utils import warn
+        warn('warn_addAxis_changed')
         # Our old addAxis implementation was 1 off numpy's
-        axis -= 1
+        #axis -= 1
     return np.expand_dims(A,axis)
 
 
@@ -921,10 +929,10 @@ def multiplex(a,n,axis=-1):
       [3 4 5]]]
 
     """
-    a = addAxis(a, axis)
     if axis < 0:
         # distance of axis from end has increased with 1
         axis -= 1
+    a = addAxis(a, axis)
     return a.repeat(n, axis=axis)
 
 
