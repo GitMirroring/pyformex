@@ -326,7 +326,7 @@ def doctest_module(module):
     if not module.startswith('pyformex.'):
         module = 'pyformex.' + module
     mod = __import__(module, fromlist=[None])
-    return doctest.testmod(mod)
+    return doctest.testmod(mod,optionflags=doctest.NORMALIZE_WHITESPACE)
 
 
 def run_doctest(modules):
@@ -344,7 +344,7 @@ def run_doctest(modules):
     numpy's floating point print precision is set to two decimals.
     """
     import numpy
-    numpy.set_printoptions(precision=2,suppress=True)
+    numpy.set_printoptions(precision=2,suppress=True,legacy='1.13')
     if not modules:
         modules = ['all']
     for mod in modules:
