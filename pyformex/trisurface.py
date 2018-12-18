@@ -29,6 +29,9 @@ a triangulated surface.
 """
 from __future__ import absolute_import, division, print_function
 
+import os
+import numpy as np
+
 import pyformex as pf
 from pyformex import fileread, filewrite, geomtools, inertia, utils
 from pyformex.coords import Coords
@@ -37,9 +40,6 @@ from pyformex.mesh import Mesh
 from pyformex.formex import Formex
 from pyformex.geometry import Geometry
 from pyformex.arraytools import *
-
-import os
-
 
 #
 # gts commands used:
@@ -188,7 +188,7 @@ def curvature(coords,elems,edges,neighbours=1):
     rot = rot.reshape(t.shape)
     # check the sign of the angles
     d =  dotpr(rot, n[:, newaxis])/(length(rot)*length(n)[:, newaxis]) # divide by length for round-off errors
-    cw = isClose(d, [-1.])
+    cw = np.isclose(d, [-1.])
     theta[cw] = -theta[cw]
     # calculate coefficients
     a = kmax

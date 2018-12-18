@@ -187,9 +187,6 @@ def test_inside():
     assert inside([0.5,0.5,2.9],[0.,0.,0.],[1.,2.,3.])
     assert not inside([0.5,0.5,3.1],[0.,0.,0.],[1.,2.,3.])
 
-def test_isClose():
-    pass
-
 def test_anyVector():
     pass
 

@@ -35,7 +35,7 @@ from numpy import *   # TODO: REMOVE
 
 from itertools import combinations, permutations
 import numpy as np
-
+from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from pyformex import zip, round
 
 
@@ -45,7 +45,6 @@ Float = np.float32
 Int = np.int32
 
 # Some constants
-pi = np.pi
 # DEG is a multiplier to transform degrees to radians
 # RAD is a multiplier to transform radians to radians
 DEG = pi/180.
@@ -151,7 +150,7 @@ def cumsum0(a):
     array([0, 2, 6, 9])
 
     """
-    return cumsum([0]+a)
+    return np.cumsum([0]+a)
 
 
 ###########################################################################
@@ -255,7 +254,7 @@ def niceLogSize(f):
     [1, 5, 0, -3]
 
     """
-    return int(ceil(log10(abs(f))))
+    return int(np.ceil(np.log10(abs(f))))
 
 
 def niceNumber(f,round=np.ceil):
@@ -406,7 +405,7 @@ def parallel(A,B,axis=-1):
 
     """
     p = projection(A, B, axis=-1)
-    return expand_dims(p,axis) * normalize(B)
+    return np.expand_dims(p,axis) * normalize(B)
 
 
 def orthog(A,B,axis=-1):
@@ -433,27 +432,12 @@ from numpy.linalg import norm
 
 def inside(p, mi, ma):
     """Return true if point p is inside bbox defined by points mi and ma"""
-    p = asarray(p)
+    p = np.asarray(p)
     return (p >= mi).all() and (p <= ma).all()
-    # return p[0] >= mi[0] and p[1] >= mi[1] and p[2] >= mi[2] and \
-    #        p[0] <= ma[0] and p[1] <= ma[1] and p[2] <= ma[2]
 
-
-
-def isClose(values,target,rtol=1.e-5,atol=1.e-8):
-    """Returns an array flagging the elements close to target.
-
-    `values` is a float array, `target` is a float value.
-    `values` and `target` should be broadcastable to the same shape.
-
-    The return value is a boolean array with shape of `values` flagging
-    where the values are close to target.
-    Two values `a` and `b` are considered close if
-    :math:`| a - b | < atol + rtol * | b |`
-    """
-    values = asarray(values)
-    target = asarray(target)
-    return abs(values - target) < atol + rtol * abs(target)
+@utils.deprecated_by('arraytools.isClose','numpy.isclose')
+def isClose(a, b, rtol=1e-05, atol=1e-08):
+    return np.isclose(a,b,rtol,atol)
 
 
 def anyVector(v):
@@ -462,7 +446,7 @@ def anyVector(v):
     v is some data compatible with a (3)-shaped float array.
     Returns v as such an array.
     """
-    return asarray(v, dtype=Float).reshape((3))
+    return np.asarray(v, dtype=Float).reshape((3))
 
 
 def unitVector(v):
@@ -651,7 +635,7 @@ def rotationAnglesFromMatrix(mat,angle_spec=DEG):
         for ryi in [ry, pi-ry]:
             for rzi in [rz, pi+rz]:
                 R = dot(dot(rotationMatrix(rxi, 0, RAD), rotationMatrix(ryi, 1, RAD)), rotationMatrix(rzi, 2, RAD))
-                T = isClose(mat, R, rtol=1.e-3, atol=1.e-3)
+                T = np.isclose(mat, R, rtol=1.e-3, atol=1.e-3)
                 if T.all():
                     return rxi / angle_spec, ryi / angle_spec, rzi / angle_spec
 

@@ -427,7 +427,7 @@ def createFrameModel():
             PDB.nodeProp(tag=lc, set=i, cload=[P[0], P[1], P[2], 0., 0., 0.])
 
     # Get support nodes
-    botnodes = where(isClose(nodes[:, 2], 0.0))[0]
+    botnodes = where(np.isclose(nodes[:, 2], 0.0))[0]
     bot = nodes[botnodes]
     print("There are %s support nodes." % bot.shape[0])
 
@@ -563,7 +563,7 @@ def createShellModel():
             PDB.nodeProp(tag=step, set=[i], cload=[P[0], P[1], P[2], 0., 0., 0.])
 
     # Get support nodes
-    botnodes = where(isClose(nodes[:, 2], 0.0))[0]
+    botnodes = where(np.isclose(nodes[:, 2], 0.0))[0]
     bot = nodes[botnodes].reshape((-1, 1, 3))
     print("There are %s support nodes." % bot.shape[0])
 

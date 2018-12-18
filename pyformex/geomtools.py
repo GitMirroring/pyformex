@@ -89,6 +89,7 @@ Planned renaming of functions::
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
 from pyformex import utils
 from pyformex import multi
@@ -1562,7 +1563,7 @@ def rotationAngle(A,B,m=None,angle_spec=DEG):
         angle, n = rotationAngle(A, B, angle_spec=angle_spec)
         # check sign of the angles
         m = normalize(m)
-        inv = isClose(dotpr(n, m), [-1.])
+        inv = np.isclose(dotpr(n, m), [-1.])
         angle[inv] *= -1.
         return angle
 
