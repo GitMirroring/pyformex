@@ -488,7 +488,7 @@ def rotationMatrix(angle,axis=None,angle_spec=DEG):
 
     The angle is specified in degrees, unless angle_spec=RAD is specified.
     If axis is None (default), a 2x2 rotation matrix is returned.
-    Else, axis should specifyi the rotation axis in a 3D world. It is either
+    Else, axis should specify the rotation axis in a 3D world. It is either
     one of 0,1,2, specifying a global axis, or a vector with 3 components
     specifying an axis through the origin.
     In either case a 3x3 rotation matrix is returned.
@@ -571,7 +571,7 @@ def rotmat(x):
     [[ 1.73  1.    0.  ]
      [-0.    3.    3.  ]]
     """
-    x = asanyarray(x)
+    x = checkArray(x,shape=(3,3),kind='f',allow='i')
     u = normalize(x[1]-x[0])
     v = normalize(x[2]-x[0])
     v = normalize(orthog(v, u))
@@ -712,18 +712,6 @@ def addAxis(A,axis,warn=True):
     array([[[1, 2, 3]],
     <BLANKLINE>
            [[4, 5, 6]]])
-    >>> addAxis(A,0).shape
-    (1, 2, 3)
-    >>> addAxis(A,1).shape
-    (2, 1, 3)
-    >>> addAxis(A,2).shape
-    (2, 3, 1)
-    >>> addAxis(A,-1).shape
-    (2, 3, 1)
-    >>> addAxis(A,-2).shape
-    (2, 1, 3)
-    >>> addAxis(A,-3).shape
-    (1, 2, 3)
     """
     if warn and axis < 0:
         from pyformex.utils import warn
@@ -800,7 +788,7 @@ def reorderAxis(a,order,axis=-1):
 
     Example::
 
-      >>> reorderAxis([[1,2,3],[4,5,6]],[2,0,1])
+      >>> reorderAxis([[1,2,3],[4,5,6]], [2,0,1])
       array([[3, 1, 2],
              [6, 4, 5]])
 

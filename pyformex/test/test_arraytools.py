@@ -222,16 +222,32 @@ def test_vectorRotation():
     pass
 
 def test_addAxis():
-    pass
+    A = [[1,2,3],[4,5,6]]
+    assert (addAxis(A,1) == [[[1,2,3]],[[4,5,6]]]).all()
+    assert addAxis(A,0).shape == (1,2,3)
+    assert addAxis(A,1).shape == (2,1,3)
+    assert addAxis(A,2).shape == (2,3,1)
+    assert addAxis(A,-1,warn=False).shape == (2,3,1)
+    assert addAxis(A,-2,warn=False).shape == (2,1,3)
+    assert addAxis(A,-3,warn=False).shape == (1,2,3)
 
 def test_growAxis():
-    pass
+    A = [[1,2,3],[4,5,6]]
+    assert (growAxis(A,2) == [[1,2,3,0,0],[4,5,6,0,0]]).all()
 
 def test_reorderAxis():
-    pass
+    A = [[1,2,3],[4,5,6]]
+    assert (reorderAxis(A, [2,0,1]) == [[3,1,2],[6,4,5]]).all()
+    assert (reorderAxis(A, 'reverse') == [[3,2,1],[6,5,4]]).all()
+    R = reorderAxis(A, 'random')
+    R.sort(axis=-1)
+    assert (R == A).all()
+
 
 def test_reverseAxis():
-    pass
+    A = array([[1,2,3],[4,5,6]])
+    assert (reverseAxis(A, 0) == [[4,5,6],[1,2,3]]).all()
+    assert (reverseAxis(A, 1) == A[:,::-1]).all()
 
 def test_interleave():
     pass
