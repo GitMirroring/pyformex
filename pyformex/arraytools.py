@@ -435,16 +435,17 @@ def inside(p, mi, ma):
     p = np.asarray(p)
     return (p >= mi).all() and (p <= ma).all()
 
-@utils.deprecated_by('arraytools.isClose','numpy.isclose')
-def isClose(a, b, rtol=1e-05, atol=1e-08):
-    return np.isclose(a,b,rtol,atol)
-
+# deprecated
+isClose = np.isclose
 
 def anyVector(v):
     """Create a 3D vector.
 
     v is some data compatible with a (3)-shaped float array.
     Returns v as such an array.
+
+    >>> anyVector([1.,2.,3.])
+    array([ 1.,  2.,  3.], dtype=float32)
     """
     return np.asarray(v, dtype=Float).reshape((3))
 
