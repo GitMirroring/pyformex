@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -91,7 +91,7 @@ def test_arcsind():
     assert isclose(arcsind(0.5,DEG), 30)
     assert isclose(arcsind(0.5,RAD), pi/6)
 
-def test_arcsind():
+def test_arccosd():
     assert isclose(arccosd(0.5), 60)
     assert isclose(arccosd(0.5,DEG), 60)
     assert isclose(arccosd(0.5,RAD), pi/3)
@@ -153,11 +153,6 @@ def test_normalize():
     assert eq(normalize(A,ignore_zeros=True), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     assert eq(normalize(A,0), [[0.6, 0.71], [0.8, -0.71], [0., 0.]])
 
-def test_stretch():
-    assert eq(stretch([1.,2.,3.]), [0., 0.5, 1.])
-    assert eq(stretch(arange(6).reshape(3,2),axis=0,range=(20,30)), \
-              [[20, 20], [25, 25], [30, 30]])
-
 def test_projection():
     A = [[2.,0.],[1.,1.],[0.,1.]]
     assert eq(projection(A,[1.,0.]), [2., 1., 0.])
@@ -176,6 +171,70 @@ def test_orthog():
 def test_norm():
     pass
 
+def test_inside():
+    pass
+
+def test_isClose():
+    pass
+
+def test_anyVector():
+    pass
+
+def test_unitVector():
+    pass
+
+def test_rotationMatrix():
+    pass
+
+def test_rotMat():
+    pass
+
+def test_trfMatrix():
+    pass
+
+def test_rotMatrix():
+    pass
+
+def test_rotationAnglesFromMatrix():
+    pass
+
+def test_vectorRotation():
+    pass
+
+def test_addAxis():
+    pass
+
+def test_growAxis():
+    pass
+
+def test_reorderAxis():
+    pass
+
+def test_reverseAxis():
+    pass
+
+def test_interleave():
+    pass
+
+def test_multiplex():
+    A = arange(6).reshape(2,3)
+    #assert eq(multiplex(A,4), [[[0,1,2]]*4,[[3,4,5]]*4])
+    assert eq(multiplex(A,4,0), [[[0,1,2],[3,4,5]]]*4)
+    assert eq(multiplex(A,4,1), [[[0,1,2]]*4,[[3,4,5]]*4])
+    assert eq(multiplex(A,4,2), [[[0]*4,[1]*4,[2]*4],[[3]*4,[4]*4,[5]*4]])
+    assert eq(multiplex(A,4,-1), multiplex(A,4,2))
+    assert eq(multiplex(A,4,-2), multiplex(A,4,1))
+    assert eq(multiplex(A,4,-3), multiplex(A,4,0))
+
+def test_stack():
+    pass
+
+def test_concat():
+    pass
+
+def test_minmax():
+    pass
+
 def test_abat():
     A = array([[1.0, 2.0]])
     B = array([[1.0,2.0], [3.0,4.0]])
@@ -187,15 +246,144 @@ def test_atba():
     assert eq(atba(A,B), [27.])
 
 def test_stretch():
-    assert eq(stretch([1.,2.,3.]), [ 0. , 0.5, 1. ])
-    R = stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
-    assert eq(R, [[20, 20], [25, 25], [30, 30]])
+    assert eq(stretch([1.,2.,3.]), [0., 0.5, 1.])
+    assert eq(stretch(arange(6).reshape(3,2),axis=0,range=(20,30)), \
+              [[20, 20], [25, 25], [30, 30]])
 
 def test_horner():
     R = horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0])
     assert eq(R, [[1.5, 2., 2.5], [2., 3., 4.]])
 
 def test_solveMany():
+    pass
+
+def test_splitrange():
+    pass
+
+def test_splitar():
+    pass
+
+def test_checkInt():
+    pass
+
+def test_checkFloat():
+    pass
+
+def test_checkArray():
+    pass
+
+def test_checkArray1D():
+    pass
+
+def test_checkUniqueNumbers():
+    pass
+
+def test_readArray():
+    pass
+
+def test_writeArray():
+    pass
+
+def test_cubicEquation():
+    pass
+
+def test_unniqueOrdered():
+    pass
+
+def test_renumberIndex():
+    pass
+
+def test_complement():
+    pass
+
+def test_inverseUniqueIndex():
+    pass
+
+def test_sortSubsets():
+    pass
+
+def test_sortByColumns():
+    pass
+
+def test_uniqueRows():
+    pass
+
+def test_argNearestValue():
+    pass
+
+def test_nearestValue():
+    pass
+
+def test_inverseIndex():
+    pass
+
+def test_inverseIndexOld():
+    pass
+
+def test_findIndex():
+    pass
+
+def test_groupPositions():
+    pass
+
+def test_groupArgmin():
+    pass
+
+def test_vectorLength():
+    pass
+
+def test_vectorNormalize():
+    pass
+
+def test_vectorPairAreaNormals():
+    pass
+
+def test_vectorPairArea():
+    pass
+
+def test_vectorPairNormals():
+    pass
+
+def test_vectorTripleProduct():
+    pass
+
+def test_vectorPairCosAngle():
+    pass
+
+def test_vectorPairAngle():
+    pass
+
+def test_det2():
+    pass
+
+def test_det3():
+    pass
+
+def test_det4():
+    pass
+
+def test_percentile():
+    pass
+
+def test_multiplicity():
+    pass
+
+def test_histogram2():
+    pass
+
+def test_movingView():
+    pass
+
+def test_movingAverage():
+    pass
+
+def test_randomNoise():
+    pass
+
+def test_unitDivisor():
+    pass
+
+def test_uniformParamValues():
     pass
 
 def test_nodalSum_Avg():
@@ -217,12 +405,13 @@ def test_nodalSum_Avg():
     avg = nodalAvg(val,elems)
     assert eq(avg,[[0,0],[1,10],[2,20],[3,30],[4,40],[5,50]])
 
-def test_multiplex():
-    A = arange(6).reshape(2,3)
-    assert eq(multiplex(A,4), [[[0,1,2]]*4,[[3,4,5]]*4])
-    assert eq(multiplex(A,4,0), [[[0,1,2],[3,4,5]]]*4)
-    assert eq(multiplex(A,4,1), [[[0,1,2]]*4,[[3,4,5]]*4])
-    assert eq(multiplex(A,4,2), [[[0]*4,[1]*4,[2]*4],[[3]*4,[4]*4,[5]*4]])
-    assert eq(multiplex(A,4,-1), multiplex(A,4,1))
-    assert eq(multiplex(A,4,-2), multiplex(A,4,0))
+def test_pprint():
+    pass
+
+def test_fmtData1d():
+    pass
+
+def test_isqrt():
+    pass
+
 # End

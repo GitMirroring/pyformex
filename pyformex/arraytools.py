@@ -447,15 +447,6 @@ def norm(v,n=2):
     return
 
 
-def abat(a,b):
-    """Compute the matrix product a * b * at
-
-    a is an (m,n) array
-    b is an (n,n) array
-    """
-    return np.dot( np.dot(a,b) , a.T )
-
-
 def inside(p, mi, ma):
     """Return true if point p is inside bbox defined by points mi and ma"""
     return p[0] >= mi[0] and p[1] >= mi[1] and p[2] >= mi[2] and \
@@ -716,7 +707,7 @@ def vectorRotation(vec1,vec2,upvec=None):
 # Some useful array functions
 #
 
-def addAxis(A,axis):
+def addAxis(A,axis,warn=True):
     """Add an additional axis with length 1 to an array.
 
     Parameters:
@@ -747,12 +738,9 @@ def addAxis(A,axis):
     >>> addAxis(A,-3).shape
     (1, 2, 3)
     """
-    # New implementation based on numpy's expand_dims
-    if axis < 0:
+    if warn and axis < 0:
         from pyformex.utils import warn
         warn('warn_addAxis_changed')
-        # Our old addAxis implementation was 1 off numpy's
-        #axis -= 1
     return np.expand_dims(A,axis)
 
 
@@ -891,17 +879,21 @@ def interleave(a,b):
     return c
 
 
-def multiplex(a,n,axis=-1):
+def multiplex(a,n,axis,warn=True):
     """Multiplex an array over a length n in direction of a new axis.
 
-    Inserts a new axis before the specified axis and repeats the data of the
-    array n times in the direction of the new axis.
+    Inserts a new axis in the array at the specified position and repeats
+    the data of the array n times in the direction of the new axis.
 
-    Returns an array with n times the original data in the direction of the
-    specified axis (if positive) or the specified axis minus one (if negative).
+    Parameters:
 
-    Note that you can not use a negative number to multiplex if the new
-    axis is the last one. To multiplex on the last dimension, use axis=a.ndim.
+    - `a` : array
+    - `n` : int: number of times to repeat the data in direction of axis
+    - `axis`: int: position of the new axis in the expanded array. Should be
+      in the range -a.ndim-1 .. a.ndim.
+
+    Returns an array with n times the original data repeated in the direction
+    of the specified axis.
 
     Example:
 
@@ -909,15 +901,15 @@ def multiplex(a,n,axis=-1):
     >>> print(a)
     [[0 1 2]
      [3 4 5]]
-    >>> for i in range(-a.ndim,a.ndim+1):
-    ...     c = multiplex(a,4,i)
-    ...     print("%s: %s" % (i,c.shape))
-    -2: (4, 2, 3)
-    -1: (2, 4, 3)
-    0: (4, 2, 3)
-    1: (2, 4, 3)
-    2: (2, 3, 4)
-    >>> print(multiplex(a,4))
+    >>> print(multiplex(a,4,-1))
+    [[[0 0 0 0]
+      [1 1 1 1]
+      [2 2 2 2]]
+    <BLANKLINE>
+     [[3 3 3 3]
+      [4 4 4 4]
+      [5 5 5 5]]]
+    >>> print(multiplex(a,4,-2))
     [[[0 1 2]
       [0 1 2]
       [0 1 2]
@@ -929,11 +921,10 @@ def multiplex(a,n,axis=-1):
       [3 4 5]]]
 
     """
-    if axis < 0:
-        # distance of axis from end has increased with 1
-        axis -= 1
-    a = addAxis(a, axis)
-    return a.repeat(n, axis=axis)
+    if warn and axis < 0:
+        from pyformex.utils import warn
+        warn('warn_multiplex_changed')
+    return addAxis(a, axis, warn=False).repeat(n, axis=axis)
 
 
 def stack(al,axis=0):
@@ -982,6 +973,15 @@ def minmax(a,axis=-1):
         [ 2. 2. 0.]]]
     """
     return stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
+
+
+def abat(a,b):
+    """Compute the matrix product a * b * at
+
+    a is an (m,n) array
+    b is an (n,n) array
+    """
+    return np.dot( np.dot(a,b) , a.T )
 
 
 def atba(a,b):
@@ -1157,6 +1157,10 @@ def splitar(ar,nblk,close=False):
     else:
         return [ ar[i:j] for i, j in zip(ndata[:-1], ndata[1:]) ]
 
+
+#
+# Functions for checking values and array size
+##############################################
 
 def checkInt(value,min=None,max=None):
     """Check that a value is an int in the range min..max

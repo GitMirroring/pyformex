@@ -96,7 +96,7 @@ def run():
     # Currently, Field Color changes will only work with VertexColor.
     # Therefore, when using Quads, multiplex the color to vertexcolor.
 #    if model == 'Quads':
-#        color = multiplex(color,4)
+#        color = multiplex(color,4,axis=-2)
 
     print("Color shape = %s" % str(color.shape))
     FA = draw(F, color=color, colormap=None, marksize=dotsize, name='image')

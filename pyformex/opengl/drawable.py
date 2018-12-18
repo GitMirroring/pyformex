@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -209,7 +209,7 @@ class Drawable(Attributes):
                 self.objectColor = self.color
             elif self.color.ndim == 2:
                 self.useObjectColor = 0
-                self.vertexColor = at.multiplex(self.color, self.object.nplex())
+                self.vertexColor = at.multiplex(self.color, self.object.nplex(),axis=-2,warn=False)
                 #pf.debug("Multiplexing colors: %s -> %s " % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL2)
             elif self.color.ndim == 3:
                 self.useObjectColor = 0
@@ -271,7 +271,7 @@ class Drawable(Attributes):
         if self.useTexture == 1:
             if self.texcoords.ndim == 2:
                 #curshape = self.texcoords.shape
-                self.texcoords = at.multiplex(self.texcoords, self.object.nelems(),axis=-2)
+                self.texcoords = at.multiplex(self.texcoords, self.object.nelems(),axis=-3,warn=False)
                 #print("Multiplexing texture coords: %s -> %s " % (curshape, self.texcoords.shape))
         self.tbo = VBO(self.texcoords.astype(float32))
         self.texture.activate()
