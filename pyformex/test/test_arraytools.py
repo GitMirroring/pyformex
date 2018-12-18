@@ -39,10 +39,12 @@ def eq(A,B):
 
 def test_isInt():
     """Test that argument is an integer number"""
-    assert isInt(1) is True
-    assert isInt(1.1) is False
-    assert isInt(np.arange(1)[0]) is True
-    assert isInt(np.ones((1,))[0]) is False
+    assert isInt(1)
+    assert not isInt(1.1)
+    assert isInt(np.arange(1)[0])
+    assert not isInt(np.ones((1,))[0])
+    assert not isInt(array(1))
+    assert not isInt([1])
 
 def test_isFloat():
     """Test that argument is a float number"""
@@ -152,8 +154,14 @@ def test_normalize():
     A = [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]]
     AN = normalize(A)
     assert eq(AN[:2], [[0.71, 0.71],[0.8, -0.6]]) and isnan(AN[2]).all()
+    # The above can be written in one test
+    assert eq(AN, [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
     assert eq(normalize(A,ignore_zeros=True), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
+    assert eq(normalize(A,on_zeros='i'), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
+    with pytest.raises(ValueError):
+        eq(normalize(A,on_zeros='e'), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     assert eq(normalize(A,0), [[0.6, 0.71], [0.8, -0.71], [0., 0.]])
+
 
 def test_projection():
     A = [[2.,0.],[1.,1.],[0.,1.]]
@@ -187,11 +195,13 @@ def test_inside():
     assert inside([0.5,0.5,2.9],[0.,0.,0.],[1.,2.,3.])
     assert not inside([0.5,0.5,3.1],[0.,0.,0.],[1.,2.,3.])
 
-def test_anyVector():
-    pass
-
 def test_unitVector():
-    pass
+    assert eq(unitVector(1), [ 0.,  1.,  0.])
+    assert eq(unitVector([0.,3.,4.]), [ 0. ,  0.6,  0.8])
+    with pytest.raises(ValueError):
+        unitVector(3)
+        unitVector([1.,2.])
+        unitVector([0.,0.,0.])
 
 def test_rotationMatrix():
     pass

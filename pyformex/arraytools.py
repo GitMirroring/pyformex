@@ -325,21 +325,26 @@ def length(A,axis=-1):
     return sqrt((A*A).sum(axis))
 
 
-def normalize(A,axis=-1,ignore_zeros=False):
+def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
     """Normalize the vectors of A in the direction of axis.
 
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
-    By default, a zero length vector (all components zero) will result in
-    NAN values and a warning being raised. Specifying ignore_zeros=True,
-    will silently skip zero vectors and return them unchanged.
+    Parameters:
+
+    - `A`: array like.
+    - `axis`: axis specifying the direction of vectors in A.
+    - `on_zeros`: one of 'n', 'e' or 'i': specifies how to treat occurrences
+      of zero length vectors (having all components equal to zero).
+      With 'n', a vector of nan's is returned; with 'e', a ValueError is
+      raised; with 'i', the zero vectors are ignored and returned as such.
+    - `ignore_zeros`: bool: (deprecated) : specifying True is equivalent to
+      setting `on_zeros='i'.
 
     >>> A = array( [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]] )
     >>> print(normalize(A))
     [[ 0.71  0.71]
      [ 0.8  -0.6 ]
      [  nan   nan]]
-    >>> print(normalize(A,ignore_zeros=True))
+    >>> print(normalize(A,on_zeros='i'))
     [[ 0.71  0.71]
      [ 0.8  -0.6 ]
      [ 0.    0.  ]]
@@ -349,14 +354,18 @@ def normalize(A,axis=-1,ignore_zeros=False):
      [ 0.    0.  ]]
 
     """
+    if ignore_zeros:
+        on_zeros = 'i'
     A = asarray(A)
     shape = list(A.shape)
     shape[axis] = 1
     Al = length(A, axis).reshape(shape)
-    if ignore_zeros:
-        Al[Al==0.] = 1.
-#    if (Al == 0.).any():
-#        raise ValueError("Normalization of zero vector."
+    if on_zeros != 'n' :
+        if (Al == 0.).any():
+            if on_zeros=='i':
+                Al[Al==0.] = 1.
+            else:
+                raise ValueError("Can not normalize zero-length vector.")
     return A/Al
 
 
@@ -438,16 +447,17 @@ def inside(p, mi, ma):
 # deprecated
 isClose = np.isclose
 
+# removed anyVector
 def anyVector(v):
-    """Create a 3D vector.
+    """_deprecated
 
-    v is some data compatible with a (3)-shaped float array.
-    Returns v as such an array.
-
-    >>> anyVector([1.,2.,3.])
+    >>> anyVector([1,2,3])
     array([ 1.,  2.,  3.], dtype=float32)
+
     """
-    return np.asarray(v, dtype=Float).reshape((3))
+    from pyformex.utils import warn
+    warn("depr_anyVector")
+    return checkArray(v,shape=(3,),kind='f',allow='i')
 
 
 def unitVector(v):
@@ -455,16 +465,21 @@ def unitVector(v):
 
     - `v` is either an integer specifying one of the global axes (0,1,2),
       or a 3-element array or compatible.
+
+    >>> unitVector(1)
+    array([ 0.,  1.,  0.], dtype=float32)
+    >>> unitVector([0.,3.,4.])
+    array([ 0. ,  0.6,  0.8], dtype=float32)
+
     """
-    if array(v).size == 1:
+    if isInt(v):
+        if v not in range(3):
+            raise ValueError("v should be one of 0, 1 or 2")
         u = zeros((3), dtype=Float)
         u[v] = 1.0
     else:
-        u = asarray(v, dtype=Float).reshape((3))
-        ul = length(u)
-        if ul <= 0.0:
-            raise ValueError("Zero length vector %s" % v)
-        u = u/ul
+        v = checkArray(v,shape=(3,),kind='f',allow='i')
+        u = normalize(v,on_zeros='e')
     return u
 
 
@@ -1191,20 +1206,20 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
             shape = asarray(shape)
             w = where(shape >= 0)[0]
             if (asarray(a.shape)[w] != shape[w]).any():
-                raise
+                raise ValueError
         if kind is not None:
             if allow is None and a.dtype.kind != kind:
-                raise
+                raise ValueError
             if kind == 'f':
                 a = a.astype(Float)
         if size is not None:
             if a.size != size:
-                raise
+                raise ValueError
         if ndim is not None:
             if a.ndim != ndim:
-                raise
+                raise ValueError
         return a
-    except:
+    except ValueError:
         raise ValueError("Expected shape %s, kind %s, size %s, ndim %s\n  Got: shape %s, kind %s, size %s, ndim %s" % (shape, kind, size, ndim, a.shape, a.dtype.kind, a.size, a.ndim))
 
 
