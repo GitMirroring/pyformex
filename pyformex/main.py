@@ -344,7 +344,11 @@ def run_doctest(modules):
     numpy's floating point print precision is set to two decimals.
     """
     import numpy
-    numpy.set_printoptions(precision=2,suppress=True,legacy='1.13')
+    if utils.checkVersion('numpy','1.14') < 0:
+        # does not have the legacy argument
+        numpy.set_printoptions(precision=2,suppress=True)
+    else:
+        numpy.set_printoptions(precision=2,suppress=True,legacy='1.13')
     if not modules:
         modules = ['all']
     for mod in modules:
