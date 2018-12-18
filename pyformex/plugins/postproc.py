@@ -33,7 +33,7 @@ from pyformex.arraytools import *
 
 
 # Some functions to calculate a scalar value from a vector
-
+# TODO: base these on numpy.linalg.norm or arraytools.norm
 def norm2(A):
     return sqrt(square(asarray(A)).sum(axis=-1))
 

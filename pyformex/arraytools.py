@@ -426,31 +426,18 @@ def orthog(A,B,axis=-1):
     return A - parallel(A,B)
 
 
-# TODO: this should be merged with the norm2, norm, min, max fubnctions
+# TODO: this should be merged with the norm2, norm, min, max functions
 # from plugins.postproc
-def norm(v,n=2):
-    """Return the `n`-norm of the vector `v`.
-
-    Default is the quadratic norm (vector length).
-    ``n == 1`` returns the sum.
-    ``n<=0`` returns the max absolute value.
-    """
-    a = asarray(v).flat
-    if n == 2:
-        return sqrt((a*a).sum())
-    if n > 2:
-        return (a**n).sum()**(1./n)
-    if n == 1:
-        return a.sum()
-    if n <= 0:
-        return abs(a).max()
-    return
+from numpy.linalg import norm
 
 
 def inside(p, mi, ma):
     """Return true if point p is inside bbox defined by points mi and ma"""
-    return p[0] >= mi[0] and p[1] >= mi[1] and p[2] >= mi[2] and \
-           p[0] <= ma[0] and p[1] <= ma[1] and p[2] <= ma[2]
+    p = asarray(p)
+    return (p >= mi).all() and (p <= ma).all()
+    # return p[0] >= mi[0] and p[1] >= mi[1] and p[2] >= mi[2] and \
+    #        p[0] <= ma[0] and p[1] <= ma[1] and p[2] <= ma[2]
+
 
 
 def isClose(values,target,rtol=1.e-5,atol=1.e-8):

@@ -61,8 +61,10 @@ def test_isNum():
 def test_stringar():
     assert stringar("Reshaped arange(4) = ",np.arange(4).reshape(2,2)) == "Reshaped arange(4) = [[0 1]\n                      [2 3]]"
 
-def test_printar():
-    pass
+def test_printar(capsys):
+    printar("Indented array: ",np.arange(4).reshape(2,2))
+    stdout, stderr = capsys.readouterr()
+    assert stdout == 'Indented array: [[0 1]\n                 [2 3]]\n'
 
 def test_powers():
     assert powers(2,5) == [ 1,2,4,8,16,32 ]
@@ -168,11 +170,22 @@ def test_orthog():
     assert eq(orthog(A,[1.,0.]), [[0., 0.], [0., 1.], [0., 1.]])
     assert eq(orthog(A,A), [[0., 0.], [0., 0.], [0., 0.]])
 
-def test_norm():
-    pass
+@pytest.mark.parametrize('ord, res', [
+    (None, 5.0),
+    (2, 5.0),
+    (1, 8.6),
+    (inf, 3.2),
+    (-inf, 2.4),
+    (3, 4.19),
+    (1.5, 5.98),
+    (0.5, 25.71),
+])
+def test_norm(ord,res):
+    assert eq(norm([2.4,-3.0,3.2],ord), res)
 
 def test_inside():
-    pass
+    assert inside([0.5,0.5,2.9],[0.,0.,0.],[1.,2.,3.])
+    assert not inside([0.5,0.5,3.1],[0.,0.,0.],[1.,2.,3.])
 
 def test_isClose():
     pass
@@ -218,13 +231,12 @@ def test_interleave():
 
 def test_multiplex():
     A = arange(6).reshape(2,3)
-    #assert eq(multiplex(A,4), [[[0,1,2]]*4,[[3,4,5]]*4])
-    assert eq(multiplex(A,4,0), [[[0,1,2],[3,4,5]]]*4)
-    assert eq(multiplex(A,4,1), [[[0,1,2]]*4,[[3,4,5]]*4])
-    assert eq(multiplex(A,4,2), [[[0]*4,[1]*4,[2]*4],[[3]*4,[4]*4,[5]*4]])
-    assert eq(multiplex(A,4,-1), multiplex(A,4,2))
-    assert eq(multiplex(A,4,-2), multiplex(A,4,1))
-    assert eq(multiplex(A,4,-3), multiplex(A,4,0))
+    assert eq(multiplex(A,4,0,False), [[[0,1,2],[3,4,5]]]*4)
+    assert eq(multiplex(A,4,1,False), [[[0,1,2]]*4,[[3,4,5]]*4])
+    assert eq(multiplex(A,4,2,False), [[[0]*4,[1]*4,[2]*4],[[3]*4,[4]*4,[5]*4]])
+    assert eq(multiplex(A,4,-1,False), multiplex(A,4,2,False))
+    assert eq(multiplex(A,4,-2,False), multiplex(A,4,1,False))
+    assert eq(multiplex(A,4,-3,False), multiplex(A,4,0,False))
 
 def test_stack():
     pass
