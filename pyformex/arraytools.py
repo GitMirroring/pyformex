@@ -935,6 +935,12 @@ def multiplex(a,n,axis,warn=True):
 def concat(al,axis=0):
     """Smart array concatenation ignoring empty arrays
 
+    This works just like numpy.concatenate, but allows empty arrays
+    in the list and silently ignores them.
+
+    Returns the concatenation of all non-empty arrays in the list,
+    or an empty array if all arrays in the list are empty.
+
     >>> concat([array([0,1]),array([]),array([2,3])])
     array([0, 1, 2, 3])
 
@@ -966,7 +972,7 @@ def minmax(a,axis=-1):
        [[ 0. 0. 0.]
         [ 2. 2. 0.]]]
     """
-    return stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
+    return np.stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
 
 
 def abat(a,b):
@@ -1061,19 +1067,21 @@ def solveMany(A,b,direct=True):
 
     Parameters:
 
-    - `A`: (ndof,ndof,nsys) shaped float array.
-    - `b`: (ndof,nrhs,nsys) shaped float array.
+    - `A`: (ndof,ndof,nsys) shaped float array, containing nsys coefficient
+      matrices of systems of ndof linear equations in ndof unknowns.
+    - `b`: (ndof,nrhs,nsys) shaped float array, containing nrhs right hand
+      sides for each of the nsys systems of linear equations. Each of the
+      nsys systems is solved simultaneously for the nrhs right hand sides.
+    - `direct`: bool: if True (default), systems with ndof=1, 2 or 3 are
+      solved with a (faster) direct method instead of using the general
+      linear equation solver.
 
     Returns: a float array `x` with same shape as `b`, where ``x[:,i,j]``
     solves the system of linear equations A[:,:,j].x[:,i,j] = b[:,i,j].
 
-    For ndof in [1,2,3], all solutions are by default computed directly and
-    simultaneously. If ``direct=False`` is specified, a general linear
-    equation solver is called for each system of equations. This is also the
-    method used if ``ndof>4``.
     """
     ndof, nrhs, nsys = b.shape
-    if A.shape[:2] != (ndof, ndof):
+    if A.shape[:2] != (ndof, ndof) or A.shape[2] != nsys:
         raise ValueError("A(%s) and b(%s) have incompatible shape" % (A.shape, b.shape))
 
     if ndof < 4 and direct:
@@ -1107,10 +1115,10 @@ def splitrange(n, nblk):
     equal size. If n > nblk, returns nblk+1 integers in the range 0..n.
     If n <= nblk, returns range(n+1).
 
-    Example:
-
-      >>> splitrange(7,3)
-      array([0, 2, 5, 7])
+    Examples
+    --------
+    >>> splitrange(7,3)
+    array([0, 2, 5, 7])
     """
     if n > nblk:
         ndata = (arange(nblk+1) * n * 1.0 / nblk).round().astype(int)
@@ -1119,7 +1127,7 @@ def splitrange(n, nblk):
     return ndata
 
 
-def splitar(ar,nblk,close=False):
+def splitar(ar,nblk,axis=0,close=False):
     """Split an array in nblk subarrays along axis 0.
 
     Splits the array ar along its first axis in nblk blocks of (almost)

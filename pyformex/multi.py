@@ -87,7 +87,7 @@ def splitArgs(args,mask=None,nproc=-1,close=False):
         nproc = cpu_count()
     if mask is None:
         mask = [ isinstance(a,np.ndarray) for a in args ]
-    split = [ splitar(a,nproc,close) if m else [ a ] * nproc for a,m in zip(args,mask) ]
+    split = [ splitar(a,nproc,close=close) if m else [ a ] * nproc for a,m in zip(args,mask) ]
     return list(zip(*split))
 
 

@@ -22,9 +22,9 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Unittests for the pyformex.arraytools module
+"""Unit tests for the pyformex.arraytools module
 
-These unittest are based on the pytest framework.
+These unit tests are based on the pytest framework.
 
 """
 from __future__ import print_function
@@ -266,14 +266,14 @@ def test_multiplex():
     assert eq(multiplex(A,4,-2,False), multiplex(A,4,1,False))
     assert eq(multiplex(A,4,-3,False), multiplex(A,4,0,False))
 
-def test_stack():
-    pass
-
 def test_concat():
-    pass
+    assert eq(concat([array([0,1]) ,array([]), array([2,3])]), [0, 1, 2, 3])
 
 def test_minmax():
-    pass
+    a = array([[ [1.,0.,0.], [0.,1.,0.] ], [ [2.,0.,0.], [0.,2.,0.] ] ])
+    assert eq(minmax(a,axis=1), \
+              [[[0., 0., 0.], [1., 1., 0.]], [[0., 0., 0.], [2., 2., 0.]]])
+
 
 def test_abat():
     A = array([[1.0, 2.0]])
@@ -295,10 +295,24 @@ def test_horner():
     assert eq(R, [[1.5, 2., 2.5], [2., 3., 4.]])
 
 def test_solveMany():
-    pass
+    A1 = array([[[2., 3.]]])
+    B1 = array([[[2., 6.], [8., 27.]]])
+    assert eq(solveMany(A1,B1), [[[1.,2.], [4.,9.]]])
+    A1 = [[2.]]
+    B1 = [[2., 8.]]
+    X1 = [[1., 4.]]
+    A2 = [[3.]]
+    B2 = [[6., 27.]]
+    X2 = [[2., 9.]]
+    A = np.stack([A1,A2],axis=-1)
+    B = np.stack([B1,B2],axis=-1)
+    X = np.stack([X1,X2],axis=-1)
+    assert eq(solveMany(A,B), X)
+    # TODO: examples with ndof = 2,3,4
 
 def test_splitrange():
-    pass
+    assert (splitrange(7,3) == [0,2,5,7]).all()
+    assert (splitrange(60,4) == [0,15,30,45,60]).all()
 
 def test_splitar():
     pass
