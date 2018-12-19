@@ -887,6 +887,9 @@ def run(args=[]):
 
     ## Check required modules ##
     software.checkModule('numpy', fatal=True)
+    # minimal supported numpy version
+    software.requireModule('numpy','1.10')
+
 
     # Initialize the libraries
     if pf.options.uselib is None:

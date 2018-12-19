@@ -447,14 +447,8 @@ def inside(p, mi, ma):
 # deprecated
 isClose = np.isclose
 
-# removed anyVector
+# deprecated
 def anyVector(v):
-    """_deprecated
-
-    >>> anyVector([1,2,3])
-    array([ 1.,  2.,  3.], dtype=float32)
-
-    """
     from pyformex.utils import warn
     warn("depr_anyVector")
     return checkArray(v,shape=(3,),kind='f',allow='i')
@@ -684,9 +678,9 @@ def vectorRotation(vec1,vec2,upvec=None):
         w = normalize(cross(u, v))
         v1 = normalize(cross(w, u1))
         w1 = normalize(cross(u1, v1))
-    mat1 = column_stack([u, v, w])
-    mat2 = row_stack([u1, v1, w1])
-    mat = dot(mat1, mat2)
+    mat1 = np.column_stack([u, v, w])
+    mat2 = np.row_stack([u1, v1, w1])
+    mat = np.dot(mat1, mat2)
     return mat
 
 
@@ -828,11 +822,16 @@ def reverseAxis(a,axis=-1):
 def interleave(a,b):
     """Interleave two arrays along their first axis.
 
-    The type of the arrays should be the same and all of their axes except
-    for the first one should have the same length. The first.
-    The size of array a should be equal to that of array a, or 1 less.
+    Parameters:
 
-    Returns a 1D array with intereaved values from a and b.
+    - `a`: array-like.
+    - `b`: array-like, with same type and shape as `a`, except that first
+      dimension may be one less than that of `a`, and if data type of b can
+      be converted
+
+    Returns an array with interleaved slices from a and b. The array has the
+    datatype of a and its first axis has the combined length of that of a and
+    b.
 
     Examples:
 
@@ -848,6 +847,8 @@ def interleave(a,b):
     """
     a = asarray(a)
     b = asarray(b)
+    if a.shape[0]-b.shape[0] not in (0,1) or a.shape[1:] != b.shape[1:]:
+        raise ValueError("Array sizes not compatible for interleave")
     c = empty((a.shape[0]+b.shape[0],)+a.shape[1:],dtype=a.dtype)
     c[0::2] = a
     c[1::2] = b
@@ -901,16 +902,34 @@ def multiplex(a,n,axis,warn=True):
         warn('warn_multiplex_changed')
     return addAxis(a, axis, warn=False).repeat(n, axis=axis)
 
+# Removed stack: use np.stack
+# def stack(al,axis=0):
+#     """Stack a list of arrays along a new axis.
 
-def stack(al,axis=0):
-    """Stack a list of arrays along a new axis.
+#     al is a list of arrays all of the same shape.
+#     The return value is a new array with one extra axis, along which the
+#     input arrays are stacked. The position of the new axis can be specified,
+#     and is the first axis by default.
 
-    al is a list of arrays all of the same shape.
-    The return value is a new array with one extra axis, along which the
-    input arrays are stacked. The position of the new axis can be specified,
-    and is the first axis by default.
-    """
-    return concatenate([addAxis(ai, axis) for ai in al], axis=axis)
+#     >>> arrays = [np.random.randn(3, 4) for _ in range(10)]
+#     >>> stack(arrays, axis=0).shape
+#     (10, 3, 4)
+#     >>> stack(arrays, axis=1).shape
+#     (3, 10, 4)
+#     >>> stack(arrays, axis=2).shape
+#     (3, 4, 10)
+#     >>> a = np.array([1, 2, 3])
+#     >>> b = np.array([2, 3, 4])
+#     >>> stack((a, b))
+#     array([[1, 2, 3],
+#            [2, 3, 4]])
+#     >>> np.stack((a, b), axis=-1)
+#     array([[1, 2],
+#            [2, 3],
+#            [3, 4]])
+
+#     """
+#     return concatenate([addAxis(ai, axis) for ai in al], axis=axis)
 
 
 def concat(al,axis=0):

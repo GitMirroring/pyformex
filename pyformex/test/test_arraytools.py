@@ -250,7 +250,12 @@ def test_reverseAxis():
     assert (reverseAxis(A, 1) == A[:,::-1]).all()
 
 def test_interleave():
-    pass
+     assert (interleave(arange(4), 10*arange(3)) == [0,0,1,10,2,20,3]).all()
+     A = arange(8).reshape(2,4)
+     assert (interleave(A,10*A) == \
+             [[0,1,2,3],[0,10,20,30],[4,5,6,7],[40,50,60,70]]).all()
+     with pytest.raises(ValueError):
+         interleave(arange(4),arange(2))
 
 def test_multiplex():
     A = arange(6).reshape(2,3)
