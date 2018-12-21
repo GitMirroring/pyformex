@@ -282,8 +282,9 @@ elsewhere.
    ref/collection
    ref/config
    ref/flatkeydb
-   ref/sendmail
    ref/timer
+
+..   ref/sendmail  currently fails to be imported
 
 .. ref/track    errors on py2rst
 

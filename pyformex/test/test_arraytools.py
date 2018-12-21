@@ -152,10 +152,8 @@ def test_length():
 
 def test_normalize():
     A = [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]]
-    AN = normalize(A)
-    assert eq(AN[:2], [[0.71, 0.71],[0.8, -0.6]]) and isnan(AN[2]).all()
-    # The above can be written in one test
-    assert eq(AN, [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
+    with pytest.warns(RuntimeWarning):
+        eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
     assert eq(normalize(A,ignore_zeros=True), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     assert eq(normalize(A,on_zeros='i'), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     with pytest.raises(ValueError):
@@ -315,13 +313,49 @@ def test_splitrange():
     assert (splitrange(60,4) == [0,15,30,45,60]).all()
 
 def test_splitar():
-    pass
+    X = matrix([[1.,0.,0.],
+                [2.,0.,0.],
+                [3.,0.,0.],
+                [4.,0.,0.],
+    ])
+    XL = splitar(X,2)
+    assert eq(XL[0], matrix([[1.,0.,0.],
+                             [2.,0.,0.],
+    ])) and eq(XL[1], matrix([[3.,0.,0.],
+                              [4.,0.,0.],
+    ]))
+    XL = splitar(X,2,close=True)
+    assert eq(XL[0], matrix([[1.,0.,0.],
+                             [2.,0.,0.],
+                             [3.,0.,0.],
+    ])) and eq(XL[1], matrix([[3.,0.,0.],
+                              [4.,0.,0.],
+    ]))
+    XL = splitar(X,2,axis=-1)
+    assert eq(XL[0], matrix([[1.,0.],
+                             [2.,0.],
+                             [3.,0.],
+                             [4.,0.],
+    ])) and eq(XL[1], matrix([[0.],[0.],[0.],[0.],
+    ]))
 
 def test_checkInt():
-    pass
+    assert checkInt(1) == 1
+    assert checkInt(1,min=0,max=1) == 1
+    with pytest.raises(ValueError):
+        assert checkInt(2,max=1)
+        assert checkInt(-1,min=0)
+        assert checkInt(1.0)
+        assert checkInt([1])
 
 def test_checkFloat():
-    pass
+    assert checkFloat(1.0) == 1.0
+    assert checkFloat(1) == 1.0
+    assert checkFloat(0.5,min=0.,max=1.) == 0.5
+    with pytest.raises(ValueError):
+        assert checkFloat(1.1,max=1.)
+        assert checkFloat(1.1,min=1.2)
+        assert checkFloat([1.])
 
 def test_checkArray():
     pass

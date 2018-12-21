@@ -36,7 +36,8 @@ COREMODULES= adjacency arraytools attributes \
   elements field fileread filewrite flatkeydb formex \
   geometry geomfile geomtools inertia \
   mesh multi mydict odict olist project \
-  script sendmail simple software timer trisurface utils varray
+  script simple software timer trisurface utils varray
+# sendmail currently fails
 GUIMODULES= $(addprefix gui., \
   appMenu colorscale draw \
   image imageViewer menu \

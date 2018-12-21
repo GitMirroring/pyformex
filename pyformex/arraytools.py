@@ -22,10 +22,24 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""A collection of numerical array utilities.
+"""A collection of numerical utilities.
 
-These are general utility functions that depend only on the :mod:`numpy`
-array model.
+This module contains a large collection of numerical utilities.
+Many of them are related to processing arrays. Some are similar
+to existing NumPy functions but offer some extended functionality.
+
+Note
+----
+    While these functions were historically developed for pyFormex,
+    they could easily be used outside of it by removing the very few
+    pyFormex dependencies.
+
+Definitions imported from numpy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These all have the obvious meaning. Seed numpy documentation for details:
+**pi**, **sin**, **cos**, **arcsin**, **arccos**, **arctan**, **arctan2**,
+**sqrt**, **abs**
 
 """
 from __future__ import absolute_import, division, print_function
@@ -39,25 +53,40 @@ from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from pyformex import zip, round
 
 
+__attributes__ = [ 'Float', 'Int', 'pi', 'DEG', 'RAD', 'golden_ratio' ]
 
 # default float and int types
 Float = np.float32
 Int = np.int32
 
 # Some constants
-# DEG is a multiplier to transform degrees to radians
-# RAD is a multiplier to transform radians to radians
 DEG = pi/180.
+"""float: multiplier to transform degrees to radians = pi/180."""
 RAD = 1.
-golden_ratio = 0.5 * (1.0 + sqrt(5.))
+"""float: multiplier to transform radians to radians"""
 
+golden_ratio = 0.5 * (1.0 + sqrt(5.))
+"""golden ratio is defined as  0.5 * (1.0 + sqrt(5.))"""
+
+#
+# Functions for checking types, values and array dimensions
+###########################################################
 
 def isInt(obj):
     """Test if an object is an integer number
 
-    Returns True if the object is a single integer number, else False.
-    The type of the object can be either a Python int or a
-    numpy integer type.
+    Returns
+    -------
+    bool
+        True if the object is a single integer number (a Python ``int``
+        or a ``numpy.integer`` type), else False.
+
+    Examples
+    --------
+    >>> isInt(1)
+    True
+    >>> isInt(arange(3)[1])
+    True
     """
     return isinstance(obj, (int, np.integer))
 
@@ -65,9 +94,18 @@ def isInt(obj):
 def isFloat(obj):
     """Test if an object is a floating point number
 
-    Returns True if the object is a single floating point number, else False.
-    The type of the object can be either a Python float or a
-    numpy floating type.
+    Returns
+    -------
+    bool
+        True if the object is a single floating point number (a Python
+        ``float`` or a ``numpy.floating`` type), else False.
+
+    Examples
+    --------
+    >>> isFloat(1.)
+    True
+    >>> isFloat(array([1,2],dtype=np.float32)[1])
+    True
     """
     return isinstance(obj, (float, np.floating))
 
@@ -75,12 +113,265 @@ def isFloat(obj):
 def isNum(obj):
     """Test if an object is an integer or a floating point number
 
-    Returns True if the object is a single integer or floating point
-    number, else False.
-    The type of the object can be either a Python int/float or a
-    numpy integer or floating type.
+    Returns
+    -------
+    bool
+        True if the object is a single integer or floating point
+        number, else False. The type of the object can be either
+        a Python ``int`` or ``float`` or a numpy ``integer`` or ``floating``.
+
+    Examples
+    --------
+    >>> isNum(1)
+    True
+    >>> isNum(1.0)
+    True
+    >>> isNum(array([1,2],dtype=np.int32)[1])
+    True
+    >>> isNum(array([1,2],dtype=np.float32)[1])
+    True
     """
     return isInt(obj) or isFloat(obj)
+
+
+def checkInt(value,min=None,max=None):
+    """Check that a value is an int in the range min..max
+
+    Parameters
+    ----------
+    value: int-like
+        The value to check.
+    min: int, optional
+        If provided, minimal value to be accepted.
+    max: int, optional
+        If provided, maximal value to be accepted.
+
+    Returns
+    -------
+    checked_int: int
+        An integer not exceeding the provided boundaries.
+
+    Raises
+    ------
+    ValueError:
+        If the value is not convertible to an integer type or exceeds one
+        of the specified boundaries.
+
+    Examples
+    --------
+    >>> checkInt(1)
+    1
+    >>> checkInt(1,min=0,max=1)
+    1
+    >>> checkInt('2',min=0)
+    2
+    """
+    try:
+        a = int(value)
+        if min is not None and a < min:
+            raise ValueError
+        if max is not None and a > max:
+            raise ValueError
+        return a
+    except ValueError:
+        raise ValueError("Expected an int in the range(%s, %s), got: %s" % (min, max, value))
+
+
+def checkFloat(value,min=None,max=None):
+    """Check that a value is a float in the range min..max
+
+    Parameters
+    ----------
+    value: float-like
+        The value to check
+    min: float-like, optional
+        If provided, minimal value to be accepted.
+    max: float-like, optional
+        If provided, maximal value to be accepted.
+
+    Returns
+    -------
+    checked_float: float
+        A float not exceeding the provided boundaries.
+
+    Raises
+    ------
+    ValueError:
+        If the value is not convertible to a float type or exceeds one of the
+        specified boundaries.
+
+    Examples
+    --------
+    >>> checkFloat(1)
+    1.0
+    >>> checkFloat(1,min=0,max=1)
+    1.0
+    >>> checkFloat('2',min=0)
+    2.0
+    """
+    try:
+        a = float(value)
+        if min is not None and a < min:
+            raise ValueError
+        if max is not None and a > max:
+            raise ValueError
+        return a
+    except:
+        raise ValueError("Expected a float in the range(%s, %s), got: %s" % (min, max, value))
+
+
+def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
+    """Check that an array a has the correct shape, type and/or size.
+
+    Parameters
+    ----------
+    a: array-like
+        Anything that can be converted into a numpy array.
+    shape: tuple of ints, optional
+        If provided, the shape of the array should match this value
+        along each axis for which a nonzero value is specified. The
+        length of the shape tuple should also match.
+    kind: dtype.kind character code, optional
+        If provided, the array's dtype.kind should match this value,
+        or one of the values in ``allow``, if provided.
+    allow: string of dtype.kind character codes, optional
+        If provided, and ``kind`` is also specified, any of the specified
+        array types will also be accepted if it is convertible to the
+        specified ``kind``. See also Notes below.
+    size: int, optional
+        If provided, the total array size should match this value.
+    ndim: int, optional
+        If provided, the array should have precisely ``ndim`` dimensions.
+
+    Returns
+    -------
+    checked_array: ndarray
+        The checked_array is equivalent to the input data. It has the same
+        contents and shape. It also has the same type, unless ``kind`` is
+        is provided, in which case the result is converted to this type.
+
+    Raises
+    ------
+    ValueError: invalid array
+        The input data failed for one of more of the tests requested by the
+        provided parameters.
+
+    Notes
+    -----
+    Currently, the only allowed conversion from an ``allow`` type to ``kind``
+    type, is 'i' to 'f'. Thus specifiying ``kind='f', allow='i'`` will accept
+    integer input but return float32 output.
+
+    See Also
+    --------
+    :func:`checkArray1D`
+
+    Examples
+    --------
+    >>> checkArray([1,2])
+    array([1, 2])
+    >>> checkArray([1,2],shape=(2,))
+    array([1, 2])
+    >>> checkArray([[1,2],[3,4]],shape=(2,-1))
+    array([[1, 2], [3, 4]])
+    >>> checkArray([1,2],kind='i')
+    array([1, 2])
+    >>> checkArray([1,2],kind='f',allow='i')
+    array([ 1., 2.], dtype=float32)
+    >>> checkArray([1,2],size=2)
+    array([1, 2])
+    >>> checkArray([1,2],ndim=1)
+    array([1, 2])
+
+    """
+    try:
+        a = asarray(a)
+        if shape is not None:
+            shape = asarray(shape)
+            w = where(shape >= 0)[0]
+            if (asarray(a.shape)[w] != shape[w]).any():
+                raise ValueError
+        if kind is not None:
+            if allow is None and a.dtype.kind != kind:
+                raise ValueError
+            if kind == 'f':
+                a = a.astype(Float)
+        if size is not None:
+            if a.size != size:
+                raise ValueError
+        if ndim is not None:
+            if a.ndim != ndim:
+                raise ValueError
+        return a
+    except ValueError:
+        raise ValueError("Invalid array\n  Expected shape %s, kind %s, size %s, ndim %s\n  Got: shape %s, kind %s, size %s, ndim %s" % (shape, kind, size, ndim, a.shape, a.dtype.kind, a.size, a.ndim))
+
+
+def checkArray1D(a,kind=None,allow=None,size=None):
+    """Check and force an array to be 1D.
+
+    This is equivalent to calling :func:`checkArray` without the ``shape`` and
+    ``ndim`` parameters, and then turning the result into a 1D array.
+
+    See :func:`checkArray` for the meaning of the parameters.
+
+    Returns
+    -------
+    checked_array: 1D array
+        The checked_array holds the same data as the input, but the shape
+        is rveled to 1D. It also has the same type, unless ``kind`` is
+        is provided, in which case the result is converted to this type.
+
+    Examples
+    --------
+    >>> checkArray1D([[1,2],[3,4]],size=4)
+    array([1, 2, 3, 4])
+
+    """
+    return checkArray(a, kind=kind, allow=allow, size=size).ravel()
+
+
+def checkUniqueNumbers(nrs,nmin=0,nmax=None):
+    """Check that an array contains a set of unique integers in a given range.
+
+    This functions tests that all integer numbers in the array are within the
+    range math:`nmin <= i < nmax`. Default range is [0,unlimited].
+
+    Parameters
+    ----------
+    nrs: array-like, int
+        Input array with integers to check against provided limits.
+    nmin: int or None, optional
+        If not None, no value in ``a`` should be lower than this.
+    nmax: int, optionallMinimum allowed value.
+    - `nmax`: maximum allowed value + 1! If set to None, the test is skipped.
+        If provided, no value in ``a`` should be higher than this.
+
+    Returns
+    -------
+    uniq_sorted: 1D array (int)
+        The array contains the sorted unique numbers appearing in the input.
+
+    Raises
+    ------
+    ValueError
+        If the numbers are not unique or some input value surpasses one of
+        the specified limmits.
+
+    Examples
+    --------
+    >>> checkUniqueNumbers([0,5,1,7,2])
+    array([0, 1, 2, 5, 7])
+    >>> checkUniqueNumbers([0,5,1,7,-2],nmin=None)
+    array([-2, 0, 1, 5, 7])
+    """
+    nrs = asarray(nrs)
+    uniq = unique(nrs)
+    if uniq.size != nrs.size or \
+           (nmin is not None and uniq.min() < nmin) or \
+           (nmax is not None and uniq.max() > nmax):
+        raise ValueError("Values not unique or not in range")
+    return uniq
 
 
 def stringar(s,a):
@@ -328,17 +619,23 @@ def length(A,axis=-1):
 def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
     """Normalize the vectors of A in the direction of axis.
 
-    Parameters:
+    Parameters
+    ----------
+    A: array like
+        Array containing vectors in the direction of axis.
+    axis: int
+        Axis specifying the direction of vectors in A.
+    on_zeros: 'n', 'e' or 'i'
+        Specifies how to treat occurrences of zero length vectors (having
+        all components equal to zero).
+        - 'n': return a vector of nan values
+        - 'e': raise a ValueError
+        - 'i': ignore zero vectors and return them as such.
+    ignore_zeros: bool
+         (Deprecated) Equivalent to specifying ``on_zeros='i'``.
 
-    - `A`: array like.
-    - `axis`: axis specifying the direction of vectors in A.
-    - `on_zeros`: one of 'n', 'e' or 'i': specifies how to treat occurrences
-      of zero length vectors (having all components equal to zero).
-      With 'n', a vector of nan's is returned; with 'e', a ValueError is
-      raised; with 'i', the zero vectors are ignored and returned as such.
-    - `ignore_zeros`: bool: (deprecated) : specifying True is equivalent to
-      setting `on_zeros='i'.
-
+    Examples
+    --------
     >>> A = array( [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]] )
     >>> print(normalize(A))
     [[ 0.71  0.71]
@@ -533,24 +830,33 @@ def rotationMatrix(angle,axis=None,angle_spec=DEG):
 def rotmat(x):
     """Create a rotation matrix defined by 3 points in space.
 
-    Parameters:
+    Parameters
+    ----------
+    x: array-like (3,3)
+        The rows contain the coordinates in a 3D space of three non-colinear
+        points x0, x1, x2.
 
-    - `x`: array-like (3,3): A set of three non-colinear points.
+    Returns
+    -------
+    rotmat: matrix(3,3)
+        Rotation matrix which transforms the global axes
+        into a new (orthonormal) coordinate system with the
+        following properties:
 
-    Returns a rotation matrix (3,3) which transforms the global axes
-    to a new (orthonormal) coordinate system with the following properties:
+        - the origin is at point x0,
+        - the 0 axis is along the direction x1-x0
+        - the 1 axis is in the plane (x0,x1,x2) with x2 lying at the positive side.
 
-    - the origin is at point x0,
-    - the 0 axis is along the direction x1-x0
-    - the 1 axis is in the plane (x0,x1,x2) with x2 lying at the positive side.
-
-    Note that the rows of the rotation matrix represent the unit vectors
+    Notes
+    -----
+    The rows of the rotation matrix represent the unit vectors
     of the resulting coordinate system.
+    The coodinates in the rotated axes of any point are
+    obtained by the reverse transformation, i.e. multiplying the
+    point with the transpose of the rotation matrix.
 
-    Note also that the coodinates of some points in the the rotated axes
-    are obtained by the reverse transformation, i.e. multiplying the
-    points with the transpose of the obtained matrix.
-
+    Example
+    -------
     >>> s,c = sind(30),cosd(30)
     >>> R = rotmat([[0,0,0],[c,s,0],[0,1,0]])
     >>> print(R)
@@ -558,9 +864,8 @@ def rotmat(x):
      [-0.5   0.87  0.  ]
      [ 0.   -0.    1.  ]]
 
-    Now rotate some vectors with this matrix:
     >>> B = array([[2.,0.,0.],[3*s,3*c,3]])
-    >>> D = dot(B,R)
+    >>> D = dot(B,R)    # Rotate some vectors with the matrix R
     >>> print(D)
     [[ 1.73  1.    0.  ]
      [-0.    3.    3.  ]]
@@ -695,7 +1000,7 @@ def addAxis(A,axis,warn=True):
 
     - `A` : array
     - `axis`: int: position in the expanded array where the new axis is
-    positioned.
+      positioned.
 
     This function is equivalent to numpy,expand_dims. If a negative value
     is specified, a warning will be issued because of broken compatibility
@@ -1006,7 +1311,7 @@ def stretch(a,range=(0,1),axis=None):
     - `range`: tuple (min,max). The lower and upper bounds of the range.
        Default is (0,1).
 
-    - `axis`: if specified, each slice along the specified axis is
+    - `axis`: if provided, each slice along the specified axis is
       independently stretched to the given range.
 
     Returns an array of the same type and size as the input array, but in which
@@ -1111,7 +1416,7 @@ def solveMany(A,b,direct=True):
 def splitrange(n, nblk):
     """Split the range of integers 0..n in nblk almost equal sized slices.
 
-    This divides the range of integer numbers 0..n in nblk slices of (almost)
+    Divides the range of integer numbers 0..n in nblk slices of (almost)
     equal size. If n > nblk, returns nblk+1 integers in the range 0..n.
     If n <= nblk, returns range(n+1).
 
@@ -1128,25 +1433,39 @@ def splitrange(n, nblk):
 
 
 def splitar(ar,nblk,axis=0,close=False):
-    """Split an array in nblk subarrays along axis 0.
+    """Split an array in nblk subarrays along a given axis.
 
-    Splits the array ar along its first axis in nblk blocks of (almost)
-    equal size.
+    Parameters
+    ----------
+    - `ar`: array-like: array to be divided in subarrays
+    - `nblk`: int: number of subarrays to obtain. The subarrays will be
+      of almost the same size.
+    - `axis`: int: axis along which to split the array (default 0)
+    - `close`: bool: if True, the last item of each block will be repeated
+      as the first item of the next block.
 
-    Returns a list of nblk arrays, unless the size of the array is smaller
-    than nblk, in which case a list with the original array is returned.
+    Returns a list of nblk arrays of (almost) equal size, unless the size
+    of the array along the specified axis is smaller than nblk, in which
+    case a list with only the original array is returned.
 
-    If close==True, the elements where the array is split are included
-    in both blocks delimited by the element.
-
-    Example:
-
-      >>> splitar(arange(7),3)
-      [array([0, 1]), array([2, 3, 4]), array([5, 6])]
-      >>> splitar(arange(7),3,close=True)
-      [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
-    """
-    ar = asanyarray(ar)
+    Examples
+    --------
+    >>> splitar(arange(7),3)
+    [array([0, 1]), array([2, 3, 4]), array([5, 6])]
+    >>> splitar(arange(7),3,close=True)
+    [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
+    >>> X = array([[0.,1.,2.],[3.,4.,5.]])
+    >>> splitar(X,2)
+    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
+    >>> splitar(np.matrix(X),2,axis=-1)
+    [matrix([[ 0.,  1.],
+             [ 3.,  4.]]), matrix([[ 2.],
+             [ 5.]])]
+    >>> splitar(X,3)
+    [array([[ 0.,  1.,  2.],
+           [ 3.,  4.,  5.]])]
+   """
+    ar = asanyarray(ar).swapaxes(axis,0)
     na = ar.shape[0]
     if close:
         na -= 1
@@ -1154,140 +1473,8 @@ def splitar(ar,nblk,axis=0,close=False):
         return [ar]
 
     ndata = splitrange(na, nblk)
-    if close:
-        return [ ar[i:j+1] for i, j in zip(ndata[:-1], ndata[1:]) ]
-    else:
-        return [ ar[i:j] for i, j in zip(ndata[:-1], ndata[1:]) ]
-
-
-#
-# Functions for checking values and array size
-##############################################
-
-def checkInt(value,min=None,max=None):
-    """Check that a value is an int in the range min..max
-
-    Range borders that are None are not checked upon.
-    Returns an int in the specified range.
-    Raises an exception if the value is invalid.
-    """
-    try:
-        a = int(value)
-        if min is not None and a < min:
-            raise
-        if max is not None and a > max:
-            raise
-        return a
-    except:
-        raise ValueError("Expected an int in the range(%s, %s), got: %s" % (min, max, value))
-
-
-def checkFloat(value,min=None,max=None):
-    """Check that a value is a float in the range min..max
-
-    Range borders that are None are not checked upon.
-    Returns a float in the specified range.
-    Raises an exception if the value is invalid.
-    """
-    try:
-        a = float(value)
-        if min is not None and a < min:
-            raise
-        if max is not None and a > max:
-            raise
-        return a
-    except:
-        raise ValueError("Expected a float in the range(%s, %s), got: %s" % (min, max, value))
-
-
-def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
-    """Check that an array a has the correct shape, type and/or size.
-
-    The input `a` is anything that can be converted into a numpy array.
-    Either `shape` and/or `kind` and/or `type` can be specified and will
-    then be checked.
-    The dimensions where `shape` contains a -1 value are not checked. The
-    number of dimensions should match.
-    If `kind` does not match, but the value is included in `allow`,
-    conversion to the requested type is attempted.
-    If `size` is specified, the size should exactly match.
-    If 'ndim' is specified, the array should have precisely ndim dimensions.
-
-    Returns the array if valid; else, an error is raised.
-    """
-    try:
-        a = asarray(a)
-        if shape is not None:
-            shape = asarray(shape)
-            w = where(shape >= 0)[0]
-            if (asarray(a.shape)[w] != shape[w]).any():
-                raise ValueError
-        if kind is not None:
-            if allow is None and a.dtype.kind != kind:
-                raise ValueError
-            if kind == 'f':
-                a = a.astype(Float)
-        if size is not None:
-            if a.size != size:
-                raise ValueError
-        if ndim is not None:
-            if a.ndim != ndim:
-                raise ValueError
-        return a
-    except ValueError:
-        raise ValueError("Expected shape %s, kind %s, size %s, ndim %s\n  Got: shape %s, kind %s, size %s, ndim %s" % (shape, kind, size, ndim, a.shape, a.dtype.kind, a.size, a.ndim))
-
-
-
-def checkArray1D(a,kind=None,allow=None,size=None):
-    """Check and force an array to be 1D.
-
-    Turns the first argument into a 1D array. Optionally checks the kind
-    of data (int/float) and the size of the array.
-
-    Returns the array if valid; else, an error is raised.
-
-    This is equivalent to calling checkArray with shape=None and then
-    ravel the result.
-    """
-    return checkArray(a, kind=kind, allow=allow, size=size).ravel()
-
-
-# REMOVED IN 1.0.0
-# DEPRECATED IN 0.9.1
-## @utils.deprecated_by('arraytools.checkArrayDim','arraytools.checkArray')
-## def checkArrayDim(a,ndim=-1):
-##     from pyformex import utils
-##     utils.deprec("depr_checkarraydim")
-##     if ndim < 0:
-##         ndim = None
-##     return checkArray(a, ndim=ndim)
-
-
-def checkUniqueNumbers(nrs,nmin=0,nmax=None):
-    """Check that an array contains a set of unique integers in a given range.
-
-    This functions tests that all integer numbers in the array are within the
-    range math:`nmin <= i < nmax`
-
-    Parameters:
-
-    - `nrs`: an integer array of any shape.
-    - `nmin`: minimum allowed value. If set to None, the test is skipped.
-    - `nmax`: maximum allowed value + 1! If set to None, the test is skipped.
-
-    Default range is [0,unlimited].
-
-    If the numbers are no unique or one of the limits is passed, an error
-    is raised. Else, the sorted list of unique values is returned.
-    """
-    nrs = asarray(nrs)
-    uniq = unique(nrs)
-    if uniq.size != nrs.size or \
-           (nmin is not None and uniq.min() < nmin) or \
-           (nmax is not None and uniq.max() > nmax):
-        raise ValueError("Values not unique or not in range")
-    return uniq
+    k = 1 if close else 0
+    return [ ar[i:j+k].swapaxes(0,axis) for i, j in zip(ndata[:-1], ndata[1:])]
 
 
 def readArray(file,dtype,shape,sep=' '):
@@ -2424,9 +2611,9 @@ def movingAverage(a,n,m0=None,m1=None):
 
     - `a` : array_like: array to be averaged
     - `n` : int: moving sample size
-    - `m0` : optional, int: if specified, the first data set of a will
+    - `m0` : optional, int: if provided, the first data set of a will
       be prepended this number of times
-    - `m1` : optional, int: if specified, the last data set of a will
+    - `m1` : optional, int: if provided, the last data set of a will
       be appended this number of times
 
     Returns:

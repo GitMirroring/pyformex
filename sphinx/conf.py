@@ -252,7 +252,8 @@ BuildEnvironment.assign_section_numbers = assign_section_numbers
 
 # Add any Sphinx extension module names here, as strings. They can be extensions
 # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
-extensions = ['sphinx.ext.autodoc','sphinx.ext.imgmath', 'sphinx.ext.autosummary',] #  'sphinx.ext.viewcode'] #'sphinx.ext.jsmath',
+extensions = ['sphinx.ext.autodoc','sphinx.ext.imgmath', 'sphinx.ext.autosummary', 'sphinx.ext.napoleon']
+#  'sphinx.ext.viewcode'] #'sphinx.ext.jsmath',
 
 #render_class_autosummary = False
 
@@ -325,7 +326,10 @@ pygments_style = 'sphinx'
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
+# e.g. sphinxdoc, see also https://sphinx-themes.org/
 html_theme = 'pyformex'
+#html_theme = 'sphinxdoc'
+#html_theme = 'scipy'
 html_theme_options = {
     "rightsidebar": "true",
 #    "relbarbgcolor": "black",
