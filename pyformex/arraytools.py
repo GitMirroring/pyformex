@@ -349,8 +349,8 @@ def checkUniqueNumbers(nrs,nmin=0,nmax=None):
 
     Returns
     -------
-    uniq_sorted: 1D array (int)
-        The array contains the sorted unique numbers appearing in the input.
+    1D int array
+        Containing the sorted unique numbers from the input.
 
     Raises
     ------
@@ -375,14 +375,26 @@ def checkUniqueNumbers(nrs,nmin=0,nmax=None):
 
 
 def stringar(s,a):
-    """Format a string followed by an indented array.
+    """Nicely format a string followed by an array.
 
-    Formats a string s and an array a for proper alignment in printing.
-    Returns a multiline string where the first line consists of the
-    string s and the first line of the formatted array, and the next lines
-    hold the remainder of the array lines, properly indented to align with
-    the first line of the array.
+    Parameters
+    ----------
+    s: str
+        String to appear before the formatted array
+    a: array
+        Array to be formatted after the string, with proper vertical
+        alignment
 
+    Returns
+    -------
+    : str
+       A multiline string where the first line consists of the
+       string s and the first line of the formatted array, and the next lines
+       hold the remainder of the array lines, properly indented to align with
+       the first line of the array.
+
+    Examples
+    --------
     >>> print(stringar("Indented array: ",np.arange(4).reshape(2,2)))
     Indented array: [[0 1]
                      [2 3]]
@@ -395,13 +407,20 @@ def stringar(s,a):
 
 
 def printar(s,a):
-    """Print a string followed by an indented array.
+    """Print a string followed by a vertically aligned array.
 
-    Print a string s and an array a with proper alignment.
-    The string and the first row of the array are printed on a
-    single line. The next rows of the array are printed below with
-    proper indentation to align with the first row of the array.
+    Parameters
+    ----------
+    s: str
+        String to appear before the formatted array
+    a: array
+        Array to be formatted after the string, with proper vertical
+        alignment
 
+    This is a convenient shorthand for ``print(stringar(s,a))``.
+
+    Examples
+    --------
     >>> printar("Indented array: ",np.arange(4).reshape(2,2))
     Indented array: [[0 1]
                      [2 3]]
@@ -413,33 +432,68 @@ def printar(s,a):
 def powers(x, n):
     """Compute all the powers of x from zero up to n
 
-    Returns a list of arrays with same shape as x.
+    Parameters
+    ----------
+    x: int, float or array (int,float)
+        The number or numbers to be raised to the specified powers.
+    n: int
+        Maximal power to raise the numbers to.
 
+    Returns
+    -------
+    powers: list
+        A list of numbers or arrays of the same shape and type as the input.
+        The list contains ``N+1`` items, being the input raised to the powers
+        in ``range(n+1)``.
+
+    Examples
+    --------
     >>> powers(2,5)
     [1, 2, 4, 8, 16, 32]
+    >>> powers(array([1.0,2.0]),5)
+    [array([ 1.,  1.]), array([ 1.,  2.]), array([ 1.,  4.]), \
+    array([ 1.,  8.]), array([  1.,  16.]), array([  1.,  32.])]
     """
     return [ x ** i for i in range(n+1) ]
 
 
 def cumsum0(a):
-    """Return the cumulative sum of a list of numbers preprended with a 0.
+    """Cumulative sum of a list of numbers preprended with a 0.
 
-    Parameters:
+    Parameters
+    ----------
+    a: array-like, int
+        List of integers to compute the cumulative sum for.
 
-    - `a`: list of integers
+    Returns
+    -------
+    : array, int
+         Array with ``len(a)+1`` integers holding the cumulative sum of the
+         integers from ``a`` with a 0 prepended.
 
-    Returns an array with len(a)+1 integers holding the cumulative sum of the
-    list [0] + a.
+    Examples
+    --------
+    >>> cumsum0([2,4,3])
+    array([0, 2, 6, 9])
 
     A common use case is when concatenating some blocks of different length.
     If the list `a` holds the length of each block, the cumsum0(a) holds
     the start and end of each block in the concatenation.
 
-    Example:
-
-    >>> cumsum0([2,4,3])
-    array([0, 2, 6, 9])
-
+    >>> L = [ [0,1], [2,3,4,5], [6], [7,8,9] ]
+    >>> n = cumsum0([len(i) for i in L])
+    >>> print(n)
+    [ 0  2  6  7 10]
+    >>> C = concatenate(L)
+    >>> print(C)
+    [0 1 2 3 4 5 6 7 8 9]
+    >>> for i,j in zip(n[:-1],n[1:]):
+    ...     print("%s:%s = %s" % (i,j,C[i:j]))
+    ...
+    0:2 = [0 1]
+    2:6 = [2 3 4 5]
+    6:7 = [6]
+    7:10 = [7 8 9]
     """
     return np.cumsum([0]+a)
 
@@ -455,11 +509,37 @@ def cumsum0(a):
 def sind(arg,angle_spec=DEG):
     """Return the sine of an angle in degrees.
 
-    For convenience, this can also be used with an angle in radians,
-    by specifying `angle_spec=RAD`.
+    Parameters
+    ----------
+    arg: float number or array
+        Angle(s) for which the sine is to be returned.
+        By default, angles are specified in degrees (see ``angle_spec``).
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float
+        Multiplier to apply to ``arg`` before taking the sine.
+        The default multiplier DEG makes the argument
+        being intrepreted as an angle in degrees. Use RAD when angles
+        are specified in radians.
 
-    >>> print("{:.4f} {:.4f}".format(sind(30), sind(pi/6,RAD)))
-    0.5000 0.5000
+    Returns
+    -------
+    :float number or array
+        The sine of the input angle(s)
+
+    See also
+    --------
+    cosd
+    tand
+    arcsind
+    arccosd
+    arctand
+    arctand2
+
+    Examples
+    --------
+    >>> print(sind(30), sind(pi/6,RAD))
+    0.5 0.5
+    >>> sind(array([0.,30.,45.,60.,90.]))
+    array([ 0.  ,  0.5 ,  0.71,  0.87,  1.  ])
     """
     return sin(arg*angle_spec)
 
@@ -467,11 +547,35 @@ def sind(arg,angle_spec=DEG):
 def cosd(arg,angle_spec=DEG):
     """Return the cosine of an angle in degrees.
 
-    For convenience, this can also be used with an angle in radians,
-    by specifying ``angle_spec=RAD``.
+    Parameters
+    ----------
+    arg: float number or array
+        Angle(s) for which the cosine is to be returned.
+        By default, angles are specified in degrees (see ``angle_spec``).
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float
+        Multiplier to apply to ``arg`` before taking the sine.
+        The default multiplier DEG makes the argument
+        being intrepreted as an angle in degrees. Use RAD when angles
+        are specified in radians.
 
-    >>> print("{:.4f} {:.4f}".format(cosd(60), cosd(pi/3,RAD)))
-    0.5000 0.5000
+    Returns
+    -------
+    :float number or array
+        The cosine of the input angle(s)
+
+    See also
+    --------
+    sind
+    tand
+    arcsind
+    arccosd
+    arctand
+    arctand2
+
+    Examples
+    --------
+    >>> print(cosd(60), cosd(pi/3,RAD))
+    0.5 0.5
     """
     return cos(arg*angle_spec)
 
@@ -479,8 +583,35 @@ def cosd(arg,angle_spec=DEG):
 def tand(arg,angle_spec=DEG):
     """Return the tangens of an angle in degrees.
 
-    For convenience, this can also be used with an angle in radians,
-    by specifying ``angle_spec=RAD``.
+    Parameters
+    ----------
+    arg: float number or array
+        Angle(s) for which the tangens is to be returned.
+        By default, angles are specified in degrees (see ``angle_spec``).
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float
+        Multiplier to apply to ``arg`` before taking the sine.
+        The default multiplier DEG makes the argument
+        being intrepreted as an angle in degrees. Use RAD when angles
+        are specified in radians.
+
+    Returns
+    -------
+    :float number or array
+        The tangens of the input angle(s)
+
+    See also
+    --------
+    sind
+    cosd
+    arcsind
+    arccosd
+    arctand
+    arctand2
+
+    Examples
+    --------
+    >>> print(tand(45), tand(pi/4,RAD))
+    1.0 1.0
     """
     return tan(arg*angle_spec)
 
@@ -488,11 +619,39 @@ def tand(arg,angle_spec=DEG):
 def arcsind(arg,angle_spec=DEG):
     """Return the angle whose sine is equal to the argument.
 
-    By default, the angle is returned in Degrees.
-    Specifying `angle_spec=RAD` will return the angle in radians.
+    Parameters
+    ----------
+    arg: float number or array, in the range -1.0 to 1.0.
+        Value(s) for which to return the arcsine.
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float, nonzero.
+        Divisor applied to the resulting angles before returning.
+        The default divisor DEG makes the angles be returned in
+        degrees. Use RAD to get angles in radians.
 
+    Returns
+    -------
+    :float number or array
+        The angle(s) for which the input value(s) is/are the cosine.
+        The default ``angle_spec=DEG`` returns values in the range
+        -90 to +90.
+
+    See also
+    --------
+    sind
+    cosd
+    tand
+    arccosd
+    arctand
+    arctand2
+
+    Examples
+    --------
     >>> print("{:.1f} {:.4f}".format(arcsind(0.5), arcsind(1.0,RAD)))
     30.0 1.5708
+    >>> arcsind(-1)
+    -90.0
+    >>> arcsind(1)
+    90.0
     """
     return arcsin(arg)/angle_spec
 
@@ -500,11 +659,37 @@ def arcsind(arg,angle_spec=DEG):
 def arccosd(arg,angle_spec=DEG):
     """Return the angle whose cosine is equal to the argument.
 
-    By default, the angle is returned in Degrees.
-    Specifying `angle_spec=RAD` will return the angle in radians.
+    Parameters
+    ----------
+    arg: float number or array, in the range -1.0 to 1.0.
+        Value(s) for which to return the arccos.
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float, nonzero.
+        Divisor applied to the resulting angles before returning.
+        The default divisor DEG makes the angles be
+        returned in degrees. Use RAD to get angles in radians.
 
+    Returns
+    -------
+    :float number or array
+        The angle(s) for which the input value(s) is/are the cosine.
+        The default ``angle_spec=DEG`` returns values in the range
+        0 to 180.
+
+    See also
+    --------
+    sind
+    cosd
+    tand
+    arcsind
+    arctand
+    arctand2
+
+    Examples
+    --------
     >>> print("{:.1f} {:.4f}".format(arccosd(0.5), arccosd(-1.0,RAD)))
     60.0 3.1416
+    >>> arccosd(array([-1,0,1]))
+    array([ 180.,   90.,    0.])
     """
     return arccos(arg)/angle_spec
 
@@ -512,11 +697,38 @@ def arccosd(arg,angle_spec=DEG):
 def arctand(arg,angle_spec=DEG):
     """Return the angle whose tangens is equal to the argument.
 
-    By default, the angle is returned in Degrees.
-    Specifying `angle_spec=RAD` will return the angle in radians.
+    Parameters
+    ----------
+    arg: float number or array.
+        Value(s) for which to return the arctan.
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float, nonzero.
+        Divisor applied to the resulting angles before returning.
+        The default divisor DEG makes the angles be
+        returned in degrees. Use RAD to get angles in radians.
+
+    Returns
+    -------
+    :float number or array
+        The angle(s) for which the input value(s) is/are the tangens.
+        The default ``angle_spec=DEG`` returns values in the range
+        -90 to +90.
+
+    See also
+    --------
+    sind
+    cosd
+    tand
+    arcsind
+    arccosd
+    arctand2
+
+    Examples
+    --------
 
     >>> print("{:.1f} {:.4f}".format(arctand(1.0), arctand(-1.0,RAD)))
     45.0 -0.7854
+    >>> arctand(array([-inf,-1,0,1,inf]))
+    array([-90., -45.,   0.,  45.,  90.])
     """
     return arctan(arg)/angle_spec
 
@@ -524,26 +736,83 @@ def arctand(arg,angle_spec=DEG):
 def arctand2(sin,cos,angle_spec=DEG):
     """Return the angle whose sine and cosine values are given.
 
-    By default, the angle is returned in Degrees.
-    Specifying `angle_spec=RAD` will return the angle in radians.
-    This returns an angle in the range ]-180,180].
+    Parameters
+    ----------
+    sin: float number or array with same shape as ``cos``.
+        Sine value(s) for which to return the corresponding angle.
+    cos: float number or array with same shape as ``sin``
+        Cosine value(s) for which to return the corresponding angle.
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float, nonzero.
+        Divisor applied to the resulting angles before returning.
+        The default divisor DEG makes the angles be returned in degrees.
+        Use RAD to get angles in radians.
 
+    Returns
+    -------
+    :float number or array with same shape as ``sin`` and ``cos``.
+        The angle(s) for which the input value(s) are the sine and
+        cosine.
+        The default ``angle_spec=DEG`` returns values in the range
+        [-180, 180].
+
+    Note
+    ----
+    The input values ``sin`` and ``cos`` are not restricted to the [-1.,1.]
+    range. The returned angle is that for which the tangens is given by
+    ``sin/cos``, but with a sine and cosine that have the same sign as the
+    ``sin`` and ``cos`` values.
+
+    See also
+    --------
+    sind
+    cosd
+    tand
+    arcsind
+    arccosd
+    arctand
+
+    Examples
+    --------
     >>> print("{:.1f} {:.4f}".format(arctand2(0.0,-1.0), arctand2(-sqrt(0.5),-sqrt(0.5),RAD)))
     180.0 -2.3562
+    >>> arctand2(array([0., 1., 0., -1.]), array([1., 0., -1., 0.]))
+    array([   0.,   90.,  180.,  -90.])
+    >>> arctand2(2.,2.)
+    45.0
     """
     return arctan2(sin, cos)/angle_spec
 
 
 def niceLogSize(f):
-    """Return the smallest integer e such that 10**e > abs(f).
+    """Return an integer estimate of the magnitude of a float number.
 
-    The returned number, if positive, is also the number of nonzero
-    digits before the decimal point.
-    If negative,it is the number of leading zeros after the decimal point.
+    Parameters
+    ----------
+    f: float
+        Value for which the integer magnitude has to be computed. The
+        sign of the value is disregarded.
 
-    >>> print([ niceLogSize(a) for a in [1.3, 35679.23, 0.4, 0.00045676] ])
-    [1, 5, 0, -3]
+    Returns
+    -------
+    :int
+        An integer magnitude estimator for the input.
 
+    Note
+    ----
+    The returned value is the smallest integer ``e`` such that
+    ``10**e > abs(f)``.
+    If positive, it is equal to the number of digits
+    before the decimal point; if negative, it is equal to the number of
+    leading zeros after the decimal point.
+
+    See also
+    --------
+    nicenumber
+
+    Examples
+    --------
+    >>> print([ niceLogSize(a) for a in [1.3, 35679.23, 0.4, 0.0004567, -1.3] ])
+    [1, 5, 0, -3, 1]
     """
     return int(np.ceil(np.log10(abs(f))))
 
@@ -551,16 +820,27 @@ def niceLogSize(f):
 def niceNumber(f,round=np.ceil):
     """Return a nice number close to abs(f).
 
-    Parameters:
+    A nice number is a number which only has only one significant digit
+    (in the decimal system).
 
-    - `f`: a float number, whose sign is disregarded.
-    - `round`: callable, taking and returning a float number. This function
-      if used in 'rounding' the input number to a close nice number. Useful
-      functions ar ceil(default), floor and round from either the numpy or
-      math modules.
+    Parameters
+    ----------
+    f: float
+        A float number to approximate with a nice number. The sign of ``f``
+        is disregarded.
+    round: callable
+        A function that rounds a float to the nearest integer. Useful
+        functions are ``ceil``, ``floor`` and ``round`` from either
+        NumPy or Python's math module. Default is ``numpy.ceil``.
 
-    Example:
+    Returns
+    -------
+    :float
+        A float value close to the input value, but having only
+        a single decimal digit.
 
+    Examples
+    --------
     >>> numbers = [ 0.0837, 0.867, 8.5, 83.7, 93.7]
     >>> [ str(niceNumber(f)) for f in numbers ]
     ['0.09', '0.9', '9.0', '90.0', '100.0']
@@ -576,6 +856,42 @@ def niceNumber(f,round=np.ceil):
     n = int(n)
     return m*10.**n
 
+
+def isqrt(n):
+    """Compute the square root of an integer number.
+
+    Parameters
+    ----------
+    n: int
+        An integer number that is a perfect square.
+
+    Returns
+    -------
+    :int
+        The square root from the input number
+
+    Raises
+    ------
+    ValueError:
+        If the input integer is not a perfect square.
+
+    Examples
+    --------
+    >>> isqrt(36)
+    6
+    """
+    import math
+    i = int(math.sqrt(n) + 0.5)
+    if i*i != n:
+        raise ValueError('Input is not a perfect square: %s' % n)
+    return i
+
+
+###########################################################################
+##
+##   Vector operations
+##
+#########################
 
 def dotpr (A,B,axis=-1):
     """Return the dot product of vectors of A and B in the direction of axis.
@@ -855,8 +1171,8 @@ def rotmat(x):
     obtained by the reverse transformation, i.e. multiplying the
     point with the transpose of the rotation matrix.
 
-    Example
-    -------
+    Examples
+    --------
     >>> s,c = sind(30),cosd(30)
     >>> R = rotmat([[0,0,0],[c,s,0],[0,1,0]])
     >>> print(R)
@@ -2809,34 +3125,6 @@ def nodalAvg(val, elems, nnod=-1):
 #     return val
 
 
-def pprint(a,label=''):
-    """Pretty print an array with a label in front.
-
-    When printing a numpy array with a lable in font, the first row of
-    the array is not aligned with the remainder. This function will solve
-    that issue and prints the full array nicely aligned.
-
-    - `a`: a numpy array
-    - `label`: a sting to be printed in front of the array
-
-    Example:
-
-      >>> a = arange(12).reshape(-1,3)
-      >>> pprint(a,'Reshaped range = ')
-      Reshaped range = [[ 0  1  2]
-                        [ 3  4  5]
-                        [ 6  7  8]
-                        [ 9 10 11]]
-
-    """
- #   import pprint
-    s = str(a).split('\n')
-    print(label+s[0])
-    dummy = ' '*len(label)
-    for l in s[1:]:
-        print(dummy+l)
-
-
 def fmtData1d(data,npl=8,sep=', ',linesep='\n',fmt=str):
     """Format data in lines with maximum npl items.
 
@@ -2876,23 +3164,5 @@ def fmtData1d(data,npl=8,sep=', ',linesep='\n',fmt=str):
         sep.join(map(fmt, data[i:i+npl])) for i in range(0, len(data), npl)
         ])
 
-
-
-def isqrt(n):
-    """Compute the square root of an integer number.
-
-    If the input integer is a perfect square, the (integer) square
-    root is returned. Else, an error is raised.
-
-    Example:
-
-      >>> isqrt(36)
-      6
-    """
-    import math
-    i = int(math.sqrt(n) + 0.5)
-    if i*i != n:
-        raise ValueError('Input is not a perfect square: %s' % n)
-    return i
 
 # End
