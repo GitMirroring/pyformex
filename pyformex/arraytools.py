@@ -896,12 +896,29 @@ def isqrt(n):
 def dotpr (A,B,axis=-1):
     """Return the dot product of vectors of A and B in the direction of axis.
 
-    A and B are broadcast compatible arrays.
-    The elements of the A and B are multiplied and then summed in the direction
-    of the specified axis. Default is the last axis.
-    Thus, if A and B are sets of vectors in their last array direction, the
-    result is the dot product of vectors of A with vectors of B.
+    Parameters
+    ----------
+    A, B: float array-like
+        Broadcast compatible arrays containing vectors in the direction of
+        axis.
+    axis: int
+        Axis of A and B in which direction the vectors are layed out.
+        Default is the last axis. A and B should have the same length
+        along this axis.
 
+    Returns
+    -------
+    : float array-like, shape as A and B with axis direction removed.
+        The elements contain the dot product of the vectors of A and B at
+        that position.
+
+    Note
+    ----
+    This multiplies the elements of the A and B and then sums them
+    in the direction of the specified axis.
+
+    Examples
+    --------
     >>> A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
     >>> B = array( [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]] )
     >>> print(dotpr(A,B))
@@ -918,9 +935,26 @@ def dotpr (A,B,axis=-1):
 def length(A,axis=-1):
     """Returns the length of the vectors of A in the direction of axis.
 
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
+    Parameters
+    ----------
+    A: float array-like
+        Array containing vectors in the direction of axis.
+    axis: int
+        Axis of A in which direction the vectors are layed out.
+        Default is the last axis. A and B shoud have the same length
+        along this axis.
 
+    Returns
+    -------
+    : float array-like, shape of A with axis direction removed.
+        The elements contain the length of the vector in A at that position.
+
+    Note
+    ----
+    This is equivalent with ``sqrt(dotpr(A,A))``.
+
+    Examples
+    --------
     >>> A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
     >>> print(length(A))
     [ 1.41 1.41 5.  ]
@@ -937,10 +971,10 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
 
     Parameters
     ----------
-    A: array like
+    A: float array-like
         Array containing vectors in the direction of axis.
     axis: int
-        Axis specifying the direction of vectors in A.
+        Axis of A in which direction the vectors are layed out.
     on_zeros: 'n', 'e' or 'i'
         Specifies how to treat occurrences of zero length vectors (having
         all components equal to zero).
@@ -949,6 +983,17 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
         - 'i': ignore zero vectors and return them as such.
     ignore_zeros: bool
          (Deprecated) Equivalent to specifying ``on_zeros='i'``.
+
+    Returns
+    -------
+    : float array-like
+        Array with same shape as A but where each vector along axis
+        has been rescaled so that is length is 1.
+
+    Raises
+    ------
+    ValueError: Projection on zero vector
+        If any of the  vectors of B is a zero vector.
 
     Examples
     --------
@@ -970,51 +1015,82 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
     if ignore_zeros:
         on_zeros = 'i'
     A = asarray(A)
-    shape = list(A.shape)
-    shape[axis] = 1
-    Al = length(A, axis).reshape(shape)
+    Al = length(A,axis)
+    Al = np.expand_dims(Al,axis)
     if on_zeros != 'n' :
         if (Al == 0.).any():
             if on_zeros=='i':
                 Al[Al==0.] = 1.
             else:
                 raise ValueError("Can not normalize zero-length vector.")
-    return A/Al
+    with np.errstate(divide='ignore',invalid='ignore'):
+        res = A/Al
+    return res
 
 
 def projection(A,B,axis=-1):
-    """Return the (signed) length of the projection of vector of A on B.
+    """Return the (signed) length of the projection of vectors of A on B.
 
-    A and B are broadcast compatible arrays with collections of vectors.
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
+    Parameters
+    ----------
+    A, B: float array-like
+        Broadcast compatible arrays containing vectors in the direction of
+        axis.
+    axis: int
+        Axis of A and B in which direction the vectors are layed out.
+        Default is the last axis. A and B should have the same length
+        along this axis.
 
-    Returns an array with the length of the projection of the vectors of
-    A on the corresponding vector of B.
+    Returns
+    -------
+    : float array-like, shape as A and B with axis direction removed.
+        The elements contain the length of the projections of vectors of A
+        on the directions of the corresponding vectors of B.
 
+    Raises
+    ------
+    ValueError: Can not normalize zero-length vector
+        If any of the  vectors of B is a zero vector.
+
+    Note
+    ----
+    This returns ``dotpr(A,normalize(B))``.
+
+    Examples
+    --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
     >>> projection(A,[1.,0.])
     array([ 2., 1., 0.])
     >>> projection(A,[1.,1.])
     array([ 1.41, 1.41, 0.71])
+    >>> projection(A,[[1.],[1.],[0.]],axis=0)
+    array([ 2.12,  0.71])
 
     """
-    d = dotpr(A, B, axis)
-    Bl = length(B, axis)
-    if (Bl == 0.).any():
-        raise ValueError("Projection on zero vector.")
-    return d/Bl
+    return dotpr(A,normalize(B,axis=axis,on_zeros='e'),axis=axis)
 
 
 def parallel(A,B,axis=-1):
     """Return the component of vector of A that is parallel to B.
 
-    A and B are broadcast compatible arrays with collections of vectors.
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
-    Returns an array with the projection of vectors of A on the direction
-    of vectors B.
+    Parameters
+    ----------
+    A, B: float array-like
+        Broadcast compatible arrays containing vectors in the direction of
+        axis.
+    axis: int
+        Axis of A and B in which direction the vectors are layed out.
+        Default is the last axis. A and B should have the same length
+        along this axis.
 
+    Returns
+    -------
+    : float array-like, same shape as A and B.
+        The vectors in the axis direction are the vectors of A projected
+        on the direction of the corresponding vectors of B.
+
+    Examples
+    --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
     >>> parallel(A,[1.,0.])
     array([[ 2.,  0.],
@@ -1024,27 +1100,50 @@ def parallel(A,B,axis=-1):
     array([[ 2.,  0.],
            [ 1.,  1.],
            [ 0.,  1.]])
+    >>> parallel(A,[[1.],[1.],[0.]],axis=0)
+    array([[ 1.5,  0.5],
+           [ 1.5,  0.5],
+           [ 0. ,  0. ]])
 
     """
-    p = projection(A, B, axis=-1)
-    return np.expand_dims(p,axis) * normalize(B)
+    Bn = normalize(B,axis=axis,on_zeros='e')
+    p = dotpr(A, Bn, axis=axis)
+    return np.expand_dims(p,axis) * Bn
 
 
 def orthog(A,B,axis=-1):
     """Return the component of vector of A that is orthogonal to B.
 
-    A and B are broadcast compatible arrays with collections of vectors.
-    The components of the vectors are stored along the specified array axis
-    (default axis is the last).
+    Parameters
+    ----------
+    A, B: float array-like
+        Broadcast compatible arrays containing vectors in the direction of
+        axis.
+    axis: int
+        Axis of A and B in which direction the vectors are layed out.
+        Default is the last axis. A and B should have the same length
+        along this axis.
 
+    Returns
+    -------
+    : float array-like, same shape as A and B.
+        The vectors in the axis direction are the components of the vectors
+        of A orthogonal to the direction of the corresponding vectors of B.
+
+    Examples
+    --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
     >>> orthog(A,[1.,0.])
     array([[ 0.,  0.],
            [ 0.,  1.],
            [ 0.,  1.]])
+    >>> orthog(A,[[1.],[1.],[0.]],axis=0)
+    array([[ 0.5, -0.5],
+           [-0.5,  0.5],
+           [ 0. ,  1. ]])
 
     """
-    return A - parallel(A,B)
+    return A - parallel(A,B,axis=axis)
 
 
 # TODO: this should be merged with the norm2, norm, min, max functions
