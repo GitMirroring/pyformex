@@ -152,8 +152,9 @@ def test_length():
 
 def test_normalize():
     A = [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]]
-    with pytest.warns(RuntimeWarning):
-        eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
+#    with pytest.warns(RuntimeWarning):
+#        eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
+    assert eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
     assert eq(normalize(A,ignore_zeros=True), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     assert eq(normalize(A,on_zeros='i'), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     with pytest.raises(ValueError):

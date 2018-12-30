@@ -49,6 +49,8 @@ from numpy import *   # TODO: REMOVE
 
 from itertools import combinations, permutations
 import numpy as np
+
+# TODO: move this to script globals
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from pyformex import zip, round
 
@@ -85,7 +87,7 @@ def isInt(obj):
     --------
     >>> isInt(1)
     True
-    >>> isInt(arange(3)[1])
+    >>> isInt(np.arange(3)[1])
     True
     """
     return isinstance(obj, (int, np.integer))
@@ -104,7 +106,7 @@ def isFloat(obj):
     --------
     >>> isFloat(1.)
     True
-    >>> isFloat(array([1,2],dtype=np.float32)[1])
+    >>> isFloat(np.array([1,2],dtype=np.float32)[1])
     True
     """
     return isinstance(obj, (float, np.floating))
@@ -285,11 +287,11 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
 
     """
     try:
-        a = asarray(a)
+        a = np.asarray(a)
         if shape is not None:
-            shape = asarray(shape)
+            shape = np.asarray(shape)
             w = where(shape >= 0)[0]
-            if (asarray(a.shape)[w] != shape[w]).any():
+            if (np.asarray(a.shape)[w] != shape[w]).any():
                 raise ValueError
         if kind is not None:
             if allow is None and a.dtype.kind != kind:
@@ -365,8 +367,8 @@ def checkUniqueNumbers(nrs,nmin=0,nmax=None):
     >>> checkUniqueNumbers([0,5,1,7,-2],nmin=None)
     array([-2, 0, 1, 5, 7])
     """
-    nrs = asarray(nrs)
-    uniq = unique(nrs)
+    nrs = np.asarray(nrs)
+    uniq = np.unique(nrs)
     if uniq.size != nrs.size or \
            (nmin is not None and uniq.min() < nmin) or \
            (nmax is not None and uniq.max() > nmax):
@@ -541,7 +543,7 @@ def sind(arg,angle_spec=DEG):
     >>> sind(array([0.,30.,45.,60.,90.]))
     array([ 0.  ,  0.5 ,  0.71,  0.87,  1.  ])
     """
-    return sin(arg*angle_spec)
+    return np.sin(arg*angle_spec)
 
 
 def cosd(arg,angle_spec=DEG):
@@ -577,7 +579,7 @@ def cosd(arg,angle_spec=DEG):
     >>> print(cosd(60), cosd(pi/3,RAD))
     0.5 0.5
     """
-    return cos(arg*angle_spec)
+    return np.cos(arg*angle_spec)
 
 
 def tand(arg,angle_spec=DEG):
@@ -613,7 +615,7 @@ def tand(arg,angle_spec=DEG):
     >>> print(tand(45), tand(pi/4,RAD))
     1.0 1.0
     """
-    return tan(arg*angle_spec)
+    return np.tan(arg*angle_spec)
 
 
 def arcsind(arg,angle_spec=DEG):
@@ -653,7 +655,7 @@ def arcsind(arg,angle_spec=DEG):
     >>> arcsind(1)
     90.0
     """
-    return arcsin(arg)/angle_spec
+    return np.arcsin(arg)/angle_spec
 
 
 def arccosd(arg,angle_spec=DEG):
@@ -691,7 +693,7 @@ def arccosd(arg,angle_spec=DEG):
     >>> arccosd(array([-1,0,1]))
     array([ 180.,   90.,    0.])
     """
-    return arccos(arg)/angle_spec
+    return np.arccos(arg)/angle_spec
 
 
 def arctand(arg,angle_spec=DEG):
@@ -730,7 +732,7 @@ def arctand(arg,angle_spec=DEG):
     >>> arctand(array([-inf,-1,0,1,inf]))
     array([-90., -45.,   0.,  45.,  90.])
     """
-    return arctan(arg)/angle_spec
+    return np.arctan(arg)/angle_spec
 
 
 def arctand2(sin,cos,angle_spec=DEG):
@@ -780,7 +782,7 @@ def arctand2(sin,cos,angle_spec=DEG):
     >>> arctand2(2.,2.)
     45.0
     """
-    return arctan2(sin, cos)/angle_spec
+    return np.arctan2(sin, cos)/angle_spec
 
 
 def niceLogSize(f):
@@ -927,8 +929,8 @@ def dotpr (A,B,axis=-1):
     [ 7. 10.]
 
     """
-    A = asarray(A)
-    B = asarray(B)
+    A = np.asarray(A)
+    B = np.asarray(B)
     return (A*B).sum(axis)
 
 
@@ -962,7 +964,7 @@ def length(A,axis=-1):
     [ 1.41 5.2 ]
 
     """
-    A = asarray(A)
+    A = np.asarray(A)
     return sqrt((A*A).sum(axis))
 
 
@@ -1014,7 +1016,7 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
     """
     if ignore_zeros:
         on_zeros = 'i'
-    A = asarray(A)
+    A = np.asarray(A)
     Al = length(A,axis)
     Al = np.expand_dims(Al,axis)
     if on_zeros != 'n' :
@@ -1152,7 +1154,34 @@ from numpy.linalg import norm
 
 
 def inside(p, mi, ma):
-    """Return true if point p is inside bbox defined by points mi and ma"""
+    """Return true if point p is inside bbox defined by points mi and ma
+
+    Parameters
+    ----------
+    p: float array-like with shape (ndim,)
+        Point to test against the boundaries.
+    mi: float array-like with shape (ndim,)
+        Minimum values for the components of p
+    ma: float array-like with shape (ndim,)
+        Maximum values for the components of p
+
+    Returns
+    -------
+    :bool
+        True is all components are inside the specified limits, limits
+        included. This means that the n-dimensional point p lies within
+        the n-dimensional rectangular bounding box defined by the two
+        n-dimensional points (mi,ma).
+
+    Examples
+    --------
+    >>> inside([0.5,0.5],[0.,0.],[1.,1.])
+    True
+    >>> inside([0.,1.],[0.,0.],[1.,1.])
+    True
+    >>> inside([0.,1.1],[0.,0.],[1.,1.])
+    False
+    """
     p = np.asarray(p)
     return (p >= mi).all() and (p <= ma).all()
 
@@ -1169,9 +1198,19 @@ def anyVector(v):
 def unitVector(v):
     """Return a unit vector in the direction of v.
 
-    - `v` is either an integer specifying one of the global axes (0,1,2),
-      or a 3-element array or compatible.
+    Parameters
+    ----------
+    v: a single integer or a (3,) shaped float array-like.
+        If an int, it specifies one of the global axes (0,1,2).
+        Else, it is a vector in 3D space.
 
+    Returns
+    -------
+    : (3,) shaped float array
+        A unit vector along the specified direction
+
+    Examples
+    --------
     >>> unitVector(1)
     array([ 0.,  1.,  0.], dtype=float32)
     >>> unitVector([0.,3.,4.])
@@ -1464,7 +1503,7 @@ def growAxis(a,add,axis=-1,fill=0):
              [4, 5, 6, 0, 0]])
 
     """
-    a = asarray(a)
+    a = np.asarray(a)
     if axis >= len(a.shape):
         raise ValueError("No such axis number!")
     if add <= 0:
@@ -1507,14 +1546,14 @@ def reorderAxis(a,order,axis=-1):
              [6, 4, 5]])
 
     """
-    a = asarray(a)
+    a = np.asarray(a)
     n = a.shape[axis]
     if order == 'reverse':
         order = arange(n-1, -1, -1)
     elif order == 'random':
         order = random.permutation(n)
     else:
-        order = asarray(order)
+        order = np.asarray(order)
     return a.take(order, axis)
 
 
@@ -1565,8 +1604,8 @@ def interleave(a,b):
        [40 50 60 70]]
 
     """
-    a = asarray(a)
-    b = asarray(b)
+    a = np.asarray(a)
+    b = np.asarray(b)
     if a.shape[0]-b.shape[0] not in (0,1) or a.shape[1:] != b.shape[1:]:
         raise ValueError("Array sizes not compatible for interleave")
     c = empty((a.shape[0]+b.shape[0],)+a.shape[1:],dtype=a.dtype)
@@ -1741,7 +1780,7 @@ def stretch(a,range=(0,1),axis=None):
              [25, 25],
              [30, 30]])
     """
-    a = asarray(a)
+    a = np.asarray(a)
     atype = a.dtype
     rmin,rmax = range
     if not rmin < rmax:
@@ -1774,8 +1813,8 @@ def horner(a, u):
      [ 2.  3.  4. ]]
 
     """
-    a = asarray(a)
-    u = asarray(u).reshape(-1, 1)
+    a = np.asarray(a)
+    u = np.asarray(u).reshape(-1, 1)
     c = a[-1]
     for i in range(-2, -1-len(a), -1):
         c = c * u + a[i]
@@ -1902,7 +1941,7 @@ def readArray(file,dtype,shape,sep=' '):
     binary mode. In that case (only) an extra '\\n' after the data
     will be stripped off.
     """
-    shape = asarray(shape)
+    shape = np.asarray(shape)
     size = shape.prod()
     data = fromfile(file=file, dtype=dtype, count=size, sep=sep).reshape(shape)
     if sep == '':
@@ -2207,7 +2246,7 @@ def complement(index,n=-1):
       >>> print(complement([False,True,True,True],6))
       [ True False False False  True  True]
     """
-    index = asarray(index)
+    index = np.asarray(index)
     if index.dtype == bool:
         m = index.shape[0]
         if n > m:
@@ -2256,7 +2295,7 @@ def inverseUniqueIndex(index):
       array([0, 1, 2, 3])
 
     """
-    ind = asarray(index)
+    ind = np.asarray(index)
     inv = -ones(ind.max()+1, dtype=ind.dtype)
     inv[ind] = arange(ind.size, dtype=inv.dtype)
     return inv
@@ -2285,11 +2324,11 @@ def sortSubsets(a,w=None):
       >>> sortSubsets([0,1,2,3,1,2,3,2,3,3],w=[9,8,7,6,5,4,3,2,1,0])
       array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
     """
-    a = asarray(a).ravel()
+    a = np.asarray(a).ravel()
     if w is None:
         h = histogram(a, list(unique(a))+[a.max()+1])[0]
     else:
-        w = asarray(w).ravel()
+        w = np.asarray(w).ravel()
         h = [w[a==j].sum() for j in unique(a)]
     srt = argsort(h)[::-1]
     inv = inverseUniqueIndex(srt)
@@ -2472,7 +2511,7 @@ def inverseIndexOld(index,maxcon=4):
        [0 3]]
 
     """
-    ind = asarray(index)
+    ind = np.asarray(index)
     if len(ind.shape) != 2 or ind.dtype.kind != 'i':
         raise ValueError("index should be an integer array with dimension 2")
     nr, nc = ind.shape
@@ -2704,9 +2743,9 @@ def vectorTripleProduct(vec1, vec2, vec3):
     ...                     [[1.,1.,1.],[2.,2.,2.]])
     array([ 1., 8.])
     """
-    vec1 = asarray(vec1)
-    vec2 = asarray(vec2)
-    vec3 = asarray(vec3)
+    vec1 = np.asarray(vec1)
+    vec2 = np.asarray(vec2)
+    vec3 = np.asarray(vec3)
     a11 = vec1[...,0]
     a12 = vec1[...,1]
     a13 = vec1[...,2]
@@ -2726,8 +2765,8 @@ def vectorPairCosAngle(v1, v2):
     The result is an (n) shaped array with the cosinus of the angle between
     each pair of vectors (vec1,vec2).
     """
-    v1 = asarray(v1)
-    v2 = asarray(v2)
+    v1 = np.asarray(v1)
+    v2 = np.asarray(v2)
     cos = dotpr(v1, v2) / sqrt(dotpr(v1, v1)*dotpr(v2, v2))
     # clip to [-1.,1.] in case of rounding errors
     return cos.clip(min=-1., max=1.)
@@ -2755,7 +2794,7 @@ def det2(a):
 
     This method is faster than the generic numpy.linalg.det.
     """
-    a = asarray(a)
+    a = np.asarray(a)
     a11 = a[...,0,0]
     a12 = a[...,0,1]
     a21 = a[...,1,0]
@@ -2781,7 +2820,7 @@ def det3(a):
     ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
     array([ 1., 8.])
     """
-    a = asarray(a)
+    a = np.asarray(a)
     return vectorTripleProduct(a[...,0,:],a[...,1,:],a[...,2,:])
 
 
@@ -2803,7 +2842,7 @@ def det4(a):
     ...       [[2.,0.,0.,0.],[2.,2.,0.,0.],[2.,2.,2.,0.],[2.,2.,2.,2.]]])
     array([ 1., 16.])
     """
-    a = asarray(a)
+    a = np.asarray(a)
     a00 = a[...,0,0]
     a01 = a[...,0,1]
     a02 = a[...,0,2]
@@ -2930,9 +2969,9 @@ def histogram2(a,bins,range=None):
       [2 5]
       [3]
     """
-    a = asarray(a)
+    a = np.asarray(a)
     if iterable(bins):
-        bins = asarray(bins)
+        bins = np.asarray(bins)
         if (np.diff(bins) < 0).any():
             raise ValueError("`bins` must increase monotonically.")
     else:
@@ -2963,7 +3002,7 @@ def histogram2(a,bins,range=None):
 
     d = digitize(a, bins)
     ind = [ where(d==i)[0] for i in arange(1, len(bins)) ]
-    hist = asarray([ i.size for i in ind ])
+    hist = np.asarray([ i.size for i in ind ])
     return hist, ind, bins
 
 
@@ -3101,7 +3140,7 @@ def unitDivisor(div,start=0):
     >>> unitDivisor(4,1)
     array([ 0.25, 0.5 , 0.75, 1.  ])
     """
-    div = asarray(div).ravel()
+    div = np.asarray(div).ravel()
     if div.size == 1 and div.dtype.kind=='i':
         n = div[0]
         div = arange(start, n+1) / float(n)
