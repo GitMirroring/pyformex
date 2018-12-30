@@ -64,6 +64,7 @@ known_modules = {
     'pyqt4': ('PyQt4.QtCore', 'PyQt4', 'QtCore', 'QT_VERSION_STR'),
     'pyqt4gl': ('PyQt4.QtOpenGL', 'PyQt4', 'QtCore', 'QT_VERSION_STR'),
     'pyside': ('PySide',),
+    'pyside2': ('PySide2',),
     'scipy': (),
     'vtk': ('pyformex.vtk_light', 'pyformex', 'vtk_light', 'VTK_VERSION'),
      }

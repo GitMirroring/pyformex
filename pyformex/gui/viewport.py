@@ -1,4 +1,4 @@
-## $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -30,22 +30,26 @@ implements a dynamic array of multiple canvases.
 """
 from __future__ import absolute_import, division, print_function
 
+import math
+import numpy as np
+from OpenGL import GL
+#
+# TODO: this should be removed !
+from numpy import *
+
+
 import pyformex as pf
 from pyformex import zip, round, utils
 
 from pyformex.opengl import canvas
 from pyformex.gui import (
-    QtCore, QtGui, QtOpenGL,
+    QtCore, QtGui, QtOpenGL, QtWidgets,
     image, toolbar,
     )
 
 from pyformex.collection import Collection
 from pyformex.coords import Coords
 from pyformex.arraytools import isInt,unitVector
-
-import math
-from numpy import *
-from OpenGL import GL
 from pyformex.gui.signals import *
 
 
@@ -369,7 +373,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.DONE   = self.signals.DONE
         #
         self.setMinimumSize(32, 32)
-        self.setSizePolicy(QtGui.QSizePolicy.MinimumExpanding, QtGui.QSizePolicy.MinimumExpanding)
+        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
         self.setFocusPolicy(QtCore.Qt.StrongFocus)
         canvas.Canvas.__init__(self,**kargs)
         self.setCursorShape('default')
@@ -1430,7 +1434,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 ################# Multiple Viewports ###############
 
-class NewMultiCanvas(QtGui.QGridLayout):
+class NewMultiCanvas(QtWidgets.QGridLayout):
     """An OpenGL canvas with multiple viewports and QT interaction.
 
     The MultiCanvas implements a central QT widget containing one or more
@@ -1438,7 +1442,7 @@ class NewMultiCanvas(QtGui.QGridLayout):
     """
     def __init__(self,parent=None):
         """Initialize the multicanvas."""
-        QtGui.QGridLayout.__init__(self)
+        QtWidgets.QGridLayout.__init__(self)
         self.all = []
         self.current = None
         self.rowwise = True
@@ -1648,24 +1652,24 @@ Viewport %s;  Current:%s;  Settings:
 
 
 
-class FramedGridLayout(QtGui.QGridLayout):
-    """A QtGui.QGridLayout where each added widget is framed."""
+class FramedGridLayout(QtWidgets.QGridLayout):
+    """A QtWidgets.QGridLayout where each added widget is framed."""
 
     def __init__(self,parent=None):
         """Initialize the multicanvas."""
-        QtGui.QGridLayout.__init__(self)
+        QtWidgets.QGridLayout.__init__(self)
         self.setContentsMargins(0, 0, 0, 0)
 #       self.frames = []
 
 
     def addWidget(*args):
-#        f = QtGui.QFrame(w)
+#        f = QtWidgets.QFrame(w)
 #        self.frames.append(f)
-        QtGui.QGridLayout.addWidget(*args)
+        QtWidgets.QGridLayout.addWidget(*args)
 
 
     def removeWidget(self, w):
-        QtGui.QGridLayout.removeWidget(self, w)
+        QtWidgets.QGridLayout.removeWidget(self, w)
 
 
 class MultiCanvas(FramedGridLayout):

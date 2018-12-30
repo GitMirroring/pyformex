@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# $Id$
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,7 +30,7 @@ from __future__ import absolute_import, division, print_function
 
 caption = "pyFormex Image Viewer"
 
-from pyformex.gui import QtCore, QtGui
+from pyformex.gui import QtCore, QtGui, QtWidgets
 
 
 def tr(s):
@@ -219,7 +218,7 @@ shows how to use QPainter to print an image.</p>
             self.aboutQtAct = QtGui.QAction(tr("About &Qt"), self)
             self.aboutQtAct.triggered.connect(self.parent.aboutQt)
 
-        elif isinstance(self.parent, QtGui.QDialog):
+        elif isinstance(self.parent, QtWidgets.QDialog):
 
             self.acceptAct = QtGui.QAction(tr("&Accept"), self)
             self.acceptAct.setShortcut(tr("Ctrl+A"))
@@ -254,7 +253,7 @@ shows how to use QPainter to print an image.</p>
         if isinstance(self.parent, QtGui.QApplication):
             self.fileMenu.addAction(self.exitAct)
             self.helpMenu.addAction(self.aboutQtAct)
-        elif isinstance(self.parent, QtGui.QDialog):
+        elif isinstance(self.parent, QtWidgets.QDialog):
             self.fileMenu.addAction(self.acceptAct)
             self.fileMenu.addAction(self.rejectAct)
 

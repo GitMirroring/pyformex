@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -28,21 +28,22 @@ the pyFormex GUI menu system.
 """
 from __future__ import absolute_import, division, print_function
 
+import os
+from gettext import gettext as _
+
 import pyformex as pf
-from pyformex import (
-    zip, utils, script,
-    )
-from pyformex.gui import (
-    QtGui, QtCore, Signal,
-    toolbar, image, draw,
-    )
+from pyformex import zip
+from pyformex import utils
+from pyformex import script
+
+from pyformex.gui import QtGui, QtCore, QtWidgets, Signal
+from pyformex.gui import toolbar, image, draw
 
 from pyformex.odict import OrderedDict
+
 # TODO: this should be removed!
 from pyformex.gui import *
 
-import os
-from gettext import gettext as _
 
 ############################# Menu ##############################
 
@@ -65,7 +66,7 @@ class BaseMenu(object):
     - addMenu(text,menu)
     - insertMenu(before,text,menu)
 
-    QtGui.Menu and QtGui.MenuBar provide these methods.
+    QtWidgets.Menu and QtWidgets.MenuBar provide these methods.
     """
 
     def __init__(self,title='AMenu',parent=None,before=None,items=None):
@@ -167,7 +168,7 @@ class BaseMenu(object):
         action = self.action(item)
         if action:
             self.removeAction(action)
-            if isinstance(action, QtGui.QMenu):
+            if isinstance(action, QtWidgets.QMenu):
                 action.close()
                 del action
 
@@ -308,7 +309,7 @@ class BaseMenu(object):
 
 ################################ Menu ##################################
 
-class Menu(BaseMenu, QtGui.QMenu):
+class Menu(BaseMenu, QtWidgets.QMenu):
     """A popup/pulldown menu."""
 
     def __init__(self,title='UserMenu',parent=None,before=None,tearoff=False,items=None):
@@ -329,7 +330,7 @@ class Menu(BaseMenu, QtGui.QMenu):
         If insert == False, the created menu will be an independent dialog
         and the user will have to process it explicitely.
         """
-        QtGui.QMenu.__init__(self, title, parent)
+        QtWidgets.QMenu.__init__(self, title, parent)
         BaseMenu.__init__(self, title, parent, before, items)
         if parent is None:
             self.setWindowFlags(QtCore.Qt.Dialog)
@@ -357,12 +358,12 @@ class Menu(BaseMenu, QtGui.QMenu):
 
 ################################ MenuBar ##################################
 
-class MenuBar(BaseMenu, QtGui.QMenuBar):
+class MenuBar(BaseMenu, QtWidgets.QMenuBar):
     """A menu bar allowing easy menu creation."""
 
     def __init__(self,title='TopMenuBar'):
         """Create the menubar."""
-        QtGui.QMenuBar.__init__(self)
+        QtWidgets.QMenuBar.__init__(self)
         BaseMenu.__init__(self, title)
 
 
@@ -376,7 +377,7 @@ class Communicate(QtCore.QObject):
     CLICKED = Signal(str)
 
 
-class DAction(QtGui.QAction):
+class DAction(QtWidgets.QAction):
     """A DAction is a QAction that emits a signal with a string parameter.
 
     When triggered, this action sends a signal (default 'CLICKED') with a
@@ -395,7 +396,7 @@ class DAction(QtGui.QAction):
 
         See the views.py module for an example.
         """
-        QtGui.QAction.__init__(self, name, None)
+        QtWidgets.QAction.__init__(self, name, None)
         if icon:
             self.setIcon(icon)
         if signal is None:
@@ -483,7 +484,7 @@ class ActionList(object):
     def toolbar(self, name):
         """Create a new toolbar corresponding to the menu."""
         # TODO: Fix this error!
-        tb = QtGui.QToolBar(name)
+        tb = QtWidgets.QToolBar(name)
         for n, a in self.actions:
             self.toolbar.addAction(a)
 

@@ -38,6 +38,9 @@ from pyformex.gui import QtGui
 QImage = QtGui.QImage
 QColor = QtGui.QColor
 
+if pf.options.pyside == 2:
+    QImage.numBytes = QImage.byteCount
+
 from pyformex import utils
 
 

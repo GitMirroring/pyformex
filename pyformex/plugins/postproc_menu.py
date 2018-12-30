@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -29,7 +29,7 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex import zip, round
 from pyformex import utils
-from pyformex.gui import menu, QtGui, QtCore
+from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 
 from pyformex.odict import OrderedDict
 from pyformex.formex import *
@@ -115,7 +115,7 @@ class DictModel(QtCore.QAbstractTableModel):
         return None
 
 
-class Table(QtGui.QDialog):
+class Table(QtWidgets.QDialog):
     """A dialog widget to show two-dimensional arrays of items."""
 
     def __init__(self,datamodel,caption="pyFormex - Table",parent=None,actions=[('OK',)],default='OK'):
@@ -128,7 +128,7 @@ class Table(QtGui.QDialog):
         if parent is None:
             parent = pf.GUI
 
-        QtGui.QDialog.__init__(self, parent)
+        QtWidgets.QDialog.__init__(self, parent)
         self.setWindowTitle(str(caption))
 
         form = QtGui.QVBoxLayout()

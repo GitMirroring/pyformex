@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -36,7 +36,7 @@ import pyformex as pf
 from pyformex import mydict, olist
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex.gui import QtCore, QtGui
+from pyformex.gui import QtCore, QtGui, QtWidgets
 from pyformex.opengl import colors
 from pyformex import zip
 from pyformex.odict import OrderedDict
@@ -53,8 +53,8 @@ def setInputTimeout(timeout):
 
 
 # result values for dialogs
-ACCEPTED = QtGui.QDialog.Accepted
-REJECTED = QtGui.QDialog.Rejected
+ACCEPTED = QtWidgets.QDialog.Accepted
+REJECTED = QtWidgets.QDialog.Rejected
 TIMEOUT = -1        # the return value if a widget timed out
 
 ## # slots
@@ -63,19 +63,19 @@ TIMEOUT = -1        # the return value if a widget timed out
 
 # QT List selection mode
 selection_mode = {
-    None: QtGui.QAbstractItemView.NoSelection,
-    'single': QtGui.QAbstractItemView.SingleSelection,
-    'multi': QtGui.QAbstractItemView.MultiSelection,
-    'contiguous': QtGui.QAbstractItemView.ContiguousSelection,
-    'extended': QtGui.QAbstractItemView.ExtendedSelection,
-    'checked': QtGui.QAbstractItemView.SingleSelection,
+    None: QtWidgets.QAbstractItemView.NoSelection,
+    'single': QtWidgets.QAbstractItemView.SingleSelection,
+    'multi': QtWidgets.QAbstractItemView.MultiSelection,
+    'contiguous': QtWidgets.QAbstractItemView.ContiguousSelection,
+    'extended': QtWidgets.QAbstractItemView.ExtendedSelection,
+    'checked': QtWidgets.QAbstractItemView.SingleSelection,
     }
 
 # icons
 def standardIcon(label):
     try:
         icon = ['noicon', 'info', 'warning', 'error', 'question'].index(label)
-        return QtGui.QMessageBox.standardIcon(icon)
+        return QtWidgets.QMessageBox.standardIcon(icon)
     except:
         return label
 
@@ -143,12 +143,12 @@ def addTimeOut(widget,timeout=None,timeoutfunc=None):
 
 
 def setExpanding(w):
-    freePol = QtGui.QSizePolicy(QtGui.QSizePolicy.MinimumExpanding, QtGui.QSizePolicy.MinimumExpanding)
+    freePol = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
     w.setSizePolicy(freePol)
     w.adjustSize()
 
 def hspacer():
-    spacer = QtGui.QSpacerItem(0, 0, QtGui.QSizePolicy.Expanding, QtGui.QSizePolicy.Minimum )
+    spacer = QtWidgets.QSpacerItem(0, 0, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum )
     return spacer
 
 
@@ -157,7 +157,7 @@ def hspacer():
 #####################################################################
 
 
-class InputItem(QtGui.QWidget):
+class InputItem(QtWidgets.QWidget):
     """A single input item.
 
     This is the base class for widgets holding a single input item.
@@ -179,7 +179,7 @@ class InputItem(QtGui.QWidget):
     often done in subclasses.
 
     The constructor has one required argument: `name`. Other
-    (optional) positional parameters are passed to the QtGui.QWidget
+    (optional) positional parameters are passed to the QtWidgets.QWidget
     constructor. The remaining keyword parameters are options that
     somehow change the default behavior of the InputItem class.
 
@@ -254,9 +254,9 @@ class InputItem(QtGui.QWidget):
 
     def __init__(self,name,*args,**kargs):
         """Create a widget with a horizontal box layout"""
-        QtGui.QWidget.__init__(self,*args)
+        QtWidgets.QWidget.__init__(self,*args)
         #addStyle(self,bgcolor='red')
-        layout = QtGui.QHBoxLayout()
+        layout = QtWidgets.QHBoxLayout()
         #if not pf.options.pyside:
             # PySide does not have this setMargin
         #layout.setMargin(0)
@@ -273,7 +273,7 @@ class InputItem(QtGui.QWidget):
         else:
             text = self.key
         if text:
-            self.label = QtGui.QLabel()
+            self.label = QtWidgets.QLabel()
             #text = standardIcon(text)
             if isinstance(text, QtGui.QPixmap):
                 self.label.setPixmap(text)
@@ -356,7 +356,7 @@ class InputInfo(InputItem):
     """
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
-        self.input = QtGui.QLineEdit(str(value))
+        self.input = QtWidgets.QLineEdit(str(value))
         self.input.setReadOnly(True)
         InputItem.__init__(self,name,*args,**kargs)
         self._value_ = value
@@ -379,7 +379,7 @@ class InputLabel(InputItem):
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
         self._plain = kargs.get('plain', False)
-        self.input =  QtGui.QLabel()
+        self.input =  QtWidgets.QLabel()
         #maxw,maxh = self.maxSize()
         #self.input.setMaximumSize(0.6*maxw,0.6*maxh)
         #self.input.setMinimumSize(0.2*maxw,0.2*maxh)
@@ -427,7 +427,7 @@ class InputString(InputItem):
     """
     def __init__(self,name,value,max=None,*args,**kargs):
         """Initialize the input item."""
-        self.input = QtGui.QLineEdit(str(value))
+        self.input = QtWidgets.QLineEdit(str(value))
         InputItem.__init__(self,name,*args,**kargs)
         if isinstance(max, int) and max > 0:
             self.input.setMaxLength(max)
@@ -463,7 +463,7 @@ class InputText(InputItem):
         """Initialize the input item."""
         self._is_string_ = isinstance(value, str)
         self._plain = kargs.get('plain', False)
-        self.input =  QtGui.QTextEdit()
+        self.input =  QtWidgets.QTextEdit()
 #        maxw,maxh = maxSize()
 #        self.input.setMaximumSize(0.6*maxw,0.6*maxh)
 #        self.input.setMinimumSize(0.2*maxw,0.2*maxh)
@@ -497,7 +497,7 @@ class InputText(InputItem):
             size = QtCore.QSize(width, height)
             #print "newsize = %s" % size
         else:
-            size = QtGui.QTextEdit.sizeHint(self.input)
+            size = QtWidgets.QTextEdit.sizeHint(self.input)
 
         return size
 
@@ -520,11 +520,11 @@ class InputText(InputItem):
         val = str(val)
         if self._plain:
             self.input.setPlainText(val)
-            ## self.input.setLineWrapMode(QtGui.QTextEdit.FixedColumnWidth)
+            ## self.input.setLineWrapMode(QtWidgets.QTextEdit.FixedColumnWidth)
             ## self.input.setLineWrapColumnOrWidth(200)
         else:
             updateText(self.input, val)
-            ## self.input.setLineWrapMode(QtGui.QTextEdit.FixedPixelWidth)
+            ## self.input.setLineWrapMode(QtWidgets.QTextEdit.FixedPixelWidth)
             ## self.input.setLineWrapColumnOrWidth(600)
         self.input.adjustSize()
 
@@ -554,7 +554,7 @@ class InputBool(InputItem):
         else:
             text = str(name)
         kargs['text'] = '' # Force no label
-        self.input = QtGui.QCheckBox(text)
+        self.input = QtWidgets.QCheckBox(text)
         InputItem.__init__(self,name,*args,**kargs)
         self.setValue(value)
         self.layout().insertWidget(1, self.input)
@@ -644,11 +644,11 @@ class InputList(InputItem):
         self.input.setSize()
         if maxh > -1:
             #self.input.updateGeometry()
-            self.scroll = QtGui.QScrollArea()
+            self.scroll = QtWidgets.QScrollArea()
             if maxh > 0:
-                self.scroll.setSizePolicy(QtGui.QSizePolicy.Maximum, QtGui.QSizePolicy.Expanding)
+                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum, QtWidgets.QSizePolicy.Expanding)
             else:
-                self.scroll.setSizePolicy(QtGui.QSizePolicy.Maximum, QtGui.QSizePolicy.Maximum)
+                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum, QtWidgets.QSizePolicy.Maximum)
             self.scroll.setBackgroundRole(QtGui.QPalette.Dark)
             self.scroll.setWidgetResizable(False)
             self.scroll.setWidget(self.input)
@@ -739,7 +739,7 @@ class InputCombo(InputItem):
             value = choices[0]
         if value not in choices:
             choices[0:0] = [ value ]
-        self.input = QtGui.QComboBox()
+        self.input = QtWidgets.QComboBox()
         InputItem.__init__(self,name,*args,**kargs)
         self._choices_ = []
         self.setChoices(choices)
@@ -802,19 +802,19 @@ class InputRadio(InputItem):
             value = choices[0]
         elif value not in choices:
             choices[0:0] = [ value ]
-        self.input = QtGui.QGroupBox()
+        self.input = QtWidgets.QGroupBox()
         InputItem.__init__(self,name,*args,**kargs)
         if direction == 'v':
-            self.hbox = QtGui.QVBoxLayout()
+            self.hbox = QtWidgets.QVBoxLayout()
             self.hbox.setContentsMargins(0, 10, 0, 10)
         else:
-            self.hbox = QtGui.QHBoxLayout()
+            self.hbox = QtWidgets.QHBoxLayout()
             self.hbox.setContentsMargins(10, 0, 10, 0)
         self.rb = []
         self.hbox.addStretch(1)
 
         for v in choices:
-            rb = QtGui.QRadioButton(v)
+            rb = QtWidgets.QRadioButton(v)
             self.hbox.addWidget(rb)
             self.rb.append(rb)
 
@@ -877,33 +877,33 @@ class InputPush(InputItem):
             value = choices[0]
         elif value not in choices:
             choices[0:0] = [ value ]
-        self.input = QtGui.QGroupBox()
+        self.input = QtWidgets.QGroupBox()
         self.input.setStyleSheet("QGroupBox { border: 0px;}")
         InputItem.__init__(self,name,*args,**kargs)
         self.input.setFlat(True)
         if direction == 'v' and count <= 0:
-            self.hbox = QtGui.QVBoxLayout()
+            self.hbox = QtWidgets.QVBoxLayout()
             self.hbox.setContentsMargins(0, 10, 0, 10)
         elif direction == 'h' and count <= 0:
-            self.hbox = QtGui.QHBoxLayout()
+            self.hbox = QtWidgets.QHBoxLayout()
             self.hbox.setContentsMargins(5, 0, 5, 0)
         else:
-            self.hbox = QtGui.QGridLayout()
+            self.hbox = QtWidgets.QGridLayout()
 
         self.hbox.setSpacing(0)
         self.func = func
 
-        self.bg = QtGui.QButtonGroup()
+        self.bg = QtWidgets.QButtonGroup()
         for i, v in enumerate(choices):
             if icon and iconsonly:
-                b = QtGui.QToolButton()
+                b = QtWidgets.QToolButton()
                 b.setContentsMargins(0, 0, 0, 0)
                 b.setStyleSheet("* { margin: 0px; padding: 0px; }")
                 b.setText(v)
                 b.setIcon(pyformexIcon(icon[i]))
                 b.setUsesTextLabel(False)
             else:
-                b = QtGui.QPushButton(v)
+                b = QtWidgets.QPushButton(v)
                 if icon:
                     b.setIcon(pyformexIcon(icon[i]))
 
@@ -956,7 +956,7 @@ class InputInteger(InputItem):
 
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
-        self.input = QtGui.QLineEdit(str(value))
+        self.input = QtWidgets.QLineEdit(str(value))
         InputItem.__init__(self,name,*args,**kargs)
         self.validator = QtGui.QIntValidator(self)
         if 'min' in kargs:
@@ -986,7 +986,7 @@ class InputFloat(InputItem):
 
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
-        self.input = QtGui.QLineEdit(str(value))
+        self.input = QtWidgets.QLineEdit(str(value))
         InputItem.__init__(self,name,*args,**kargs)
         self.validator = QtGui.QDoubleValidator(self)
         if 'min' in kargs:
@@ -1067,8 +1067,8 @@ class InputSlider(InputInteger):
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
         InputInteger.__init__(self,name,value,*args,**kargs)
-        self.slider = QtGui.QSlider(QtCore.Qt.Horizontal)
-        self.slider.setTickPosition(QtGui.QSlider.TicksBelow)
+        self.slider = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider.setTickPosition(QtWidgets.QSlider.TicksBelow)
         self.func = kargs.get('func', None)
 
         vmin = kargs.get('min', 0)
@@ -1112,8 +1112,8 @@ class InputFSlider(InputFloat):
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
         InputFloat.__init__(self,name,value,*args,**kargs)
-        self.slider = QtGui.QSlider(QtCore.Qt.Horizontal)
-        self.slider.setTickPosition(QtGui.QSlider.TicksBelow)
+        self.slider = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider.setTickPosition(QtWidgets.QSlider.TicksBelow)
         self.scale = kargs.get('scale', 1.0)
         self.func = kargs.get('func', None)
 
@@ -1174,11 +1174,11 @@ class InputIVector(InputItem):
         else:
             fields = [ str(i) for i in range(self.ndim) ]
 
-        self.input = QtGui.QWidget(*args)
+        self.input = QtWidgets.QWidget(*args)
         InputItem.__init__(self,name,*args,**kargs)
         #self.layout().insertWidget(1,self.input)
 
-        #layout = QtGui.QHBoxLayout(self)
+        #layout = QtWidgets.QHBoxLayout(self)
         #self.input.setLayout(layout)
         layout = self.layout()
         self.fields = []
@@ -1218,7 +1218,7 @@ class InputButton(InputItem):
     def __init__(self,name,value,*args,**kargs):
         """Initialize the input item."""
         value = str(value)
-        self.input = QtGui.QPushButton(value)
+        self.input = QtWidgets.QPushButton(value)
         self.func = kargs.get('func', None)
         InputItem.__init__(self,name,*args,**kargs)
         self.setValue(value)
@@ -1291,7 +1291,7 @@ class InputColor(InputItem):
         if value is None:
             value = 'black'
         color = colors.colorName(value)
-        self.input = QtGui.QPushButton(color)
+        self.input = QtWidgets.QPushButton(color)
         InputItem.__init__(self,name,*args,**kargs)
         self.setValue(color)
         self.input.clicked.connect(self.setColor)
@@ -1300,7 +1300,7 @@ class InputColor(InputItem):
 
 
     def setColor(self):
-        dia = QtGui.QColorDialog(QtGui.QColor(self.input.text()), self)
+        dia = QtWidgets.QColorDialog(QtGui.QColor(self.input.text()), self)
         dia.currentColorChanged.connect(self.set_value)
         dia.open()
 
@@ -1334,7 +1334,7 @@ class InputFont(InputItem):
         """Initialize the input item."""
         if value is None:
             value = pf.app.font().toString()
-        self.input = QtGui.QPushButton(value)
+        self.input = QtWidgets.QPushButton(value)
         InputItem.__init__(self,name,*args,**kargs)
         self.setValue(value)
         self.input.clicked.connect(self.setFont)
@@ -1358,7 +1358,7 @@ class InputFile(InputItem):
         """Initialize the input item."""
         self.input = FileDialog(value, pattern, exist, multi, dir, compr)
         # remove the dialog buttons, since the widget is embedded
-        for b in self.input.findChildren(QtGui.QPushButton):
+        for b in self.input.findChildren(QtWidgets.QPushButton):
             b.close()
 
         InputItem.__init__(self,name,*args,**kargs)
@@ -1409,7 +1409,7 @@ class InputWidget(InputItem):
             self.input.setValue(val)
 
 
-class InputForm(QtGui.QVBoxLayout):
+class InputForm(QtWidgets.QVBoxLayout):
     """An input form.
 
     The input form is a layout box in which the items are layed out
@@ -1419,12 +1419,12 @@ class InputForm(QtGui.QVBoxLayout):
 
     def __init__(self):
         """Initialize the InputForm."""
-        QtGui.QVBoxLayout.__init__(self)
+        QtWidgets.QVBoxLayout.__init__(self)
         self.tabs = []      # list of tab widgets in this form
         self.last = None    # last added itemtype
 
 
-class ScrollForm(QtGui.QScrollArea):
+class ScrollForm(QtWidgets.QScrollArea):
     """An scrolling input form.
 
     The input form is a layout box in which the items are layed out
@@ -1434,16 +1434,16 @@ class ScrollForm(QtGui.QScrollArea):
 
     def __init__(self):
         """Initialize the ScrollForm."""
-        QtGui.QScrollArea.__init__(self)
+        QtWidgets.QScrollArea.__init__(self)
         self.form = InputForm()
 
 
-class InputGroup(QtGui.QGroupBox):
+class InputGroup(QtWidgets.QGroupBox):
     """A boxed group of InputItems."""
 
     def __init__(self,name,*args,**kargs):
         """Initialize the input item."""
-        QtGui.QGroupBox.__init__(self,*args)
+        QtWidgets.QGroupBox.__init__(self,*args)
         self.key = name
         self.input = self
         self.tab = None
@@ -1472,12 +1472,12 @@ class InputGroup(QtGui.QGroupBox):
             self.setChecked(val)
 
 
-class InputTab(QtGui.QWidget):
+class InputTab(QtWidgets.QWidget):
     """A tab page in an input form."""
 
     def __init__(self,name,tab,*args,**kargs):
         """Initialize the input item."""
-        QtGui.QWidget.__init__(self,*args)
+        QtWidgets.QWidget.__init__(self,*args)
         self.key = name
         self.form = InputForm()
         self.setLayout(self.form)
@@ -1538,7 +1538,7 @@ def convertInputItem(item):
     """
     if isinstance(item, dict):
         return item
-    elif isinstance(item, QtGui.QWidget):
+    elif isinstance(item, QtWidgets.QWidget):
         return item
     elif type(item) in [list, tuple]:
         try:
@@ -1559,18 +1559,18 @@ def enableItem(self,*args):
 
 
 InputItem.enableItem = enableItem
-QtGui.QGroupBox.enableItem = enableItem
-QtGui.QTabWidget.enableItem = enableItem
+QtWidgets.QGroupBox.enableItem = enableItem
+QtWidgets.QTabWidget.enableItem = enableItem
 
 ## def nameGroupBox(self):
 ##     return self.title()
-## QtGui.QGroupBox.name = nameGroupBox
-## QtGui.QTabWidget.disable = disableGroup
+## QtWidgets.QGroupBox.name = nameGroupBox
+## QtWidgets.QTabWidget.disable = disableGroup
 
 
 default_dialog_flags = QtCore.Qt.WindowMaximizeButtonHint | QtCore.Qt.CustomizeWindowHint
 
-class InputDialog(QtGui.QDialog):
+class InputDialog(QtWidgets.QDialog):
     """A dialog widget to interactively set the value of one or more items.
 
     Overview
@@ -1639,7 +1639,7 @@ class InputDialog(QtGui.QDialog):
         """Create a dialog asking the user for the value of items."""
         if parent is None:
             parent = pf.GUI
-        QtGui.QDialog.__init__(self, parent)
+        QtWidgets.QDialog.__init__(self, parent)
 
         if caption is None:
             caption = 'pyFormex-dialog'
@@ -1755,7 +1755,7 @@ class InputDialog(QtGui.QDialog):
 
                 form.last = itemtype
 
-            elif isinstance(item, QtGui.QWidget):
+            elif isinstance(item, QtWidgets.QWidget):
                 # this allows including widgets which are not
                 # input fields
                 form.addWidget(item)
@@ -1772,7 +1772,7 @@ class InputDialog(QtGui.QDialog):
             tab = form.tabs[-1]
         else:
             # Create a new tab widget
-            tab = QtGui.QTabWidget()
+            tab = QtWidgets.QTabWidget()
             form.addWidget(tab)
             form.tabs.append(tab)
 
@@ -1893,7 +1893,7 @@ class InputDialog(QtGui.QDialog):
         #self.adjustSize()
         self.setMaximumHeight(1000)
         #print self.maximumHeight()
-        QtGui.QDialog.show(self)
+        QtWidgets.QDialog.show(self)
 
         addTimeOut(self, timeout, timeoutfunc)
 
@@ -1902,7 +1902,7 @@ class InputDialog(QtGui.QDialog):
     ##     """Close and delete the dialog.
 
     ##     """
-    ##     QtGui.QDialog.close(self)
+    ##     QtWidgets.QDialog.close(self)
     ##     print self.parent()
     ##     print self.parent().children()
     ##     self.parent().removeChild(self)
@@ -1980,11 +1980,11 @@ class ScrollDialog(InputDialog):
     def __init__(self,*args,**kargs):
         # This is experimental !!!
         InputDialog.__init__(self,*args,**kargs)
-        self.scroll = QtGui.QScrollArea()
+        self.scroll = QtWidgets.QScrollArea()
         self.scroll.setWidget(self)
         #self.viewport().setBackgroundRole(QtGui.QPalette.Dark)
         self.scroll.viewport().setAutoFillBackground(True)
-        #self.scroll.setSizePolicy(QtGui.QSizePolicy.MinimumExpanding,QtGui.QSizePolicy.Maximum)
+        #self.scroll.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,QtWidgets.QSizePolicy.Maximum)
         #self.scroll.resize(pf.GUI.width()/2,pf.GUI.height())
         #self.scroll.setWidgetResizable(True)
 
@@ -2093,15 +2093,15 @@ def updateOldDialogItems(data, newdata):
 #####################################################################
 
 
-class ListWidget(QtGui.QListWidget):
+class ListWidget(QtWidgets.QListWidget):
     """A customized QListWidget with ability to compute its required size.
 
     """
     def __init__(self,maxh=0):
         """Initialize the ListWidget"""
-        QtGui.QListWidget.__init__(self)
+        QtWidgets.QListWidget.__init__(self)
         self.maxh = maxh
-        self._size = QtGui.QListWidget.sizeHint(self)
+        self._size = QtWidgets.QListWidget.sizeHint(self)
 
     def allItems(self):
         return [ self.item(i) for i in range(self.count()) ]
@@ -2119,10 +2119,10 @@ class ListWidget(QtGui.QListWidget):
         w, h = self.reqSize()
         pf.debug("Required list size is %s,%s" % (w, h), pf.DEBUG.WIDGET)
         if self.maxh > -1:
-            self.setSizePolicy(QtGui.QSizePolicy.Expanding, QtGui.QSizePolicy.Expanding)
+            self.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
             if self.maxh > 0:
                 h = min(h, self.maxh)
-            w, hs = objSize(QtGui.QListWidget.sizeHint(self))
+            w, hs = objSize(QtWidgets.QListWidget.sizeHint(self))
             pf.debug("QListWidget hints size %s,%s" % (w, hs), pf.DEBUG.WIDGET)
 
         if self.maxh < 0:
@@ -2133,7 +2133,7 @@ class ListWidget(QtGui.QListWidget):
 
     def sizeHint(self):
         if self.maxh > 0:
-            w, h = objSize(QtGui.QListWidget.sizeHint(self))
+            w, h = objSize(QtWidgets.QListWidget.sizeHint(self))
             print(w)
             print(h)
             print("QListWidget hints size %s,%s" % (w, h), pf.DEBUG.WIDGET)
@@ -2430,7 +2430,7 @@ class ArrayModel(QtCore.QAbstractTableModel):
         return self._flags
 
 
-class Table(QtGui.QTableView):
+class Table(QtWidgets.QTableView):
     """A widget to show/edit a two-dimensional array of items.
 
     - `data`: a 2-D array of items, with `nrow` rows and `ncol` columns.
@@ -2452,7 +2452,7 @@ class Table(QtGui.QTableView):
     def __init__(self,data,chead=None,rhead=None,label=None,celltype=None,rowtype=None,coltype=None,edit=True,resize=None,parent=None,autowidth=True):
         """Initialize the Table widget."""
         import numpy as np
-        QtGui.QTableView.__init__(self, parent)
+        QtWidgets.QTableView.__init__(self, parent)
         if isinstance(data, np.ndarray):
             self.tm = ArrayModel(data, chead, rhead, edit=edit)
         else:
@@ -2460,7 +2460,7 @@ class Table(QtGui.QTableView):
         self.setModel(self.tm)
         self.horizontalHeader().setVisible(chead is not None)
         self.verticalHeader().setVisible(rhead is not None)
-        self.setSizePolicy(QtGui.QSizePolicy.MinimumExpanding, QtGui.QSizePolicy.MinimumExpanding)
+        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
         #self.connect(tm,dataChanged
         self.autowidth = autowidth
         if self.autowidth:
@@ -2478,7 +2478,7 @@ class Table(QtGui.QTableView):
 
     def minimumSizeHint(self):
         #self.update()
-        #minsize = size = QtGui.QTableView.sizeHint(self)
+        #minsize = size = QtWidgets.QTableView.sizeHint(self)
         #print("ORIG SIZE: %s, %s" % (size.width(),size.height()))
         size = self.size()
         #print("ACTUAL SIZE: %s, %s" % (size.width(),size.height()))
@@ -2500,7 +2500,7 @@ class Table(QtGui.QTableView):
 
     def dataChanged(self, ind1, ind2):
         print("DATA CHANGED")
-        QtGui.QTableView.dataChanged(self, ind1, ind2)
+        QtWidgets.QTableView.dataChanged(self, ind1, ind2)
         self.update()
 
     def update(self):
@@ -2511,7 +2511,7 @@ class Table(QtGui.QTableView):
         adjust the column widths.
         """
         print("UPDATE")
-        QtGui.QTableView.update(self)
+        QtWidgets.QTableView.update(self)
         if self.autowidth:
             print("ADJUSTING COLUMNS")
             self.resizeColumnsToContents()
@@ -2538,7 +2538,7 @@ def fileUrls(files):
     return [ QtCore.QUrl.fromLocalFile(f) for f in files ]
 
 
-class FileDialog(QtGui.QFileDialog):
+class FileDialog(QtWidgets.QFileDialog):
     """A file selection dialog.
 
     The FileDialog dialog is a special purpose complex dialog widget
@@ -2589,7 +2589,7 @@ class FileDialog(QtGui.QFileDialog):
 
     def __init__(self,path='.',pattern='*',exist=False,multi=False,dir=False,compr=False,button=None,sidebar=None,caption=None,**kargs):
         """The constructor shows the widget."""
-        QtGui.QFileDialog.__init__(self,**kargs)
+        QtWidgets.QFileDialog.__init__(self,**kargs)
         if os.path.isfile(path):
             self.setDirectory(os.path.dirname(path))
             self.selectFile(path)
@@ -2604,28 +2604,28 @@ class FileDialog(QtGui.QFileDialog):
             if caption is None:
                 caption = "Select a directory"
             if dir is True:
-                mode = QtGui.QFileDialog.Directory
+                mode = QtWidgets.QFileDialog.Directory
             else:
-                mode = QtGui.QFileDialog.ExistingFile
-                self.setOption(QtGui.QFileDialog.DontUseNativeDialog, True)
-                l = self.findChild(QtGui.QListView, 'listView')
-                l.setSelectionMode(QtGui.QAbstractItemView.MultiSelection)
-                c = self.findChild(QtGui.QTreeView)
-                c.setSelectionMode(QtGui.QAbstractItemView.MultiSelection)
-                b = self.findChild(QtGui.QPushButton)
+                mode = QtWidgets.QFileDialog.ExistingFile
+                self.setOption(QtWidgets.QFileDialog.DontUseNativeDialog, True)
+                l = self.findChild(QtWidgets.QListView, 'listView')
+                l.setSelectionMode(QtWidgets.QAbstractItemView.MultiSelection)
+                c = self.findChild(QtWidgets.QTreeView)
+                c.setSelectionMode(QtWidgets.QAbstractItemView.MultiSelection)
+                b = self.findChild(QtWidgets.QPushButton)
                 b.clicked.disconnect()
                 b.clicked.connect(self.accept_any)
         elif exist:
             if multi:
-                mode = QtGui.QFileDialog.ExistingFiles
+                mode = QtWidgets.QFileDialog.ExistingFiles
                 if caption is None:
                     caption = "Select existing files"
             else:
-                mode = QtGui.QFileDialog.ExistingFile
+                mode = QtWidgets.QFileDialog.ExistingFile
                 if caption is None:
                     caption = "Open existing file"
         else:
-            mode = QtGui.QFileDialog.AnyFile
+            mode = QtWidgets.QFileDialog.AnyFile
             if caption is None:
                 caption = "Save file as"
 
@@ -2639,7 +2639,7 @@ class FileDialog(QtGui.QFileDialog):
                 button = '&Open'
             else:
                 button = '&Save'
-        self.setLabelText(QtGui.QFileDialog.Accept, button)
+        self.setLabelText(QtWidgets.QFileDialog.Accept, button)
         sidebarfiles = pf.cfg['gui/sidebarfiles']
         if sidebar:
             sidebarfiles.extend(sidebar)
@@ -2648,7 +2648,7 @@ class FileDialog(QtGui.QFileDialog):
 
     def show(self,timeout=None,timeoutfunc=None,modal=False):
         self.setModal(modal)
-        QtGui.QFileDialog.show(self)
+        QtWidgets.QFileDialog.show(self)
         addTimeOut(self, timeout, timeoutfunc)
 
 
@@ -2657,7 +2657,7 @@ class FileDialog(QtGui.QFileDialog):
         ret = self.selectedFiles()
         if not pf.options.unicode:
             ret = [ str(r) for r in ret ]
-        if self.fileMode() != QtGui.QFileDialog.ExistingFiles:
+        if self.fileMode() != QtWidgets.QFileDialog.ExistingFiles:
             # not multiple selection
             if len(ret) > 0:
                 ret = ret[0]
@@ -2849,15 +2849,15 @@ class SaveImageDialog(FileDialog):
         formats = ['From Extension'] + image.imageFormats()
         self.fmt = InputCombo("Format:", None, choices=formats)
         self.qua = InputInteger("Quality:", -1)
-        self.alp = QtGui.QCheckBox("Keep Alpha")
+        self.alp = QtWidgets.QCheckBox("Keep Alpha")
         self.ssz = InputCombo("Set Size:", None, choices=['None','Width','Height','Both'])
         self.siz = InputIVector("Size:", [w, h], fields=['W', 'H'])
-        self.grb = QtGui.QCheckBox("Grab Screen")
-        self.win = QtGui.QCheckBox("Whole Window")
-        self.bor = QtGui.QCheckBox("Add Border")
-        self.mul = QtGui.QCheckBox("Multi mode")
-        self.hot = QtGui.QCheckBox("Activate '%s' hotkey" % pf.cfg['keys/save'])
-        self.aut = QtGui.QCheckBox('Autosave mode')
+        self.grb = QtWidgets.QCheckBox("Grab Screen")
+        self.win = QtWidgets.QCheckBox("Whole Window")
+        self.bor = QtWidgets.QCheckBox("Add Border")
+        self.mul = QtWidgets.QCheckBox("Multi mode")
+        self.hot = QtWidgets.QCheckBox("Activate '%s' hotkey" % pf.cfg['keys/save'])
+        self.aut = QtWidgets.QCheckBox('Autosave mode')
         self.mul.setChecked(multi)
         self.hot.setChecked(multi)
         self.ssz.setToolTip("Adjust one or both image dimensions. Beware, this may result in incorrect results if transparency is used.")
@@ -2925,7 +2925,7 @@ def selectFont():
     button.
     Returns None if the user clicked :guilabel:`CANCEL`.
     """
-    font, ok = QtGui.QFontDialog.getFont()
+    font, ok = QtWidgets.QFontDialog.getFont()
     if ok:
         return font
     else:
@@ -2976,7 +2976,7 @@ class ListSelection(InputDialog):
 
 
 
-# !! The QtGui.QColorDialog can not be instantiated or subclassed.
+# !! The QtWidgets.QColorDialog can not be instantiated or subclassed.
 # !! The color selection dialog is created by the static getColor
 # !! function.
 
@@ -2988,7 +2988,7 @@ def getColor(col=None,caption=None):
     a hex #RRGGBB string. If the dialog is canceled, None is returned.
     """
     col = QtGui.QColor.fromRgbF(*colors.GLcolor(col))
-    dia = QtGui.QColorDialog
+    dia = QtWidgets.QColorDialog
     col = dia.getColor(col)
     if col.isValid():
         return str(col.name())
@@ -2997,7 +2997,7 @@ def getColor(col=None,caption=None):
 
 
 # Can be replaced with InputDialog??
-class GenericDialog(QtGui.QDialog):
+class GenericDialog(QtWidgets.QDialog):
     """A generic dialog widget.
 
     The dialog is formed by a number of widgets stacked in a vertical box
@@ -3016,12 +3016,12 @@ class GenericDialog(QtGui.QDialog):
         """Create the Dialog"""
         if parent is None:
             parent = pf.GUI
-        QtGui.QDialog.__init__(self, parent)
+        QtWidgets.QDialog.__init__(self, parent)
         if title is None:
             title = 'pyFormex Dialog'
         self.setWindowTitle(str(title))
 
-        self.form = QtGui.QVBoxLayout()
+        self.form = QtWidgets.QVBoxLayout()
         self.add(widgets)
 
         if actions is not None:
@@ -3040,47 +3040,6 @@ class GenericDialog(QtGui.QDialog):
             else:
                 ind = pos+self.form.count()
             self.form.insertWidget(ind, w)
-
-
-# Deprecated in 0.9.0
-# Removed in 0.9.1
-## class Tabs(QtGui.QTabWidget):
-##     """_Present a list of widgets as a single tabbed widget.
-
-##     - `items`: a list of (header,widget) tuples.
-##     - `caption`:
-##     - `parent`:
-##     """
-##     def __init__(self,items,parent=None):
-##         """Create the TabWidget."""
-##         utils.deprec("depr_tabs")
-##         QtGui.QTabWidget.__init__(self,parent)
-##         for header,widget in items:
-##             self.addTab(widget,header)
-
-
-# Deprecated in 0.9.0
-# Removed in 0.9.1
-## class TableDialog(GenericDialog):
-##     """_A dialog widget to show/edit a two-dimensional array of items.
-
-##     A convenience class representing a Table within a dialog.
-##     """
-
-##     def __init__(self,data,chead=None,rhead=None,title=None,parent=None,actions=[('OK',)],default='OK',edit=False):
-##         """Create the Table dialog.
-
-##         - data is a 2-D array of items, with nrow rows and ncol columns.
-##         - chead is an optional list of ncol column headers.
-##         - rhead is an optional list of nrow row headers.
-##         """
-##         utils.deprec("depr_tabledialog")
-##         self.table = Table(data,chead=chead,rhead=rhead,edit=edit)
-##         GenericDialog.__init__(self,
-##                                [self.table],
-##                                title=title, parent=parent,
-##                                actions=actions,default=default)
-
 
 
 #####################################################################
@@ -3139,7 +3098,7 @@ def updateText(widget,text,format=''):
         widget.setText(text)
 
 
-class MessageBox(QtGui.QMessageBox):
+class MessageBox(QtWidgets.QMessageBox):
     """A message box is a widget displaying a short text for the user.
 
     The message box displays a text, an optional icon depending on the level
@@ -3172,7 +3131,7 @@ class MessageBox(QtGui.QMessageBox):
     def __init__(self,text,format='',level='info',actions=['OK'],default=None,timeout=None,modal=None,parent=None,check=None):
         if parent is None:
             parent = pf.GUI
-        QtGui.QMessageBox.__init__(self, parent)
+        QtWidgets.QMessageBox.__init__(self, parent)
         if modal is not None:
             self.setModal(modal)
         if default is None:
@@ -3187,7 +3146,7 @@ class MessageBox(QtGui.QMessageBox):
         #self._buttons = addActionButtons(layout, actions)
 
         for a in actions:
-            b = self.addButton(a, QtGui.QMessageBox.AcceptRole)
+            b = self.addButton(a, QtWidgets.QMessageBox.AcceptRole)
             if a == default:
                 self.setDefaultButton(b)
 
@@ -3214,7 +3173,7 @@ class MessageBox(QtGui.QMessageBox):
         """Add a check field at the bottom of the layout."""
         grid = self.layout()
         nr = grid.rowCount()
-        check = QtGui.QCheckBox(text)
+        check = QtWidgets.QCheckBox(text)
         # Always use column 1: the icon is in column 0, the text in column 1
         grid.addWidget(check, nr, 1)
         return check
@@ -3222,7 +3181,7 @@ class MessageBox(QtGui.QMessageBox):
 
     def show(self,modal=False):
         self.setModal(modal)
-        QtGui.QMessageBox.show(self)
+        QtWidgets.QMessageBox.show(self)
 
 
     def getResults(self):
@@ -3252,7 +3211,7 @@ class MessageBox(QtGui.QMessageBox):
         updateText(self._t, text, format)
 
 
-class TextBox(QtGui.QDialog):
+class TextBox(QtWidgets.QDialog):
     """Display a text and wait for user response.
 
     Possible choices are 'OK' and 'CANCEL'.
@@ -3262,7 +3221,7 @@ class TextBox(QtGui.QDialog):
     def __init__(self,text,format=None,actions=[('OK',)],modal=None,parent=None,caption=None,mono=False,timeout=None,flags=None):
         if parent is None:
             parent = pf.GUI
-        QtGui.QDialog.__init__(self, parent)
+        QtWidgets.QDialog.__init__(self, parent)
         if flags is not None:
             self.setWindowFlags(flags)
         if caption is None:
@@ -3270,11 +3229,11 @@ class TextBox(QtGui.QDialog):
         self.setWindowTitle('pyFormex Text Display')
         if modal is not None:
             self.setModal(modal)
-        self._t = QtGui.QTextEdit()
+        self._t = QtWidgets.QTextEdit()
         self._t.setReadOnly(True)
         updateText(self._t, text, format)
         self._b = ButtonBox(actions=actions, parent=self)#,stretch=[1,1])
-        l = QtGui.QVBoxLayout()
+        l = QtWidgets.QVBoxLayout()
         l.addWidget(self._t)
         l.addWidget(self._b)
         self.setLayout(l)
@@ -3333,15 +3292,15 @@ def addActionButtons(layout,actions=[('Cancel',), ('OK',)],default=None,
     for a in actions:
         name = a[0]
         if name == '---':
-            spacer = QtGui.QSpacerItem(20, 0, QtGui.QSizePolicy.Expanding, QtGui.QSizePolicy.Minimum )
+            spacer = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum )
             layout.addItem(spacer)
         else:
             if len(a) > 2:
                 icon = a[2]
                 icon = pyformexIcon(icon)
-                b = QtGui.QPushButton(icon, '', parent)
+                b = QtWidgets.QPushButton(icon, '', parent)
             else:
-                b = QtGui.QPushButton(name, parent)
+                b = QtWidgets.QPushButton(name, parent)
             n = name.lower()
             if len(a) > 1 and callable(a[1]):
                 slot = a[1]
@@ -3365,7 +3324,7 @@ def addActionButtons(layout,actions=[('Cancel',), ('OK',)],default=None,
 
 def addEffect(w,color=None):
     if color is not None:
-        effect = QtGui.QGraphicsColorizeEffect()
+        effect = QtWidgets.QGraphicsColorizeEffect()
         effect.setColor(QtGui.QColor(color))
         w.setGraphicsEffect(effect)
 
@@ -3374,7 +3333,7 @@ def addStyle(w,bgcolor=None):
         w.setStyleSheet("* { background-color: rgb(%s,%s,%s); }" % bgcolor)
 
 
-class ButtonBox(QtGui.QWidget):
+class ButtonBox(QtWidgets.QWidget):
     """A box with action buttons.
 
     - `name`: a label to be displayed in front of the button box. An empty
@@ -3391,14 +3350,14 @@ class ButtonBox(QtGui.QWidget):
     """
     def __init__(self,name='',actions=None,default=None,parent=None,
                  spacer=False,stretch=[-1, -1],cmargin=(2, 2, 2, 2)):
-        QtGui.QWidget.__init__(self, parent=parent)
+        QtWidgets.QWidget.__init__(self, parent=parent)
         self.setContentsMargins(0, 0, 0, 0)
-        layout = QtGui.QHBoxLayout()
+        layout = QtWidgets.QHBoxLayout()
         if name:
-            self.label = QtGui.QLabel(name)
+            self.label = QtWidgets.QLabel(name)
             layout.addWidget(self.label)
         if spacer:
-            spacer = QtGui.QSpacerItem(0, 0, QtGui.QSizePolicy.Expanding, QtGui.QSizePolicy.Minimum )
+            spacer = QtWidgets.QSpacerItem(0, 0, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum )
             layout.addItem(spacer)
         for i in [0, -1]:
             if stretch[i] >= 0:
@@ -3422,19 +3381,19 @@ class ButtonBox(QtGui.QWidget):
 
 # BV: this should be merged into InputPoint
 
-class CoordsBox(QtGui.QWidget):
+class CoordsBox(QtWidgets.QWidget):
     """A widget displaying the coordinates of a point.
 
 
     """
     def __init__(self,ndim=3,readonly=False,*args):
-        QtGui.QWidget.__init__(self,*args)
-        layout = QtGui.QHBoxLayout(self)
+        QtWidgets.QWidget.__init__(self,*args)
+        layout = QtWidgets.QHBoxLayout(self)
         self.validator = QtGui.QDoubleValidator(self)
         self.values = []
         for name in ['x', 'y', 'z'][:ndim]:
-            lbl = QtGui.QLabel(name)
-            val = QtGui.QLineEdit('0.0')
+            lbl = QtWidgets.QLabel(name)
+            val = QtWidgets.QLineEdit('0.0')
             val.setValidator(self.validator)
             val.setReadOnly(readonly)
             layout.addWidget(lbl)
@@ -3455,16 +3414,16 @@ class CoordsBox(QtGui.QWidget):
 
 ############################# ImageView ###########################
 
-class ImageView(QtGui.QLabel):
+class ImageView(QtWidgets.QLabel):
     """A widget displaying an image.
 
     """
 
     def __init__(self,image=None,maxheight=None,parent=None):
         """Create a new ImageView widget."""
-        QtGui.QLabel.__init__(self, parent)
+        QtWidgets.QLabel.__init__(self, parent)
         self.setBackgroundRole(QtGui.QPalette.Base)
-        self.setSizePolicy(QtGui.QSizePolicy.Minimum, QtGui.QSizePolicy.Minimum)
+        self.setSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         if maxheight:
             self.setMaximumHeight(maxheight)
         if image is None:
@@ -3520,7 +3479,7 @@ def setCustomColors(col):
     col is a list of max. 16 color values (any values accepted by
     colors.RGBcolor
     """
-    dia = QtGui.QColorDialog
+    dia = QtWidgets.QColorDialog
     custom_colors = col[:16]
     for i,c in enumerate(custom_colors):
         col = QtGui.QColor(*colors.RGBcolor(c)).rgb()

@@ -41,17 +41,29 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex import utils
 
-# We need this to keep sphinx happy when building the docs
-bindings = pf.cfg.get('gui/bindings','pyside')
-#print("BINDINGS %s" % bindings)
+BINDINGS = ('pyside', 'pyside2', 'pyqt4')
+bindings = pf.cfg.get('gui/bindings','pyside').lower()
 
-if bindings.lower() != 'pyqt4' and utils.hasModule('pyside'):
+if not bindings in BINDINGS or not utils.hasModule(bindings):
+    # Try using other bindings
+    bindings = ''
+    for b in BINDINGS:
+        if utils.hasModule(b):
+            bindings = b
+
+if bindings == 'pyside':
     from PySide import QtCore, QtGui, QtOpenGL
-    from PySide.QtCore import Signal
-    from PySide.QtCore import Slot
+    import PySide.QtGui as QtWidgets
+    from PySide.QtCore import Signal, Slot
     pf.options.pyside = True
 
-elif bindings.lower() != 'pyside' and utils.hasModule('pyqt4'):
+elif bindings == 'pyside2':
+    from PySide2 import QtCore, QtGui, QtOpenGL, QtWidgets
+    from PySide2.QtCore import Signal, Slot
+    pf.options.pyside = 2
+
+elif bindings == 'pyqt4':
+
     import sip
     try:
         sip.setapi('QDate', 2)
@@ -65,24 +77,35 @@ elif bindings.lower() != 'pyside' and utils.hasModule('pyqt4'):
         raise RuntimeError('Could not set PyQt4 API version (%s)' % e)
 
     from PyQt4 import QtCore, QtGui, QtOpenGL
+    import PyQt4.QtGui as QtWidgets
     from PyQt4.QtCore import pyqtSignal as Signal
     from PyQt4.QtCore import pyqtSlot as Slot
     pf.options.pyside = False
 
 else:
-    raise ValueError("\n"+"*"*40+"\nThe pyFormex GUI requires PySide or PyQt4.\nI could not find neither of them, so I can not continue.\nInstall PySide or PyQt4 (including its OpenGL component) and then retry."+"\n"+"*"*40)
+    bindings = ''
 
+if not bindings:
+    raise ValueError("\n"+"*"*40+"\nThe pyFormex GUI requires PySide, PySide2 or PyQt4.\nI could not find neither of them, so I can not continue.\nInstall PySide, PySide2 or PyQt4 (including its OpenGL component)\nand then retry."+"\n"+"*"*40)
 
-try:
-    QtGui.QColor.setAllowX11ColorNames(True)
-    pf.X11 = True
-except:
-    print("WARNING: THIS IS NOT AN X11 WINDOW SYSTEM!")
+if pf.options.pyside==2:
+    print("WARNING: THIS IS AN EXPERIMENTAL PySide2 VERSION!")
     print("SOME THINGS MAY NOT WORK PROPERLY!")
-    pf.X11 = False
+    from PySide2.QtX11Extras import QX11Info as x11
+    pf.X11 = x11.isPlatformX11() # DOES NOT WORK!!!
+    pf.X11 = True
+    #x11.setNextStartupId(b"pyFormex")
 
+else:
 
-#from pyformex.opengl import canvas
+    try:
+        QtGui.QColor.setAllowX11ColorNames(True)
+        pf.X11 = True
+    except:
+        print("WARNING: THIS IS NOT AN X11 WINDOW SYSTEM!")
+        print("SOME THINGS MAY NOT WORK PROPERLY!")
+        pf.X11 = False
+
 
 
 # End

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,7 +31,7 @@ import sys
 import traceback
 
 import pyformex as pf
-from pyformex.gui import QtGui, QtCore
+from pyformex.gui import QtGui, QtCore, QtWidgets
 from pyformex.gui.guimain import Board
 
 if not pf.PY3:
@@ -40,7 +40,7 @@ if not pf.PY3:
 
 ##########################################################################
 
-class PyConsole(QtGui.QPlainTextEdit):
+class PyConsole(QtWidgets.QPlainTextEdit):
     def __init__(self,interpreter=None,prompt='>>> ',
                  startup_message='pyFormex interactive Python console (EXPERIMENTAL!)',
 parent=None):

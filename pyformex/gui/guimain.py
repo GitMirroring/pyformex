@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -41,7 +41,7 @@ from pyformex import software
 software.checkModule('pyopengl', fatal=True)
 
 from pyformex.gui import (
-    signals, QtCore, QtGui,
+    signals, QtCore, QtGui, QtWidgets,
     menu, appMenu,
     toolbar, viewport, guifunc, draw, widgets, drawlock, views,
     )
@@ -58,7 +58,7 @@ def hasDRI():
 
 ################# Message Board ###############
 
-class Board(QtGui.QTextEdit):
+class Board(QtWidgets.QTextEdit):
     """Message board for displaying read-only plain text messages."""
 
     def __init__(self,parent=None):
@@ -66,9 +66,9 @@ class Board(QtGui.QTextEdit):
         super(Board, self).__init__(parent)
         self.setReadOnly(True)
         self.setAcceptRichText(False)
-        self.setFrameStyle(QtGui.QFrame.StyledPanel | QtGui.QFrame.Sunken)
+        self.setFrameStyle(QtWidgets.QFrame.StyledPanel | QtWidgets.QFrame.Sunken)
         self.setMinimumSize(24, 24)
-        self.setSizePolicy(QtGui.QSizePolicy.MinimumExpanding, QtGui.QSizePolicy.MinimumExpanding)
+        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
         self.cursor = self.textCursor()
         font = QtGui.QFont("DejaVu Sans Mono")
         #font.setStyle(QtGui.QFont.StyleNormal)
@@ -239,7 +239,7 @@ def getMenuData(name):
 
 
 
-class Gui(QtGui.QMainWindow):
+class Gui(QtWidgets.QMainWindow):
     """Implements a GUI for pyformex."""
 
     toolbar_area = { 'top': QtCore.Qt.TopToolBarArea,
@@ -258,8 +258,9 @@ class Gui(QtGui.QMainWindow):
         """
         pf.debug('Creating Main Window', pf.DEBUG.GUI)
         self.on_exit = []
-        QtGui.QMainWindow.__init__(self)
+        QtWidgets.QMainWindow.__init__(self)
         self.fullscreen = False
+        print("WINDOW NAME: %s" % windowname)
         self.setWindowTitle(windowname)
         # add widgets to the main window
 
@@ -267,7 +268,7 @@ class Gui(QtGui.QMainWindow):
         # The status bar
         pf.debug('Creating Status Bar', pf.DEBUG.GUI)
         self.statusbar = self.statusBar()
-        #self.statusbar.setSizePolicy(QtGui.QSizePolicy.Minimum,QtGui.QSizePolicy.Minimum)
+        #self.statusbar.setSizePolicy(QtWidgets.QSizePolicy.Minimum,QtWidgets.QSizePolicy.Minimum)
         #self.statusbar.setFixedHeight(32)
         #self.statusbar.setContentsMargins(0,0,0,0)
         #widgets.addEffect(self.statusbar,color=(255,0,0))
@@ -289,15 +290,15 @@ class Gui(QtGui.QMainWindow):
         self.editor = None
 
         # Create a box for the central widget
-        self.box = QtGui.QWidget()
+        self.box = QtWidgets.QWidget()
         self.setCentralWidget(self.box)
-        self.boxlayout = QtGui.QVBoxLayout()
+        self.boxlayout = QtWidgets.QVBoxLayout()
         self.boxlayout.setContentsMargins(*pf.cfg['gui/boxmargins'])
         self.box.setLayout(self.boxlayout)
         #self.box.setFrameStyle(qt.QFrame.Sunken | qt.QFrame.Panel)
         #self.box.setLineWidth(2)
         # Create a splitter
-        self.splitter = QtGui.QSplitter()
+        self.splitter = QtWidgets.QSplitter()
         self.boxlayout.addWidget(self.splitter)
         self.splitter.setOrientation(QtCore.Qt.Vertical)
         self.splitter.show()
@@ -305,13 +306,13 @@ class Gui(QtGui.QMainWindow):
         # self.central is the central widget of the main window
         # self.viewports is its layout, containing multiple viewports
         pf.debug('Creating Central Widget', pf.DEBUG.GUI)
-        self.central = QtGui.QWidget()
+        self.central = QtWidgets.QWidget()
         self.central.autoFillBackground()
-          #self.central.setFrameStyle(QtGui.QFrame.StyledPanel | QtGui.QFrame.Sunken)
-        self.central.setSizePolicy(QtGui.QSizePolicy.MinimumExpanding, QtGui.QSizePolicy.MinimumExpanding)
+          #self.central.setFrameStyle(QtWidgets.QFrame.StyledPanel | QtWidgets.QFrame.Sunken)
+        self.central.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
         self.central.resize(*pf.cfg['gui/size'])
 
-        self.centralgrid = QtGui.QGridLayout()
+        self.centralgrid = QtWidgets.QGridLayout()
         if pf.options.canvas:
             self.viewports = viewport.MultiCanvas(parent=self.central)
             self.centralgrid.addLayout(self.viewports, 0, 0)
@@ -353,13 +354,13 @@ class Gui(QtGui.QMainWindow):
         ###############  RENDERMODE menu and toolbar #############
         pmenu = self.menu.item('viewport')
 
-        mmenu = QtGui.QMenu('Render Mode')
+        mmenu = QtWidgets.QMenu('Render Mode')
         modes = [ 'wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire' ]
         self.modebtns = menu.ActionList(
             modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
         pmenu.insertMenu(pmenu.item('background color'), mmenu)
 
-        mmenu = QtGui.QMenu('Wire Mode')
+        mmenu = QtWidgets.QMenu('Wire Mode')
         modes = [ 'none', 'all', 'border', 'feature' ]
         self.wmodebtns = menu.ActionList(
             modes, guifunc.wireMode, menu=mmenu, toolbar=None)
@@ -597,7 +598,7 @@ class Gui(QtGui.QMainWindow):
             if toolbar is None:
                 if fullname is None:
                     fullname = shortname
-                toolbar = QtGui.QToolBar(fullname, self)
+                toolbar = QtWidgets.QToolBar(fullname, self)
             self.addToolBar(area, toolbar)
         else:
             if toolbar is not None:
@@ -816,7 +817,7 @@ class Gui(QtGui.QMainWindow):
 
     def setStyle(self, style):
         """Set the main application style."""
-        style = QtGui.QStyleFactory().create(style)
+        style = QtWidgets.QStyleFactory().create(style)
         pf.app.setStyle(style)
         self.update()
 
@@ -1164,14 +1165,6 @@ def windowExists(windowname):
     return not os.system('xwininfo -name "%s" > /dev/null 2>&1' % windowname)
 
 
-def windowId():
-    """Return the X windowid of the main pyFormex window."""
-    info = QtGui.QX11Info()
-    print(info)
-    print("%x" % info.appRootWindow())
-
-
-
 def findOldProcesses(max=16):
     """Find old pyFormex GUI processes still running.
 
@@ -1238,11 +1231,11 @@ does not seem to work, use the KILL(9) signal.
 ########################
 
 
-class Application(QtGui.QApplication):
+class Application(QtWidgets.QApplication):
     """The interactive Qt4 application"""
 
     def __init__(self, args):
-        QtGui.QApplication.__init__(self, args)
+        QtWidgets.QApplication.__init__(self, args)
 
 
     def currentStyle(self):
@@ -1250,7 +1243,7 @@ class Application(QtGui.QApplication):
 
 
     def getStyles(self):
-        return [str(k) for k in QtGui.QStyleFactory().keys()]
+        return [str(k) for k in QtWidgets.QStyleFactory().keys()]
 
 
 def startGUI(args):
@@ -1359,14 +1352,14 @@ You should seriously consider to bail out now!!!
         else:
             return -1 # I'm out of here!
 
-
+    #sys.exit()
     # Load the splash image
     pf.debug("Loading the splash image", pf.DEBUG.GUI)
     splash = None
     if os.path.exists(pf.cfg['gui/splash']):
         pf.debug('Loading splash %s' % pf.cfg['gui/splash'], pf.DEBUG.GUI)
         splashimage = QtGui.QPixmap(pf.cfg['gui/splash'])
-        splash = QtGui.QSplashScreen(splashimage)
+        splash = QtWidgets.QSplashScreen(splashimage)
         splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
         splash.setFont(QtGui.QFont("Helvetica", 20))
         splash.showMessage(pf.Version(), QtCore.Qt.AlignHCenter|QtCore.Qt.AlignTop, QtCore.Qt.red)
