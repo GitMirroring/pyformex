@@ -45,10 +45,15 @@ mail = os.environ.get('MAIL', "%s@%s" % (user, host))
 
 ################### mail access ##################################
 
-
-import smtplib
-from email import Message
 import sys
+import smtplib
+
+if sys.hexversion < 0x03000000:
+    # Python 2.x
+    from email.Message import Message as EmailMessage
+else:
+    # Python 3.x
+    from email.message import EmailMessage
 
 def userInput(*args,**kargs):
     """Input wrapper to deal with different Python versions"""
@@ -67,7 +72,7 @@ def message(sender='',to='',cc='',subject='',text=''):
         to = ', '.join(to)
     if isinstance(cc, list):
         cc = ', '.join(cc)
-    message = email.Message.Message()
+    message = EmailMessage()
     message["From"] = sender
     message["To"] = to
     if cc:
