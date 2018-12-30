@@ -320,13 +320,16 @@ def doctest_module(module):
     may be omitted.
     """
     import doctest
+    import warnings
     # Note that a non-empty fromlist is needed to make the
     # __import__ function always return the imported module
     # even if a dotted path is specified
     if not module.startswith('pyformex.'):
         module = 'pyformex.' + module
     mod = __import__(module, fromlist=[None])
-    return doctest.testmod(mod,optionflags=doctest.NORMALIZE_WHITESPACE)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return doctest.testmod(mod,optionflags=doctest.NORMALIZE_WHITESPACE)
 
 
 def run_doctest(modules):
