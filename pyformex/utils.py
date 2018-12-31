@@ -991,7 +991,7 @@ def sourceFiles(relative=False,symlinks=True,extended=False):
         path = os.path.relpath(path)
     files = listTree(path, listdirs=False, sorted=True,
                      includedirs=pf.cfg['sourcedirs'],
-                     includefiles=['.*\.py$'], symlinks=symlinks)
+                     includefiles=['.*\.py$','pyformexrc'], symlinks=symlinks)
     if extended:
         searchdirs = [ i[1] for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs'] ]
         for path in set(searchdirs):
@@ -1028,7 +1028,7 @@ def grepSource(pattern,options='',relative=True):
 def moduleList(package='all'):
     """Return a list of all pyFormex modules.
 
-    This is like :func:`listSource`, but returns the files in a
+    This is like :func:`sourceFiles`, but returns the files in a
     Python module syntax.
     """
     files = sourceFiles(relative=True)
