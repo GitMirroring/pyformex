@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -63,7 +63,6 @@ elif bindings == 'pyside2':
     pf.options.pyside = 2
 
 elif bindings == 'pyqt4':
-
     import sip
     try:
         sip.setapi('QDate', 2)
@@ -88,24 +87,39 @@ else:
 if not bindings:
     raise ValueError("\n"+"*"*40+"\nThe pyFormex GUI requires PySide, PySide2 or PyQt4.\nI could not find neither of them, so I can not continue.\nInstall PySide, PySide2 or PyQt4 (including its OpenGL component)\nand then retry."+"\n"+"*"*40)
 
+def loadX11Colors(filename):
+    """Load the X11 colors"""
+    x11colors = {}
+    with open(filename) as f:
+        for line in f:
+            s = line.strip().split()
+            name = ''.join(s[3:]).lower()
+            try:
+                x11colors[name] = tuple( int(i) for i in s[:3] )
+            except:
+                pass
+
+    return x11colors
+
+
 if pf.options.pyside==2:
-    print("WARNING: THIS IS AN EXPERIMENTAL PySide2 VERSION!")
-    print("SOME THINGS MAY NOT WORK PROPERLY!")
+    utils.warn("warn_pyside2")
     from PySide2.QtX11Extras import QX11Info as x11
     pf.X11 = x11.isPlatformX11() # DOES NOT WORK!!!
     pf.X11 = True
-    #x11.setNextStartupId(b"pyFormex")
+    pf.X11colors = loadX11Colors("/etc/X11/rgb.txt")
 
 else:
 
     try:
         QtGui.QColor.setAllowX11ColorNames(True)
         pf.X11 = True
+        pf.X11colors = {}
     except:
         print("WARNING: THIS IS NOT AN X11 WINDOW SYSTEM!")
         print("SOME THINGS MAY NOT WORK PROPERLY!")
         pf.X11 = False
-
+        pf.X11colors = {}
 
 
 # End

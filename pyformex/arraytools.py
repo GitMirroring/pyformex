@@ -55,7 +55,7 @@ from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from pyformex import zip, round
 
 
-__attributes__ = [ 'Float', 'Int', 'pi', 'DEG', 'RAD', 'golden_ratio' ]
+__attributes__ = [ 'Float', 'Int', 'DEG', 'RAD', 'golden_ratio' ]
 
 # default float and int types
 Float = np.float32
@@ -75,7 +75,7 @@ golden_ratio = 0.5 * (1.0 + sqrt(5.))
 ###########################################################
 
 def isInt(obj):
-    """Test if an object is an integer number
+    """Test if an object is an integer number.
 
     Returns
     -------
@@ -94,7 +94,7 @@ def isInt(obj):
 
 
 def isFloat(obj):
-    """Test if an object is a floating point number
+    """Test if an object is a floating point number.
 
     Returns
     -------
@@ -113,7 +113,7 @@ def isFloat(obj):
 
 
 def isNum(obj):
-    """Test if an object is an integer or a floating point number
+    """Test if an object is an integer or a floating point number.
 
     Returns
     -------
@@ -137,7 +137,7 @@ def isNum(obj):
 
 
 def checkInt(value,min=None,max=None):
-    """Check that a value is an int in the range min..max
+    """Check that a value is an int in the range min..max.
 
     Parameters
     ----------
@@ -180,7 +180,7 @@ def checkInt(value,min=None,max=None):
 
 
 def checkFloat(value,min=None,max=None):
-    """Check that a value is a float in the range min..max
+    """Check that a value is a float in the range min..max.
 
     Parameters
     ----------
@@ -247,7 +247,7 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
 
     Returns
     -------
-    checked_array: ndarray
+    array
         The checked_array is equivalent to the input data. It has the same
         contents and shape. It also has the same type, unless ``kind`` is
         is provided, in which case the result is converted to this type.
@@ -319,7 +319,7 @@ def checkArray1D(a,kind=None,allow=None,size=None):
 
     Returns
     -------
-    checked_array: 1D array
+    1D array
         The checked_array holds the same data as the input, but the shape
         is rveled to 1D. It also has the same type, unless ``kind`` is
         is provided, in which case the result is converted to this type.
@@ -432,7 +432,7 @@ def printar(s,a):
 
 
 def powers(x, n):
-    """Compute all the powers of x from zero up to n
+    """Compute all the powers of x from zero up to n.
 
     Parameters
     ----------
@@ -900,9 +900,11 @@ def dotpr (A,B,axis=-1):
 
     Parameters
     ----------
-    A, B: float array-like
-        Broadcast compatible arrays containing vectors in the direction of
-        axis.
+    A: float array-like
+        Array containing vectors in the direction of axis.
+    B: float array-like
+        Array containing vectors in the direction of axis. Same shape
+        as A, or broadcast-compatible.
     axis: int
         Axis of A and B in which direction the vectors are layed out.
         Default is the last axis. A and B should have the same length
@@ -1035,9 +1037,11 @@ def projection(A,B,axis=-1):
 
     Parameters
     ----------
-    A, B: float array-like
-        Broadcast compatible arrays containing vectors in the direction of
-        axis.
+    A: float array-like
+        Array containing vectors in the direction of axis.
+    B: float array-like
+        Array containing vectors in the direction of axis. Same shape
+        as A, or broadcast-compatible.
     axis: int
         Axis of A and B in which direction the vectors are layed out.
         Default is the last axis. A and B should have the same length
@@ -1118,9 +1122,11 @@ def orthog(A,B,axis=-1):
 
     Parameters
     ----------
-    A, B: float array-like
-        Broadcast compatible arrays containing vectors in the direction of
-        axis.
+    A: float array-like
+        Array containing vectors in the direction of axis.
+    B: float array-like
+        Array containing vectors in the direction of axis. Same shape
+        as A, or broadcast-compatible.
     axis: int
         Axis of A and B in which direction the vectors are layed out.
         Default is the last axis. A and B should have the same length
@@ -1154,7 +1160,7 @@ from numpy.linalg import norm
 
 
 def inside(p, mi, ma):
-    """Return true if point p is inside bbox defined by points mi and ma
+    """Return true if point p is inside bbox defined by points mi and ma.
 
     Parameters
     ----------
@@ -1207,7 +1213,7 @@ def unitVector(v):
     Returns
     -------
     : (3,) shaped float array
-        A unit vector along the specified direction
+        A unit vector along the specified direction.
 
     Examples
     --------
@@ -1229,25 +1235,34 @@ def unitVector(v):
 
 
 def rotationMatrix(angle,axis=None,angle_spec=DEG):
-    """Return a rotation matrix over angle, optionally around axis.
+    """Create a 2D or 3D rotation matrix over angle, optionally around axis.
 
-    The angle is specified in degrees, unless angle_spec=RAD is specified.
-    If axis is None (default), a 2x2 rotation matrix is returned.
-    Else, axis should specify the rotation axis in a 3D world. It is either
-    one of 0,1,2, specifying a global axis, or a vector with 3 components
-    specifying an axis through the origin.
-    In either case a 3x3 rotation matrix is returned.
-    Note that:
+    Parameters
+    ----------
+    angle: float
+        Rotation angle, by default in degrees.
+    axis: int or (3,) float array-like, optional
+        If not provided, a 2D rotation matrix is returned.
+        If provided, it specifies the rotation axis in a 3D world. It is either
+        one of 0,1,2, specifying a global axis, or a vector with 3 components
+        specifying an axis through the origin. The returned matrix is 3D.
+    angle_spec: float, DEG or RAD, optional
+        The default (DEG) interpretes the angle in degrees. Use RAD to
+        specify the angle in radians.
 
-    - rotationMatrix(angle,[1,0,0]) == rotationMatrix(angle,0)
-    - rotationMatrix(angle,[0,1,0]) == rotationMatrix(angle,1)
-    - rotationMatrix(angle,[0,0,1]) == rotationMatrix(angle,2)
+    Returns
+    -------
+    float array
+        Rotation matrix which will rotate a vector over the specified angle.
+        Shape is (3,3) if axis is specified, or (2,2) if not.
 
-    but the latter functions calls are more efficient.
-    The result is returned as an array.
+    See also
+    --------
+    rotmat: rotation matrix specified by three points in space
+    trfMatrix: transformation matrix to transform 3 points
 
-    Examples:
-
+    Examples
+    --------
     >>> rotationMatrix(30.,1)
     array([[ 0.87,  0.  , -0.5 ],
            [ 0.  ,  1.  ,  0.  ],
@@ -1362,11 +1377,12 @@ def trfMatrix(x, y):
     return r, t
 
 
-def rotMatrix(u,w=[0., 0., 1.],n=3):
+# TODO: this should be replaced with rotmat
+def rotMatrix(u,w=[0., 0., 1.]):
     """Create a rotation matrix that rotates axis 0 to the given vector.
 
     u is a vector representing the
-    Return either a 3x3(default) or 4x4(if n==4) rotation matrix.
+    Return a 3x3 rotation matrix.
     """
     u = unitVector(u)
 
@@ -1383,12 +1399,7 @@ def rotMatrix(u,w=[0., 0., 1.],n=3):
 
     m = row_stack([u, v, w])
 
-    if n != 4:
-        return m
-    else:
-        a = identity(4)
-        a[0:3, 0:3] = m
-        return a
+    return m
 
 # HOW DOES THIS DEAL WITH GIMBALL LOCK?
 def rotationAnglesFromMatrix(mat,angle_spec=DEG):
@@ -1410,6 +1421,7 @@ def rotationAnglesFromMatrix(mat,angle_spec=DEG):
 
 
 # WHAT IF EITHER vec1 or vec2 is // to upvec?
+# TODO: this should be replaced with rotationMatrix or rotmat
 def vectorRotation(vec1,vec2,upvec=None):
     """Return a rotation matrix for rotating vector vec1 to vec2.
 
@@ -1443,20 +1455,31 @@ def vectorRotation(vec1,vec2,upvec=None):
     return mat
 
 
-#
-# Some useful array functions
-#
+
+###########################################################################
+##
+##   Some useful array functions
+##
+#########################
 
 def addAxis(A,axis,warn=True):
     """Add an additional axis with length 1 to an array.
 
-    Parameters:
+    Parameters
+    ----------
+    A : array-like
+    axis: int
+        Position in the expanded array where the new axis is created.
 
-    - `A` : array
-    - `axis`: int: position in the expanded array where the new axis is
-      positioned.
+    Returns
+    -------
+    array-like
+        Same type and data as A, but shape has one extra axis with length 1
+        in the specified position.
 
-    This function is equivalent to numpy,expand_dims. If a negative value
+    Note
+    ----
+    This function is now equivalent to numpy.expand_dims. If a negative value
     is specified, a warning will be issued because of broken compatibility
     with older pyFormex versions.
 

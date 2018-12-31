@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -26,6 +26,10 @@
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
+
+from OpenGL import GL, GLU
+
 import pyformex as pf
 
 from pyformex import utils, coords
@@ -43,10 +47,6 @@ from .camera import Camera
 from .renderer import Renderer
 from .scene import Scene, ItemList
 
-import numpy as np
-
-from OpenGL import GL, GLU
-
 
 def glVersion(mode='all'):
     return OrderedDict([
@@ -60,8 +60,7 @@ def glVersion(mode='all'):
 libGL = None
 
 def loadLibGL():
-    # TODO
-    # BV: UGLY! WE SHOULD GET RID OF THIS
+    # TODO: UGLY! WE SHOULD GET RID OF THIS
     global libGL
     if libGL is None and pf.X11:
         from ctypes import cdll
@@ -587,7 +586,6 @@ class Canvas(object):
 
     def __init__(self,settings={}):
         """Initialize an empty canvas with default settings."""
-        #print("NEW CANVAS %s" % id(self))
         from pyformex.gui import views
         loadLibGL()
         self.scene = Scene(self)
@@ -600,13 +598,11 @@ class Canvas(object):
         self.rendermode = None
         self.setRenderMode(pf.cfg['draw/rendermode'])
         self.resetLighting()
-        #print("INIT: %s, %s" %(self.rendermode,self.settings.fill))
         self.view_angles = views.ViewAngles()
         self.cursor = None
         self.focus = False
         pf.debug("Canvas Setting:\n%s"% self.settings, pf.DEBUG.DRAW)
         self.makeCurrent()  # we need correct OpenGL context
-        #print("CANVAS",glVersion())
 
 
     @property
@@ -726,7 +722,6 @@ class Canvas(object):
         If no mode is specified, the current wiremode is used. A negative
         value inverses the state.
         """
-        #print("CANVAS.setWireMode %s %s" % (state, mode))
         oldstate = self.settings.wiremode
         if mode is None:
             mode = abs(oldstate)
@@ -744,7 +739,6 @@ class Canvas(object):
         Furthermore, if a Canvas method do_ATTR is defined, it will be called
         with the old and new toggle state as a parameter.
         """
-        #print("CANVAS.setTogggle %s = %s"%(attr,state))
         oldstate = self.settings[attr]
         if state not in [True, False]:
             state = not oldstate
@@ -824,6 +818,7 @@ class Canvas(object):
         - `image`: an image to be set.
         """
         self.scene.backgrounds.clear()
+        #print("SETBACKGROUND %s" % color)
         if color is not None:
             self.settings.update(dict(bgcolor=color))
         if image is not None:

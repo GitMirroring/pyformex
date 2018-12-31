@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -101,6 +101,9 @@ def saneColor(color=None):
 
     >>> print(saneColor('red'))
     [ 1.  0.  0.]
+
+    >>> print(saneColor('grey90'))
+    [ 0.9  0.9  0.9]
 
     """
     if color is None:

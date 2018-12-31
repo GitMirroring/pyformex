@@ -51,11 +51,12 @@ RGB values in 0..1 range and luminance.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
+import pyformex as pf
 import pyformex.arraytools as at
 from pyformex.odict import OrderedDict
-import numpy as np
-#  Int, concatenate
+
 
 def GLcolor(color):
     """Convert a color to an OpenGL RGB color.
@@ -64,7 +65,7 @@ def GLcolor(color):
     The input can be any of the following:
 
     - a QColor
-    - a string specifying the Xwindow name of the color
+    - a string specifying the X11 name of the color
     - a hex string '#RGB' with 1 to 4 hexadecimal digits per color
     - a tuple or list of 3 integer values in the range 0..255
     - a tuple or list of 3 float values in the range 0.0..1.0
@@ -94,6 +95,10 @@ def GLcolor(color):
     # Check if it is a palette color name
     if isinstance(col, str) and col in palette:
         col = palette[col]
+
+    # str defined in pf.X11colors:
+    if isinstance(col, str) and col in pf.X11colors:
+        col = pf.X11colors[col]
 
     # str or QtCore.Globalcolor: convert to QColor
     if ( isinstance(col, str) or
