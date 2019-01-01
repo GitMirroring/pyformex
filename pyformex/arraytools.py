@@ -31,28 +31,32 @@ to existing NumPy functions but offer some extended functionality.
 Note
 ----
     While these functions were historically developed for pyFormex,
-    they could easily be used outside of it by removing the very few
-    pyFormex dependencies.
+    this module only depends on numpy and can be used outside
+    of pyFormex without changes.
 
 Definitions imported from numpy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 These all have the obvious meaning. Seed numpy documentation for details:
-**pi**, **sin**, **cos**, **arcsin**, **arccos**, **arctan**, **arctan2**,
+**pi**, **sin**, **cos**, **tan**,
+**arcsin**, **arccos**, **arctan**, **arctan2**,
 **sqrt**, **abs**
+**linalg.norm**
 
 """
 from __future__ import absolute_import, division, print_function
 
-from numpy import *   # TODO: REMOVE
-
-
 from itertools import combinations, permutations
 import numpy as np
 
+# TODO: REMOVE
+from numpy import *
+
 # TODO: move this to script globals
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
-from pyformex import zip, round
+
+# TODO: this should be merged with the norm2, norm, min, max functions
+# from plugins.postproc
+from numpy.linalg import norm
 
 
 __attributes__ = [ 'Float', 'Int', 'DEG', 'RAD', 'golden_ratio' ]
@@ -62,7 +66,7 @@ Float = np.float32
 Int = np.int32
 
 # Some constants
-DEG = pi/180.
+DEG = np.pi/180.
 """float: multiplier to transform degrees to radians = pi/180."""
 RAD = 1.
 """float: multiplier to transform radians to radians"""
@@ -290,7 +294,7 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
         a = np.asarray(a)
         if shape is not None:
             shape = np.asarray(shape)
-            w = where(shape >= 0)[0]
+            w = np.where(shape >= 0)[0]
             if (np.asarray(a.shape)[w] != shape[w]).any():
                 raise ValueError
         if kind is not None:
@@ -1154,10 +1158,6 @@ def orthog(A,B,axis=-1):
     return A - parallel(A,B,axis=axis)
 
 
-# TODO: this should be merged with the norm2, norm, min, max functions
-# from plugins.postproc
-from numpy.linalg import norm
-
 
 def inside(p, mi, ma):
     """Return true if point p is inside bbox defined by points mi and ma.
@@ -1190,15 +1190,6 @@ def inside(p, mi, ma):
     """
     p = np.asarray(p)
     return (p >= mi).all() and (p <= ma).all()
-
-# deprecated
-isClose = np.isclose
-
-# deprecated
-def anyVector(v):
-    from pyformex.utils import warn
-    warn("depr_anyVector")
-    return checkArray(v,shape=(3,),kind='f',allow='i')
 
 
 def unitVector(v):
@@ -1314,7 +1305,8 @@ def rotmat(x):
 
         - the origin is at point x0,
         - the 0 axis is along the direction x1-x0
-        - the 1 axis is in the plane (x0,x1,x2) with x2 lying at the positive side.
+        - the 1 axis is in the plane (x0,x1,x2) with x2 lying
+          at the positive side.
 
     Notes
     -----
@@ -1401,24 +1393,6 @@ def rotMatrix(u,w=[0., 0., 1.]):
 
     return m
 
-# HOW DOES THIS DEAL WITH GIMBALL LOCK?
-def rotationAnglesFromMatrix(mat,angle_spec=DEG):
-    """Return rotation angles from rotation matrix mat.
-
-    This returns the three angles around the global axes 0, 1 and 2.
-    The angles are returned in degrees, unless angle_spec=RAD.
-    """
-    rx = arctan(mat[1, 2]/mat[2, 2])
-    ry = -arcsin(mat[0, 2])
-    rz = arctan(mat[0, 1]/mat[0, 0])
-    for rxi in [rx, pi+rx]:
-        for ryi in [ry, pi-ry]:
-            for rzi in [rz, pi+rz]:
-                R = dot(dot(rotationMatrix(rxi, 0, RAD), rotationMatrix(ryi, 1, RAD)), rotationMatrix(rzi, 2, RAD))
-                T = np.isclose(mat, R, rtol=1.e-3, atol=1.e-3)
-                if T.all():
-                    return rxi / angle_spec, ryi / angle_spec, rzi / angle_spec
-
 
 # WHAT IF EITHER vec1 or vec2 is // to upvec?
 # TODO: this should be replaced with rotationMatrix or rotmat
@@ -1454,6 +1428,24 @@ def vectorRotation(vec1,vec2,upvec=None):
     mat = np.dot(mat1, mat2)
     return mat
 
+# HOW DOES THIS DEAL WITH GIMBALL LOCK?
+def rotationAnglesFromMatrix(mat,angle_spec=DEG):
+    """Return rotation angles from rotation matrix mat.
+
+    This returns the three angles around the global axes 0, 1 and 2.
+    The angles are returned in degrees, unless angle_spec=RAD.
+    """
+    rx = arctan(mat[1, 2]/mat[2, 2])
+    ry = -arcsin(mat[0, 2])
+    rz = arctan(mat[0, 1]/mat[0, 0])
+    for rxi in [rx, pi+rx]:
+        for ryi in [ry, pi-ry]:
+            for rzi in [rz, pi+rz]:
+                R = dot(dot(rotationMatrix(rxi, 0, RAD), rotationMatrix(ryi, 1, RAD)), rotationMatrix(rzi, 2, RAD))
+                T = np.isclose(mat, R, rtol=1.e-3, atol=1.e-3)
+                if T.all():
+                    return rxi / angle_spec, ryi / angle_spec, rzi / angle_spec
+
 
 
 ###########################################################################
@@ -1462,111 +1454,138 @@ def vectorRotation(vec1,vec2,upvec=None):
 ##
 #########################
 
-def addAxis(A,axis,warn=True):
+def addAxis(a,axis,warn=True):
     """Add an additional axis with length 1 to an array.
 
     Parameters
     ----------
-    A : array-like
+    a : array-like
+        The array in wich to add an extra axis.
     axis: int
         Position in the expanded array where the new axis is created.
 
     Returns
     -------
     array-like
-        Same type and data as A, but shape has one extra axis with length 1
+        Same type and data as `a`, but shape has one extra axis with length 1
         in the specified position.
 
     Note
     ----
     This function is now equivalent to numpy.expand_dims. If a negative value
     is specified, a warning will be issued because of broken compatibility
-    with older pyFormex versions.
+    with older pyFormex versions (<= 1.0.4).
 
+    Examples
+    --------
     >>> A = array([[1,2,3],[4,5,6]])
+    >>> addAxis(A,0)
+    array([[[1, 2, 3],
+            [4, 5, 6]]])
     >>> addAxis(A,1)
     array([[[1, 2, 3]],
     <BLANKLINE>
            [[4, 5, 6]]])
+    >>> addAxis(A,-1)
+    array([[[1],
+            [2],
+            [3]],
+    <BLANKLINE>
+           [[4],
+            [5],
+            [6]]])
     """
     if warn and axis < 0:
         from pyformex.utils import warn
         warn('warn_addAxis_changed')
-    return np.expand_dims(A,axis)
+    return np.expand_dims(a,axis)
 
 
 def growAxis(a,add,axis=-1,fill=0):
-    """Increase the length of a single array axis.
+    """Increase the length of an array axis.
 
-    The specified axis of the array `a` is increased with a value `add` and
-    the new elements all get the value `fill`.
+    Parameters
+    ----------
+    a : array-like
+        The array in which to extend n axis.
+    add: int
+        The length over which the specified axis should grow.
+        If add<=0, the array is returned unchanged.
+    axis: int
+        Position of the target axis in the array. Default is last (-1).
+    fill: int or float
+        Value to set the new elements along the grown axis to.
 
-    Parameters:
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but length of specified axis has been
+        increased with a value `add` and the new elements are filled with
+        the value `fill`.
 
-    - `a`: array.
+    Raises
+    ------
+    ValueError:
+        If the specified axis exceeds the array dimensions.
 
-    - `add`: int
-      The value to add to the axis length. If<=0, the unchanged array
-      is returned.
-
-    - `axis`: int
-      The axis to change, default -1 (last).
-
-    - `fill`: int or float
-      The value to set the new elements to.
-
-    Returns an array with same dimension and type as `a`, but with a length along
-    `axis` equal to ``a.shape[axis]+add``. The new elements all have the
-    value `fill`.
-
-    Example:
-
-      >>> growAxis([[1,2,3],[4,5,6]],2)
-      array([[1, 2, 3, 0, 0],
-             [4, 5, 6, 0, 0]])
-
+    Examples
+    --------
+    >>> growAxis([[1,2,3],[4,5,6]],2)
+    array([[1, 2, 3, 0, 0],
+           [4, 5, 6, 0, 0]])
+    >>> growAxis([[1,2,3],[4,5,6]],1,axis=0,fill=-3)
+    array([[ 1,  2,  3],
+           [ 4,  5,  6],
+           [-3, -3, -3]])
+    >>> growAxis([[1,2,3],[4,5,6]],-1)
+    array([[1, 2, 3],
+           [4, 5, 6]])
     """
     a = np.asarray(a)
-    if axis >= len(a.shape):
-        raise ValueError("No such axis number!")
+    if axis >= a.ndim or axis < -a.ndim:
+        raise ValueError("Array with ndim %s has no axis %s" % (a.ndim,axis))
     if add <= 0:
         return a
     else:
         missing = list(a.shape)
         missing[axis] = add
-        return concatenate([a, fill * ones(missing, dtype=a.dtype)], axis=axis)
+        return np.concatenate([a, fill * np.ones(missing, dtype=a.dtype)], axis=axis)
 
 
 def reorderAxis(a,order,axis=-1):
     """Reorder the planes of an array along the specified axis.
 
-    The elements of the array are reordered along the specified axis
-    according to the specified order.
+    Parameters
+    ----------
+    a : array-like
+        The array in which to reorder the elements.
+    order: int array-like | str
+        Specifies how to reorder the elements. It can be an integer index
+        which should be a permutation of `arange(a.shape[axis]). Each value
+        in the index specified the old index of the elements that should be
+        placed at its position. This is equivalent to `a.take(order,axis)`.
 
-    Parameters:
+        `order` can also be one of the following predefined sting values,
+        resulting in the corresponding renumbering scheme being generated:
 
-    - `a`: array_like
-    - `order`: specifies how to reorder the elements. It is either one
-      of the special string values defined below, or else it is an index
-      holding a permutation of `arange(self.nelems()`. Each value specifies the
-      index of the old element that should be placed at its position.
-      Thus, the order values are the old index numbers at the position of the
-      new index number.
+        - 'reverse': the elements along axis are placed in reverse order
+        - 'random': the elements along axis are placed in random order
 
-      `order` can also take one of the following predefined values,
-      resulting in the corresponding renumbering scheme being generated:
+    axis: int
+        The axis of the array along which the elements are to be reordered.
+        Default is last (-1).
 
-      - 'reverse': the elements along axis are placed in reverse order
-      - 'random': the elements along axis are placed in random order
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but the element planes are along `axis`
+        have been reordered.
 
-    Returns an array with the same elements of self, where only the order
-    along the specified axis has been changed.
-
-    Example::
-
-      >>> reorderAxis([[1,2,3],[4,5,6]], [2,0,1])
-      array([[3, 1, 2],
-             [6, 4, 5]])
+    Examples
+    --------
+    >>> reorderAxis([[1,2,3],[4,5,6]], [2,0,1])
+    array([[3, 1, 2],
+           [6, 4, 5]])
 
     """
     a = np.asarray(a)
@@ -1581,21 +1600,40 @@ def reorderAxis(a,order,axis=-1):
 
 
 def reverseAxis(a,axis=-1):
-    """Reverse the elements along a computed axis.
+    """Reverse the order of the elements along an axis.
 
-    Example::
+    Parameters
+    ----------
+    a : array-like
+        The array in which to reorder the elements.
+    axis: int
+        The axis of the array along which the elements are to be reordered.
+        Default is last (-1).
 
-      >>> reverseAxis([[1,2,3],[4,5,6]],0)
-      array([[4, 5, 6],
-             [1, 2, 3]])
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but the elements along `axis` are now
+        in reversed order.
 
-    Note that if the axis is known in advance, it may be more efficient to use
-    an indexing operation::
+    Note
+    ----
+    This function is especially useful if axis has a computed value.
+    If the axis is known in advance, it is more efficient to use
+    an indexing operation. Thus the following two are equivalent::
 
-      >>> A = array([[1,2,3],[4,5,6]])
-      >>> print(A[:,::-1])
-      [[3 2 1]
-       [6 5 4]]
+      reverseAxis(A,-1)
+      A[...,::-1]
+
+    Examples
+    --------
+    >>> A = array([[1,2,3],[4,5,6]])
+    >>> reverseAxis(A)
+    array([[3, 2, 1],
+           [6, 5, 4]])
+    >>> A[...,::-1]
+    array([[3, 2, 1],
+           [6, 5, 4]])
 
     """
     return reorderAxis(a, 'reverse', axis)
