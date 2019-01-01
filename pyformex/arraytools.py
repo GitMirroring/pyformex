@@ -985,10 +985,12 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
         Axis of A in which direction the vectors are layed out.
     on_zeros: 'n', 'e' or 'i'
         Specifies how to treat occurrences of zero length vectors (having
-        all components equal to zero).
+        all components equal to zero):
+
         - 'n': return a vector of nan values
         - 'e': raise a ValueError
         - 'i': ignore zero vectors and return them as such.
+
     ignore_zeros: bool
          (Deprecated) Equivalent to specifying ``on_zeros='i'``.
 
@@ -1463,6 +1465,7 @@ def addAxis(a,axis,warn=True):
         The array in wich to add an extra axis.
     axis: int
         Position in the expanded array where the new axis is created.
+        Should be in the range [-a.ndim,a.ndim].
 
     Returns
     -------
@@ -1561,7 +1564,7 @@ def reorderAxis(a,order,axis=-1):
         The array in which to reorder the elements.
     order: int array-like | str
         Specifies how to reorder the elements. It can be an integer index
-        which should be a permutation of `arange(a.shape[axis]). Each value
+        which should be a permutation of `arange(a.shape[axis])`. Each value
         in the index specified the old index of the elements that should be
         placed at its position. This is equivalent to `a.take(order,axis)`.
 
@@ -1620,10 +1623,8 @@ def reverseAxis(a,axis=-1):
     ----
     This function is especially useful if axis has a computed value.
     If the axis is known in advance, it is more efficient to use
-    an indexing operation. Thus the following two are equivalent::
-
-      reverseAxis(A,-1)
-      A[...,::-1]
+    an indexing operation. Thus **reverseAxis(A,-1)** is equivalent to
+    **A[...,::-1]**.
 
     Examples
     --------
@@ -1642,27 +1643,32 @@ def reverseAxis(a,axis=-1):
 def interleave(a,b):
     """Interleave two arrays along their first axis.
 
-    Parameters:
+    Parameters
+    ----------
+    a: array-like
+        First array
+    b: array-like
+        Second array, with same type and shape as `a`, except that the first
+        dimension may be one less than that of `a`, and if data type of `b`
+        can be one that is convertible to that of `a`.
 
-    - `a`: array-like.
-    - `b`: array-like, with same type and shape as `a`, except that first
-      dimension may be one less than that of `a`, and if data type of b can
-      be converted
+    Returns
+    -------
+    array-like
+        An array with interleaved rows from `a` and `b`. The array has the
+        datatype of `a` and its first axis has the combined length of that
+        of `a` and `b`.
 
-    Returns an array with interleaved slices from a and b. The array has the
-    datatype of a and its first axis has the combined length of that of a and
-    b.
-
-    Examples:
-
-      >>> interleave(arange(4), 10*arange(3))
-      array([ 0,  0,  1, 10,  2, 20,  3])
-      >>> a = arange(8).reshape(2,4)
-      >>> print(interleave(a,10*a))
-      [[ 0  1  2  3]
-       [ 0 10 20 30]
-       [ 4  5  6  7]
-       [40 50 60 70]]
+    Examples
+    --------
+    >>> interleave(arange(4), 10*arange(3))
+    array([ 0,  0,  1, 10,  2, 20,  3])
+    >>> a = arange(8).reshape(2,4)
+    >>> print(interleave(a,10*a))
+    [[ 0  1  2  3]
+     [ 0 10 20 30]
+     [ 4  5  6  7]
+     [40 50 60 70]]
 
     """
     a = np.asarray(a)
@@ -1679,20 +1685,26 @@ def multiplex(a,n,axis,warn=True):
     """Multiplex an array over a length n in direction of a new axis.
 
     Inserts a new axis in the array at the specified position and repeats
-    the data of the array n times in the direction of the new axis.
+    the data of the array `n` times in the direction of the new axis.
 
-    Parameters:
+    Parameters
+    ----------
+    a: array-like
+        The input array.
+    n: int
+        Number of times to repeat the data in direction of `axis`.
+    axis: int, olptional
+        Position of the new axis in the expanded array. Should be
+        in the range -a.ndim..a.ndim.
 
-    - `a` : array
-    - `n` : int: number of times to repeat the data in direction of axis
-    - `axis`: int: position of the new axis in the expanded array. Should be
-      in the range -a.ndim-1 .. a.ndim.
+    Returns
+    -------
+    array
+        An array with n times the original data repeated in the direction
+        of the specified axis.
 
-    Returns an array with n times the original data repeated in the direction
-    of the specified axis.
-
-    Example:
-
+    Examples
+    --------
     >>> a = arange(6).reshape(2,3)
     >>> print(a)
     [[0 1 2]
@@ -1722,45 +1734,31 @@ def multiplex(a,n,axis,warn=True):
         warn('warn_multiplex_changed')
     return addAxis(a, axis, warn=False).repeat(n, axis=axis)
 
-# Removed stack: use np.stack
-# def stack(al,axis=0):
-#     """Stack a list of arrays along a new axis.
-
-#     al is a list of arrays all of the same shape.
-#     The return value is a new array with one extra axis, along which the
-#     input arrays are stacked. The position of the new axis can be specified,
-#     and is the first axis by default.
-
-#     >>> arrays = [np.random.randn(3, 4) for _ in range(10)]
-#     >>> stack(arrays, axis=0).shape
-#     (10, 3, 4)
-#     >>> stack(arrays, axis=1).shape
-#     (3, 10, 4)
-#     >>> stack(arrays, axis=2).shape
-#     (3, 4, 10)
-#     >>> a = np.array([1, 2, 3])
-#     >>> b = np.array([2, 3, 4])
-#     >>> stack((a, b))
-#     array([[1, 2, 3],
-#            [2, 3, 4]])
-#     >>> np.stack((a, b), axis=-1)
-#     array([[1, 2],
-#            [2, 3],
-#            [3, 4]])
-
-#     """
-#     return concatenate([addAxis(ai, axis) for ai in al], axis=axis)
-
 
 def concat(al,axis=0):
-    """Smart array concatenation ignoring empty arrays
+    """Smart array concatenation ignoring empty arrays.
 
-    This works just like numpy.concatenate, but allows empty arrays
+    Parameters
+    ----------
+    al: list of arrays
+        All arrays should have same shape except for the length of
+        the concatenation axis, or be empty arrays.
+    axis: int
+        The axis along which the arrays are concatenated.
+
+    Returns
+    -------
+    :array
+        The concatenation of all non-empty arrays in the list,
+        or an empty array if all arrays in the list are empty.
+
+    Note
+    ----
+    This is just like numpy.concatenate, but allows empty arrays
     in the list and silently ignores them.
 
-    Returns the concatenation of all non-empty arrays in the list,
-    or an empty array if all arrays in the list are empty.
-
+    Examples
+    --------
     >>> concat([array([0,1]),array([]),array([2,3])])
     array([0, 1, 2, 3])
 
@@ -1775,84 +1773,166 @@ def concat(al,axis=0):
 def minmax(a,axis=-1):
     """Compute the minimum and maximum along an axis.
 
-    a is an array.
-    Returns an array of the same type as the input array, and with the
-    same shape, except for the specified axis, which will have length 2.
-    Along this axis are stored the minimum and maximum values along
-    that axis in the input array.
+    Parameters
+    ----------
+    a: array-like
+        The data array for which to compute the minimum and maximum.
+    axis: int
+        The array axis along which to compute the minimum and maximum.
 
-    Example:
+    Returns
+    -------
+    : array
+        The array has the same dtype as `a`. It also has the same shape,
+        except for the specified axis, which will have a length of 2.
+        The first value along this axis holds the minimum value of the input,
+        the second holds the maximum value.
 
-      >>> a = array([[ [1.,0.,0.], [0.,1.,0.] ],
-      ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
-      >>> print(minmax(a,axis=1))
-      [[[ 0. 0. 0.]
-        [ 1. 1. 0.]]
-      <BLANKLINE>
-       [[ 0. 0. 0.]
-        [ 2. 2. 0.]]]
+    Examples
+    --------
+    >>> a = array([[ [1.,0.,0.], [0.,1.,0.] ],
+    ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
+    >>> print(minmax(a,axis=1))
+    [[[ 0. 0. 0.]
+      [ 1. 1. 0.]]
+    <BLANKLINE>
+     [[ 0. 0. 0.]
+      [ 2. 2. 0.]]]
     """
     return np.stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
 
 
 def abat(a,b):
-    """Compute the matrix product a * b * at
+    """Compute the matrix product a * b * at.
 
-    a is an (m,n) array
-    b is an (n,n) array
+    Parameters
+    ----------
+    a: array-like, 2-dim
+        Array with shape (m,n).
+    b: array-like, 2-dim
+        Array with square shape (n,n).
+
+    Returns
+    -------
+    :array
+        Array with shape (m,m) holding the matrix product a * b * at.
+
+    See Also
+    --------
+    atba
+
+    Examples
+    --------
+    >>> abat([[1],[2]],[[3]])
+    array([[ 3,  6],
+           [ 6, 12]])
+    >>> abat([[1,2]],[[0,1],[2,3]])
+    array([[18]])
     """
+    a = checkArray(a,ndim=2)
+    b = checkArray(b,shape=(a.shape[1],a.shape[1]))
     return np.dot( np.dot(a,b) , a.T )
 
 
 def atba(a,b):
     """Compute the matrix product at * b * a
 
-    a is an (n,m) array
-    b is an (n,n) array
+    Parameters
+    ----------
+    a: array-like, 2-dim
+        Array with shape (n,m).
+    b: array-like, 2-dim
+        Array with square shape (n,n).
 
+    Returns
+    -------
+    :array
+        Array with shape (m,m) holding the matrix product at * b * a.
+
+    Note
+    ----
     This multiplication typically occurs when rotating a symmetric tensor b
     to axes defined by the rotation matrix a.
+
+    See Also
+    --------
+    abat
+
+    Examples
+    --------
+    >>> atba([[1,2]],[[3]])
+    array([[ 3,  6],
+           [ 6, 12]])
+    >>> atba([[1],[2]],[[0,1],[2,3]])
+    array([[18]])
     """
+    a = checkArray(a,ndim=2)
+    b = checkArray(b,shape=(a.shape[0],a.shape[0]))
     return np.dot( np.dot(a.T,b) , a )
 
 
-def stretch(a,range=(0,1),axis=None):
-    """Stretch the values of an array to fill the given range.
+def stretch(a,min=None,max=None,axis=None):
+    """Scale the values of an array to fill a given range.
 
-    Parameters:
+    Parameters
+    ----------
+    a: array_like, int or float
+        Input data.
+    min: int or float, optional
+        The targeted minimum value in the array. Same type as `a`.
+        If not provided, the minimum of a is used.
+    max: int or float, optional
+        The targeted maximum value in the array. Same type as `a`.
+        If not provided, the maximum of a is used.
+    axis: int, optional
+        If provided, each slice along the specified axis is
+        independently scaled.
 
-    - `a`: array_like. Input data.
+    Returns
+    -------
+    : array
+        Array of the same type and size as the input array, but in which
+        the values have been linearly scaled to fill the specified range.
 
-    - `range`: tuple (min,max). The lower and upper bounds of the range.
-       Default is (0,1).
-
-    - `axis`: if provided, each slice along the specified axis is
-      independently stretched to the given range.
-
-    Returns an array of the same type and size as the input array, but in which
-    the values have been linearly scaleded to fill the specified range.
-
-    Example:
-
-      >>> stretch([1.,2.,3.])
-      array([ 0. , 0.5, 1. ])
-      >>> stretch(arange(6).reshape(3,2),axis=0,range=(20,30))
-      array([[20, 20],
-             [25, 25],
-             [30, 30]])
+    Examples
+    --------
+    >>> stretch([1.,2.,3.],min=0,max=1)
+    array([ 0. , 0.5, 1. ])
+    >>> A = arange(6).reshape(2,3)
+    >>> stretch(A,min=20,max=30)
+    array([[20, 22, 24],
+           [26, 28, 30]])
+    >>> stretch(A,min=20,max=30,axis=1)
+    array([[20, 25, 30],
+           [20, 25, 30]])
+    >>> stretch(A,max=30)
+    array([[ 0,  6, 12],
+           [18, 24, 30]])
+    >>> stretch(A,min=2,axis=1)
+    array([[2, 4, 5],
+           [2, 4, 5]])
+    >>> stretch(A.astype(Float),min=2,axis=1)
+    array([[ 2. ,  3.5,  5. ],
+           [ 2. ,  3.5,  5. ]], dtype=float32)
     """
     a = np.asarray(a)
     atype = a.dtype
-    rmin,rmax = range
-    if not rmin < rmax:
+    if min is None:
+        min = a.min()
+    if max is None:
+        max = a.max()
+    if not min < max:
         raise ValueError('max must be larger than min in `rng` parameter.')
 
     amin = a.min(axis=axis)
     amax = a.max(axis=axis)
+    if axis is not None:
+        amin = addAxis(amin,axis)
+        amax = addAxis(amax,axis)
     sc = amax-amin
     if atype.kind == 'i':
         sc = sc.astype(Float)
-    b = (a-amin) / sc * (rmax-rmin) + rmin
+    b = (a-amin) / sc * (max-min) + min
     if atype.kind == 'i':
         b = b.round()
     return b.astype(atype)
@@ -1861,21 +1941,28 @@ def stretch(a,range=(0,1),axis=None):
 def horner(a, u):
     """Compute the value of a polynom using Horner's rule.
 
-    Parameters:
+    Parameters
+    ----------
+    a: float array-like (n+1,nd)
+        `nd`-dimensional coefficients of a polynom of degree `n` ``n`` *n* **n** in a scalar variable `u`. The coefficients are in order of increasing degree.
+    u: float array-like (nu)
+        Parametric values where the polynom is to be evaluated.
 
-    - `a`: float(n+1,nd), `nd`-dimensional coefficients of the polynom of
-      degree `n`, starting from lowest degree.
-    - `u`: float(nu), parametric values where the polynom is evaluated
+    Returns
+    -------
+    :float array(nu,nd)
+        The nd-dimensional values of the polynom at the specified `nu`
+        parameter values.
 
-    Returns float(nu,nd), nd-dimensional values of the polynom.
-
+    Examples
+    --------
     >>> print(horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0]))
     [[ 1.5 2.  2.5]
      [ 2.  3.  4. ]]
 
     """
-    a = np.asarray(a)
-    u = np.asarray(u).reshape(-1, 1)
+    a = checkArray(a,ndim=2,kind='f',allow='i')
+    u = checkArray(u,ndim=1,kind='f',allow='i').reshape(-1,1)
     c = a[-1]
     for i in range(-2, -1-len(a), -1):
         c = c * u + a[i]
@@ -1885,19 +1972,25 @@ def horner(a, u):
 def solveMany(A,b,direct=True):
     """Solve many systems of linear equations.
 
-    Parameters:
+    Parameters
+    ----------
+    A: (ndof,ndof,nsys) shaped float array
+        Coefficient matrices for nsys systems of ndof linear equations
+        in ndof unknowns.
+    b: (ndof,nrhs,nsys) shaped float array
+        Right hand sides for each of the nsys systems of linear equations.
+        Each of the nsys systems is solved simultaneously for nrhs right
+        hand sides.
+    direct: bool
+        If True (default), systems with ndof=1, 2 or 3 are
+        solved with a (faster) direct method instead of using the general
+        linear equation solver.
 
-    - `A`: (ndof,ndof,nsys) shaped float array, containing nsys coefficient
-      matrices of systems of ndof linear equations in ndof unknowns.
-    - `b`: (ndof,nrhs,nsys) shaped float array, containing nrhs right hand
-      sides for each of the nsys systems of linear equations. Each of the
-      nsys systems is solved simultaneously for the nrhs right hand sides.
-    - `direct`: bool: if True (default), systems with ndof=1, 2 or 3 are
-      solved with a (faster) direct method instead of using the general
-      linear equation solver.
-
-    Returns: a float array `x` with same shape as `b`, where ``x[:,i,j]``
-    solves the system of linear equations A[:,:,j].x[:,i,j] = b[:,i,j].
+    Returns
+    -------
+    x: float array with same shape as `b`
+        The set of values ``x[:,i,j]`` solves the system of linear equations
+        A[:,:,j].x[:,i,j] = b[:,i,j].
 
     """
     ndof, nrhs, nsys = b.shape
@@ -1926,6 +2019,157 @@ def solveMany(A,b,direct=True):
         x = dstack([linalg.solve(A[:,:, i], b[:,:, i]) for i in range(nsys)])
 
     return x
+
+def cubicEquation(a, b, c, d):
+    """Solve a cubiq equation using a direct method.
+
+    Given a polynomial equation of the third degree with real coefficients::
+
+      a*x**3 + b*x**2 + c*x + d = 0
+
+    Such an equation (with a non-zero) always has exactly three roots, with
+    some possibly being complex, or identical.
+    This function computes all three roots of the equation and returns full
+    information about their nature, multiplicity and sorting order.
+    It uses scaling of the variables to enhance the accuracy.
+
+    Parameters
+    ----------
+    a: float
+        Coefficient of the third degree term.
+    b: float
+        Coefficient of the second degree term.
+    c: float
+        Coefficient of the first degree term.
+    d: float
+        Constant in the third degree polynom.
+
+    Returns
+    -------
+    r1: float
+        First real root of the cubiq equation
+    r2: float
+        Second real root of the cubiq equation or real part of the
+        complex conjugate second and third root.
+    r3: float
+        Third real root of the cubiq equation or imaginary part of the
+        complex conjugate second and third root.
+    kind: int
+        A value specifying the nature and ordering of the roots:
+
+        ======   ============================================================
+         kind      roots
+        ======   ============================================================
+          0       three real roots r1 < r2 < r3
+          1       three real roots r1 < r2 = r3
+          2       three real roots r1 = r2 < r3
+          3       three real roots r1 = r2 = r3
+          4       one real root r1 and two complex conjugate roots with real
+                  part r2 and imaginary part r3; the complex roots are thus:
+                  r2+i*r3 en r2-i*r3, where i=sqrt(-1).
+        ======   ============================================================
+
+    Raises
+    ------
+    ValueError:
+        If the coefficient a==0 and the equation reduces to a second degree.
+
+    Examples
+    --------
+    >>> cubicEquation(1.,-6.,11.,-6.)
+    (array([ 1.,  2.,  3.]), 0)
+    >>> cubicEquation(1.,-2.,1.,0.)
+    (array([-0.,  1.,  1.]), 1)
+    >>> cubicEquation(1.,-5.,8.,-4.)
+    (array([ 1.,  2.,  2.]), 1)
+    >>> cubicEquation(1.,-4.,5.,-2.)
+    (array([ 1.,  1.,  2.]), 2)
+    >>> cubicEquation(1.,-3.,3.,-1.)
+    (array([ 1.,  1.,  1.]), 3)
+    >>> cubicEquation(1.,-1.,1.,-1.)
+    (array([ 1.,  0.,  1.]), 4)
+    >>> cubicEquation(1.,-3.,4.,-2.)
+    (array([ 1.,  1.,  1.]), 4)
+
+    """
+    #
+    # BV: We should return the solution of a second degree equation if a==0
+    #
+    if a == 0.0:
+        raise ValueError("Coefficient a of cubiq equation should not be 0")
+
+    e3 = 1./3.
+    pie = np.pi*2.*e3
+    r = b/a
+    s = c/a
+    t = d/a
+
+    # scale variable
+    sc = max(abs(r), sqrt(abs(s)), abs(t)**e3)
+    sc = 10**(int(log10(sc)))
+    r = r/sc
+    s = s/sc/sc
+    t = t/sc/sc/sc
+    gc = max(abs(r),abs(s),abs(t)) * 1.e-8
+
+    rx = r*e3
+    p3 = (s-r*rx)*e3
+    q2 = rx**3-rx*s/2.+t/2.
+
+    q2s = q2*q2
+    p3c = p3**3
+    som = q2s+p3c
+
+    if abs(som) < gc:
+        # two equal real roots
+        ic = 1
+        u = -q2
+        r1 = sign(u) * abs(u)**e3
+        r2 = -r1-rx
+        r3 = r2
+        r1 = r1+r1-rx
+        if abs(r1-r2) < gc:
+            ic = 3
+        if r1 > r2:
+            ic = 2
+            r3,r1 = r1,r2
+        roots = np.array([r1,r2,r3])
+
+    elif som < 0.0:
+        # 3 different roots
+        ic = 0
+        rt = sqrt(-p3c)
+        roots = array([-rx] * 3)
+        if abs(rt) > gc:
+            phi = arccos(-q2/rt)*e3
+            rt = 2.*sqrt(-p3)
+            roots += rt*cos(phi + np.array([0., +pie, -pie]))
+
+        # sort the 3 roots
+
+        roots.sort()
+        if roots[1] == roots[2]:
+            ic += 1
+        if roots[1] == roots[0]:
+            ic += 2
+
+    else: # som > 0.0
+        #  1 real and 2 complex conjugate roots
+        ic = 4
+        som = sqrt(som)
+        u = -q2+som
+        u = sign(u) * abs(u)**e3
+        v = -q2-som
+        v = sign(v) * abs(v)**e3
+        r1 = u+v
+        r2 = -r1/2-rx
+        r3 = (u-v)*sqrt(3.)/2.
+        r1 = r1-rx
+        roots = array([r1, r2, r3])
+
+    # scale and return values
+    roots *= sc
+    return roots, ic
 
 
 def splitrange(n, nblk):
@@ -2021,108 +2265,6 @@ def writeArray(file,array,sep=' '):
     The sep parameter can be specified as in tofile.
     """
     array.tofile(file, sep=sep)
-
-
-def cubicEquation(a, b, c, d):
-    """Solve a cubiq equation using a direct method.
-
-    a,b,c,d are the (floating point) coefficients of a third degree
-    polynomial equation::
-
-      a*x**3+b*x**2+c*x+d=0
-
-    This function computes the three roots (real and complex) of this equation
-    and returns full information about their kind, sorting order, occurrence
-    of double roots. It uses scaling of the variables to enhance the accuracy.
-
-    The return value is a tuple (r1,r2,r3,kind), where r1,r2 and r3 are three
-    float values and kind is an integer specifying the kind of roots.
-
-    Depending on the value of `kind`, the roots are defined as follows:
-
-    ======     ============================================================
-     kind        roots
-    ======     ============================================================
-      0         three real roots r1 < r2 < r3
-      1         three real roots r1 < r2 = r3
-      2         three real roots r1 = r2 < r3
-      3         three real roots r1 = r2 = r3
-      4         one real root r1 and two complex conjugate roots with real
-                part r2 and imaginary part r3; the complex roots are thus:
-                r2+i*r3 en r2-i*r3, where i=sqrt(-1).
-    ======     ============================================================
-
-    If the coefficient a==0, a ValueError is raised.
-
-    Example:
-
-      >>> cubicEquation(1.,-3.,3.,-1.)
-      ([1.0, 1.0, 1.0], 3)
-
-    """
-    #
-    # BV: We should return the solution of a second degree equation if a==0
-    #
-    if a == 0.0:
-        raise ValueError("Coeeficient a of cubiq equation should not be 0")
-
-    e3 = 1./3.
-    pie = pi*2.*e3
-    r = b/a
-    s = c/a
-    t = d/a
-
-    # scale variable
-    sc = max(abs(r), sqrt(abs(s)), abs(t)**e3)
-    sc = 10**(int(log10(sc)))
-    r = r/sc
-    s = s/sc/sc
-    t = t/sc/sc/sc
-
-    rx = r*e3
-    p3 = (s-r*rx)*e3
-    q2 = rx**3-rx*s/2.+t/2.
-
-    q2s = q2*q2
-    p3c = p3**3
-    som = q2s+p3c
-
-    if som <= 0.0:
-
-        # 3 different real roots
-        ic = 0
-        roots = [ -rx ] * 3
-        rt = sqrt(-p3c)
-        if abs(rt) > 0.0:
-            phi = cos(-q2/rt)*e3
-            rt = 2.*sqrt(-p3)
-            roots += rt * cos(phi + [0., +pie, -pie])
-
-        # sort the 3 roots
-
-        roots.sort()
-        if roots[1] == roots[2]:
-            ic += 1
-        if roots[1] == roots[0]:
-            ic += 2
-
-    else: # som < 0.0
-        #  1 real and 2 complex conjugate roots
-        ic = 4
-        som = sqrt(som)
-        u = -q2+som
-        u = sign(abs(u)**e3) * u
-        v = -q2-som
-        v = sign(abs(v)**e3) * v
-        r1 = u+v
-        r2 = -r1/2-rx
-        r3 = (u-v)*sqrt(3.)/2.
-        r1 = r1-rx
-        roots = array([r1, r2, r3])
-
-    # scale and return values
-    roots *= sc
-    return roots, ic
 
 
 # THIS MAY BE FASTER THAN olist.collectOnLength, BUT IT IS DEPENDENT ON NUMPY
@@ -2362,100 +2504,72 @@ def inverseUniqueIndex(index):
     return inv
 
 
-def sortSubsets(a,w=None):
-    """Sort subsets of an integer array a.
-
-    a is a 1-D integer array. Subsets of the array are the collections
-    of equal values.
-    w is a float array with same size of a, specifying a weight for each
-    of the array elements in a.
-    If no weight is specified, all elements have the same weight.
-
-    The subsets of a are sorted in order of decreasing total weight of the
-    subsets (or number of elements if weight is None).
-
-    The return value is an integer array of the same size of a, specifying
-    for each element the index of its subset in the sorted list of subsets.
-
-    Example:
-
-      >>> sortSubsets([0,1,2,3,1,2,3,2,3,3])
-      array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
-
-      >>> sortSubsets([0,1,2,3,1,2,3,2,3,3],w=[9,8,7,6,5,4,3,2,1,0])
-      array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
-    """
-    a = np.asarray(a).ravel()
-    if w is None:
-        h = histogram(a, list(unique(a))+[a.max()+1])[0]
-    else:
-        w = np.asarray(w).ravel()
-        h = [w[a==j].sum() for j in unique(a)]
-    srt = argsort(h)[::-1]
-    inv = inverseUniqueIndex(srt)
-    return inv[a]
-
-
 def sortByColumns(a):
     """Sort an array on all its columns, from left to right.
 
     The rows of a 2-dimensional array are sorted, first on the first
     column, then on the second to resolve ties, etc..
 
-    Parameters:
+    Parameters
+    ----------
+    a: array_like, 2-dim
+        The array to be sorted
 
-    - `a`: array_like, 2-D
+    Returns
+    -------
+    : int array, 1-dim
+        Index specifying the order in which the rows have to
+        be taken to obtain an array sorted by columns.
 
-    Returns a 1-D integer array specifying the order in which the rows have to
-      be taken to obtain an array sorted by columns.
-
-    Example::
-
-      >>> sortByColumns([[1,2],[2,3],[3,2],[1,3],[2,3]])
-      array([0, 3, 1, 4, 2])
+    Examples
+    --------
+    >>> sortByColumns([[1,2],[2,3],[3,2],[1,3],[2,3]])
+    array([0, 3, 1, 4, 2])
 
     """
-    A = checkArray(a, ndim=2)
-    keys = [A[:, i] for i in range(A.shape[1]-1, -1, -1)]
+    a = checkArray(a, ndim=2)
+    keys = [a[:, i] for i in range(a.shape[1]-1, -1, -1)]
     return lexsort(keys)
 
 
 def uniqueRows(a,permutations=False):
     """Find the unique rows of a 2-D array.
 
-    Parameters:
-
-    - `a`: array_like, 2-D
-    - `permutations`: bool
+    Parameters
+    ----------
+    a: array-like, 2-dim
+        Array from which to find the unique rows.
+    permutations: bool
       If True, rows which are permutations of the same data are considered
       equal. The default is to consider permutations as different.
 
-    Returns:
+    Returns
+    -------
+    uniq: 1-dim int array
+        Contains the indices of the unique rows in `a`.
+        The order of the elements in `uniq` is determined by the sorting
+        procedure: in the current implementation this is :func:`sortByColumns`.
+        If `permutations==True`, `a` is sorted along its last axis -1 before
+        calling this sorting function.
+    uniqid: 1-dim int array
+        For each row of `a`, holds the index in `uniq` where a row with
+        the same data is found.
 
-    - `uniq`: a 1-D integer array with the numbers of the unique rows from `a`.
-      The order of the elements in `uniq` is determined by the sorting
-      procedure: in the current implementation this is :func:`sortByColumns`.
-      If `permutations==True`, `a` is sorted along its axis -1 before calling
-      this sorting function.
-    - `uniqid`: a 1-D integer array with length equal to `a.shape[0]` with the
-      numbers of `uniq` corresponding to each of the rows of `a`.
-
-    Example::
-
-      >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]])
-      (array([0, 3, 1, 2]), array([0, 2, 3, 1, 2]))
-      >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=True)
-      (array([0, 3, 1]), array([0, 2, 2, 1, 2]))
+    Examples
+    --------
+    >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]])
+    (array([0, 3, 1, 2]), array([0, 2, 3, 1, 2]))
+    >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=True)
+    (array([0, 3, 1]), array([0, 2, 2, 1, 2]))
 
     """
-    A = array(a, copy=permutations)
-    if A.ndim != 2:
-        raise ValueError
+    a = checkArray(a,ndim=2)
     if permutations:
-        A.sort(axis=-1)
-    srt = sortByColumns(A)
-    A = A.take(srt, axis=0)
-    ok = (A != roll(A, 1, axis=0)).any(axis=1)
+        # create a sorted copy; do not use a.sort!
+        a = np.sort(a,axis=-1)
+    srt = sortByColumns(a)
+    a = a.take(srt, axis=0)
+    ok = (a != roll(a, 1, axis=0)).any(axis=1)
     if not ok[0]: # all doubles -> should result in one unique element
         ok[0] = True
     w = where(ok)[0]
@@ -2468,18 +2582,30 @@ def uniqueRows(a,permutations=False):
 def argNearestValue(values, target):
     """Return the index of the item nearest to target.
 
-    Parameters:
+    Find in a list of floats the position of the value nearest to
+    the target value.
 
-    - `values`: a list of float values
-    - `target`: a float value
+    Parameters
+    ----------
+    values: list
+        List of float values.
+    target: float
+        Target value to look up in list.
 
-    Returns the position of the item in `values` that is
-    nearest to `target`.
+    Returns
+    -------
+    :int
+        The index in `values` of the float value that is closest
+        to `target`.
 
-    Example:
+    See Also
+    --------
+    nearestValue
 
-      >>> argNearestValue([0.1,0.5,0.9],0.7)
-      1
+    Examples
+    --------
+    >>> argNearestValue([0.1,0.5,0.9],0.7)
+    1
     """
     v = array(values).ravel()
     c = v - target
@@ -2487,14 +2613,31 @@ def argNearestValue(values, target):
 
 
 def nearestValue(values, target):
-    """Return the item nearest to target.
+    """Return the float nearest to target.
 
-    ``values``: a list of float values
+    Find in a list of floats the value that is closest to
+    the target value.
 
-    ``target``: a single value
+    Parameters
+    ----------
+    values: list
+        List of float values.
+    target: float
+        Target value to look up in list.
 
-    Returns the item in ``values`` values that is
-    nearest to ``target``.
+    Returns
+    -------
+    :float
+        The value from the list that is closest to `target`.
+
+    See Also
+    --------
+    argNearestValue
+
+    Examples
+    --------
+    >>> nearestValue([0.1,0.5,0.9],0.7)
+    0.5
     """
     return values[argNearestValue(values, target)]
 
@@ -2969,6 +3112,39 @@ def multiplicity(a):
     else:
         mult = bins
     return mult, bins
+
+
+def sortSubsets(a,w=None):
+    """Sort subsets of an integer array a.
+
+    Parameters
+    a is a 1-D integer array. Subsets of the array are the collections
+    of equal values.
+    w is a float array with same size of a, specifying a weight for each
+    of the array elements in a.
+    If no weight is specified, all elements have the same weight.
+
+    The subsets of a are sorted in order of decreasing total weight of the
+    subsets (or number of elements if weight is None).
+
+    The return value is an integer array of the same size of a, specifying
+    for each element the index of its subset in the sorted list of subsets.
+
+    Examples
+    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3])
+    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
+    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3],w=[9,8,7,6,5,4,3,2,1,0])
+    array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
+    """
+    a = checkArray(a,ndim=1,kind='i')
+    if w is None:
+        h = histogram(a, list(unique(a))+[a.max()+1])[0]
+    else:
+        w = checkArray(w,shape=a.shape,kind='f',allow='i')
+        h = [w[a==j].sum() for j in unique(a)]
+    srt = argsort(h)[::-1]
+    inv = inverseUniqueIndex(srt)
+    return inv[a]
 
 
 def histogram2(a,bins,range=None):
