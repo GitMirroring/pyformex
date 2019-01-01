@@ -37,7 +37,7 @@ def tr(s):
     return QtCore.QCoreApplication.translate('ImageViewer', s)
 
 
-class ImageViewer(QtGui.QMainWindow):
+class ImageViewer(QtWidgets.QMainWindow):
     """pyFormex image viewer
 
     The pyFormex image viewer was shaped after the Image Viewer from the

@@ -36,9 +36,9 @@ import pyformex as pf
 from pyformex import mydict, olist
 from pyformex import utils
 from pyformex import arraytools as at
+from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets
 from pyformex.opengl import colors
-from pyformex import zip
 from pyformex.odict import OrderedDict
 
 
@@ -257,9 +257,6 @@ class InputItem(QtWidgets.QWidget):
         QtWidgets.QWidget.__init__(self,*args)
         #addStyle(self,bgcolor='red')
         layout = QtWidgets.QHBoxLayout()
-        #if not pf.options.pyside:
-            # PySide does not have this setMargin
-        #layout.setMargin(0)
         s = pf.cfg['gui/spacing']
         layout.setContentsMargins(s, s, s, s)
         self.setLayout(layout)
@@ -3274,7 +3271,7 @@ def addActionButtons(layout,actions=[('Cancel',), ('OK',)],default=None,
 
     Returns a list of QPushButtons.
     """
-    if not pf.options.pyside:
+    if gui.bindings == 'pyqt4':
         # In pyqt4, the clicked signal always sends a bool
         # We therefore provide a stripper function
         # We make the fist argument optional in case we get a case
@@ -3311,8 +3308,8 @@ def addActionButtons(layout,actions=[('Cancel',), ('OK',)],default=None,
                     slot = parent.reject
                 else:
                     slot = parent.reject
-            if not pf.options.pyside:
-                # strip the bool arg off
+            if gui.bindings == 'pyqt4':
+                # strip off the bool arg
                 slot = stripFirstArg(slot)
             b.clicked.connect(slot)
             if n == default.lower():

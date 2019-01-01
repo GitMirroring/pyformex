@@ -41,26 +41,33 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex import utils
 
-BINDINGS = ('pyside', 'pyside2', 'pyqt4')
-bindings = pf.cfg.get('gui/bindings','pyside').lower()
+BINDINGS = ('pyside', 'pyside2', 'pyqt4', 'pyqt5')
+bindings = pf.cfg.get('gui/bindings','any').lower()
 
-if not bindings in BINDINGS or not utils.hasModule(bindings):
-    # Try using other bindings
+#print(pf.PY3)
+#print(bindings)
+
+if bindings in BINDINGS:
+    utils.requireModule(bindings)
+
+else:
+    # Try using any existing bindings
     bindings = ''
     for b in BINDINGS:
         if utils.hasModule(b):
             bindings = b
+            break
+
+#print(bindings)
 
 if bindings == 'pyside':
     from PySide import QtCore, QtGui, QtOpenGL
     import PySide.QtGui as QtWidgets
     from PySide.QtCore import Signal, Slot
-    pf.options.pyside = True
 
 elif bindings == 'pyside2':
     from PySide2 import QtCore, QtGui, QtOpenGL, QtWidgets
     from PySide2.QtCore import Signal, Slot
-    pf.options.pyside = 2
 
 elif bindings == 'pyqt4':
     import sip
@@ -79,7 +86,6 @@ elif bindings == 'pyqt4':
     import PyQt4.QtGui as QtWidgets
     from PyQt4.QtCore import pyqtSignal as Signal
     from PyQt4.QtCore import pyqtSlot as Slot
-    pf.options.pyside = False
 
 else:
     bindings = ''
@@ -102,7 +108,7 @@ def loadX11Colors(filename):
     return x11colors
 
 
-if pf.options.pyside==2:
+if bindings=='pyside2':
     utils.warn("warn_pyside2")
     from PySide2.QtX11Extras import QX11Info as x11
     pf.X11 = x11.isPlatformX11() # DOES NOT WORK!!!
@@ -120,6 +126,5 @@ else:
         print("SOME THINGS MAY NOT WORK PROPERLY!")
         pf.X11 = False
         pf.X11colors = {}
-
 
 # End

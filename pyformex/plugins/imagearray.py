@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,16 +33,16 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 
 import pyformex as pf
+from pyformex import utils
 from pyformex import arraytools as at
+from pyformex import gui
 from pyformex.gui import QtGui
+
 QImage = QtGui.QImage
 QColor = QtGui.QColor
 
-if pf.options.pyside == 2:
+if gui.bindings == 'pyside2':
     QImage.numBytes = QImage.byteCount
-
-from pyformex import utils
-
 
 def resizeImage(image,w=0,h=0):
     """Load and optionally resize an image.
@@ -144,7 +144,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=
                           QImage.Format_ARGB32,
                           QImage.Format_RGB32):
         buf = image.bits()
-        if not pf.options.pyside:
+        if gui.bindings == 'pyqt4':
             buf = buf.asstring(image.numBytes())
         ar = np.frombuffer(buf, dtype='ubyte', count=image.numBytes()).reshape(h, w, 4)
         idx = [ 'BGRA'.index(c) for c in order ]
@@ -158,7 +158,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=
         idx = [ 'BGRA'.index(c) for c in order ]
         ct = ct[..., idx]
         buf = image.bits()
-        if not pf.options.pyside:
+        if gui.bindings == 'pyqt4':
             buf = buf.asstring(image.numBytes())
         ar = np.frombuffer(buf, dtype=np.uint8)
         if ar.size % h == 0:

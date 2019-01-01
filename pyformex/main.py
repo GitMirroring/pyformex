@@ -605,13 +605,9 @@ def parseArguments(args):
        action="store_true", dest="fastnurbs", default=False,
        help="Test C library nurbs drawing: only for developers!",
        )
-    MO("--pyside",
-       action="store_true", dest="pyside", default=None,
-       help="Use the PySide bindings for QT4 libraries",
-       )
-    MO("--pyqt4",
-       action="store_false", dest="pyside", default=None,
-       help="Use the PyQt4 bindings for QT4 libraries",
+    MO("--bindings",
+       action="store", dest="bindings", default=None,
+       help="Override the configuration setting for the Qt bindings to be used. Available bindings are 'pyside', 'pyside2', 'pyqt4', 'pyqt5'. A value 'any' may be given to let pyFormex find out which are available and use one of these.",
        )
     MO("--unicode",
        action="store_true", dest="unicode", default=False,
@@ -879,8 +875,9 @@ def run(args=[]):
 
     ## Process options that override the config ##
 
-    if pf.options.pyside is not None:
-        pf.cfg['gui/bindings'] = 'PySide' if pf.options.pyside else 'PyQt4'
+    if pf.options.bindings is not None:
+        pf.cfg['gui/bindings'] = pf.options.bindings
+    delattr(pf.options, 'bindings') # avoid abuse
 
     if pf.options.redirect is not None:
         pf.cfg['gui/redirect'] = pf.options.redirect
