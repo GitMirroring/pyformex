@@ -273,7 +273,7 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2'):
     if r is not None:
         F = F.scale(r)
     if n is not None:
-        F = F.swapAxes(0, 2).rotate(rotMatrix(n))
+        F = F.rotate(vectorRotation[0.,0.,1.],n)
     if c is not None:
         F = F.trl(c)
     return F

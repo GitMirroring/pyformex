@@ -180,45 +180,6 @@ def toFront(l, i):
     l[0:0] = [ i ]
 
 
-def collectOnLength(items,return_indices=False):
-    """Collect items of a list in separate bins according to the item length.
-
-    items is a list of items of any type having the len() method.
-    The items are put in separate lists according to their length.
-
-    The return value is a dict where the keys are item lengths and
-    the values are lists of items with this length.
-
-    If return_indices is True, a second dict is returned, with the same
-    keys, holding the original indices of the items in the lists.
-
-    >>> collectOnLength(['a','bc','defg','hi','j','kl'])
-    {1: ['a', 'j'], 2: ['bc', 'hi', 'kl'], 4: ['defg']}
-    >>> collectOnLength(['a','bc','defg','hi','j','kl'],return_indices=True)[1]
-    {1: [0, 4], 2: [1, 3, 5], 4: [2]}
-    """
-    if return_indices:
-        res, ind = {}, {}
-        for i, item in enumerate(items):
-            li = len(item)
-            if li in res:
-                res[li].append(item)
-                ind[li].append(i)
-            else:
-                res[li] = [ item ]
-                ind[li] = [ i ]
-        return res, ind
-    else:
-        res = {}
-        for item in items:
-            li = len(item)
-            if li in res:
-                res[li].append(item)
-            else:
-                res[li] = [ item ]
-        return res
-
-
 class List(list):
     """A versatile list class.
 

@@ -46,10 +46,11 @@ class PlaneActor(Actor):
     def __init__(self,n=(1.0,0.0,0.0),P=(0.0,0.0,0.0),sz=(1.,1.,0.),color='white',alpha=0.5,mode='flatwire',linecolor='black',**kargs):
         """A plane perpendicular to the x-axis at the origin."""
         from pyformex.formex import Formex
-        F = Formex('4:0123').replicm((2,2)).centered().scale(sz).rotate(90.,1).rotate(at.rotMatrix(n)).trl(P)
+        #F = Formex('4:0123').replicm((2,2)).centered().scale(sz).rotate(90.,1).rotate(at.rotMatrix(n)).trl(P)
+        F = Formex('4:0123').replicm((2,2)).centered().scale(sz).rotate(at.vectorRotation([0,0,1],n,[0,1,0]).trl(P)
         F.attrib(mode=mode,lighting=False,color=color,alpha=alpha,linecolor=linecolor)
-        print("kargs")
-        print(kargs)
+        #print("kargs")
+        #print(kargs)
         Actor.__init__(self,F,**kargs)
 
 

@@ -49,6 +49,8 @@ from itertools import combinations, permutations
 import numpy as np
 
 # TODO: REMOVE
+# For now, we need it for the doctests, and for other modules
+# that import * from arraytools
 from numpy import *
 
 # TODO: move this to script globals
@@ -110,7 +112,7 @@ def isFloat(obj):
     --------
     >>> isFloat(1.)
     True
-    >>> isFloat(np.array([1,2],dtype=np.float32)[1])
+    >>> isFloat(array([1,2],dtype=np.float32)[1])
     True
     """
     return isinstance(obj, (float, np.floating))
@@ -319,7 +321,9 @@ def checkArray1D(a,kind=None,allow=None,size=None):
     This is equivalent to calling :func:`checkArray` without the ``shape`` and
     ``ndim`` parameters, and then turning the result into a 1D array.
 
-    See :func:`checkArray` for the meaning of the parameters.
+    Parameters
+    ----------
+    See :func:`checkArray`.
 
     Returns
     -------
@@ -781,7 +785,7 @@ def arctand2(sin,cos,angle_spec=DEG):
     --------
     >>> print("{:.1f} {:.4f}".format(arctand2(0.0,-1.0), arctand2(-sqrt(0.5),-sqrt(0.5),RAD)))
     180.0 -2.3562
-    >>> arctand2(array([0., 1., 0., -1.]), array([1., 0., -1., 0.]))
+    >>> arctand2(array([0., 1., 0., -1.]), np.array([1., 0., -1., 0.]))
     array([   0.,   90.,  180.,  -90.])
     >>> arctand2(2.,2.)
     45.0
@@ -1101,6 +1105,10 @@ def parallel(A,B,axis=-1):
         The vectors in the axis direction are the vectors of A projected
         on the direction of the corresponding vectors of B.
 
+    See also
+    --------
+    orthog
+
     Examples
     --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
@@ -1144,6 +1152,10 @@ def orthog(A,B,axis=-1):
         The vectors in the axis direction are the components of the vectors
         of A orthogonal to the direction of the corresponding vectors of B.
 
+    See also
+    --------
+    parallel
+
     Examples
     --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
@@ -1158,7 +1170,6 @@ def orthog(A,B,axis=-1):
 
     """
     return A - parallel(A,B,axis=axis)
-
 
 
 def inside(p, mi, ma):
@@ -1252,7 +1263,7 @@ def rotationMatrix(angle,axis=None,angle_spec=DEG):
     See also
     --------
     rotmat: rotation matrix specified by three points in space
-    trfMatrix: transformation matrix to transform 3 points
+    trfmat: transformation matrix to transform 3 points
 
     Examples
     --------
@@ -1295,7 +1306,7 @@ def rotmat(x):
     Parameters
     ----------
     x: array-like (3,3)
-        The rows contain the coordinates in a 3D space of three non-colinear
+        The rows contain the coordinates in 3D space of three non-colinear
         points x0, x1, x2.
 
     Returns
@@ -1318,15 +1329,27 @@ def rotmat(x):
     obtained by the reverse transformation, i.e. multiplying the
     point with the transpose of the rotation matrix.
 
+    See also
+    --------
+    rotationMatrix: rotation matrix specified by angle and axis
+    trfmat: transformation matrices defined by 2 sets of 3 points
+
     Examples
     --------
+    >>> rotmat([[0,0,0],[1,0,0],[0,1,0]])
+    array([[ 1.,  0.,  0.],
+           [ 0.,  1.,  0.],
+           [ 0.,  0.,  1.]], dtype=float32)
+    >>> rotmat(eye(3,3))
+    array([[-0.71,  0.71,  0.  ],
+           [-0.41, -0.41,  0.82],
+           [ 0.58,  0.58,  0.58]], dtype=float32)
     >>> s,c = sind(30),cosd(30)
     >>> R = rotmat([[0,0,0],[c,s,0],[0,1,0]])
     >>> print(R)
     [[ 0.87  0.5   0.  ]
      [-0.5   0.87  0.  ]
      [ 0.   -0.    1.  ]]
-
     >>> B = array([[2.,0.,0.],[3*s,3*c,3]])
     >>> D = dot(B,R)    # Rotate some vectors with the matrix R
     >>> print(D)
@@ -1342,13 +1365,13 @@ def rotmat(x):
     return m
 
 
-def trfMatrix(x, y):
-    """Find the transformation matrix from points x0 to x1.
+def trfmat(x, y):
+    """Find the transformation matrices from points x0 to x1.
 
     x and y are each arrays of 3 non-colinear points.
     The return value is a tuple of a translation vector and a rotation
     matrix.
-    The returned translation trl and rotationmatrix rot transform the
+    The returned translation vector trl and rotation matrix rot transform the
     points x thus that:
 
     - point x0 coincides with point y0,
@@ -1360,6 +1383,17 @@ def trfMatrix(x, y):
     by::
 
       (coords-x0)*rot+trl+x0 = coords*rot+(trl+x0-x0*rot)
+
+    Examples
+    --------
+    >>> R,T = trfmat(eye(3,3), [[0,0,0],[1,0,0],[0,1,0]])
+    >>> print(R)
+    [[-0.71 -0.41  0.58]
+     [ 0.71 -0.41  0.58]
+     [ 0.    0.82  0.58]]
+    >>> print(T)
+    [ 0.71  0.41 -0.58]
+
     """
     # rotation matrices for both systems
     r1 = rotmat(x)
@@ -1370,6 +1404,9 @@ def trfMatrix(x, y):
     t = y[0] - dot(x[0], r)
     return r, t
 
+# For compatibility
+trfMatrix = trfmat
+
 
 # TODO: this should be replaced with rotmat
 def rotMatrix(u,w=[0., 0., 1.]):
@@ -1377,6 +1414,36 @@ def rotMatrix(u,w=[0., 0., 1.]):
 
     u is a vector representing the
     Return a 3x3 rotation matrix.
+
+    >>> rotMatrix([1,0,0])
+    array([[ 1.,  0.,  0.],
+           [ 0.,  1.,  0.],
+           [ 0.,  0.,  1.]], dtype=float32)
+    >>> rotMatrix([0,1,0])
+    array([[ 0.,  1.,  0.],
+           [-1.,  0.,  0.],
+           [ 0., -0.,  1.]], dtype=float32)
+    >>> rotMatrix([0,0,1])
+    array([[ 0.,  0.,  1.],
+           [ 1.,  0.,  0.],
+           [ 0.,  1.,  0.]], dtype=float32)
+    >>> rotMatrix([0,1,1])
+    array([[ 0.  ,  0.71,  0.71],
+           [-1.  ,  0.  ,  0.  ],
+           [ 0.  , -0.71,  0.71]], dtype=float32)
+    >>> rotMatrix([1,0,1])
+    array([[ 0.71,  0.  ,  0.71],
+           [ 0.  ,  1.  ,  0.  ],
+           [-0.71,  0.  ,  0.71]], dtype=float32)
+    >>> rotMatrix([1,1,0])
+    array([[ 0.71,  0.71,  0.  ],
+           [-0.71,  0.71,  0.  ],
+           [ 0.  , -0.  ,  1.  ]], dtype=float32)
+    >>> rotMatrix([1,1,1])
+    array([[ 0.58,  0.58,  0.58],
+           [-0.71,  0.71,  0.  ],
+           [-0.41, -0.41,  0.82]], dtype=float32)
+
     """
     u = unitVector(u)
 
@@ -1414,7 +1481,7 @@ def vectorRotation(vec1,vec2,upvec=None):
         w = cross(u, u1)
         if length(w) == 0.: # vec1 and vec2 are parallel
             x, y, z = u
-            w = array([1., 0., 0.]) if x==0. and y==0. else array([-y, x, 0.])
+            w = np.array([1., 0., 0.]) if x==0. and y==0. else array([-y, x, 0.])
         w = normalize(w)
         v = normalize(cross(w, u))
         v1 = normalize(cross(w, u1))
@@ -1430,7 +1497,8 @@ def vectorRotation(vec1,vec2,upvec=None):
     mat = np.dot(mat1, mat2)
     return mat
 
-# HOW DOES THIS DEAL WITH GIMBALL LOCK?
+
+# HOW DOES THIS DEAL WITH GIMBALL LOCK? (it doesn't)
 def rotationAnglesFromMatrix(mat,angle_spec=DEG):
     """Return rotation angles from rotation matrix mat.
 
@@ -1768,6 +1836,91 @@ def concat(al,axis=0):
         return concatenate(al, axis=axis)
     else:
         return array([])
+
+
+def splitrange(n, nblk):
+    """Split a range of integers 0..n in almost equal sized slices.
+
+    Parameters
+    ----------
+    n: int
+        Highest integer value in the range.
+    nblk: int
+        Number of blocks to split into. Should be <= n to allow splitting.
+
+    Returns
+    -------
+    : 1-dim int array
+        If nblk <= n, returns the boundaries that divide the integers
+        in the range 0..n in nblk almost equal slices.
+        The outer boundaries 0 and n are included, so the length of the
+        array is nblk+1.
+        If nblk >= n, returns range(n+1), thus all slices have length 1.
+
+
+    Examples
+    --------
+    >>> splitrange(7,3)
+    array([0, 2, 5, 7])
+    """
+    if n > nblk:
+        ndata = (arange(nblk+1) * n * 1.0 / nblk).round().astype(int)
+    else:
+        ndata = arange(n+1)
+    return ndata
+
+
+def splitar(a,nblk,axis=0,close=False):
+    """Split an array in nblk subarrays along a given axis.
+
+    Parameters
+    ----------
+    a: array-like
+        Array to be divided in subarrays.
+    nblk: int
+        Number of subarrays to obtain. The subarrays will be
+        of almost the same size.
+    axis: int:
+        Axis along which to split the array (default 0)
+    close: bool
+        If True, the last item of each block will be repeated
+        as the first item of the next block.
+
+    Returns
+    -------
+    : list of arrays
+        A list of subarrays obtained by splitting a along the specified axis.
+        All arrays have almost the same shape. The number of arrays is equal
+        to nblk, unless nblk is larger than a.shape[axis], in which case a
+        a list with only the original array is returned.
+
+    Examples
+    --------
+    >>> splitar(arange(7),3)
+    [array([0, 1]), array([2, 3, 4]), array([5, 6])]
+    >>> splitar(arange(7),3,close=True)
+    [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
+    >>> X = array([[0.,1.,2.],[3.,4.,5.]])
+    >>> splitar(X,2)
+    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
+    >>> splitar(np.matrix(X),2,axis=-1)
+    [matrix([[ 0.,  1.],
+             [ 3.,  4.]]), matrix([[ 2.],
+             [ 5.]])]
+    >>> splitar(X,3)
+    [array([[ 0.,  1.,  2.],
+           [ 3.,  4.,  5.]])]
+    """
+    a = asanyarray(a).swapaxes(axis,0)
+    na = a.shape[0]
+    if close:
+        na -= 1
+    if nblk > na:
+        return [a]
+
+    ndata = splitrange(na, nblk)
+    k = 1 if close else 0
+    return [ a[i:j+k].swapaxes(0,axis) for i, j in zip(ndata[:-1], ndata[1:])]
 
 
 def minmax(a,axis=-1):
@@ -2139,7 +2292,7 @@ def cubicEquation(a, b, c, d):
         # 3 different roots
         ic = 0
         rt = sqrt(-p3c)
-        roots = array([-rx] * 3)
+        roots = np.array([-rx] * 3)
         if abs(rt) > gc:
             phi = arccos(-q2/rt)*e3
             rt = 2.*sqrt(-p3)
@@ -2165,129 +2318,166 @@ def cubicEquation(a, b, c, d):
         r2 = -r1/2-rx
         r3 = (u-v)*sqrt(3.)/2.
         r1 = r1-rx
-        roots = array([r1, r2, r3])
+        roots = np.array([r1, r2, r3])
 
     # scale and return values
     roots *= sc
     return roots, ic
 
 
-def splitrange(n, nblk):
-    """Split the range of integers 0..n in nblk almost equal sized slices.
-
-    Divides the range of integer numbers 0..n in nblk slices of (almost)
-    equal size. If n > nblk, returns nblk+1 integers in the range 0..n.
-    If n <= nblk, returns range(n+1).
-
-    Examples
-    --------
-    >>> splitrange(7,3)
-    array([0, 2, 5, 7])
-    """
-    if n > nblk:
-        ndata = (arange(nblk+1) * n * 1.0 / nblk).round().astype(int)
-    else:
-        ndata = arange(n+1)
-    return ndata
-
-
-def splitar(ar,nblk,axis=0,close=False):
-    """Split an array in nblk subarrays along a given axis.
-
-    Parameters
-    ----------
-    - `ar`: array-like: array to be divided in subarrays
-    - `nblk`: int: number of subarrays to obtain. The subarrays will be
-      of almost the same size.
-    - `axis`: int: axis along which to split the array (default 0)
-    - `close`: bool: if True, the last item of each block will be repeated
-      as the first item of the next block.
-
-    Returns a list of nblk arrays of (almost) equal size, unless the size
-    of the array along the specified axis is smaller than nblk, in which
-    case a list with only the original array is returned.
-
-    Examples
-    --------
-    >>> splitar(arange(7),3)
-    [array([0, 1]), array([2, 3, 4]), array([5, 6])]
-    >>> splitar(arange(7),3,close=True)
-    [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
-    >>> X = array([[0.,1.,2.],[3.,4.,5.]])
-    >>> splitar(X,2)
-    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
-    >>> splitar(np.matrix(X),2,axis=-1)
-    [matrix([[ 0.,  1.],
-             [ 3.,  4.]]), matrix([[ 2.],
-             [ 5.]])]
-    >>> splitar(X,3)
-    [array([[ 0.,  1.,  2.],
-           [ 3.,  4.,  5.]])]
-   """
-    ar = asanyarray(ar).swapaxes(axis,0)
-    na = ar.shape[0]
-    if close:
-        na -= 1
-    if nblk > na:
-        return [ar]
-
-    ndata = splitrange(na, nblk)
-    k = 1 if close else 0
-    return [ ar[i:j+k].swapaxes(0,axis) for i, j in zip(ndata[:-1], ndata[1:])]
-
-
-def readArray(file,dtype,shape,sep=' '):
-    """Read an array from an open file.
-
-    This uses :func:`numpy.fromfile` to read an array with known shape and
-    data type from an open file.
-    The sep parameter can be specified as in `numpy.fromfile`.
-    If an empty string is given as separator, the data is read in
-    binary mode. In that case (only) an extra '\\n' after the data
-    will be stripped off.
-    """
-    shape = np.asarray(shape)
-    size = shape.prod()
-    data = fromfile(file=file, dtype=dtype, count=size, sep=sep).reshape(shape)
-    if sep == '':
-        pos = file.tell()
-        byte = file.read(1)
-        if not ord(byte) == 10:
-            # not a newline: push back
-            file.seek(pos)
-    return data
-
-
-def writeArray(file,array,sep=' '):
+def writeArray(fil,array,sep=' '):
     """Write an array to an open file.
 
     This uses :func:`numpy.tofile` to write an array to an open file.
-    The sep parameter can be specified as in tofile.
+
+    Parameters
+    ----------
+    fil: file or str
+        Open file object or filename.
+    array: array-like
+        The array to write to the file.
+    sep: str
+        If empty, the array is written in binary mode.
+        If not empty, the array is written in text mode, with this
+        string as separator between the elements.
+
+    See also
+    --------
+    readArray
+
     """
-    array.tofile(file, sep=sep)
+    array.tofile(fil, sep=sep)
 
 
-# THIS MAY BE FASTER THAN olist.collectOnLength, BUT IT IS DEPENDENT ON NUMPY
 
-## def collectOnLength(items):
-##     """Collect items with same length.
+def readArray(fil,dtype,shape,sep=' '):
+    """Read data for an array with known size and type from an open file.
 
-##     a is a list of items of any type for which the function len()
-##     returns an integer value.
-##     The items are sorted in a number of bins, each containing the
-##     items with the same length.
-##     The return value is a tuple of:
-##     - a list of bins with the sorted items,
-##     - a list of indices of these items in the input list,
-##     - a list of lengths of the bins,
-##     - a list of the item length in each bin.
-##     """
-##     np = array([ len(e) for e in items ])
-##     itemlen = unique(np)
-##     itemnrs = [ where(np==p)[0] for p in itemlen ]
-##     itemgrps = [ olist.select(items,i) for i in itemnrs ]
-##     itemcnt = [ len(i) for i in itemnrs ]
-##     return itemgrps,itemnrs,itemcnt,itemlen
+    This uses :func:`numpy.fromfile` to read an array with known shape and
+    data type from an open file.
+
+    Parameters
+    ----------
+    fil: file or str
+        Open file object or filename.
+    dtype: data-type
+        Data type of the array to be read.
+    shape: tuple of ints
+        The shape of the array to be read.
+    sep: str
+        If not empty, the array is read in text mode, with this
+        string as separator between the elements.
+        If empty, the array is read in binary mode and an extra '\\n'
+        after the data will be stripped off
+
+    """
+    shape = np.asarray(shape)
+    size = shape.prod()
+    data = fromfile(fil, dtype=dtype, count=size, sep=sep).reshape(shape)
+    if sep == '':
+        pos = fil.tell()
+        byte = fil.read(1)
+        if not ord(byte) == 10:
+            # not a newline: push back
+            fil.seek(pos)
+    return data
+
+
+###########################################################################
+##
+##   Operations on integer arrays
+##
+#########################
+
+def subsets(a):
+    """Split an array of integers into subsets.
+
+    The subsets of an integer array are sets of elements
+    with the same value.
+
+    Parameters
+    ----------
+    a: int array-like, 1-dim
+        Array with integer values to be split in subsets
+
+    Returns
+    -------
+    val: array of ints
+        The unique values in ``a``, sorted in increasing order.
+    ind: :class:`varray.Varray`
+        The Varray has the same number of rows as the number of values in
+        ``ind``. Each row contains the indices in a of the elements with
+        the corresponding value in ``val``.
+
+    Examples
+    --------
+    >>> A = [0,1,4,3,1,4,3,4,3,3]
+    >>> val,ind = subsets(A)
+    >>> print(val)
+    [0 1 3 4]
+    >>> print(ind)
+    Varray (4,4)
+      [0]
+      [1 4]
+      [3 6 8 9]
+      [2 5 7]
+    <BLANKLINE>
+
+    Note that the inverse of ``ind`` can be used to restore A from val.
+    >>> inv = inverseIndex(ind).reshape(-1)
+    >>> print(inv)
+    [0 1 3 2 1 3 2 3 2 2]
+    >>> (val[inv] == A).all()
+    True
+    """
+    from pyformex.varray import Varray
+    a = checkArray(a,ndim=1,kind='i')
+    val = unique(a)
+    ind = Varray([where(a==v)[0] for v in val])
+    return val,ind
+
+
+def collectOnLength(items,return_index=False):
+    """Separate items in a list according to their length.
+
+    The length of all items in the list are determined and
+    the items are put in separate lists according to their length.
+
+    Parameters
+    ----------
+    items: list
+         A list of any items that can be accepted
+         as parameter of the len() function.
+    return_index: bool
+         If True, also return an index with the positions of the equal
+         length items in the original iterable.
+
+    Returns
+    -------
+    col: dict
+        A dict whose keys are the item lengths and values are lists of
+        items with this length.
+    ind: dict, optional
+        A dict with the same keys as ``col``, and the values being a
+        list of indices in the list where the corresponding item
+        of ``col`` appeared.
+
+    >>> collectOnLength(['a','bc','defg','hi','j','kl'])
+    {1: ['a', 'j'], 2: ['bc', 'hi', 'kl'], 4: ['defg']}
+    >>> collectOnLength(['a','bc','defg','hi','j','kl'],return_index=True)[1]
+    {1: [0, 4], 2: [1, 3, 5], 4: [2]}
+    """
+    val,ind = subsets([len(e) for e in items])
+    col = {}
+    index = {}
+    for v,i in zip(val,ind):
+        col[v] = [items[j] for j in i]
+        if return_index:
+            index[v] = i.tolist()
+    if return_index:
+        return col,index
+    else:
+        return col
 
 
 def uniqueOrdered(ar1, return_index=False, return_inverse=False):
@@ -2607,7 +2797,7 @@ def argNearestValue(values, target):
     >>> argNearestValue([0.1,0.5,0.9],0.7)
     1
     """
-    v = array(values).ravel()
+    v = np.array(values).ravel()
     c = v - target
     return argmin(c*c)
 
@@ -2982,6 +3172,11 @@ def vectorPairAngle(v1, v2):
     vec1 and vec2 are (n,3) shaped arrays holding collections of vectors.
     The result is an (n) shaped array with the angle between
     each pair of vectors (vec1,vec2).
+
+    >>> vectorPairAngle([1,0,0],[0,1,0]) / DEG
+    90.0
+    >>> vectorPairAngle([[1,0,0],[0,1,0]],[[1,1,0],[1,1,1]]) / DEG
+    array([ 45.  ,  54.74])
     """
     return arccos(vectorPairCosAngle(v1, v2))
 
@@ -3073,7 +3268,7 @@ def percentile(values,perc=[25., 50., 75.],wts=None):
     of `values`. If the result lies between two items of `values`, it is
     obtained by interpolation.
     """
-    perc = array(perc).reshape(-1)
+    perc = np.array(perc).reshape(-1)
     if perc.min() < 0. or perc.max() > 100.:
         raise ValueError("Percentiles should be between 0 and 100, got %s." % perc)
     if wts is not None and wts.min() <= 0.:

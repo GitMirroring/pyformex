@@ -44,7 +44,6 @@ import numpy as np
 #
 # TODO: This could be improved:
 #   - generalized: cartesian, cylindrical, spherical
-#   - different initializations: e.g. as in arraytools.trfMatrix, matrix
 #
 
 class CoordSys(object):

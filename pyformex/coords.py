@@ -38,8 +38,10 @@ find good reason to use the :class:`Coords` class directly as well.
 """
 from __future__ import absolute_import, division, print_function
 
-from pyformex import zip
+import numpy as np
+
 from pyformex import utils
+from pyformex import arraytools as at
 
 from pyformex.arraytools import *
 
@@ -1167,7 +1169,7 @@ class Coords(ndarray):
 
         Parameters are as for :func:`arraytools.trfMatrix`
         """
-        r, t =  trfMatrix(x, y)
+        r, t = at.trfMatrix(x, y)
         return self.affine(r, t)
 
 #
@@ -2640,7 +2642,7 @@ def positionCoordsObj(objects,path,normal=0,upvector=2,avgdir=False,enddir=None)
         else:
             directions = path.directions()
     else:
-        directions=asarray(avgdir).reshape(len(avgdir), -1)
+        directions = asarray(avgdir).reshape(len(avgdir), -1)
 
     missing = points.shape[0] - directions.shape[0]
     if missing == 1:

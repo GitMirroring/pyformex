@@ -83,9 +83,10 @@ class Varray(object):
     different length.
 
     For large tables this may allow a serious memory saving
-    compared to the full array as returned by
-    :func:`arraytools.inverseIndex`. Data in the Varray are stored as
-    a single 1D array, containing the concatenation of all rows.
+    compared to a rectangular array where the non-existent entries
+    are filled by some special value.
+     Data in the Varray are stored as a single 1D array,
+    containing the concatenation of all rows.
     An index is kept with the start position of each row in the 1D array.
 
     Parameters:
@@ -475,7 +476,7 @@ class Varray(object):
     def sort(self):
         """Sort the Varray inplace.
 
-        Sorting a Varray sorts all the elements row by row.
+        Sorting a Varray sorts the elements in each row.
         The sorting is done inplace.
 
         See also :meth:`sorted` for sorting the rows without
