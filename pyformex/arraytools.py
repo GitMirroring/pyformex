@@ -1264,6 +1264,8 @@ def rotationMatrix(angle,axis=None,angle_spec=DEG):
     --------
     rotmat: rotation matrix specified by three points in space
     trfmat: transformation matrix to transform 3 points
+    rotMatrix: rotation matrix transforming global axis 0 into a given vector
+    rotMatrix2: rotation matrix that transforms one vector into another
 
     Examples
     --------
@@ -1333,6 +1335,8 @@ def rotmat(x):
     --------
     rotationMatrix: rotation matrix specified by angle and axis
     trfmat: transformation matrices defined by 2 sets of 3 points
+    rotMatrix: rotation matrix transforming global axis 0 into a given vector
+    rotMatrix2: rotation matrix that transforms one vector into another
 
     Examples
     --------
@@ -1404,17 +1408,45 @@ def trfmat(x, y):
     t = y[0] - dot(x[0], r)
     return r, t
 
+
 # For compatibility
 trfMatrix = trfmat
 
 
-# TODO: this should be replaced with rotmat
+# TODO: we could allow here a None value for w, like in rotMatrix2
 def rotMatrix(u,w=[0., 0., 1.]):
-    """Create a rotation matrix that rotates axis 0 to the given vector.
+    """Create a rotation matrix that rotates global axis 0 to a given vector.
 
-    u is a vector representing the
-    Return a 3x3 rotation matrix.
+    Parameters
+    ----------
+    u: (3,) array-like
+        Vector specifying the direction to which the global axis 0 should
+        be rotated by the returned rotation matrix.
+    w: (3,) array-like
+        Vector that is not parallel to u. This vector is used to uniquely
+        define the resulting rotation. It will be equivalen to rotating
+        first around ``w``, until the target ``u`` lies in the plane
+        of the rotated axis 0 and ``w``, then rotated in that plane until
+        the rotated axis 0 coincides with ``u``. See also Note.
+        If a parallel w is provided, it will be replaced with a non-parallel
+        one.
 
+    Returns
+    -------
+    : float array (3,3)
+        Rotation matrix that transforms a vector [1.,0.,0.] into ``u``.
+        The returned matrix should be used in postmultiplication to the
+        coordinates.
+
+    See Also
+    --------
+    rotMatrix2: rotation matrix that transforms one vector into another
+    rotationMatrix: rotation matrix specified by an axis and angle
+    rotmat: rotation matrix specified by three points in space
+    trfmat: rotation and translation matrix that transform three points
+
+    Examples
+    --------
     >>> rotMatrix([1,0,0])
     array([[ 1.,  0.,  0.],
            [ 0.,  1.,  0.],
@@ -1444,58 +1476,129 @@ def rotMatrix(u,w=[0., 0., 1.]):
            [-0.71,  0.71,  0.  ],
            [-0.41, -0.41,  0.82]], dtype=float32)
 
+    >>> dot([1,0,0], rotMatrix([1,1,1]))
+    array([ 0.58,  0.58,  0.58])
     """
     u = unitVector(u)
-
-    try:
-        v = unitVector(cross(w, u))
-    except:
-        if w == [0., 0., 1.]:
-            w = [0., 1., 0.]
-            v = unitVector(cross(w, u))
-        else:
-            raise
-
+    w = unitVector(w)
+    v = cross(w,u)
+    if length(v) == 0:
+        # u and w are parallel
+        x, y, z = u
+        w = np.array([0., 1., 0.]) if x==0. and y==0. else array([-y, x, 0.])
+        v = cross(w,u)
+    v = unitVector(v)
     w = unitVector(cross(u, v))
-
     m = row_stack([u, v, w])
-
     return m
 
 
-# WHAT IF EITHER vec1 or vec2 is // to upvec?
-# TODO: this should be replaced with rotationMatrix or rotmat
-def vectorRotation(vec1,vec2,upvec=None):
-    """Return a rotation matrix for rotating vector vec1 to vec2.
+def rotMatrix2(vec1,vec2,upvec=None):
+    """Return a rotation matrix that rotates a vector vec1 to vec2.
 
-    If upvec is specified, the rotation matrix will be such that the plane of
-    vec2 and the rotated upvec will be parallel to the original upvec.
+    Parameters
+    ----------
+    vec1: (3,) array-like
+        Original vector.
+    vec2: (3,) array-like
+        Direction of ``vec1`` after rotation.
+    upvec: (3,) array-like, optional
+        If provided, the rotation matrix will be such that the plane of
+        vec2 and the rotated upvec will be parallel to the original upvec.
+        If not provided, the rotation matrix will perform a rotation
+        around the normal to the plane ov the two vectors.
 
-    This function is like :func:`arraytools.rotMatrix`, but allows the
-    specification of vec1.
-    The returned matrix should be used in postmultiplication to the Coords.
+    Returns
+    -------
+    : float array (3,3)
+        Rotation matrix that transforms a vector [1.,0.,0.] into ``u``.
+        The returned matrix should be used in postmultiplication to the
+        coordinates.
+
+    See Also
+    --------
+    rotMatrix: rotation matrix transforming global axis 0 into a given vector
+    rotationMatrix: rotation matrix specified by an axis and angle
+    rotmat: rotation matrix specified by three points in space
+    trfmat: rotation and translation matrix that transform three points
+
+    Examples
+    --------
+    >>> rotMatrix2([1,0,0],[1,0,0])
+    array([[ 1.,  0.,  0.],
+           [ 0.,  1.,  0.],
+           [ 0.,  0.,  1.]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[0,1,0])
+    array([[ 0.,  1.,  0.],
+           [-1.,  0.,  0.],
+           [ 0.,  0.,  1.]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[0,0,1])
+    array([[ 0.,  0.,  1.],
+           [ 0.,  1.,  0.],
+           [-1.,  0.,  0.]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[0,1,1])
+    array([[ 0.  ,  0.71,  0.71],
+           [-0.71,  0.5 , -0.5 ],
+           [-0.71, -0.5 ,  0.5 ]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[1,0,1])
+    array([[ 0.71,  0.  ,  0.71],
+           [ 0.  ,  1.  ,  0.  ],
+           [-0.71,  0.  ,  0.71]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[1,1,0])
+    array([[ 0.71,  0.71,  0.  ],
+           [-0.71,  0.71,  0.  ],
+           [ 0.  ,  0.  ,  1.  ]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[1,1,1])
+    array([[ 0.58,  0.58,  0.58],
+           [-0.58,  0.79, -0.21],
+           [-0.58, -0.21,  0.79]], dtype=float32)
+
+
+
+    >>> rotMatrix2([1,0,0],[1,0,0],[0,0,1])
+    array([[ 1.,  0.,  0.],
+           [ 0.,  1.,  0.],
+           [ 0.,  0.,  1.]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[0,1,0],[0,0,1])
+    array([[ 0.,  1.,  0.],
+           [-1.,  0.,  0.],
+           [ 0.,  0.,  1.]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[0,0,1],[0,0,1])
+    array([[ 0.,  0.,  1.],
+           [ 1.,  0.,  0.],
+           [ 0.,  1.,  0.]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[0,1,1],[0,0,1])
+    array([[ 0.  ,  0.71,  0.71],
+           [-1.  ,  0.  ,  0.  ],
+           [ 0.  , -0.71,  0.71]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[1,0,1],[0,0,1])
+    array([[ 0.71,  0.  ,  0.71],
+           [ 0.  ,  1.  ,  0.  ],
+           [-0.71,  0.  ,  0.71]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[1,1,0],[0,0,1])
+    array([[ 0.71,  0.71,  0.  ],
+           [-0.71,  0.71,  0.  ],
+           [ 0.  ,  0.  ,  1.  ]], dtype=float32)
+    >>> rotMatrix2([1,0,0],[1,1,1],[0,0,1])
+    array([[ 0.58,  0.58,  0.58],
+           [-0.71,  0.71,  0.  ],
+           [-0.41, -0.41,  0.82]], dtype=float32)
     """
-    u = normalize(vec1)
-    u1 = normalize(vec2)
+    vec1 = checkArray(vec1,shape=(3,),kind='f',allow='i')
+    vec2 = checkArray(vec2,shape=(3,),kind='f',allow='i')
     if upvec is None:
-        w = cross(u, u1)
-        if length(w) == 0.: # vec1 and vec2 are parallel
-            x, y, z = u
-            w = np.array([1., 0., 0.]) if x==0. and y==0. else array([-y, x, 0.])
-        w = normalize(w)
-        v = normalize(cross(w, u))
-        v1 = normalize(cross(w, u1))
-        w1 = w
-    else:
-        w = normalize(upvec)
-        v = normalize(cross(w, u))
-        w = normalize(cross(u, v))
-        v1 = normalize(cross(w, u1))
-        w1 = normalize(cross(u1, v1))
-    mat1 = np.column_stack([u, v, w])
-    mat2 = np.row_stack([u1, v1, w1])
-    mat = np.dot(mat1, mat2)
+        upvec = np.cross(vec1,vec2)
+        if length(upvec) == 0.: # vec1 and vec2 are parallel
+            return np.eye(3,3,dtype=Float)
+
+    mat1 = rotMatrix(vec1,upvec)
+    mat2 = rotMatrix(vec2,upvec)
+    mat = np.dot(mat1.T, mat2)
     return mat
+
+
+# Retained for compatibility
+vectorRotation = rotMatrix2
 
 
 # HOW DOES THIS DEAL WITH GIMBALL LOCK? (it doesn't)

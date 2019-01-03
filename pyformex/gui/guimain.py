@@ -260,7 +260,6 @@ class Gui(QtWidgets.QMainWindow):
         self.on_exit = []
         QtWidgets.QMainWindow.__init__(self)
         self.fullscreen = False
-        print("WINDOW NAME: %s" % windowname)
         self.setWindowTitle(windowname)
         # add widgets to the main window
 

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -2286,7 +2286,7 @@ class Arc(Curve):
             except:
                 pf.warning("The three points defining the Arc seem to be colinear: I will use a random orientation.")
                 self.normal = gt.anyPerpendicularVector(v[0])
-            self._angles = gt.rotationAngle(Coords([1., 0., 0.]).rotate(vectorRotation([0., 0., 1.], self.normal)), self.coords[[0, 2]]-self._center, self.normal, RAD)
+            self._angles = gt.rotationAngle(Coords([1., 0., 0.]).rotate(rotMatrix2([0., 0., 1.], self.normal)), self.coords[[0, 2]]-self._center, self.normal, RAD)
         else:
             if center is None:
                 center = [0., 0., 0.]
@@ -2345,14 +2345,14 @@ class Arc(Curve):
     def sub_points(self, t, j):
         a = t*(self._angles[-1]-self._angles[0])
         X = Coords(column_stack([cos(a), sin(a), zeros_like(a)]))
-        X = X.scale(self.radius).rotate(self._angles[0]/DEG).rotate(vectorRotation([0., 0., 1.], self.normal)).translate(self._center)
+        X = X.scale(self.radius).rotate(self._angles[0]/DEG).rotate(rotMatrix2([0., 0., 1.], self.normal)).translate(self._center)
         return X
 
 
     def sub_directions(self, t, j):
         a = t*(self._angles[-1]-self._angles[0])
         X = Coords(column_stack([-sin(a), cos(a), zeros_like(a)]))
-        X = X.rotate(self._angles[0]/DEG).rotate(vectorRotation([0., 0., 1.], self.normal))
+        X = X.rotate(self._angles[0]/DEG).rotate(rotMatrix2([0., 0., 1.], self.normal))
         return X
 
 
