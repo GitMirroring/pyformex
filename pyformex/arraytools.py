@@ -427,7 +427,9 @@ def printar(s,a):
         Array to be formatted after the string, with proper vertical
         alignment
 
-    This is a convenient shorthand for ``print(stringar(s,a))``.
+    Note
+    ----
+    This is a shorthand for ``print(stringar(s,a))``.
 
     Examples
     --------
@@ -1262,6 +1264,7 @@ def rotationMatrix(angle,axis=None,angle_spec=DEG):
 
     See also
     --------
+    rotationMatrix3: subsequent rotation around 3 axes
     rotmat: rotation matrix specified by three points in space
     trfmat: transformation matrix to transform 3 points
     rotMatrix: rotation matrix transforming global axis 0 into a given vector
@@ -1300,6 +1303,142 @@ def rotationMatrix(angle,axis=None,angle_spec=DEG):
               [ t*Z*X + s*Y, t*Z*Y - s*X, t*Z*Z + c   ] ]
 
     return array(f)
+
+
+def rotationMatrix3(rx,ry,rz, angle_spec=DEG):
+    """Create a rotation matrix defined by three angles.
+
+    This applies successive rotations about the 0, 1 and 2 axes, over
+    the angles rx, ry and rx, respectively. These angles are also known
+    as the cardan angles.
+
+    Parameters
+    ----------
+    rx: float
+        Rotation angle around the 0 axis.
+    ry: float
+        Rotation angle around the 1 axis.
+    rz: float
+        Rotation angle around the 2 axis.
+    angle_spec: float, DEG or RAD, optional
+        The default (DEG) interpretes the angles in degrees. Use RAD to
+        specify the angle in radians.
+
+    Returns
+    -------
+    : float array (3,3)
+        Rotation matrix that performs the combined rotation equivalent
+        to subsequent rotations around the three global axes.
+
+    See Also
+    --------
+    rotationMatrix: rotation matrix specified by an axis and angle
+    cardanAngles: find cardan angles that produce a given rotation matrix
+
+    Examples
+    --------
+    >>> rotationMatrix3(60,45,30)
+    array([[ 0.61,  0.35, -0.71],
+           [ 0.28,  0.74,  0.61],
+           [ 0.74, -0.57,  0.35]])
+
+    """
+    Rx = rotationMatrix(rx,0,angle_spec=angle_spec)
+    Ry = rotationMatrix(ry,1,angle_spec=angle_spec)
+    Rz = rotationMatrix(rz,2,angle_spec=angle_spec)
+    return dot(Rx, dot(Ry, Rz))
+
+
+def cardanAngles(R,angle_spec=DEG):
+    """Compute cardan angles from rotation matrix
+
+    Computes the angles over which to rotate subsequently around
+    the 0-axis, the 1-axis and the 2-axis to obtain the rotation
+    corresponding to the given rotation matrix.
+
+    Parameters
+    ----------
+    R: (3,3) float array_like
+        Rotation matrix for post multiplication (see Notes)
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float, nonzero.
+        Divisor applied to the resulting angles before returning.
+        The default divisor DEG makes the angles be returned in
+        degrees. Use RAD to get angles in radians.
+
+    Returns
+    -------
+    (rx,ry,rz): tuple of floats
+    rx: float
+        Rotation angle around the 0-axis
+    ry: float
+        Rotation angle around the 1-axis
+    rz: float
+        Rotation angle around the 2-axis
+
+
+    Notes
+    -----
+    The returned angles are but one of many ways to obtain a given
+    rotation by three subsequent rotations around frame axes. Look
+    on the web for 'Euler angles' to get comprehensive information.
+    Different sets of angles can be obtained depending on the sequence
+    of rotation axes used, and whether fixed axes (extrinsic) or
+    rotated axes (intrinsic) are used in subsequent rotations.
+    The here obtained 'cardan' angles are commonly denoted as a zy'x''
+    system with intrinsic angles or xyz with extrinsic angles. It is the
+    latter angles that are returned.
+
+    Because pyFormex stores rotation matrices as post-multiplication
+    matrices (to be applied on row-vectors), the combined rotation
+    around first the 0-axis, then the 1-axis and finally the 2-axis,
+    is found as the matrix product Rx.Ry.Rz. (Traditionally,
+    vectors were often written as column matrices, and rotation
+    matrices were pre-multiplication matrices, so the subsequent
+    rotation matrices would have to be multiplied in reverse order.)
+
+    Even if one chooses a single frame system for the subsequent
+    rotations, the resulting angles are not unique. There are infinitely
+    many sets of angles that will result in the same rotation matrix.
+    The implementation here results in angles rx and rz in the range
+    [-pi,pi], while the angle ry will be in [-pi/2,pi/2]. Even then,
+    there remain infinite solutions in the case where the elements
+    R[0,2] == R[2,0] equal +1 or -1 (ry = +pi/2 or -pi/2). The result
+    will then be the solution with rx==0.
+
+    Examples
+    --------
+    >>> print("%8.2f  "*3 % cardanAngles(rotationMatrix3(60,45,30)))
+       60.00     45.00     30.00
+    >>> print("%8.2f  "*3 % cardanAngles(rotationMatrix3(0,90,77)))
+        0.00     90.00     77.00
+    >>> print("%8.2f  "*3 % cardanAngles(rotationMatrix3(0,-90,30)))
+        0.00    -90.00     30.00
+
+    But:
+    >>> print("%8.2f  "*3 % cardanAngles(rotationMatrix3(20,-90,30)))
+        0.00    -90.00     50.00
+
+    """
+
+    if abs(R[0,2]) < 1.:
+
+        theta = -arcsin(R[0,2])
+        if theta < -pi/2:
+            theta = pi - theta
+        c = cos(theta)
+        psi = arctan2(R[1,2]/c, R[2,2]/c)
+        phi = arctan2(R[0,1]/c, R[0,0]/c)
+
+    else:
+        psi = 0.
+        if R[0,2] < 0.:
+            theta = pi/2
+            phi = psi - arctan2(R[1,0],R[2,0])
+        else:
+            theta = -pi/2
+            phi = psi + arctan2(-R[1,0],-R[2,0])
+
+    return psi/DEG, theta/DEG, phi/DEG
 
 
 def rotmat(x):
@@ -1409,9 +1548,6 @@ def trfmat(x, y):
     return r, t
 
 
-# For compatibility
-trfMatrix = trfmat
-
 
 # TODO: we could allow here a None value for w, like in rotMatrix2
 def rotMatrix(u,w=[0., 0., 1.]):
@@ -1494,7 +1630,7 @@ def rotMatrix(u,w=[0., 0., 1.]):
 
 
 def rotMatrix2(vec1,vec2,upvec=None):
-    """Return a rotation matrix that rotates a vector vec1 to vec2.
+    """Create a rotation matrix that rotates a vector vec1 to vec2.
 
     Parameters
     ----------
@@ -1553,8 +1689,6 @@ def rotMatrix2(vec1,vec2,upvec=None):
            [-0.58,  0.79, -0.21],
            [-0.58, -0.21,  0.79]], dtype=float32)
 
-
-
     >>> rotMatrix2([1,0,0],[1,0,0],[0,0,1])
     array([[ 1.,  0.,  0.],
            [ 0.,  1.,  0.],
@@ -1597,28 +1731,10 @@ def rotMatrix2(vec1,vec2,upvec=None):
     return mat
 
 
-# Retained for compatibility
+# These are retained for compatibility, but deprecated
+trfMatrix = trfmat
 vectorRotation = rotMatrix2
-
-
-# HOW DOES THIS DEAL WITH GIMBALL LOCK? (it doesn't)
-def rotationAnglesFromMatrix(mat,angle_spec=DEG):
-    """Return rotation angles from rotation matrix mat.
-
-    This returns the three angles around the global axes 0, 1 and 2.
-    The angles are returned in degrees, unless angle_spec=RAD.
-    """
-    rx = arctan(mat[1, 2]/mat[2, 2])
-    ry = -arcsin(mat[0, 2])
-    rz = arctan(mat[0, 1]/mat[0, 0])
-    for rxi in [rx, pi+rx]:
-        for ryi in [ry, pi-ry]:
-            for rzi in [rz, pi+rz]:
-                R = dot(dot(rotationMatrix(rxi, 0, RAD), rotationMatrix(ryi, 1, RAD)), rotationMatrix(rzi, 2, RAD))
-                T = np.isclose(mat, R, rtol=1.e-3, atol=1.e-3)
-                if T.all():
-                    return rxi / angle_spec, ryi / angle_spec, rzi / angle_spec
-
+rotationAnglesFromMatrix = cardanAngles
 
 
 ###########################################################################

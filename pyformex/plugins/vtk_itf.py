@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -43,7 +43,8 @@ import pyformex as pf
 from pyformex import software,utils,warning
 
 from pyformex import zip
-from pyformex.arraytools import DEG, RAD, normalize, length, trfMatrix, rotationAnglesFromMatrix
+from pyformex import arraytools as at
+
 # TODO: CoordinateSystem is deprecated! Remove/replace it
 from pyformex.coordsys import CoordinateSystem
 from pyformex.formex import Formex
@@ -801,16 +802,16 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
 
         lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(nsub)
         verts = vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
-        
+
         if verts is None:
             return
-        
+
         idprops = inverseIndex(verts.prop[...,None])
         idprops = idprops[(idprops==-1).sum(axis=1)==0,:]
 
         if idprops.shape[0]!=q.shape[0]:
             pf.warning('Not all lines were clipped')
-            
+
         q = verts.coords[verts.elems[idprops[:,0]]].squeeze().reshape(-1,3)
         q2 = verts.coords[verts.elems[idprops[:,1]]].squeeze().reshape(-1,3)
 
@@ -1050,7 +1051,7 @@ def _vtkSphere(c, r):
 
 # TODO: Remove/replace the CoordinateSystem
 ##trf2CS is needed by setVTKbox
-def trf2CS(CS, angle_spec=DEG):
+def trf2CS(CS, angle_spec=at.DEG):
     """Return the transformations to change coordinate system.
 
     Return a series of ordered transformations required to position
@@ -1067,15 +1068,15 @@ def trf2CS(CS, angle_spec=DEG):
         from pyformex.geomtools import rotationAngle
         r, ax = rotationAngle(CS[0]-CS[3], CS[1]-CS[3])
         if abs(r-90.)<tol:
-            if sum(abs(normalize(CS[2]-CS[3]) - ax))<tol:
+            if sum(abs(at.normalize(CS[2]-CS[3]) - ax))<tol:
                 return True
         return False
     if isOrthogonal(CS) == False:
         raise ValueError('the coordinate system is not orthogonal')
-    sz = length(CS[:3]-CS[3])#axes`s length
+    sz = at.length(CS[:3]-CS[3])#axes`s length
     j = [3, 0, 2]#z,x,o
-    mat, t = trfMatrix(CoordinateSystem()[j], CS[j])
-    rx, ry, rz = rotationAnglesFromMatrix(mat,angle_spec)
+    mat, t = at.trfmat(CoordinateSystem()[j], CS[j])
+    rx, ry, rz = at.cardanAngles(mat,angle_spec)
     return sz, rx, ry, rz, t
 
 
