@@ -285,9 +285,13 @@ def test_atba():
     assert eq(atba(A,B), [27.])
 
 def test_stretch():
-    assert eq(stretch([1.,2.,3.]), [0., 0.5, 1.])
-    assert eq(stretch(arange(6).reshape(3,2),axis=0,range=(20,30)), \
-              [[20, 20], [25, 25], [30, 30]])
+    assert eq(stretch([1.,2.,3.],min=0,max=1), [0., 0.5, 1.])
+    A = arange(6).reshape(2,3)
+    assert eq(stretch(A,min=20,max=30), [[20, 22, 24], [26, 28, 30]])
+    assert eq(stretch(A,min=20,max=30,axis=1), [[20, 25, 30], [20, 25, 30]])
+    assert eq(stretch(A,max=30), [[ 0,  6, 12], [18, 24, 30]])
+    assert eq(stretch(A,min=2,axis=1), [[2, 4, 5], [2, 4, 5]])
+    assert eq(stretch(A.astype(Float),min=2,axis=1), [[2.,3.5,5.],[ 2.,3.5,5.]])
 
 def test_horner():
     R = horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0])

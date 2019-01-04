@@ -45,6 +45,7 @@ These all have the obvious meaning. Seed numpy documentation for details:
 """
 from __future__ import absolute_import, division, print_function
 
+import warnings
 from itertools import combinations, permutations
 import numpy as np
 
@@ -383,6 +384,507 @@ def checkUniqueNumbers(nrs,nmin=0,nmax=None):
         raise ValueError("Values not unique or not in range")
     return uniq
 
+###########################################################################
+##
+##   Some generic array functions
+##
+#########################
+
+def addAxis(a,axis,warn=True):
+    """Add an additional axis with length 1 to an array.
+
+    Parameters
+    ----------
+    a : array-like
+        The array in wich to add an extra axis.
+    axis: int
+        Position in the expanded array where the new axis is created.
+        Should be in the range [-a.ndim,a.ndim].
+
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but shape has one extra axis with length 1
+        in the specified position.
+
+    Note
+    ----
+    This function is now equivalent to numpy.expand_dims. If a negative value
+    is specified, a warning will be issued because of broken compatibility
+    with older pyFormex versions (<= 1.0.4).
+
+    Examples
+    --------
+    >>> A = array([[1,2,3],[4,5,6]])
+    >>> addAxis(A,0)
+    array([[[1, 2, 3],
+            [4, 5, 6]]])
+    >>> addAxis(A,1)
+    array([[[1, 2, 3]],
+    <BLANKLINE>
+           [[4, 5, 6]]])
+    >>> addAxis(A,-1)
+    array([[[1],
+            [2],
+            [3]],
+    <BLANKLINE>
+           [[4],
+            [5],
+            [6]]])
+    """
+    if warn and axis < 0:
+        warnings.warn('warn_addAxis_changed')
+    return np.expand_dims(a,axis)
+
+
+def growAxis(a,add,axis=-1,fill=0):
+    """Increase the length of an array axis.
+
+    Parameters
+    ----------
+    a : array-like
+        The array in which to extend n axis.
+    add: int
+        The length over which the specified axis should grow.
+        If add<=0, the array is returned unchanged.
+    axis: int
+        Position of the target axis in the array. Default is last (-1).
+    fill: int or float
+        Value to set the new elements along the grown axis to.
+
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but length of specified axis has been
+        increased with a value `add` and the new elements are filled with
+        the value `fill`.
+
+    Raises
+    ------
+    ValueError:
+        If the specified axis exceeds the array dimensions.
+
+    Examples
+    --------
+    >>> growAxis([[1,2,3],[4,5,6]],2)
+    array([[1, 2, 3, 0, 0],
+           [4, 5, 6, 0, 0]])
+    >>> growAxis([[1,2,3],[4,5,6]],1,axis=0,fill=-3)
+    array([[ 1,  2,  3],
+           [ 4,  5,  6],
+           [-3, -3, -3]])
+    >>> growAxis([[1,2,3],[4,5,6]],-1)
+    array([[1, 2, 3],
+           [4, 5, 6]])
+    """
+    a = np.asarray(a)
+    if axis >= a.ndim or axis < -a.ndim:
+        raise ValueError("Array with ndim %s has no axis %s" % (a.ndim,axis))
+    if add <= 0:
+        return a
+    else:
+        missing = list(a.shape)
+        missing[axis] = add
+        return np.concatenate([a, fill * np.ones(missing, dtype=a.dtype)], axis=axis)
+
+
+def reorderAxis(a,order,axis=-1):
+    """Reorder the planes of an array along the specified axis.
+
+    Parameters
+    ----------
+    a : array-like
+        The array in which to reorder the elements.
+    order: int array-like | str
+        Specifies how to reorder the elements. It can be an integer index
+        which should be a permutation of `arange(a.shape[axis])`. Each value
+        in the index specified the old index of the elements that should be
+        placed at its position. This is equivalent to `a.take(order,axis)`.
+
+        `order` can also be one of the following predefined sting values,
+        resulting in the corresponding renumbering scheme being generated:
+
+        - 'reverse': the elements along axis are placed in reverse order
+        - 'random': the elements along axis are placed in random order
+
+    axis: int
+        The axis of the array along which the elements are to be reordered.
+        Default is last (-1).
+
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but the element planes are along `axis`
+        have been reordered.
+
+    Examples
+    --------
+    >>> reorderAxis([[1,2,3],[4,5,6]], [2,0,1])
+    array([[3, 1, 2],
+           [6, 4, 5]])
+
+    """
+    a = np.asarray(a)
+    n = a.shape[axis]
+    if order == 'reverse':
+        order = arange(n-1, -1, -1)
+    elif order == 'random':
+        order = random.permutation(n)
+    else:
+        order = np.asarray(order)
+    return a.take(order, axis)
+
+
+def reverseAxis(a,axis=-1):
+    """Reverse the order of the elements along an axis.
+
+    Parameters
+    ----------
+    a : array-like
+        The array in which to reorder the elements.
+    axis: int
+        The axis of the array along which the elements are to be reordered.
+        Default is last (-1).
+
+    Returns
+    -------
+    array-like
+        Same type and data as `a`, but the elements along `axis` are now
+        in reversed order.
+
+    Note
+    ----
+    This function is especially useful if axis has a computed value.
+    If the axis is known in advance, it is more efficient to use
+    an indexing operation. Thus **reverseAxis(A,-1)** is equivalent to
+    **A[...,::-1]**.
+
+    Examples
+    --------
+    >>> A = array([[1,2,3],[4,5,6]])
+    >>> reverseAxis(A)
+    array([[3, 2, 1],
+           [6, 5, 4]])
+    >>> A[...,::-1]
+    array([[3, 2, 1],
+           [6, 5, 4]])
+
+    """
+    return reorderAxis(a, 'reverse', axis)
+
+
+def interleave(a,b):
+    """Interleave two arrays along their first axis.
+
+    Parameters
+    ----------
+    a: array-like
+        First array
+    b: array-like
+        Second array, with same type and shape as `a`, except that the first
+        dimension may be one less than that of `a`, and if data type of `b`
+        can be one that is convertible to that of `a`.
+
+    Returns
+    -------
+    array-like
+        An array with interleaved rows from `a` and `b`. The array has the
+        datatype of `a` and its first axis has the combined length of that
+        of `a` and `b`.
+
+    Examples
+    --------
+    >>> interleave(arange(4), 10*arange(3))
+    array([ 0,  0,  1, 10,  2, 20,  3])
+    >>> a = arange(8).reshape(2,4)
+    >>> print(interleave(a,10*a))
+    [[ 0  1  2  3]
+     [ 0 10 20 30]
+     [ 4  5  6  7]
+     [40 50 60 70]]
+
+    """
+    a = np.asarray(a)
+    b = np.asarray(b)
+    if a.shape[0]-b.shape[0] not in (0,1) or a.shape[1:] != b.shape[1:]:
+        raise ValueError("Array sizes not compatible for interleave")
+    c = empty((a.shape[0]+b.shape[0],)+a.shape[1:],dtype=a.dtype)
+    c[0::2] = a
+    c[1::2] = b
+    return c
+
+
+def multiplex(a,n,axis,warn=True):
+    """Multiplex an array over a length n in direction of a new axis.
+
+    Inserts a new axis in the array at the specified position and repeats
+    the data of the array `n` times in the direction of the new axis.
+
+    Parameters
+    ----------
+    a: array-like
+        The input array.
+    n: int
+        Number of times to repeat the data in direction of `axis`.
+    axis: int, olptional
+        Position of the new axis in the expanded array. Should be
+        in the range -a.ndim..a.ndim.
+
+    Returns
+    -------
+    array
+        An array with n times the original data repeated in the direction
+        of the specified axis.
+
+    Examples
+    --------
+    >>> a = arange(6).reshape(2,3)
+    >>> print(a)
+    [[0 1 2]
+     [3 4 5]]
+    >>> print(multiplex(a,4,-1))
+    [[[0 0 0 0]
+      [1 1 1 1]
+      [2 2 2 2]]
+    <BLANKLINE>
+     [[3 3 3 3]
+      [4 4 4 4]
+      [5 5 5 5]]]
+    >>> print(multiplex(a,4,-2))
+    [[[0 1 2]
+      [0 1 2]
+      [0 1 2]
+      [0 1 2]]
+    <BLANKLINE>
+     [[3 4 5]
+      [3 4 5]
+      [3 4 5]
+      [3 4 5]]]
+
+    """
+    if warn and axis < 0:
+        warnings.warn('warn_multiplex_changed')
+    return addAxis(a, axis, warn=False).repeat(n, axis=axis)
+
+
+def concat(al,axis=0):
+    """Smart array concatenation ignoring empty arrays.
+
+    Parameters
+    ----------
+    al: list of arrays
+        All arrays should have same shape except for the length of
+        the concatenation axis, or be empty arrays.
+    axis: int
+        The axis along which the arrays are concatenated.
+
+    Returns
+    -------
+    :array
+        The concatenation of all non-empty arrays in the list,
+        or an empty array if all arrays in the list are empty.
+
+    Note
+    ----
+    This is just like numpy.concatenate, but allows empty arrays
+    in the list and silently ignores them.
+
+    Examples
+    --------
+    >>> concat([array([0,1]),array([]),array([2,3])])
+    array([0, 1, 2, 3])
+
+    """
+    al = [a for a in al if a.size > 0]
+    if len(al) > 0:
+        return concatenate(al, axis=axis)
+    else:
+        return array([])
+
+
+def splitrange(n, nblk):
+    """Split a range of integers 0..n in almost equal sized slices.
+
+    Parameters
+    ----------
+    n: int
+        Highest integer value in the range.
+    nblk: int
+        Number of blocks to split into. Should be <= n to allow splitting.
+
+    Returns
+    -------
+    : 1-dim int array
+        If nblk <= n, returns the boundaries that divide the integers
+        in the range 0..n in nblk almost equal slices.
+        The outer boundaries 0 and n are included, so the length of the
+        array is nblk+1.
+        If nblk >= n, returns range(n+1), thus all slices have length 1.
+
+
+    Examples
+    --------
+    >>> splitrange(7,3)
+    array([0, 2, 5, 7])
+    """
+    if n > nblk:
+        ndata = (arange(nblk+1) * n * 1.0 / nblk).round().astype(int)
+    else:
+        ndata = arange(n+1)
+    return ndata
+
+
+def splitar(a,nblk,axis=0,close=False):
+    """Split an array in nblk subarrays along a given axis.
+
+    Parameters
+    ----------
+    a: array-like
+        Array to be divided in subarrays.
+    nblk: int
+        Number of subarrays to obtain. The subarrays will be
+        of almost the same size.
+    axis: int:
+        Axis along which to split the array (default 0)
+    close: bool
+        If True, the last item of each block will be repeated
+        as the first item of the next block.
+
+    Returns
+    -------
+    : list of arrays
+        A list of subarrays obtained by splitting a along the specified axis.
+        All arrays have almost the same shape. The number of arrays is equal
+        to nblk, unless nblk is larger than a.shape[axis], in which case a
+        a list with only the original array is returned.
+
+    Examples
+    --------
+    >>> splitar(arange(7),3)
+    [array([0, 1]), array([2, 3, 4]), array([5, 6])]
+    >>> splitar(arange(7),3,close=True)
+    [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
+    >>> X = array([[0.,1.,2.],[3.,4.,5.]])
+    >>> splitar(X,2)
+    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
+    >>> splitar(np.matrix(X),2,axis=-1)
+    [matrix([[ 0.,  1.],
+             [ 3.,  4.]]), matrix([[ 2.],
+             [ 5.]])]
+    >>> splitar(X,3)
+    [array([[ 0.,  1.,  2.],
+           [ 3.,  4.,  5.]])]
+    """
+    a = asanyarray(a).swapaxes(axis,0)
+    na = a.shape[0]
+    if close:
+        na -= 1
+    if nblk > na:
+        return [a]
+
+    ndata = splitrange(na, nblk)
+    k = 1 if close else 0
+    return [ a[i:j+k].swapaxes(0,axis) for i, j in zip(ndata[:-1], ndata[1:])]
+
+
+def minmax(a,axis=-1):
+    """Compute the minimum and maximum along an axis.
+
+    Parameters
+    ----------
+    a: array-like
+        The data array for which to compute the minimum and maximum.
+    axis: int
+        The array axis along which to compute the minimum and maximum.
+
+    Returns
+    -------
+    : array
+        The array has the same dtype as `a`. It also has the same shape,
+        except for the specified axis, which will have a length of 2.
+        The first value along this axis holds the minimum value of the input,
+        the second holds the maximum value.
+
+    Examples
+    --------
+    >>> a = array([[ [1.,0.,0.], [0.,1.,0.] ],
+    ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
+    >>> print(minmax(a,axis=1))
+    [[[ 0. 0. 0.]
+      [ 1. 1. 0.]]
+    <BLANKLINE>
+     [[ 0. 0. 0.]
+      [ 2. 2. 0.]]]
+    """
+    return np.stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
+
+
+def stretch(a,min=None,max=None,axis=None):
+    """Scale the values of an array to fill a given range.
+
+    Parameters
+    ----------
+    a: array_like, int or float
+        Input data.
+    min: int or float, optional
+        The targeted minimum value in the array. Same type as `a`.
+        If not provided, the minimum of a is used.
+    max: int or float, optional
+        The targeted maximum value in the array. Same type as `a`.
+        If not provided, the maximum of a is used.
+    axis: int, optional
+        If provided, each slice along the specified axis is
+        independently scaled.
+
+    Returns
+    -------
+    : array
+        Array of the same type and size as the input array, but in which
+        the values have been linearly scaled to fill the specified range.
+
+    Examples
+    --------
+    >>> stretch([1.,2.,3.],min=0,max=1)
+    array([ 0. , 0.5, 1. ])
+    >>> A = arange(6).reshape(2,3)
+    >>> stretch(A,min=20,max=30)
+    array([[20, 22, 24],
+           [26, 28, 30]])
+    >>> stretch(A,min=20,max=30,axis=1)
+    array([[20, 25, 30],
+           [20, 25, 30]])
+    >>> stretch(A,max=30)
+    array([[ 0,  6, 12],
+           [18, 24, 30]])
+    >>> stretch(A,min=2,axis=1)
+    array([[2, 4, 5],
+           [2, 4, 5]])
+    >>> stretch(A.astype(Float),min=2,axis=1)
+    array([[ 2. ,  3.5,  5. ],
+           [ 2. ,  3.5,  5. ]], dtype=float32)
+    """
+    a = np.asarray(a)
+    atype = a.dtype
+    if min is None:
+        min = a.min()
+    if max is None:
+        max = a.max()
+    if not min < max:
+        raise ValueError('max must be larger than min in `rng` parameter.')
+
+    amin = a.min(axis=axis)
+    amax = a.max(axis=axis)
+    if axis is not None:
+        amin = addAxis(amin,axis)
+        amax = addAxis(amax,axis)
+    sc = amax-amin
+    if atype.kind == 'i':
+        sc = sc.astype(Float)
+    b = (a-amin) / sc * (max-min) + min
+    if atype.kind == 'i':
+        b = b.round()
+    return b.astype(atype)
+
 
 def stringar(s,a):
     """Nicely format a string followed by an array.
@@ -441,6 +943,67 @@ def printar(s,a):
     print(stringar(s,a))
 
 
+
+def writeArray(fil,array,sep=' '):
+    """Write an array to an open file.
+
+    This uses :func:`numpy.tofile` to write an array to an open file.
+
+    Parameters
+    ----------
+    fil: file or str
+        Open file object or filename.
+    array: array-like
+        The array to write to the file.
+    sep: str
+        If empty, the array is written in binary mode.
+        If not empty, the array is written in text mode, with this
+        string as separator between the elements.
+
+    See also
+    --------
+    readArray
+
+    """
+    array.tofile(fil, sep=sep)
+
+
+def readArray(fil,dtype,shape,sep=' '):
+    """Read data for an array with known size and type from an open file.
+
+    This uses :func:`numpy.fromfile` to read an array with known shape and
+    data type from an open file.
+
+    Parameters
+    ----------
+    fil: file or str
+        Open file object or filename.
+    dtype: data-type
+        Data type of the array to be read.
+    shape: tuple of ints
+        The shape of the array to be read.
+    sep: str
+        If not empty, the array is read in text mode, with this
+        string as separator between the elements.
+        If empty, the array is read in binary mode and an extra '\\n'
+        after the data will be stripped off
+
+    See Also
+    --------
+    writeArray
+    """
+    shape = np.asarray(shape)
+    size = shape.prod()
+    data = fromfile(fil, dtype=dtype, count=size, sep=sep).reshape(shape)
+    if sep == '':
+        pos = fil.tell()
+        byte = fil.read(1)
+        if not ord(byte) == 10:
+            # not a newline: push back
+            fil.seek(pos)
+    return data
+
+
 def powers(x, n):
     """Compute all the powers of x from zero up to n.
 
@@ -467,47 +1030,6 @@ def powers(x, n):
     array([ 1.,  8.]), array([  1.,  16.]), array([  1.,  32.])]
     """
     return [ x ** i for i in range(n+1) ]
-
-
-def cumsum0(a):
-    """Cumulative sum of a list of numbers preprended with a 0.
-
-    Parameters
-    ----------
-    a: array-like, int
-        List of integers to compute the cumulative sum for.
-
-    Returns
-    -------
-    : array, int
-         Array with ``len(a)+1`` integers holding the cumulative sum of the
-         integers from ``a`` with a 0 prepended.
-
-    Examples
-    --------
-    >>> cumsum0([2,4,3])
-    array([0, 2, 6, 9])
-
-    A common use case is when concatenating some blocks of different length.
-    If the list `a` holds the length of each block, the cumsum0(a) holds
-    the start and end of each block in the concatenation.
-
-    >>> L = [ [0,1], [2,3,4,5], [6], [7,8,9] ]
-    >>> n = cumsum0([len(i) for i in L])
-    >>> print(n)
-    [ 0  2  6  7 10]
-    >>> C = concatenate(L)
-    >>> print(C)
-    [0 1 2 3 4 5 6 7 8 9]
-    >>> for i,j in zip(n[:-1],n[1:]):
-    ...     print("%s:%s = %s" % (i,j,C[i:j]))
-    ...
-    0:2 = [0 1]
-    2:6 = [2 3 4 5]
-    6:7 = [6]
-    7:10 = [7 8 9]
-    """
-    return np.cumsum([0]+a)
 
 
 ###########################################################################
@@ -1368,13 +1890,10 @@ def cardanAngles(R,angle_spec=DEG):
     Returns
     -------
     (rx,ry,rz): tuple of floats
-    rx: float
-        Rotation angle around the 0-axis
-    ry: float
-        Rotation angle around the 1-axis
-    rz: float
-        Rotation angle around the 2-axis
-
+        The three rotation angles around that when applied subsequently
+        around the global 0, 1 and 2 axes, yield the same rotation
+        as the input. The default angle_spec=DEG returns the angles
+        in degrees.
 
     Notes
     -----
@@ -1415,6 +1934,7 @@ def cardanAngles(R,angle_spec=DEG):
         0.00    -90.00     30.00
 
     But:
+
     >>> print("%8.2f  "*3 % cardanAngles(rotationMatrix3(20,-90,30)))
         0.00    -90.00     50.00
 
@@ -1732,446 +2252,16 @@ def rotMatrix2(vec1,vec2,upvec=None):
 
 
 # These are retained for compatibility, but deprecated
-trfMatrix = trfmat
-vectorRotation = rotMatrix2
-rotationAnglesFromMatrix = cardanAngles
+def trfMatrix(*args,**kargs):
+    warnings.warn("warn_trfMatrix_deprecated")
+    return trfmat(*args,**kargs)
+def vectorRotation(*args,**kargs):
+    warnings.warn("warn_vectorRotation_deprecated")
+    return rotMatrix2(*args,**kargs)
+def rotationAnglesFromMatrix(*args,**kargs):
+    warnings.warn("warn_rotationAnglesFromMatrix_deprecated")
+    return cardanAngles(*args,**kargs)
 
-
-###########################################################################
-##
-##   Some useful array functions
-##
-#########################
-
-def addAxis(a,axis,warn=True):
-    """Add an additional axis with length 1 to an array.
-
-    Parameters
-    ----------
-    a : array-like
-        The array in wich to add an extra axis.
-    axis: int
-        Position in the expanded array where the new axis is created.
-        Should be in the range [-a.ndim,a.ndim].
-
-    Returns
-    -------
-    array-like
-        Same type and data as `a`, but shape has one extra axis with length 1
-        in the specified position.
-
-    Note
-    ----
-    This function is now equivalent to numpy.expand_dims. If a negative value
-    is specified, a warning will be issued because of broken compatibility
-    with older pyFormex versions (<= 1.0.4).
-
-    Examples
-    --------
-    >>> A = array([[1,2,3],[4,5,6]])
-    >>> addAxis(A,0)
-    array([[[1, 2, 3],
-            [4, 5, 6]]])
-    >>> addAxis(A,1)
-    array([[[1, 2, 3]],
-    <BLANKLINE>
-           [[4, 5, 6]]])
-    >>> addAxis(A,-1)
-    array([[[1],
-            [2],
-            [3]],
-    <BLANKLINE>
-           [[4],
-            [5],
-            [6]]])
-    """
-    if warn and axis < 0:
-        from pyformex.utils import warn
-        warn('warn_addAxis_changed')
-    return np.expand_dims(a,axis)
-
-
-def growAxis(a,add,axis=-1,fill=0):
-    """Increase the length of an array axis.
-
-    Parameters
-    ----------
-    a : array-like
-        The array in which to extend n axis.
-    add: int
-        The length over which the specified axis should grow.
-        If add<=0, the array is returned unchanged.
-    axis: int
-        Position of the target axis in the array. Default is last (-1).
-    fill: int or float
-        Value to set the new elements along the grown axis to.
-
-    Returns
-    -------
-    array-like
-        Same type and data as `a`, but length of specified axis has been
-        increased with a value `add` and the new elements are filled with
-        the value `fill`.
-
-    Raises
-    ------
-    ValueError:
-        If the specified axis exceeds the array dimensions.
-
-    Examples
-    --------
-    >>> growAxis([[1,2,3],[4,5,6]],2)
-    array([[1, 2, 3, 0, 0],
-           [4, 5, 6, 0, 0]])
-    >>> growAxis([[1,2,3],[4,5,6]],1,axis=0,fill=-3)
-    array([[ 1,  2,  3],
-           [ 4,  5,  6],
-           [-3, -3, -3]])
-    >>> growAxis([[1,2,3],[4,5,6]],-1)
-    array([[1, 2, 3],
-           [4, 5, 6]])
-    """
-    a = np.asarray(a)
-    if axis >= a.ndim or axis < -a.ndim:
-        raise ValueError("Array with ndim %s has no axis %s" % (a.ndim,axis))
-    if add <= 0:
-        return a
-    else:
-        missing = list(a.shape)
-        missing[axis] = add
-        return np.concatenate([a, fill * np.ones(missing, dtype=a.dtype)], axis=axis)
-
-
-def reorderAxis(a,order,axis=-1):
-    """Reorder the planes of an array along the specified axis.
-
-    Parameters
-    ----------
-    a : array-like
-        The array in which to reorder the elements.
-    order: int array-like | str
-        Specifies how to reorder the elements. It can be an integer index
-        which should be a permutation of `arange(a.shape[axis])`. Each value
-        in the index specified the old index of the elements that should be
-        placed at its position. This is equivalent to `a.take(order,axis)`.
-
-        `order` can also be one of the following predefined sting values,
-        resulting in the corresponding renumbering scheme being generated:
-
-        - 'reverse': the elements along axis are placed in reverse order
-        - 'random': the elements along axis are placed in random order
-
-    axis: int
-        The axis of the array along which the elements are to be reordered.
-        Default is last (-1).
-
-    Returns
-    -------
-    array-like
-        Same type and data as `a`, but the element planes are along `axis`
-        have been reordered.
-
-    Examples
-    --------
-    >>> reorderAxis([[1,2,3],[4,5,6]], [2,0,1])
-    array([[3, 1, 2],
-           [6, 4, 5]])
-
-    """
-    a = np.asarray(a)
-    n = a.shape[axis]
-    if order == 'reverse':
-        order = arange(n-1, -1, -1)
-    elif order == 'random':
-        order = random.permutation(n)
-    else:
-        order = np.asarray(order)
-    return a.take(order, axis)
-
-
-def reverseAxis(a,axis=-1):
-    """Reverse the order of the elements along an axis.
-
-    Parameters
-    ----------
-    a : array-like
-        The array in which to reorder the elements.
-    axis: int
-        The axis of the array along which the elements are to be reordered.
-        Default is last (-1).
-
-    Returns
-    -------
-    array-like
-        Same type and data as `a`, but the elements along `axis` are now
-        in reversed order.
-
-    Note
-    ----
-    This function is especially useful if axis has a computed value.
-    If the axis is known in advance, it is more efficient to use
-    an indexing operation. Thus **reverseAxis(A,-1)** is equivalent to
-    **A[...,::-1]**.
-
-    Examples
-    --------
-    >>> A = array([[1,2,3],[4,5,6]])
-    >>> reverseAxis(A)
-    array([[3, 2, 1],
-           [6, 5, 4]])
-    >>> A[...,::-1]
-    array([[3, 2, 1],
-           [6, 5, 4]])
-
-    """
-    return reorderAxis(a, 'reverse', axis)
-
-
-def interleave(a,b):
-    """Interleave two arrays along their first axis.
-
-    Parameters
-    ----------
-    a: array-like
-        First array
-    b: array-like
-        Second array, with same type and shape as `a`, except that the first
-        dimension may be one less than that of `a`, and if data type of `b`
-        can be one that is convertible to that of `a`.
-
-    Returns
-    -------
-    array-like
-        An array with interleaved rows from `a` and `b`. The array has the
-        datatype of `a` and its first axis has the combined length of that
-        of `a` and `b`.
-
-    Examples
-    --------
-    >>> interleave(arange(4), 10*arange(3))
-    array([ 0,  0,  1, 10,  2, 20,  3])
-    >>> a = arange(8).reshape(2,4)
-    >>> print(interleave(a,10*a))
-    [[ 0  1  2  3]
-     [ 0 10 20 30]
-     [ 4  5  6  7]
-     [40 50 60 70]]
-
-    """
-    a = np.asarray(a)
-    b = np.asarray(b)
-    if a.shape[0]-b.shape[0] not in (0,1) or a.shape[1:] != b.shape[1:]:
-        raise ValueError("Array sizes not compatible for interleave")
-    c = empty((a.shape[0]+b.shape[0],)+a.shape[1:],dtype=a.dtype)
-    c[0::2] = a
-    c[1::2] = b
-    return c
-
-
-def multiplex(a,n,axis,warn=True):
-    """Multiplex an array over a length n in direction of a new axis.
-
-    Inserts a new axis in the array at the specified position and repeats
-    the data of the array `n` times in the direction of the new axis.
-
-    Parameters
-    ----------
-    a: array-like
-        The input array.
-    n: int
-        Number of times to repeat the data in direction of `axis`.
-    axis: int, olptional
-        Position of the new axis in the expanded array. Should be
-        in the range -a.ndim..a.ndim.
-
-    Returns
-    -------
-    array
-        An array with n times the original data repeated in the direction
-        of the specified axis.
-
-    Examples
-    --------
-    >>> a = arange(6).reshape(2,3)
-    >>> print(a)
-    [[0 1 2]
-     [3 4 5]]
-    >>> print(multiplex(a,4,-1))
-    [[[0 0 0 0]
-      [1 1 1 1]
-      [2 2 2 2]]
-    <BLANKLINE>
-     [[3 3 3 3]
-      [4 4 4 4]
-      [5 5 5 5]]]
-    >>> print(multiplex(a,4,-2))
-    [[[0 1 2]
-      [0 1 2]
-      [0 1 2]
-      [0 1 2]]
-    <BLANKLINE>
-     [[3 4 5]
-      [3 4 5]
-      [3 4 5]
-      [3 4 5]]]
-
-    """
-    if warn and axis < 0:
-        from pyformex.utils import warn
-        warn('warn_multiplex_changed')
-    return addAxis(a, axis, warn=False).repeat(n, axis=axis)
-
-
-def concat(al,axis=0):
-    """Smart array concatenation ignoring empty arrays.
-
-    Parameters
-    ----------
-    al: list of arrays
-        All arrays should have same shape except for the length of
-        the concatenation axis, or be empty arrays.
-    axis: int
-        The axis along which the arrays are concatenated.
-
-    Returns
-    -------
-    :array
-        The concatenation of all non-empty arrays in the list,
-        or an empty array if all arrays in the list are empty.
-
-    Note
-    ----
-    This is just like numpy.concatenate, but allows empty arrays
-    in the list and silently ignores them.
-
-    Examples
-    --------
-    >>> concat([array([0,1]),array([]),array([2,3])])
-    array([0, 1, 2, 3])
-
-    """
-    al = [a for a in al if a.size > 0]
-    if len(al) > 0:
-        return concatenate(al, axis=axis)
-    else:
-        return array([])
-
-
-def splitrange(n, nblk):
-    """Split a range of integers 0..n in almost equal sized slices.
-
-    Parameters
-    ----------
-    n: int
-        Highest integer value in the range.
-    nblk: int
-        Number of blocks to split into. Should be <= n to allow splitting.
-
-    Returns
-    -------
-    : 1-dim int array
-        If nblk <= n, returns the boundaries that divide the integers
-        in the range 0..n in nblk almost equal slices.
-        The outer boundaries 0 and n are included, so the length of the
-        array is nblk+1.
-        If nblk >= n, returns range(n+1), thus all slices have length 1.
-
-
-    Examples
-    --------
-    >>> splitrange(7,3)
-    array([0, 2, 5, 7])
-    """
-    if n > nblk:
-        ndata = (arange(nblk+1) * n * 1.0 / nblk).round().astype(int)
-    else:
-        ndata = arange(n+1)
-    return ndata
-
-
-def splitar(a,nblk,axis=0,close=False):
-    """Split an array in nblk subarrays along a given axis.
-
-    Parameters
-    ----------
-    a: array-like
-        Array to be divided in subarrays.
-    nblk: int
-        Number of subarrays to obtain. The subarrays will be
-        of almost the same size.
-    axis: int:
-        Axis along which to split the array (default 0)
-    close: bool
-        If True, the last item of each block will be repeated
-        as the first item of the next block.
-
-    Returns
-    -------
-    : list of arrays
-        A list of subarrays obtained by splitting a along the specified axis.
-        All arrays have almost the same shape. The number of arrays is equal
-        to nblk, unless nblk is larger than a.shape[axis], in which case a
-        a list with only the original array is returned.
-
-    Examples
-    --------
-    >>> splitar(arange(7),3)
-    [array([0, 1]), array([2, 3, 4]), array([5, 6])]
-    >>> splitar(arange(7),3,close=True)
-    [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
-    >>> X = array([[0.,1.,2.],[3.,4.,5.]])
-    >>> splitar(X,2)
-    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
-    >>> splitar(np.matrix(X),2,axis=-1)
-    [matrix([[ 0.,  1.],
-             [ 3.,  4.]]), matrix([[ 2.],
-             [ 5.]])]
-    >>> splitar(X,3)
-    [array([[ 0.,  1.,  2.],
-           [ 3.,  4.,  5.]])]
-    """
-    a = asanyarray(a).swapaxes(axis,0)
-    na = a.shape[0]
-    if close:
-        na -= 1
-    if nblk > na:
-        return [a]
-
-    ndata = splitrange(na, nblk)
-    k = 1 if close else 0
-    return [ a[i:j+k].swapaxes(0,axis) for i, j in zip(ndata[:-1], ndata[1:])]
-
-
-def minmax(a,axis=-1):
-    """Compute the minimum and maximum along an axis.
-
-    Parameters
-    ----------
-    a: array-like
-        The data array for which to compute the minimum and maximum.
-    axis: int
-        The array axis along which to compute the minimum and maximum.
-
-    Returns
-    -------
-    : array
-        The array has the same dtype as `a`. It also has the same shape,
-        except for the specified axis, which will have a length of 2.
-        The first value along this axis holds the minimum value of the input,
-        the second holds the maximum value.
-
-    Examples
-    --------
-    >>> a = array([[ [1.,0.,0.], [0.,1.,0.] ],
-    ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
-    >>> print(minmax(a,axis=1))
-    [[[ 0. 0. 0.]
-      [ 1. 1. 0.]]
-    <BLANKLINE>
-     [[ 0. 0. 0.]
-      [ 2. 2. 0.]]]
-    """
-    return np.stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
 
 
 def abat(a,b):
@@ -2243,73 +2333,6 @@ def atba(a,b):
     return np.dot( np.dot(a.T,b) , a )
 
 
-def stretch(a,min=None,max=None,axis=None):
-    """Scale the values of an array to fill a given range.
-
-    Parameters
-    ----------
-    a: array_like, int or float
-        Input data.
-    min: int or float, optional
-        The targeted minimum value in the array. Same type as `a`.
-        If not provided, the minimum of a is used.
-    max: int or float, optional
-        The targeted maximum value in the array. Same type as `a`.
-        If not provided, the maximum of a is used.
-    axis: int, optional
-        If provided, each slice along the specified axis is
-        independently scaled.
-
-    Returns
-    -------
-    : array
-        Array of the same type and size as the input array, but in which
-        the values have been linearly scaled to fill the specified range.
-
-    Examples
-    --------
-    >>> stretch([1.,2.,3.],min=0,max=1)
-    array([ 0. , 0.5, 1. ])
-    >>> A = arange(6).reshape(2,3)
-    >>> stretch(A,min=20,max=30)
-    array([[20, 22, 24],
-           [26, 28, 30]])
-    >>> stretch(A,min=20,max=30,axis=1)
-    array([[20, 25, 30],
-           [20, 25, 30]])
-    >>> stretch(A,max=30)
-    array([[ 0,  6, 12],
-           [18, 24, 30]])
-    >>> stretch(A,min=2,axis=1)
-    array([[2, 4, 5],
-           [2, 4, 5]])
-    >>> stretch(A.astype(Float),min=2,axis=1)
-    array([[ 2. ,  3.5,  5. ],
-           [ 2. ,  3.5,  5. ]], dtype=float32)
-    """
-    a = np.asarray(a)
-    atype = a.dtype
-    if min is None:
-        min = a.min()
-    if max is None:
-        max = a.max()
-    if not min < max:
-        raise ValueError('max must be larger than min in `rng` parameter.')
-
-    amin = a.min(axis=axis)
-    amax = a.max(axis=axis)
-    if axis is not None:
-        amin = addAxis(amin,axis)
-        amax = addAxis(amax,axis)
-    sc = amax-amin
-    if atype.kind == 'i':
-        sc = sc.astype(Float)
-    b = (a-amin) / sc * (max-min) + min
-    if atype.kind == 'i':
-        b = b.round()
-    return b.astype(atype)
-
-
 def horner(a, u):
     """Compute the value of a polynom using Horner's rule.
 
@@ -2361,8 +2384,8 @@ def solveMany(A,b,direct=True):
     Returns
     -------
     x: float array with same shape as `b`
-        The set of values ``x[:,i,j]`` solves the system of linear equations
-        A[:,:,j].x[:,i,j] = b[:,i,j].
+        The set of values ``x[:,i,j]`` that solve the systems of linear
+        equations A[:,:,j].x[:,i,j] = b[:,i,j].
 
     """
     ndof, nrhs, nsys = b.shape
@@ -2544,69 +2567,52 @@ def cubicEquation(a, b, c, d):
     return roots, ic
 
 
-def writeArray(fil,array,sep=' '):
-    """Write an array to an open file.
-
-    This uses :func:`numpy.tofile` to write an array to an open file.
-
-    Parameters
-    ----------
-    fil: file or str
-        Open file object or filename.
-    array: array-like
-        The array to write to the file.
-    sep: str
-        If empty, the array is written in binary mode.
-        If not empty, the array is written in text mode, with this
-        string as separator between the elements.
-
-    See also
-    --------
-    readArray
-
-    """
-    array.tofile(fil, sep=sep)
-
-
-
-def readArray(fil,dtype,shape,sep=' '):
-    """Read data for an array with known size and type from an open file.
-
-    This uses :func:`numpy.fromfile` to read an array with known shape and
-    data type from an open file.
-
-    Parameters
-    ----------
-    fil: file or str
-        Open file object or filename.
-    dtype: data-type
-        Data type of the array to be read.
-    shape: tuple of ints
-        The shape of the array to be read.
-    sep: str
-        If not empty, the array is read in text mode, with this
-        string as separator between the elements.
-        If empty, the array is read in binary mode and an extra '\\n'
-        after the data will be stripped off
-
-    """
-    shape = np.asarray(shape)
-    size = shape.prod()
-    data = fromfile(fil, dtype=dtype, count=size, sep=sep).reshape(shape)
-    if sep == '':
-        pos = fil.tell()
-        byte = fil.read(1)
-        if not ord(byte) == 10:
-            # not a newline: push back
-            fil.seek(pos)
-    return data
-
-
 ###########################################################################
 ##
 ##   Operations on integer arrays
 ##
 #########################
+
+def cumsum0(a):
+    """Cumulative sum of a list of numbers preprended with a 0.
+
+    Parameters
+    ----------
+    a: array-like, int
+        List of integers to compute the cumulative sum for.
+
+    Returns
+    -------
+    : array, int
+         Array with ``len(a)+1`` integers holding the cumulative sum of the
+         integers from ``a`` with a 0 prepended.
+
+    Examples
+    --------
+    >>> cumsum0([2,4,3])
+    array([0, 2, 6, 9])
+
+    A common use case is when concatenating some blocks of different length.
+    If the list `a` holds the length of each block, the cumsum0(a) holds
+    the start and end of each block in the concatenation.
+
+    >>> L = [ [0,1], [2,3,4,5], [6], [7,8,9] ]
+    >>> n = cumsum0([len(i) for i in L])
+    >>> print(n)
+    [ 0  2  6  7 10]
+    >>> C = concatenate(L)
+    >>> print(C)
+    [0 1 2 3 4 5 6 7 8 9]
+    >>> for i,j in zip(n[:-1],n[1:]):
+    ...     print("%s:%s = %s" % (i,j,C[i:j]))
+    ...
+    0:2 = [0 1]
+    2:6 = [2 3 4 5]
+    6:7 = [6]
+    7:10 = [7 8 9]
+    """
+    return np.cumsum([0]+a)
+
 
 def subsets(a):
     """Split an array of integers into subsets.
@@ -2642,7 +2648,8 @@ def subsets(a):
       [2 5 7]
     <BLANKLINE>
 
-    Note that the inverse of ``ind`` can be used to restore A from val.
+    The inverse of ``ind`` can be used to restore A from val.
+
     >>> inv = inverseIndex(ind).reshape(-1)
     >>> print(inv)
     [0 1 3 2 1 3 2 3 2 2]
@@ -2654,6 +2661,79 @@ def subsets(a):
     val = unique(a)
     ind = Varray([where(a==v)[0] for v in val])
     return val,ind
+
+
+def multiplicity(a):
+    """Return the multiplicity of the numbers in an array.
+
+    Parameters
+    ----------
+    a: array-like, 1-dim
+        The data array, will be flattened if it is not 1-dim.
+
+    Returns
+    -------
+    mult: 1-dim int array
+        The multiplicity of the unique values in a
+    uniq: 1-dim array
+        Array of same type as a, with the sorted list of unique values in a.
+
+    Examples
+    --------
+    >>> multiplicity([0,1,4,3,1,4,3,4,3,3])
+    (array([1, 2, 4, 3]), array([0, 1, 3, 4]))
+    >>> multiplicity([[1.0, 0.0, 0.5],[0.2,0.5,1.0]])
+    (array([1, 1, 2, 2]), array([ 0. ,  0.2,  0.5,  1. ]))
+    """
+    a = checkArray1D(a)
+    bins = unique(a)
+    if bins.size > 0:
+        mult, b = histogram(a, bins=concatenate([bins, [max(a)+1]]))
+    else:
+        mult = bins
+    return mult, bins
+
+
+def sortSubsets(a,w=None):
+    """Sort subsets of an integer array a.
+
+    Parameters
+    ----------
+    a is a 1-D integer array. Subsets of the array are the collections
+    of equal values.
+    w is a float array with same size of a, specifying a weight for each
+    of the array elements in a.
+    If no weight is specified, all elements have the same weight.
+
+    The subsets of a are sorted in order of decreasing total weight of the
+    subsets (or number of elements if weight is None).
+
+    Returns
+    -------
+    The return value is an integer array of the same size of a, specifying
+    for each element the index of its subset in the sorted list of subsets.
+
+    Examples
+    --------
+    # This fails!!!
+    #>>> sortSubsets([0,1,4,3,1,4,3,4,3,3])
+
+    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3])
+    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
+    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3],w=[9,8,7,6,5,4,3,2,1,0])
+    array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
+
+    """
+    a = checkArray(a,ndim=1,kind='i')
+    if w is None:
+        h = multiplicity(a)[0]
+        #h = histogram(a, list(unique(a))+[a.max()+1])[0]
+    else:
+        w = checkArray(w,shape=a.shape,kind='f',allow='i')
+        h = [w[a==j].sum() for j in unique(a)]
+    srt = argsort(h)[::-1]
+    inv = inverseUniqueIndex(srt)
+    return inv[a]
 
 
 def collectOnLength(items,return_index=False):
@@ -2681,6 +2761,8 @@ def collectOnLength(items,return_index=False):
         list of indices in the list where the corresponding item
         of ``col`` appeared.
 
+    Examples
+    --------
     >>> collectOnLength(['a','bc','defg','hi','j','kl'])
     {1: ['a', 'j'], 2: ['bc', 'hi', 'kl'], 4: ['defg']}
     >>> collectOnLength(['a','bc','defg','hi','j','kl'],return_index=True)[1]
@@ -2699,90 +2781,6 @@ def collectOnLength(items,return_index=False):
         return col
 
 
-def uniqueOrdered(ar1, return_index=False, return_inverse=False):
-    """
-    Find the unique elements of an array.
-
-    This works like numpy's unique, but uses a stable sorting algorithm.
-    The returned index may therefore hold other entries for multiply
-    occurring values. In such case, uniqueOrdered returns the first
-    occurrence in the flattened array.
-    The unique elements and the inverse index are always the same as those
-    returned by numpy's unique.
-
-    Parameters:
-
-    - `ar1`: array_like
-      This array will be flattened if it is not already 1-D.
-    - `return_index`: bool, optional
-      If True, also return the indices against `ar1` that result in the
-      unique array.
-    - `return_inverse`: bool, optional
-      If True, also return the indices against the unique array that
-      result in `ar1`.
-
-    Returns:
-
-    - `unique`: ndarray
-      The unique values.
-    - `unique_indices`: ndarray, optional
-      The indices of the unique values. Only provided if `return_index` is
-      True.
-    - `unique_inverse`: ndarray, optional
-      The indices to reconstruct the original array. Only provided if
-      `return_inverse` is True.
-
-    Example::
-
-      >>> a = array([2,3,4,5,6,7,8,1,2,3,4,5,6,7,8,7,8])
-      >>> uniq,ind,inv = unique(a,True,True)
-      >>> print(uniq)
-      [1 2 3 4 5 6 7 8]
-      >>> print(ind)
-      [7 0 1 2 3 4 5 6]
-      >>> print(inv)
-      [1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 6 7]
-      >>> uniq,ind,inv = uniqueOrdered(a,True,True)
-      >>> print(uniq)
-      [1 2 3 4 5 6 7 8]
-      >>> print(ind)
-      [7 0 1 2 3 4 5 6]
-      >>> print(inv)
-      [1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 6 7]
-
-    Notice the difference in the fourth element of the `ind` array.
-
-    """
-    import numpy as np
-    ar = np.asanyarray(ar1).flatten()
-    if ar.size == 0:
-        if return_inverse and return_index:
-            return ar, np.empty(0, np.bool), np.empty(0, np.bool)
-        elif return_inverse or return_index:
-            return ar, np.empty(0, np.bool)
-        else:
-            return ar
-
-    if return_inverse or return_index:
-        perm = ar.argsort(kind='mergesort')
-        aux = ar[perm]
-        flag = np.concatenate(([True], aux[1:] != aux[:-1]))
-        if return_inverse:
-            iflag = np.cumsum(flag) - 1
-            iperm = perm.argsort()
-            if return_index:
-                return aux[flag], perm[flag], iflag[iperm]
-            else:
-                return aux[flag], iflag[iperm]
-        else:
-            return aux[flag], perm[flag]
-
-    else:
-        ar.sort()
-        flag = np.concatenate(([True], ar[1:] != ar[:-1]))
-        return ar[flag]
-
-
 def renumberIndex(index):
     """Renumber an index sequentially.
 
@@ -2794,31 +2792,31 @@ def renumberIndex(index):
     This function will give you the old numbers corresponding with each
     position `0..nval`.
 
-    Parameters:
+    Parameters
+    ----------
+    index: 1-dim int array_like
+        Array with non-negative integer values.
 
-    - `index`: array_like, 1-D, integer
-      An array with non-negative integer values
+    Returns
+    -------
+    : int array
+        A 1-dim int array with length equal to `nval`, where `nval`
+        is the number of different values in `index`. The elements are
+        the original values corresponding to the new values `0..nval`.
 
-    Returns:
+    See Also
+    --------
+        inverseUniqueIndex: get the inverse mapping.
 
-      A 1-D integer array with length equal to `nval`, where `nval`
-      is the number of different values in `index`, and holding the original
-      values corresponding to the new value `0..nval`.
-
-    Remark:
-
-      Use :func:`inverseUniqueIndex` to find the inverse mapping
-      needed to replace the values in the index by the new ones.
-
-    Example::
-
-      >>> renumberIndex([0,5,2,2,6,0])
-      array([0, 5, 2, 6])
-      >>> inverseUniqueIndex(renumberIndex([0,5,2,2,6,0]))[[0,5,2,2,6,0]]
-      array([0, 1, 2, 2, 3, 0])
+    Examples
+    --------
+    >>> renumberIndex([0,5,2,2,6,0])
+    array([0, 5, 2, 6])
+    >>> inverseUniqueIndex(renumberIndex([0,5,2,2,6,0]))[[0,5,2,2,6,0]]
+    array([0, 1, 2, 2, 3, 0])
 
     """
-    un, pos = uniqueOrdered(index, True)
+    un, pos = np.unique(index, True)
     srt = pos.argsort()
     old = un[srt]
     return old
@@ -3503,62 +3501,6 @@ def percentile(values,perc=[25., 50., 75.],wts=None):
     ind = wts.searchsorted(w)
     val = where(ind>0, values[ind-1]+(w-wts[ind-1])/(wts[ind]-wts[ind-1])*(values[ind]-values[ind-1]), values[0])
     return val
-
-
-def multiplicity(a):
-    """Return the multiplicity of the numbers in a
-
-    a is a 1-D integer array.
-
-    Returns a tuple of:
-
-    - 'mult': the multiplicity of the unique values in a
-    - 'uniq': the sorted list of unique values in a
-
-    Example:
-
-      >>> multiplicity([0,3,5,1,4,1,0,7,1])
-      (array([2, 3, 1, 1, 1, 1]), array([0, 1, 3, 4, 5, 7]))
-    """
-    bins = unique(a)
-    if bins.size > 0:
-        mult, b = histogram(a, bins=concatenate([bins, [max(a)+1]]))
-    else:
-        mult = bins
-    return mult, bins
-
-
-def sortSubsets(a,w=None):
-    """Sort subsets of an integer array a.
-
-    Parameters
-    a is a 1-D integer array. Subsets of the array are the collections
-    of equal values.
-    w is a float array with same size of a, specifying a weight for each
-    of the array elements in a.
-    If no weight is specified, all elements have the same weight.
-
-    The subsets of a are sorted in order of decreasing total weight of the
-    subsets (or number of elements if weight is None).
-
-    The return value is an integer array of the same size of a, specifying
-    for each element the index of its subset in the sorted list of subsets.
-
-    Examples
-    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3])
-    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
-    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3],w=[9,8,7,6,5,4,3,2,1,0])
-    array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
-    """
-    a = checkArray(a,ndim=1,kind='i')
-    if w is None:
-        h = histogram(a, list(unique(a))+[a.max()+1])[0]
-    else:
-        w = checkArray(w,shape=a.shape,kind='f',allow='i')
-        h = [w[a==j].sum() for j in unique(a)]
-    srt = argsort(h)[::-1]
-    inv = inverseUniqueIndex(srt)
-    return inv[a]
 
 
 def histogram2(a,bins,range=None):

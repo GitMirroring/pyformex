@@ -168,6 +168,9 @@ depr_avgNodalScalarOnAdjacentNodes = "avgNodalScalarOnAdjacentNodes is deprecate
 depr_connectionSteps1 = "connectionSteps is deprecated and has been removed. Use frontWalk instead. See the FrontWalk example: walk 3 gives an equivalent result, though you might prefer the simpler solution of walk 2."
 depr_anyVector = "arraytools.anyVector is deprecated. Use checkArray([1,2,3],shape=(3,),kind='f',allow='i') instead."
 
+warn_trfMatrix_deprecated = "trfMatrix is deprecated. Use trfmat instead."
+warn_vectorRotation_deprecated = "vectorRotation is deprecated. Use rotMatrix2 instead."
+warn_rotationAnglesFromMatrix_deprecated = "rotationAnglesFromMatrix is deprecated. Use cardanAngles instead."
 
 VTK_strips = "There are strips in the VTK object (not yet supported in pyFormex). I will convert it to triangles."
 
