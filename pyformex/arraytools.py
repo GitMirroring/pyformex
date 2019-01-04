@@ -943,7 +943,6 @@ def printar(s,a):
     print(stringar(s,a))
 
 
-
 def writeArray(fil,array,sep=' '):
     """Write an array to an open file.
 
@@ -2573,6 +2572,94 @@ def cubicEquation(a, b, c, d):
 ##
 #########################
 
+
+def renumberIndex(index):
+    """Renumber an index sequentially.
+
+    Given a one-dimensional integer array with only non-negative values,
+    and `nval` being the number of different values in it, and you want to
+    replace its elements with values in the range `0..nval`, such that
+    identical numbers are always replaced with the same number and the
+    new values at their first occurrence form an increasing sequence `0..nval`.
+    This function will give you the old numbers corresponding with each
+    position `0..nval`.
+
+    Parameters
+    ----------
+    index: 1-dim int array_like
+        Array with non-negative integer values.
+
+    Returns
+    -------
+    : int array
+        A 1-dim int array with length equal to `nval`, where `nval`
+        is the number of different values in `index`. The elements are
+        the original values corresponding to the new values `0..nval`.
+
+    See Also
+    --------
+    inverseUniqueIndex: get the inverse mapping.
+
+    Examples
+    --------
+    >>> renumberIndex([0,5,2,2,6,0])
+    array([0, 5, 2, 6])
+    >>> inverseUniqueIndex(renumberIndex([0,5,2,2,6,0]))[[0,5,2,2,6,0]]
+    array([0, 1, 2, 2, 3, 0])
+
+    """
+    un, pos = np.unique(index, True)
+    srt = pos.argsort()
+    old = un[srt]
+    return old
+
+
+def inverseUniqueIndex(index):
+    """Inverse an index.
+
+    Given a 1-D integer array with *unique* non-negative values, and
+    `max` being the highest value in it, this function returns the position
+    in the array of the values `0..max`. Values not occurring in input index
+    get a value -1 in the inverse index.
+
+    Parameters
+    ----------
+    index: 1-dim int array_like
+        Array with non-negative values, which all have to be unique.
+        It's highest value is `max = index.max()`.
+
+    Returns
+    -------
+    1-dim int array
+        Array with length `max+1`, with the position in `index` of each
+        of the values `0..max`, or -1 if the value does not occur in
+        `index`.
+
+    Note
+    ----
+    This is a low level function that does not check whether the input
+    has indeed all unique values.
+
+    The inverse index translates the unique index numbers in a
+    sequential index, so that
+    ``inverseUniqueIndex(index)[index] == arange(1+index.max())``.
+
+    Examples
+    --------
+    >>> inverseUniqueIndex([0,5,2,6])
+    array([ 0, -1,  2, -1, -1,  1,  3])
+    >>> inverseUniqueIndex([0,5,2,6])[[0,5,2,6]]
+    array([0, 1, 2, 3])
+
+    """
+    index = checkArray(index,ndim=1,kind='i')
+    if np.unique(index).size != index.size:
+        raise ValueError("The array does not contain unique values")
+    inv = -ones(index.max()+1, dtype=index.dtype)
+    inv[index] = arange(index.size, dtype=index.dtype)
+    return inv
+
+
 def cumsum0(a):
     """Cumulative sum of a list of numbers preprended with a 0.
 
@@ -2612,6 +2699,37 @@ def cumsum0(a):
     7:10 = [7 8 9]
     """
     return np.cumsum([0]+a)
+
+
+def multiplicity(a):
+    """Return the multiplicity of the numbers in an array.
+
+    Parameters
+    ----------
+    a: array-like, 1-dim
+        The data array, will be flattened if it is not 1-dim.
+
+    Returns
+    -------
+    mult: 1-dim int array
+        The multiplicity of the unique values in a
+    uniq: 1-dim array
+        Array of same type as a, with the sorted list of unique values in a.
+
+    Examples
+    --------
+    >>> multiplicity([0,1,4,3,1,4,3,4,3,3])
+    (array([1, 2, 4, 3]), array([0, 1, 3, 4]))
+    >>> multiplicity([[1.0, 0.0, 0.5],[0.2,0.5,1.0]])
+    (array([1, 1, 2, 2]), array([ 0. ,  0.2,  0.5,  1. ]))
+    """
+    a = checkArray1D(a)
+    bins = unique(a)
+    if bins.size > 0:
+        mult, b = histogram(a, bins=concatenate([bins, [max(a)+1]]))
+    else:
+        mult = bins
+    return mult, bins
 
 
 def subsets(a):
@@ -2663,74 +2781,49 @@ def subsets(a):
     return val,ind
 
 
-def multiplicity(a):
-    """Return the multiplicity of the numbers in an array.
-
-    Parameters
-    ----------
-    a: array-like, 1-dim
-        The data array, will be flattened if it is not 1-dim.
-
-    Returns
-    -------
-    mult: 1-dim int array
-        The multiplicity of the unique values in a
-    uniq: 1-dim array
-        Array of same type as a, with the sorted list of unique values in a.
-
-    Examples
-    --------
-    >>> multiplicity([0,1,4,3,1,4,3,4,3,3])
-    (array([1, 2, 4, 3]), array([0, 1, 3, 4]))
-    >>> multiplicity([[1.0, 0.0, 0.5],[0.2,0.5,1.0]])
-    (array([1, 1, 2, 2]), array([ 0. ,  0.2,  0.5,  1. ]))
-    """
-    a = checkArray1D(a)
-    bins = unique(a)
-    if bins.size > 0:
-        mult, b = histogram(a, bins=concatenate([bins, [max(a)+1]]))
-    else:
-        mult = bins
-    return mult, bins
-
-
 def sortSubsets(a,w=None):
     """Sort subsets of an integer array a.
 
+    Subsets of an array are the sets of elements with equal values.
+    By default the subsets are sorted according to decreasing number
+    of elements in the set, or if a weight for each element is provided,
+    according to decreasing sum of weights in the set.
+
     Parameters
     ----------
-    a is a 1-D integer array. Subsets of the array are the collections
-    of equal values.
-    w is a float array with same size of a, specifying a weight for each
-    of the array elements in a.
-    If no weight is specified, all elements have the same weight.
-
-    The subsets of a are sorted in order of decreasing total weight of the
-    subsets (or number of elements if weight is None).
+    a: 1-dim int array-like
+        Input array containing non-negative integer sets to be sorted.
+    w: 1-dim int or float array-like, optional
+        If provided, it should have the same length as a. Each element of a
+        will be attributed the corresponding weight.
+        Specifying no weigth is equivalent to giving all elements the same
+        weight.
 
     Returns
     -------
-    The return value is an integer array of the same size of a, specifying
-    for each element the index of its subset in the sorted list of subsets.
+    : int array
+        Array with same size as a, specifying for each element of a
+        the index of its subset in the sorted list of subsets.
 
     Examples
     --------
-    # This fails!!!
-    #>>> sortSubsets([0,1,4,3,1,4,3,4,3,3])
-
-    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3])
+    >>> sortSubsets([0,1,3,2,1,3,2,3,2,2])
     array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
-    >>> sortSubsets([0,1,2,3,1,2,3,2,3,3],w=[9,8,7,6,5,4,3,2,1,0])
+    >>> sortSubsets([0,1,4,3,1,4,3,4,3,3])
+    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
+    >>> sortSubsets([0,1,4,3,1,4,3,4,3,3],w=[9,8,7,6,5,4,3,2,1,0])
     array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
 
     """
     a = checkArray(a,ndim=1,kind='i')
+    # Make sure we have unique numbers
+    a = inverseUniqueIndex(renumberIndex(a))[a]
     if w is None:
-        h = multiplicity(a)[0]
-        #h = histogram(a, list(unique(a))+[a.max()+1])[0]
+        h,u = multiplicity(a)
     else:
         w = checkArray(w,shape=a.shape,kind='f',allow='i')
-        h = [w[a==j].sum() for j in unique(a)]
+        u = unique(a)
+        h = [w[a==j].sum() for j in u]
     srt = argsort(h)[::-1]
     inv = inverseUniqueIndex(srt)
     return inv[a]
@@ -2781,80 +2874,43 @@ def collectOnLength(items,return_index=False):
         return col
 
 
-def renumberIndex(index):
-    """Renumber an index sequentially.
-
-    Given a one-dimensional integer array with only non-negative values,
-    and `nval` being the number of different values in it, and you want to
-    replace its elements with values in the range `0..nval`, such that
-    identical numbers are always replaced with the same number and the
-    new values at their first occurrence form an increasing sequence `0..nval`.
-    This function will give you the old numbers corresponding with each
-    position `0..nval`.
-
-    Parameters
-    ----------
-    index: 1-dim int array_like
-        Array with non-negative integer values.
-
-    Returns
-    -------
-    : int array
-        A 1-dim int array with length equal to `nval`, where `nval`
-        is the number of different values in `index`. The elements are
-        the original values corresponding to the new values `0..nval`.
-
-    See Also
-    --------
-        inverseUniqueIndex: get the inverse mapping.
-
-    Examples
-    --------
-    >>> renumberIndex([0,5,2,2,6,0])
-    array([0, 5, 2, 6])
-    >>> inverseUniqueIndex(renumberIndex([0,5,2,2,6,0]))[[0,5,2,2,6,0]]
-    array([0, 1, 2, 2, 3, 0])
-
-    """
-    un, pos = np.unique(index, True)
-    srt = pos.argsort()
-    old = un[srt]
-    return old
-
-
 def complement(index,n=-1):
     """Return the complement of an index in a range(0,n).
 
     The complement is the list of numbers from the range(0,n) that are
     not included in the index.
 
-    Parameters:
+    Parameters
+    ----------
+    index: 1-dim array_like, of type int or bool.
+        If integer, the array contains non-negative numbers in the range(0,n)
+        and the return value will be the numbers in range(0,n) not included
+        in index.
+        If boolean, False value flag elements to be included (having a value
+        True) in the output.
+    n: int
+        Upper limit for the range of numbers. If `index` is of
+        type integer and `n` is not specified or is negative, it will be set
+        equal to the largest number in `index` plus 1. If `index` is of type
+        boolean and `n` is larger than the length of `index`, `index` will be
+        padded with `False` values until length `n`.
 
-    - `index`: array_like, 1-D, int or bool. If integer, it is a list with
-      the non-negative numbers to be excluded from the range(0,n).
-      If boolean, it normally has the length of the range and flags the
-      elements to be returned with a False value.
+    Returns
+    -------
+        1-dim array, type int or bool.
+        The output array has the same dtype as the input.
+        If `index` is integer: it is an array with the numbers from
+        range(0,n) that are not included in `index`. If `index` is boolean,
+        return is the negated input, padded to or cut at length `n`.
 
-    - `n`: int: the upper limit for the range of numbers. If `index` is of
-      type integer and `n` is not specified or is negative, it will be set
-      equal to the largest number in `index` plus 1. If `index` is of type
-      boolean and `n` is larger than the length of `index`, `index` will be
-      padded with `False` values until length `n`.
-
-    Returns:
-
-      If `index` is integer: a 1-D integer array with the numbers from
-      range(0,n) that are not included in `index`. If `index` is boolean,
-      the negated `index` padded to or cut at length `n`.
-
-    Example:
-
-      >>> print(complement([0,5,2,6]))
-      [1 3 4]
-      >>> print(complement([0,5,2,6],10))
-      [1 3 4 7 8 9]
-      >>> print(complement([False,True,True,True],6))
-      [ True False False False  True  True]
+    Examples
+    --------
+    >>> print(complement([0,5,2,6]))
+    [1 3 4]
+    >>> print(complement([0,5,2,6],10))
+    [1 3 4 7 8 9]
+    >>> print(complement([False,True,True,True],6))
+    [ True False False False  True  True]
     """
     index = np.asarray(index)
     if index.dtype == bool:
@@ -2869,46 +2925,6 @@ def complement(index,n=-1):
             n = max(n, 1+index.max())
         comp = delete(arange(n), index)
     return comp
-
-
-def inverseUniqueIndex(index):
-    """Inverse an index.
-
-    Given a 1-D integer array with *unique* non-negative values, and
-    `max` being the highest value in it, this function returns the position
-    in the array of the values `0..max`. Values not occurring in input index
-    get a value -1 in the inverse index.
-
-    Parameters:
-
-    - `index`: array_like, 1-D, integer
-      An array with non-negative values, which all have to be unique.
-
-    Returns:
-
-      A 1-D integer array with length `max+1`, with the positions in
-      `index` of the values `0..max`, or -1 if the value does not occur in
-      `index`.
-
-    Remark:
-
-      The inverse index translates the unique index numbers in a
-      sequential index, so that
-      ``inverseUniqueIndex(index)[index] == arange(1+index.max())``.
-
-
-    Example::
-
-      >>> inverseUniqueIndex([0,5,2,6])
-      array([ 0, -1,  2, -1, -1,  1,  3])
-      >>> inverseUniqueIndex([0,5,2,6])[[0,5,2,6]]
-      array([0, 1, 2, 3])
-
-    """
-    ind = np.asarray(index)
-    inv = -ones(ind.max()+1, dtype=ind.dtype)
-    inv[ind] = arange(ind.size, dtype=inv.dtype)
-    return inv
 
 
 def sortByColumns(a):
@@ -3052,137 +3068,99 @@ def nearestValue(values, target):
 def inverseIndex(a,sort=True,expand=True):
     """Create the inverse of a 2D index array.
 
-    A 2D index array is a 2D integer array with only nonnegative values.
-    While in most cases all values in a row are unique, this is not a
-    requirement. Degenerate elements may have the same node number
-    appearing multiple times in the same row.
+    A 2D index array is a 2D integer array where only the nonnegative values.
+    are relevant. Negative values are flagging a non-existent element. This
+    allows for rows with different number of entries.
+    While in most practical cases all (non-negative) values in a row are
+    unique, this is not a requirement.
 
+    Parameters
+    ----------
+    See :func:`varray.inverseIndex`.
+
+    Returns
+    -------
+    the inverse index, by default sorted and converted to a
+    2D index array.
+
+    Note
+    ----
     This function is a wrapper around :func:`varray.inverseIndex` with
     other default values for the optional arguments.
 
-    Returns the inverse index, by default sorted and converted to a
-    2D index array. See :func:`varray.inverseIndex` for the meaning
-    of the parameters.
+    Examples
+    --------
+    >>> A = array([[0,1],[0,2],[1,2],[0,3]])
+    >>> print(A)
+    [[0 1]
+     [0 2]
+     [1 2]
+     [0 3]]
+    >>> inv = inverseIndex(A)
+    >>> print(inv)
+    [[ 0  1  3]
+     [-1  0  2]
+     [-1  1  2]
+     [-1 -1  3]]
 
-    Example::
+    We can use :class:`varray.Varray` to get rid of the -1 entries:
 
-      >>> inverseIndex([[0,1],[0,2],[1,2],[0,3]])
-      array([[ 0,  1,  3],
-             [-1,  0,  2],
-             [-1,  1,  2],
-             [-1, -1,  3]], dtype=int32)
+    >>> inv1 = inverseIndex([[0,1],[0,2],[1,2],[0,3]],expand=False)
+    >>> print(inv1)
+    Varray (4,3)
+      [0 1 3]
+      [0 2]
+      [1 2]
+      [3]
+    <BLANKLINE>
+
+    In any case, taking again the inverse returns the original:
+
+    >>> (inverseIndex(inv) == A).all()
+    True
+    >>> (inverseIndex(inv1) == A).all()
+    True
     """
     from pyformex import varray
     return varray.inverseIndex(a, sort=sort, expand=expand)
 
 
-def inverseIndexOld(index,maxcon=4):
-    """Return an inverse index.
-
-    An index is an array pointing at other items by their position.
-    The inverse index is a collection of the reverse pointers.
-    Negative values in the input index are disregarded.
-
-    Parameters:
-
-    - `index`: an array of integers, where only non-negative values are
-      meaningful, and negative values are silently ignored. A Connectivity
-      is a suitable argument.
-    - `maxcon`: int: an initial estimate for the maximum number of rows a
-      single element of index occurs at. The default will usually do well,
-      because the procedure will automatically enlarge it when needed.
-
-    Returns:
-
-      An (mr,mc) shaped integer array where:
-
-      - `mr` will be equal to the highest positive value in index, +1.
-      - `mc` will be equal to the highest row-multiplicity of any number
-        in `index`.
-
-      Row `i` of the inverse index contains all the row numbers of `index`
-      that contain the number `i`. Because the number of rows containing
-      the number `i` is usually not a constant, the resulting array will have
-      a number of columns `mc` corresponding to the highest row-occurrence of
-      any single number. Shorter rows are padded with -1 values to flag
-      non-existing entries.
-
-    Example::
-
-      >>> a = inverseIndexOld([[0,1],[0,2],[1,2],[0,3]])
-      >>> print(a)
-      [[ 0  1  3]
-       [-1  0  2]
-       [-1  1  2]
-       [-1 -1  3]]
-      >>> print(inverseIndexOld(a))
-      [[0 1]
-       [0 2]
-       [1 2]
-       [0 3]]
-
-    """
-    ind = np.asarray(index)
-    if len(ind.shape) != 2 or ind.dtype.kind != 'i':
-        raise ValueError("index should be an integer array with dimension 2")
-    nr, nc = ind.shape
-    mr = ind.max() + 1
-    mc = maxcon*nc
-    # start with all -1 flags, maxcon*nc columns (because in each column
-    # of index, some number might appear with multiplicity maxcon)
-    inverse = zeros((mr, mc), dtype=ind.dtype) - 1
-    i = 0 # column in inverse where we will store next result
-    for c in range(nc):
-        col = ind[:, c].copy()  # make a copy, because we will change it
-        while(col.max() >= 0):
-            # we still have values to process in this column
-            uniq, pos = unique(col, True)
-            #put the unique values at a unique position in inverse index
-            ok = uniq >= 0
-            if i >= inverse.shape[1]:
-                # no more columns available, expand it
-                inverse = concatenate([inverse, zeros_like(inverse)-1], axis=-1)
-            inverse[uniq[ok], i] = pos[ok]
-            i += 1
-            # remove the stored values from index
-            col[pos[ok]] = -1
-
-    inverse.sort(axis=-1)
-    maxc = inverse.max(axis=0)
-    inverse = inverse[:, maxc>=0]
-    return inverse
-
-
 def findIndex(target, values):
     """Find position of values in target.
 
-    This function finds the position in the array `target` of the elements
-    from the array `values`.
+    Find the position in the array `target` of all the elements
+    in the array `values`.
 
-    Parameters:
+    Parameters
+    ----------
+    target: 1-dim int array
+        Integer array with all non-negative values. If not 1-dim, it
+        will be flattened.
+    values: 1-dim int array
+        Array with values to look up in target. If not 1-dim, it
+        will be flattened.
 
-    - `target`: an index array with all non-negative values. If not 1-D, it
-      will be flattened.
-    - `values`: an index array with all non-negative values. If not 1-D, it
-      will be flattened.
+    Returns
+    -------
+    : int array
+        Array with same size as `values`. For each element in `values`,
+        the return array contains the position of that value
+        in the flattened `target`, or -1 if that number does not occur
+        in `target`.
+        If an element from `values` occurs more than once in `target`, it is
+        currently undefined which of those positions is returned.
 
-    Returns:
+    Note
+    ----
+    After ``m = findIndex(target,values)`` the equality
+    ``target[m] == values`` holds for all the non-negative positions of `m`.
 
-      An index array with the same size as `values`.
-      For each number in `values`, the index contains the position of that value
-      in the flattened `target`, or -1 if that number does not occur in `target`.
-      If an element from `values` occurs more than once in `target`, it is
-      currently undefined which of those positions is returned.
-
-    Remark that after ``m = findIndex(target,values)`` the equality
-    ``target[m] == values`` holds in all the non-negative positions of `m`.
-
-    Example:
-
-      >>> A = array([1,3,4,5,7,8,9])
-      >>> B = array([0,6,7,1,2])
-      >>> findIndex(A,B)
-      array([-1, -1,  4,  0, -1], dtype=int32)
+    Examples
+    --------
+    >>> A = array([1,3,4,5,7,8,9])
+    >>> B = array([0,6,7,1,2])
+    >>> findIndex(A,B)
+    array([-1, -1,  4,  0, -1], dtype=int32)
     """
     target = target.reshape(-1, 1)
     values = values.reshape(-1)
@@ -3262,6 +3240,7 @@ def groupArgmin(val, gid):
 
 ###########################################################
 # Working with sets of vectors
+###########################
 
 def vectorLength(vec):
     """Return the lengths of a set of vectors.
@@ -3822,38 +3801,6 @@ def nodalAvg(val, elems, nnod=-1):
     """
     sum,cnt = nodalSum(val, elems, nnod)
     return sum/cnt[:,newaxis]
-
-
-# def nodalSum(val,elems,avg=False,return_all=True,direction_treshold=None):
-#     """Compute the nodal sum of values defined on elements.
-
-#     val is a (nelems,nplex,nval) array of values defined at points of elements.
-#     elems is a (nelems,nplex) array with nodal ids of all points of elements.
-
-#     The return value is a (nelems,nplex,nval) array where each value is
-#     replaced with the sum of its value at that node.
-#     If avg=True, the values are replaced with the average instead.
-#     If return_all==True(default), returns an array with shape (nelems,nplex,3),
-#     else, returns an array with shape (maxnodenr+1,3). In the latter case,
-#     nodes not occurring in elems will have all zero values.
-
-#     If a direction_treshold is specified and nval > 1, values will only be
-#     summed if their direction is close (projection of one onto the other is
-#     higher than the specified tolerance).
-#     """
-#     from pyformex.lib import misc
-#     if val.ndim != 3:
-#         val = val.reshape(val.shape+(1,))
-#     if elems.shape != val.shape[:2]:
-#         raise RuntimeError("shapes of val %s and elems %s do not match"%(elems.shape, val.shape[:2]))
-#     val = val.astype(float32)
-#     elems = elems.astype(int32)
-#     if val.shape[2] > 1 and direction_treshold is not None:
-#         #nodalSum2(val,elems,direction_treshold)
-#         val = misc.nodalSum(val, elems, elems.max(), avg, return_all)
-#     else:
-#         val = misc.nodalSum(val, elems, elems.max(), avg, return_all)
-#     return val
 
 
 def fmtData1d(data,npl=8,sep=', ',linesep='\n',fmt=str):
