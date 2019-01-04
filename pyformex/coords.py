@@ -108,29 +108,29 @@ class Coords(ndarray):
     Example:
 
     >>> Coords([1.,0.])
-    Coords([1., 0., 0.], dtype=float32)
+    Coords([ 1., 0., 0.], dtype=float32)
     >>> X = Coords(arange(6).reshape(2,3))
     >>> print(X)
-    [[0. 1. 2.]
-     [3. 4. 5.]]
+    [[ 0. 1. 2.]
+     [ 3. 4. 5.]]
     >>> print(X.y)
-    [1. 4.]
+    [ 1. 4.]
     >>> X.z[1] = 9.
     >>> print(X)
-    [[0. 1. 2.]
-     [3. 4. 9.]]
+    [[ 0. 1. 2.]
+     [ 3. 4. 9.]]
     >>> print(X.xz)
-    [[0. 2.]
-     [3. 9.]]
+    [[ 0. 2.]
+     [ 3. 9.]]
     >>> X.x = 0.
     >>> print(X)
-    [[0. 1. 2.]
-     [0. 4. 9.]]
+    [[ 0. 1. 2.]
+     [ 0. 4. 9.]]
     >>> print(Coords('0123'))
-    [[0. 0. 0.]
-     [1. 0. 0.]
-     [1. 1. 0.]
-     [0. 1. 0.]]
+    [[ 0. 0. 0.]
+     [ 1. 0. 0.]
+     [ 1. 1. 0.]
+     [ 0. 1. 0.]]
 
     """
     #
@@ -360,8 +360,8 @@ class Coords(ndarray):
 
           >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
           >>> print(X.bbox())
-          [[0. 0. 0.]
-           [3. 3. 0.]]
+          [[ 0. 0. 0.]
+           [ 3. 3. 0.]]
         """
         if self.size > 0:
             x = self.points()
@@ -378,13 +378,15 @@ class Coords(ndarray):
         The center of a :class:`Coords` is the center of its bbox().
         The return value is a (3,) shaped :class:`Coords` object.
 
-        Example:
+        See also
+        --------
+        centroid
 
-          >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
-          >>> print(X.center())
-          [1.5 1.5 0. ]
-
-        See also: :meth:`centroid`
+        Examples
+        --------
+        >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
+        >>> print(X.center())
+        [ 1.5 1.5 0. ]
         """
         X0, X1 = self.bbox()
         return 0.5 * (X0+X1)
@@ -417,7 +419,7 @@ class Coords(ndarray):
 
           >>> X = Coords([[[0.,0.,0.],[1.,1.,1.]]])
           >>> print(X.bboxPoint('-0+'))
-          [0.  0.5 1. ]
+          [ 0.  0.5 1. ]
 
         See also :func:`align`.
         """
@@ -460,15 +462,15 @@ class Coords(ndarray):
           >>> X = Coords([[[0.,0.,0.],[1.,0.,0.],[2.,0.,0.]], \
                   [[4.,0.,0.],[5.,0.,0.],[6.,0.,0.]]])
           >>> print(X.average())
-          [[2. 0. 0.]
-           [3. 0. 0.]
-           [4. 0. 0.]]
+          [[ 2. 0. 0.]
+           [ 3. 0. 0.]
+           [ 4. 0. 0.]]
           >>> print(X.average(axis=1))
-          [[1. 0. 0.]
-           [5. 0. 0.]]
+          [[ 1. 0. 0.]
+           [ 5. 0. 0.]]
           >>> print(X.average(wts=[0.5,0.25,0.25],axis=1))
-          [[0.75 0.   0.  ]
-           [4.75 0.   0.  ]]
+          [[ 0.75 0.   0.  ]
+           [ 4.75 0.   0.  ]]
         """
         return average(self, weights=wts, axis=axis)
 
@@ -483,7 +485,7 @@ class Coords(ndarray):
         Example:
 
           >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).centroid())
-          [1. 1. 0.]
+          [ 1. 1. 0.]
 
         See also: :meth:`center`
         """
@@ -502,7 +504,7 @@ class Coords(ndarray):
         Example:
 
           >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).sizes())
-          [3. 3. 0.]
+          [ 3. 3. 0.]
 
         """
         X0, X1 = self.bbox()
@@ -517,7 +519,7 @@ class Coords(ndarray):
         Example:
 
           >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).dsize())
-          4.2426405
+          4.24264
 
         """
         X0, X1 = self.bbox()
@@ -534,7 +536,7 @@ class Coords(ndarray):
         Example:
 
           >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).bsphere())
-          2.1213202
+          2.12132
 
         """
         return self.distanceFromPoint(self.center()).max()
@@ -572,11 +574,11 @@ class Coords(ndarray):
         >>> from pyformex.elements import Tet4
         >>> I = Tet4.vertices.inertia()
         >>> print(I.tensor)
-        [[1.5  0.25 0.25]
-         [0.25 1.5  0.25]
-         [0.25 0.25 1.5 ]]
+        [[ 1.5  0.25 0.25]
+         [ 0.25 1.5  0.25]
+         [ 0.25 0.25 1.5 ]]
         >>> print(I.ctr)
-        [0.25 0.25 0.25]
+        [ 0.25 0.25 0.25]
         >>> print(I.mass)
         4.0
 
@@ -616,7 +618,7 @@ class Coords(ndarray):
         Example:
 
           >>> print(Coords([[[0.,0.,0.],[3.,0.,0.]]]).rotate(30,2).principalSizes())
-          [0. 0. 3.]
+          [ 0. 0. 3.]
 
         """
         return self.toCS(self.principalCS()).sizes()
@@ -659,7 +661,7 @@ class Coords(ndarray):
 
           >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
           >>> print(X.distanceFromPlane([0.,0.,0.],[1.,0.,0.]))
-          [[0. 3. 0.]]
+          [[ 0. 3. 0.]]
 
         """
         p = asarray(p).reshape((3))
@@ -687,7 +689,7 @@ class Coords(ndarray):
 
         >>> X = Coords([[0.,0.,0.],[2.,0.,0.],[1.,3.,0.],[-1.,0.,0.]])
         >>> print(X.distanceFromLine([0.,0.,0.],[1.,1.,0.]))
-        [0.   1.41 1.41 0.71]
+        [ 0.   1.41 1.41 0.71]
 
         """
         p = asarray(p).reshape((3))
@@ -714,7 +716,7 @@ class Coords(ndarray):
 
         >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
         >>> print(X.distanceFromPoint([0.,0.,0.]))
-        [[0. 3. 3.]]
+        [[ 0. 3. 3.]]
 
         """
         p = asarray(p).reshape((3))
@@ -854,11 +856,11 @@ class Coords(ndarray):
         [False  True False False]
         >>> t = x.test(dir=1,min=0.5,max=1.5)
         >>> print(x[t])
-        [[0. 1. 0.]]
+        [[ 0. 1. 0.]]
         >>> print(x[~t])
-        [[0. 0. 0.]
-         [1. 0. 0.]
-         [0. 2. 0.]]
+        [[ 0. 0. 0.]
+         [ 1. 0. 0.]
+         [ 0. 2. 0.]]
 
         """
         if min is None and max is None:
@@ -940,11 +942,11 @@ class Coords(ndarray):
         Example:
 
         >>> print(Coords([1.,1.,1.]).scale(2))
-        [2. 2. 2.]
+        [ 2. 2. 2.]
         >>> print(Coords([1.,1.,1.]).scale([2,3,4]))
-        [2. 3. 4.]
+        [ 2. 3. 4.]
         >>> print(Coords([1.,1.,1.]).scale(2,dir=[1,2]))
-        [1. 2. 2.]
+        [ 1. 2. 2.]
 
         """
         if center is not None:
@@ -986,13 +988,13 @@ class Coords(ndarray):
 
         >>> x = Coords([1.,1.,1.])
         >>> print(x.translate(1))
-        [1. 2. 1.]
+        [ 1. 2. 1.]
         >>> print(x.translate(1,1.))
-        [1. 2. 1.]
+        [ 1. 2. 1.]
         >>> print(x.translate([0,1,0]))
-        [1. 2. 1.]
+        [ 1. 2. 1.]
         >>> print(x.translate([0,2,0],0.5))
-        [1. 2. 1.]
+        [ 1. 2. 1.]
 
         """
         if inplace:
@@ -1460,7 +1462,7 @@ class Coords(ndarray):
         Example:
 
           >>> print(Coords([[1.,1.,1.]]).map(lambda x,y,z: [2*x,3*y,4*z]))
-          [[2. 3. 4.]]
+          [[ 2. 3. 4.]]
 
         """
         # flatten coordinate sets to ease use of complicated functions
@@ -1682,10 +1684,10 @@ class Coords(ndarray):
         >>> S = simple.sphere().scale(2)
         >>> x = pattern('0123')
         >>> print(x)
-        [[0. 0. 0.]
-         [1. 0. 0.]
-         [1. 1. 0.]
-         [0. 1. 0.]]
+        [[ 0. 0. 0.]
+         [ 1. 0. 0.]
+         [ 1. 1. 0.]
+         [ 0. 1. 0.]]
         >>> xp = x.projectOnSurface(S,[0.,0.,1.])
         >>> print(xp)
         [[ 0.    0.    2.  ]
@@ -1981,8 +1983,8 @@ class Coords(ndarray):
           >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
           >>> x,e = X.fuse(atol=0.01)
           >>> print(x)
-          [[1.  1.  0. ]
-           [1.1 1.  0. ]]
+          [[ 1.  1.  0. ]
+           [ 1.1 1.  0. ]]
           >>> print(e)
           [0 0 1]
 
@@ -2062,9 +2064,9 @@ class Coords(ndarray):
 
           >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
           >>> print(X.adjust(atol=0.01))
-          [[1.  1.  0. ]
-           [1.  1.  0. ]
-           [1.1 1.  0. ]]
+          [[ 1.  1.  0. ]
+           [ 1.  1.  0. ]
+           [ 1.1 1.  0. ]]
 
         """
         coords,index = self.fuse(**kargs)
@@ -2079,31 +2081,32 @@ class Coords(ndarray):
         This method works by concatenating the serialized point sets of
         both Coords and then fusing them.
 
-        Parameters:
+        Parameters
+        ----------
+        coords: Coords
+            A Coords instance
+        **kargs: keyword arguments
+            Keyword arguments passed to the :meth:`fuse` method.
 
-        - `coords`: a Coords object
-        - `**kargs`: keyword arguments that you want to pass to the
-          :meth:`fuse` method.
+        Returns
+        : 1-dim int array
+            The array has a length of `coords.npoints()` and holds the
+            index of the points in `self` coinciding with those in `coords`.
+            If no point in `self` coincides, a value -1 is returned. If
+            multiple points in `self` coincide with the point in `coords`,
+            any of the coinciding indices may be returned. To avoid this
+            ambiguity, fuse() the Coords first.
 
-        Returns a 1D int array of length `coords.npoints()` holding the
-        index of the points in `self` coinciding with those in `coords`.
-        If no point in `self` coincides, a value -1 is returned. If
-        multiple points in `self` coincide with the point in `coords`,
-        any of the coinciding indices may be returned. To avoid this
-        ambiguity, fuse() the Coords first.
+        See Also
+        --------
+        hasMatch
 
-        Example:
-
+        Examples
+        --------
         >>> X = Coords([[1.],[2.],[3.],[1.]])
         >>> Y = Coords([[1.],[2.00001],[4.]])
         >>> print(X.match(Y))
-        [ 3  1 -1]
-        >>> print(X.fuse()[0].match(Y))
         [ 0  1 -1]
-        >>> print(X.match(Y,clean=True))
-        [ 3  1 -1]
-
-        See also: :meth:`hasMatch`.
 
         """
         if 'clean' in kargs:
@@ -2113,7 +2116,7 @@ class Coords(ndarray):
         x = Coords.concatenate([self.points(), coords.points()])
         c, e = x.fuse(**kargs)
         e0, e1 = e[:self.npoints()], e[self.npoints():]
-        return findIndex(e0, e1)
+        return findFirst(e0, e1)
 
 
     def hasMatch(self,coords,**kargs):
@@ -2131,7 +2134,7 @@ class Coords(ndarray):
         - `**kargs`: keyword arguments that you want to pass to the
           :meth:`fuse` method.
 
-        Returns a 1D int array with the uhnnique sorted indices of the points
+        Returns a 1D int array with the unique sorted indices of the points
         in `self` that have a (nearly) matching point in `coords`.
         If multiple points in `self` coincide with the same point in
         `coords`, only one index will be returned for this case.
@@ -2141,7 +2144,7 @@ class Coords(ndarray):
         >>> X = Coords([[1.],[2.],[3.],[1.]])
         >>> Y = Coords([[1.],[2.00001],[4.]])
         >>> print(X.hasMatch(Y))
-        [1 3]
+        [0 1]
 
         See also: :meth:`match`.
 
@@ -2181,17 +2184,17 @@ class Coords(ndarray):
         >>> X = Coords([1.,1.,0.])
         >>> Y = Coords([[2.,2.,0.],[3.,3.,0.]])
         >>> print(Coords.concatenate([X,Y]))
-        [[1. 1. 0.]
-         [2. 2. 0.]
-         [3. 3. 0.]]
+        [[ 1. 1. 0.]
+         [ 2. 2. 0.]
+         [ 3. 3. 0.]]
         >>> print(Coords.concatenate([X,X]))
-        [[1. 1. 0.]
-         [1. 1. 0.]]
+        [[ 1. 1. 0.]
+         [ 1. 1. 0.]]
         >>> print(Coords.concatenate([Y]))
-        [[2. 2. 0.]
-         [3. 3. 0.]]
+        [[ 2. 2. 0.]
+         [ 3. 3. 0.]]
         >>> print(Coords.concatenate([X]))
-        [[1. 1. 0.]]
+        [[ 1. 1. 0.]]
         """
         L2 = atleast_2d(*L)
         if len(L2) == 0 or max([len(x) for x in L2]) == 0:
@@ -2490,10 +2493,10 @@ def pattern(s,aslist=False):
     Example:
 
     >>> print(pattern('0123'))
-    [[0. 0. 0.]
-     [1. 0. 0.]
-     [1. 1. 0.]
-     [0. 1. 0.]]
+    [[ 0. 0. 0.]
+     [ 1. 0. 0.]
+     [ 1. 1. 0.]
+     [ 0. 1. 0.]]
 
     """
     x = y = z = 0
@@ -2563,13 +2566,13 @@ def xpattern(s,nplex=1):
     Example:
 
     >>> print(xpattern('.12.34',3))
-    [[[0. 0. 0.]
-      [1. 0. 0.]
-      [1. 1. 0.]]
+    [[[ 0. 0. 0.]
+      [ 1. 0. 0.]
+      [ 1. 1. 0.]]
     <BLANKLINE>
-     [[1. 1. 0.]
-      [0. 1. 0.]
-      [0. 0. 0.]]]
+     [[ 1. 1. 0.]
+      [ 0. 1. 0.]
+      [ 0. 0. 0.]]]
     """
     x = Coords(pattern(s))
     try:

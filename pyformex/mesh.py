@@ -1292,7 +1292,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         mesh = Mesh(mesh.coords, mesh.elems.insertLevel(sel1)[1])
         c = fm.matchCentroids(mesh)
         hiinv = hiinv[c]
-        hpos = findIndex(c, hi).reshape(hi.shape)
+        hpos = findFirst(c, hi).reshape(hi.shape)
         enr =  unique(hiinv[hiinv >= 0])  # element number
         fnr=column_stack(where(hpos!=-1)) # face number
         return enr, fnr
@@ -1927,7 +1927,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         if len(startat) == 0:
             return []
 
-        startat = findIndex(mask, startat)
+        startat = findFirst(mask, startat)
         return mask[self.select(mask).reachableFrom(startat,level=level)]
 
 
@@ -2214,7 +2214,7 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
                 externals[expoints] = True
                 a = adj[externals].ravel()
                 inpoints = delete(arange(self.ncoords()), expoints)
-                a[findIndex(inpoints,a) != -1] = -2
+                a[findFirst(inpoints,a) != -1] = -2
                 adj[externals] = a.reshape(adj[externals].shape)
             else:
                 print('Failed to recognize external points.\nShrinkage may be considerable.')
@@ -2439,8 +2439,7 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
 
         V = levelVolumes(M.coords[M.elems])
         if V is not None and M != self:
-            index = at.groupPositions(M.prop, arange(self.nelems()))
-            V = array([ V[ind].sum() for ind in index ])
+            V = array([ V[where(M.prop==i)[0]].sum() for i in range(self.nelems()) ])
         return V
 
 

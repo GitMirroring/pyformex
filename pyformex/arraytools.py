@@ -62,7 +62,7 @@ from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm
 
 
-__attributes__ = [ 'Float', 'Int', 'DEG', 'RAD', 'golden_ratio' ]
+_attributes_ = [ 'Float', 'Int', 'DEG', 'RAD', 'golden_ratio' ]
 
 # default float and int types
 Float = np.float32
@@ -2250,17 +2250,6 @@ def rotMatrix2(vec1,vec2,upvec=None):
     return mat
 
 
-# These are retained for compatibility, but deprecated
-def trfMatrix(*args,**kargs):
-    warnings.warn("warn_trfMatrix_deprecated")
-    return trfmat(*args,**kargs)
-def vectorRotation(*args,**kargs):
-    warnings.warn("warn_vectorRotation_deprecated")
-    return rotMatrix2(*args,**kargs)
-def rotationAnglesFromMatrix(*args,**kargs):
-    warnings.warn("warn_rotationAnglesFromMatrix_deprecated")
-    return cardanAngles(*args,**kargs)
-
 
 
 def abat(a,b):
@@ -2897,11 +2886,11 @@ def complement(index,n=-1):
 
     Returns
     -------
-        1-dim array, type int or bool.
+    : 1-dim array, type int or bool.
         The output array has the same dtype as the input.
         If `index` is integer: it is an array with the numbers from
         range(0,n) that are not included in `index`. If `index` is boolean,
-        return is the negated input, padded to or cut at length `n`.
+        it is the negated input, padded to or cut at length `n`.
 
     Examples
     --------
@@ -3074,19 +3063,11 @@ def inverseIndex(a,sort=True,expand=True):
     While in most practical cases all (non-negative) values in a row are
     unique, this is not a requirement.
 
-    Parameters
-    ----------
-    See :func:`varray.inverseIndex`.
-
-    Returns
-    -------
-    the inverse index, by default sorted and converted to a
-    2D index array.
-
     Note
     ----
     This function is a wrapper around :func:`varray.inverseIndex` with
-    other default values for the optional arguments.
+    other default values for the optional arguments. See there for parameters
+    and return values.
 
     Examples
     --------
@@ -3114,7 +3095,7 @@ def inverseIndex(a,sort=True,expand=True):
       [3]
     <BLANKLINE>
 
-    In any case, taking again the inverse returns the original:
+    In both cases, the inverse of the inverse returns the original:
 
     >>> (inverseIndex(inv) == A).all()
     True
@@ -3125,10 +3106,10 @@ def inverseIndex(a,sort=True,expand=True):
     return varray.inverseIndex(a, sort=sort, expand=expand)
 
 
-def findIndex(target, values):
-    """Find position of values in target.
+def findFirst(target, values):
+    """Find first position of values in target.
 
-    Find the position in the array `target` of all the elements
+    Find the first position in the array `target` of all the elements
     in the array `values`.
 
     Parameters
@@ -3157,51 +3138,54 @@ def findIndex(target, values):
 
     Examples
     --------
-    >>> A = array([1,3,4,5,7,8,9])
-    >>> B = array([0,6,7,1,2])
-    >>> findIndex(A,B)
-    array([-1, -1,  4,  0, -1], dtype=int32)
+    >>> A = array([1,3,4,5,7,3,8,9])
+    >>> B = array([0,7,1,3])
+    >>> ind = findFirst(A,B)
+    >>> print(ind)
+    [-1  4  0 1]
+    >>> (A[ind[ind>=0]] == B[ind>=0]).all()
+    True
     """
-    target = target.reshape(-1, 1)
-    values = values.reshape(-1)
-    inv = inverseIndex(target)[:, -1]
-    diff = values.max()-len(inv)+1
-    if diff > 0:
-        inv = concatenate([inv, -ones((diff,), dtype=Int)])
-    return inv[values]
+    from pyformex import varray
+    target = checkArray1D(target,kind='i').reshape(-1, 1)
+    values = checkArray1D(values,kind='i')
+    inv = varray.inverseIndex(target,sort=True)
+    return array([inv[i][0] if i < inv.nrows and len(inv[i]) > 0 else -1 for i in values])
 
 
-# for compatibility
-matchIndex=findIndex
+def findAll(target, values):
+    """Find all locations of values in target.
 
+    Find the position in the array `target` of all occurrences of
+    the elements in the array `values`.
 
-def groupPositions(gid, values):
-    """Compute the group positions.
+    Parameters
+    ----------
+    target: 1-dim int array
+        Integer array with all non-negative values. If not 1-dim, it
+        will be flattened.
+    values: 1-dim int array
+        Array with values to look up in target. If not 1-dim, it
+        will be flattened.
 
-    Computes the positions per group in a set of group identifiers.
+    Returns
+    -------
+    : list of int arrays.
+        For each element in values, an array is returned with the indices
+        in target of the elements with the same value.
 
-    Parameters:
+    See Also
+    --------
+    findFirst
 
-    - `gid`: (nid,) shaped int array of group identifiers
-    - `values`: (nval,) shaped int array with unique group identifiers
-      for which to return the positions.
-
-    Returns:
-
-    - `pos`: list of int arrays giving the positions in `gid` of each group
-      identifier in `values`.
-
+    Examples
+    --------
     >>> gid = array([ 2, 1, 1, 6, 6, 1 ])
     >>> values = array([ 1, 2, 6 ])
-    >>> print(groupPositions(gid,values))
+    >>> print(findAll(gid,values))
     [array([1, 2, 5]), array([0]), array([3, 4])]
     """
-    srt = gid.argsort()
-    gid = gid[srt]
-    first = searchsorted(gid, values, side='left')
-    last = searchsorted(gid, values, side='right')
-    pos = [ srt[i:j] for i, j in zip(first, last) ]
-    return pos
+    return [ where(target==i)[0] for i in values ]
 
 
 ## THIS IS A CANDIDATE FOR THE LIBRARY !!!
@@ -3232,7 +3216,7 @@ def groupArgmin(val, gid):
     (array([1, 2, 6]), array([5, 0, 3]))
     """
     ugid = unique(gid)
-    pos = groupPositions(gid, ugid)
+    pos = findAll(gid, ugid)
     minid = hstack([ val[ind].argmin() for ind in pos ])
     minpos = hstack([ ind[k] for ind, k in zip(pos, minid) ])
     return ugid, minpos
@@ -3841,6 +3825,28 @@ def fmtData1d(data,npl=8,sep=', ',linesep='\n',fmt=str):
     return linesep.join([
         sep.join(map(fmt, data[i:i+npl])) for i in range(0, len(data), npl)
         ])
+
+# These are retained for compatibility, but deprecated
+def trfMatrix(*args,**kargs):
+    warnings.warn("warn_trfMatrix_deprecated")
+    return trfmat(*args,**kargs)
+def vectorRotation(*args,**kargs):
+    warnings.warn("warn_vectorRotation_deprecated")
+    return rotMatrix2(*args,**kargs)
+def rotationAnglesFromMatrix(*args,**kargs):
+    warnings.warn("warn_rotationAnglesFromMatrix_deprecated")
+    return cardanAngles(*args,**kargs)
+def findIndex(*args,**kargs):
+   warnings.warn("warn_findIndex_deprecated")
+   return findFirst(*args,**kargs)
+def groupPositions(*args,**kargs):
+    warnings.warn("warn_groupPositions_deprecated")
+    return findAll(*args,**kargs)
+
+# Removed
+#def matchIndex(*args,**kargs):
+#    warnings.warn("warn_matchIndex_deprecated")
+#    return findFirst(*args,**kargs)
 
 
 # End
