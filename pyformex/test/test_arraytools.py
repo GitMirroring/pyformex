@@ -410,22 +410,13 @@ def test_nearestValue():
 def test_inverseIndex():
     pass
 
-def test_inverseIndexOld():
+def test_findFirst():
     pass
 
-def test_findIndex():
-    pass
-
-def test_groupPositions():
+def test_findAll():
     pass
 
 def test_groupArgmin():
-    pass
-
-def test_vectorLength():
-    pass
-
-def test_vectorNormalize():
     pass
 
 def test_vectorPairAreaNormals():

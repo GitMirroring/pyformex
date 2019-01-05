@@ -3243,8 +3243,6 @@ def groupArgmin(val, gid):
 # Working with sets of vectors
 ###########################
 
-
-
 def vectorPairAreaNormals(vec1, vec2):
     """Compute area of and normals on parallellograms formed by vec1 and vec2.
 
@@ -3264,7 +3262,7 @@ def vectorPairAreaNormals(vec1, vec2):
     an axis with components NaN.
     """
     normal = cross(vec1.reshape(-1, 3), vec2.reshape(-1, 3))
-    area = vectorLength(normal)
+    area = length(normal)
     errh = seterr(divide='ignore', invalid='ignore')
     normal /= area.reshape((-1, 1))
     seterr(**errh)
