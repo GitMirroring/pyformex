@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -30,6 +30,7 @@ import os
 from gettext import gettext as _
 
 import pyformex as pf
+from pyformex import gui
 from pyformex import zip,utils
 from pyformex.gui import widgets, toolbar, draw
 from pyformex.main import savePreferences
@@ -147,8 +148,8 @@ def settings():
     # Use _ to avoid adding these items in the config
     plugin_items = [ _I('_plugins/'+name, name in pf.cfg['gui/plugins'], text=text) for name, text in plugins.pluginMenus() ]
 
-    bindings_choices = ['any', 'PySide', 'PyQt4']
-    bindings_current = pf.cfg['gui/bindings']
+    bindings_choices = ('any',) + gui.BINDINGS
+    bindings_current = pf.cfg['gui/bindings'].lower()
 
     appearance = [
         _I('gui/style', pf.app.currentStyle(), choices=pf.app.getStyles()),
@@ -230,7 +231,7 @@ def settings():
                ),
             _T('Startup', [
                 _I('_info_01_', 'The settings on this page will only become active after restarting pyFormex', itemtype='info'),
-                _I('gui/bindings', bindings_current, choices=bindings_choices, tooltip="The Python bindings for the Qt4 library"),
+                _I('gui/bindings', bindings_current, choices=bindings_choices, tooltip="The Python bindings for the Qt libraries"),
                 #_I('gui/interpreter',interpreter_current,choices=interpreter_choices,tooltip="The Python interpreter to use for the message board"),
                 _I('gui/splash', text='Splash image', itemtype='filename', filter='img', exist=True, preview=splashviewer),
                 splashviewer,
@@ -615,8 +616,8 @@ def updateAppdirs():
 def updateDrawWait():
     pf.GUI.drawwait = pf.cfg['draw/wait']
 
-def updateQt4Bindings():
-    pf.warning("You changed the Python Qt4 bindings setting to '%s'.\nThis setting will only become active after you restart pyFormex." % pf.cfg['gui/bindings'])
+def updateQtBindings():
+    pf.warning("You changed the Python Qt bindings setting to '%s'.\nThis setting will only become active after you restart pyFormex." % pf.cfg['gui/bindings'])
 
 ## def updateInterpreter():
 ##     pf.warning("You changed the interactive interpreter setting to '%s'.\nThis setting will only become active after you restart pyFormex." % pf.cfg['gui/interpreter'])
@@ -624,7 +625,7 @@ def updateQt4Bindings():
 
 # This sets the functions that should be called when a setting has changed
 _activate_settings = {
-    'gui/bindings': updateQt4Bindings,
+    'gui/bindings': updateQtBindings,
 #    'gui/interpreter':updateInterpreter,
     'gui/console': updateConsole,
     'gui/coordsbox': coordsbox,
