@@ -48,6 +48,7 @@ from __future__ import absolute_import, division, print_function
 import warnings
 from itertools import combinations, permutations
 import numpy as np
+from numpy import random
 
 # TODO: REMOVE
 # For now, we need it for the doctests, and for other modules
@@ -3227,6 +3228,8 @@ def groupArgmin(val, gid):
         The minimum values corresponding to the groups in `ugid` can be
         obtained with ``val[minpos]``.
 
+    Examples
+    --------
     >>> val = array([ 0.0, 1.0, 2.0, 3.0, 4.0, -5.0 ])
     >>> gid = array([ 2, 1, 1, 6, 6, 1 ])
     >>> print(groupArgmin(val,gid))
@@ -3246,66 +3249,148 @@ def groupArgmin(val, gid):
 def vectorPairAreaNormals(vec1, vec2):
     """Compute area of and normals on parallellograms formed by vec1 and vec2.
 
-    vec1 and vec2 are (n,3) shaped arrays holding collections of vectors.
-    As a convenience, single vectors may also be specified with shape (3,),
-    and will be converted to (1,3).
+    Parameters
+    ----------
+    vec1: (3,) or (n,3) shaped float array-like
+        Array with 1 or n vectors in 3D space.
+    vec2: (3,) or (n,3) shaped float array-like.
+        Array with 1 or n vectors in 3D space.
 
-    The result is a tuple of two arrays:
+    Returns
+    -------
+    area: (n,) shaped float array
+        The area of the parallellograms formed by the vectors vec1 and vec2.
+    normal: (n,3) shaped float array
+        The unit length vectors normal to each vector pair (vec1,vec2).
 
-    - area (n) : the area of the parallellogram formed by vec1 and vec2.
-    - normal (n,3) : (normalized) vectors normal to each couple (vec1,2).
-
-    These are calculated from the cross product of vec1 and vec2, which indeed
-    gives area * normal.
+    Note
+    ----
+    This first computes the cross product of vec1 and vec2, which is a normal
+    vector with length equal to the area. Then :func:`normalize` produces
+    the required results.
 
     Note that where two vectors are parallel, an area zero results and
     an axis with components NaN.
+
+    See Also
+    --------
+    vectorPairNormals: only returns the normal vectors
+    vectorPairArea: only returns the area
+
+    Examples
+    --------
+    >>> a = array([[3.,4,0],[1,0,0],[1,-2,1]])
+    >>> b = array([[1.,3.,0],[1,0,1],[-2,4,-2]])
+    >>> l,v = vectorPairAreaNormals(a,b)
+    >>> print(l)
+    [ 5.  1.  0.]
+    >>> print(v)
+    [[  0.   0.   1.]
+     [  0.  -1.   0.]
+     [ nan  nan  nan]]
     """
+    vec1 = checkArray(vec1,kind='f',allow='i')
+    vec2 = checkArray(vec2,kind='f',allow='i')
     normal = cross(vec1.reshape(-1, 3), vec2.reshape(-1, 3))
-    area = length(normal)
-    errh = seterr(divide='ignore', invalid='ignore')
-    normal /= area.reshape((-1, 1))
-    seterr(**errh)
-    return area, normal
+    return normalize(normal,return_length=True)[::-1]
+
+
+def vectorPairNormals(vec1, vec2):
+    """Create unit vectors normal to vec1 and vec2.
+
+    Parameters
+    ----------
+    vec1: (3,) or (n,3) shaped float array-like
+        Array with 1 or n vectors in 3D space.
+    vec2: (3,) or (n,3) shaped float array-like.
+        Array with 1 or n vectors in 3D space.
+
+    Returns
+    -------
+    normal: (n,3) shaped float array
+        The unit length vectors normal to each vector pair (vec1,vec2).
+
+    See Also
+    --------
+    vectorPairAreaNormals: returns the normals and the area between vectors
+    vectorPairArea: only returns the area between vectors
+
+    Examples
+    --------
+    >>> a = array([[3.,4,0],[1,0,0],[1,-2,1]])
+    >>> b = array([[1.,3.,0],[1,0,1],[-2,4,-2]])
+    >>> v = vectorPairNormals(a,b)
+    >>> print(v)
+    [[  0.   0.   1.]
+     [  0.  -1.   0.]
+     [ nan  nan  nan]]
+    """
+    return vectorPairAreaNormals(vec1, vec2)[1]
 
 
 def vectorPairArea(vec1, vec2):
     """Compute area of the parallellogram formed by a vector pair vec1,vec2.
 
-    vec1 and vec2 are (n,3) shaped arrays holding collections of vectors.
-    The result is an (n) shaped array with the area of the parallellograms
-    formed by each pair of vectors (vec1,vec2).
+    Parameters
+    ----------
+    vec1: (3,) or (n,3) shaped float array-like
+        Array with 1 or n vectors in 3D space.
+    vec2: (3,) or (n,3) shaped float array-like.
+        Array with 1 or n vectors in 3D space.
+
+    Returns
+    -------
+    area: (n,) shaped float array
+        The area of the parallellograms formed by the vectors vec1 and vec2.
+
+    See Also
+    --------
+    vectorPairAreaNormals: returns the normals and the area between vectors
+    vectorPairNormals: only returns the normal vectors
+
+    Examples
+    --------
+    >>> a = array([[3.,4,0],[1,0,0],[1,-2,1]])
+    >>> b = array([[1.,3.,0],[1,0,1],[-2,4,-2]])
+    >>> l = vectorPairArea(a,b)
+    >>> print(l)
+    [ 5.  1.  0.]
     """
+    vec1 = checkArray(vec1,kind='f',allow='i')
+    vec2 = checkArray(vec2,kind='f',allow='i')
     normal = cross(vec1.reshape(-1, 3), vec2.reshape(-1, 3))
     return length(normal)
-
-
-def vectorPairNormals(vec1, vec2):
-    """Compute vectors normal to vec1 and vec2.
-
-    vec1 and vec2 are (n,3) shaped arrays holding collections of vectors.
-    The result is an (n,3) shaped array of unit length vectors normal to
-    each couple (edg1,edg2).
-    """
-    return vectorPairAreaNormals(vec1, vec2)[1]
 
 
 def vectorTripleProduct(vec1, vec2, vec3):
     """Compute triple product vec1 . (vec2 x vec3).
 
-    vec1, vec2, vec3 are (n,3) shaped arrays holding collections of vectors.
-    The result is a (n,) shaped array with the triple product of each set
-    of corresponding vectors from vec1,vec2,vec3.
-    This is also twice the volume of the parallellepid formex by
+    Parameters
+    ----------
+    (vec1, vec2, vec3): three (3,) or (n,3) shaped float array-like
+        Three arrays with same shape holding 1 or n vectors in 3D space.
+
+    Returns
+    -------
+    : (n,) shaped float array
+        The triple product of each set of corresponding vectors from
+        vec1, vec2, vec3.
+
+    Note
+    ----
+    The triple product is the dot product of the first vector(s) and
+    the normal(s) on the second and third vector(s).
+    This is also twice the volume of the parallellepid formed by
     the 3 vectors.
-    If vec1 is a unit normal, the result is also the area of the parallellogram
+
+    If vec1 has a unit length, the result is also the area of the parallellogram
     (vec2,vec3) projected in the direction vec1.
 
     This is functionally equivalent with `dotpr(vec1, cross(vec2, vec3))`
-    but is implement in a more efficient way, using the determinant formula.
+    but is implemented in a more efficient way, using the determinant formula.
 
-    Example:
-
+    Examples
+    --------
     >>> vectorTripleProduct([[1.,0.,0.],[2.,0.,0.]],
     ...                     [[1.,1.,0.],[2.,2.,0.]],
     ...                     [[1.,1.,1.],[2.,2.,2.]])
@@ -3356,16 +3441,36 @@ def vectorPairAngle(v1, v2):
 
 
 def det2(a):
-    """Compute the determinant of 2x2 matrix
+    """Compute the determinant of 2x2 matrices.
 
-    Parameters:
+    Parameters
+    ----------
+    a: int or float array-like(...,2,2)
+        Array containing one or more (2,2) square matrices.
 
-    - `a`: float array(...,2,2)
+    Returns
+    -------
+    : int or float number or array(...)
+         The determinant(s) of the matrices. The result has the same type
+         as the input array.
 
-    Returns a float array(...) with the determinant of each of the
-    2x2 matrices in the input array.
-
+    Note
+    ----
     This method is faster than the generic numpy.linalg.det.
+
+    See Also
+    --------
+    det3: determinant of (3,3) matrices
+    det4: determinant of (4,4) matrices
+    numpy.linalg.det: determinant of any size matrix
+
+    Examples
+    --------
+    >>> det2([[1,2],[2,1]])
+    -3
+    >>> det2([[[1,2],[2,1]],[[4,2],[1,3]]])
+    array([-3, 10])
+
     """
     a = np.asarray(a)
     a11 = a[...,0,0]
@@ -3376,19 +3481,33 @@ def det2(a):
 
 
 def det3(a):
-    """Compute the determinant of 3x3 matrix
+    """Compute the determinant of 3x3 matrices.
 
-    Parameters:
+    Parameters
+    ----------
+    a: int or float array-like(...,3,3)
+        Array containing one or more (3,3) square matrices.
 
-    - `a`: float array with shape (...,3,3)
+    Returns
+    -------
+    : int or float number or array(...)
+         The determinant(s) of the matrices. The result has the same type
+         as the input array.
 
-    Returns a float array(...) with the determinant of each of the
-    3x3 matrices in the input array.
-
+    Note
+    ----
     This method is faster than the generic numpy.linalg.det.
 
-    Example:
+    See Also
+    --------
+    det2: determinant of (2,2) matrices
+    det4: determinant of (4,4) matrices
+    numpy.linalg.det: determinant of any size matrix
 
+    Examples
+    --------
+    >>> det3([[1,2,3],[2,2,2],[3,2,1]])
+    0
     >>> det3([[[1.,0.,0.],[1.,1.,0.],[1.,1.,1.]],
     ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
     array([ 1., 8.])
@@ -3398,19 +3517,31 @@ def det3(a):
 
 
 def det4(a):
-    """Compute the determinant of 4x4 matrix
+    """Compute the determinant of 4x4 matrices.
 
-    Parameters:
+    Parameters
+    ----------
+    a: int or float array-like(...,4,4)
+        Array containing one or more (4,4) square matrices.
 
-    - `a`: float array(...,4,4)
+    Returns
+    -------
+    : int or float number or array(...)
+         The determinant(s) of the matrices. The result has the same type
+         as the input array.
 
-    Returns a float array(...) with the determinant of each of the
-    4x4 matrices in the input array.
-
+    Note
+    ----
     This method is faster than the generic numpy.linalg.det.
 
-    Example:
+    See Also
+    --------
+    det2: determinant of (2,2) matrices
+    det3: determinant of (3,3) matrices
+    numpy.linalg.det: determinant of any size matrix
 
+    Examples
+    --------
     >>> det4([[[1.,0.,0.,0.],[1.,1.,0.,0.],[1.,1.,1.,0.],[1.,1.,1.,1.]],
     ...       [[2.,0.,0.,0.],[2.,2.,0.,0.],[2.,2.,2.,0.],[2.,2.,2.,2.]]])
     array([ 1., 16.])
@@ -3428,21 +3559,39 @@ def det4(a):
 
 
 def percentile(values,perc=[25., 50., 75.],wts=None):
-    """Return the `perc` percentile(s) of `values`.
+    """Return percentiles of a set of values.
 
-    Parameters:
+    A percentiles is the value such that at least a given percent of the
+    values is lower or equal than the value.
 
-    - `values`: a one-dimensional array of values for which to compute
-      the percentile(s);
-    - `perc`: an integer, float or array specifying which percentile(s) to
-      compute; by default, the quartiles are returned;
-    - `wts`: a one-dimensional array of weights assiged to `values`.
+    Parameters
+    ----------
+    values: 1-dim int or float array-like
+        The set of values for which to compute the percentiles.
+    perc: 1-dim int or float array-like
+        One or multiple percentile values to compute. All values should be
+        in the range [0,100]. By default, the quartiles are computed.
+    wts: 1-dim array
+        Array with same shape as values and all positive values. These are
+        weights to be assigned to the values.
 
-    Returns the value(s) that is/are greater or equal than `perc` percent
-    of `values`. If the result lies between two items of `values`, it is
-    obtained by interpolation.
+    Returns
+    -------
+    : 1-dim float array
+        Array with the percentile value(s) that is/are greater or equal than
+        `perc` percent of `values`. If the result lies between two items of
+        `values`, it is obtained by interpolation.
+
+    Examples
+    --------
+    >>> percentile(arange(100),[10,50,90])
+    array([  9.,  49.,  89.])
+    >>> percentile([1,1,1,1,1,2,2,2,3,5])
+    array([ 1.,  1.,  2.])
+
     """
-    perc = np.array(perc).reshape(-1)
+    values = checkArray1D(values)
+    perc = checkArray1D(perc)
     if perc.min() < 0. or perc.max() > 100.:
         raise ValueError("Percentiles should be between 0 and 100, got %s." % perc)
     if wts is not None and wts.min() <= 0.:
@@ -3463,61 +3612,61 @@ def percentile(values,perc=[25., 50., 75.],wts=None):
 def histogram2(a,bins,range=None):
     """Compute the histogram of a set of data.
 
-    This function is like numpy's histogram function, but also returns
+    This is similar to the numpy histogram function, but also returns
     the bin index for each individual entry in the data set.
 
-    Parameters:
+    Parameters
+    ----------
+    a: array_like.
+        Input data. The histogram is computed over the flattened array.
+    bins: int or sequence of scalars.
+        If `bins` is an int, it defines the number of equal-width bins
+        in the given range (nbins).
+        If `bins` is a sequence, it defines the bin edges, including the
+        rightmost edge, allowing for non-uniform bin widths. The number of
+        bins (nbins) is then equal to `len(bins) - 1`.
+        A value `v` will be sorted in bin `i` if
+        `bins[i] <= v < bins[i+1]`, except for the last bin, which will also
+        contain the values equal to the right bin edge.
+    range`: (float, float), optional.
+        The lower and upper range of the bins.
+        If not provided, range is simply (a.min(), a.max()). Values outside the
+        range are ignored. This parameter is ignored if bins is a sequence.
 
-    - `a`: array_like.
-      Input data. The histogram is computed over the flattened array.
+    Returns
+    -------
+    hist: int array
+        The number of elements from `a` sorted in each of the bins.
+    ind: list of ``nbins`` int arrays
+        Each array holds the indices the elements sorted in the
+        corresponding bin.
+    bin_edges: float array
+        The array contains the ``len(hist)+1`` bin edges.
 
-    - `bins`: int or sequence of scalars.
-      If `bins` is an int, it defines the number of equal-width bins
-      in the given range (nbins).
-      If `bins` is a sequence, it defines the bin edges, including the
-      rightmost edge, allowing for non-uniform bin widths. The number of
-      bins (nbins) is then equal to `len(bins) - 1`.
-      A value `v` will be sorted in bin `i` if
-      `bins[i] <= v < bins[i+1]`, except for the last bin, which will also
-      contain the values equal to the right bin edge.
-
-    - `range`: (float, float), optional. The lower and upper range of the bins.
-      If not provided, range is simply (a.min(), a.max()). Values outside the
-      range are ignored. This parameter is ignored if bins is a sequence.
-
-    Returns:
-
-    - `hist`: array of dtype int and with length equal to the number of bins.
-      Returns the number of elements from `a` sorted in each of the bins.
-    - `ind`: a sequence of nbins integer arrays, each holding the indices of
-      the elements fitting in the respective bins,
-    - `bin_edges`: array of dtype float [ len(hist)+1 ].
-      Returns the bin edges.
-
-    Example:
-
-      >>> hist,ind,bins = histogram2([1,2,3,4,2,3,1],[1,2,3,4,5])
-      >>> print(hist)
-      [2 2 2 1]
-      >>> for i in ind: print(i)
-      [0 6]
-      [1 4]
-      [2 5]
-      [3]
-      >>> print(bins)
-      [1 2 3 4 5]
-      >>> hist,bins = histogram([1,2,3,4,2,3,1],5)
-      >>> print(hist)
-      [2 2 0 2 1]
-      >>> hist,ind,bins = histogram2([1,2,3,4,2,3,1],5)
-      >>> print(hist)
-      [2 2 0 2 1]
-      >>> for i in ind: print(i)
-      [0 6]
-      [1 4]
-      []
-      [2 5]
-      [3]
+    Example
+    -------
+    >>> hist,ind,bins = histogram2([1,2,3,4,2,3,1],[1,2,3,4,5])
+    >>> print(hist)
+    [2 2 2 1]
+    >>> for i in ind: print(i)
+    [0 6]
+    [1 4]
+    [2 5]
+    [3]
+    >>> print(bins)
+    [1 2 3 4 5]
+    >>> hist,bins = histogram([1,2,3,4,2,3,1],5)
+    >>> print(hist)
+    [2 2 0 2 1]
+    >>> hist,ind,bins = histogram2([1,2,3,4,2,3,1],5)
+    >>> print(hist)
+    [2 2 0 2 1]
+    >>> for i in ind: print(i)
+    [0 6]
+    [1 4]
+    []
+    [2 5]
+    [3]
     """
     a = np.asarray(a)
     if iterable(bins):
@@ -3557,46 +3706,65 @@ def histogram2(a,bins,range=None):
 
 
 def movingView(a, size):
-    """Create a moving view along the first axis of an array
+    """Create a moving view along the first axis of an array.
 
-    Parameters:
+    A moving view of an array is a view stacking a sequence of subarrays
+    with fixed size along the 0 axis of the array, where each next subarray
+    shifts one position down along the 0 axis.
 
-    - `a` : array_like: array for wihch to create a moving view
-    - `size` : int: size of the moving view
+    Parameters
+    ----------
+    a : array_like
+        Array for which to create a moving view.
+    size : int
+        Size of the moving view: this is the number of rows to include
+        in the subarray.
 
-    Returns an array that is a view of the original array with an extra first
-      axis of length w.
+    Returns
+    -------
+    : view of the array ``a``
+        The view of the original array has an extra first axis with length
+        ``1 + a.shape[0] - size``, a second axis with length ``size``, and
+        the remaining axes have the same length as those in ``a``.
 
-      Using swapaxes(0,axis) moving views over any axis can be created.
+    Note
+    ----
+    While this function limits the moving view to the direction of the 0 axis,
+    using swapaxes(0,axis) allows to create moving views over any axis.
 
-    Example:
+    See Also
+    --------
+    movingAverage: compute moving average values along axis 0
 
-      >>> x=arange(10).reshape((5,2))
-      >>> print(x)
-      [[0 1]
-       [2 3]
-       [4 5]
-       [6 7]
-       [8 9]]
-      >>> print(movingView(x, 3))
-      [[[0 1]
-        [2 3]
-        [4 5]]
-      <BLANKLINE>
-       [[2 3]
-        [4 5]
-        [6 7]]
-      <BLANKLINE>
-       [[4 5]
-        [6 7]
-        [8 9]]]
+    Examples
+    --------
+    >>> x=arange(10).reshape((5,2))
+    >>> print(x)
+    [[0 1]
+     [2 3]
+     [4 5]
+     [6 7]
+     [8 9]]
+    >>> print(movingView(x, 3))
+    [[[0 1]
+      [2 3]
+      [4 5]]
+    <BLANKLINE>
+     [[2 3]
+      [4 5]
+      [6 7]]
+    <BLANKLINE>
+     [[4 5]
+      [6 7]
+      [8 9]]]
 
     Calculate rolling sum of first axis:
 
-      >>> print(movingView(x, 3).sum(axis=0))
-      [[ 6  9]
-       [12 15]
-       [18 21]]
+    >>> print(movingView(x, 3).sum(axis=0))
+    [[ 6  9]
+     [12 15]
+     [18 21]]
+
     """
     from numpy.lib import stride_tricks
     if size < 1:
@@ -3611,42 +3779,53 @@ def movingView(a, size):
 def movingAverage(a,n,m0=None,m1=None):
     """Compute the moving average along the first axis of an array.
 
-    Parameters:
+    Parameters
+    ----------
+    a: array_like
+        The array to be averaged.
+    n: int
+        Sample length along axis 0 over which to compute the average.
+    m0: int, optional
+        If provided, the first data row of ``a`` will be prepended to ``a``
+        this number of times.
+    m1 : int, optional
+        If provided, the last data row of ``a`` will  be appended to ``a``
+        this number of times.
 
-    - `a` : array_like: array to be averaged
-    - `n` : int: moving sample size
-    - `m0` : optional, int: if provided, the first data set of a will
-      be prepended this number of times
-    - `m1` : optional, int: if provided, the last data set of a will
-      be appended this number of times
+    Returns
+    -------
+    : float array
+         Array containing the moving average over data sets of length ``n``
+         along the first axis of ``a``.
+        The array has a shape like ``a`` except for its first axis,
+        which may have a different length.
+        If neither m0 nor m1 are set, the first axis will have a length of
+        1 + a.shape[0] - n.
+        If both m0 and m1 are given, the first axis will have a length of
+        1 + a.shape[0] - n + m0 + m1.
+        If either m0 or m1 are set and the other not, the missing value m0
+        or m1 will be computed thus that the return array has a first axis
+        with length a.shape[0].
 
-    Returns:
-
-      An array with the moving average over n data sets along the first axis
-      of a.
-      The array has the same shape as a, except possibly for the length of the
-      first axis.
-      If neither m0 nor m1 are set, the first axis will have a length of
-      a.shape[0] - (n-1).
-      If both m0 and m1 are give, the first axis will have a length of
-      a.shape[0] - (n-1) + m0 + m1.
-      If either m0 or m1 are set and the other not, the missing value m0 or m1
-      will be computed thus that the return array has a first axis with length
-      a.shape[0].
-
-    Example:
-
-      >>> x=arange(10).reshape((5,2))
-      >>> print(movingAverage(x,3))
-      [[ 2. 3.]
-       [ 4. 5.]
-       [ 6. 7.]]
-      >>> print(movingAverage(x,3,2))
-      [[ 0.   1.  ]
-       [ 0.67 1.67]
-       [ 2.   3.  ]
-       [ 4.   5.  ]
-       [ 6.   7.  ]]
+    Examples
+    --------
+    >>> x=arange(10).reshape((5,2))
+    >>> print(x)
+    [[0 1]
+     [2 3]
+     [4 5]
+     [6 7]
+     [8 9]]
+    >>> print(movingAverage(x,3))
+    [[ 2. 3.]
+     [ 4. 5.]
+     [ 6. 7.]]
+    >>> print(movingAverage(x,3,2))
+    [[ 0.   1.  ]
+     [ 0.67 1.67]
+     [ 2.   3.  ]
+     [ 4.   5.  ]
+     [ 6.   7.  ]]
     """
     if m0 is None and m1 is None:
         ae = a
@@ -3655,13 +3834,41 @@ def movingAverage(a,n,m0=None,m1=None):
             m0 = n-1 - m1
         elif m1 is None:
             m1 = n-1 - m0
+        if m0 < 0 or m1 < 0:
+            raise ValueError("Invalid value a m0 or m1")
         ae = [a[:1]] * m0 + [ a ] + [a[-1:]] * m1
         ae = concatenate(ae, axis=0)
     return movingView(ae, n).mean(axis=0)
 
 
 def randomNoise(shape,min=0.0,max=1.0):
-    """Create an array with random values between min and max"""
+    """Create an array with random float values between min and max
+
+    Parameters
+    ----------
+    shape: tuple of ints
+        Shape of the array to create.
+    min: float
+        Minimum value of the random numbers.
+    max: float
+        Maximum value of the random numbers.
+
+    Returns
+    -------
+    : float array
+        An array of the requested shape filled with random numbers
+        in the specified range.
+
+    Examples
+    --------
+    >>> x = randomNoise((3,4))
+    >>> x.shape == (3,4)
+    True
+    >>> (x >= 0.0).all()
+    True
+    >>> (x <= 1.0).all()
+    True
+    """
     return random.random(shape) * (max-min) + min
 
 
@@ -3671,24 +3878,32 @@ def unitDivisor(div,start=0):
     This function is intended to be used by interpolation functions
     that accept an input as either an int or a list of floats.
 
-    Parameters:
+    Parameters
+    ----------
+    div: int, or list of floats in the range [0.0, 1.0].
+        If it is an integer, it specifies the number of equal sized parts
+        in which the interval [0.0, 1.0] is to be divided.
+        If a list of floats, its values should be monotonuously increasing
+        from 0.0 to 1.0. The values are returned unchanged.
+    start: 0 or 1
+        Set to 1 to omit the first value (0.0) of the interval in the output.
 
-    - `div`: an integer, or a list of floating point values.
-      If it is an integer, returns a list of floating point values
-      dividing the interval 0.0 toi 1.0 in div equal parts.
-    - `start`: Set to 1 to skip the start value (0.0) of the interval.
-
-    Returns: If `div` is a an integer, returns the floating point values
+    Returns
+    -------
+    : 1-dim float array
+        The float values that border the parts of the interval.
+        If `div` is a an integer, returns the floating point values
     dividing the unit interval in div equal parts. If `div` is a list,
     just returns `div` as a 1D array.
 
-    Example:
-
+    Examples
+    --------
     >>> unitDivisor(4)
     array([ 0.  , 0.25, 0.5 , 0.75, 1.  ])
-
     >>> unitDivisor(4,1)
     array([ 0.25, 0.5 , 0.75, 1.  ])
+    >>> unitDivisor([0., 0.3, 0.7, 1.0])
+    array([ 0. ,  0.3,  0.7,  1. ])
     """
     div = np.asarray(div).ravel()
     if div.size == 1 and div.dtype.kind=='i':
@@ -3700,30 +3915,34 @@ def unitDivisor(div,start=0):
 def uniformParamValues(n,umin=0.0,umax=1.0):
     """Create a set of uniformly distributed parameter values in a range.
 
-    Parameters:
+    Parameters
+    ----------
+    n: int
+        Number of intervals in which the range should be divided.
+        The number of values returned is ``n+1``.
+    umin: float
+        Starting value of the interval.
+    umax: float
+        Ending value of the interval.
 
-    - `n`: int: number of intervals in which the range should be divided.
-      The number of values returned is ``n+1``.
-    - `umin`, `umax`: float: start and end value of the interval. Default
-      interval is [0.0..1.0].
+    Returns
+    -------
+    : 1-dim float array
+        The array contains n+1 equidistant values in the range [umin, umax].
+        For n > 0, both of the endpoints are included. For n=0, a single
+        value at the center of the interval will be returned. For n<0, an
+        empty array is returned.
 
-    Returns:
-
-      A float array with n+1 equidistant values in the range umin..umax.
-      For n > 0, both of the endpoints are included. For n=0, a single
-      value at the center of the interval will be returned. For n<0, an
-      empty array is returned.
-
-    Example:
-
-      >>> uniformParamValues(4).tolist()
-      [0.0, 0.25, 0.5, 0.75, 1.0]
-      >>> uniformParamValues(0).tolist()
-      [0.5]
-      >>> uniformParamValues(-1).tolist()
-      []
-      >>> uniformParamValues(2,1.5,2.5).tolist()
-      [1.5, 2.0, 2.5]
+    Examples
+    --------
+    >>> uniformParamValues(4).tolist()
+    [0.0, 0.25, 0.5, 0.75, 1.0]
+    >>> uniformParamValues(0).tolist()
+    [0.5]
+    >>> uniformParamValues(-1).tolist()
+    []
+    >>> uniformParamValues(2,1.5,2.5).tolist()
+    [1.5, 2.0, 2.5]
     """
     if n == 0:
         return array([0.5*(umax+umin)])
@@ -3734,21 +3953,27 @@ def uniformParamValues(n,umin=0.0,umax=1.0):
 def nodalSum(val, elems, nnod=-1):
     """Compute the nodal sum of values defined on element nodes.
 
-    Parameters:
+    Parameters
+    ----------
+    val: float array (nelems,nplex,nval)
+        Array with ``nval`` values at ``nplex`` nodes of ``nelems`` elements.
+    elems: int array (nelems,nplex)
+        The node indices of the elements.
+    nnod: int, optional
+        If provided, the length of the output arrays will be set to
+        this value. It should be higher than the highest node number
+        appering in elems. The default will set it automatically to
+        ``elems.max() + 1``.
 
-    - `val`   : float (nelems,nplex,nval): nval values at nplex nodes
-      of nelems elements.
-    - `elems` : int (nelems,nplex): node indices of the elements.
-    - `nnod`  : int: the number of nodes. Should be higher than the maxnod,
-      the highest node number in elems. If negative, will be set to
-      maxnod+1.
+    Returns
+    sum: float array (nnod, nval)
+        The sum of all the values at the same node.
+    cnt: int array (nnod)
+        The number of values summed at each node.
 
-    Returns a tuple of two arrays:
-
-    - `sum`: float: (nnod, nval): sum of all the values at same node
-    - `cnt`: int: (nnod): number of values summed at each node
-
-    See also: :func:`nodalAvg`
+    See Also
+    --------
+    nodalAvg: compute the nodal average of values defined on element nodes
     """
     from pyformex.lib import misc
     if val.ndim != 3:
@@ -3763,55 +3988,73 @@ def nodalSum(val, elems, nnod=-1):
 def nodalAvg(val, elems, nnod=-1):
     """Compute the nodal average of values defined on element nodes.
 
-    Parameters:
+    Parameters
+    ----------
+    val: float array (nelems,nplex,nval)
+        Array with ``nval`` values at ``nplex`` nodes of ``nelems`` elements.
+    elems: int array (nelems,nplex)
+        The node indices of the elements.
+    nnod: int, optional
+        If provided, the length of the output arrays will be set to
+        this value. It should be higher than the highest node number
+        appering in elems. The default will set it automatically to
+        ``elems.max() + 1``.
 
-    - `val`   : float (nelems,nplex,nval): nval values at nplex nodes
-      of nelems elements.
-    - `elems` : int (nelems,nplex): node indices of the elements.
-    - `nnod`  : int: the number of nodes. Should be higher than the maxnod,
-      the highest node number in elems. If negative, will be set to
-      maxnod+1.
+    Returns
+    avg: float array (nnod, nval)
+        The average of all the values at the same node.
 
-    Returns the nodal average of the values at the common nodes.
-
-    This is equivalent with the quotient of the two values returned
-    by :func:`nodalSum`
+    See Also
+    --------
+    nodalSum: compute the nodal sum of values defined on element nodes
     """
-    sum,cnt = nodalSum(val, elems, nnod)
+    sum, cnt = nodalSum(val, elems, nnod)
     return sum/cnt[:,newaxis]
 
 
 def fmtData1d(data,npl=8,sep=', ',linesep='\n',fmt=str):
     """Format data in lines with maximum npl items.
 
-    Parameters:
+    Formats a list or array of data items in groups containing
+    a maximum number of items. The data items are converted to
+    strings using the `fmt` function, concatenated
+    in groups of `npl` items using `sep` as a separator between them.
+    Finally, the groups are concatenated with a `linesep` separator.
 
-    - `data`: list or array. If an array, if will be flattened. The data
-      items are converted to strings using the `fmt` function, concatened
-      in groups of `npl` items using `sep` as a separator between them, and
-      the groups are concatenated with a `linesep` separator.
-    - `npl`: int: (maximum) number of items to appear in a group.
-      The last group may contain less items.
-    - `sep`: string: separator between individual items of a group.
-    - `linesep`: string: separator between groups. The default (newline) will
-      put each group of `npl` items on a separate line.
-    - `fmt`: callable: used to convert a single item to a string. Default
-      is the Python built-in string converter.
+    Parameters
+    ----------
+    data: list or array.
+        List or array with data. If an array, if will be flattened.
+    npl: int
+        Maximum number of items per group. Items will be concatenated
+        groups of this number of items. The last group
+        may contain less items.
+    sep: str
+        Separator to add between individual items in a group.
+    linesep: str
+        Separator to add between groups. The default (newline) will
+        put each group of `npl` items on a separate line.
+    fmt: callable
+        Used to convert a single item to a string. Default
+        is the Python built-in string converter.
 
-    Returns a string with the formatted data.
+    Returns
+    -------
+    : str
+        Multiline string with the formatted data.
 
-    Example:
-
-      >>> print(fmtData1d(arange(10)))
-      0, 1, 2, 3, 4, 5, 6, 7
-      8, 9
-      >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3))
-      1.25, 3, no
-      2.5, 4, yes
-      >>> myformat = lambda x: "%10s" % str(x)
-      >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3,fmt=myformat))
-            1.25,          3,         no
-             2.5,          4,        yes
+    Examples
+    --------
+    >>> print(fmtData1d(arange(10)))
+    0, 1, 2, 3, 4, 5, 6, 7
+    8, 9
+    >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3))
+    1.25, 3, no
+    2.5, 4, yes
+    >>> myformat = lambda x: "%10s" % str(x)
+    >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3,fmt=myformat))
+          1.25,          3,         no
+           2.5,          4,        yes
 
     """
     if isinstance(data,ndarray):

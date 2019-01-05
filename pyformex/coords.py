@@ -2089,6 +2089,7 @@ class Coords(ndarray):
             Keyword arguments passed to the :meth:`fuse` method.
 
         Returns
+        -------
         : 1-dim int array
             The array has a length of `coords.npoints()` and holds the
             index of the points in `self` coinciding with those in `coords`.
