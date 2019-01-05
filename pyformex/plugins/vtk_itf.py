@@ -770,7 +770,6 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
     - a (1,3) array with the indices of intersection point, line and
       triangle
     """
-    from pyformex.arraytools import vectorLength,inverseIndex,checkArray
     from pyformex.geomtools import distance
     from pyformex.simple import cuboid, principalBbox
     from pyformex.formex import connect
@@ -806,7 +805,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
         if verts is None:
             return
 
-        idprops = inverseIndex(verts.prop[...,None])
+        idprops = at.inverseIndex(verts.prop[...,newaxis])
         idprops = idprops[(idprops==-1).sum(axis=1)==0,:]
 
         if idprops.shape[0]!=q.shape[0]:
@@ -848,7 +847,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
     pts=asarray(pts)
 
     if closest:
-        d = vectorLength((pts-q[lineids]))
+        d = at.length((pts-q[lineids]))
         ind = ma.masked_values(inverseIndex(lineids.reshape(-1,1)),-1)
         d = ma.array(d[ind],mask=ind<0).argmin(axis=1)
         ind = ind[arange(ind.shape[0]),d].compressed()
@@ -1263,8 +1262,6 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     Returns a tuple with the distances, distance vectors, and signed distances.
 
     """
-    from pyformex.arraytools import length,dotpr
-
     point = zeros([3])
 
     self = convert2VPD(self,clean=False)
@@ -1302,7 +1299,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
         loc.FindClosestPoint(point,closestPoint,celltmp,cellidtmp,subid,disttmp)
 
         distanceVector = closestPoint-point
-        distance = length(distanceVector)
+        distance = at.length(distanceVector)
 
         dist[0].append(distance)
         dist[1].append((distanceVector).tolist())
@@ -1319,7 +1316,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     hitcellid = asarray(hitcellid)
 
     if normals is not None:
-        dist[2][where(dotpr(nxcell,dist[1])<=normtol)] *= -1
+        dist[2][where(at.dotpr(nxcell,dist[1])<=normtol)] *= -1
 
     dist=[asarray(d) for d in dist]
     if not(return_cellids):

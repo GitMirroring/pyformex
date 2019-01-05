@@ -93,6 +93,7 @@ import numpy as np
 
 from pyformex import utils
 from pyformex import multi
+from pyformex import arraytools as at
 from pyformex.formex import *
 
 
@@ -134,7 +135,7 @@ class Line(object):
 
 class Plane(object):
     def __init__(self, P, n):
-        self.coords = Coords.concatenate([P, normalize(n)])
+        self.coords = Coords.concatenate([P, at.normalize(n)])
 
 
 def pointsAtLines(q, m, t):
@@ -903,7 +904,7 @@ def distanceFromLine(X,lines,mode='all'):
         return column_stack(X.distanceFromLine(p,n) for p,n in zip(lines.p,lines.n))
     else:
         Y = projectPointOnLine(X, lines.p, lines.n, mode)
-        return length(Y-X)
+        return at.length(Y-X)
 
 
 def pointNearLine(X,p,n,atol,nproc=1):
@@ -975,7 +976,7 @@ def faceDistance(X,Fp,return_points=False):
     # Compute the distances
     X = X[pid]
     Y = Y[inside]
-    dist = length(X-Y)
+    dist = at.length(X-Y)
     # Get the shortest distances
     OKpid, OKpos = groupArgmin(dist, pid)
     OKdist = dist[OKpos]
@@ -1019,7 +1020,7 @@ def edgeDistance(X,Ep,return_points=False):
     # Compute the distances
     X = X[pid]
     Y = Y[inside]
-    dist = length(X-Y)
+    dist = at.length(X-Y)
     # Get the shortest distances
     OKpid, OKpos = groupArgmin(dist, pid)
     OKdist = dist[OKpos]
@@ -1043,7 +1044,7 @@ def vertexDistance(X,Vp,return_points=False):
       and is only returned if return_points = True.
     """
     # Compute the distances
-    dist = length(X[:, newaxis]-Vp)
+    dist = at.length(X[:, newaxis]-Vp)
     # Get the shortest distances
     OKdist = dist.min(-1)
     if return_points:
@@ -1134,7 +1135,7 @@ def levelVolumes(x):
     """
     nplex = x.shape[1]
     if nplex == 2:
-        return length(x[:, 1]-x[:, 0])
+        return at.length(x[:, 1]-x[:, 0])
     elif nplex == 3:
         return vectorPairArea(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1]) / 2
     elif nplex == 4:
@@ -1196,7 +1197,7 @@ def smallestDirection(x,method='inertia',return_size=False):
         N = N*N
         N = N.mean(axis=0)
         N = sqrt(N)
-        N = normalize(N)
+        N = at.normalize(N)
         return N
 
 
@@ -1230,7 +1231,7 @@ def distance(X, Y):
     """
     X = asarray(X).reshape(-1,3)
     Y = asarray(Y).reshape(-1,3)
-    return length(X[:, newaxis]-Y)
+    return at.length(X[:, newaxis]-Y)
 
 
 def closest(X,Y=None,return_dist=False):
@@ -1305,9 +1306,9 @@ def projectedArea(x, dir):
     if x.shape[0] < 3:
         return 0.0
     if isinstance(dir, int):
-        dir = unitVector(dir)
+        dir = at.unitVector(dir)
     else:
-        dir = normalize(dir)
+        dir = at.normalize(dir)
     x1 = roll(x, -1, axis=0)
     area = vectorTripleProduct(Coords(dir), x, x1)
     return 0.5 * area.sum()
@@ -1354,7 +1355,7 @@ def averageNormals(coords,elems,atNodes=False,treshold=None):
     normals = polygonNormals(coords[elems])
     normals,cnt = nodalSum(normals, elems, coords.shape[0])
     # No need to take average, since we are going to normalize anyway
-    normals = normalize(normals)
+    normals = at.normalize(normals)
     if not atNodes:
         normals = normals[elems]
     return normals
@@ -1385,7 +1386,7 @@ def triangleInCircle(x):
     checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
     v = roll(x, -1, axis=1) - x
-    v = normalize(v)
+    v = at.normalize(v)
     # create bisecting lines in x0 and x1
     b0 = v[:, 0]-v[:, 2]
     b1 = v[:, 1]-v[:, 0]
@@ -1395,7 +1396,7 @@ def triangleInCircle(x):
     radius = distanceFromLine(center,(x[:,0], v[:,0]),mode='pair')
     # normals
     normal = cross(v[:, 0], v[:, 1])
-    normal /= length(normal).reshape(-1, 1)
+    normal /= at.length(normal).reshape(-1, 1)
     return radius, center, normal
 
 
@@ -1490,11 +1491,11 @@ def displaceLines(A, N, C, d):
     over a distance d in the direction of the point C.
     Returns a new set of lines (A,N).
     """
-    l, v = vectorNormalize(N)
+    v = at.normalize(N)
     w = C - A
     vw = (v*w).sum(axis=-1).reshape((-1, 1))
     Y = A + vw*v
-    l, v = vectorNormalize(C-Y)
+    v = at.normalize(C-Y)
     return A + d*v, N
 
 
@@ -1535,23 +1536,25 @@ def rotationAngle(A,B,m=None,angle_spec=DEG):
     rotation angles (by default in degrees) and an (n,3) shaped array with
     unit vectors along the rotation axis.
     If m is a (n,3) shaped array with vectors along the rotation axis, the
-    return value is a (n,) shaped array with rotation angles.
+    return value is a (n,) shaped array with rotation angles. The returned
+    angle is then the angle between the planes formed by the axis and the
+    vectors.
     Specify angle_spec=RAD to get the angles in radians.
     """
     A = asarray(A).reshape(-1, 3)
     B = asarray(B).reshape(-1, 3)
     if m is None:
-        A = normalize(A)
-        B = normalize(B)
+        A = at.normalize(A)
+        B = at.normalize(B)
         n = cross(A, B) # vectors perpendicular to A and B
-        t = length(n) == 0.
+        t = at.length(n) == 0.
         if t.any(): # some vectors A and B are parallel
             if A.shape[0] >=  B.shape[0]:
                 temp = A[t]
             else:
                 temp = B[t]
             n[t] = anyPerpendicularVector(temp)
-        n = normalize(n)
+        n = at.normalize(n)
         c = dotpr(A, B)
         angle = arccosd(c.clip(min=-1., max=1.), angle_spec)
         return angle, n
@@ -1562,7 +1565,7 @@ def rotationAngle(A,B,m=None,angle_spec=DEG):
         B = projectionVOP(B, m)
         angle, n = rotationAngle(A, B, angle_spec=angle_spec)
         # check sign of the angles
-        m = normalize(m)
+        m = at.normalize(m)
         inv = np.isclose(dotpr(n, m), [-1.])
         angle[inv] *= -1.
         return angle
@@ -1595,7 +1598,7 @@ def perpendicularVector(A, B):
 def projectionVOV(A, B):
     """Return the projection of vector of A on vector of B."""
     L = projection(A, B)
-    B = normalize(B)
+    B = at.normalize(B)
     shape = list(L.shape)
     shape.append(1)
     return L.reshape(shape)*B

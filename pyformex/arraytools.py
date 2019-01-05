@@ -1501,7 +1501,7 @@ def length(A,axis=-1):
     return sqrt((A*A).sum(axis))
 
 
-def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
+def normalize(A,axis=-1,on_zeros='n',return_length=False,ignore_zeros=False):
     """Normalize the vectors of A in the direction of axis.
 
     Parameters
@@ -1518,18 +1518,25 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
         - 'e': raise a ValueError
         - 'i': ignore zero vectors and return them as such.
 
+    return_length: bool
+        If True, also returns also the length of the original vectors.
+
     ignore_zeros: bool
          (Deprecated) Equivalent to specifying ``on_zeros='i'``.
 
     Returns
     -------
-    : float array-like
+    norm: float array
         Array with same shape as A but where each vector along axis
-        has been rescaled so that is length is 1.
+        has been rescaled so that its length is 1.
+    len: float array, optional
+        Array with shape like A but with axis removed. The length of
+        the original vectors in the direction of axis. Only returned
+        if ``return_length=True`` provided.
 
     Raises
     ------
-    ValueError: Projection on zero vector
+    ValueError: Can not normalize zero-length vector
         If any of the  vectors of B is a zero vector.
 
     Examples
@@ -1547,13 +1554,19 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
     [[ 0.6   0.71]
      [ 0.8  -0.71]
      [ 0.    0.  ]]
+    >>> n,l = normalize(A,return_length=True)
+    >>> print(n)
+    [[ 0.71  0.71]
+     [ 0.8  -0.6 ]
+     [  nan   nan]]
+    >>> print(l)
+    [ 4.24  5.    0.  ]
 
     """
     if ignore_zeros:
         on_zeros = 'i'
     A = np.asarray(A)
     Al = length(A,axis)
-    Al = np.expand_dims(Al,axis)
     if on_zeros != 'n' :
         if (Al == 0.).any():
             if on_zeros=='i':
@@ -1561,8 +1574,11 @@ def normalize(A,axis=-1,on_zeros='n',ignore_zeros=False):
             else:
                 raise ValueError("Can not normalize zero-length vector.")
     with np.errstate(divide='ignore',invalid='ignore'):
-        res = A/Al
-    return res
+        res = A / np.expand_dims(Al,axis)
+    if return_length:
+        return res, Al
+    else:
+        return res
 
 
 def projection(A,B,axis=-1):
@@ -3188,27 +3204,28 @@ def findAll(target, values):
     return [ where(target==i)[0] for i in values ]
 
 
-## THIS IS A CANDIDATE FOR THE LIBRARY !!!
 def groupArgmin(val, gid):
     """Compute the group minimum.
 
     Computes the minimum value per group of a set of values tagged with
     a group number.
 
-    Parameters:
+    Parameters
+    ----------
+    val: 1-dim array
+        Data values
+    gid: 1-dim int array-like
+        Array with same length as val, containing the group identifiers.
 
-    - `val`: (nval,) shaped array of values
-    - `gid`: (nval,) shaped int array of group identifiers
-
-    Returns:
-
-    - `ugid`: (ngrp,) shaped int array with unique group identifiers
-    - `minpos`: (ngrp,p) shape int array giving the position in `val` of
-      the minimum of all values with the corresponding group identifier
-      in `ugid`.
-
-    After return, the minimum values corresponding to the groups in `ugid`
-    are given by ``val[minpos]``.
+    Returns
+    -------
+    ugid: 1-dim int array
+        (ngrp,) shaped array with unique group identifiers.
+    minpos: 1-dim int array
+        (ngrp,) shaped array giving the position in `val` of the minimum
+        of all values with the corresponding group identifier in `ugid`.
+        The minimum values corresponding to the groups in `ugid` can be
+        obtained with ``val[minpos]``.
 
     >>> val = array([ 0.0, 1.0, 2.0, 3.0, 4.0, -5.0 ])
     >>> gid = array([ 2, 1, 1, 6, 6, 1 ])
@@ -3226,27 +3243,6 @@ def groupArgmin(val, gid):
 # Working with sets of vectors
 ###########################
 
-def vectorLength(vec):
-    """Return the lengths of a set of vectors.
-
-    vec is an (n,3) shaped array holding a collection of vectors.
-    The result is an (n,) shaped array with the length of each vector.
-    """
-    return length(vec)
-
-
-def vectorNormalize(vec):
-    """Normalize a set of vectors.
-
-    vec is a (n,3) shaped arrays holding a collection of vectors.
-    The result is a tuple of two arrays:
-
-    - length (n): the length of the vectors vec
-    - normal (n,3): unit-length vectors along vec.
-    """
-    length = vectorLength(vec)
-    normal = vec / length.reshape((-1, 1))
-    return length, normal
 
 
 def vectorPairAreaNormals(vec1, vec2):
@@ -3842,6 +3838,13 @@ def findIndex(*args,**kargs):
 def groupPositions(*args,**kargs):
     warnings.warn("warn_groupPositions_deprecated")
     return findAll(*args,**kargs)
+def vectorLength(*args,**kargs):
+    warnings.warn("warn_vectorLength_deprecated")
+    return length(*args,**kargs)
+def vectorNormalize(A):
+    warnings.warn("warn_vectorNormalize_deprecated")
+    v,l = normalize(A,return_length=True)
+    return l,v
 
 # Removed
 #def matchIndex(*args,**kargs):
