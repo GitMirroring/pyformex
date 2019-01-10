@@ -175,13 +175,17 @@ def class_key(i):
 
 
 def do_class(name,obj):
+    # get class properties#
+    #props = inspect.getmembers(obj,inspect.isdatadescriptor)
+    #props = [ p[0] for p in props if isinstance(p[1],property) ]
+    props = []
     # get class methods #
     methods = inspect.getmembers(obj,inspect.ismethod)
     methods = filter_names(methods)
     methods = filter_docstrings(methods)
     methods = sorted(methods,key=function_key)
     names = [ f[0] for f in methods ]
-    ship_class(name,names)
+    ship_class(name,props+names)
 
 
 def do_list(module):
@@ -214,7 +218,7 @@ def do_module(modname,):
 
     # Attributes #
     try:
-        attrnames = getattr(module,'__attributes__')
+        attrnames = getattr(module,'_attributes_')
     except:
         #attributes = [ m for m in visible if not inspect.isclass(m[1]) and not inspect.isfunction(m[1]) ]
         #attrnames = [ m[0] for m in attributes ]
