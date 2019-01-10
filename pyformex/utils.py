@@ -1026,7 +1026,7 @@ def grepSource(pattern,options='',relative=True):
 
 
 def moduleList(package='all'):
-    """Return a list of all pyFormex modules.
+    """Return a list of all pyFormex modules in a subpackage.
 
     This is like :func:`sourceFiles`, but returns the files in a
     Python module syntax.
@@ -1034,7 +1034,7 @@ def moduleList(package='all'):
     files = sourceFiles(relative=True)
     dirname = os.path.dirname(files[0])
     dirlen = len(dirname) + 1
-    modules = [ fn[dirlen:-3].replace('/','.') for fn in files ]
+    modules = [ fn[dirlen:].replace('.py','').replace('/','.') for fn in files ]
     if pf.PY3:
         if 'compat_2k' in modules:
             modules.remove('compat_2k')
@@ -1042,9 +1042,17 @@ def moduleList(package='all'):
         if 'compat_3k' in modules:
             modules.remove('compat_3k')
     if package == 'core':
+        # only core
         modules = [ m for m in modules if not '.' in m ]
-    elif package != 'all':
+    elif package == 'all':
+        # everything except examples
+        modules = [ m for m in modules if not m.startswith('examples') ]
+    elif package == 'all+ex':
+        # everything including examples
+        pass
+    else:
         modules = [ m for m in modules if m.startswith(package+'.') ]
+
     return modules
 
 

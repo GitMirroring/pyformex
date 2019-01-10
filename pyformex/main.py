@@ -360,7 +360,10 @@ def run_doctest(modules):
         else:
             todo = [ mod ]
         for m in todo:
-            result = doctest_module(m)
+            try:
+                result = doctest_module(m)
+            except:
+                result = "FAIL"
             print("Module {}: {}".format(m,result))
 
 
