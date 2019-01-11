@@ -41,7 +41,6 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 
 from pyformex import utils
-from pyformex import arraytools as at
 
 from pyformex.arraytools import *
 
@@ -52,63 +51,109 @@ from pyformex.arraytools import *
 ##
 #########################
 #
+
 class Coords(ndarray):
-    """A structured collection of points in a 3D cartesian space.
+    #
+    # :DEV
+    # Because we have a __new__ constructor and no __init__,
+    # we have to list the arguments explicitely in the first line
+    # of the docstring.
+    #
+    """Coords(data=None,dtyp=Float,copy=False)
+
+    A structured collection of points in a 3D cartesian space.
 
     The :class:`Coords` class is the basic data structure used throughout
-    pyFormex to store coordinates of points in a 3D space.
-    It is used by other classes, such as :class:`Formex`
-    and :class:`Surface`, which thus inherit the same transformation
+    pyFormex to store the coordinates of points in a 3D space.
+    It is used by other classes, such as :class:`Formex`, :class:`Mesh`
+    and :class:`Curve`, which thus inherit the same transformation
     capabilities. Applications will mostly use the higher level
-    classes, which usually have more elaborated consistency checking
+    classes, which have more elaborated consistency checking
     and error handling.
 
     :class:`Coords` is implemented as a subclass of :class:`numpy.ndarray`,
     and thus inherits all its methods and atttributes.
-    The last axis of the :class:`Coords` always has a length equal to 3.
-    Each set of 3 values along the last axis represents a single point
-    in 3D cartesian space. The float datatype is only checked at creation
-    time. It is the responsibility of the user to keep this consistent
+    The last axis of the :class:`Coords` however always has a length equal
+    to 3. Each set of 3 values along the last axis are the coordinates (in a
+    global 3D cartesian coordinate system) of a single point in space.
+    The full Coords array thus is a collection of points. It the array is
+    2-dimensional, the Coords is a flat list of points. But if the array
+    has more dimensions, the collection of points itself becomes structured.
+
+    The float datatype is only checked at creation time. It is the
+    responsibility of the user to keep this consistent
     throughout the lifetime of the object.
 
-    A new Coords object is created with the following syntax ::
+    Note
+    ----
+    Methods that transform a Coords object, like
+    :meth:`scale`, :meth:`translate`, :meth:`rotate`, ...
+    do not change the original Coords object, but return a new object.
+    Some methods however have an `inplace` option that allows the user
+    to force coordinates to be changed in place. This option is seldom
+    used however.
 
-      Coords(data=None,dtyp=Float,copy=False)
+    Parameters
+    ----------
+    data: float array-like, or string
+        Data to initialize the Coords. The last axis should have a length
+        of 1, 2 or 3, but will be expanded to 3 if it is less, filling the
+        missing coordinates with zeros. Thus, if you only specify two
+        coordinates, all points are lying in the z=0 plane. Specifying only
+        one coordinate creates points along the x-axis.
 
-    Parameters:
+        As a convenience, data may also be entered as a string, which will be
+        passed to the :func:`pattern` function to create the actual
+        coordinates of the points.
 
-    - `data`: array_like of type float.
-      The last axis should have a length of 1, 2 or 3, bu will always be
-      expanded to 3.
-      If no data are specified, an empty Coords with shape (0,3) is created.
+        If no data are provided, an empty Coords with shape (0,3) is created.
+    dtyp: float datatype, optional
+        It not provided, the datatype of ``data`` is used, or the default
+        :py:attr:`arraytools.Float` (which is equivalent to
+        :data:`numpy.float32`).
+    copy: bool
+        If True, the data are copied. The default setting will try to use
+        the original data if possible, e.g. if `data` is a correctly shaped and
+        typed :class:`numpy.ndarray`.
 
-    - `dtyp`: the float datatype to be used.
-      It not specified, the datatype of `data` is used, or the default
-      :data:`Float` (which is equivalent to :data:`numpy.float32`).
+    Returns
+    -------
+    : Coords
+        An instance of the Coords class, which is basically an ndarray
+        of floats, with the last axis having a length of 3.
 
-    - `copy`: boolean.
-      If ``True``, the data are copied. The default setting will try to use
-      the original data if possible, e.g. if `data` is a correctly shaped and
-      typed :class:`numpy.ndarray`.
 
-    The Coords class has the following 'property' methods:
+    The Coords instance has a number of attributes that provide views on
+    part of the data. They are a notational convenience over using indexing.
 
-    - `x`: the X coordinates of the points
-    - `y`: the Y coordinates of the points
-    - `z`: the Z coordinates of the points
-    - `xy`: the X and Y coordinates of the points
-    - `xz`: the X and Z coordinates of the points
-    - `yz`: the Y and Z coordinates of the points
-    - `xyz`: all three coordinates of the points
+    Attributes
+    ----------
+    x: float array
+        The X coordinates of the points as an ndarray with shape
+        :meth:`pshape()`.
+    y: float array
+        The Y coordinates of the points as an ndarray with shape
+        :meth:`pshape()`.
+    z: float array
+        The Z coordinates of the points as an ndarray with shape
+        :meth:`pshape()`.
+    xy: float array
+        The X and Y coordinates of the points as an ndarray with shape
+        :meth:`pshape()` + (2,).
+    xz: float array
+        The X and Z coordinates of the points as an ndarray with shape
+        :meth:`pshape()` + (2,).
+    yz: float array
+        The Y and Z coordinates of the points as an ndarray with shape
+        :meth:`pshape()` + (2,).
+    xyz: float array
+        The full coordinate array as an ndarray.
 
-    These all provide ndarrays that are views on Coords object and can thus be
-    used to change (subsets of) the coordinates. They are merely a notational
-    convenience.
 
-    Example:
-
-    >>> Coords([1.,0.])
-    Coords([ 1., 0., 0.], dtype=float32)
+    Examples
+    --------
+    >>> Coords([1.,2.])
+    Coords([ 1., 2., 0.])
     >>> X = Coords(arange(6).reshape(2,3))
     >>> print(X)
     [[ 0. 1. 2.]
@@ -126,24 +171,40 @@ class Coords(ndarray):
     >>> print(X)
     [[ 0. 1. 2.]
      [ 0. 4. 9.]]
-    >>> print(Coords('0123'))
+
+    >>> Y = Coords(X)             # Y shares its data with X
+    >>> Z = Coords(X, copy=True)  # Z is independent
+    >>> Y.y = 5
+    >>> Z.z = 6
+    >>> print(X)
+    [[ 0.  5.  2.]
+     [ 0.  5.  9.]]
+    >>> print(Y)
+    [[ 0.  5.  2.]
+     [ 0.  5.  9.]]
+    >>> print(Z)
+    [[ 0.  1.  6.]
+     [ 0.  4.  6.]]
+    >>> X.coords is X
+    True
+
+    >>> print(Coords('0123'))  # initialize with string
     [[ 0. 0. 0.]
      [ 1. 0. 0.]
      [ 1. 1. 0.]
      [ 0. 1. 0.]]
 
+
     """
-    #
-    # :DEV
-    # Because we have a __new__ constructor here and no __init__,
-    # we have to list the arguments explicitely in the docstring above.
-    #
 
     #
-    # :DEV
+    # TODO
     # Because the Coords class is sticky, results that are not conforming
     # to the requirements of being a Coords array, should be converted to
     # the general array class:   e.g.   return asarray(T)
+    #
+    # This could probably NOT be done in an __array_finalize__ method
+    # Maybe by oveloading __getitem__, but should we bother???
     #
 
     def __new__(clas, data=None, dtyp=Float, copy=False):
@@ -189,6 +250,13 @@ class Coords(ndarray):
         ar = ar.view(clas)
 
         return ar
+
+    # for now, very simple detector of not-full coordinates
+    def __getitem__(self,i):
+        res = ndarray.__getitem__(self,i)
+        if res.ndim < 1 or res.shape[-1] != 3:
+            res = res.view(ndarray)
+        return res
 
 
     ################ property methods ##########
@@ -302,7 +370,63 @@ class Coords(ndarray):
         """Set the XYZ coordinates of the points"""
         self[...] = value
 
+    @property
+    def coords(self):
+        """Returns the `Coords` object .
+
+        This is added for consistence with other classes.
+        """
+        return self
+
     ################ end property methods ##########
+
+
+    def __repr__(self):
+        """String representation of a Coords
+
+        Examples
+        --------
+        >>> Coords([1.0,2.0,3.0])
+        Coords([ 1.,  2.,  3.])
+
+        """
+        res = np.ndarray.__repr__(self)
+        if self.dtype == Float:
+            res = res.replace(', dtype=float32','')
+        return res
+
+
+    ## THIS IS A CANDIDATE FOR THE LIBRARY
+    ## (possibly in a more general arrayprint form)
+    ## (could be common with calpy)
+
+    def fprint(self,fmt="%10.3e %10.3e %10.3e"):
+        """Formatted printing of the points of a :class:`Coords` object.
+
+        Parameters
+        ----------
+        fmt: string
+            Format to be used to print a single point.
+            The supplied format should contain exactly 3 formatting
+            sequences, ome for each of the three coordinates.
+
+        Examples
+        --------
+        >>> x = Coords([[[0.,0.],[1.,0.]],[[0.,1.],[0.,2.]]])
+        >>> x.fprint()
+        0.000e+00  0.000e+00  0.000e+00
+        1.000e+00  0.000e+00  0.000e+00
+        0.000e+00  1.000e+00  0.000e+00
+        0.000e+00  2.000e+00  0.000e+00
+        >>> x.fprint("%5.2f"*3)
+        0.00 0.00 0.00
+        1.00 0.00 0.00
+        0.00 1.00 0.00
+        0.00 2.00 0.00
+
+        """
+        for p in self.points():
+            print(fmt % tuple(p))
 
 
 ###########################################################################
@@ -312,56 +436,91 @@ class Coords(ndarray):
 
     # General
 
-    def points(self):
-        """Returns the :class:`Coords` object as a simple set of points.
-
-        This reshapes the array to a 2-dimensional array, flattening
-        the structure of the points.
-        """
-        return self.reshape((-1, 3))
-
-    @property
-    def coords(self):
-        """Returns the `Coords` object .
-
-        This is added for consistence with other classes.
-        """
-        return self
-
     def pshape(self):
-        """Returns the shape of the :class:`Coords` object.
+        """Return the points shape of the :class:`Coords` object.
 
         This is the shape of the `NumPy`_ array with the last axis removed.
-        The full shape of the :class:`Coords` array can be obtained from
-        its shape attribute.
+
+        Note
+        ----
+        The full shape of the Coords array can be obtained from
+        the inherited (NumPy) shape attribute.
+
+        Examples
+        --------
+        >>> X = Coords(arange(12).reshape(2,1,2,3))
+        >>> X.shape
+        (2, 1, 2, 3)
+        >>> X.pshape()
+        (2, 1, 2)
+
         """
         return self.shape[:-1]
 
+
+    def points(self):
+        """Return the :class:`Coords` object as a flat set of points.
+
+        Returns
+        -------
+        : Coords
+            The Coords reshaped to a 2-dimensional array, flattening
+            the structure of the points.
+
+        Examples
+        --------
+        >>> X = Coords(arange(12).reshape(2,1,2,3))
+        >>> X.shape
+        (2, 1, 2, 3)
+        >>> X.points().shape
+        (4, 3)
+        """
+        return self.reshape((-1, 3))
+
     def npoints(self):
-        """Return the total number of points."""
+        """Return the total number of points in the Coords.
+
+        Note
+        ----
+        `npoints` and `ncoords` are equivalent. The latter exists to provide
+        a common interface with other geometry classes.
+
+        Examples
+        --------
+        >>> Coords(arange(12).reshape(2,1,2,3)).npoints()
+        4
+        """
         return array(self.shape[:-1]).prod()
 
     ncoords = npoints
 
-
     # Size, Bounds
 
     def bbox(self):
-        """Returns the bounding box of a set of points.
+        """Return the bounding box of a set of points.
 
         The bounding box is the smallest rectangular volume in the global
-        coordinates, such that no point of the :class:`Coords` are outside
+        coordinates, such that no points of the :class:`Coords` are outside
         that volume.
 
-        Returns a Coords object with shape(2,3): the first point contains the
-        minimal coordinates, the second has the maximal ones.
+        Returns
+        -------
+        : Coords (2,3)
+            Coords array with two points: the first point contains the
+            minimal coordinates, the second has the maximal ones.
 
-        Example:
+        See Also
+        --------
+        center: return the center of the bounding box
+        bboxPoint: return a corner or middle point of the bounding box
+        bboxPoints: return all corners of the bounding box
 
-          >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
-          >>> print(X.bbox())
-          [[ 0. 0. 0.]
-           [ 3. 3. 0.]]
+        Examples
+        --------
+        >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
+        >>> print(X.bbox())
+        [[ 0. 0. 0.]
+         [ 3. 3. 0.]]
         """
         if self.size > 0:
             x = self.points()
@@ -373,18 +532,19 @@ class Coords(ndarray):
 
 
     def center(self):
-        """Returns the center of the :class:`Coords`.
+        """Return the center of the :class:`Coords`.
 
-        The center of a :class:`Coords` is the center of its bbox().
+        The center of a Coords is the center of its bbox().
         The return value is a (3,) shaped :class:`Coords` object.
 
         See also
         --------
-        centroid
+        bbox: return the bounding box of the Coords
+        centroid: return the average coordinates of the points
 
         Examples
         --------
-        >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
+        >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
         >>> print(X.center())
         [ 1.5 1.5 0. ]
         """
@@ -393,35 +553,42 @@ class Coords(ndarray):
 
 
     def bboxPoint(self, position):
-        """Returns a bounding box point of a Coords.
+        """Return a bounding box point of a Coords.
 
         Bounding box points are points whose coordinates are either
         the minimal value, the maximal value or the middle value
         for the Coords.
         Combining the three values in three dimensions results in
-        3*3 = 27 alignment points. The corner points of the
+        3**3 = 27 alignment points. The corner points of the
         bounding box are a subset of these.
 
-        The 27 points are addressed by a position string of three
-        characters, one for each direction. Each character should be
-        one of the following
+        Parameters
+        ----------
+        position: str
+            String of three characters, one for each direction 0, 1, 2.
+            Each character should be one of the following
 
-        - '-': use the minimal value for that coordinate,
-        - '+': use the minimal value for that coordinate,
-        - '0': use the middle value for that coordinate.
+                - '-': use the minimal value for that coordinate,
+                - '+': use the minimal value for that coordinate,
+                - '0': use the middle value for that coordinate.
 
-        Any other character will set the corresponding coordinate to zero.
+            Any other character will set the corresponding coordinate to zero.
 
+        Note
+        ----
         A string '000' is equivalent with center(). The values '---' and
         '+++' give the points of the bounding box.
 
-        Example:
+        See Also
+        --------
+        Coords.align: translate Coords by bboxPoint
 
-          >>> X = Coords([[[0.,0.,0.],[1.,1.,1.]]])
-          >>> print(X.bboxPoint('-0+'))
-          [ 0.  0.5 1. ]
+        Examples
+        --------
+        >>> X = Coords([[0.,0.,0.],[1.,1.,1.]])
+        >>> print(X.bboxPoint('-0+'))
+        [ 0.  0.5 1. ]
 
-        See also :func:`align`.
         """
         bb = self.bbox()
         al = { '-': bb[0], '+': bb[1], '0': 0.5*(bb[0]+bb[1]) }
@@ -433,78 +600,156 @@ class Coords(ndarray):
 
 
     def bboxPoints(self):
-        """Returns all the corners of the bounding box point of a Coords.
+        """Return all the corners of the bounding box point of a Coords.
 
-        Returns a Coords (8,3). The points are in the order of a hex8
-        element.
+        Returns
+        -------
+        : Coords (8,3)
+            A Coords with the eight corners of the bounding box, in the order
+            of a :py:attr:`elements.Hex8`.
+
+        See also
+        --------
+        bbox: return only two points, with the minimum and maximum coordinates
+
+        Examples
+        --------
+        >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
+        >>> print(X.bboxPoints())
+        [[ 0.  0.  0.]
+         [ 3.  0.  0.]
+         [ 3.  3.  0.]
+         [ 0.  3.  0.]
+         [ 0.  0.  0.]
+         [ 3.  0.  0.]
+         [ 3.  3.  0.]
+         [ 0.  3.  0.]]
         """
         from pyformex.simple import cuboid
-        return cuboid(*self.bbox()).coords
+        return cuboid(*self.bbox()).coords.reshape(-1,3)
 
 
-    def average(self,wts=None,axis=0):
+    def average(self,wts=None,axis=None):
         """Returns a (weighted) average of the :class:`Coords`.
 
-        The average of a :class:`Coords` is a :class:`Coords` with one
-        axis less than the original, obtained by averaging all the points
-        along that axis.
-        The weights array can either be 1-D (in which case its length must
-        be the size along the given axis) or of the same shape as a.
-        Weights can be specified as a 1-D array with the length of that axis,
-        or as an array with the same shape as the :class:`Coords`.
-        The sum of the weights (along the specified axis if not 1-D) will
-        generally be equal to 1.0.
-        If wts=None, then all points are assumed to have a weight equal to
-        one divided by the length of the specified axis.
+        The average of a Coords is a Coords that is obtained by averaging
+        the points along some or all axes.
+        Weights can be specified to get a weighted average.
 
-        Example:
+        Parameters
+        ----------
+        wts: float array-like, optional
+            Weight to be attributed to the points. If provided, and `axis` is
+            an int, `wts` should be 1-dim with the same length as the
+            specified axis. Else, it has a shape equal to self.shape or
+            self.shape[:-1].
+        axis: int or tuple of ints, optional
+            If provided, the average is computed along the specified
+            axis/axes only. Else, the average is taken over all the points,
+            thus over all the axes of the array except the last.
 
-          >>> X = Coords([[[0.,0.,0.],[1.,0.,0.],[2.,0.,0.]], \
-                  [[4.,0.,0.],[5.,0.,0.],[6.,0.,0.]]])
-          >>> print(X.average())
-          [[ 2. 0. 0.]
-           [ 3. 0. 0.]
-           [ 4. 0. 0.]]
-          >>> print(X.average(axis=1))
-          [[ 1. 0. 0.]
-           [ 5. 0. 0.]]
-          >>> print(X.average(wts=[0.5,0.25,0.25],axis=1))
-          [[ 0.75 0.   0.  ]
-           [ 4.75 0.   0.  ]]
+        Note
+        ----
+        Averaging over the -1 axis does not make much sense.
+
+        Examples
+        --------
+        >>> X = Coords([[[0.,0.,0.],[1.,0.,0.],[2.,0.,0.]], \
+                [[4.,0.,0.],[5.,0.,0.],[6.,0.,0.]]])
+        >>> X = Coords(arange(6).reshape(3,2,1))
+        >>> X
+        Coords([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 2.,  0.,  0.],
+                 [ 3.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 4.,  0.,  0.],
+                 [ 5.,  0.,  0.]]])
+        >>> print(X.average())
+        [ 2.5  0.   0. ]
+        >>> print(X.average(axis=0))
+        [[ 2. 0. 0.]
+         [ 3. 0. 0.]]
+        >>> print(X.average(axis=1))
+        [[ 0.5  0.   0. ]
+         [ 2.5  0.   0. ]
+         [ 4.5  0.   0. ]]
+        >>> print(X.average(wts=[0.5,0.25,0.25],axis=0))
+        [[ 1.5  0.   0. ]
+         [ 2.5  0.   0. ]]
+        >>> print(X.average(wts=[3,1],axis=1))
+        [[ 0.25  0.    0.  ]
+         [ 2.25  0.    0.  ]
+         [ 4.25  0.    0.  ]]
+        >>> print(X.average(wts=multiplex([3,1],3,0)))
+        [ 2.25  0.    0.  ]
         """
-        return average(self, weights=wts, axis=axis)
+        if axis == None:
+            axis = tuple(range(self.ndim-1))
+            if wts is not None:
+                wts = np.asarray(wts)
+                if wts.shape == self.shape:
+                    pass
+                elif wts.shape == self.shape[:-1]:
+                    wts = multiplex(wts,3,-1)
+                else:
+                    raise ValueError("Shape of wts should match self.shape or self.pshape()")
+
+        return np.average(self, weights=wts, axis=axis)
 
 
     def centroid(self):
-        """Returns the centroid of the :class:`Coords`.
+        """Return the centroid of the :class:`Coords`.
 
-        The centroid of a :class:`Coords` is the point whose coordinates
+        The centroid of Coords is the point whose coordinates
         are the mean values of all points.
-        The return value is a (3,) shaped :class:`Coords` object.
 
-        Example:
+        Returns
+        -------
+        : Coords (3,)
+            A single point that is the centroid of the Coords.
 
-          >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).centroid())
-          [ 1. 1. 0.]
+        See also
+        --------
+        center: return the center of the bounding box.
 
-        See also: :meth:`center`
+        Examples
+        --------
+        >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).centroid())
+        [ 1. 1. 0.]
         """
         return self.points().mean(axis=0)
 
 
     def centroids(self):
+        """Return the Coords itself.
+
+        Note
+        ----
+        This method exists only to have a common interface with
+        other geometry classes.
+        """
         return self
 
 
     def sizes(self):
-        """Returns the sizes of the :class:`Coords`.
+        """Return the bounding box sizes of the :class:`Coords`.
 
-        Returns an array with the length of the bbox along the 3 axes.
+        Returns
+        -------
+        : array (3,)
+            The length of the bounding box along the three global axes.
 
-        Example:
+        See Also
+        --------
+        dsize: The diagonal size of the bounding box.
+        principalSizes: the sizes of the bounding box along the principal axes
 
-          >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).sizes())
-          [ 3. 3. 0.]
+        Examples
+        --------
+        >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).sizes())
+        [ 3. 3. 0.]
 
         """
         X0, X1 = self.bbox()
@@ -512,14 +757,35 @@ class Coords(ndarray):
 
 
     def dsize(self):
-        """Returns an estimate of the global size of the :class:`Coords`.
+        """Return the diagonal size of the bounding box of the :class:`Coords`.
 
-        This estimate is the length of the diagonal of the bbox().
+        Returns
+        -------
+        : float
+            The length of the diagonal of the bounding box.
 
-        Example:
+        Note
+        ----
+        All the points of the Coords are inside a sphere with the
+        :meth:`center` as center and the :meth:`dsize` as
+        length of the diameter (though it is not necessarily the
+        smallest bouding sphere).
+        :meth:`dsize` is in general a good estimate for the maximum size
+        of the cross section to be expected when the object can be rotated
+        freely around its center. It is conveniently used to zoom the
+        camera on an object, while guaranteeing that the full object
+        remains visible during rotations.
 
-          >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).dsize())
-          4.24264
+        See Also
+        --------
+        bsphere: return radius of smallest sphere encompassing all points
+        sizes: return the length of the bounding box along global axes
+        bbox: return the bounding box
+
+        Examples
+        --------
+        >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).dsize())
+        4.24264
 
         """
         X0, X1 = self.bbox()
@@ -527,27 +793,67 @@ class Coords(ndarray):
 
 
     def bsphere(self):
-        """Returns the diameter of the bounding sphere of the :class:`Coords`.
+        """Return the radius of the bounding sphere of the :class:`Coords`.
 
-        The bounding sphere is the smallest sphere with center in the
-        center() of the :class:`Coords`, and such that no points of the
-        :class:`Coords` are lying outside the sphere.
+        The bounding sphere used here is the smallest sphere with center
+        in the center() of the :class:`Coords`, and such that no points of the
+        Coords are lying outside the sphere.
 
-        Example:
+        Returns
+        -------
+        : float
+            The maximum distance of any point to the `Coords.center`.
 
-          >>> print(Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]]).bsphere())
-          2.12132
+        Note
+        ----
+        This is not necessarily the absolute smallest bounding sphere,
+        because we use the center from lookin only in the global axes
+        directions.
+
+        Examples
+        --------
+        >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
+        >>> print(X.dsize(), X.bsphere())
+        4.24264 2.12132
+        >>> X = Coords([[0.5,0.],[1.,0.5],[0.5,1.0],[0.0,0.5]])
+        >>> print(X.dsize(), X.bsphere())
+        1.41421 0.5
 
         """
         return self.distanceFromPoint(self.center()).max()
 
 
     def bboxes(self):
-        """Returns the bboxes of all elements in the coords array.
+        """Return the bboxes of all subsets of points in the Coords.
 
-        The returned array has shape (...,2,3). Along the -2 axis
-        are stored the minimal and maximal values of the Coords
-        along that axis.
+        Subsets of points are 2-dim subarrays of the Coords, taken
+        along the two last axes. If the Coords has ndim==2, there
+        is only one subset: the full Coords.
+
+        Returns
+        -------
+        float array
+            Array with shape (...,2,3). The elements along the penultimate
+            axis are the minimal and maximal values of the Coords
+            along that axis.
+
+        Examples
+        --------
+        >>> X = Coords(arange(18).reshape(2,3,3))
+        >>> print(X)
+         [[[  0.   1.   2.]
+          [  3.   4.   5.]
+          [  6.   7.   8.]]
+        <BLANKLINE>
+         [[  9.  10.  11.]
+          [ 12.  13.  14.]
+          [ 15.  16.  17.]]]
+        >>> print(X.bboxes())
+        [[[  0.   1.   2.]
+          [  6.   7.   8.]]
+        <BLANKLINE>
+         [[  9.  10.  11.]
+          [ 15.  16.  17.]]]
         """
         return minmax(self, axis=1)
 
@@ -556,21 +862,30 @@ class Coords(ndarray):
 
     @utils.warning("warn_inertia_changed")
     def inertia(self,mass=None):
-        """Returns inertia related quantities of the :class:`Coords`.
+        """Return inertia related quantities of the :class:`Coords`.
 
-        Parameters:
+        Parameters
+        ----------
+        mass: float array, optional
+            If provided, it is a 1-dim array with :meth:`npoints` weight
+            values for the points, in the order of the :meth:`points`.
+            The default is to attribute a weight 1.0 to each point.
 
-        - `mass`: float array with ncoords weight values. The default is to
-          attribute a weight 1.0 to each point.
+        Returns
+        -------
+        :class:`inertia.Inertia`
+            The Inertia object has the following attributes:
 
-        Returns an :class:`inertia.Inertia` instance with attributes
+            - ``mass``: the total mass (float)
+            - ``ctr``: the center of mass: float (3,)
+            - ``tensor``: the inertia tensor in the central axes: shape (3,3)
 
-        - `mass`: the total mass (float)
-        - `ctr`: the center of mass: float (3,)
-        - `tensor`: the inertia tensor in the central axes: shape (3,3)
+        See Also
+        --------
+        principalCS: Return the principal axes of the inertia tensor
 
-        Example:
-
+        Examples
+        --------
         >>> from pyformex.elements import Tet4
         >>> I = Tet4.vertices.inertia()
         >>> print(I.tensor)
@@ -583,22 +898,41 @@ class Coords(ndarray):
         4.0
 
         """
-        from . import inertia
+        from pyformex import inertia
         M,C,I = inertia.point_inertia(self.points(), mass)
         I = inertia.Tensor(I)
         return inertia.Inertia(I,ctr=C,mass=M)
 
 
     def principalCS(self,mass=None):
-        """Returns a CoordSys formed by the principal axes of inertia.
+        """Return a CoordSys formed by the principal axes of inertia.
 
-        Parameters:
+        Parameters
+        ----------
+        mass: 1-dim float array (:meth:`points`,), optional
+            The mass to be attributed to each of the points, in the order
+            of :meth:`npoints`. If not provided, a mass 1.0 will be
+            attributed to each point.
 
-        - `mass`: float array with ncoords weight values. The default is to
-          attribute a weight 1.0 to each point.
+        Returns
+        -------
+        :class:`coordsys.CoordSys` object.
+            Coordinate system aligned along the principal axes of the inertia,
+            for the specified point masses. The origin of the CoordSys is
+            the center of mass of the Coords.
 
-        Returns a CoordSys corresponding to the principal axes of the
-        inertia, computed with the specified mass.
+        See Also
+        --------
+        centralCS: CoordSys at the center of mass, but axes along global
+            directions
+
+        Examples
+        --------
+        >>> from pyformex.elements import Tet4
+        >>> print(Tet4.vertices.principalCS())
+        CoordSys: trl=[ 0.25  0.25  0.25]; rot=[[ 0.58  0.58  0.58]
+                                                [ 0.34 -0.81  0.47]
+                                                [ 0.82 -0.41 -0.41]]
 
         """
         from pyformex.coordsys import CoordSys
@@ -608,17 +942,23 @@ class Coords(ndarray):
 
 
     def principalSizes(self):
-        """Return the sizes in the principal directions of the Coords.
+        """Return the sizes in the principal directions of the :class:`Coords`.
 
-        Returns an array with the length of the bbox along the 3
-        principal axes. This is a convenient shorthand for::
+        Returns
+        -------
+        float array (3,)
+            Array with the size of the bounding box along the 3
+            principal axes.
 
-          self.toCS(self.principalCS()).sizes()
+        Note
+        ----
+        This is a convenient shorthand for:
+        ``self.toCS(self.principalCS()).sizes()``
 
-        Example:
-
-          >>> print(Coords([[[0.,0.,0.],[3.,0.,0.]]]).rotate(30,2).principalSizes())
-          [ 0. 0. 3.]
+        Examples
+        --------
+        >>> print(Coords([[[0.,0.,0.],[3.,0.,0.]]]).rotate(30,2).principalSizes())
+        [ 0. 0. 3.]
 
         """
         return self.toCS(self.principalCS()).sizes()
@@ -627,73 +967,95 @@ class Coords(ndarray):
     def centralCS(self,mass=None):
         """Returns the central coordinate system of the Coords.
 
-        Parameters:
+        Parameters
+        ----------
+        mass: 1-dim float array (:meth:`points`,), optional
+            The mass to be attributed to each of the points, in the order
+            of :meth:`npoints`. If not provided, a mass 1.0 will be
+            attributed to each point.
 
-        - `mass`: float array with ncoords weight values. The default is to
-          attribute a weight 1.0 to each point.
+        Returns
+        -------
+        :class:`coordsys.CoordSys` object.
+            Coordinate system with origin at the center of mass of the
+            Coords and axes parallel to the global axes.
 
-        Returns a CoordSys with origin at the center of mass of the
-        Coords and axes parallel to the global axes.
+        See Also
+        --------
+        principalCS: CoordSys aligned with principa axes of inertia tensor
+
+        Examples
+        --------
+        >>> from pyformex.elements import Tet4
+        >>> print(Tet4.vertices.centralCS())
+        CoordSys: trl=[ 0.25  0.25  0.25]; rot=[[ 1.  0.  0.]
+                                                [ 0.  1.  0.]
+                                                [ 0.  0.  1.]]
 
         """
-        from . import inertia
         from pyformex.coordsys import CoordSys
-        M,C = inertia.point_inertia(self.points(),mass)
+        C = self.reshape(-1,3).average(wts=mass,axis=0)
         return CoordSys(trl=C)
 
 
     #  Distance
 
-    def distanceFromPlane(self, p, n):
-        """Returns the distance of all points from the plane (p,n).
 
-        Parameters:
+    def distanceFromPoint(self, p):
+        """Returns the distance of all points from the point p.
 
-        - `p`: is a point specified by 3 coordinates.
-        - `n`: is the normal vector to a plane, specified by 3 components.
+        Parameters
+        ----------
+        p: float array-like with shape (3,) or (1,3)
+            Coordinates of a single point in space
 
-        The return value is a float array with shape ``self.pshape()`` with
-        the distance of each point to the plane through p and having normal n.
-        Distance values are positive if the point is on the side of the
-        plane indicated by the positive normal.
+        Returns
+        -------
+        float array
+            Array with shape :meth:`pshape` holding the distance of
+            each point to point p. All values are positive or zero.
 
-        Example:
+        See Also
+        --------
+        closestPoint: return the point of Coords closest to given point
 
-          >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
-          >>> print(X.distanceFromPlane([0.,0.,0.],[1.,0.,0.]))
-          [[ 0. 3. 0.]]
+        Examples
+        --------
+        >>> X = Coords([[0.,0.,0.],[2.,0.,0.],[1.,3.,0.],[-1.,0.,0.]])
+        >>> print(X.distanceFromPoint([0.,0.,0.]))
+        [ 0.    2.    3.16  1.  ]
 
         """
-        p = asarray(p).reshape((3))
-        n = asarray(n).reshape((3))
-        n = normalize(n)
-        d = inner(self, n) - inner(p, n)
-        return asarray(d)
+        p = checkArray(p,size=3,kind='f',allow='i').reshape(3)
+        return length(self-p)
 
 
     def distanceFromLine(self, p, n):
         """Returns the distance of all points from the line (p,n).
 
-        p,n are (1,3) or (npts,3) arrays defining 1 or npts lines
+        Parameters
+        ----------
+        p: float array-like with shape (3,) or (1,3)
+            Coordinates of some point on the line.
+        n: float array-like with shape (3,) or (1,3)
+            Vector specifying the direction of the line.
 
-        Parameters:
+        Returns
+        -------
+        float array
+            Array with shape :meth:`pshape` holding the distance
+            of each point to the line through p and having direction n.
+            All values are positive or zero.
 
-        - `p`: is a point on the line specified by 3 coordinates.
-        - `n`: is a vector specifying the direction of the line through p.
-
-        The return value is a [...] shaped array with the distance of
-        each point to the line through p with direction n.
-        All distance values are positive or zero.
-
-        Example:
-
+        Examples
+        --------
         >>> X = Coords([[0.,0.,0.],[2.,0.,0.],[1.,3.,0.],[-1.,0.,0.]])
         >>> print(X.distanceFromLine([0.,0.,0.],[1.,1.,0.]))
         [ 0.   1.41 1.41 0.71]
 
         """
-        p = asarray(p).reshape((3))
-        n = asarray(n).reshape((3))
+        p = checkArray(p,size=3,kind='f',allow='i').reshape(3)
+        n = checkArray(n,size=3,kind='f',allow='i').reshape(3)
         n = normalize(n)
         xp = self-p
         xpt = dotpr(xp,n)
@@ -701,41 +1063,60 @@ class Coords(ndarray):
         return sqrt(a.clip(0))
 
 
-    def distanceFromPoint(self, p):
-        """Returns the distance of all points from the point p.
+    def distanceFromPlane(self, p, n):
+        """Return the distance of all points from the plane (p,n).
 
-        Parameters:
+        Parameters
+        ----------
+        p: float array-like with shape (3,) or (1,3)
+            Coordinates of some point in the plane.
+        n: float array-like with shape (3,) or (1,3)
+            The normal vector to the plane.
 
-        - `p`: array_like (3): coordinates of a point in space
+        Returns
+        -------
+        float array
+            Array with shape :meth:`pshape` holding the distance
+            of each point to the plane through p and having normal n.
+            The values are positive if the point is on the side of the
+            plane indicated by the positive normal.
 
-        Returns a [...] shaped array with the distance of
-        each point to point p.
-        All distance values are positive or zero.
+        See Also
+        --------
+        directionalSize: find the most distant points at both sides of plane
 
-        Example:
-
-        >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
-        >>> print(X.distanceFromPoint([0.,0.,0.]))
-        [[ 0. 3. 3.]]
+        Examples
+        --------
+        >>> X = Coords([[0.,0.,0.],[2.,0.,0.],[1.,3.,0.],[-1.,0.,0.]])
+        >>> print(X.distanceFromPlane([0.,0.,0.],[1.,0.,0.]))
+        [ 0.  2.  1. -1.]
 
         """
-        p = asarray(p).reshape((3))
-        return length(self-p)
+        p = checkArray(p,size=3,kind='f',allow='i').reshape(3)
+        n = checkArray(n,size=3,kind='f',allow='i').reshape(3)
+        n = normalize(n)
+        d = inner(self, n) - inner(p, n)
+        return asarray(d)
 
 
     def closestToPoint(self, p, return_dist=False):
         """Returns the point closest to a given point p.
 
-        Parameters:
+        Parameters
+        ----------
+        p: array-like (3,)
+            Coordinates of a single point in space
 
-        - `p`: array_like (3): coordinates of a point in space
+        Returns
+        -------
+        :int
+            Index of the point in the Coords that has the
+            minimal Euclidean distance to the point `p`.
+            Use this index with self.points() to get the
+            coordinates of that point.
 
-        Returns: int: the index of the point in the Coords that has the
-        minimal Euclidean distance to the point 'p'. Use this index
-        with self.points() to get the coordinates of that point.
-
-        Example:
-
+        Examples
+        --------
         >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
         >>> X.closestToPoint([2.,0.,0.])
         1
@@ -751,39 +1132,69 @@ class Coords(ndarray):
             return i
 
 
-    def directionalSize(self,n,p=None,points=False):
+    def directionalSize(self,n,p=None,return_points=False):
         """Returns the extreme distances from the plane p,n.
 
-        Parameters:
+        Parameters
+        ----------
+        n: a single int or a float array-like (3,)
+            The direction of the normal to the plane. If an int, it is the
+            number of a global axis. Else it is a vector with 3 components.
+        p: array-like (3,), optional
+            Coordinates of a point in the plane. If not provided,
+            the :meth:`center` of the Coords is used.
+        return_points: bool
+           If True, also return a Coords with two points along the line
+           (p,n) and at the extreme distances from the plane(p,n).
 
-        - `n`: the direction can be specified by a 3 component vector or by
-          a single integer 0..2 designating one of the coordinate axes.
+        Returns
+        -------
+        dmin: float
+            The minimal (signed) distance of a point of the Coords to the
+            plane (p,n). The value can be negative or positive.
+        dmax: float
+            The maximal (signed) distance of a point of the Coords to the
+            plane (p,n). The value can be negative or positive.
+        points: Coords (2,3), optional
+            If `return_points=True` is provided, also returns a Coords
+            holding two points on the line (p,n) with minimal and
+            maximal distance from the plane (p,n). These two points
+            together with the normal `n` define two parallel planes
+            such that all points of `self` are between or on the planes.
 
-        - `p`: is a point in space. If not specified, it is taken as the
-          center() of the Coords.
+        Note
+        ----
+        The maximal size of `self` in the direction `n` is found from
+        the difference `dmax` - dmin`. See also :meth:`directionalWidth`.
 
-        - `points`: bool. If True, returns the extremal tangent points
-          instead of the distances of the extremal tangent planes.
+        See also
+        --------
+        directionalExtremes: return two points in the extreme planes
+        directionalWidth: return the distance between the extreme planes
+        distanceFromPlane: return distance of all points to a plane
 
-        The default return value is a tuple of two float values specifying the
-        distances of the extremal tangent planes parallel with the plane (p,n)
-        to the said plane. If `point` is True, returns a tuple with the
-        extremal tangent points instead.
+        Examples
+        --------
+        >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
+        >>> X.directionalSize([1,0,0])
+        (-1.5, 1.5)
+        >>> X.directionalSize([1,0,0],[1.,0.,0.])
+        (-1.0, 2.0)
+        >>> X.directionalSize([1,0,0],return_points=True)
+        (-1.5, 1.5, Coords([[ 0. ,  1.5,  0. ],
+                [ 3. ,  1.5,  0. ]]))
 
-        See also :meth:`directionalExtremes`
         """
         n = unitVector(n)
-
         if p is None:
             p = self.center()
         else:
             p = Coords(p)
-
         d = self.distanceFromPlane(p, n)
         dmin, dmax = d.min(), d.max()
 
-        if points:
-            return [p+dmin*n, p+dmax*n]
+        if return_points:
+            return dmin, dmax, Coords([p+dmin*n, p+dmax*n])
         else:
             return dmin, dmax
 
@@ -791,69 +1202,130 @@ class Coords(ndarray):
     def directionalExtremes(self,n,p=None):
         """Returns extremal planes in the direction n.
 
-        `n` and `p` have the same meaning as in `directionalSize`.
+        Parameters: see :meth:`directionalSize`.
 
-        The return value is a list of two points on the line (p,n),
-        such that the planes with normal n through these points define
-        the extremal tangent planes of the Coords.
+        Returns
+        -------
+        :Coords (2,3)
+            A Coords holding the two points on the line (p,n) with minimal
+            and maximal distance from the plane (p,n). These two points
+            together with the normal `n` define two parallel planes
+            such that all points of `self` are between or on the planes.
 
-        This is a shorthand for using :meth:`directionalSize` with the
-        `points` argument True.
+        See also
+        --------
+        directionalSize: return minimal and maximal distance from plane
+
+        Note
+        ----
+        This is like directionalSize with the return_points options,
+        but only returns the extreme points.
+
+        Examples
+        --------
+        >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
+        >>> X.directionalExtremes([1,0,0])
+        Coords([[ 0. ,  1.5,  0. ],
+                [ 3. ,  1.5,  0. ]])
         """
-        return self.directionalSize(n, p, points=True)
+        return self.directionalSize(n,p,return_points=True)[2]
 
 
     def directionalWidth(self, n):
         """Returns the width of a Coords in the given direction.
 
-        The direction can be specified by a 3 component vector or by
-        a single integer 0..2 designating one of the coordinate axes.
+        Parameters: see :meth:`directionalSize`.
 
-        The return value is the thickness of the object in the direction n.
+        Returns
+        -------
+        :float
+            The size of the Coords in the direction `n`. This is the
+            distance between the extreme planes with normal `n` touching
+            the Coords.
+
+        See also
+        --------
+        directionalSize: return minimal and maximal distance from plane
+
+        Note
+        ----
+        This is like directionalSize but only returns the difference between
+        `dmax` and `dmin`.
+
+        Examples
+        --------
+        >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
+        >>> print(X.directionalWidth([1,0,0]))
+        3.0
         """
         dmin, dmax = self.directionalSize(n)
         return dmax-dmin
+
 
     # Test position
 
     def test(self,dir=0,min=None,max=None,atol=0.):
         """Flag points having coordinates between min and max.
 
-        Tests the position of the points of the :class:`Coords` with respect to
-        one or two planes. This method is very convenient in clipping a
-        :class:`Coords` in a specified direction. In most cases the clipping
-        direction is one of the global cooordinate axes, but a general
-        direction may be used as well.
+        Test the position of the points of the :class:`Coords` with respect to
+        one or two parallel planes. This method is very convenient in clipping
+        a :class:`Coords` in a specified direction. In most cases the clipping
+        direction is one of the global coordinate axes, but a general
+        direction may be used as well. The default (0) uses the global x-axis.
 
-        Parameters:
+        Testing along global axis directions is highly efficient. It tests
+        whether the corresponding coordinate is above or equal to the `min`
+        value and/or below or equal to the `max` value. Testing in a general
+        direction tests whether the distance to the `min` plane is positive
+        or zero and/or the distance to the `max` plane is negative or zero.
 
-        - `dir`: either a global axis number (0, 1 or 2) or a direction vector
-          consisting of 3 floats. It specifies the direction in which the
-          distances are measured. Default is the 0 (or x) direction.
+        Parameters
+        ----------
+        dir: a single int or a float array-like (3,)
+            The direction in which to measure distances. If an int, it is
+            one of the global axes (0,1,2). Else it is a vector with 3
+            components.
+        min: float or point-like, optional
+            Position of the minimal clipping plane.
+            If `dir` is an int, this is a single float giving the coordinate
+            along the specified global axis. If `dir` is a vector, this must
+            be a point and the minimal clipping plane is defined by this point
+            and the normal vector `dir`. If not provided, there is no clipping
+            at the minimal side.
+        max: float or point-like.
+            Position of the maximal clipping plane.
+            If `dir` is an int, this is a single float giving the coordinate
+            along the specified global axis. If `dir` is a vector, this must
+            be a point and the maximal clipping plane is defined by this point
+            and the normal vector `dir`. If not provided, there is no clipping
+            at the maximal side.
+        atol: float
+            Tolerance value added to the tests to account for accuracy
+            and rounding errors.
+            A `min` test will be ok if the point's distance from the
+            `min` clipping plane is `> -atol` and/or the distance from the
+            `max` clipping plane is `< atol`. Thus a positive atol widens the
+            clipping planes.
 
-        - `min`, `max`: position of the minimum and maximum clipping planes.
-          If `dir` was specified as an integer (0,1,2), this is a single float
-          value corresponding with the coordinate in that axis direction.
-          Else, it is a point in the clipping plane with normal direction `dir`.
-          One of the two clipping planes may be left unspecified.
+        Returns
+        -------
+        : bool array with shape :meth:`pshape`
+            Array flagging whether the points for the Coords pass the test(s)
+            or not. The return value can directly be used as an index to
+            `self` to obtain a :class:`Coords` with the points satisfying
+            the test (or not).
 
+        Raises
+        ------
+        ValueError: At least one of min or max have to be specified
+            If neither `min` nor `max` are provided.
 
-        Returns:
-
-          A 1D integer array with same length as the number of points.
-          For each point the value is 1 (True) if the point is above the
-          minimum clipping plane and below the maximum clipping plane,
-          or 0 (False) otherwise.
-          An unspecified clipping plane corresponds with an infinitely low or
-          high value. The return value can directly be used as an index to
-          obtain a :class:`Coords` with the points satisfying the test (or not).
-          See the examples below.
-
-        Example:
-
-        >>> x = Coords([[0.,0.],[1.,0.],[0.,1.],[0.,2.]])
+        Examples
+        --------
+        >>> x = Coords([[[0.,0.],[1.,0.]],[[0.,1.],[0.,2.]]])
         >>> print(x.test(min=0.5))
-        [False  True False False]
+        [[False  True]
+         [False False]]
         >>> t = x.test(dir=1,min=0.5,max=1.5)
         >>> print(x[t])
         [[ 0. 1. 0.]]
@@ -886,25 +1358,12 @@ class Coords(ndarray):
         return asarray(T)
 
 
-    ## THIS IS A CANDIDATE FOR THE LIBRARY
-    ## (possibly in a more general arrayprint form)
-    ## (could be common with calpy)
-
-    def fprint(self,fmt="%10.3e %10.3e %10.3e"):
-        """Formatted printing of a :class:`Coords` object.
-
-        The supplied format should contain 3 formatting sequences for the
-        three coordinates of a point.
-        """
-        for p in self.points():
-            print(fmt % tuple(p))
-
-
 
 ##############################################################################
 
     def set(self, f):
         """Set the coordinates from those in the given array."""
+        f = checkArray(f,bcast=self.shape,kind='f',allow='i')
         self[...] = f      # do not be tempted to use self = f !
 
 ##############################################################################
@@ -1171,7 +1630,7 @@ class Coords(ndarray):
 
         Parameters are as for :func:`arraytools.trfMatrix`
         """
-        r, t = at.trfMatrix(x, y)
+        r, t = trfMatrix(x, y)
         return self.affine(r, t)
 
 #
@@ -2384,7 +2843,7 @@ def bbox(objects):
 
     >>> bbox([Coords([-1.,1.,0.]),Coords([2,-3])])
     Coords([[-1., -3.,  0.],
-            [ 2.,  1.,  0.]], dtype=float32)
+            [ 2.,  1.,  0.]])
 
     """
     if not isinstance(objects,list):
