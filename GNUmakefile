@@ -45,6 +45,8 @@ SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/gui/menu/*.py) \
 	$(wildcard ${PYFORMEXDIR}/opengl/*.py) \
 	$(wildcard ${PYFORMEXDIR}/plugins/*.py) \
+	$(wildcard ${PYFORMEXDIR}/vtk_light/*.py) \
+	$(wildcard ${PYFORMEXDIR}/vtk_light/util/*.py) \
 	$(wildcard ${LIBDIR}/*.py) \
 
 LIBSOURCE= ${addprefix ${LIBDIR}/, misc_.c nurbs_.c}
