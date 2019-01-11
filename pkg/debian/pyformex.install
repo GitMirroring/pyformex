@@ -14,6 +14,5 @@ usr/share/pyformex/icons
 usr/lib/python2*/dist-packages/pyformex/lib
 usr/lib/python2*/dist-packages/pyformex/opengl
 usr/lib/python2*/dist-packages/pyformex/plugins
-usr/lib/python2*/dist-packages/pyformex/extra/calpy
 usr/lib/python2*/dist-packages/pyformex/vtk_light
-usr/lib/python2*/dist-packages/pyformex/vtk_light/util
+usr/lib/python2*/dist-packages/pyformex/extra/calpy

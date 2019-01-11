@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -26,7 +26,7 @@
 This module initializes the vtk_light package, a replacement for python-vtk:
 - it detects the standard python-vtk installation;
 - it changes the sys.path to make python-vtk submodules being loadable
-  without havin to import the whole vtk.
+  without having to import the whole vtk.
 """
 
 import os
