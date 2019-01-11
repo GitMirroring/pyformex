@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# $Id$
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -229,6 +228,10 @@ DIST_FILES = [
              excludefiles=['.*\.pyc','.*~$',
                            ],
              includefiles=['[_A-Z].*\.py$','apps.cat','README']
+             ) + \
+    listTree('pyformex/vtk_light',listdirs=False,sorted=True,
+             includedirs=['util'],
+             includefiles=['README','.*\.py$'],
              ) + \
     DATA_FILES + \
     DOC_FILES + \

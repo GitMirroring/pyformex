@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# $Id$
 ##
 ##  This file is part of pyFormex 0.8.6  (Mon Jan 16 21:15:46 CET 2012)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -92,4 +91,3 @@ if __name__ == '__main__':
 
 
 # End
-

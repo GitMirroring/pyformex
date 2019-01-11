@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -56,7 +56,7 @@ elif sys.version_info >= (3, 0):
 import manifest
 
 # pyFormex release
-__RELEASE__ = '1.0.5-a1'
+__RELEASE__ = '1.0.5-a2'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
@@ -214,7 +214,9 @@ def run_setup(with_cext):
               'pyformex.fe',
               'pyformex.freetype',
               'pyformex.freetype.ft_enums',
-              ],
+              'pyformex.vtk_light',
+              'pyformex.vtk_light.util',
+          ],
           package_data={ 'pyformex': PKG_DATA },
           scripts=['pyformex/pyformex'],
           data_files=manifest.OTHER_DATA,
