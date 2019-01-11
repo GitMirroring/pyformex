@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -118,7 +118,7 @@ class Matrix4(np.matrix):
         Example:
 
         >>> Matrix4().gl()
-        matrix([ 1.,  0.,  0.,  0.,  0.,  1.,  0.,  0.,  0.,  0.,  1.,  0.,  0.,
+        Matrix4([ 1.,  0.,  0.,  0.,  0.,  1.,  0.,  0.,  0.,  0.,  1.,  0.,  0.,
                  0.,  0.,  1.], dtype=float32)
         """
         if self._gl is None:
@@ -168,10 +168,10 @@ class Matrix4(np.matrix):
         Example:
 
         >>> Matrix4().translate([1.,2.,3.])
-        matrix([[ 1.,  0.,  0.,  0.],
-                [ 0.,  1.,  0.,  0.],
-                [ 0.,  0.,  1.,  0.],
-                [ 1.,  2.,  3.,  1.]])
+        Matrix4([[ 1.,  0.,  0.,  0.],
+                 [ 0.,  1.,  0.,  0.],
+                 [ 0.,  0.,  1.,  0.],
+                 [ 1.,  2.,  3.,  1.]])
         """
         vector = at.checkArray(vector, (3,), 'f')
         self.trl += vector*self.rot
@@ -198,10 +198,10 @@ class Matrix4(np.matrix):
         Example:
 
         >>> Matrix4().rotate(90.,[0.,1.,0.])
-        matrix([[ 0.,  0., -1.,  0.],
-                [ 0.,  1.,  0.,  0.],
-                [ 1.,  0.,  0.,  0.],
-                [ 0.,  0.,  0.,  1.]])
+        Matrix4([[ 0.,  0., -1.,  0.],
+                 [ 0.,  1.,  0.,  0.],
+                 [ 1.,  0.,  0.,  0.],
+                 [ 0.,  0.,  0.,  1.]])
 
         """
         ## !! TRANSPOSE!!
@@ -232,10 +232,10 @@ class Matrix4(np.matrix):
         Example:
 
         >>> Matrix4().scale([1.,2.,3.])
-        matrix([[ 1.,  0.,  0.,  0.],
-                [ 0.,  2.,  0.,  0.],
-                [ 0.,  0.,  3.,  0.],
-                [ 0.,  0.,  0.,  1.]])
+        Matrix4([[ 1.,  0.,  0.,  0.],
+                 [ 0.,  2.,  0.,  0.],
+                 [ 0.,  0.,  3.,  0.],
+                 [ 0.,  0.,  0.,  1.]])
         """
         vector = at.checkArray(vector, (3,), 'f')
         for i in range(3):

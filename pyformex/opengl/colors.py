@@ -73,8 +73,12 @@ def GLcolor(color):
     Any other input may give unpredictable results.
 
     Examples:
-    >>> GLcolor('indianred')
-    (0.803921568627451, 0.3607843137254902, 0.3607843137254902)
+    >>> GLcolor('red')
+    (1.0, 0.0, 0.0)
+    >>> GLcolor('indianred') # doctest: +ELLIPSIS
+    (0.8039..., 0.3607..., 0.3607...)
+    >>> GLcolor('grey90') # doctest: +ELLIPSIS
+    (0.8980...,  0.8980...,  0.8980...)
     >>> print(GLcolor('#ff0000'))
     (1.0, 0.0, 0.0)
     >>> GLcolor(red)

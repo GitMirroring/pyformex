@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -262,7 +262,7 @@ class KnotVector(object):
     [3 2 3]
     >>> print(K)
     KnotVector: 0.0(3), 0.5(2), 1.0(3)
-    >>> print([(v,m) for v,m in zip(K.val,K,mul)])
+    >>> print([(v,m) for v,m in zip(K.val,K.mul)])
     [(0.0, 3), (0.5, 2), (1.0, 3)]
     >>> print(K.values())
     [ 0.   0.   0.   0.5  0.5  1.   1.   1. ]
@@ -312,7 +312,11 @@ class KnotVector(object):
 
     def __str__(self):
         """Format the knot vector as a string."""
-        return "KnotVector: " + ", ".join(["{}({})".format(v,m) for v,m in zip(self.val,self.mul)])
+        # TODO
+        # the format method makes doctests fail.
+        # We should check if we can set precision for all .format operations
+        #return "KnotVector: " + ", ".join(["{}({})".format(v,m) for v,m in zip(self.val,self.mul)])
+        return "KnotVector: " + ", ".join(["%s(%s)" % (v,m) for v,m in zip(self.val,self.mul)])
 
 
     def index(self,u):

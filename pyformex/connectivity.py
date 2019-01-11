@@ -251,7 +251,7 @@ class Connectivity(ndarray):
         Example:
 
           >>> Connectivity([[0,1,2],[0,1,1],[0,3,2]]).testDegenerate()
-          array([False,  True, False])
+          array([False,  True, False], dtype=bool)
 
         """
         srt = asarray(self.copy())
@@ -1194,9 +1194,9 @@ class Connectivity(ndarray):
 
         >>> a = Connectivity([[0,1,2],[0,2,1],[0,3,2]])
         >>> a.sharedNodes()
-        Connectivity([0, 2])
+        array([0, 2])
         >>> a.sharedNodes([0,1])
-        Connectivity([0, 1, 2])
+        array([0, 1, 2])
 
         """
         if elist is None:

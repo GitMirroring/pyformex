@@ -215,41 +215,41 @@ def intersectLineWithLine(q1,m1,q2,m2,mode='all',times=False):
 
     >>> x1,x2 = intersectLineWithLine(q,m,p,n)
     >>> print(x1)
-    [[[ 2.  0.  0.]
-      [ 0.  0.  0.]]
+    [[[  2.  0.  0.]
+      [  0.  0.  0.]]
     <BLANKLINE>
-     [[ 2.  2.  1.]
-      [ 0.  0.  1.]]
+     [[  2.  2.  1.]
+      [  0.  0.  1.]]
     <BLANKLINE>
-     [[nan nan nan]
-      [ 0.  0.  3.]]]
+     [[ nan nan nan]
+      [  0.  0.  3.]]]
     >>> print(x2)
-    [[[ 2.  0.  0.]
-      [ 0.  0.  0.]]
+    [[[  2.  0.  0.]
+      [  0.  0.  0.]]
     <BLANKLINE>
-     [[ 2.  2.  0.]
-      [ 0.  0.  1.]]
+     [[  2.  2.  0.]
+      [  0.  0.  1.]]
     <BLANKLINE>
-     [[nan nan nan]
-      [ 0.  0.  3.]]]
+     [[ nan nan nan]
+      [  0.  0.  3.]]]
 
     >>> x1,x2 = intersectLineWithLine(q[:2],m[:2],p,n,mode='pair')
     >>> print(x1)
-    [[2. 0. 0.]
-     [0. 0. 1.]]
+    [[ 2. 0. 0.]
+     [ 0. 0. 1.]]
     >>> print(x2)
-    [[2. 0. 0.]
-     [0. 0. 1.]]
+    [[ 2. 0. 0.]
+     [ 0. 0. 1.]]
 
     >>> t1,t2 = intersectLineWithLine(q,m,p,n,times=True)
     >>> print(t1)
-    [[ 2. -0.]
-     [ 2. -0.]
-     [nan -0.]]
+    [[  2. -0.]
+     [  2. -0.]
+     [ nan -0.]]
     >>> print(t2)
-    [[-0. -0.]
-     [ 2.  1.]
-     [nan  3.]]
+    [[ -0. -0.]
+     [  2.  1.]
+     [ nan  3.]]
 
     >>> t1,t2 = intersectLineWithLine(q[:2],m[:2],p,n,mode='pair',times=True)
     >>> print(t1)
@@ -316,23 +316,23 @@ def intersectLineWithPlane(q,m,p,n,mode='all',times=False):
 
     >>> t = intersectLineWithPlane(q,m,p,n,times=True)
     >>> print(t)
-    [[ 2.  3.]
-     [ 1.  2.]
-     [inf  0.]]
+    [[  2.  3.]
+     [  1.  2.]
+     [ inf  0.]]
     >>> x = intersectLineWithPlane(q,m,p,n)
     >>> print(x)
-    [[[ 2.  0.  0.]
-      [ 3.  0.  0.]]
+    [[[  2.  0.  0.]
+      [  3.  0.  0.]]
     <BLANKLINE>
-     [[ 0.  2.  0.]
-      [ 0.  3.  0.]]
+     [[  0.  2.  0.]
+      [  0.  3.  0.]]
     <BLANKLINE>
-     [[nan nan inf]
-      [ 0.  0.  3.]]]
+     [[ nan nan inf]
+      [  0.  0.  3.]]]
     >>> x = intersectLineWithPlane(q[:2],m[:2],p,n,mode='pair')
     >>> print(x)
-    [[2. 0. 0.]
-     [0. 3. 0.]]
+    [[ 2. 0. 0.]
+     [ 0. 3. 0.]]
     """
     q = checkArray(q,(-1,3),'f','i')
     m = checkArray(m,(-1,3),'f','i')
@@ -724,17 +724,17 @@ def projectPointOnPlane(X,p,n,mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[1.,0.,0.],[0.,1.,0.]]
     >>> print(projectPointOnPlane(X,p,n))
-    [[[2. 1. 0.]
-      [0. 1. 0.]]
+    [[[ 2. 1. 0.]
+      [ 0. 1. 0.]]
     <BLANKLINE>
-     [[2. 0. 0.]
-      [3. 1. 0.]]
+     [[ 2. 0. 0.]
+      [ 3. 1. 0.]]
     <BLANKLINE>
-     [[2. 3. 0.]
-      [4. 1. 0.]]]
+     [[ 2. 3. 0.]
+      [ 4. 1. 0.]]]
     >>> print(projectPointOnPlane(X[:2],p,n,mode='pair'))
-    [[2. 1. 0.]
-     [3. 1. 0.]]
+    [[ 2. 1. 0.]
+     [ 3. 1. 0.]]
 
     """
     X = asarray(X).reshape(-1, 3)
@@ -768,7 +768,7 @@ def projectPointOnPlaneTimes(X,p,n,mode='all'):
      [-1.  1.]
      [-2. -2.]]
     >>> print(projectPointOnPlaneTimes(X[:2],p,n,mode='pair'))
-    [2. 1.]
+    [ 2. 1.]
 
     """
     if mode == 'all':
@@ -800,17 +800,17 @@ def projectPointOnLine(X,p,n,mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[0.,2.,0.],[1.,0.,0.]]
     >>> print(projectPointOnLine(X,p,n))
-    [[[2. 1. 0.]
-      [0. 1. 0.]]
+    [[[ 2. 1. 0.]
+      [ 0. 1. 0.]]
     <BLANKLINE>
-     [[2. 0. 0.]
-      [3. 1. 0.]]
+     [[ 2. 0. 0.]
+      [ 3. 1. 0.]]
     <BLANKLINE>
-     [[2. 3. 0.]
-      [4. 1. 0.]]]
+     [[ 2. 3. 0.]
+      [ 4. 1. 0.]]]
     >>> print(projectPointOnLine(X[:2],p,n,mode='pair'))
-    [[2. 1. 0.]
-     [3. 1. 0.]]
+    [[ 2. 1. 0.]
+     [ 3. 1. 0.]]
 
     """
     X = asarray(X).reshape(-1, 3)
@@ -838,11 +838,11 @@ def projectPointOnLineTimes(X,p,n,mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[0.,1.,0.],[1.,0.,0.]]
     >>> print(projectPointOnLineTimes(X,p,n))
-    [[1. 0.]
-     [0. 3.]
-     [3. 4.]]
+    [[ 1. 0.]
+     [ 0. 3.]
+     [ 3. 4.]]
     >>> print(projectPointOnLineTimes(X[:2],p,n,mode='pair'))
-    [1. 3.]
+    [ 1. 3.]
 
     """
     if mode == 'all':
@@ -886,18 +886,18 @@ def distanceFromLine(X,lines,mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> L = Line([[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]])
     >>> print(distanceFromLine(X,L))
-    [[2. 0.]
-     [1. 1.]
-     [2. 2.]]
+    [[ 2. 0.]
+     [ 1. 1.]
+     [ 2. 2.]]
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
-    [2. 1.]
+    [ 2. 1.]
     >>> L = Line([[[2.,0.,0.],[2.,2.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
     >>> print(distanceFromLine(X,L))
-    [[2. 0.]
-     [1. 1.]
-     [2. 2.]]
+    [[ 2. 0.]
+     [ 1. 1.]
+     [ 2. 2.]]
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
-    [2. 1.]
+    [ 2. 1.]
     """
     lines = Line(lines)
     if mode == 'all':
@@ -1104,7 +1104,7 @@ def hexVolume(x):
     >>> from pyformex.elements import Hex8
     >>> X = Coords(Hex8.vertices).reshape(-1,8,3)
     >>> print(hexVolume(X))
-    [1.]
+    [ 1.]
 
     """
     x = checkArray(x,shape=(-1,8,3),kind='f')
@@ -1376,12 +1376,12 @@ def triangleInCircle(x):
 
     >>> X = Formex(Coords([1.,0.,0.])).rosette(3,120.)
     >>> print(X)
-    {[1.0,0.0,0.0], [-0.5,0.8660254,0.0], [-0.5,-0.8660254,0.0]}
+    {[1.0,0.0,0.0], [-0.5,0.866025,0.0], [-0.5,-0.866025,0.0]}
     >>> radius, center, normal = triangleInCircle(X.coords.reshape(-1,3,3))
     >>> print(radius)
-    [0.5]
+    [ 0.5]
     >>> print(center)
-    [[0. 0. 0.]]
+    [[ 0. 0. 0.]]
     """
     checkArray(x, shape=(-1, 3, 3))
     # Edge vectors

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -344,7 +344,7 @@ def fmtWatermark():
     This should always be the first line of the output file.
 
     >>> print(fmtWatermark())
-    ** Abaqus input file created by pyFormex 1.0.4-a1 (http://pyformex.org)
+    ** Abaqus input file created by pyFormex 1.0.5-a1 (http://pyformex.org)
     **
     <BLANKLINE>
 
@@ -514,7 +514,7 @@ def fmtMaterial(mat):
     *MATERIAL, NAME=intima
     *HYPERELASTIC, REDUCED POLYNOMIAL, N=6
     0.00679, 0.54, -1.11, 10.65, -7.27, 1.63, 0.0, 0.0
-    0.0, 0.0, 0.0, 0.0
+    0.0, 0.0, 0.0, 0.0, 0.0
     *DENSITY
     0.1
     <BLANKLINE>

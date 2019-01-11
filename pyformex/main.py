@@ -356,7 +356,7 @@ def run_doctest(modules):
         modules = ['all']
     for mod in modules:
         if mod in ['core','all'] or mod.endswith('.'):
-            todo = utils.moduleList(mod)
+            todo = utils.moduleList(mod.replace('.',''))
         else:
             todo = [ mod ]
         for m in todo:

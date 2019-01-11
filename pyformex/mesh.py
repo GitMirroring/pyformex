@@ -1327,10 +1327,10 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
           >>> M = Mesh(x,[[0,2],[1,4],[4,2]])
           >>> M,ind = M.compact(True)
           >>> print(M.coords)
-          [[0. 0. 0.]
-           [1. 0. 0.]
-           [2. 0. 0.]
-           [4. 0. 0.]]
+          [[ 0. 0. 0.]
+           [ 1. 0. 0.]
+           [ 2. 0. 0.]
+           [ 4. 0. 0.]]
           >>> print(M.elems)
           [[0 2]
            [1 3]
@@ -1338,10 +1338,10 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
           >>> M = Mesh(x,[[0,2],[1,3],[3,2]])
           >>> M = M.compact()
           >>> print(M.coords)
-          [[0. 0. 0.]
-           [1. 0. 0.]
-           [2. 0. 0.]
-           [3. 0. 0.]]
+          [[ 0. 0. 0.]
+           [ 1. 0. 0.]
+           [ 2. 0. 0.]
+           [ 3. 0. 0.]]
           >>> print(M.elems)
           [[0 2]
            [1 3]
@@ -2648,7 +2648,7 @@ def unitAttractor(x,e0=0.,e1=0.):
 
     >>> set_printoptions(precision=4)
     >>> print(unitAttractor([0.,0.25,0.5,0.75,1.0],2.))
-    [0.     0.0039 0.0625 0.3164 1.    ]
+    [ 0.     0.0039 0.0625 0.3164 1.    ]
     >>> set_printoptions(precision=2)
     """
     x = asarray(x)
@@ -2694,7 +2694,7 @@ def seed(n,e0=0.,e1=0.):
 
     >>> set_printoptions(precision=4)
     >>> print(seed(5,2.,2.))
-    [0.     0.0639 0.3362 0.6638 0.9361 1.    ]
+    [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]
     >>> set_printoptions(precision=2)
     """
     x = arange(n+1) * 1. / n
@@ -2735,14 +2735,14 @@ def seed1(n,nuni=0,e0=0.):
     >>> set_printoptions(precision=4)
     >>> S = seed1(5,0,1.)
     >>> print(S)
-    [0.   0.04 0.16 0.36 0.64 1.  ]
+    [ 0.   0.04 0.16 0.36 0.64 1.  ]
     >>> print(S[1:]-S[:-1])
-    [0.04 0.12 0.2  0.28 0.36]
+    [ 0.04 0.12 0.2  0.28 0.36]
     >>> S = seed1(5,2,1.)
     >>> print(S)
-    [0.     0.0435 0.1739 0.3913 0.6957 1.    ]
+    [ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]
     >>> print(S[1:]-S[:-1])
-    [0.0435 0.1304 0.2174 0.3043 0.3043]
+    [ 0.0435 0.1304 0.2174 0.3043 0.3043]
     >>> set_printoptions(precision=2)
     """
     if nuni < 2:
@@ -2782,11 +2782,11 @@ def smartSeed(n,start=0):
 
     >>> set_printoptions(precision=4)
     >>> print(smartSeed(5))
-    [0.  0.2 0.4 0.6 0.8 1. ]
+    [ 0.  0.2 0.4 0.6 0.8 1. ]
     >>> print(smartSeed((5,2.,1.)))
-    [0.     0.01   0.1092 0.3701 0.7504 1.    ]
+    [ 0.     0.01   0.1092 0.3701 0.7504 1.    ]
     >>> print(smartSeed([0.0,0.2,0.3,0.4,0.8,1.0]))
-    [0.0, 0.2, 0.3, 0.4, 0.8, 1.0]
+    [ 0.  0.2  0.3  0.4  0.8  1. ]
     >>> set_printoptions(precision=2)
 
     """
@@ -2795,7 +2795,7 @@ def smartSeed(n,start=0):
     elif isinstance(n, tuple):
         return seed(*n)[start:]
     elif isinstance(n, (list, ndarray)):
-        return n
+        return asarray(n)
     else:
         raise ValueError("Expected an integer, tuple or list; got %s = %s" % (type(n), n))
 

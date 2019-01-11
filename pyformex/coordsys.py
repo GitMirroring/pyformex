@@ -73,14 +73,14 @@ class CoordSys(object):
     Three points O,A,B in the xy-plane, first two parallel to x-axis,
     third at higher y-value.
 
-    >>> OAB = Coords([[2.,1.,0.],[5.,1.,0.],[0.,3.,0.]])
+    >>> OAB = Coords([[ 2.,1.,0.],[ 5.,1.,0.],[ 0.,3.,0.]])
 
     Resulting CoordSys is global axes translated to point O.
 
     >>> print(CoordSys(oab=OAB))
-    CoordSys: trl=[2. 1. 0.]; rot=[[1. 0. 0.]
-                                   [0. 1. 0.]
-                                   [0. 0. 1.]]
+    CoordSys: trl=[ 2. 1. 0.]; rot=[[ 1. 0. 0.]
+                                    [ 0. 1. 0.]
+                                    [ 0. 0. 1.]]
 
     Now translate the points so that O is on the z-axis, and rotate the
     points 30 degrees around z-axis.
@@ -92,26 +92,26 @@ class CoordSys(object):
      [-2.73  0.73  5.  ]]
     >>> C = CoordSys(oab=OAB)
     >>> print(C)
-    CoordSys: trl=[0. 0. 5.]; rot=[[ 0.87  0.5   0.  ]
-                                   [-0.5   0.87  0.  ]
-                                   [ 0.   -0.    1.  ]]
+    CoordSys: trl=[ 0. 0. 5.]; rot=[[ 0.87  0.5   0.  ]
+                                    [-0.5   0.87  0.  ]
+                                    [ 0.   -0.    1.  ]]
 
     Reverse x,y-axes. The resulting CoordSys is still righthanded. This is
     equivalent to a rotation over 180 degrees around z-axis.
 
     >>> print(C.reverse(0,1))
-    CoordSys: trl=[0. 0. 5.]; rot=[[-0.87 -0.5  -0.  ]
-                                   [ 0.5  -0.87 -0.  ]
-                                   [ 0.   -0.    1.  ]]
+    CoordSys: trl=[ 0. 0. 5.]; rot=[[-0.87 -0.5  -0.  ]
+                                    [ 0.5  -0.87 -0.  ]
+                                    [ 0.   -0.    1.  ]]
 
     Now rotate C over 150 degrees around z-axis to become parallel with
     the global axes. Remember that transformations change the CoordSys
     in place (unlike Geometry classes).
 
     >>> print(C.rotate(150,2))
-    CoordSys: trl=[0. 0. 5.]; rot=[[ 1.  0.  0.]
-                                   [-0.  1.  0.]
-                                   [ 0.  0.  1.]]
+    CoordSys: trl=[ 0.  0.  5.]; rot=[[ 1.  0.  0.]
+                                      [-0.  1.  0.]
+                                      [ 0.  0.  1.]]
 
     """
     def __init__(self,oab=None,points=None,rot=None,trl=None):
