@@ -230,7 +230,65 @@ def checkFloat(value,min=None,max=None):
         raise ValueError("Expected a float in the range(%s, %s), got: %s" % (min, max, value))
 
 
-def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
+def checkBroadcast(shape1,shape2):
+    """Check that two array shapes are broadcast compatible.
+
+    In many numerical operations, NumPy will automatically broadcast
+    arrays of different shapes to a single shape, if they have broadcast
+    compatible shapes. Two array shapes are broadcast compatible if, in
+    all the last dimensions that exist in both arrays, either the shape
+    of both arrays has the same length, or one of the shapes has a length
+    1.
+
+    Parameters
+    ----------
+    shape1: tuple of ints
+        Shape of first array
+    shape2: tuple of ints
+        Shape of second array
+
+    Returns
+    -------
+    tuple of ints
+        The broadcasted shape of the arrays.
+
+    Raises
+    ------
+    ValueError: Shapes are not broadcast compatible
+        If the two shapes can not be broadcast to a single one.
+
+    Examples
+    --------
+    >>> checkBroadcast((8,1,6,1),(7,1,5))
+    (8, 7, 6, 5)
+    >>> checkBroadcast((5,4),(1,))
+    (5, 4)
+    >>> checkBroadcast((5,4),(4,))
+    (5, 4)
+    >>> checkBroadcast((15,3,5),(15,1,5))
+    (15, 3, 5)
+    >>> checkBroadcast((15,3,5),(3,5))
+    (15, 3, 5)
+    >>> checkBroadcast((15,3,5),(3,1))
+    (15, 3, 5)
+    >>> checkBroadcast((7,1,5),(8,1,6,1))
+    (8, 7, 6, 5)
+
+    """
+    len1, len2 = len(shape1), len(shape2)
+    if len1 < len2:
+        shape1, shape2 = shape2, shape1
+        len1, len2 = len2, len1
+    shape = list(shape1[:len1-len2])
+    for n1,n2 in zip(shape1[len1-len2:],shape2):
+        if n1 == 1 or n2 == 1 or n1==n2:
+            shape.append(max(n1,n2))
+        else:
+            raise ValueError("Shapes are not broadcast compatible")
+    return tuple(shape)
+
+
+def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None):
     """Check that an array a has the correct shape, type and/or size.
 
     Parameters
@@ -252,6 +310,9 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
         If provided, the total array size should match this value.
     ndim: int, optional
         If provided, the array should have precisely ``ndim`` dimensions.
+    bcast: tuple of ints, optional
+        If provided, the array's shape should be broadcast comaptible with
+        the specified shape.
 
     Returns
     -------
@@ -292,6 +353,8 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None):
     array([1, 2])
     >>> checkArray([1,2],ndim=1)
     array([1, 2])
+    >>> checkArray([[1,2],[3,4]],bcast=(3,1,2))
+    array([[1, 2], [3, 4]])
 
     """
     try:
@@ -3795,8 +3858,8 @@ def movingAverage(a,n,m0=None,m1=None):
     Returns
     -------
     : float array
-         Array containing the moving average over data sets of length ``n``
-         along the first axis of ``a``.
+        Array containing the moving average over data sets of length ``n``
+        along the first axis of ``a``.
         The array has a shape like ``a`` except for its first axis,
         which may have a different length.
         If neither m0 nor m1 are set, the first axis will have a length of
