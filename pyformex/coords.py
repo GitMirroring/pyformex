@@ -480,8 +480,8 @@ class Coords(ndarray):
     def npoints(self):
         """Return the total number of points in the Coords.
 
-        Note
-        ----
+        Notes
+        -----
         `npoints` and `ncoords` are equivalent. The latter exists to provide
         a common interface with other geometry classes.
 
@@ -574,8 +574,8 @@ class Coords(ndarray):
 
             Any other character will set the corresponding coordinate to zero.
 
-        Note
-        ----
+        Notes
+        -----
         A string '000' is equivalent with center(). The values '---' and
         '+++' give the points of the bounding box.
 
@@ -648,8 +648,8 @@ class Coords(ndarray):
             axis/axes only. Else, the average is taken over all the points,
             thus over all the axes of the array except the last.
 
-        Note
-        ----
+        Notes
+        -----
         Averaging over the -1 axis does not make much sense.
 
         Examples
@@ -725,8 +725,8 @@ class Coords(ndarray):
     def centroids(self):
         """Return the Coords itself.
 
-        Note
-        ----
+        Notes
+        -----
         This method exists only to have a common interface with
         other geometry classes.
         """
@@ -764,8 +764,8 @@ class Coords(ndarray):
         : float
             The length of the diagonal of the bounding box.
 
-        Note
-        ----
+        Notes
+        -----
         All the points of the Coords are inside a sphere with the
         :meth:`center` as center and the :meth:`dsize` as
         length of the diameter (though it is not necessarily the
@@ -804,8 +804,8 @@ class Coords(ndarray):
         : float
             The maximum distance of any point to the `Coords.center`.
 
-        Note
-        ----
+        Notes
+        -----
         This is not necessarily the absolute smallest bounding sphere,
         because we use the center from lookin only in the global axes
         directions.
@@ -950,8 +950,8 @@ class Coords(ndarray):
             Array with the size of the bounding box along the 3
             principal axes.
 
-        Note
-        ----
+        Notes
+        -----
         This is a convenient shorthand for:
         ``self.toCS(self.principalCS()).sizes()``
 
@@ -1162,8 +1162,8 @@ class Coords(ndarray):
             together with the normal `n` define two parallel planes
             such that all points of `self` are between or on the planes.
 
-        Note
-        ----
+        Notes
+        -----
         The maximal size of `self` in the direction `n` is found from
         the difference `dmax` - dmin`. See also :meth:`directionalWidth`.
 
@@ -1216,8 +1216,8 @@ class Coords(ndarray):
         --------
         directionalSize: return minimal and maximal distance from plane
 
-        Note
-        ----
+        Notes
+        -----
         This is like directionalSize with the return_points options,
         but only returns the extreme points.
 
@@ -1247,8 +1247,8 @@ class Coords(ndarray):
         --------
         directionalSize: return minimal and maximal distance from plane
 
-        Note
-        ----
+        Notes
+        -----
         This is like directionalSize but only returns the difference between
         `dmax` and `dmin`.
 
@@ -1362,8 +1362,36 @@ class Coords(ndarray):
 ##############################################################################
 
     def set(self, f):
-        """Set the coordinates from those in the given array."""
-        f = checkArray(f,bcast=self.shape,kind='f',allow='i')
+        """Set the coordinates from those in the given array.
+
+        Parameters
+        ----------
+        f: float array-like, broadcastable to self.shape.
+            The coordinates to replace the current ones. This can not
+            be used to chage the shape of the Coords.
+
+        Raises
+        ------
+        ValueError:
+            If the shape of `f` does not allow broadcasting to `self.shape`.
+
+        Examples
+        --------
+        >>> x = Coords([[0],[1],[2]])
+        >>> print(x)
+        [[ 0.  0.  0.]
+         [ 1.  0.  0.]
+         [ 2.  0.  0.]]
+        >>> x.set([0.,1.,0.])
+        >>> print(x)
+        [[ 0.  1.  0.]
+         [ 0.  1.  0.]
+         [ 0.  1.  0.]]
+
+        """
+        f = checkArray(f,kind='f',allow='i')
+        if checkBroadcast(self.shape,f.shape) != self.shape:
+            raise ValueError("Invalid array shape")
         self[...] = f      # do not be tempted to use self = f !
 
 ##############################################################################
@@ -1386,26 +1414,46 @@ class Coords(ndarray):
 
 
     def scale(self,scale,dir=None,center=None,inplace=False):
-        """Returns a copy scaled with scale[i] in direction i.
+        """Return a scaled copy of the :class:`Coords` object.
 
-        The scale should be a list of 3 scaling factors for the 3 axis
-        directions, or a single scaling factor.
-        In the latter case, dir (a single axis number or a list) may be given
-        to specify the direction(s) to scale. The default is to produce a
-        homothetic scaling.
-        The center of the scaling, if not specified, is the global origin.
-        If a center is specified, the result is equivalent to::
+        Parameters
+        ----------
+        scale: float or tuple of 3 floats
+            Scaling factor(s). If it is a single value, and no `dir` is
+            provided, scaling is uniformly applied to all axes; if `dir`
+            is provided, only to the specified directions. If it is a tuple,
+            the three scaling factors are applied to the respective
+            global axes.
+        dir: int or tuple of ints, optional
+            One or more global axis numbers (0,1,2), indicating the direction(s)
+            that should be scaled with the (single) value `scale`.
+        center: point-like, optional
+            If provided, use this point as the center of the scaling.
+            The default is the global origin.
+        inplace: bool,optional
+            If True, the coordinates are change in-place.
 
-          self.translate(-center).scale(scale,dir).translate(center)
+        Returns
+        -------
+        : Coords
+            The Coords scaled as specified.
 
-        Example:
+        Notes
+        -----
+        If a `center` is provided,the operation is equivalent with
+        ``self.translate(-center).scale(scale,dir).translate(center)``
 
-        >>> print(Coords([1.,1.,1.]).scale(2))
+        Examples
+        --------
+        >>> X = Coords([1.,1.,1.])
+        >>> print(X.scale(2))
         [ 2. 2. 2.]
-        >>> print(Coords([1.,1.,1.]).scale([2,3,4]))
+        >>> print(X.scale([2,3,4]))
         [ 2. 3. 4.]
-        >>> print(Coords([1.,1.,1.]).scale(2,dir=[1,2]))
-        [ 1. 2. 2.]
+        >>> print(X.scale(2,dir=(1,2)).scale(4,dir=0))
+        [ 4. 2. 2.]
+        >>> print(X.scale(2,center=[1.,0.5,0.]))
+        [ 1.   1.5  2. ]
 
         """
         if center is not None:
@@ -1424,27 +1472,38 @@ class Coords(ndarray):
 
 
     def translate(self,dir,step=None,inplace=False):
-        """Translate a :class:`Coords` object.
+        """Return a translated copy of the :class:`Coords` object.
 
-        Translates the Coords in the direction `dir` over a distance
+        Translate the Coords in the direction `dir` over a distance
         `step * length(dir)`.
 
-        Parameters:
+        Parameters
+        ----------
+        dir: int (0,1,2) or float array-like (...,3)
+            The translation vector. If an int, a unit length translation
+            vector along that axis is constructed. If an array-like, it
+            specifies one or more translation vectors. If more than one,
+            the array should be broadcastable to the Coords shape: this
+            allows to translate different parts of the Coords over
+            different vectors, all in one operation.
 
-        - `dir`: specifies the direction and distance of the translation. It
-          can be either
+        step: float, optional
+            If provided, the translation vector(s) is(are) multiplied with
+            this factor prior to being applied. It is commonly used with
+            unit `dir` vectors to set the translation distance.
 
-          - an axis number (0,1,2), specifying a unit vector in the direction
-            of one of the coordinate axes.
-          - a single translation vector,
-          - an array of translation vectors, compatible with the Coords shape.
+        Returns
+        -------
+        : Coords
+            The Coords translated over the specified vector(s).
 
-        - `step`: If specified, the translation vector specified by `dir` will
-          be multiplied with this value. It is commonly used with unit `dir`
-          vectors to set the translation distance.
+        See Also
+        --------
+        centered: translate to center around origin
+        Coords.align: translate to align bounding box
 
-        Example:
-
+        Examples
+        --------
         >>> x = Coords([1.,1.,1.])
         >>> print(x.translate(1))
         [ 1. 2. 1.]
@@ -1454,6 +1513,19 @@ class Coords(ndarray):
         [ 1. 2. 1.]
         >>> print(x.translate([0,2,0],0.5))
         [ 1. 2. 1.]
+        >>> x = Coords(arange(4).reshape(2,2,1))
+        >>> x
+        Coords([[[ 0.,  0.,  0.],
+                [ 1.,  0.,  0.]],
+        <BLANKLINE>
+               [[ 2.,  0.,  0.],
+                [ 3.,  0.,  0.]]])
+        >>> x.translate([[10.,-5.,0.],[20.,4.,0.]]) # translate with broadcasting
+        Coords([[[ 10.,  -5.,   0.],
+                [ 21.,   4.,   0.]],
+        <BLANKLINE>
+               [[ 12.,  -5.,   0.],
+                [ 23.,   4.,   0.]]])
 
         """
         if inplace:
@@ -1470,69 +1542,149 @@ class Coords(ndarray):
 
 
     def centered(self):
-        """Returns a centered copy of the Coords.
+        """Return a centered copy of the Coords.
 
-        Returns a Coords which is a translation thus that the center
-        coincides with the origin.
-        This is equivalent with::
+        Returns
+        -------
+        : Coords
+            The Coords translated over tus that its :meth:`center`
+            coincides with the origin of the global axes.
 
-          self.trl(-self.center())
+        Notes
+        -----
+        This is equivalent with ``self.translate(-self.center())``
 
-        """
-        return self.trl(-self.center())
+        Examples
+        --------
+        >>> X = Coords('0123')
+        >>> print(X)
+        [[ 0.  0.  0.]
+         [ 1.  0.  0.]
+         [ 1.  1.  0.]
+         [ 0.  1.  0.]]
+        >>> print(X.centered())
+        [[-0.5 -0.5  0. ]
+         [ 0.5 -0.5  0. ]
+         [ 0.5  0.5  0. ]
+         [-0.5  0.5  0. ]]
+       """
+        return self.translate(-self.center())
 
 
     def align(self,alignment='---',point=[0., 0., 0.]):
-        """Align a Coords on a given point.
+        """Align a :class:`Coords` object on a given point.
 
         Alignment involves a translation such that the bounding box
         of the Coords object becomes aligned with a given point.
-        By default this point is the origin of the global axes.
-        The bounding box alignment is done by a translation of one
-        of the bounding box points (see :func:`bboxPoint`) to the
-        target point.
+        The bounding box alignment is done by the translation of a
+        to the target point.
 
-        The requested alignment is determined by a string of three characters,
-        one for each of the coordinate axes. The character determines how
-        the structure is aligned in the corresponding direction:
+        Parameters
+        ----------
+        alignment: str
+            The requested alignment is a string of three characters,
+            one for each of the coordinate axes. The character determines how
+            the structure is aligned in the corresponding direction:
 
-        - '-': aligned on the minimal value of the bounding box,
-        - '+': aligned on the maximal value of the bounding box,
-        - '0': aligned on the middle value of the bounding box.
+                - '-': aligned on the minimal value of the bounding box,
+                - '+': aligned on the maximal value of the bounding box,
+                - '0': aligned on the middle value of the bounding box.
 
-        Any other value will make the alignment in that direction unchanged.
+            Any other value will make the alignment in that direction unchanged.
 
-        The default alignment string ``'---'`` results in a translation which
-        puts all the points in the octant with all positive coordinate values.
-        A string ``'000'`` will center the object around the origin, just like
-        the (slightly faster) :meth:`centered` method.
+        point: point-like
+            The target point of the alignment.
 
-        See also the :func:`coords.align` function for aligning objects
-        with respect to each other.
+        Returns
+        -------
+        : Coords
+            The Coords translated thus that the `alignment`
+            :meth:`bboxPoint` is at `point`.
+
+        Notes
+        -----
+        The default parameters translate the Coords thus that all points
+        are in the octant with all positive coordinate values.
+
+        ``Coords.align(alignment = '000')`` will center the object around
+        the origin, just like the :meth:`centered` (which is slightly faster).
+        This can however be used for centering around any point.
+
+        See also
+        --------
+        align: aligning multiple objects with respect to each other.
         """
         return self.translate(point-self.bboxPoint(alignment))
 
 
-    def rotate(self,angle,axis=2,around=None):
-        """Returns a copy rotated over angle around axis.
+    def rotate(self,angle,axis=2,around=None,angle_spec=DEG):
+        """Return a copy rotated over angle around axis.
 
-        The angle is specified in degrees.
-        The axis is either one of (0,1,2) designating the global axes,
-        or a vector specifying an axis through the origin.
-        If no axis is specified, rotation is around the 2(z)-axis. This is
-        convenient for working on 2D-structures.
+        Parameters
+        ----------
+        angle: float or float array-like (3,3)
+            If a float, it is the rotation angle, by default in degrees,
+            and the parameters (angle, axis, angel_spec) are passed to
+            :func:`arraytools.rotationMatrix` to produce a (3,3) rotation
+            matrix.
+            Alternatively, the rotation matrix may be directly provided
+            in the `angle` parameter. The `axis` and `angle_spec` are then
+            ignored.
+        axis: int (0,1,2) or float array-like (3,)
+            Only used if `angle` is a float.
+            If provided, it specifies the direction of the rotation axis:
+            either one of 0,1,2 for a global axis, or a vector with
+            3 components for a general direction. The default (axis 2)
+            is convenient for working with 2D-structures in the x-y plane.
+        around: float array-like (3,)
+            If provided, it species a point on the rotation axis. If not,
+            the rotation axis goes through the origin of the global axes.
+        angle_spec: float, DEG or RAD, optional
+            Only used if `angle` is a float.
+            The default (DEG) interpretes the angle in degrees. Use RAD to
+            specify the angle in radians.
 
-        As a convenience, the user may also specify a 3x3 rotation matrix,
-        in which case the function rotate(mat) is equivalent to affine(mat).
+        Returns
+        -------
+        Coords
+            The Coords rotated as specified by the parameters.
 
-        All rotations are performed around the point [0.,0.,0.], unless a
-        rotation origin is specified in the argument 'around'.
+        See Also
+        --------
+        translate: translate a Coords
+        affine: rotate and translate a Coords
+        arraytools.rotationMatrix:
+             create a rotation matrix for use in :meth:`rotate`
+
+        Examples
+        --------
+        >>> X = Coords('0123')
+        >>> print(X.rotate(30))
+        [[ 0.    0.    0.  ]
+         [ 0.87  0.5   0.  ]
+         [ 0.37  1.37  0.  ]
+         [-0.5   0.87  0.  ]]
+        >>> print(X.rotate(30,axis=0))
+        [[ 0.    0.    0.  ]
+         [ 1.    0.    0.  ]
+         [ 1.    0.87  0.5 ]
+         [ 0.    0.87  0.5 ]]
+        >>> print(X.rotate(30,axis=0,around=[0.,0.5,0.]))
+        [[ 0.    0.07 -0.25]
+         [ 1.    0.07 -0.25]
+         [ 1.    0.93  0.25]
+         [ 0.    0.93  0.25]]
+        >>> m = rotationMatrix(30,axis=0)
+        >>> print(X.rotate(m))
+        [[ 0.    0.    0.  ]
+         [ 1.    0.    0.  ]
+         [ 1.    0.87  0.5 ]
+         [ 0.    0.87  0.5 ]]
         """
         mat = asarray(angle)
         if mat.size == 1:
-            mat = rotationMatrix(angle, axis)
-        if mat.shape != (3, 3):
-            raise ValueError("Rotation matrix should be 3x3")
+            mat = rotationMatrix(angle, axis=axis, angle_spec=angle_spec)
+        mat = checkArray(mat,shape=(3,3),kind='f')
         if around is not None:
             around = asarray(around)
             out = self.translate(-around)
@@ -1542,9 +1694,40 @@ class Coords(ndarray):
 
 
     def shear(self,dir,dir1,skew,inplace=False):
-        """Returns a copy skewed in the direction dir of plane (dir,dir1).
+        """Return a copy skewed in the direction of a global axis.
 
-        The coordinate dir is replaced with (dir + skew * dir1).
+        This translates points in the direction of a global axis,
+        over a distance dependent on the coordinates along another axis.
+
+        Parameters
+        ----------
+        dir: int (0,1,2)
+            Global axis in which direction the points are translated.
+        dir1: int (0,1,2)
+            Global axis whose coordinates determine the length of the
+            translation.
+        skew: float
+            Multiplication factor to the coordinates dir1 defining the
+            translation distance.
+        inplace: bool, optional
+            If True, the coordinates are translated in-place.
+
+        Notes
+        -----
+        This replaces the  coordinate ``dir`` with ``(dir + skew * dir1)``.
+        If dir and dir1 are different, rectangular shapes in the plane
+        (dir,dir1) are thus skewed along the direction dir into
+        parallellogram shapes. If dir and dir1 are the same direction, the
+        effect is that of scaling in the dir direction.
+
+        Examples
+        --------
+        >>> X = Coords('0123')
+        >>> print(X.shear(0,1,0.5))
+        [[ 0.   0.   0. ]
+         [ 1.   0.   0. ]
+         [ 1.5  1.   0. ]
+         [ 0.5  1.   0. ]]
         """
         if inplace:
             out = self
@@ -1556,36 +1739,88 @@ class Coords(ndarray):
 
     # TODO: THIS SHOULD BE GENERALIZED TO TAKE SAME `dir` OPTIONS AS translate
     # NOT SURE: now using dir=[0,1] or dir=[0,1,2] would mirror w.r.t an
-    # axis, resp. a point!
+    # axis, resp. a point! This should be checked and documented
     #
     def reflect(self,dir=0,pos=0.,inplace=False):
-        """Reflect the coordinates in direction dir against plane at pos.
+        """Reflect the coordinates in the direction of a global axis.
 
-        Parameters:
+        Parameters
+        ----------
+        dir: int (0,1,2)
+            Global axis direction of the reflection (default 0 or x-axis).
+        pos: float
+            Offset of the mirror plane from origin (default 0.0)
+        inplace: bool, optional
+            If True, the coordinates are translated in-place.
 
-        - `dir`: int: direction of the reflection (default 0)
-        - `pos`: float: offset of the mirror plane from origin (default 0.0)
-        - `inplace`: boolean: change the coordinates inplace (default False)
+        Returns
+        -------
+        :Coords
+            A mirror copy with respect to the plane perpendicular to axis `dir`
+            and placed at coordinate `pos` along the `dir` axis.
+
+        Examples
+        --------
+        >>> X = Coords('012')
+        >>> print(X)
+        [[ 0.  0.  0.]
+         [ 1.  0.  0.]
+         [ 1.  1.  0.]]
+        >>> print(X.reflect(0))
+        [[ 0.  0.  0.]
+         [-1.  0.  0.]
+         [-1.  1.  0.]]
+        >>> print(X.reflect(1,0.5))
+        [[ 0.  1.  0.]
+         [ 1.  1.  0.]
+         [ 1.  0.  0.]]
+        >>> print(X.reflect([0,1],[0.5,0.]))
+        [[ 1.  0.  0.]
+         [ 0.  0.  0.]
+         [ 0. -1.  0.]]
+
         """
         if inplace:
             out = self
         else:
             out = self.copy()
-        out[..., dir] = 2*pos - out[..., dir]
+        out[..., dir] = 2*asarray(pos) - out[..., dir]
         return out
 
 
     def affine(self,mat,vec=None):
         """Perform a general affine transformation.
 
-        Parameters:
+        Parameters
+        ----------
+        mat: float array-like (3,3)
+            Matrix used in post-multiplication on a row vector to produce
+            a new vector. The matrix can express scaling and/or rotation
+            or a more general (affine) transformation.
+        vec: float array-like (3,)
+            Translation vector to add after the transformation with `mat`.
 
-        - `mat`: a 3x3 float matrix
-        - `vec`: a length 3 list or array of floats
+        Returns
+        -------
+        : Coords
+            A Coords with same shape as self, but with coordinates given by
+            ``self * mat + vec``. If `mat` is a rotation matrix or a uniform
+            scaling plus rotation, the full operation performs a rigid rotation
+            plus translation of the object.
 
-        The returned object has coordinates given by ``self * mat + vec``.
-        If `mat` is a rotation matrix, than the operation performs a
-        rigid rotation of the object plus a translation.
+        Examples
+        --------
+        >>> X = Coords('0123')
+        >>> S = array([[2.,0.,0.],[0.,3.,0.],[0.,0.,4.]]) # non-uniform scaling
+        >>> R = rotationMatrix(90.,2) # rotation matrix
+        >>> T = [20., 0., 2.] # translation
+        >>> M = dot(S,R)  # combined scaling and rotation
+        >>> print(X.affine(M,T))
+        [[ 20.   0.   2.]
+         [ 20.   2.   2.]
+         [ 17.   2.   2.]
+         [ 17.   0.   2.]]
+
         """
         out = dot(self, mat)
         if vec is not None:
@@ -1596,42 +1831,121 @@ class Coords(ndarray):
     def toCS(self,cs):
         """Transform the coordinates to another CoordSys.
 
-        Parameters:
+        Parameters
+        ----------
+        cs: :class:`coordsys.CoordSys` object
+            Cartesian coordinate system in which to take the coordinates of
+            the current Coords object.
 
-        - `cs`: :class:`coordsys.CoordSys`
+        Returns
+        -------
+        Coords
+            A Coords object identical to self but having global coordinates
+            equal to the coordinates of self in the `cs` CoordSys axes.
 
-        Returns an object identical to the input but having global coordinates
-        equal to the coordinates of the input object in the cs CoordSys.
+        Note
+        ----
+        This returns the coordinates of the original points in another
+        CoordSys. If you use these coordinates as points in the global axes,
+        the transformation of the original points to these new ones is the
+        inverse transformation of the transformation of the global axes
+        to the `cs` coordinate system.
 
-        This is the inverse transformation of :func:`fromCS`.
+        See Also
+        --------
+        fromCS: the inverse transformation
+
+        Examples
+        --------
+        >>> X = Coords('01')
+        >>> print(X)
+        [[ 0.  0.  0.]
+         [ 1.  0.  0.]]
+        >>> from pyformex.coordsys import CoordSys
+        >>> CS = CoordSys(oab=[[0.5,0.,0.],[1.,0.5,0.],[0.,1.,0.]])
+        >>> print(CS)
+        CoordSys: trl=[ 0.5  0.   0. ]; rot=[[ 0.71  0.71  0.  ]
+                                             [-0.71  0.71  0.  ]
+                                             [ 0.   -0.    1.  ]]
+        >>> print(X.toCS(CS))
+        [[-0.35  0.35  0.  ]
+         [ 0.35 -0.35  0.  ]]
+        >>> print(X.toCS(CS).fromCS(CS))
+        [[ 0.  0.  0.]
+         [ 1. -0.  0.]]
+
         """
         return self.trl(-cs.trl).rot(cs.rot.transpose())
 
 
     def fromCS(self,cs):
-        """Transform the coordinates from another CoordSys.
+        """Transform the coordinates from another CoordSys to global axes.
 
-        Parameters:
+        Parameters
+        ----------
+        cs: :class:`coordsys.CoordSys` object
+            Cartesian coordinate system in which the current coordinate
+            values are taken.
 
-        - `cs`: :class:`CoordSys`
+        Returns
+        -------
+        Coords
+            A Coords object with the global coordinates of the same points
+            as the input coordinates represented in the `cs` CoordSys axes.
 
-        Returns an object identical to the input but transformed in the
-        same way as the global axes have been transformed to obtain the
-        CoordSys cs.
+        See Also
+        --------
+        toCS: the inverse transformation
 
-        This is the inverse transformation of :func:`toCS`.
 
+        Examples: see :meth:`toCS`
         """
         return self.rot(cs.rot).trl(cs.trl)
 
 
     def position(self, x, y):
-        """Position an object so that points x are aligned with y.
+        """Position a :class:`Coords` so that 3 points x are aligned with y.
 
-        Parameters are as for :func:`arraytools.trfMatrix`
+        Aligning 3 points x with 3 points y is done by a rotation and
+        translation in such way that
+
+        - point x0 coincides with point y0,
+        - line x0,x1 coincides with line y0,y1
+        - plane x0,x1,x2 coincides with plane y0,y1,y2
+
+        Parameters
+        ----------
+        x: float array-like (3,3)
+            Original coordinates of three non-colinear points. These points
+            can be be part of the Coords or not.
+        y: float array-like (3,3)
+            Final coordinates of the three points.
+
+        Returns
+        -------
+        Coords
+            The input Coords rotated and translated thus that the points
+            x are aligned with y.
+
+        Notes
+        -----
+        This is a convenient shorthand for ``self.affine(*trfmat(x, y))``.
+
+        See Also
+        --------
+        arraytools.trfmat
+        affine
+
+        Examples
+        --------
+        >>> X = Coords([[0,0,0],[1,0,0],[1,1,0]])
+        >>> Y = Coords([[1,1,1],[1,10,1],[1,1,100]])
+        >>> print(X.position(X,Y))
+        [[ 1.  1.  1.]
+         [ 1.  2.  1.]
+         [ 1.  2.  2.]]
         """
-        r, t = trfMatrix(x, y)
-        return self.affine(r, t)
+        return self.affine(*trfmat(x, y))
 
 #
 #
@@ -1642,20 +1956,105 @@ class Coords(ndarray):
 #        Cylindrical, Spherical, Isoparametric
 #
 
-    def cylindrical(self,dir=[0, 1, 2],scale=[1., 1., 1.],angle_spec=DEG):
-        """Converts from cylindrical to cartesian after scaling.
+    def cylindrical(self,dir=(0, 1, 2),scale=(1., 1., 1.),angle_spec=DEG):
+        """Convert from cylindrical coordinates to cartesian.
 
-        Parameters:
+        A cylindrical coordinate system is defined by a longitudinal axis
+        axis (z) and a radial axis (r). The cylindrical coordinates of
+        a point are:
 
-        - `dir`: specifies which coordinates are interpreted as resp.
-          distance(r), angle(theta) and height(z). Default order is [r,theta,z].
-        - `scale`: will scale the coordinate values prior to the transformation.
-          (scale is given in order r,theta,z).
+        - r: the radial distance from the z-axis,
+        - theta: the circumferential angle measured positively around
+          the z-axis starting from zero at the (r-z) halfplane,
+        - z: the axial distance along the z-axis,
 
-        The resulting angle is interpreted in degrees.
+        This function interpretes the 3 coordinates of the points
+        as (r,theta,z) values and computes the corresponding global
+        cartesian coordinates (x,y,z).
+
+        Parameters
+        ----------
+        dir: tuple of 3 ints, optional
+            If provided, it is a permutation of (0,1,2) and specifies
+            which of the current coordinates are interpreted as resp.
+            distance(r), angle(theta) and height(z).
+            Default order is (r,theta,z).
+            Beware that if the permutation is not conserving the order
+            of the axes, a left-handed system results, and the Coords will
+            appear mirrored in the right-handed systems exclusively used
+            by pyFormex
+        scale: tuple of 3 floats, optional
+            Scaling factors that are applied on the values prior to make the
+            conversion from cylindrical to cartesian coordinates. These factors
+            are always given in the order (r,theta,z), irrespective of the
+            permutation by `dir`.
+        angle_spec: float, DEG or RAD, optional
+            Multiplication factor for angle coordinates.
+            The default (DEG) interpretes the angle in degrees. Use RAD to
+            specify the angle in radians.
+
+        Returns
+        -------
+        Coords
+            The global coordinates of the points that were specified with
+            cylindrical coordinates as input.
+
+        Notes
+        -----
+        The scaling can also be applied independently prior to transforming.
+        ``X.cylindrical(scale=s)`` is equivalent with
+        ``X.scale(s).cylindrical()``. The scale option is provided here
+        because in many cases you need  at least to scale the theta direction
+        to have proper angle values.
+
+        See Also
+        --------
+        hyperCylindrical: similar but allowing scaling as function of angle
+        toCylindrical: inverse transformation (cartesian to cylindrical)
+
+        Examples
+        --------
+        We want to create six points on a circle with radius 2. We start
+        by creating the points in cylindrical coordinates with unit distances.
+
+        >>> X = Coords('1'+'2'*5)
+        >>> print(X)
+        [[ 1.  0.  0.]
+         [ 1.  1.  0.]
+         [ 1.  2.  0.]
+         [ 1.  3.  0.]
+         [ 1.  4.  0.]
+         [ 1.  5.  0.]]
+
+        Remember these are (r,theta,z) coordinates of the points. So we
+        will scale the r-direction with 2 (the target radius) and the
+        angular direction theta with 360/6 = 60.
+        Then we get the cartesian coordinates of the points from
+
+        >>> Y = X.cylindrical(scale=(2.,60.,1.))
+        >>> print(Y)
+        [[ 2.    0.    0.  ]
+         [ 1.    1.73  0.  ]
+         [-1.    1.73  0.  ]
+         [-2.   -0.    0.  ]
+         [-1.   -1.73  0.  ]
+         [ 1.   -1.73  0.  ]]
+
+        Going back to cylindrical coordinates yields
+
+        >>> print(Y.toCylindrical())
+        [[   2.    0.    0.]
+         [   2.   60.    0.]
+         [   2.  120.    0.]
+         [   2. -180.    0.]
+         [   2. -120.    0.]
+         [   2.  -60.    0.]]
+
+        This differs from the original input X because of the scaling
+        factors, and the wrapping around angles are reported in the
+        range [-180,180].
+
         """
-        # We put in a optional scaling, because doing this together with the
-        # transforming is cheaper than first scaling and then transforming.
         f = zeros_like(self)
         theta = (scale[1]*angle_spec) * self[..., dir[1]]
         r = scale[0] * self[..., dir[0]]
@@ -1665,7 +2064,30 @@ class Coords(ndarray):
         return f
 
 
-    def hyperCylindrical(self,dir=[0, 1, 2],scale=[1., 1., 1.],rfunc=None,zfunc=None,angle_spec=DEG):
+    def hyperCylindrical(self,dir=(0, 1, 2),scale=(1., 1., 1.),rfunc=None,zfunc=None,angle_spec=DEG):
+        """Convert cylindrical coordinates to cartesian with advanced scaling.
+
+        This is similar to :meth:`cylindrical` but allows the specification
+        of two functions defining extra scaling factors for the r and z
+        directions that are dependent on the theta value.
+
+        Parameters
+        ----------
+        (dir, scale, angle_spec): see :meth:`cylindrical`
+        rfunc: callable, optional
+            Function r(theta) taking one, float parameter and returning a float.
+            Like scale[0] it is multiplied with the provided r values before
+            converting them to cartesian coordinates.
+        zfunc: callable, optional
+            Function z(theta) taking one float parameter and returning a float.
+            Like scale[2] it is multiplied with the provided z values before
+            converting them to cartesian coordinates.
+
+        See Also
+        --------
+        cylindrical: similar but without the rfunc and zfunc options.
+
+        """
         if rfunc is None:
             rfunc = lambda x:1
         if zfunc is None:
@@ -1679,39 +2101,126 @@ class Coords(ndarray):
         return f
 
 
-    def toCylindrical(self,dir=[0, 1, 2],angle_spec=DEG):
+    def toCylindrical(self,dir=(0, 1, 2),angle_spec=DEG):
         """Converts from cartesian to cylindrical coordinates.
 
-        Parameters:
+        Returns a Coords where the values are the coordinates of the
+        input points in a cylindrical coordinate system. The three axes
+        of the Coords then correspond to (r, theta, z).
 
-        - `dir`: specifies which coordinates axes are parallel to respectively the
-          cylindrical axes distance(r), angle(theta) and height(z). Default
-          order is [x,y,z].
+        Parameters
+        ----------
+        dir: tuple of ints
+            A permutation of (0,1,2) specifying which of the global axes are
+            the radial, circumferential and axial direction of the
+            cylindrical coordinate system. Make sure to keep the axes ordering
+            in order to get a right-handed system.
+        angle_spec: float, DEG or RAD, optional
+            Multiplication factor for angle coordinates.
+            The default (DEG) returns angles in degrees. Use RAD to
+            return angles in radians.
 
-        The angle value is given in degrees.
+        Returns
+        -------
+        Coords
+            The cylindrical coordinates of the input points.
+
+        See Also
+        --------
+        cylindrical: conversion from cylindrical to cartesian coordinates
+
+        Examples
+        --------
+        see :meth:`cylindrical`
+
         """
         f = zeros_like(self)
-        x, y, z = [ self[..., i] for i in dir ]
+        x, y, z = ( self[..., i] for i in dir )
         f[..., 0] = sqrt(x*x+y*y)
         f[..., 1] = arctand2(y, x, angle_spec)
         f[..., 2] = z
         return f
 
 
-    def spherical(self,dir=[0, 1, 2],scale=[1., 1., 1.],angle_spec=DEG,colat=False):
-        """Converts from spherical to cartesian after scaling.
+    def spherical(self,dir=(0,1,2),scale=(1.,1.,1.),angle_spec=DEG,colat=False):
+        """Convert spherical coordinates to cartesian coordinates.
 
-        Parameters:
+        Consider a spherical coordinate system with the global xy-plane as
+        its equatorial plane and the z-axis as axis. The zero meridional
+        halfplane is taken along th positive x-axis.
+        The spherical coordinates of a point are:
 
-        - `dir`: specifies which coordinates are interpreted as resp.
-          longitude(theta), latitude(phi) and distance(r).
-        - `scale`: will scale the coordinate values prior to the transformation.
+        - the longitude (theta): the circumferential angle, measured around
+          the z-axis from the zero-meridional halfplane to the meridional
+          plane containing the point: this angle normally ranges from -180 to
+          +180 degrees (or from 0 to 360);
+        - the latitude (phi): the elevation angle of the point's position
+          vector, measured from the equatorial plane, positive when the point
+          is at the positive side of the plane: this angle is normally
+          restricted to the range from -90 (south pole) to +90 (north pole);
+        - the distance (r): the radial distance of the point from the origin:
+          this is normally positive.
 
-        Angles are interpreted in degrees.
-        Latitude, i.e. the elevation angle, is measured from equator in
-        direction of north pole(90). South pole is -90.
+        This function interpretes the 3 coordinates of the points
+        as (theta,phi,r) values and computes the corresponding global
+        cartesian coordinates (x,y,z).
 
-        If colat=True, the third coordinate is the colatitude (90-lat) instead.
+        Parameters
+        ----------
+        dir: tuple of 3 ints, optional
+            If provided, it is a permutation of (0,1,2) and specifies
+            which of the current coordinates are interpreted as resp.
+            longitude(theta), latitude(phi) and distance(r). This allows
+            the axis to be aligned with any of the global axes.
+            Default order is (0,1,2), with (0,1) the equatorial plane
+            and 2 the axis.
+            Beware that using a permutation that is not conserving the order
+            of the globale axes (0,1,2), may lead to a confusing left-handed
+            system.
+        scale: tuple of 3 floats, optional
+            Scaling factors that are applied on the coordinate values prior
+            to making the conversion from spherical to cartesian coordinates.
+            These factors are always given in the order (theta,phi,rz),
+            irrespective of the permutation by `dir`.
+        angle_spec: float, DEG or RAD, optional
+            Multiplication factor for angle coordinates.
+            The default (DEG) interpretes the angles in degrees. Use RAD to
+            specify the angles in radians.
+        colat: bool
+            If True, the second coordinate is the colatitude instead. The
+            colatitude is the angle measured from the north pole towards
+            the south. In degrees, it is equal to ``90 - latitude`` and
+            ranges from 0 to 180.
+            Applications that deal with regions around the pole may
+            benefit from using this option.
+
+        Returns
+        -------
+        Coords
+            The global coordinates of the points that were specified with
+            spherical coordinates as input.
+
+        See Also
+        --------
+        toSpherical: the inverse transformation (cartesian to spherical)
+        cylindrical: similar function for spherical coordinates
+
+        Examples
+        --------
+        >>> X = Coords('0123').scale(90).trl(2,1.)
+        >>> X
+        Coords([[  0.,   0.,   1.],
+                [ 90.,   0.,   1.],
+                [ 90.,  90.,   1.],
+                [  0.,  90.,   1.]])
+        >>> X.spherical()
+        Coords([[ 1.,  0.,  0.],
+                [-0.,  1.,  0.],
+                [ 0., -0.,  1.],
+                [-0., -0.,  1.]])
+
+        Note that the last two points, though having different spherical
+        coordinates, are coinciding at the north pole.
         """
         f = self.reshape((-1, 3))
         theta = (scale[0]*angle_spec) * f[:, dir[0]]
@@ -1721,37 +2230,100 @@ class Coords(ndarray):
             phi = 90.0*angle_spec - phi
         rc = r*cos(phi)
         f = column_stack([rc*cos(theta), rc*sin(theta), r*sin(phi)])
-        return f.reshape(self.shape)
+        return Coords(f.reshape(self.shape))
 
 
-    def superSpherical(self,n=1.0,e=1.0,k=0.0, dir=[0, 1, 2],scale=[1., 1., 1.],angle_spec=DEG,colat=False):
+    def superSpherical(self,n=1.0,e=1.0,k=0.0, dir=(0,1,2),scale=(1.,1.,1.),angle_spec=DEG,colat=False):
         """Performs a superspherical transformation.
 
-        superSpherical is much like spherical, but adds some extra
-        parameters to enable the creation of virtually any surface.
-
-        Just like with spherical(), the input coordinates are interpreted as
+        superSpherical is much like :meth:`spherical`, but adds some extra
+        parameters to enable the quick creation of a wide range of complicated
+        shapes.
+        Again, the input coordinates are interpreted as
         the longitude, latitude and distance in a spherical coordinate system.
 
-        Parameters:
+        Parameters
+        ----------
+        n: float, >=0
+            Exponent defining the variation of the distance in nort-south
+            (latitude) direction. The default value 1 turns constant r-values
+            into circular meridians. See notes.
+        e: float, >=0
+            Exponent defining the variation of the distance in nort-south
+            (latitude) direction. The default value 1 turns constant r-values
+            into a circular latitude lines. See notes.
+        k: float, -1 < k < 1
+            Eggness factor. If nonzero, creates asymmetric northern and
+            southern hemisheres. Values > 0 enlarge the southern hemisphere
+            and shrink the northern, while negative values yield the
+            opposite.
+        dir: tuple of 3 ints, optional
+            If provided, it is a permutation of (0,1,2) and specifies
+            which of the current coordinates are interpreted as resp.
+            longitude(theta), latitude(phi) and distance(r). This allows
+            the axis to be aligned with any of the global axes.
+            Default order is (0,1,2), with (0,1) the equatorial plane
+            and 2 the axis.
+            Beware that using a permutation that is not conserving the order
+            of the globale axes (0,1,2), may lead to a confusing left-handed
+            system.
+        scale: tuple of 3 floats, optional
+            Scaling factors that are applied on the coordinate values prior
+            to making the conversion from spherical to cartesian coordinates.
+            These factors are always given in the order (theta,phi,rz),
+            irrespective of the permutation by `dir`.
+        angle_spec: float, DEG or RAD, optional
+            Multiplication factor for angle coordinates.
+            The default (DEG) interpretes the angles in degrees. Use RAD to
+            specify the angles in radians.
+        colat: bool
+            If True, the second coordinate is the colatitude instead. The
+            colatitude is the angle measured from the north pole towards
+            the south. In degrees, it is equal to ``90 - latitude`` and
+            ranges from 0 to 180.
+            Applications that deal with regions around the pole may
+            benefit from using this option.
 
-        - `dir`: specifies which coordinates are interpreted as resp.longitude(theta),
-          latitude(phi) and distance(r).
-          Angles are then interpreted in degrees.
-          Latitude, i.e. the elevation angle, is measured from equator in
-          direction of north pole(90). South pole is -90.
-          If colat=True, the third coordinate is the colatitude (90-lat) instead.
+        Raises
+        ------
+        ValueError
+            If one of `n`, `e` or `k` is out of the acceptable range.
 
-        - `scale`: will scale the coordinate values prior to the transformation.
+        Notes
+        -----
+        Values of `n` and `e` should not be negative. Values equal to 1
+        create a circular shape. Other values keep the radius at angles
+        corresponding to mmultiples of 90 degrees, while the radius at the
+        intermediate 45 degree angles will be  maximally changed. Values
+        larger than 1 shrink at 45 degrees directions, while lower values
+        increase it. A value 2 creates a straight line between the 90 degrees
+        points (the radius at 45 degrees being reduced to 1/sqrt(2).
 
-        - `n`, `e`: parameters define exponential transformations of the
-          north_south (latitude), resp. the east_west (longitude) coordinates.
-          Default values of 1 result in a circle.
+        See also example SuperShape.
 
-        - `k`: adds 'eggness' to the shape: a difference between the northern and
-          southern hemisphere. Values > 0 enlarge the southern hemishpere and
-          shrink the northern.
+        Examples
+        --------
+        >>> X = Coords('02222').scale(22.5).trl(2,1.)
+        >>> X
+        Coords([[  0. ,   0. ,   1. ],
+                [  0. ,  22.5,   1. ],
+                [  0. ,  45. ,   1. ],
+                [  0. ,  67.5,   1. ],
+                [  0. ,  90. ,   1. ]])
+        >>> X.superSpherical(n=3).toSpherical()
+        Coords([[ 90.  ,   0.  ,   1.  ],
+                [ 85.93,   0.  ,   0.79],
+                [ 45.  ,   0.  ,   0.5 ],
+                [  4.07,   0.  ,   0.79],
+                [ -0.  ,  -0.  ,   1.  ]])
+
+        The result is smaller radius at angle 45.
+
+
         """
+        if n < 0. or e < 0. or k <= -1. or k >= 1.:
+            raise ValueError("n, e or k out of acceptable range")
+
         def c(o, m):
             c = cos(o)
             return sign(c)*abs(c)**m
@@ -1770,107 +2342,163 @@ class Coords(ndarray):
             x = sin(phi)
             rc *= (1.-k*x)/(1.+k*x)
         f = column_stack([rc*c(theta, e), rc*s(theta, e), r*s(phi, n)])
-        return f.reshape(self.shape)
+        return Coords(f.reshape(self.shape))
 
 
     def toSpherical(self,dir=[0, 1, 2],angle_spec=DEG):
         """Converts from cartesian to spherical coordinates.
 
-        Parameters:
+        Returns a Coords where the values are the coordinates of the
+        input points in a spherical coordinate system. The three axes
+        of the Coords then correspond to (theta, phi, r).
 
-        - `dir`: specifies which coordinates axes are parallel to respectively
-          the spherical axes distance(r), longitude(theta) and latitude(phi).
-          Latitude is the elevation angle measured from equator in direction
-          of north pole(90). South pole is -90.
-          Default order is [0,1,2], thus the equator plane is the (x,y)-plane.
+        Parameters
+        ----------
+        dir: tuple of ints
+            A permutation of (0,1,2) specifying how the spherical coordinate
+            system is oriented in the global axes. The last value is the axis
+            of the system; the first two values are the equatorial plane;
+            the first and last value define the meridional zero plane.
+            Make sure to preserve the axes ordering in order to get a
+            right-handed system.
+        angle_spec: float, DEG or RAD, optional
+            Multiplication factor for angle coordinates.
+            The default (DEG) returns angles in degrees. Use RAD to
+            return angles in radians.
 
-        The returned angle values are given in degrees.
+        Returns
+        -------
+        Coords
+            The spherical coordinates of the input points.
+
+        See Also
+        --------
+        spherical: conversion from spherical to cartesian coordinates
+
+        Examples
+        --------
+        See :meth:`superSpherical`
+
         """
         v = self[..., dir].reshape((-1, 3))
         dist = sqrt(sum(v*v,-1))
         long = arctand2(v[:,0], v[:,2], angle_spec)
         lat = where(dist <= 0.0, 0.0, arcsind(v[:,1]/dist, angle_spec))
         f = column_stack([long, lat, dist])
-        return f.reshape(self.shape)
+        return Coords(f.reshape(self.shape))
 
 
-    def bump1(self, dir, a, func, dist):
-        """Returns a :class:`Coords` with a one-dimensional bump.
+    def bump(self,dir,a,func=None,dist=None,xb=1.):
+        """Create a 1-, 2-, or 3-dimensional bump in a Coords.
 
-        Parameters:
+        A bump is a local modification of the coordinates of a collection
+        of points. The bump can be 1-, 2- or 3-dimensional, meaning that
+        the intensity of the coordinate modification varies in 1, 2 or 3
+        axis directions. In all cases, the bump only changes one coordinate
+        of the points.
+        This method can produce various effects, but one of the most common
+        uses is to force a surface to be indented at some point.
 
-        - `dir`: specifies the axis of the modified coordinates;
-        - `a`: is the point that forces the bumping;
-        - `dist`: specifies the direction in which the distance is measured;
-        - `func`: is a function that calculates the bump intensity from distance
-          and should be such that ``func(0) != 0``.
+        Parameters
+        ----------
+        dir: int, one of (0,1,2)
+            The axis of the coordinates to be modified.
+        a: point (3,)
+            The point that sets the bump location and intensity.
+        func: callable, optional
+            A function that returns the bump intensity in function
+            of the distance from the bump point `a`. The distance is the
+            Euclidean distance over all directions except `dir`.
+            The function takes a single (positive) float value and
+            returns a float (the bump intensity). Its value should
+            not be zero at the origin. The function may include constants,
+            which can be specified as `xb`. If no function is specified,
+            the default function will be used:
+            ``lambda x: where(x<xb,1.-(x/3)**2,0)``
+            This makes the bump quadratically die out over a distance `xb`.
+        dist: int or tuple of ints, optional
+            Specifies how the distance from points to the bump point `a` is
+            measured. It can be a single axis number (0,1,2) or a tuple of
+            two or three axis numbers. If a single axis, the bump
+            will vary only in one direction and distance is measured
+            along that direction and is signed. The bump will only vary
+            in that direction.
+            If two or three axes, distance is the (always positive)
+            euclidean distance over these directions and the bump will
+            vary in these directions. Default value is the set of 3 axes
+            minus the direction of modification `dir`.
+        xb: float or list of floats
+            Constant(s) to be used in func. Often, this includes the
+            distance over which the bump will extend. The default
+            bump function will reach zero at this distance.
+
+        Notes
+        -----
+        This function replaces the `bump1` and `bump2` functions in older
+        pyFormex versions. The default value of `dist` makes it work like
+        `bump2`. Specifyin a single axis for `dist` makes it work like `bump1`.
+
+        See also examples BaumKuchen, Circle, Clip, Novation
+
+        Examples
+        --------
+        One-dimensional bump in a linear set of points.
+
+        >>> X = Coords(arange(6).reshape(-1,1))
+        >>> X.bump(1,[3.,5.,0.],dist=0)
+        Coords([[ 0.,  0.,  0.],
+                [ 1.,  0.,  0.],
+                [ 2.,  0.,  0.],
+                [ 3.,  5.,  0.],
+                [ 4.,  0.,  0.],
+                [ 5.,  0.,  0.]])
+        >>> X.bump(1,[3.,5.,0.],dist=0,xb=3.)
+        Coords([[ 0.  ,  0.  ,  0.  ],
+                [ 1.  ,  2.78,  0.  ],
+                [ 2.  ,  4.44,  0.  ],
+                [ 3.  ,  5.  ,  0.  ],
+                [ 4.  ,  4.44,  0.  ],
+                [ 5.  ,  2.78,  0.  ]])
+
+        Create a grid a points in xz-plane, with a bump in direction y
+        with a maximum 5 at x=1.5, z=0., extending over a distance 2.5.
+
+        >>> X = Coords(arange(4).reshape(-1,1)).replicate(4,dir=2)
+        >>> X.bump(1,[1.5,5.,0.],xb=2.5)
+        Coords([[[ 0.  ,  3.75,  0.  ],
+                 [ 1.  ,  4.86,  0.  ],
+                 [ 2.  ,  4.86,  0.  ],
+                 [ 3.  ,  3.75,  0.  ]],
+        <BLANKLINE>
+                [[ 0.  ,  3.19,  1.  ],
+                 [ 1.  ,  4.31,  1.  ],
+                 [ 2.  ,  4.31,  1.  ],
+                 [ 3.  ,  3.19,  1.  ]],
+        <BLANKLINE>
+                [[ 0.  ,  0.  ,  2.  ],
+                 [ 1.  ,  2.64,  2.  ],
+                 [ 2.  ,  2.64,  2.  ],
+                 [ 3.  ,  0.  ,  2.  ]],
+        <BLANKLINE>
+                [[ 0.  ,  0.  ,  3.  ],
+                 [ 1.  ,  0.  ,  3.  ],
+                 [ 2.  ,  0.  ,  3.  ],
+                 [ 3.  ,  0.  ,  3.  ]]])
+
         """
-        f = self.copy()
-        d = f[..., dist] - a[dist]
-        f[..., dir] += func(d)*a[dir]/func(0)
-        return f
-
-
-    def bump2(self, dir, a, func):
-        """Returns a :class:`Coords` with a two-dimensional bump.
-
-        Parameters:
-
-        - `dir`: specifies the axis of the modified coordinates;
-        - `a`: is the point that forces the bumping;
-        - `func`: is a function that calculates the bump intensity from distance
-          !! func(0) should be different from 0.
-        """
-        f = self.copy()
-        dist = [0, 1, 2]
-        dist.remove(dir)
-        d1 = f[..., dist[0]] - a[dist[0]]
-        d2 = f[..., dist[1]] - a[dist[1]]
-        d = sqrt(d1*d1+d2*d2)
-        f[..., dir] += func(d)*a[dir]/func(0)
-        return f
-
-
-    # This is a generalization of both the bump1 and bump2 methods.
-    # If it proves to be useful, it might replace them one day
-
-    # An interesting modification might be to have a point for definiing
-    # the distance and a point for defining the intensity (3-D) of the
-    # modification
-    def bump(self,dir,a,func,dist=None):
-        """Returns a :class:`Coords` with a bump.
-
-        A bump is a modification of a set of coordinates by a non-matching
-        point. It can produce various effects, but one of the most common
-        uses is to force a surface to be indented by some point.
-
-        Parameters:
-
-        - `dir`: specifies the axis of the modified coordinates;
-        - `a`: is the point that forces the bumping;
-        - `func`: is a function that calculates the bump intensity from distance
-          (!! func(0) should be different from 0)
-        - `dist`: is the direction in which the distance is measured : this can
-          be one of the axes, or a list of one or more axes.
-          If only 1 axis is specified, the effect is like function bump1
-          If 2 axes are specified, the effect is like bump2
-          This function can take 3 axes however.
-          Default value is the set of 3 axes minus the direction of
-          modification. This function is then equivalent to bump2.
-        """
+        if func is None:
+            func = lambda x: where(abs(x)<xb,1.-(x/3)**2,0)
+        if func(0.) == 0.:
+            raise ValueError("Invalid func: f(0)=0")
         f = self.copy()
         if dist is None:
             dist = [0, 1, 2]
             dist.remove(dir)
-        try:
-            l = len(dist)
-        except TypeError:
-            l = 1
+        if isInt(dist):
             dist = [dist]
         d = f[..., dist[0]] - a[dist[0]]
-        if l==1:
-            d = abs(d)
-        else:
+        if len(dist) > 1:
+            # compute euclidean distance
             d = d*d
             for i in dist[1:]:
                 d1 = f[..., i] - a[i]
@@ -2024,7 +2652,18 @@ class Coords(ndarray):
         """Swap coordinate axes i and j.
 
         Beware! This is different from numpy's swapaxes() method !
+
+        >>> X = Coords(arange(6).reshape(-1,3))
+        >>> print(X)
+        [[ 0.  1.  2.]
+         [ 3.  4.  5.]]
+        >>> print(X.swapAxes(2,0))
+        [[ 2.  1.  0.]
+         [ 5.  4.  3.]]
         """
+        order = [0,1,2]
+        order[i],order[j] = j,i
+        return self[...,order]
         return self.replace([i, j], [j, i])
 
 
@@ -2033,6 +2672,19 @@ class Coords(ndarray):
 
         Default is 1, thus axis 0 becomes the new 1 axis, 1 becomes 2 and
         2 becomes 0.
+
+        >>> X = Coords('0123')
+        >>> X
+        Coords([[ 0.,  0.,  0.],
+                [ 1.,  0.,  0.],
+                [ 1.,  1.,  0.],
+                [ 0.,  1.,  0.]])
+        >>> X.rollAxes(1)
+        Coords([[ 0.,  0.,  0.],
+                [ 0.,  1.,  0.],
+                [ 0.,  1.,  1.],
+                [ 0.,  0.,  1.]])
+
         """
         return roll(self, int(n) % 3, axis=-1)
 

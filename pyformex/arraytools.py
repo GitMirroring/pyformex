@@ -375,6 +375,8 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None)
         if ndim is not None:
             if a.ndim != ndim:
                 raise ValueError
+        if bcast is not None:
+            checkBroadcast(a.shape,bcast)
         return a
     except ValueError:
         raise ValueError("Invalid array\n  Expected shape %s, kind %s, size %s, ndim %s\n  Got: shape %s, kind %s, size %s, ndim %s" % (shape, kind, size, ndim, a.shape, a.dtype.kind, a.size, a.ndim))
@@ -2108,23 +2110,35 @@ def rotmat(x):
 
 
 def trfmat(x, y):
-    """Find the transformation matrices from points x0 to x1.
+    """Find the transformation matrices from 3 points x into y.
 
-    x and y are each arrays of 3 non-colinear points.
-    The return value is a tuple of a translation vector and a rotation
-    matrix.
-    The returned translation vector trl and rotation matrix rot transform the
-    points x thus that:
+    Constructs the rotation matrix and translation vector that will
+    transform the points x thus that:
 
     - point x0 coincides with point y0,
     - line x0,x1 coincides with line y0,y1
     - plane x0,x1,x2 coincides with plane y0,y1,y2
 
+    Parameters
+    ----------
+    x: float array-like (3,3)
+        Original coordinates of three  non-colinear points.
+    y: float array-like (3,3)
+        Final coordinates of the three points.
+
+    Returns
+    -------
+    rot: float array (3,3)
+        The rotation matrix for the transformation x to y.
+    trf:
+         float array(3,)
+        The translation vector for the transformation x to y, Obviously,
+        this is equal to y0-x0.
+
+
     The rotation is to be applied first and should be around the first
     point x0. The full transformation of a Coords object is thus obtained
-    by::
-
-      (coords-x0)*rot+trl+x0 = coords*rot+(trl+x0-x0*rot)
+    by ``(coords-x0)*rot+trl+x0 = coords*rot+(trl+x0-x0*rot)``.
 
     Examples
     --------

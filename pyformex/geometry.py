@@ -125,8 +125,6 @@ class Geometry(object):
     :meth:`superSpherical`,
     :meth:`toSpherical`,
     :meth:`bump`,
-    :meth:`bump1`,
-    :meth:`bump2`,
     :meth:`flare`,
     :meth:`map`,
     :meth:`map1`,
@@ -662,14 +660,7 @@ class Geometry(object):
     def toSpherical(self,*args,**kargs):
         pass
     @_coords_transform
-
     def bump(self,*args,**kargs):
-        pass
-    @_coords_transform
-    def bump1(self,*args,**kargs):
-        pass
-    @_coords_transform
-    def bump2(self,*args,**kargs):
         pass
     @_coords_transform
     def flare(self,*args,**kargs):

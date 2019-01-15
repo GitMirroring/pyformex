@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -82,7 +82,7 @@ class DoubleHelixStent(object):
         ny = int(round(nx*L/p))  # The actual length may differ a bit from L
         # a single bumped strut, oriented along the x-axis
         bump_z=lambda x: 1.-(x/nb)**2
-        base = Formex('l:1').replic(nb, 1.0).bump1(2, [0., 0., dz], bump_z, 0)
+        base = Formex('l:1').replic(nb, 1.0).bump(2, [0., 0., dz], bump_z, 0)
         # scale back to size 1.
         base = base.scale([1./nb, 1./nb, 1.])
         # NE and SE directed struts

@@ -170,8 +170,6 @@ class Formex(Geometry):
     `superSpherical`,
     `toSpherical`,
     `bump`,
-    `bump1`,
-    `bump2`,
     `flare`,
     `map`,
     `map1`,
