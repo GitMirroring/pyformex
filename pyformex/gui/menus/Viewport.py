@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -307,10 +307,10 @@ def drawOptions(d={}):
     res = draw.askItems(store=pf.canvas.drawoptions, items=[
         _I('view', choices=['None']+[k for k in pf.canvas.view_angles], tooltip="Camera viewing direction"),
         _I('bbox', choices=['auto', 'last'], tooltip="Automatically focus/zoom on the last drawn object(s)"),
-        _I('clear', tooltip="Clear the canvas on each drawing action"),
+        _I('clear_', tooltip="Clear the canvas on each drawing action"),
         _I('shrink', tooltip="Shrink all elements to make their borders better visible"),
         _I('shrink_factor'),
-        _I('marksize'),
+#        _I('marksize'),
         ], enablers=[('shrink', True, 'shrink_factor')]
     )
     if not res:
