@@ -251,13 +251,27 @@ class Coords(ndarray):
 
         return ar
 
+
     # for now, very simple detector of not-full coordinates
     def __getitem__(self,i):
-        res = ndarray.__getitem__(self,i)
+        res = np.ndarray.__getitem__(self,i)
         if res.ndim < 1 or res.shape[-1] != 3:
-            res = res.view(ndarray)
+            res = res.view(np.ndarray)
         return res
 
+
+    # check that an array is a valid Coords
+    @staticmethod
+    def __is_valid__(obj):
+        return obj.shape[-1] == 3
+
+    # overload some some ndarray methods that could easily return
+    # invalid Coords
+    def swapaxes(self,*args,**kargs):
+        res = np.ndarray.swapaxes(self,*args,**kargs)
+        if not Coords.__is_valid__(res):
+            res = res.view(np.ndarray)
+        return res
 
     ################ property methods ##########
     @property
@@ -374,7 +388,7 @@ class Coords(ndarray):
     def coords(self):
         """Returns the `Coords` object .
 
-        This is added for consistence with other classes.
+        This is only for consistence with other classes.
         """
         return self
 
@@ -1497,6 +1511,10 @@ class Coords(ndarray):
         : Coords
             The Coords translated over the specified vector(s).
 
+        Note
+        ----
+        :meth:`trl` is a convenient shorthand for :meth:`translate`.
+
         See Also
         --------
         centered: translate to center around origin
@@ -1649,6 +1667,10 @@ class Coords(ndarray):
         Coords
             The Coords rotated as specified by the parameters.
 
+        Note
+        ----
+        :meth:`rot` is a convenient shorthand for :meth:`rotate`.
+
         See Also
         --------
         translate: translate a Coords
@@ -1737,9 +1759,7 @@ class Coords(ndarray):
         return out
 
 
-    # TODO: THIS SHOULD BE GENERALIZED TO TAKE SAME `dir` OPTIONS AS translate
-    # NOT SURE: now using dir=[0,1] or dir=[0,1,2] would mirror w.r.t an
-    # axis, resp. a point! This should be checked and documented
+    # TODO: Add mirroring against any plane/axis/point
     #
     def reflect(self,dir=0,pos=0.,inplace=False):
         """Reflect the coordinates in the direction of a global axis.
@@ -2432,6 +2452,12 @@ class Coords(ndarray):
             distance over which the bump will extend. The default
             bump function will reach zero at this distance.
 
+        Returns
+        -------
+        Coords
+            A Coords with same shape as input, but having a localized
+            change of coordinates as specified by the parameters.
+
         Notes
         -----
         This function replaces the `bump1` and `bump2` functions in older
@@ -2445,7 +2471,7 @@ class Coords(ndarray):
         One-dimensional bump in a linear set of points.
 
         >>> X = Coords(arange(6).reshape(-1,1))
-        >>> X.bump(1,[3.,5.,0.],dist=0)
+        >>> X.bump1(1,[3.,5.,0.],dist=0)
         Coords([[ 0.,  0.,  0.],
                 [ 1.,  0.,  0.],
                 [ 2.,  0.,  0.],
@@ -2492,8 +2518,7 @@ class Coords(ndarray):
             raise ValueError("Invalid func: f(0)=0")
         f = self.copy()
         if dist is None:
-            dist = [0, 1, 2]
-            dist.remove(dir)
+            dist = otherAxes(dir)
         if isInt(dist):
             dist = [dist]
         d = f[..., dist[0]] - a[dist[0]]
@@ -2508,12 +2533,45 @@ class Coords(ndarray):
         return f
 
 
-    def flare (self,xf,f,dir=[0, 2],end=0,exp=1.):
+    def flare (self,xf,f,dir=(0,2),end=0,exp=1.):
         """Create a flare at the end of a :class:`Coords` block.
 
-        The flare extends over a distance ``xf`` at the start (``end=0``)
-        or end (``end=1``) in direction ``dir[0]`` of the coords block,
-        and has a maximum amplitude of ``f`` in the ``dir[1]`` direction.
+        A flare is a local change of geometry (widening, narrowing)
+        at the end of a structure.
+
+        Parameters
+        ----------
+        xf: float
+            Length over which the local change occurs, measured along ``dir[0]``.
+        f: float
+            Maximum amplitude of the flare, in the direction ``dir[1]``.
+        dir: tuple of two ints (0,1,2)
+            Two axis designations. The first axis defines the direction along
+            which the flare decays. The second is the direction of the
+            coordinate modification.
+        end: 0 or 1
+            With end=0, the flare exists at the end with the smallest
+            coordinates in ``dir[0]]`` direction; with end=1, at the
+            end with the highest coordinates.
+        exp: float
+            Exponent setting the speed of decay of the flare. The default
+            makes the flare change linearly over the length `f`.
+
+        Returns
+        -------
+        Coords
+            A Coords with same shape as the input, but having a localized
+            change of coordinates at one end of the point set.
+
+        Examples
+        --------
+        >>> Coords(arange(6).reshape(-1,1)).flare(3.,1.6,(0,1),0)
+        Coords([[ 0.  ,  1.6 ,  0.  ],
+                [ 1.  ,  1.07,  0.  ],
+                [ 2.  ,  0.53,  0.  ],
+                [ 3.  ,  0.  ,  0.  ],
+                [ 4.  ,  0.  ,  0.  ],
+                [ 5.  ,  0.  ,  0.  ]])
         """
         ix, iz = dir
         bb = self.bbox()
@@ -2533,26 +2591,45 @@ class Coords(ndarray):
     def map(self, func):
         """Map a :class:`Coords` by a 3-D function.
 
-        This is one of the versatile mapping functions.
+        This allows any mathematical transformation being applied to the
+        coordinates of the Coords.
 
-        Parameters:
+        Parameters
+        ----------
+        func: callable
+            A function taking three float arguments (x,y,z coordinates of a
+            point) and returning a tuple of three float values: the new
+            coordinate values to replace (x,y,z).
 
-        - `func`: is a numerical function which takes three arguments and produces
-          a list of three output values. The coordinates [x,y,z] will be
-          replaced by func(x,y,z).
+            The function must be applicable to NumPy arrays, so it should
+            only include numerical operations and functions understood by the
+            numpy module.
 
-        The function must be applicable to arrays, so it should
-        only include numerical operations and functions understood by the
-        numpy module.
-        This method is one of several mapping methods. See also map1 and mapd.
+            Often an inline lambda function is used, but a normally defined
+            function will work as well.
 
-        Example:
+        Returns
+        -------
+        Coords object
+            The input Coords mapped through the specified function
 
-          >>> print(Coords([[1.,1.,1.]]).map(lambda x,y,z: [2*x,3*y,4*z]))
-          [[ 2. 3. 4.]]
+        See Also
+        --------
+        map1: apply a 1-dimensional mapping to one coordinate direction
+        mapd: map one coordinate by a function of the distance to a point
+
+        Notes
+        -----
+        See also examples Cones, Connect, HorseTorse, Manantiales, Mobius,
+        ScallopDome
+
+        Examples
+        --------
+        >>> print(Coords([[1.,1.,1.]]).map(lambda x,y,z: [2*x,3*y,4*z]))
+        [[ 2. 3. 4.]]
 
         """
-        # flatten coordinate sets to ease use of complicated functions
+        # we flatten coordinate sets to ease use of complicated functions
         # we should probably do this for map1 and mapd too
         X = self.points()
         f = zeros_like(X)
@@ -2563,16 +2640,48 @@ class Coords(ndarray):
     def map1(self,dir,func,x=None):
         """Map one coordinate by a 1-D function of one coordinate.
 
-        Parameters:
+        Parameters
+        ----------
+        dir: int (0,1 or 2)
+            The coordinate axis to be modified.
+        func: callable
+            Function taking a single float argument (the coordinate `x`)
+            and returning a float value: the new coordinate to replace the
+            `dir` coordinate.
 
-        - `func`: is a numerical function which takes one argument and produces
-          one result. The coordinate dir will be replaced by func(coord[x]).
-          If no x is specified, x is taken equal to dir.
+            The function must be applicable to NumPy arrays, so it should
+            only include numerical operations and functions understood by the
+            numpy module.
 
-        The function must be applicable on arrays, so it should only
-        include numerical operations and functions understood by the
-        numpy module.
-        This method is one of several mapping methods. See also map and mapd.
+            Often an inline lambda function is used, but a normally defined
+            function will work as well.
+        x: int(0,1,2), optional
+            If provided, specifies the coordinate that is used as argument
+            in `func`. Default is to use the same as `dir`.
+
+        Returns
+        -------
+        Coords object
+            The input Coords where the `dir` coordinate has been mapped
+            through the specified function.
+
+        See Also
+        --------
+        map: apply a general 3-dimensional mapping function
+        mapd: map one coordinate by a function of the distance to a point
+
+        Notes
+        -----
+        See also example SplineSurface
+
+        Examples
+        --------
+        >>> Coords(arange(4).reshape(-1,1)).map1(1,lambda x:0.1*x,0)
+        Coords([[ 0. ,  0. ,  0. ],
+                [ 1. ,  0.1,  0. ],
+                [ 2. ,  0.2,  0. ],
+                [ 3. ,  0.3,  0. ]])
+
         """
         if x is None:
             x = dir
@@ -2581,30 +2690,59 @@ class Coords(ndarray):
         return f
 
 
-    def mapd(self,dir,func,point=[0., 0., 0.],dist=None):
+    def mapd(self,dir,func,point=(0., 0., 0.),dist=None):
         """Map one coordinate by a function of the distance to a point.
 
-        Parameters:
+        Parameters
+        ----------
+        dir: int (0, 1 or 2)
+           The coordinate that will be replaced with ``func(d)``, where `d`
+           is calculated as the distance to `point`.
+        func: callable
+            Function taking one float argument (distance to `point`) and
+            returning a float: the new value for the `dist` coordinate.
+            `dir` coordinate.
 
-        - `dir`: 0, 1 or 2: the coordinate that will be replaced with
-          ``func(d)``, where `d` is calculated as the distance to `point`.
-        - `func`: a numerical function which takes one float argument and
-          produce one float result. The function must be applicable on arrays,
-          so it should only include numerical operations and functions
-          understood by the :mod:`numpy` module.
-        - `point`: the point to where the distance `d` is computed.
-        - `dist`: a list of coordinate directions that are used to compute
-          the distances `d`. It can also be a single coordinate direction.
-          The default is to use 3-D distances.
+            The function must be applicable to NumPy arrays, so it should
+            only include numerical operations and functions understood by the
+            numpy module.
 
-        This method is one of several mapping methods. See also
-        :meth:`map3` and :meth:`map1`.
+            Often an inline lambda function is used, but a normally defined
+            function will work as well.
+        point: float array-like (3,)
+            The point to where the distance is computed.
+        dist: int or tuple of ints (0, 1, 2)
+             The coordinate directions that are used to compute the distance
+             to `point`. The default is to use 3-D distances.
 
-        Example::
+        Examples
+        --------
+        Map a regular 4x4 point grid in the xy-plane onto a sphere with
+        radius 1.5 and center at the corner of the grid.
 
-          E.mapd(2,lambda d:sqrt(10**2-d**2),E.center(),[0,1])
+        >>> from .simple import regularGrid
+        >>> X = Coords(regularGrid([0.,0.],[1.,1.],[3,3]))
+        >>> X.mapd(2,lambda d:sqrt(1.5**2-d**2),X[0,0],[0,1])
+        Coords([[[ 0.  ,  0.  ,  1.5 ],
+                 [ 0.33,  0.  ,  1.46],
+                 [ 0.67,  0.  ,  1.34],
+                 [ 1.  ,  0.  ,  1.12]],
+        <BLANKLINE>
+                [[ 0.  ,  0.33,  1.46],
+                 [ 0.33,  0.33,  1.42],
+                 [ 0.67,  0.33,  1.3 ],
+                 [ 1.  ,  0.33,  1.07]],
+        <BLANKLINE>
+                [[ 0.  ,  0.67,  1.34],
+                 [ 0.33,  0.67,  1.3 ],
+                 [ 0.67,  0.67,  1.17],
+                 [ 1.  ,  0.67,  0.9 ]],
+        <BLANKLINE>
+                [[ 0.  ,  1.  ,  1.12],
+                 [ 0.33,  1.  ,  1.07],
+                 [ 0.67,  1.  ,  0.9 ],
+                 [ 1.  ,  1.  ,  0.5 ]]])
 
-        maps ``E`` on a sphere with radius 10.
         """
         f = self.copy()
         if dist is None:
@@ -2627,19 +2765,44 @@ class Coords(ndarray):
         return f
 
 
-    def egg(self, k):
-        """Maps the coordinates to an egg-shape"""
-        return (1.-k*self)/(1.+k*self)
+    def copyAxes(self,i,j,other=None):
+        """Copy the coordinates along the axes j to the axes i.
 
+        Parameters
+        ----------
+        i: int (0,1 2) or tuple of ints (0,1,2)
+            One or more coordinate axes that should have replaced their
+            coordinates by those along the axes `j`.
+        j: int (0,1 2) or tuple of ints (0,1,2)
+            One or more axes whose coordinates should be copied along the
+            axes `i`. `j` should have the same type and length as `i`.
+        other: Coords object, optional
+            If provided, this is the source Coords for the coordinates. It
+            should have the same shape as self. The default is to take the
+            coords from self.
 
-    def replace(self,i,j,other=None):
-        """Replace the coordinates along the axes i by those along j.
+        Returns
+        -------
+        Coords object
+            A Coords where the coordinates along axes `i` have been replaced
+            by those along axes `j`.
 
-        i and j are lists of axis numbers or single axis numbers.
-        replace ([0,1,2],[1,2,0]) will roll the axes by 1.
-        replace ([0,1],[1,0]) will swap axes 0 and 1.
-        An optionally third argument may specify another :class:`Coords` object to take
-        the coordinates from. It should have the same dimensions.
+        Examples
+        --------
+        >>> X = Coords([[1],[2]]).trl(2,5)
+        >>> X
+        Coords([[ 1.,  0.,  5.],
+                [ 2.,  0.,  5.]])
+        >>> X.copyAxes(1,0)
+        Coords([[ 1.,  1.,  5.],
+                [ 2.,  2.,  5.]])
+        >>> X.copyAxes((0,1),(1,0))
+        Coords([[ 0.,  1.,  5.],
+                [ 0.,  2.,  5.]])
+        >>> X.copyAxes((0,1,2),(1,2,0))
+        Coords([[ 0.,  5.,  1.],
+                [ 0.,  5.,  2.]])
+
         """
         if other is None:
             other = self
@@ -2649,30 +2812,79 @@ class Coords(ndarray):
 
 
     def swapAxes(self, i, j):
-        """Swap coordinate axes i and j.
+        """Swap two coordinate axes.
 
-        Beware! This is different from numpy's swapaxes() method !
+        Parameters
+        ----------
+        i: int (0,1,2)
+            First coordinate axis
+        j: int (0,1,2)
+            Second coordinate axis
 
+        Returns
+        -------
+        Coords
+            A Coords with interchanged `i` and `j` coordinates.
+
+        Warning
+        -------
+        :meth:`Coords.swapAxes` merely changes the order of the elements
+        along the last axis of the ndarray.
+        This is quite different from NumPy's :meth:`ndarray.swapaxes`,
+        which is inherited  by the Coords class. The latter method
+        interchanges the array axes of the ndarray, and will not yield
+        a valid Coords object if the intrchange involves the last axis.
+
+        Notes
+        -----
+        This is equivalent with ``self.copyAxes((i,j),(j,i))``
+
+        Swapping two coordinate axes has the same effect as mirroring
+        against the bisector plane between the two axes.
+
+        Examples
+        --------
         >>> X = Coords(arange(6).reshape(-1,3))
-        >>> print(X)
-        [[ 0.  1.  2.]
-         [ 3.  4.  5.]]
-        >>> print(X.swapAxes(2,0))
-        [[ 2.  1.  0.]
-         [ 5.  4.  3.]]
+        >>> X
+        Coords([[ 0.,  1.,  2.],
+               [ 3.,  4.,  5.]])
+        >>> X.swapAxes(2,0)
+        Coords([[ 2.,  1.,  0.],
+               [ 5.,  4.,  3.]])
+        >>> X.swapaxes(1,0)
+        array([[ 0.,  3.],
+               [ 1.,  4.],
+               [ 2.,  5.]], dtype=float32)
         """
         order = [0,1,2]
         order[i],order[j] = j,i
         return self[...,order]
-        return self.replace([i, j], [j, i])
 
 
     def rollAxes(self,n=1):
-        """Roll the axes over the given amount.
+        """Roll the coordinate axes over the given amount.
 
-        Default is 1, thus axis 0 becomes the new 1 axis, 1 becomes 2 and
-        2 becomes 0.
+        Parameters
+        ----------
+        n: int
+            Number of positions to roll the axes. With the default (1), the
+            old axes (0,1,2) become the new axes (2,0,1).
 
+        Returns
+        -------
+        Coords
+            A Coords where the coordinate axes of the points have been rolled
+            over `n` positions.
+
+        Notes
+        -----
+        ``X.rollAxes(1)`` can also be obtained by
+        ``X.copyAxes((0,1,2),(2,0,1))``. It is also equivalent with
+        a rotation over -120 degrees around the trisectrice of the first
+        quadrant.
+
+        Examples
+        --------
         >>> X = Coords('0123')
         >>> X
         Coords([[ 0.,  0.,  0.],
@@ -2684,35 +2896,59 @@ class Coords(ndarray):
                 [ 0.,  1.,  0.],
                 [ 0.,  1.,  1.],
                 [ 0.,  0.,  1.]])
+        >>> X.rotate(120,axis=[1.,1.,1.])
+        Coords([[ 0.,  0.,  0.],
+                [-0.,  1., -0.],
+                [-0.,  1.,  1.],
+                [-0., -0.,  1.]])
 
         """
         return roll(self, int(n) % 3, axis=-1)
 
 
-    def projectOnPlane(self,n=2,P=[0., 0., 0.]):
-        """Project a :class:`Coords` on a plane (or planes).
+    def projectOnPlane(self,n=2,P=(0., 0., 0.)):
+        """Project a :class:`Coords` on a plane.
 
-        Parameters:
+        Creates a parallel projection of the Coords on a plane.
 
-        - `n`: the normal direction to the plane. It can be specified either
-          by a list of three floats, or by a single integer (0, 1 or 2) to
-          specify a plane perpendicular to one of the global axes.
-        - `P`: a point in the plane, by default the global origin.
+        Parameters
+        ----------
+        n: int (0,1,2) or float array-like (3,)
+            The normal direction to the plane on which to project the Coords.
+            If an int, it is a global axis.
+        P: float array-like (3,)
+            A point in the projection plane, by default the global origin.
 
-        .. note:: For a plane parallel to a coordinate plane, it is far more
-          efficient to specify the normal by an axis number than by a
-          three component vector.
+        Returns
+        -------
+        Coords
+            The points of the Coords projected on the specified plane.
 
-        .. note:: This method will also work if any or both of P and n have
-          the same shape as self, or can be reshaped to the same shape.
-          This allows to project each point on its individual plane.
+        Notes
+        -----
+        For projection on a plane parallel to a coordinate plane,
+        it is far more efficient to specify the normal by an axis
+        number rather than by a three component vector.
 
-        Returns a :class:`Coords` with same shape as the original, with all
-        the points projected on the specified plane(s).
+        This method will also work if any or both of P and n have
+        the same shape as self, or can be reshaped to the same shape.
+        This will project each point on its individual plane.
+
+        See also example BorderExtension
+
+        Examples
+        --------
+        >>> X = Coords(arange(6).reshape(2,3))
+        >>> X.projectOnPlane(0,P=[2.5,0.,0.])
+        Coords([[ 2.5,  1. ,  2. ],
+                [ 2.5,  4. ,  5. ]])
+        >>> X.projectOnPlane([1.,1.,0.])
+        Coords([[-0.5,  0.5,  2. ],
+                [-0.5,  0.5,  5. ]])
         """
         x = self.reshape(-1,3).copy()
         P = Coords(P).reshape(-1, 3)
-        if isinstance(n, int):
+        if isInt(n):
             x[:, n] = P[:, n]
         else:
             n = normalize(Coords(n).reshape(-1, 3))
@@ -2721,11 +2957,42 @@ class Coords(ndarray):
         return x.reshape(self.shape)
 
 
-    def projectOnSphere(self,radius=1.,center=[0., 0., 0.]):
-        """Project :class:`Coords` on a sphere.
+    def projectOnSphere(self,radius=1.,center=(0., 0., 0.)):
+        """Project a :class:`Coords` on a sphere.
 
-        The default sphere is a unit sphere at the origin.
-        The center of the sphere should not be part of the :class:`Coords`.
+        Creates a central projection of a Coords on a sphere.
+
+        Parameters
+        ----------
+        radius: float, optional
+            The radius of the sphere, default 1.
+        center: float array-like (3,), optional
+            The center of the sphere. This point should not be part
+            the the Coords. The default is the origin of the global axes.
+
+        Returns
+        -------
+        Coords
+            A Coords with the input points projected on the specified sphere.
+
+        Notes
+        -----
+        This is a central projection from the center of the sphere. If you
+        want a parallel projection on a spherical surface, you can use
+        :meth:`map`. See the Examples there.
+
+        Examples
+        --------
+        >>> X = Coords([[x,x,1.] for x in range(1,4)])
+        >>> X
+        Coords([[ 1.,  1.,  1.],
+               [ 2.,  2.,  1.],
+               [ 3.,  3.,  1.]])
+        >>> X.projectOnSphere()
+        Coords([[ 0.58,  0.58,  0.58],
+               [ 0.67,  0.67,  0.33],
+               [ 0.69,  0.69,  0.23]])
+
         """
         d = self.distanceFromPoint(center)
         s = radius / d
@@ -2739,8 +3006,44 @@ class Coords(ndarray):
     def projectOnCylinder(self,radius=1.,dir=0,center=[0., 0., 0.]):
         """Project the Coords on a cylinder with axis parallel to a global axis.
 
+        Given a cylinder with axis parallel to a global axis, the points
+        of the Coords are projected from the axis onto the surface of the
+        cylinder.
         The default cylinder has its axis along the x-axis and a unit radius.
-        No points of the :class:`Coords` should belong to the axis..
+        No points of the :class:`Coords` should belong to the axis.
+
+        Parameters
+        ----------
+        radius: float, optional
+            The radius of the sphere, default 1.
+        dir: int (0,1,2), optional
+            The global axis parallel to the cylinder's axis.
+        center: float array-like (3,), optional
+            A point on the axis of the cylinder. Default is the origin of
+            the global axes.
+
+        Returns
+        -------
+        Coords
+            A Coords with the input points projected on the specified cylinder.
+
+        Notes
+        -----
+        This is a projection from the axis of the cylinder. If you
+        want a parallel projection on a cylindrical surface, you can use
+        :meth:`map`.
+
+        Examples
+        --------
+        >>> X = Coords([[x,x,1.] for x in range(1,4)])
+        >>> X
+        Coords([[ 1.,  1.,  1.],
+               [ 2.,  2.,  1.],
+               [ 3.,  3.,  1.]])
+        >>> X.projectOnCylinder()
+        Coords([[ 1.  ,  0.71,  0.71],
+               [ 2.  ,  0.89,  0.45],
+               [ 3.  ,  0.95,  0.32]])
         """
         d = self.distanceFromLine(center, unitVector(dir))
         s = radius / d
@@ -2755,42 +3058,52 @@ class Coords(ndarray):
 
 
     def projectOnSurface(self,S,dir=0,missing='e',return_indices=False):
-        """Project the Coords on a triangulated surface.
+        """Project a :class:`Coords` on a triangulated surface.
 
         The points of the Coords are projected in the specified direction `dir`
         onto the surface S. If a point has multiple projecions in the direction,
-        the one most closest to the original is returned.
+        the one nearest to the original is returned.
 
-        Parameters:
+        Parameters
+        ----------
+        S: :class:`TriSurface`
+            A triangulated surface
+        dir: int (0,1,2) or float array-like (3,)
+            The direction of the projection, either a global axis direction
+            or specified as a vector with three components.
+        missing: 'o', 'r' or 'e'
+            Specifies how to treat cases where the projective line does not
+            intersect the surface:
 
-        - `S`: TriSurface: any triangulated surface
-        - `dir`: int or vector: specifies the direction of the projection
-        - `missing`: one of the characters 'o', 'r' or 'e'. Specifies how
-          to treat cases where the proijective line does not intersect the
-          surface.
+            - 'o': return the original point,
+            - 'r': remove the point from the result.
+              Use `return_indices` = True to find out which original
+              points correspond with the projections.
+            - 'e': raise an exception (default).
+        return_indices: bool, optional
+            If True, also returns the indices of the points that have a
+            projection on the surface.
 
-          - 'o': return the original point
-          - 'r': remove the point from the result. Use `return_indices` = True)
-            to find out which original points correspond with the projections.
-          - 'e': raise an exception (default).
-        - `return_indices`: if True, also returns the indices of the points
-          that have a projection on the surface.
+        Returns
+        -------
+        x: Coords
+            A Coords with the projections of the input points on the surface.
+            With `missing='o'`, this will have the same shape as the input,
+            but some points might not actually lie on the surface.
+            With `missing='r'`, the shape will be (npoints,3) and the number
+            of points may be less than the input.
+        ind: int array, optional
+            Only returned if `return_indices` is True: an index in the input
+            Coords of the points that have a projection on the surface.
+            With `missing='r'`, this gives the indices of the orginal
+            points corresponding with the projections.
+            With `missing='o'`, this can be used to check which points
+            are located on the surface.
+            The index is sequential, no matter what the shape of the input
+            Coords is.
 
-        On success, returns:
-
-        - a Coords with the projections of the input points on the surface.
-          With `missing='o'`, this will have the same shape as the input,
-          but some points might not actually lie on the surface.
-          With `missing='r'`, the shape will be (npoints,3) and the number
-          of points may be less than the input.
-        - if `return_indices` is True, also returns an index of the points that
-          have a projection on the surface. In the case of `missing='r'`,
-          this gives the indices of the orginal points corresponding with the
-          projections. In the case of `missing='o'`, this can be used to check
-          which points are located on the surface.
-          The index is sequential, no matter what the shape of the input
-          Coords is.
-
+        Examples
+        --------
         >>> from pyformex import simple
         >>> S = simple.sphere().scale(2)
         >>> x = pattern('0123')
@@ -2865,51 +3178,80 @@ class Coords(ndarray):
     def isopar(self, eltype, coords, oldcoords):
         """Perform an isoparametric transformation on a Coords.
 
-        This is a convenience method to transform a Coords object through
-        an isoparametric transformation. It is equivalent to::
+        This creates an isoparametric transformation :class:`Isopar` object
+        and uses it to transform the input Coords. It is equivalent to::
 
           Isopar(eltype,coords,oldcoords).transform(self)
 
-        See :mod:`plugins.isopar` for more details.
+        See :class:`Isopar` for parameters.
         """
         from pyformex.plugins.isopar import Isopar
         return Isopar(eltype, coords, oldcoords).transform(self)
 
 
-    def transformCS(self,currentCS,initialCS=None):
+    def transformCS(self,cs,cs0=None):
         """Perform a coordinate system transformation on the Coords.
 
         This method transforms the Coords object by the transformation that
-        turns the initial coordinate system into the current coordinate system.
+        turns one coordinate system into a another.
 
-        currentCS and initialCS can be either :class:`CoordSys` instances or
-        or (4,3) shaped Coords instances that can be used to initialize
-        a :class:`CoordSys` with the points argument.
+        Parameters
+        ----------
+        cs: :class:`CoordSys`
+            The final coordinate system.
+        cs0: :class:`CoordSys`, optional
+            The initial coordinate system. If not provided, the globale
+            coordinate system is used.
 
-        If initialCS is None, the global (x,y,z) axes are used.
-        For example, the default initialCS and a currentCS equal to::
+        Returns
+        -------
+        Coords
+            The input Coords transformed by the same affine transformation
+            that turns the axes of the coordinate system `cs0`
+            into those of the system `cs`.
+
+        Notes
+        -----
+        For example, with the default `cs0` and a `cs` CoordSys created with
+        the points ::
 
            0. 1. 0.
           -1. 0. 0.
            0. 0. 1.
            0. 0. 0.
 
-        result in a rotation of 90 degrees around the z-axis.
+        the transformCS results in a rotation of 90 degrees around the z-axis.
 
         """
-        # This is currently implemented using isopar, but could
-        # obviously also be done using affine
-        # or fromCS and toCS
-        return self.isopar('tet4', currentCS.points(), initialCS.points())
+        from pyformex.coordsys import CoordSys
+        if cs0 is not None:
+            f = self.toCS(cs0)
+        else:
+            f = self
+        return self.fromCS(cs)
 
 
     def addNoise(self,rsize=0.05,asize=0.0):
         """Add random noise to a Coords.
 
-        A random amount is added to eacho individual coordinate in the Coords.
-        The difference of any coordinate from its original value will
-        not be r than ``asize+rsize*self.sizes().max()``. The default
-        is to set it to 0.05 times the geometrical size of the structure.
+        A random amount is added to each individual coordinate of the Coords.
+        The maximum difference of the coordinates from their original value
+        is controled by two parameters `rsize` and `asize` and will not
+        exceed ``asize+rsize*self.sizes().max()``.
+
+        Prameters
+        ---------
+        rsize: float
+            Relative size of the noise compared with the maximum size
+            of the input Coords.
+        asize: float
+            Absolute size of the noise
+
+        Examples
+        --------
+        >>> X = Coords(arange(6).reshape(2,3))
+        >>> print((abs(X.addNoise(0.1) - X) < 0.1 * X.sizes()).all())
+        True
         """
         max = asize + rsize * self.sizes().max()
         return self + randomNoise(self.shape, -max, +max)
@@ -2931,6 +3273,10 @@ class Coords(ndarray):
         interpreted just like in the :meth:`translate` method.
         The first component along the axis 0 is identical to the
         original Coords.
+
+        Note
+        ----
+        :meth:`rep` is a convenient shorthand for :meth:`replicate`.
         """
         n = int(n)
         if isinstance(dir, int):
@@ -3445,12 +3791,6 @@ class Coords(ndarray):
 
 
 
-    # Convenient shorter notations
-    rot = rotate
-    trl = translate
-    rep = replicate
-
-
     def actor(self,**kargs):
         """_This allows a Coords object to be drawn directly"""
 
@@ -3461,6 +3801,17 @@ class Coords(ndarray):
         return Formex(self.reshape(-1, 3)).actor(**kargs)
 
 
+    # Convenient shorter notations
+    rot = rotate
+    trl = translate
+    rep = replicate
+
+
+    # deprecated but kept for compatibility
+
+    def bump1(self,dir,a,func=None,dist=0):
+        return self.bump(dir,a,func,dist=dist)
+
 
 ###########################################################################
 ##
@@ -3468,6 +3819,17 @@ class Coords(ndarray):
 ##
 #########################
 #
+
+def otherAxes(i):
+    """Return all global axes except the specified one"""
+    if i == 0:
+        return (1,2)
+    elif i == 1:
+        return (2,0)
+    elif i == 2:
+        return (0,1)
+    else:
+        raise ValueError("Invalid axis number")
 
 
 def bbox(objects):
@@ -3829,87 +4191,5 @@ def sweepCoords(self,path,origin=[0.,0.,0.],scalex=None,scaley=None,scalez=None,
 
     return sequence
 
-
-##############################################################################
-#
-#  Testing
-#
-
-if __name__ == '__main__':
-
-    def testX(X):
-        """Run some tests on:class:`Coords` X."""
-
-        def prt(s, v):
-            """Print a statement 's = v' and return v"""
-            if isinstance(v, ndarray):
-                sep = '\n'
-            else:
-                sep = ' '
-            print("%s =%s%s" % (s, sep, v))
-            return v
-
-        prt("###################################\nTests for Coords X", X)
-
-        # Info
-        prt("points", X.points())
-        prt("pshape", X.pshape())
-        prt("npoints", X.npoints())
-        prt("y", X.y())
-        prt("bbox", X.bbox())
-        prt("center", X.center())
-        prt("centroid", X.centroid())
-        prt("sizes", X.sizes())
-        prt("dsize", X.dsize())
-        prt("bsphere", X.bsphere())
-        prt("distanceFromPlane", X.distanceFromPlane([0., 0., 1.], [0., 0., 1.]))
-        prt("distanceFromLine", X.distanceFromLine([0., 0., 1.], [0., 0., 1.]))
-        prt("distanceFromPoint", X.distanceFromPoint([0., 0., 1.]))
-        prt("test", X.test(dir=1, min=0.5, max=1.5))
-        prt("test2", X.test(dir=[1., 1., 0.], min=[0., 0.5, 0.], max=[0., 1.5, 0.]))
-
-        # Transforms
-        prt("X_scl", X.scale(2, False))
-        prt("X", X)
-        prt("X_scl", X.scale(2, True))
-        prt("X", X)
-        prt("X_scl2", X.scale([0.5, 1., 0.]))
-        prt("X_trl", X.copy().translate(0, 6))
-        prt("X_trl2", X.translate([10., 100., 1000.]))
-        prt("X_rot", X.rotate(90.))
-        prt("X_rot2", X.rotate(90., 0))
-
-        Y=prt("Y = X_reflect", X.reflect(1, 2))
-        prt("X_bbox", X.bbox())
-        prt("Y_bbox", Y.bbox())
-        prt("(X+Y)bbox", bbox([X, Y]))
-        Z = X.copy().reflect(1, 1.5).translate(1, 2)
-        prt("X", X)
-        prt("Y", Y)
-        prt("Z", Z)
-        G = Coords.concatenate([X, Z, Y, Z], axis=0)
-        prt("X+Z+Y+Z", G)
-        prt("Points with y > 4.5", where(G.test(dir=1, min=4.5))[0])
-        return
-
-
-    def test_module():
-        """Run the tests.
-
-        This is intended for tests during development and can be
-        changed at will.
-        """
-        testX(Coords([[1, 0, 0], [0, 1, 0]]))
-        testX(Coords([[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]]]))
-        testX(Coords([1, 0, 0]))
-        try:
-            testX(Coords())
-        except:
-            print("Some test(s) failed for an empty Coords")
-            print("But that surely is no surprise")
-        return
-
-
-    test_module()
 
 ### End

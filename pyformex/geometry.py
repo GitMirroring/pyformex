@@ -129,7 +129,7 @@ class Geometry(object):
     :meth:`map`,
     :meth:`map1`,
     :meth:`mapd`,
-    :meth:`replace`,
+    :meth:`copyAxes`,
     :meth:`swapAxes`,
     :meth:`rollAxes`,
     :meth:`projectOnPlane`,
@@ -654,9 +654,6 @@ class Geometry(object):
     def superSpherical(self,*args,**kargs):
         pass
     @_coords_transform
-    def egg(self,*args,**kargs):
-        pass
-    @_coords_transform
     def toSpherical(self,*args,**kargs):
         pass
     @_coords_transform
@@ -676,7 +673,7 @@ class Geometry(object):
         pass
 
     @_coords_transform
-    def replace(self,*args,**kargs):
+    def copyAxes(self,*args,**kargs):
         pass
     @_coords_transform
     def swapAxes(self,*args,**kargs):
