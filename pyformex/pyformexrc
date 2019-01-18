@@ -1,5 +1,4 @@
 # This is the default pyFormex config file. DO NOT CHANGE IT!  -*- Python -*-
-# $Id$
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -171,8 +170,8 @@ defviews = [('front','view-xr-yu'),('back','view-xl-yu'),\
             ('top','view-xr-zd'),('bottom','view-xr-zu'),\
             ('iso','view-iso1'),\
             ]
-zoomfactor = 1.15      # zooming factor for zoom buttons
-rotfactor = 5.         # rotation angle for rotation buttons
+zoomfactor = 1.05      # zooming factor for zoom buttons
+rotfactor = 7.5        # rotation angle for rotation buttons
 panfactor = 0.05       # translation factor for pan buttons
 autozoomfactor = 1.732 # enlargement factor for the autozoom (sqrt(3))
 wheelzoomfactor = -0.25  # enlargement factor for the wheelzoom

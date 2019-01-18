@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -139,8 +139,11 @@ def addCameraButtons(toolbar):
         if len(but) < 4 or but[3]:
             b.setAutoRepeat(True)
             b.setAutoRepeatDelay(500)
-            b.released.connect(a.trigger)
+            # This causes a double action on the button click
+            # only use it if we can detach the button press from trigger
+            #b.released.connect(a.trigger)
         if len(but) >= 5:
+            # This is currently not used
             b.setCheckable(but[4])
             b.released.connect(a.toggle)
 
