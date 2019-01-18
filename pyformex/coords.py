@@ -1500,7 +1500,6 @@ class Coords(ndarray):
             the array should be broadcastable to the Coords shape: this
             allows to translate different parts of the Coords over
             different vectors, all in one operation.
-
         step: float, optional
             If provided, the translation vector(s) is(are) multiplied with
             this factor prior to being applied. It is commonly used with
@@ -1921,6 +1920,53 @@ class Coords(ndarray):
         Examples: see :meth:`toCS`
         """
         return self.rot(cs.rot).trl(cs.trl)
+
+
+    def transformCS(self,cs,cs0=None):
+        """Perform a coordinate system transformation on the Coords.
+
+        This method transforms the Coords object by the transformation that
+        turns one coordinate system into a another.
+
+        Parameters
+        ----------
+        cs: :class:`CoordSys`
+            The final coordinate system.
+        cs0: :class:`CoordSys`, optional
+            The initial coordinate system. If not provided, the globale
+            coordinate system is used.
+
+        Returns
+        -------
+        Coords
+            The input Coords transformed by the same affine transformation
+            that turns the axes of the coordinate system `cs0`
+            into those of the system `cs`.
+
+        Notes
+        -----
+        For example, with the default `cs0` and a `cs` CoordSys created with
+        the points ::
+
+           0. 1. 0.
+          -1. 0. 0.
+           0. 0. 1.
+           0. 0. 0.
+
+        the transformCS results in a rotation of 90 degrees around the z-axis.
+
+        See Also
+        --------
+        toCS: transform coordinates to another CS
+        fromCS: transfrom coordinates from another CS
+
+        """
+        from pyformex.coordsys import CoordSys
+        if cs0 is not None:
+            f = self.toCS(cs0)
+        else:
+            f = self
+        return self.fromCS(cs)
 
 
     def position(self, x, y):
@@ -3189,48 +3235,6 @@ class Coords(ndarray):
         return Isopar(eltype, coords, oldcoords).transform(self)
 
 
-    def transformCS(self,cs,cs0=None):
-        """Perform a coordinate system transformation on the Coords.
-
-        This method transforms the Coords object by the transformation that
-        turns one coordinate system into a another.
-
-        Parameters
-        ----------
-        cs: :class:`CoordSys`
-            The final coordinate system.
-        cs0: :class:`CoordSys`, optional
-            The initial coordinate system. If not provided, the globale
-            coordinate system is used.
-
-        Returns
-        -------
-        Coords
-            The input Coords transformed by the same affine transformation
-            that turns the axes of the coordinate system `cs0`
-            into those of the system `cs`.
-
-        Notes
-        -----
-        For example, with the default `cs0` and a `cs` CoordSys created with
-        the points ::
-
-           0. 1. 0.
-          -1. 0. 0.
-           0. 0. 1.
-           0. 0. 0.
-
-        the transformCS results in a rotation of 90 degrees around the z-axis.
-
-        """
-        from pyformex.coordsys import CoordSys
-        if cs0 is not None:
-            f = self.toCS(cs0)
-        else:
-            f = self
-        return self.fromCS(cs)
-
-
     def addNoise(self,rsize=0.05,asize=0.0):
         """Add random noise to a Coords.
 
@@ -3239,8 +3243,8 @@ class Coords(ndarray):
         is controled by two parameters `rsize` and `asize` and will not
         exceed ``asize+rsize*self.sizes().max()``.
 
-        Prameters
-        ---------
+        Parameters
+        ----------
         rsize: float
             Relative size of the noise compared with the maximum size
             of the input Coords.
@@ -3264,71 +3268,117 @@ class Coords(ndarray):
 
 
     def replicate(self,n,dir=0,step=None):
-        """Replicate a Coords n times with fixed step in any direction.
+        """Replicate a Coords n times with a fixed translation step.
 
-        Returns a Coords object with shape `(n,) + self.shape`, thus having
-        an extra first axis.
-        Each component along the axis 0 is equal to the previous component
-        translated over `(dir,step)`, where `dir` and `step` are
-        interpreted just like in the :meth:`translate` method.
+        Parameters
+        ----------
+        n: int
+            Number of times to replicate the Coords.
+        dir: int (0,1,2) or float array-like (3,)
+            The translation vector. If an int, a unit length translation
+            vector along a global axis is used.
+        step: float, optional
+            If provided, the translation vector is multiplied with
+            this factor prior to being applied. It is commonly used with
+            unit `dir` vectors to set the translation distance.
+
+        Returns
+        -------
+        Coords
+            A Coords with an extra first axis with length `n`. The new
+        shape thus becomes ``(n,) + self.shape``.
         The first component along the axis 0 is identical to the
-        original Coords.
+        original Coords. Each following component is equal to the
+        previous translated over `(dir,step)`, where `dir` and `step` are
+        interpreted just like in the :meth:`translate(dir,step)` method.
 
-        Note
-        ----
+        Notes
+        -----
         :meth:`rep` is a convenient shorthand for :meth:`replicate`.
+
+        Examples
+        --------
+        >>> Coords([0.,0.,0.]).replicate(4,1,1.2)
+        Coords([[ 0. ,  0. ,  0. ],
+                [ 0. ,  1.2,  0. ],
+                [ 0. ,  2.4,  0. ],
+                [ 0. ,  3.6,  0. ]])
+        >>> Coords([0.]).replicate(3,0).replicate(2,1)
+        Coords([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.],
+                 [ 2.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  1.,  0.],
+                 [ 1.,  1.,  0.],
+                 [ 2.,  1.,  0.]]])
+
         """
         n = int(n)
-        if isinstance(dir, int):
+        if isInt(dir):
             dir = unitVector(dir)
         dir = Coords(dir, copy=True)
         if step is not None:
             dir *= step
-        f = resize(self, (n,)+self.shape)
+        f = np.resize(self, (n,)+self.shape)
         for i in range(1, n):
             f[i] += i*dir
         return Coords(f)
 
 
     def split(self):
-        """Split the coordinate array in blocks along first axis.
+        """Split the Coords in blocks along first axis.
 
-        The result is a sequence of arrays with shape self.shape[1:].
-        Raises an error if self.ndim < 2.
+        Returns
+        -------
+        list of Coords objects
+            A list of Coords objects being the subarrays takeb along the
+            axis 0. The number of objects in the list is ``self.shape[0]``
+            and each Coords has the shape ``self.shape[1:]``.
+
+        Raises
+        ------
+        ValueError
+            If ``self.ndim < 2``.
+
+        Examples
+        --------
+        >>> Coords(arange(6).reshape(2,3)).split()
+        [Coords([ 0.,  1.,  2.]), Coords([ 3.,  4.,  5.])]
         """
         if self.ndim < 2:
             raise ValueError("Can only split arrays with dim >= 2")
         return [ self[i] for i in range(self.shape[0]) ]
 
 
-    def sort(self,order=[0, 1, 2]):
+    def sort(self,order=(0, 1, 2)):
         """Sort points in the specified order of their coordinates.
 
-        The points are sorted based on their coordinate values. There is a
-        maximum number of points (above 2 million) that can be sorted. If you
-        need to sort more, first split up your data according to the first
-        axis.
+        Parameters
+        ----------
+        order: int (0,1,2) or tuple of ints (0,1,2)
+            The order in which the coordinates have to be taken into
+            account during the sorting operation.
 
-        Parameters:
+        Returns
+        -------
+        int array
+            An index into the sequential point list ``self.points()``
+            thus that the points are sorted in order of the specified
+            coordinates.
 
-        - `order`: permutation of [0,1,2], specifying the order in which
-          the subsequent axes are used to sort the points.
-
-        Returns:
-
-          An int array which is a permutation of range(self.npoints()).
-          If taken in the specified order, it is guaranteed that no point can
-          have a coordinate that is larger than the corresponding coordinate
-          of the next point.
+        Examples
+        --------
+        >>> X = Coords([[5,3,0],[2,4,3],[2,3,3],[5,6,2]])
+        >>> X.sort()
+        array([2, 1, 0, 3])
+        >>> X.sort((2,1,0))
+        array([0, 3, 2, 1])
+        >>> X.sort(1)
+        array([0, 2, 1, 3])
         """
-        n = self.shape[0]
-        nmax = iinfo('int64').max # max integer, a bit above 2 million
-        if n > nmax:
-            raise ValueError("I can only sort %s points" % nmax)
-        s0, s1, s2 = [ argsort(self[..., i]) for i in range(3) ]
-        i0, i1, i2 = [ inverseUniqueIndex(i) for i in [s0, s1, s2] ]
-        val = i2 + n * (i1 + n * i0)
-        return argsort(val)
+        if isInt(order):
+            order = (order,)
+        return sortByColumns(self.points()[:,order])
 
 
     def boxes(self,ppb=1,shift=0.5,minsize=1.e-5):

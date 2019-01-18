@@ -55,28 +55,47 @@ class CoordSys(object):
     Clearly, the translation vector is the origin of the CoordSys, and the
     rows of the rotation matrix are the unit vectors along the three axes.
 
-    The CoordSys can be initialized in different ways:
+    The CoordSys can be initialized in different ways and has only optional
+    parameters to achieve this. If none are specified at all, the global
+    coordinate axis results.
 
-    - `oab`: (3,3) float array. The CoordSys is specified by three points:
-      the origin O, a point A along the first axis, and a point B in the plane
-      of the first two axes. The three points should not be collinear.
-    - `points`: (4,3) float array. The CoordSys is specified by four points:
-      the origin (last point) and one point on each of the axes (first three
-      points). The use of this parameter is deprecated. It can be replaced
-      with `oab=points[3,0,1]`.
-    - `rot`,`trl`: directly specify the (3,3) rotation matrix and the (3,)
-      translation vector. The caller is responsible to make sure that `rot`
-      is a proper orthonormal rotation matrix.
+    Parameters
+    ----------
+    oab: float array-like (3,3), optional
+        Three non-collinear points O, A and B, that define the CoordSys
+        in the following way: O is the origin of the coordinate system,
+        A is a point along the positive first axis and B is a point B in
+        the plane of the first two axes.
+    points: float array-like (4,3), optional
+        The CoordSys is specified by four points: the first three are
+        points on the three coordinate axes, at distance +1 from the
+        origin; the fourth point is the origin. The use of this parameter
+        is deprecated. It can be replaced with `oab=points[3,0,1]`.
+    rot: float array-like (3,3), optional
+        Rotation matrix that transforms the global global axes to be
+        parallel to the constructed CoordSys. The user is responsible to
+        make sure that `rot` is a proper orthonormal rotation matrix.
+    trl: float array-like (3,)
+        Translation vector that moves the global origin to the origin of the
+        CoordSys, in other words, this is the origin of the new CoordSys
+        in global coordinates.
 
-    Example:
+    Notes
+    -----
+    If `oab` is provided, it takes precedence and the other parameters
+    are ignored. If not, and `points` is provided, this takes precedence
+    and the remaining are ignored. If neither `oab` nor `points` are
+    provided, `rot` and `trl` are used and have default values equal
+    to the roation matrix and translation vector of the global coordinatee
+    axes.
 
+    Examples
+    --------
     Three points O,A,B in the xy-plane, first two parallel to x-axis,
-    third at higher y-value.
+    third at higher y-value. The resulting CoordSys is global axes
+    translated to point O.
 
     >>> OAB = Coords([[ 2.,1.,0.],[ 5.,1.,0.],[ 0.,3.,0.]])
-
-    Resulting CoordSys is global axes translated to point O.
-
     >>> print(CoordSys(oab=OAB))
     CoordSys: trl=[ 2. 1. 0.]; rot=[[ 1. 0. 0.]
                                     [ 0. 1. 0.]
@@ -187,7 +206,6 @@ class CoordSys(object):
         """Return the unit vector along the axis i (0..2)."""
         return self.rot[i]
 
-
     # Simple transformation methods
     # These methods modify the object inplace
     # They still return self, so that they can be concatenated
@@ -228,15 +246,24 @@ class CoordSys(object):
     def reverse(self,*axes):
         """Reverse some axes of the CoordSys.
 
-        Parameters:
+        Parameters
+        ----------
+        axes: int (0,1,2) or tuple of ints
+            The axes to be reversed.
 
-        - `axes`: one or more ints in the range 0..2. The specified
-          axes will be reversed.
+        Note
+        ----
+        The reversing a single axis (or all three axes) will change a
+        right-hand-sided CoordSys into a left-hand-sided one. Therefore,
+        this method is normally used only with two axes.
 
-        Note the reversing a single axis will change a right-hand-sided
-        CoordSys into a left-hand-sided one. Therefore, this method is
-        normally used only with two axis numbers, unless you want to change
-        the handedness.
+        Examples
+        --------
+        >>> print(CoordSys().reverse(0,1))
+        CoordSys: trl=[ 0.  0.  0.]; rot=[[-1. -0. -0.]
+                                          [-0. -1. -0.]
+                                          [ 0.  0.  1.]]
+
         """
         for axis in axes:
             self.rot[axis] *= -1.0

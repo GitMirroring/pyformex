@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>16. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>16. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -69,7 +69,7 @@
         <li class="right" >
           <a href="filewrite.html" title="15. filewrite — Write geometry to file in a whole number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -123,30 +123,49 @@ vector, which transform the global coordinate axes into the axes of the
 CoordSys.
 Clearly, the translation vector is the origin of the CoordSys, and the
 rows of the rotation matrix are the unit vectors along the three axes.</p>
-<p>The CoordSys can be initialized in different ways:</p>
-<ul class="simple">
-<li><cite>oab</cite>: (3,3) float array. The CoordSys is specified by three points:
-the origin O, a point A along the first axis, and a point B in the plane
-of the first two axes. The three points should not be collinear.</li>
-<li><cite>points</cite>: (4,3) float array. The CoordSys is specified by four points:
-the origin (last point) and one point on each of the axes (first three
-points). The use of this parameter is deprecated. It can be replaced
-with <cite>oab=points[3,0,1]</cite>.</li>
-<li><cite>rot</cite>,`trl`: directly specify the (3,3) rotation matrix and the (3,)
-translation vector. The caller is responsible to make sure that <cite>rot</cite>
-is a proper orthonormal rotation matrix.</li>
+<p>The CoordSys can be initialized in different ways and has only optional
+parameters to achieve this. If none are specified at all, the global
+coordinate axis results.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>oab</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em><em>, </em><em>optional</em>) – Three non-collinear points O, A and B, that define the CoordSys
+in the following way: O is the origin of the coordinate system,
+A is a point along the positive first axis and B is a point B in
+the plane of the first two axes.</li>
+<li><strong>points</strong> (<em>float array-like</em><em> (</em><em>4</em><em>,</em><em>3</em><em>)</em><em>, </em><em>optional</em>) – The CoordSys is specified by four points: the first three are
+points on the three coordinate axes, at distance +1 from the
+origin; the fourth point is the origin. The use of this parameter
+is deprecated. It can be replaced with <cite>oab=points[3,0,1]</cite>.</li>
+<li><strong>rot</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em><em>, </em><em>optional</em>) – Rotation matrix that transforms the global global axes to be
+parallel to the constructed CoordSys. The user is responsible to
+make sure that <cite>rot</cite> is a proper orthonormal rotation matrix.</li>
+<li><strong>trl</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Translation vector that moves the global origin to the origin of the
+CoordSys, in other words, this is the origin of the new CoordSys
+in global coordinates.</li>
 </ul>
-<p>Example:</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If <cite>oab</cite> is provided, it takes precedence and the other parameters
+are ignored. If not, and <cite>points</cite> is provided, this takes precedence
+and the remaining are ignored. If neither <cite>oab</cite> nor <cite>points</cite> are
+provided, <cite>rot</cite> and <cite>trl</cite> are used and have default values equal
+to the roation matrix and translation vector of the global coordinatee
+axes.</p>
+<p class="rubric">Examples</p>
 <p>Three points O,A,B in the xy-plane, first two parallel to x-axis,
-third at higher y-value.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OAB</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">5.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
-</pre></div>
-</div>
-<p>Resulting CoordSys is global axes translated to point O.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">CoordSys</span><span class="p">(</span><span class="n">oab</span><span class="o">=</span><span class="n">OAB</span><span class="p">))</span>
-<span class="go">CoordSys: trl=[ 2.  1.  0.]; rot=[[ 1.  0.  0.]</span>
-<span class="go">                                  [ 0.  1.  0.]</span>
-<span class="go">                                  [ 0.  0.  1.]]</span>
+third at higher y-value. The resulting CoordSys is global axes
+translated to point O.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OAB</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span> <span class="mf">2.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span> <span class="mf">5.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span> <span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">CoordSys</span><span class="p">(</span><span class="n">oab</span><span class="o">=</span><span class="n">OAB</span><span class="p">))</span>
+<span class="go">CoordSys: trl=[ 2. 1. 0.]; rot=[[ 1. 0. 0.]</span>
+<span class="go">                                [ 0. 1. 0.]</span>
+<span class="go">                                [ 0. 0. 1.]]</span>
 </pre></div>
 </div>
 <p>Now translate the points so that O is on the z-axis, and rotate the
@@ -158,17 +177,17 @@ points 30 degrees around z-axis.</p>
 <span class="go"> [-2.73  0.73  5.  ]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">CoordSys</span><span class="p">(</span><span class="n">oab</span><span class="o">=</span><span class="n">OAB</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
-<span class="go">CoordSys: trl=[ 0.  0.  5.]; rot=[[ 0.87  0.5   0.  ]</span>
-<span class="go">                                  [-0.5   0.87  0.  ]</span>
-<span class="go">                                  [ 0.   -0.    1.  ]]</span>
+<span class="go">CoordSys: trl=[ 0. 0. 5.]; rot=[[ 0.87  0.5   0.  ]</span>
+<span class="go">                                [-0.5   0.87  0.  ]</span>
+<span class="go">                                [ 0.   -0.    1.  ]]</span>
 </pre></div>
 </div>
 <p>Reverse x,y-axes. The resulting CoordSys is still righthanded. This is
 equivalent to a rotation over 180 degrees around z-axis.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">reverse</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
-<span class="go">CoordSys: trl=[ 0.  0.  5.]; rot=[[-0.87 -0.5  -0.  ]</span>
-<span class="go">                                  [ 0.5  -0.87 -0.  ]</span>
-<span class="go">                                  [ 0.   -0.    1.  ]]</span>
+<span class="go">CoordSys: trl=[ 0. 0. 5.]; rot=[[-0.87 -0.5  -0.  ]</span>
+<span class="go">                                [ 0.5  -0.87 -0.  ]</span>
+<span class="go">                                [ 0.   -0.    1.  ]]</span>
 </pre></div>
 </div>
 <p>Now rotate C over 150 degrees around z-axis to become parallel with
@@ -208,15 +227,27 @@ in place (unlike Geometry classes).</p>
 <dt id="coordsys.CoordSys.reverse">
 <code class="descname">reverse</code><span class="sig-paren">(</span><em>*axes</em><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reverse some axes of the CoordSys.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>axes</cite>: one or more ints in the range 0..2. The specified
-axes will be reversed.</li>
-</ul>
-<p>Note the reversing a single axis will change a right-hand-sided
-CoordSys into a left-hand-sided one. Therefore, this method is
-normally used only with two axis numbers, unless you want to change
-the handedness.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>axes</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>tuple of ints</em>) – The axes to be reversed.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">The reversing a single axis (or all three axes) will change a
+right-hand-sided CoordSys into a left-hand-sided one. Therefore,
+this method is normally used only with two axes.</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">CoordSys</span><span class="p">()</span><span class="o">.</span><span class="n">reverse</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">CoordSys: trl=[ 0.  0.  0.]; rot=[[-1. -0. -0.]</span>
+<span class="go">                                  [-0. -1. -0.]</span>
+<span class="go">                                  [ 0.  0.  1.]]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -248,15 +279,15 @@ the handedness.</p>
         <li class="right" >
           <a href="filewrite.html" title="15. filewrite — Write geometry to file in a whole number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
