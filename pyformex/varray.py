@@ -390,7 +390,6 @@ class Varray(object):
 
     # BV: Shall we add this to __getitem__ ?
     #     Or remove multiple values from __getitem__ ?
-
     def select(self, sel):
         """Select some rows from the Varray.
 
@@ -399,14 +398,25 @@ class Varray(object):
         sel: iterable of ints or bools
             Specifies the row(s) to be selected.
             If type is int, the values are the row numbers.
-            If type is bool, the postions where the value is True are
-            the row numbers.
+            If type is bool, the length of the iterable should be
+            exactly ``self.nrows``; the positions where the value is True are
+            the rows to be returned.
 
         Returns
         -------
         Varray object
             A Varray with only the selected rows.
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> Va.select((1,3))
+        Varray([[1, 2], [0, 2]])
+        >>> Va.select((False,True,False,True))
+        Varray([[1, 2], [0, 2]])
+
         """
+        sel = np.asarray(sel)   # this is important, because Python bool isInt
         if len(sel) > 0 and not at.isInt(sel[0]):
             sel = np.where(sel)[0]
         return Varray([self[j] for j in sel])
@@ -432,14 +442,30 @@ class Varray(object):
 
 
     def index(self, sel):
-        """Convert a selector to an index
+        """Convert a selector to an index.
 
         Parameters
         ----------
-        sel is either a list of element numbers or a bool array with
-        length self.size
+        sel: iterable of ints or bools
+            Specifies the elements of the Varray to be selected.
+            If type is int, the values are the index numbers in the
+            flat array. If type is bool, the length of the iterable
+            should be exactly ``self.size``; the positions where the
+            value is True will be returned.
 
-        Returns an index array with the selected numbers.
+        Returns
+        -------
+        int array
+            The selected element numbers.
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> Va.index((1,3,5,7))
+        array([1, 3, 5, 7])
+        >>> Va.index((False,True,False,True,False,True,False,True))
+        array([1, 3, 5, 7])
+
         """
         try:
             sel = at.checkArray(sel, shape=(self.size,), kind='b')

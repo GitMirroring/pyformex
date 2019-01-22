@@ -1,12 +1,12 @@
 
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,21 +31,34 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>26. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions. &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
+    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '1.0.5-a2',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  false
+      };
+    </script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="27. plugins.section2d — Some functions operating on 2D structures." href="plugins.section2d.html" />
-    <link rel="prev" title="25. plugins.properties — General framework for attributing properties to geometrical elements." href="plugins.properties.html" />
+    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
+    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
+    <link rel="next" title="60. plugins.section2d — Some functions operating on 2D structures." href="plugins.section2d.html" />
+    <link rel="prev" title="58. plugins.properties — General framework for attributing properties to geometrical elements." href="plugins.properties.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head><body>
+  </head>
+  <body role="document">
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -64,44 +77,47 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.section2d.html" title="27. plugins.section2d — Some functions operating on 2D structures."
+          <a href="plugins.section2d.html" title="60. plugins.section2d — Some functions operating on 2D structures."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.properties.html" title="25. plugins.properties — General framework for attributing properties to geometrical elements."
+          <a href="plugins.properties.html" title="58. plugins.properties — General framework for attributing properties to geometrical elements."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">26. <code class="docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code> — Operations on triangulated surfaces using GTS functions.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-pyformex-gts">26.1. Classes defined in module plugins.pyformex_gts</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-pyformex-gts">26.2. Functions defined in module plugins.pyformex_gts</a></li>
+<li><a class="reference internal" href="#">59. <code class="docutils literal"><span class="pre">plugins.pyformex_gts</span></code> &#8212; Operations on triangulated surfaces using GTS functions.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-pyformex-gts">59.1. Functions defined in module plugins.pyformex_gts</a></li>
 </ul>
 </li>
 </ul>
 
+
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.properties.html"
-                        title="previous chapter">25. <code class="docutils literal notranslate"><span class="pre">plugins.properties</span></code> — General framework for attributing properties to geometrical elements.</a></p>
+                        title="previous chapter">58. <code class="docutils literal"><span class="pre">plugins.properties</span></code> &#8212; General framework for attributing properties to geometrical elements.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.section2d.html"
-                        title="next chapter">27. <code class="docutils literal notranslate"><span class="pre">plugins.section2d</span></code> — Some functions operating on 2D structures.</a></p>
+                        title="next chapter">60. <code class="docutils literal"><span class="pre">plugins.section2d</span></code> &#8212; Some functions operating on 2D structures.</a></p>
+  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
-    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
-    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
+<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+
         </div>
       </div>
 
@@ -111,13 +127,10 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.pyformex_gts">
-<span id="plugins-pyformex-gts-operations-on-triangulated-surfaces-using-gts-functions"></span><span id="sec-ref-plugins-pyformex-gts"></span><h1>26. <a class="reference internal" href="#module-plugins.pyformex_gts" title="plugins.pyformex_gts: Operations on triangulated surfaces using GTS functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code></a> — Operations on triangulated surfaces using GTS functions.<a class="headerlink" href="#module-plugins.pyformex_gts" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-pyformex-gts-operations-on-triangulated-surfaces-using-gts-functions"></span><span id="sec-ref-plugins-pyformex-gts"></span><h1>59. <a class="reference internal" href="#module-plugins.pyformex_gts" title="plugins.pyformex_gts: Operations on triangulated surfaces using GTS functions."><code class="xref py py-mod docutils literal"><span class="pre">plugins.pyformex_gts</span></code></a> &#8212; Operations on triangulated surfaces using GTS functions.<a class="headerlink" href="#module-plugins.pyformex_gts" title="Permalink to this headline">¶</a></h1>
 <p>This module provides access to GTS from insisde pyFormex.</p>
-<div class="section" id="classes-defined-in-module-plugins-pyformex-gts">
-<h2>26.1. Classes defined in module plugins.pyformex_gts<a class="headerlink" href="#classes-defined-in-module-plugins-pyformex-gts" title="Permalink to this headline">¶</a></h2>
-</div>
 <div class="section" id="functions-defined-in-module-plugins-pyformex-gts">
-<h2>26.2. Functions defined in module plugins.pyformex_gts<a class="headerlink" href="#functions-defined-in-module-plugins-pyformex-gts" title="Permalink to this headline">¶</a></h2>
+<h2>59.1. Functions defined in module plugins.pyformex_gts<a class="headerlink" href="#functions-defined-in-module-plugins-pyformex-gts" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.pyformex_gts.boolean">
 <code class="descclassname">plugins.pyformex_gts.</code><code class="descname">boolean</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>op</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.pyformex_gts.boolean" title="Permalink to this definition">¶</a></dt>
@@ -125,13 +138,13 @@
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
 non-intersecting manifolds.
-Use the <code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code> method to find out.</p>
+Use the <code class="xref py py-meth docutils literal"><span class="pre">check()</span></code> method to find out.</p>
 <p>The boolean operations are set operations on the enclosed volumes:
-union(‘+’), difference(‘-‘) or intersection(‘*’).</p>
+union(&#8216;+&#8217;), difference(&#8216;-&#8216;) or intersection(&#8216;*&#8217;).</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>surf</cite>: a closed manifold surface</li>
-<li><cite>op</cite>: boolean operation: one of ‘+’, ‘-‘ or ‘*’.</li>
+<li><cite>op</cite>: boolean operation: one of &#8216;+&#8217;, &#8216;-&#8216; or &#8216;*&#8217;.</li>
 <li><cite>filt</cite>: a filter command to be executed on the gtsset output</li>
 <li><cite>ext</cite>: extension of the result file</li>
 <li><cite>check</cite>: boolean: check that the surfaces are not self-intersecting;
@@ -149,7 +162,7 @@ if one of them is, the set of self-intersecting faces is written
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
 non-intersecting manifolds.
-Use the <code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code> method to find out.</p>
+Use the <code class="xref py py-meth docutils literal"><span class="pre">check()</span></code> method to find out.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>surf</cite>: a closed manifold surface</li>
@@ -194,22 +207,22 @@ of points as obtained from pts.points().</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.section2d.html" title="27. plugins.section2d — Some functions operating on 2D structures."
+          <a href="plugins.section2d.html" title="60. plugins.section2d — Some functions operating on 2D structures."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.properties.html" title="25. plugins.properties — General framework for attributing properties to geometrical elements."
+          <a href="plugins.properties.html" title="58. plugins.properties — General framework for attributing properties to geometrical elements."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 22, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

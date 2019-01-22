@@ -1,12 +1,12 @@
 
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,21 +31,34 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>Modeling Geometry with pyFormex &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>Modeling Geometry with pyFormex &#8212; pyFormex 1.0.5-a2 documentation</title>
 
+    
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    './',
+        VERSION:     '1.0.5-a2',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  false
+      };
+    </script>
     <script type="text/javascript" src="_static/jquery.js"></script>
     <script type="text/javascript" src="_static/underscore.js"></script>
     <script type="text/javascript" src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="index.html" />
+    <link rel="up" title="pyFormex user guide" href="user-guide.html" />
     <link rel="next" title="The Canvas" href="drawing.html" />
     <link rel="prev" title="pyFormex scripting" href="scripting.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head><body>
+  </head>
+  <body role="document">
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -69,12 +82,14 @@
         <li class="right" >
           <a href="scripting.html" title="pyFormex scripting"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="user-guide.html" accesskey="U">pyFormex user guide</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+   
   <h3><a href="index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">Modeling Geometry with pyFormex</a><ul>
@@ -86,24 +101,26 @@
 </li>
 </ul>
 
+
   <h4>Previous topic</h4>
   <p class="topless"><a href="scripting.html"
                         title="previous chapter">pyFormex scripting</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="drawing.html"
                         title="next chapter">The Canvas</a></p>
+  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
-    <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
-    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
+<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+
         </div>
       </div>
 
@@ -129,7 +146,7 @@ and export them in various formats.</p>
 <blockquote>
 <div><em>Everything is geometry</em></div></blockquote>
 <p>In everyday life, geometry is ubiquitous. Just look around you: all the things you see, whether objects or living organisms or natural phenomena like clouds, they all have a shape or geometry. This holds for all concrete things, even if they are ungraspable, like a rainbow, or have no defined or fixed shape, like water. The latter evidently takes the shape of its container. Only abstract concepts do not have a geometry. Any material thing has though <a class="footnote-reference" href="#quantum" id="id1">[1]</a>, hence our claim: everything is geometry.</p>
-<p>Since geometry is such an important aspect of everybody’s life, one would expect that it would take an important place in education (base as well as higher). Yet we see that in the educational system of many developed countries, attention for geometry has vaned during the last decades.
+<p>Since geometry is such an important aspect of everybody&#8217;s life, one would expect that it would take an important place in education (base as well as higher). Yet we see that in the educational system of many developed countries, attention for geometry has vaned during the last decades.
 Important for craftsmen, technician, engineer, designer, artist</p>
 <p>We will give some general ideas about geometry, but do not pretend to be a full
 geometry course. Only concepts needed for or related to modleing with pyFormex.</p>
@@ -180,17 +197,17 @@ geometry course. Only concepts needed for or related to modleing with pyFormex.<
         <li class="right" >
           <a href="scripting.html" title="pyFormex scripting"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="user-guide.html" >pyFormex user guide</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 22, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

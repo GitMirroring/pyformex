@@ -1,12 +1,12 @@
 
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,21 +31,33 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>Installing pyFormex &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>Installing pyFormex &#8212; pyFormex 1.0.5-a2 documentation</title>
 
+    
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    './',
+        VERSION:     '1.0.5-a2',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  false
+      };
+    </script>
     <script type="text/javascript" src="_static/jquery.js"></script>
     <script type="text/javascript" src="_static/underscore.js"></script>
     <script type="text/javascript" src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="index.html" />
     <link rel="next" title="pyFormex tutorial" href="tutorial.html" />
     <link rel="prev" title="Introduction to pyFormex" href="intro.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head><body>
+  </head>
+  <body role="document">
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -69,11 +81,13 @@
         <li class="right" >
           <a href="intro.html" title="Introduction to pyFormex"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+   
   <h3><a href="index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">Installing pyFormex</a><ul>
@@ -87,24 +101,26 @@
 </li>
 </ul>
 
+
   <h4>Previous topic</h4>
   <p class="topless"><a href="intro.html"
                         title="previous chapter">Introduction to pyFormex</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="tutorial.html"
                         title="next chapter">pyFormex tutorial</a></p>
+  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
-    <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
-    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
+<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+
         </div>
       </div>
 
@@ -142,7 +158,7 @@ distributions come with Python 2.7 installed by default (or as an
 option), so this should be no problem.</p>
 <dl class="docutils">
 <dt><strong>FreeType</strong> (<a class="reference external" href="https://www.freetype.org/">https://www.freetype.org/</a>) Used for rendering text. All</dt>
-<dd>Linux distributions come with FreeType installed, so again here’s
+<dd>Linux distributions come with FreeType installed, so again here&#8217;s
 no problem.</dd>
 <dt><strong>NumPy</strong> (<a class="reference external" href="http://www.numpy.org">http://www.numpy.org</a>)</dt>
 <dd>Version 1.0 or higher. NumPy is the package used for efficient
@@ -174,11 +190,11 @@ Most probably you will want to visualize your structures and for that you need t
 <p>We highly recommend that you install these to allow the acceleration library to be compiled.</p>
 <div class="section" id="installing-dependencies-on-debian-gnu-linux">
 <span id="install-dependencies"></span><h3>Installing dependencies on <cite>Debian GNU/Linux</cite><a class="headerlink" href="#installing-dependencies-on-debian-gnu-linux" title="Permalink to this headline">¶</a></h3>
-<p>Debian/Ubuntu users can install the pyFormex dependencies from their distribution’s repositories. Installing the following packages should suffice:
-<code class="docutils literal notranslate"><span class="pre">python-numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">python-opengl</span></code>, <code class="docutils literal notranslate"><span class="pre">python-qt4</span></code>, <code class="docutils literal notranslate"><span class="pre">python-pyside</span></code>.</p>
+<p>Debian/Ubuntu users can install the pyFormex dependencies from their distribution&#8217;s repositories. Installing the following packages should suffice:
+<code class="docutils literal"><span class="pre">python-numpy</span></code>, <code class="docutils literal"><span class="pre">python-opengl</span></code>, <code class="docutils literal"><span class="pre">python-qt4</span></code>, <code class="docutils literal"><span class="pre">python-pyside</span></code>.</p>
 <p>Also, for compiling the acceleration library, you should install
-<code class="docutils literal notranslate"><span class="pre">python-dev</span></code> and <code class="docutils literal notranslate"><span class="pre">libglu1-mesa-dev</span></code>. This command will do it all:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">python</span><span class="o">-</span><span class="n">numpy</span> <span class="n">python</span><span class="o">-</span><span class="n">opengl</span> <span class="n">python</span><span class="o">-</span><span class="n">qt4</span> <span class="n">python</span><span class="o">-</span><span class="n">pyside</span> <span class="n">python</span><span class="o">-</span><span class="n">qt4</span><span class="o">-</span><span class="n">gl</span> <span class="n">python</span><span class="o">-</span><span class="n">dev</span> <span class="n">libglu1</span><span class="o">-</span><span class="n">mesa</span><span class="o">-</span><span class="n">dev</span> <span class="n">libfreetype6</span><span class="o">-</span><span class="n">dev</span>
+<code class="docutils literal"><span class="pre">python-dev</span></code> and <code class="docutils literal"><span class="pre">libglu1-mesa-dev</span></code>. This command will do it all:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">python</span><span class="o">-</span><span class="n">numpy</span> <span class="n">python</span><span class="o">-</span><span class="n">opengl</span> <span class="n">python</span><span class="o">-</span><span class="n">qt4</span> <span class="n">python</span><span class="o">-</span><span class="n">pyside</span> <span class="n">python</span><span class="o">-</span><span class="n">qt4</span><span class="o">-</span><span class="n">gl</span> <span class="n">python</span><span class="o">-</span><span class="n">dev</span> <span class="n">libglu1</span><span class="o">-</span><span class="n">mesa</span><span class="o">-</span><span class="n">dev</span> <span class="n">libfreetype6</span><span class="o">-</span><span class="n">dev</span>
 </pre></div>
 </div>
 </div>
@@ -187,8 +203,8 @@ Most probably you will want to visualize your structures and for that you need t
 <h2>Recommends<a class="headerlink" href="#recommends" title="Permalink to this headline">¶</a></h2>
 <p>Additionally, we recommend you to also install the Python and OpenGL header files. The install procedure needs these to compile the pyFormex acceleration library. While pyFormex can run without the library (Python versions will be substituted for all functions in the library), using the library will dramatically speed up some low level operations such as drawing, especially when working with large structures .</p>
 <dl class="docutils">
-<dt>Other optional packages that might be useful are <code class="docutils literal notranslate"><span class="pre">admesh</span></code>, <code class="docutils literal notranslate"><span class="pre">python-scipy</span></code>,</dt>
-<dd><code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">python-vtk</span></code>.</dd>
+<dt>Other optional packages that might be useful are <code class="docutils literal"><span class="pre">admesh</span></code>, <code class="docutils literal"><span class="pre">python-scipy</span></code>,</dt>
+<dd><code class="docutils literal"><span class="pre">units</span></code>, <code class="docutils literal"><span class="pre">python-vtk</span></code>.</dd>
 </dl>
 </div>
 </div>
@@ -214,16 +230,16 @@ Most probably you will want to visualize your structures and for that you need t
         <li class="right" >
           <a href="intro.html" title="Introduction to pyFormex"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 22, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

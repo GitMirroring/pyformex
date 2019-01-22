@@ -1,12 +1,12 @@
 
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,21 +31,34 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>17. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.0.5-a2 documentation</title>
 
+    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '1.0.5-a2',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  false
+      };
+    </script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="12. geomtools — Basic geometrical operations." href="geomtools.html" />
-    <link rel="prev" title="10. project — project.py" href="project.html" />
+    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
+    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
+    <link rel="next" title="18. geomtools — Basic geometrical operations." href="geomtools.html" />
+    <link rel="prev" title="16. project — project.py" href="project.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head><body>
+  </head>
+  <body role="document">
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -64,44 +77,48 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="geomtools.html" title="12. geomtools — Basic geometrical operations."
+          <a href="geomtools.html" title="18. geomtools — Basic geometrical operations."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="project.html" title="10. project — project.py"
+          <a href="project.html" title="16. project — project.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Handling pyFormex Geometry Files</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-geomfile">11.1. Classes defined in module geomfile</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-geomfile">11.2. Functions defined in module geomfile</a></li>
+<li><a class="reference internal" href="#">17. <code class="docutils literal"><span class="pre">geomfile</span></code> &#8212; Handling pyFormex Geometry Files</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-geomfile">17.1. Classes defined in module geomfile</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-geomfile">17.2. Functions defined in module geomfile</a></li>
 </ul>
 </li>
 </ul>
 
+
   <h4>Previous topic</h4>
   <p class="topless"><a href="project.html"
-                        title="previous chapter">10. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a></p>
+                        title="previous chapter">16. <code class="docutils literal"><span class="pre">project</span></code> &#8212; project.py</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="geomtools.html"
-                        title="next chapter">12. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a></p>
+                        title="next chapter">18. <code class="docutils literal"><span class="pre">geomtools</span></code> &#8212; Basic geometrical operations.</a></p>
+  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
-    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
-    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
+<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+
         </div>
       </div>
 
@@ -111,11 +128,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-geomfile">
-<span id="geomfile-handling-pyformex-geometry-files"></span><span id="sec-ref-geomfile"></span><h1>11. <a class="reference internal" href="#module-geomfile" title="geomfile: Handling pyFormex Geometry Files"><code class="xref py py-mod docutils literal notranslate"><span class="pre">geomfile</span></code></a> — Handling pyFormex Geometry Files<a class="headerlink" href="#module-geomfile" title="Permalink to this headline">¶</a></h1>
+<span id="geomfile-handling-pyformex-geometry-files"></span><span id="sec-ref-geomfile"></span><h1>17. <a class="reference internal" href="#module-geomfile" title="geomfile: Handling pyFormex Geometry Files"><code class="xref py py-mod docutils literal"><span class="pre">geomfile</span></code></a> &#8212; Handling pyFormex Geometry Files<a class="headerlink" href="#module-geomfile" title="Permalink to this headline">¶</a></h1>
 <p>This module defines a class to work with files in the native
 pyFormex Geometry File Format.</p>
 <div class="section" id="classes-defined-in-module-geomfile">
-<h2>11.1. Classes defined in module geomfile<a class="headerlink" href="#classes-defined-in-module-geomfile" title="Permalink to this headline">¶</a></h2>
+<h2>17.1. Classes defined in module geomfile<a class="headerlink" href="#classes-defined-in-module-geomfile" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="geomfile.GeometryFile">
 <em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=' '</em>, <em>ffmt=' '</em>, <em>version=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
@@ -147,21 +164,21 @@ Therefore, append mode should only be used when you are sure that
 your current pyFormex uses the same format as the already stored file.
 As a reminder, warning is written when opening the file in append mode.</p>
 <p>The <cite>filename</cite>, <cite>mode</cite>, <cite>compr</cite>, <cite>level</cite> and <cite>delete_temp</cite> arguments are
-passed to the utils.File class. See <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal notranslate"><span class="pre">utils.File</span></code></a> for more
+passed to the utils.File class. See <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">utils.File</span></code></a> for more
 details.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>filename</cite>: string: the name of the file to open.
-If the file name ends with ‘.gz’ or ‘.bz2’, transparent (de)compression
-will be used, as provided by the <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal notranslate"><span class="pre">utils.File</span></code></a> class.</li>
-<li><cite>mode</cite>: one of ‘r’, ‘w’ or ‘a’: specifies that the file should be
+If the file name ends with &#8216;.gz&#8217; or &#8216;.bz2&#8217;, transparent (de)compression
+will be used, as provided by the <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal"><span class="pre">utils.File</span></code></a> class.</li>
+<li><cite>mode</cite>: one of &#8216;r&#8217;, &#8216;w&#8217; or &#8216;a&#8217;: specifies that the file should be
 opened in read, write or append mode. If omitted, an
 existing file will be opened in read mode and a non-existing in write
-mode. Opening an existing file in ‘w’ mode will overwrite the file,
-while opening it in ‘a’ mode will allow to append to the file.</li>
-<li><cite>compr</cite>: string, one of ‘gz’ or ‘bz2’: identifies the compression
+mode. Opening an existing file in &#8216;w&#8217; mode will overwrite the file,
+while opening it in &#8216;a&#8217; mode will allow to append to the file.</li>
+<li><cite>compr</cite>: string, one of &#8216;gz&#8217; or &#8216;bz2&#8217;: identifies the compression
 algorithm to be used: gzip or bzip2. If the file name is ending with
-‘.gz’ or ‘.bz2’, <cite>compr</cite> is set automatically from the extension.</li>
+&#8216;.gz&#8217; or &#8216;.bz2&#8217;, <cite>compr</cite> is set automatically from the extension.</li>
 <li><cite>level</cite>: an integer from 1..9: gzip/bzip2 compression level.
 Higher values result in smaller files, but require longer compression
 times. The default of 5 gives already a fairly good compression ratio.</li>
@@ -171,17 +188,17 @@ do the (de)compression are deleted when the GeometryFile is closed.</li>
 to the file. An empty string will make the arrays being written in
 binary format. Any other string will force text mode, and the <cite>sep</cite>
 string is used as a separator between subsequent array elements.
-See also <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.</li>
+See also <code class="xref py py-func docutils literal"><span class="pre">numpy.tofile()</span></code>.</li>
 <li><cite>ifmt</cite> and <cite>ffmt</cite> are present for historical and development reasons,
 but currently inactive.</li>
 <li><cite>version</cite>: if specified, write according to old version standard.
-Available: ‘1.9’, ‘2.0’(default)</li>
+Available: &#8216;1.9&#8217;, &#8216;2.0&#8217;(default)</li>
 </ul>
 <dl class="method">
 <dt id="geomfile.GeometryFile.reopen">
 <code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='r'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.reopen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reopen the file, possibly changing the mode.</p>
-<p>The default mode for the reopen is ‘r’</p>
+<p>The default mode for the reopen is &#8216;r&#8217;</p>
 </dd></dl>
 
 <dl class="method">
@@ -222,8 +239,8 @@ If fmt is specified, each</p>
 <li><cite>geom</cite>: an object of one the supported Geometry data types
 or a list or dict of such objects, or a WebGL objdict.
 Currently exported geometry objects are
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.</li>
+<code class="xref py py-class docutils literal"><span class="pre">Coords</span></code>, <code class="xref py py-class docutils literal"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal"><span class="pre">Mesh</span></code>,
+<code class="xref py py-class docutils literal"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal"><span class="pre">BezierSpline</span></code>.</li>
 </ul>
 <p>Returns the number of objects written.</p>
 </dd></dl>
@@ -238,11 +255,11 @@ specified name and separator.</p>
 <ul class="simple">
 <li><cite>geom</cite>: a supported Geometry type object.
 Currently supported Geometry objects are
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.
+<code class="xref py py-class docutils literal"><span class="pre">Coords</span></code>,
+<code class="xref py py-class docutils literal"><span class="pre">Formex</span></code>,
+<code class="xref py py-class docutils literal"><span class="pre">Mesh</span></code>,
+<code class="xref py py-class docutils literal"><span class="pre">PolyLine</span></code>,
+<code class="xref py py-class docutils literal"><span class="pre">BezierSpline</span></code>.
 Other types are skipped, and a message is written, but processing
 continues.</li>
 <li><cite>name</cite>: string: the name of the object to be stored in the file.
@@ -283,14 +300,14 @@ normals, color</p>
 <dt id="geomfile.GeometryFile.writeFormex">
 <code class="descname">writeFormex</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a Formex to the geometry file.</p>
-<p>This is equivalent to writeMesh(F,name,sep,objtype=’Formex’)</p>
+<p>This is equivalent to writeMesh(F,name,sep,objtype=&#8217;Formex&#8217;)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeTriSurface">
 <code class="descname">writeTriSurface</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeTriSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a TriSurface to a pyFormex geometry file.</p>
-<p>This is equivalent to writeMesh(F,name,sep,objtype=’TriSurface’)</p>
+<p>This is equivalent to writeMesh(F,name,sep,objtype=&#8217;TriSurface&#8217;)</p>
 </dd></dl>
 
 <dl class="method">
@@ -308,14 +325,14 @@ The following attributes are written as arrays: coords</p>
 <dt id="geomfile.GeometryFile.writePolyLine">
 <code class="descname">writePolyLine</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writePolyLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a PolyLine to a pyFormex geometry file.</p>
-<p>This is equivalent to writeCurve(F,name,sep,objtype=’PolyLine’)</p>
+<p>This is equivalent to writeCurve(F,name,sep,objtype=&#8217;PolyLine&#8217;)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeBezierSpline">
 <code class="descname">writeBezierSpline</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeBezierSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a BezierSpline to a pyFormex geometry file.</p>
-<p>This is equivalent to writeCurve(F,name,sep,objtype=’BezierSpline’)</p>
+<p>This is equivalent to writeCurve(F,name,sep,objtype=&#8217;BezierSpline&#8217;)</p>
 </dd></dl>
 
 <dl class="method">
@@ -450,8 +467,8 @@ A NurbsCurve of degree p = nknots - ncoords - 1 is returned.</p>
 <dd><p>Read a NurbsSurface from a pyFormex geometry file.</p>
 <p>The coordinate array for ncoords control points and the nuknots and
 nvknots values of uknots and vknots are read from the file.
-A NurbsSurface of degree <code class="docutils literal notranslate"><span class="pre">pu</span> <span class="pre">=</span> <span class="pre">nuknots</span> <span class="pre">-</span> <span class="pre">ncoords</span> <span class="pre">-</span> <span class="pre">1</span></code>  and
-<code class="docutils literal notranslate"><span class="pre">pv</span> <span class="pre">=</span> <span class="pre">nvknots</span> <span class="pre">-</span> <span class="pre">ncoords</span> <span class="pre">-</span> <span class="pre">1</span></code> is returned.</p>
+A NurbsSurface of degree <code class="docutils literal"><span class="pre">pu</span> <span class="pre">=</span> <span class="pre">nuknots</span> <span class="pre">-</span> <span class="pre">ncoords</span> <span class="pre">-</span> <span class="pre">1</span></code>  and
+<code class="docutils literal"><span class="pre">pv</span> <span class="pre">=</span> <span class="pre">nvknots</span> <span class="pre">-</span> <span class="pre">ncoords</span> <span class="pre">-</span> <span class="pre">1</span></code> is returned.</p>
 </dd></dl>
 
 <dl class="method">
@@ -489,7 +506,7 @@ be skipped.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-geomfile">
-<h2>11.2. Functions defined in module geomfile<a class="headerlink" href="#functions-defined-in-module-geomfile" title="Permalink to this headline">¶</a></h2>
+<h2>17.2. Functions defined in module geomfile<a class="headerlink" href="#functions-defined-in-module-geomfile" title="Permalink to this headline">¶</a></h2>
 </div>
 </div>
 
@@ -509,22 +526,22 @@ be skipped.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="geomtools.html" title="12. geomtools — Basic geometrical operations."
+          <a href="geomtools.html" title="18. geomtools — Basic geometrical operations."
              >next</a> |</li>
         <li class="right" >
-          <a href="project.html" title="10. project — project.py"
+          <a href="project.html" title="16. project — project.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 22, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

@@ -1,12 +1,12 @@
 
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,21 +31,34 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>10. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
+    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '1.0.5-a2',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  false
+      };
+    </script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="11. plugins.fe_post — A class for holding results from Finite Element simulations." href="plugins.fe_post.html" />
-    <link rel="prev" title="9. plugins.fe — Finite Element Models in pyFormex." href="plugins.fe.html" />
+    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
+    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
+    <link rel="next" title="44. plugins.fe_post — A class for holding results from Finite Element simulations." href="plugins.fe_post.html" />
+    <link rel="prev" title="42. plugins.fe — Finite Element Models in pyFormex." href="plugins.fe.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head><body>
+  </head>
+  <body role="document">
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -64,44 +77,48 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_post.html" title="11. plugins.fe_post — A class for holding results from Finite Element simulations."
+          <a href="plugins.fe_post.html" title="44. plugins.fe_post — A class for holding results from Finite Element simulations."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.fe.html" title="9. plugins.fe — Finite Element Models in pyFormex."
+          <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">10. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe-abq">10.1. Classes defined in module plugins.fe_abq</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe-abq">10.2. Functions defined in module plugins.fe_abq</a></li>
+<li><a class="reference internal" href="#">43. <code class="docutils literal"><span class="pre">plugins.fe_abq</span></code> &#8212; Export finite element models in Abaqus™ input file format.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe-abq">43.1. Classes defined in module plugins.fe_abq</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe-abq">43.2. Functions defined in module plugins.fe_abq</a></li>
 </ul>
 </li>
 </ul>
 
+
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.fe.html"
-                        title="previous chapter">9. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a></p>
+                        title="previous chapter">42. <code class="docutils literal"><span class="pre">plugins.fe</span></code> &#8212; Finite Element Models in pyFormex.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.fe_post.html"
-                        title="next chapter">11. <code class="docutils literal notranslate"><span class="pre">plugins.fe_post</span></code> — A class for holding results from Finite Element simulations.</a></p>
+                        title="next chapter">44. <code class="docutils literal"><span class="pre">plugins.fe_post</span></code> &#8212; A class for holding results from Finite Element simulations.</a></p>
+  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
-    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
-    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
+<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+
         </div>
       </div>
 
@@ -111,12 +128,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.fe_abq">
-<span id="plugins-fe-abq-export-finite-element-models-in-abaqustrade-input-file-format"></span><span id="sec-ref-plugins-fe-abq"></span><h1>10. <a class="reference internal" href="#module-plugins.fe_abq" title="plugins.fe_abq: Export finite element models in Abaqus\ |trade| input file format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code></a> — Export finite element models in Abaqus™ input file format.<a class="headerlink" href="#module-plugins.fe_abq" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-fe-abq-export-finite-element-models-in-abaqustrade-input-file-format"></span><span id="sec-ref-plugins-fe-abq"></span><h1>43. <a class="reference internal" href="#module-plugins.fe_abq" title="plugins.fe_abq: Export finite element models in Abaqus\ |trade| input file format."><code class="xref py py-mod docutils literal"><span class="pre">plugins.fe_abq</span></code></a> &#8212; Export finite element models in Abaqus™ input file format.<a class="headerlink" href="#module-plugins.fe_abq" title="Permalink to this headline">¶</a></h1>
 <p>This module provides functions and classes to export finite element models
 from pyFormex in the Abaqus™ input format (.inp).
 The exporter handles the mesh geometry as well as model, node and element
-properties gathered in a <code class="xref py py-class docutils literal notranslate"><span class="pre">PropertyDB</span></code> database (see module
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">properties</span></code>).</p>
+properties gathered in a <code class="xref py py-class docutils literal"><span class="pre">PropertyDB</span></code> database (see module
+<code class="xref py py-mod docutils literal"><span class="pre">properties</span></code>).</p>
 <p>While this module provides only a small part of the Abaqus input file format,
 it suffices for most standard jobs. While we continue to expand the interface,
 depending on our own necessities or when asked by third parties, we do not
@@ -131,7 +148,7 @@ to the Abaqus™ Keywords manual.</p>
 and write them to the Abaqus input file and some data classes to organize all
 the data involved with the finite element model.</p>
 <div class="section" id="classes-defined-in-module-plugins-fe-abq">
-<h2>10.1. Classes defined in module plugins.fe_abq<a class="headerlink" href="#classes-defined-in-module-plugins-fe-abq" title="Permalink to this headline">¶</a></h2>
+<h2>43.1. Classes defined in module plugins.fe_abq<a class="headerlink" href="#classes-defined-in-module-plugins-fe-abq" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.fe_abq.Command">
 <em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Command</code><span class="sig-paren">(</span><em>cmd</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.Command" title="Permalink to this definition">¶</a></dt>
@@ -140,11 +157,11 @@ the data involved with the finite element model.</p>
 <ul class="simple">
 <li><cite>cmd</cite>: string, starting with an Abaqus keyword. The <cite>cmd</cite> string may
 include already formatted options. It will be converted to upper case
-and put as is after the initial ‘*’ character.</li>
+and put as is after the initial &#8216;*&#8217; character.</li>
 <li><cite>options</cite>: string. String to be added to the command line after any
 other <cite>args</cite> and <cite>kargs</cite> keyword options have been formatted (even those
-added later with the <a class="reference internal" href="#plugins.fe_abq.Command.add" title="plugins.fe_abq.Command.add"><code class="xref py py-func docutils literal notranslate"><span class="pre">add()</span></code></a> method). If the string does not
-start with a comma, a ‘, ‘ will be interposed.</li>
+added later with the <a class="reference internal" href="#plugins.fe_abq.Command.add" title="plugins.fe_abq.Command.add"><code class="xref py py-func docutils literal"><span class="pre">add()</span></code></a> method). If the string does not
+start with a comma, a &#8216;, &#8216; will be interposed.</li>
 <li><cite>data</cite>: list-like or list of tuple. Specifies the data to be put below
 the command line. A list of tuples will be formatted with one tuple
 per line. Any other data type will be transformed to a flat sequence
@@ -157,17 +174,17 @@ sections to the output.</li>
 <li><cite>args</cite>: any other non-keyword arguments are added as options to the
 command line, after conversion to string and upper case.</li>
 <li><cite>kargs</cite>: any other keyword arguments are added to the command line as
-options of the form ‘KEY=value’. The keys are converted to upper case,
+options of the form &#8216;KEY=value&#8217;. The keys are converted to upper case,
 the values not.</li>
 </ul>
-<p>After initial construction, the <a class="reference internal" href="#plugins.fe_abq.Command.add" title="plugins.fe_abq.Command.add"><code class="xref py py-func docutils literal notranslate"><span class="pre">add()</span></code></a> method can be used to add
+<p>After initial construction, the <a class="reference internal" href="#plugins.fe_abq.Command.add" title="plugins.fe_abq.Command.add"><code class="xref py py-func docutils literal"><span class="pre">add()</span></code></a> method can be used to add
 more parts to the command.</p>
 <dl class="docutils">
 <dt>Remark: there is no check whether a certain option contains multiple</dt>
 <dd>occurrences of the same option.</dd>
 </dl>
-<p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmd1</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;Key&#39;</span><span class="p">,</span><span class="s1">&#39;material=plastic&#39;</span><span class="p">,</span><span class="n">options</span><span class="o">=</span><span class="s1">&#39;material=steel&#39;</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mf">4.0</span><span class="p">,</span><span class="s1">&#39;last&#39;</span><span class="p">],</span><span class="n">extra</span><span class="o">=</span><span class="s1">&#39;*AnotherKey, opt=optionalSet1,</span><span class="se">\n</span><span class="s1"> 1, 4.7&#39;</span><span class="p">)</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmd1</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;Key&#39;</span><span class="p">,</span><span class="s1">&#39;material=plastic&#39;</span><span class="p">,</span><span class="n">options</span><span class="o">=</span><span class="s1">&#39;material=steel&#39;</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mf">4.0</span><span class="p">,</span><span class="s1">&#39;last&#39;</span><span class="p">],</span><span class="n">extra</span><span class="o">=</span><span class="s1">&#39;*AnotherKey, opt=optionalSet1,</span><span class="se">\n</span><span class="s1"> 1, 4.7&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cmd1</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="s1">&#39;wood&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">cmd1</span><span class="p">)</span>
 <span class="go">*KEY, MATERIAL=PLASTIC, MATERIAL=wood, material=steel</span>
@@ -194,26 +211,26 @@ will be added to the already existing.</p>
 <dd><p>A request for output to .odb.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>type</cite>: ‘FIELD’ (default), ‘HISTORY’ or ‘’.</li>
-<li><cite>kind</cite>: string: one of ‘’, ‘N’, ‘NODE’, ‘E’, ‘ELEMENT’, ‘ENERGY’,
-‘CONTACT’.
-‘N’ and ‘E’ are abbreviations for ‘NODE’, ‘ELEMENT’, respectively.</li>
-<li><cite>vars</cite>: ‘ALL’, ‘PRESELECT’ or, if <cite>kind</cite> != None, a list of output
+<li><cite>type</cite>: &#8216;FIELD&#8217; (default), &#8216;HISTORY&#8217; or &#8216;&#8217;.</li>
+<li><cite>kind</cite>: string: one of &#8216;&#8217;, &#8216;N&#8217;, &#8216;NODE&#8217;, &#8216;E&#8217;, &#8216;ELEMENT&#8217;, &#8216;ENERGY&#8217;,
+&#8216;CONTACT&#8217;.
+&#8216;N&#8217; and &#8216;E&#8217; are abbreviations for &#8216;NODE&#8217;, &#8216;ELEMENT&#8217;, respectively.</li>
+<li><cite>vars</cite>: &#8216;ALL&#8217;, &#8216;PRESELECT&#8217; or, if <cite>kind</cite> != None, a list of output
 identifiers compatible with the specified <cite>kind</cite>.</li>
 <li><cite>set</cite>: a single set name or a list of node/element set names.
-This can not be specified for kind==’‘.
-If no set is specified, the default is ‘Nall’ for kind==’NODE’ and
-‘Eall’ for kind==’ELEMENT’</li>
+This can not be specified for kind==&#8217;&#8216;.
+If no set is specified, the default is &#8216;Nall&#8217; for kind==&#8217;NODE&#8217; and
+&#8216;Eall&#8217; for kind==&#8217;ELEMENT&#8217;</li>
 <li><cite>typeset</cite>: string: it is equal to the corresponding abaqus
 parameter to identify the kind of set. If not specified, the default
-is the default is ‘NSET’ for kind==’NODE’ , ‘CONTACT’ and
-‘ELSET’ for kind==’ELEMENT’ , ‘ENERGY’</li>
+is the default is &#8216;NSET&#8217; for kind==&#8217;NODE&#8217; , &#8216;CONTACT&#8217; and
+&#8216;ELSET&#8217; for kind==&#8217;ELEMENT&#8217; , &#8216;ENERGY&#8217;</li>
 <li><cite>options</cite>: (opt) options string to be added to the keyword line.</li>
 <li><cite>extra</cite>: (opt)  extra string to be added below the keyword line
 and optional data.</li>
 </ul>
 <p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">out1</span> <span class="o">=</span> <span class="n">Output</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;field&#39;</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">out1</span> <span class="o">=</span> <span class="n">Output</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;field&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">out1</span><span class="o">.</span><span class="n">fmt</span><span class="p">())</span>
 <span class="go">*OUTPUT, FIELD, VARIABLE=PRESELECT</span>
 
@@ -279,13 +296,13 @@ default value if get found a KeyError.</p>
 <dd><p>A request for output of results on nodes or elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>kind</cite>: ‘NODE’ or ‘ELEMENT’ (first character suffices)</li>
+<li><cite>kind</cite>: &#8216;NODE&#8217; or &#8216;ELEMENT&#8217; (first character suffices)</li>
 <li><cite>keys</cite>: a list of output identifiers (compatible with kind type)</li>
 <li><cite>set</cite>: a single item or a list of items, where each item is either
 a property number or a node/element set name for which the results
-should be written. If no set is specified, the default is ‘Nall’
-for kind==’NODE’ and ‘Eall’ for kind=’ELEMENT’</li>
-<li><cite>output</cite> is either <code class="docutils literal notranslate"><span class="pre">FILE</span></code> (for .fil output) or <code class="docutils literal notranslate"><span class="pre">PRINT</span></code> (for .dat
+should be written. If no set is specified, the default is &#8216;Nall&#8217;
+for kind==&#8217;NODE&#8217; and &#8216;Eall&#8217; for kind=&#8217;ELEMENT&#8217;</li>
+<li><cite>output</cite> is either <code class="docutils literal"><span class="pre">FILE</span></code> (for .fil output) or <code class="docutils literal"><span class="pre">PRINT</span></code> (for .dat
 output)(Abaqus/Standard only)</li>
 <li><cite>freq</cite> is the output frequency in increments (0 = no output)</li>
 </ul>
@@ -322,7 +339,7 @@ default value if get found a KeyError.</p>
 <em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">AbqData</code><span class="sig-paren">(</span><em>model</em>, <em>prop</em>, <em>nprop=None</em>, <em>eprop=None</em>, <em>steps=[]</em>, <em>res=[]</em>, <em>out=[]</em>, <em>initial=None</em>, <em>eofs=1</em>, <em>nofs=1</em>, <em>extra=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.AbqData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Contains all data required to write the Abaqus input file.</p>
 <ul class="simple">
-<li><cite>model</cite> : a <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code> instance.</li>
+<li><cite>model</cite> : a <code class="xref py py-class docutils literal"><span class="pre">Model</span></code> instance.</li>
 <li><cite>prop</cite>  : the <cite>Property</cite> database.</li>
 <li><cite>nprop</cite> : the node property numbers to be used for by-prop properties.</li>
 <li><cite>eprop</cite> : the element property numbers to be used for by-prop properties.</li>
@@ -345,13 +362,13 @@ Default value is 1.</li>
 <ul class="simple">
 <li><cite>jobname</cite>: relative or absolute path name of the exported Abaqus INP
 file.
-If the name does not end in ‘.inp’, this extension will be appended.
+If the name does not end in &#8216;.inp&#8217;, this extension will be appended.
 If no name is specified, the output is written to sys.stdout.</li>
 <li><cite>comment</cite>: A text to be included at the top of the INP file, right
-after the ‘created by pyFormex’ line. The text can be a multiline
+after the &#8216;created by pyFormex&#8217; line. The text can be a multiline
 string or a function returning such string. Any other object will be
 dumped to a string in JSON format.
-All lines of the resulting text are prepended with ‘** ‘ before
+All lines of the resulting text are prepended with &#8216;** &#8216; before
 inclusion in the INP file, so Abaqus will recognize them as comments.</li>
 <li><cite>header</cite>: A text like comments, but this one will be inserted in the
 header section of the INP file, and not marked as comments. This is
@@ -366,7 +383,7 @@ followed by an assembly of that part.</li>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-fe-abq">
-<h2>10.2. Functions defined in module plugins.fe_abq<a class="headerlink" href="#functions-defined-in-module-plugins-fe-abq" title="Permalink to this headline">¶</a></h2>
+<h2>43.2. Functions defined in module plugins.fe_abq<a class="headerlink" href="#functions-defined-in-module-plugins-fe-abq" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.fe_abq.abqInputNames">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">abqInputNames</code><span class="sig-paren">(</span><em>job</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.abqInputNames" title="Permalink to this definition">¶</a></dt>
@@ -374,7 +391,7 @@ followed by an assembly of that part.</li>
 <p>job can be either a jobname or input file name, with or without
 directory part, with or without extension (.inp)</p>
 <p>The Abq jobname is the basename without the extension.
-The abq filename is the abspath of the job with extension ‘.inp’</p>
+The abq filename is the abspath of the job with extension &#8216;.inp&#8217;</p>
 </dd></dl>
 
 <dl class="function">
@@ -396,8 +413,8 @@ The abq filename is the abspath of the job with extension ‘.inp’</p>
 <p><cite>data</cite>: list.</p>
 <p>Each item of data is formatted using fmtData1D and the resulting
 strings are joined with linesep.</p>
-<p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData2d</span><span class="p">([(</span><span class="s1">&#39;set0&#39;</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mf">5.0</span><span class="p">),(</span><span class="s1">&#39;set1&#39;</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mf">10.0</span><span class="p">)]))</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData2d</span><span class="p">([(</span><span class="s1">&#39;set0&#39;</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mf">5.0</span><span class="p">),(</span><span class="s1">&#39;set1&#39;</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mf">10.0</span><span class="p">)]))</span>
 <span class="go">set0, 1, 5.0</span>
 <span class="go">set1, 2, 10.0</span>
 </pre></div>
@@ -414,7 +431,7 @@ Any other data will be formatted as a 1D sequence with 8 items per
 line.
 Lines are separated with linesep.</p>
 <p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mf">4.0</span><span class="p">,</span><span class="s1">&#39;last&#39;</span><span class="p">]))</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mf">4.0</span><span class="p">,</span><span class="s1">&#39;last&#39;</span><span class="p">]))</span>
 <span class="go">1, 2, 3, 4.0, last</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtData</span><span class="p">([(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),(</span><span class="mi">3</span><span class="p">,</span><span class="mf">4.0</span><span class="p">,</span><span class="s1">&#39;last&#39;</span><span class="p">)]))</span>
 <span class="go">1, 2</span>
@@ -431,7 +448,7 @@ Lines are separated with linesep.</p>
 <li><cite>keyword</cite>: string, keyword command, possibly including options</li>
 <li><cite>options</cite>: string or Options. The argument is first converted to str.
 If the result starts with a comma, it is added as is to the command line;
-otherwise it is added with interposition of ‘, ‘.</li>
+otherwise it is added with interposition of &#8216;, &#8216;.</li>
 <li><cite>data</cite>: numerical data: will be formatted with maximum 8 values per line,
 or a list of tuples: each tuple will be formatted on a line</li>
 <li><cite>extra</cite>: string: will be added as is below the command and data</li>
@@ -452,23 +469,20 @@ between <cite>keyword</cite> and <cite>options</cite>.</p>
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOptions</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtOptions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the options of an Abaqus command line.</p>
 <p>Each key,value pair in the argument list is formated into s string
-‘KEY=value’, or just ‘KEY’ if the value is an empty string.
+&#8216;KEY=value&#8217;, or just &#8216;KEY&#8217; if the value is an empty string.
 The key is always converted to upper case, and any underscore in the
 key is replaced with a space.
-The resulting strings are joined with ‘, ‘ between them.</p>
-<p>Returns a comma-separated string of ‘keyword’ or ‘keyword=value’ fields.
+The resulting strings are joined with &#8216;, &#8216; between them.</p>
+<p>Returns a comma-separated string of &#8216;keyword&#8217; or &#8216;keyword=value&#8217; fields.
 The string has a leading but no trailing comma.</p>
 <p>Note that if you specified two arguments whose keyword only differs
 by case, both will appear in the output with the same keyword.
 Also note that the order in which the options appear is unspecified.</p>
-<dl class="docutils">
-<dt>Examples:</dt>
-<dd><div class="first last highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtOptions</span><span class="p">(</span><span class="n">var_a</span> <span class="o">=</span> <span class="mf">123.</span><span class="p">,</span> <span class="n">var_B</span> <span class="o">=</span> <span class="s1">&#39;123.&#39;</span><span class="p">,</span> <span class="n">Var_C</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">))</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtOptions</span><span class="p">(</span><span class="n">var_a</span> <span class="o">=</span> <span class="mf">123.</span><span class="p">,</span> <span class="n">var_B</span> <span class="o">=</span> <span class="s1">&#39;123.&#39;</span><span class="p">,</span> <span class="n">Var_C</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">))</span>
 <span class="go">, VAR C, VAR B=123., VAR A=123.0</span>
 </pre></div>
 </div>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="function">
@@ -477,8 +491,8 @@ Also note that the order in which the options appear is unspecified.</p>
 <dd><p>Format the pyFormex watermark.</p>
 <p>The pyFormex watermark contains the version used to create the output.
 This should always be the first line of the output file.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtWatermark</span><span class="p">())</span>
-<span class="go">** Abaqus input file created by pyFormex 1.0.4-a1 (http://pyformex.org)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtWatermark</span><span class="p">())</span>
+<span class="go">** Abaqus input file created by pyFormex 1.0.5-a1 (http://pyformex.org)</span>
 <span class="go">**</span>
 </pre></div>
 </div>
@@ -488,7 +502,7 @@ This should always be the first line of the output file.</p>
 <dt id="plugins.fe_abq.fmtComment">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtComment</code><span class="sig-paren">(</span><em>text=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtComment" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the initial comment section.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtComment</span><span class="p">(</span><span class="s2">&quot;This is a comment</span><span class="se">\n</span><span class="s2"> of two lines.&quot;</span><span class="p">))</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtComment</span><span class="p">(</span><span class="s2">&quot;This is a comment</span><span class="se">\n</span><span class="s2"> of two lines.&quot;</span><span class="p">))</span>
 <span class="go">**This is a comment</span>
 <span class="go">** of two lines.</span>
 </pre></div>
@@ -500,7 +514,7 @@ This should always be the first line of the output file.</p>
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtHeading</code><span class="sig-paren">(</span><em>text=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtHeading" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the heading section.</p>
 <p>Any specified text will be included in the heading section.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="s2">&quot;This is the heading&quot;</span><span class="p">))</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="s2">&quot;This is the heading&quot;</span><span class="p">))</span>
 <span class="go">**</span>
 <span class="go">*HEADING</span>
 <span class="go">This is the heading</span>
@@ -529,14 +543,14 @@ recognized and output accordingly. The keys labeled (opt) are optional.</p>
 <ul class="simple">
 <li>name: if specified, and a material with this name has already been
 written, this function does nothing.</li>
-<li>elasticity: one of ‘LINEAR’, ‘HYPERELASTIC’, ‘ANISOTROPIC HYPERELASTIC’,
-‘USER’ or another string specifying a valid material command.
-Default is ‘LINEAR’.
+<li>elasticity: one of &#8216;LINEAR&#8217;, &#8216;HYPERELASTIC&#8217;, &#8216;ANISOTROPIC HYPERELASTIC&#8217;,
+&#8216;USER&#8217; or another string specifying a valid material command.
+Default is &#8216;LINEAR&#8217;.
 Defines the elastic behavior class of the material. The required and
 recognized keys depend on this parameter (see below).</li>
 <li>constants : list of floats or None.
 The material constants to be used in the model.
-For ‘LINEAR’ elasticity, these may alternatively be specified by other
+For &#8216;LINEAR&#8217; elasticity, these may alternatively be specified by other
 keywords (see below).</li>
 <li>options (opt): string: will be added to the material command as is.</li>
 <li>extra (opt): (multiline) string: will be added to the material data as is.</li>
@@ -546,10 +560,10 @@ value and the corresponding equivalent plastic strain.</li>
 <li>damping (opt): tuple (alpha,beta). Adds damping into the material.
 See Abaqus manual for the meaning of alpha and beta. Either of them
 can be a float or None.</li>
-<li>field (opt): boolean. If True, a keyword “USER DEFINED FIELD” is added.</li>
+<li>field (opt): boolean. If True, a keyword &#8220;USER DEFINED FIELD&#8221; is added.</li>
 </ul>
 <p>Recognized keys depending on model:</p>
-<p>‘LINEAR’: allows the specification of the material constants using the
+<p>&#8216;LINEAR&#8217;: allows the specification of the material constants using the
 following keys:</p>
 <ul class="simple">
 <li>young_modulus: float</li>
@@ -557,9 +571,9 @@ following keys:</p>
 <li>poisson_ratio (opt): float: if not specified, it is calculated from
 the above two values.</li>
 </ul>
-<p>‘HYPERELASTIC’: has a required key ‘model’:</p>
+<p>&#8216;HYPERELASTIC&#8217;: has a required key &#8216;model&#8217;:</p>
 <ul class="simple">
-<li>model: one of ‘OGDEN’, ‘POLYNOMIAL’ or ‘REDUCED POLYNOMIAL’. The number
+<li>model: one of &#8216;OGDEN&#8217;, &#8216;POLYNOMIAL&#8217; or &#8216;REDUCED POLYNOMIAL&#8217;. The number
 of constants to be specified depends on the model and the order. The
 temperature should not be included in the temperature.</li>
 <li>order (opt): order of the model. If omitted, it is calculated from the
@@ -568,14 +582,14 @@ number of constants specified.</li>
 temperature is set to 0.0 degrees.</li>
 <li>testdata:</li>
 </ul>
-<p>‘ANISOTROPIC HYPERELASTIC’: has a required key ‘model’:</p>
+<p>&#8216;ANISOTROPIC HYPERELASTIC&#8217;: has a required key &#8216;model&#8217;:</p>
 <ul class="simple">
-<li>model: one of ‘FUNG-ANISOTROPIC’, ‘FUNG-ORTHOTROPIC’, ‘HOLZAPFEL’ or
-‘USER’.</li>
-<li>depvar (opt): see below (‘USER’)</li>
+<li>model: one of &#8216;FUNG-ANISOTROPIC&#8217;, &#8216;FUNG-ORTHOTROPIC&#8217;, &#8216;HOLZAPFEL&#8217; or
+&#8216;USER&#8217;.</li>
+<li>depvar (opt): see below (&#8216;USER&#8217;)</li>
 <li>localdir (opt): int: number of local directions.</li>
 </ul>
-<p>‘USER’:</p>
+<p>&#8216;USER&#8217;:</p>
 <ul class="simple">
 <li>depvar (opt): list. The first item in the list is the number of solution
 dependent variables. Further items are optional and are to specify
@@ -584,7 +598,7 @@ item is a tuple of a variable number and the corresponding variable
 name. See the examples below.</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">steel</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">steel</span> <span class="o">=</span> <span class="p">{</span>
 <span class="gp">... </span>     <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;steel&#39;</span><span class="p">,</span>
 <span class="gp">... </span>     <span class="s1">&#39;young_modulus&#39;</span><span class="p">:</span> <span class="mi">207000</span><span class="p">,</span>
 <span class="gp">... </span>     <span class="s1">&#39;poisson_ratio&#39;</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
@@ -603,7 +617,7 @@ name. See the examples below.</li>
 <span class="go">900.0, 0.5</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">intima</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">intima</span> <span class="o">=</span> <span class="p">{</span>
 <span class="gp">... </span>     <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;intima&#39;</span><span class="p">,</span>
 <span class="gp">... </span>     <span class="s1">&#39;density&#39;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
 <span class="gp">... </span>     <span class="s1">&#39;elasticity&#39;</span><span class="p">:</span><span class="s1">&#39;hyperelastic&#39;</span><span class="p">,</span>
@@ -614,12 +628,12 @@ name. See the examples below.</li>
 <span class="go">*MATERIAL, NAME=intima</span>
 <span class="go">*HYPERELASTIC, REDUCED POLYNOMIAL, N=6</span>
 <span class="go">0.00679, 0.54, -1.11, 10.65, -7.27, 1.63, 0.0, 0.0</span>
-<span class="go">0.0, 0.0, 0.0, 0.0</span>
+<span class="go">0.0, 0.0, 0.0, 0.0, 0.0</span>
 <span class="go">*DENSITY</span>
 <span class="go">0.1</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nitinol</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nitinol</span> <span class="o">=</span> <span class="p">{</span>
 <span class="gp">... </span>    <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;ABQ_SUPER_ELASTIC_N3D&#39;</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="s1">&#39;elasticity&#39;</span><span class="p">:</span> <span class="s1">&#39;user&#39;</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="s1">&#39;density&#39;</span><span class="p">:</span> <span class="mf">6.5e-9</span><span class="p">,</span>
@@ -676,8 +690,8 @@ are to be applied.</li>
 <li>thickness</li>
 </ul>
 <p>See also <cite>class:Command</cite> for accepted parameters.</p>
-<p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtSolidSection</span><span class="p">(</span><span class="n">Attributes</span><span class="p">(</span><span class="n">sec1</span><span class="p">),</span><span class="s1">&#39;section1&#39;</span><span class="p">))</span>
 <span class="go">*SOLID SECTION, ELSET=section1, MATERIAL=steel</span>
@@ -702,8 +716,8 @@ are to be applied.</li>
 <li>thickness</li>
 </ul>
 <p>See also <cite>class:Command</cite> for accepted parameters.</p>
-<p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtSolidSection</span><span class="p">(</span><span class="n">Attributes</span><span class="p">(</span><span class="n">sec1</span><span class="p">),</span><span class="s1">&#39;section1&#39;</span><span class="p">))</span>
 <span class="go">*SOLID SECTION, ELSET=section1, MATERIAL=steel</span>
@@ -728,8 +742,8 @@ are to be applied.</li>
 <li>thickness</li>
 </ul>
 <p>See also <cite>class:Command</cite> for accepted parameters.</p>
-<p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sec1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">matname</span><span class="o">=</span><span class="s1">&#39;steel&#39;</span><span class="p">,</span><span class="n">thickness</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtSolidSection</span><span class="p">(</span><span class="n">Attributes</span><span class="p">(</span><span class="n">sec1</span><span class="p">),</span><span class="s1">&#39;section1&#39;</span><span class="p">))</span>
 <span class="go">*SOLID SECTION, ELSET=section1, MATERIAL=steel</span>
@@ -789,8 +803,8 @@ currently selected if no material name is specified</li>
 <p>The following holds for the BEAM SECTION:</p>
 <p>Recognized keys:</p>
 <ul class="simple">
-<li>sectiontype: ‘ARBITRARY’, ‘BOX’, ‘CIRC’, ‘HEX’, ‘I’, ‘L’, ‘PIPE’,
-‘RECT’, ‘TRAPEZOID’ or ‘ELBOW’</li>
+<li>sectiontype: &#8216;ARBITRARY&#8217;, &#8216;BOX&#8217;, &#8216;CIRC&#8217;, &#8216;HEX&#8217;, &#8216;I&#8217;, &#8216;L&#8217;, &#8216;PIPE&#8217;,
+&#8216;RECT&#8217;, &#8216;TRAPEZOID&#8217; or &#8216;ELBOW&#8217;</li>
 <li>material:</li>
 <li>data: list of tuples: data corresponding with the sectiontype.
 See Abaqus manual.</li>
@@ -809,7 +823,7 @@ See also <cite>func:fmtBeamSection</cite>.</p>
 <p>Recognized keys:</p>
 <ul class="simple">
 <li>all sectiontypes:<ul>
-<li>sectiontype (opt): ‘GENERAL’ (default), ‘CIRC’ or ‘RECT’</li>
+<li>sectiontype (opt): &#8216;GENERAL&#8217; (default), &#8216;CIRC&#8217; or &#8216;RECT&#8217;</li>
 <li>data (opt): list of tuples: section data (see Abaqus Manual).
 For some sections, the data may be specified by other arguments
 instead (see below).</li>
@@ -818,7 +832,7 @@ instead (see below).</li>
 </ul>
 </li>
 </ul>
-<p>Data specifying keys (only used if ‘data’ is not specified):</p>
+<p>Data specifying keys (only used if &#8216;data&#8217; is not specified):</p>
 <ul class="simple">
 <li>sectiontype GENERAL:<ul>
 <li>cross_section</li>
@@ -851,7 +865,7 @@ instead (see below).</li>
 <p>Recognized keys:</p>
 <ul class="simple">
 <li>all sectiontypes:<ul>
-<li>sectiontype (opt): ‘GENERAL’ (default), ‘CIRC’ or ‘RECT’</li>
+<li>sectiontype (opt): &#8216;GENERAL&#8217; (default), &#8216;CIRC&#8217; or &#8216;RECT&#8217;</li>
 <li>young_modulus</li>
 <li>shear_modulus</li>
 <li>density (opt): density of the material</li>
@@ -887,7 +901,7 @@ instead (see below).</li>
 <p>Recognized keys:</p>
 <ul class="simple">
 <li>all sectiontypes:<ul>
-<li>sectiontype (opt): ‘GENERAL’ (default), ‘CIRC’ or ‘RECT’</li>
+<li>sectiontype (opt): &#8216;GENERAL&#8217; (default), &#8216;CIRC&#8217; or &#8216;RECT&#8217;</li>
 <li>material</li>
 </ul>
 </li>
@@ -914,10 +928,10 @@ instead (see below).</li>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys:</p>
 <ul class="simple">
-<li>sectiontype: ‘JOIN’, ‘HINGE’, …</li>
+<li>sectiontype: &#8216;JOIN&#8217;, &#8216;HINGE&#8217;, ...</li>
 <li>behavior (opt): connector behavior name</li>
 <li>orientation (opt): connector orientation</li>
-<li>elimination (opt): ‘NO’ (default), ‘YES’</li>
+<li>elimination (opt): &#8216;NO&#8217; (default), &#8216;YES&#8217;</li>
 </ul>
 </dd></dl>
 
@@ -927,7 +941,7 @@ instead (see below).</li>
 <dd><p>Format a section of type spring or dashpot.</p>
 <p>Parameters (see also <cite>func:fmtSolidSection</cite>):</p>
 <ul class="simple">
-<li><cite>eltype</cite>: ‘SPRING’ or ‘DASHPOT’</li>
+<li><cite>eltype</cite>: &#8216;SPRING&#8217; or &#8216;DASHPOT&#8217;</li>
 </ul>
 <p>Recognized keys:</p>
 <ul class="simple">
@@ -940,13 +954,13 @@ per relative velocity.</li>
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSpringSection">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSpringSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSpringSection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Shorthand for <cite>fmtSpringOrDashpot(“SPRING”, section, setname)</cite></p>
+<dd><p>Shorthand for <cite>fmtSpringOrDashpot(&#8220;SPRING&#8221;, section, setname)</cite></p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtDashpotSection">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtDashpotSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtDashpotSection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Shorthand for <cite>fmtSpringOrDashpot(“SPRING”, section, setname)</cite></p>
+<dd><p>Shorthand for <cite>fmtSpringOrDashpot(&#8220;SPRING&#8221;, section, setname)</cite></p>
 </dd></dl>
 
 <dl class="function">
@@ -1029,7 +1043,7 @@ per relative velocity.</li>
 <li><p class="first">name: string. The surface name.</p>
 </li>
 <li><dl class="first docutils">
-<dt>surftype: string. Can assume values ‘ELEMENT’ or ‘NODE’ , other abaqus</dt>
+<dt>surftype: string. Can assume values &#8216;ELEMENT&#8217; or &#8216;NODE&#8217; , other abaqus</dt>
 <dd><p class="first last">surface types  or an empty string for special cases that do not need
 a</p>
 </dd>
@@ -1037,7 +1051,7 @@ a</p>
 </li>
 <li><dl class="first docutils">
 <dt>label (opt): string, or a list of strings storing the abaqus face or edge identifier</dt>
-<dd><p class="first last">It is only required for surftype == ‘ELEMENT’.</p>
+<dd><p class="first last">It is only required for surftype == &#8216;ELEMENT&#8217;.</p>
 </dd>
 </dl>
 </li>
@@ -1045,7 +1059,7 @@ a</p>
 </li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># This allow specifying a surface from an existing set of surface elements</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="c1"># This allow specifying a surface from an existing set of surface elements</span>
 <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="nb">set</span><span class="o">=</span><span class="s1">&#39;quad_set&#39;</span>  <span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;quad_surface&#39;</span><span class="p">,</span><span class="n">surftype</span><span class="o">=</span><span class="s1">&#39;element&#39;</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">&#39;SPOS&#39;</span><span class="p">)</span>
 
 <span class="c1"># This allow specifying a surface from already existing sets of brick elements</span>
@@ -1075,11 +1089,11 @@ a</p>
 <ul class="simple">
 <li>nodeset: refnode.</li>
 <li>name: the surface name</li>
-<li>surftype: ‘ELEMENT’ or ‘NODE’</li>
-<li>label: face or edge identifier (only required for surftype = ‘NODE’)</li>
+<li>surftype: &#8216;ELEMENT&#8217; or &#8216;NODE&#8217;</li>
+<li>label: face or edge identifier (only required for surftype = &#8216;NODE&#8217;)</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;AnalySurf&#39;</span><span class="p">,</span> <span class="n">nodeset</span> <span class="o">=</span> <span class="s1">&#39;REFNOD&#39;</span><span class="p">,</span> <span class="n">analyticalsurface</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;AnalySurf&#39;</span><span class="p">,</span> <span class="n">nodeset</span> <span class="o">=</span> <span class="s1">&#39;REFNOD&#39;</span><span class="p">,</span> <span class="n">analyticalsurface</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1095,7 +1109,7 @@ a</p>
 <p>Optional:</p>
 <ul class="simple">
 <li>cross_section (for node based interaction)</li>
-<li>friction : friction coeff or ‘rough’</li>
+<li>friction : friction coeff or &#8216;rough&#8217;</li>
 <li>surface behavior: no separation</li>
 <li>surface behavior: pressureoverclosure</li>
 </ul>
@@ -1107,14 +1121,14 @@ a</p>
 <dd><p>Format a contact property record.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>prop</cite>: a Property record having a key ‘contact’</li>
+<li><cite>prop</cite>: a Property record having a key &#8216;contact&#8217;</li>
 </ul>
 <p>Recognized keys:</p>
 <ul class="simple">
-<li>contact: string, one of ‘GENERAL’ or ‘PAIR’</li>
+<li>contact: string, one of &#8216;GENERAL&#8217; or &#8216;PAIR&#8217;</li>
 <li>interaction: string, the name of a surface interaction</li>
 </ul>
-<p>For ‘GENERAL’ contact:</p>
+<p>For &#8216;GENERAL&#8217; contact:</p>
 <ul class="simple">
 <li>include: tuple or list of tuples (surf1,surf2). surf1 and surf2 are
 the names of defined surfaces or an empty string. If surf1 is empty,
@@ -1124,7 +1138,7 @@ If both are empty, self contact between all surfaces is modeled.</li>
 <li>exclude (opt): tuple or list of tuples (surf1,surf2). Specifies names of
 surfaces on which no contact is to be modeled.</li>
 </ul>
-<p>For ‘PAIR’ contact:</p>
+<p>For &#8216;PAIR&#8217; contact:</p>
 <ul class="simple">
 <li>include: tuple or list of tuples (slave,master).
 slave and master are the names of defined surfaces.
@@ -1132,23 +1146,22 @@ Each tuple can optionally contain one or two more values, with the
 orientation of the tangential slip directions for the slave, resp.
 master surface. They are strings with the name of defined orientations.</li>
 </ul>
-<dl class="docutils">
-<dt>Examples:</dt>
-<dd><div class="first highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">PDB</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">PDB</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p1</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtContact</span><span class="p">(</span><span class="n">p1</span><span class="p">))</span>
 <span class="go">*CONTACT PAIR, INTERACTION=I1</span>
 <span class="go">s1, m1</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),(</span><span class="s1">&#39;s2&#39;</span><span class="p">,</span><span class="s1">&#39;m2&#39;</span><span class="p">)],</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),(</span><span class="s1">&#39;s2&#39;</span><span class="p">,</span><span class="s1">&#39;m2&#39;</span><span class="p">)],</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtContact</span><span class="p">(</span><span class="n">p2</span><span class="p">))</span>
 <span class="go">*CONTACT PAIR, INTERACTION=I1</span>
 <span class="go">s1, m1</span>
 <span class="go">s2, m2</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g1</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;general&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g1</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;general&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtContact</span><span class="p">(</span><span class="n">g1</span><span class="p">))</span>
 <span class="go">*CONTACT</span>
 <span class="go">*CONTACT INCLUSIONS</span>
@@ -1157,7 +1170,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <span class="go">s1, m1, i1</span>
 </pre></div>
 </div>
-<div class="last highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g2</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;general&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),(</span><span class="s1">&#39;s2&#39;</span><span class="p">,</span><span class="s1">&#39;m2&#39;</span><span class="p">)],</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g2</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;general&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),(</span><span class="s1">&#39;s2&#39;</span><span class="p">,</span><span class="s1">&#39;m2&#39;</span><span class="p">)],</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtContact</span><span class="p">(</span><span class="n">g2</span><span class="p">))</span>
 <span class="go">*CONTACT</span>
 <span class="go">*CONTACT INCLUSIONS</span>
@@ -1168,8 +1181,6 @@ master surface. They are strings with the name of defined orientations.</li>
 <span class="go">s2, m2, i1</span>
 </pre></div>
 </div>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="function">
@@ -1183,7 +1194,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <li>interaction: interaction properties : name or Dict</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;contact0&#39;</span><span class="p">,</span><span class="n">interaction</span><span class="o">=</span><span class="n">Interaction</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span><span class="s1">&#39;contactprop&#39;</span><span class="p">,</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;contact0&#39;</span><span class="p">,</span><span class="n">interaction</span><span class="o">=</span><span class="n">Interaction</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span><span class="s1">&#39;contactprop&#39;</span><span class="p">,</span>
 <span class="n">surfacebehavior</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pressureoverclosure</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;hard&#39;</span><span class="p">,</span><span class="s1">&#39;linear&#39;</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">]),</span>
 <span class="n">master</span> <span class="o">=</span><span class="s1">&#39;quadtubeINTSURF1&#39;</span><span class="p">,</span>  <span class="n">slave</span><span class="o">=</span><span class="s1">&#39;hexstentEXTSURF&#39;</span><span class="p">,</span> <span class="n">contacttype</span><span class="o">=</span><span class="s1">&#39;NODE TO SURFACE&#39;</span><span class="p">)</span>
 </pre></div>
@@ -1209,7 +1220,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <li>tiednset (it cannot be used in combination with positiontolerance)</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">constraint</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;constr1&#39;</span><span class="p">,</span> <span class="n">adjust</span> <span class="o">=</span> <span class="s1">&#39;no&#39;</span><span class="p">,</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">constraint</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;constr1&#39;</span><span class="p">,</span> <span class="n">adjust</span> <span class="o">=</span> <span class="s1">&#39;no&#39;</span><span class="p">,</span>
 <span class="n">master</span> <span class="o">=</span> <span class="s1">&#39;hexstentbarSURF&#39;</span><span class="p">,</span> <span class="n">slave</span> <span class="o">=</span> <span class="s1">&#39;hexstentEXTSURF&#39;</span><span class="p">,</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;NODE TO SURFACE&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1226,7 +1237,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <li>data</li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">initialcondition</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">nodes</span> <span class="o">=</span><span class="s1">&#39;Nall&#39;</span><span class="p">,</span> <span class="nb">type</span> <span class="o">=</span> <span class="s1">&#39;TEMPERATURE&#39;</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="mf">37.</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">initialcondition</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">nodes</span> <span class="o">=</span><span class="s1">&#39;Nall&#39;</span><span class="p">,</span> <span class="nb">type</span> <span class="o">=</span> <span class="s1">&#39;TEMPERATURE&#39;</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="mf">37.</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1245,7 +1256,7 @@ master surface. They are strings with the name of defined orientations.</li>
 </li>
 </ul>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eq1</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">equation</span><span class="o">=</span><span class="p">[(</span><span class="mi">9</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mi">32</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">)])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eq2</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">equation</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;seta&#39;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)])</span>
 
@@ -1280,24 +1291,24 @@ master surface. They are strings with the name of defined orientations.</li>
 <dt id="plugins.fe_abq.fmtBoundary">
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtBoundary</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtBoundary" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format nodal boundary conditions.</p>
-<p>prop is a node property record having the ‘bound’ key.</p>
+<p>prop is a node property record having the &#8216;bound&#8217; key.</p>
 <p>Recognized keys:</p>
 <ul class="simple">
 <li>bound : either of:<ul>
 <li>a string, representing a standard set of boundary conditions</li>
 <li>a list of 6 integer values (0 or 1) corresponding with the 6
 degrees of freedom UX,UY,UZ,RX,RY,RZ. The dofs corresponding
-to the 1’s will be restrained (given a value 0.0).</li>
+to the 1&#8217;s will be restrained (given a value 0.0).</li>
 <li>a list of tuples (dofid, value) : this allows for nonzero
 boundary values to be specified. NOTE: this can also be
-achieved by a ‘displ’ keyword (see writeDisplacements) and
+achieved by a &#8216;displ&#8217; keyword (see writeDisplacements) and
 that is the prefered way of specifying nonzero boundary conditions.</li>
 </ul>
 </li>
-<li>op (opt): ‘MOD’ (default) or ‘NEW’. By default, the boundary conditions
+<li>op (opt): &#8216;MOD&#8217; (default) or &#8216;NEW&#8217;. By default, the boundary conditions
 are applied as a modification of the existing boundary conditions, i.e.
 initial conditions and conditions from previous steps remain in effect.
-The user can set op=’NEW’ to remove the previous conditions. This will
+The user can set op=&#8217;NEW&#8217; to remove the previous conditions. This will
 remove ALL conditions of the same type.</li>
 <li>ampl (opt): string: specifies the name of an amplitude that is to be
 multiplied with the values to have the time history of the variable.
@@ -1306,7 +1317,7 @@ discouraged (see above).</li>
 <li>options (opt): string that is added as is to the command line.</li>
 </ul>
 <p>Examples:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># The following are quivalent</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="c1"># The following are quivalent</span>
 <span class="n">P</span><span class="o">.</span><span class="n">nodeProp</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;init&#39;</span><span class="p">,</span><span class="nb">set</span><span class="o">=</span><span class="s1">&#39;setA&#39;</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;pinned_nodes&#39;</span><span class="p">,</span><span class="n">bound</span><span class="o">=</span><span class="s1">&#39;pinned&#39;</span><span class="p">)</span>
 <span class="n">P</span><span class="o">.</span><span class="n">nodeProp</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;init&#39;</span><span class="p">,</span><span class="nb">set</span><span class="o">=</span><span class="s1">&#39;setA&#39;</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;pinned_nodes&#39;</span><span class="p">,</span><span class="n">bound</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 
@@ -1330,8 +1341,8 @@ discouraged (see above).</li>
 <code class="descclassname">plugins.fe_abq.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em>, <em>name='Nall'</em>, <em>nofs=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write nodal coordinates.</p>
 <p>The nodes are added to the named node set.
-If a name different from ‘Nall’ is specified, the nodes will also
-be added to a set named ‘Nall’.
+If a name different from &#8216;Nall&#8217; is specified, the nodes will also
+be added to a set named &#8216;Nall&#8217;.
 The nofs specifies an offset for the node numbers.
 The default is 1, because Abaqus numbering starts at 1.</p>
 </dd></dl>
@@ -1342,8 +1353,8 @@ The default is 1, because Abaqus numbering starts at 1.</p>
 <dd><p>Write element group of given type.</p>
 <p>elems is the list with the element node numbers.
 The elements are added to the named element set.
-If a name different from ‘Eall’ is specified, the elements will also
-be added to a set named ‘Eall’.
+If a name different from &#8216;Eall&#8217; is specified, the elements will also
+be added to a set named &#8216;Eall&#8217;.
 The eofs and nofs specify offsets for element and node numbers.
 The default is 1, because Abaqus numbering starts at 1.
 If eid is specified, it contains the element numbers increased with eofs.</p>
@@ -1369,10 +1380,10 @@ or a list of names the name of another already defined set.</p>
 <p>Recognized keys:</p>
 <ul class="simple">
 <li>distribution: string. Name of the distribution.</li>
-<li>location:string. can assume values ‘ELEMENT’,’NODE’ or ‘NONE’</li>
+<li>location:string. can assume values &#8216;ELEMENT&#8217;,&#8217;NODE&#8217; or &#8216;NONE&#8217;</li>
 <li><dl class="first docutils">
 <dt>table: arraylike. The array needs to be passed as should be written in the</dt>
-<dd>abaqus data line. Every row is a new line and it is in the form [element_or_node_number,data1,data2, …].
+<dd>abaqus data line. Every row is a new line and it is in the form [element_or_node_number,data1,data2, ...].
 NB For the first line used in Abaqus as default, the element_or_node_number should be an empty string.</dd>
 </dl>
 </li>
@@ -1393,20 +1404,20 @@ NB For the first line used in Abaqus as default, the element_or_node_number shou
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>prop</cite> is a list of node property records containing one (or more)
-of the keys ‘displ’, ‘veloc’ ‘accel’.</li>
-<li><cite>btype</cite> is the boundary type: one of ‘displacement’, ‘velocity’ or
-‘acceleration’</li>
+of the keys &#8216;displ&#8217;, &#8216;veloc&#8217; &#8216;accel&#8217;.</li>
+<li><cite>btype</cite> is the boundary type: one of &#8216;displacement&#8217;, &#8216;velocity&#8217; or
+&#8216;acceleration&#8217;</li>
 </ul>
 <p>Recognized property keys:</p>
 <ul class="simple">
 <li>displ, veloc, accel: each is optional and is a list of tuples
 (dofid, value), for respectively the displacement, velocity or
-acceleration. A special value ‘reset’ may also be specified to
+acceleration. A special value &#8216;reset&#8217; may also be specified to
 reset  the prescribed condition for these variables.</li>
-<li>op (opt): ‘MOD’ (default) or ‘NEW’. By default, the boundary conditions
+<li>op (opt): &#8216;MOD&#8217; (default) or &#8216;NEW&#8217;. By default, the boundary conditions
 are applied as a modification of the existing boundary conditions, i.e.
 initial conditions and conditions from previous steps remain in effect.
-The user can set op=’NEW’ to remove the previous conditions. This will
+The user can set op=&#8217;NEW&#8217; to remove the previous conditions. This will
 remove ALL conditions of the same type.</li>
 <li>ampl (opt): string: specifies the name of an amplitude that is to be
 multiplied with the values to have the time history of the variable.</li>
@@ -1420,25 +1431,25 @@ multiplied with the values to have the time history of the variable.</li>
 <dd><p>Format a load input block.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>key</cite>: load type, one of: ‘cload’, ‘dload’ or ‘dsload’</li>
+<li><cite>key</cite>: load type, one of: &#8216;cload&#8217;, &#8216;dload&#8217; or &#8216;dsload&#8217;</li>
 <li><cite>prop</cite>: a node property record containing the specified key.</li>
 </ul>
 <p>Recognized keys:
-- op (opt): string: ‘MOD’ or ‘NEW’. See <cite>func:writeDisplacements</cite>.
+- op (opt): string: &#8216;MOD&#8217; or &#8216;NEW&#8217;. See <cite>func:writeDisplacements</cite>.
 - ampl (opt): string: amplitude name. See <cite>func:writeDisplacements</cite>.
 - options (opt): string: see <cite>func:fmtKeyWord</cite>
 - extra (opt): string: see <cite>func:fmtKeyWord</cite></p>
-<p>For load type ‘cload’:</p>
+<p>For load type &#8216;cload&#8217;:</p>
 <ul class="simple">
 <li>set: node set on which to apply the load</li>
 <li>cload: list of tuples (dofid, magnitude)</li>
 </ul>
-<p>For load type ‘dload’:</p>
+<p>For load type &#8216;dload&#8217;:</p>
 <ul class="simple">
 <li>set: element set on which to apply the load</li>
 <li>dload: ElemLoad or data</li>
 </ul>
-<p>For load type ‘dsload’:</p>
+<p>For load type &#8216;dsload&#8217;:</p>
 <ul class="simple">
 <li>surface: string: name of surface on which to apply the load</li>
 <li>dsload: ElemLoad or data</li>
@@ -1462,7 +1473,7 @@ multiplied with the values to have the time history of the variable.</li>
 t=[0,1]
 a=[0,0.5]
 amp = Amplitude(data=column_stack([t,a]))
-P.Prop(amplitude=amp,name=’ampl1’,options=’definition=TABULAR,smooth=0.1’)</p>
+P.Prop(amplitude=amp,name=&#8217;ampl1&#8217;,options=&#8217;definition=TABULAR,smooth=0.1&#8217;)</p>
 </dd></dl>
 
 <dl class="function">
@@ -1474,13 +1485,13 @@ P.Prop(amplitude=amp,name=’ampl1’,options=’definition=TABULAR,smooth=0.1�
 <li><cite>set</cite>: a single item or a list of items, where each item is either
 a property number or a node set name for which the results should
 be written</li>
-<li><cite>output</cite> is either <code class="docutils literal notranslate"><span class="pre">FILE</span></code> (for .fil output) or <code class="docutils literal notranslate"><span class="pre">PRINT</span></code> (for .dat
+<li><cite>output</cite> is either <code class="docutils literal"><span class="pre">FILE</span></code> (for .fil output) or <code class="docutils literal"><span class="pre">PRINT</span></code> (for .dat
 output)(Abaqus/Standard only)</li>
 <li><cite>freq</cite> is the output frequency in increments (0 = no output)</li>
 </ul>
 <p>Extra arguments:</p>
 <ul class="simple">
-<li><cite>globalaxes</cite>: If ‘YES’, the requested output is returned in the global
+<li><cite>globalaxes</cite>: If &#8216;YES&#8217;, the requested output is returned in the global
 axes. Default is to use the local axes wherever defined.</li>
 </ul>
 <p>Extra arguments for output=``PRINT``:</p>
@@ -1488,8 +1499,8 @@ axes. Default is to use the local axes wherever defined.</li>
 <li><cite>summary</cite>: if True, a summary with minimum and maximum is written</li>
 <li><cite>total</cite>: if True, sums the values for each key</li>
 </ul>
-<p>‘Remark that the <cite>kind</cite> argument is not used, but is included so that we can
-easily call it with a <cite>Results</cite> dict as arguments.’</p>
+<p>&#8216;Remark that the <cite>kind</cite> argument is not used, but is included so that we can
+easily call it with a <cite>Results</cite> dict as arguments.&#8217;</p>
 </dd></dl>
 
 <dl class="function">
@@ -1501,7 +1512,7 @@ easily call it with a <cite>Results</cite> dict as arguments.’</p>
 <li><cite>set</cite>: a single item or a list of items, where each item is either
 a property number or an element set name for which the results should
 be written</li>
-<li><cite>output</cite> is either <code class="docutils literal notranslate"><span class="pre">FILE</span></code> (for .fil output) or <code class="docutils literal notranslate"><span class="pre">PRINT</span></code> (for .dat
+<li><cite>output</cite> is either <code class="docutils literal"><span class="pre">FILE</span></code> (for .fil output) or <code class="docutils literal"><span class="pre">PRINT</span></code> (for .dat
 output)(Abaqus/Standard only)</li>
 <li><cite>freq</cite> is the output frequency in increments (0 = no output)</li>
 </ul>
@@ -1510,20 +1521,20 @@ output)(Abaqus/Standard only)</li>
 <li><p class="first"><cite>pos</cite>: Position of the points in the elements at which the results are
 written. Should be one of:</p>
 <ul class="simple">
-<li>‘INTEGRATION POINTS’ (default)</li>
-<li>‘CENTROIDAL’</li>
-<li>‘NODES’</li>
-<li>‘AVERAGED AT NODES’</li>
+<li>&#8216;INTEGRATION POINTS&#8217; (default)</li>
+<li>&#8216;CENTROIDAL&#8217;</li>
+<li>&#8216;NODES&#8217;</li>
+<li>&#8216;AVERAGED AT NODES&#8217;</li>
 </ul>
 <p>Non-default values are only available for ABAQUS/Standard.</p>
 </li>
 </ul>
-<p>Extra arguments for output=’PRINT’:</p>
+<p>Extra arguments for output=&#8217;PRINT&#8217;:</p>
 <ul class="simple">
 <li><cite>summary</cite>: if True, a summary with minimum and maximum is written</li>
 <li><cite>total</cite>: if True, sums the values for each key</li>
 </ul>
-<p>Remark: the <code class="docutils literal notranslate"><span class="pre">kind</span></code> argument is not used, but is included so that we can
+<p>Remark: the <code class="docutils literal"><span class="pre">kind</span></code> argument is not used, but is included so that we can
 easily call it with a Results dict as arguments</p>
 </dd></dl>
 
@@ -1568,22 +1579,22 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_post.html" title="11. plugins.fe_post — A class for holding results from Finite Element simulations."
+          <a href="plugins.fe_post.html" title="44. plugins.fe_post — A class for holding results from Finite Element simulations."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.fe.html" title="9. plugins.fe — Finite Element Models in pyFormex."
+          <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 22, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>

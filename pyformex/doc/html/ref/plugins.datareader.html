@@ -1,12 +1,12 @@
 
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,21 +31,34 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>6. plugins.datareader — Numerical data reader &#8212; pyFormex 1.0.5-a1 documentation</title>
+    <title>39. plugins.datareader — Numerical data reader &#8212; pyFormex 1.0.5-a2 documentation</title>
 
+    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '1.0.5-a2',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  false
+      };
+    </script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="7. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
-    <link rel="prev" title="5. plugins.curve — Definition of curves in pyFormex." href="plugins.curve.html" />
+    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
+    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
+    <link rel="next" title="40. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
+    <link rel="prev" title="38. plugins.curve — Definition of curves in pyFormex." href="plugins.curve.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head><body>
+  </head>
+  <body role="document">
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -64,44 +77,47 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.dxf.html" title="7. plugins.dxf — Read/write geometry in DXF format."
+          <a href="plugins.dxf.html" title="40. plugins.dxf — Read/write geometry in DXF format."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.curve.html" title="5. plugins.curve — Definition of curves in pyFormex."
+          <a href="plugins.curve.html" title="38. plugins.curve — Definition of curves in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">6. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-datareader">6.1. Classes defined in module plugins.datareader</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-datareader">6.2. Functions defined in module plugins.datareader</a></li>
+<li><a class="reference internal" href="#">39. <code class="docutils literal"><span class="pre">plugins.datareader</span></code> &#8212; Numerical data reader</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-datareader">39.1. Functions defined in module plugins.datareader</a></li>
 </ul>
 </li>
 </ul>
 
+
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.curve.html"
-                        title="previous chapter">5. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a></p>
+                        title="previous chapter">38. <code class="docutils literal"><span class="pre">plugins.curve</span></code> &#8212; Definition of curves in pyFormex.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.dxf.html"
-                        title="next chapter">7. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></p>
+                        title="next chapter">40. <code class="docutils literal"><span class="pre">plugins.dxf</span></code> &#8212; Read/write geometry in DXF format.</a></p>
+  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
-    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
-    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
+<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+
         </div>
       </div>
 
@@ -111,12 +127,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.datareader">
-<span id="plugins-datareader-numerical-data-reader"></span><span id="sec-ref-plugins-datareader"></span><h1>6. <a class="reference internal" href="#module-plugins.datareader" title="plugins.datareader: Numerical data reader"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.datareader</span></code></a> — Numerical data reader<a class="headerlink" href="#module-plugins.datareader" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="classes-defined-in-module-plugins-datareader">
-<h2>6.1. Classes defined in module plugins.datareader<a class="headerlink" href="#classes-defined-in-module-plugins-datareader" title="Permalink to this headline">¶</a></h2>
-</div>
+<span id="plugins-datareader-numerical-data-reader"></span><span id="sec-ref-plugins-datareader"></span><h1>39. <a class="reference internal" href="#module-plugins.datareader" title="plugins.datareader: Numerical data reader"><code class="xref py py-mod docutils literal"><span class="pre">plugins.datareader</span></code></a> &#8212; Numerical data reader<a class="headerlink" href="#module-plugins.datareader" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="functions-defined-in-module-plugins-datareader">
-<h2>6.2. Functions defined in module plugins.datareader<a class="headerlink" href="#functions-defined-in-module-plugins-datareader" title="Permalink to this headline">¶</a></h2>
+<h2>39.1. Functions defined in module plugins.datareader<a class="headerlink" href="#functions-defined-in-module-plugins-datareader" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.datareader.splitFloat">
 <code class="descclassname">plugins.datareader.</code><code class="descname">splitFloat</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.datareader.splitFloat" title="Permalink to this definition">¶</a></dt>
@@ -124,19 +137,19 @@
 <p>If the beginning of the string matches a floating point number,
 a list is returned with the float and the remainder of the string;
 if not, None is returned.
-Example: <code class="docutils literal notranslate"><span class="pre">splitFloat('123e4rt345e6')</span></code> returns <code class="docutils literal notranslate"><span class="pre">[1230000.0,</span> <span class="pre">'rt345e6']</span></code></p>
+Example: <code class="docutils literal"><span class="pre">splitFloat('123e4rt345e6')</span></code> returns <code class="docutils literal"><span class="pre">[1230000.0,</span> <span class="pre">'rt345e6']</span></code></p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.datareader.readData">
 <code class="descclassname">plugins.datareader.</code><code class="descname">readData</code><span class="sig-paren">(</span><em>s</em>, <em>type</em>, <em>strict=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.datareader.readData" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read data from a line matching the ‘type’ specification.</p>
+<dd><p>Read data from a line matching the &#8216;type&#8217; specification.</p>
 <p>This is a powerful function for reading, interpreting and converting
 numerical data from a string. Fields in the string s are separated by
-commas. The ‘type’ argument is a list where each element specifies how
+commas. The &#8216;type&#8217; argument is a list where each element specifies how
 the corresponding field should be interpreted. Available values are
-‘int’, ‘float’ or some unit (‘kg’, ‘m’, etc.).
-If the type field is ‘int’ or ‘float’, the data field is converted to
+&#8216;int&#8217;, &#8216;float&#8217; or some unit (&#8216;kg&#8217;, &#8216;m&#8217;, etc.).
+If the type field is &#8216;int&#8217; or &#8216;float&#8217;, the data field is converted to
 the matching type.
 If the type field is a unit, the data field should be a number and a
 unit separated by space or not, or just a number. If it is just a number,
@@ -149,12 +162,12 @@ the returned list will correspond to the shortest of both and the surplus
 data or types are ignored, UNLESS the strict flag has been set, in which
 case a RuntimError is raised.
 Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">readData</span><span class="p">(</span><span class="s1">&#39;12, 13, 14.5e3, 12 inch, 1hr, 31kg &#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;int&#39;</span><span class="p">,</span><span class="s1">&#39;float&#39;</span><span class="p">,</span><span class="s1">&#39;kg&#39;</span><span class="p">,</span><span class="s1">&#39;cm&#39;</span><span class="p">,</span><span class="s1">&#39;s&#39;</span><span class="p">])</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">readData</span><span class="p">(</span><span class="s1">&#39;12, 13, 14.5e3, 12 inch, 1hr, 31kg &#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;int&#39;</span><span class="p">,</span><span class="s1">&#39;float&#39;</span><span class="p">,</span><span class="s1">&#39;kg&#39;</span><span class="p">,</span><span class="s1">&#39;cm&#39;</span><span class="p">,</span><span class="s1">&#39;s&#39;</span><span class="p">])</span>
 </pre></div>
 </div>
-<p>returns <code class="docutils literal notranslate"><span class="pre">[12,</span> <span class="pre">13.0,</span> <span class="pre">14500.0,</span> <span class="pre">30.48,</span> <span class="pre">3600.0]</span></code></p>
+<p>returns <code class="docutils literal"><span class="pre">[12,</span> <span class="pre">13.0,</span> <span class="pre">14500.0,</span> <span class="pre">30.48,</span> <span class="pre">3600.0]</span></code></p>
 <p>..warning</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>You need to have the GNU ``units`` command installed for the unit
+<div class="highlight-default"><div class="highlight"><pre><span></span>You need to have the GNU ``units`` command installed for the unit
 conversion to work.
 </pre></div>
 </div>
@@ -179,22 +192,22 @@ conversion to work.
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.dxf.html" title="7. plugins.dxf — Read/write geometry in DXF format."
+          <a href="plugins.dxf.html" title="40. plugins.dxf — Read/write geometry in DXF format."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.curve.html" title="5. plugins.curve — Definition of curves in pyFormex."
+          <a href="plugins.curve.html" title="38. plugins.curve — Definition of curves in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2018, Benedict Verhegghe.
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Oct 25, 2018.
+      Last updated on Jan 22, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
     </span>
     </div>
   </body>
