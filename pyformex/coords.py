@@ -1933,7 +1933,7 @@ class Coords(ndarray):
         cs: :class:`CoordSys`
             The final coordinate system.
         cs0: :class:`CoordSys`, optional
-            The initial coordinate system. If not provided, the globale
+            The initial coordinate system. If not provided, the global
             coordinate system is used.
 
         Returns
@@ -1961,12 +1961,11 @@ class Coords(ndarray):
         fromCS: transfrom coordinates from another CS
 
         """
-        from pyformex.coordsys import CoordSys
         if cs0 is not None:
             f = self.toCS(cs0)
         else:
             f = self
-        return self.fromCS(cs)
+        return f.fromCS(cs)
 
 
     def position(self, x, y):
