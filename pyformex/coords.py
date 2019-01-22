@@ -56,8 +56,8 @@ class Coords(ndarray):
     #
     # :DEV
     # Because we have a __new__ constructor and no __init__,
-    # we have to list the arguments explicitely in the first line
-    # of the docstring.
+    # we have to put the signature of the object creation explicitely
+    # in the first line of the docstring.
     #
     """Coords(data=None,dtyp=Float,copy=False)
 
@@ -91,7 +91,13 @@ class Coords(ndarray):
     do not change the original Coords object, but return a new object.
     Some methods however have an `inplace` option that allows the user
     to force coordinates to be changed in place. This option is seldom
-    used however.
+    used however: rather we conveniently use statements like::
+
+        X = X.some_transform()
+
+    and Python can immediately free and recollect the memory used for the old
+    object X.
+
 
     Parameters
     ----------
@@ -194,7 +200,6 @@ class Coords(ndarray):
      [ 1. 1. 0.]
      [ 0. 1. 0.]]
 
-
     """
 
     #
@@ -264,6 +269,7 @@ class Coords(ndarray):
     @staticmethod
     def __is_valid__(obj):
         return obj.shape[-1] == 3
+
 
     # overload some some ndarray methods that could easily return
     # invalid Coords
@@ -768,6 +774,32 @@ class Coords(ndarray):
         """
         X0, X1 = self.bbox()
         return X1-X0
+
+
+    def maxsize(self):
+        """Return the maximum size of a Coords in any coordinate direction.
+
+        Returns
+        -------
+        : float
+            The maximum length of any edge of the bounding box.
+
+        Notes
+        -----
+        This is a convenient shorthand for `self.sizes().max()`.
+
+        See Also
+        --------
+        sizes: return the length of the bounding box along global axes
+        bbox: return the bounding box
+
+        Examples
+        --------
+        >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).maxsize())
+        3.0
+
+        """
+        return self.sizes().max()
 
 
     def dsize(self):
@@ -1981,7 +2013,7 @@ class Coords(ndarray):
         Parameters
         ----------
         x: float array-like (3,3)
-            Original coordinates of three non-colinear points. These points
+            Original coordinates of three non-collinear points. These points
             can be be part of the Coords or not.
         y: float array-like (3,3)
             Final coordinates of the three points.
@@ -3240,7 +3272,7 @@ class Coords(ndarray):
         A random amount is added to each individual coordinate of the Coords.
         The maximum difference of the coordinates from their original value
         is controled by two parameters `rsize` and `asize` and will not
-        exceed ``asize+rsize*self.sizes().max()``.
+        exceed ``asize+rsize*self.maxsize()``.
 
         Parameters
         ----------
@@ -3256,7 +3288,7 @@ class Coords(ndarray):
         >>> print((abs(X.addNoise(0.1) - X) < 0.1 * X.sizes()).all())
         True
         """
-        max = asize + rsize * self.sizes().max()
+        max = asize + rsize * self.maxsize()
         return self + randomNoise(self.shape, -max, +max)
 
 
@@ -3381,28 +3413,55 @@ class Coords(ndarray):
 
 
     def boxes(self,ppb=1,shift=0.5,minsize=1.e-5):
-        """Create a grid of equally sized boxes spanning the points x.
+        """Create a grid of equally sized boxes spanning the :class:`Coords`.
 
-        A regular 3D grid of equally sized boxes is created spanning all
-        the points `x`. The size, position and number of boxes are determined
-        from the specified parameters.
+        A regular 3D grid of equally sized boxes is created enclosing all
+        the points of the Coords. The size, position and number of boxes
+        are determined from the specified parameters.
 
-        Parameters:
+        Parameters
+        ----------
+        ppb: int
+            Average number of points per box. The box sizes and number
+            of boxes will be determined to approximate this number.
+        shift: float (0.0 .. 1.0)
+            Relative shift value for the grid. Applying a shift of 0.5
+            will make the lowest coordinate values fall at the center
+            of the outer boxes.
+        minsize: float
+            Absolute minimal size of the boxes, in each coordinate direction.
 
-        - `ppb`: int: mean number of points per box. The box sizes and
-          number of boxes will be determined to approximate this number.
-        - `shift`: float (0.0 .. 1.0): a relative shift value for the grid.
-          Applying a shift of 0.5 will make the lowest coordinate values fall
-          at the center of the outer boxes.
-        - `minsize`: float: minimum absolute size of the boxes (same in each
-          coordinate direction).
+        Returns
+        -------
+        ox: float array (3,)
+            The minimal coordinates of the box grid.
+        dx: float array (3,)
+            The box size in the three global axis directions.
+        nx: int array (3,)
+            Number of boxes in each of the coordinate directions.
 
-        Returns a tuple of:
+        Notes
+        -----
+        The primary purpose of this method is its use in the :meth:`fuse`
+        method. The boxes allow to quickly label the points inside each
+        box with an integer value (the box number), so that it becomes
+        easy to find close points by their same label.
 
-        - `ox`: float array (3): minimal coordinates of the box grid,
-        - `dx`: float array (3): box size in the three axis directions,
-        - `nx`: in array (3): number of boxes in each of the coordinate
-          directions.
+        Because of the possibility that two very close points fall in
+        different boxes (if they happen to be close to a box border),
+        procedures based on these boxes are often repeated twice, with
+        a different shift value.
+
+        Examples
+        --------
+        >>> X = Coords([[5,3,0],[2,4,3],[2,3,3],[5,6,2]])
+        >>> print(*X.boxes())
+        [ 0.5  1.5 -1.5] [ 3.  3.  3.] [2 2 2]
+        >>> print(* X.boxes(shift=0.1))
+        [ 1.7  2.7 -0.3] [ 3.  3.  3.] [2 2 2]
+        >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
+        >>> print(*X.boxes())
+        [ 0.98  0.98 -0.02] [ 0.03  0.03  0.03] [4 1 1]
         """
         # serialize points
         x = self.reshape(-1, 3)
@@ -3438,44 +3497,60 @@ class Coords(ndarray):
 
 
     def fuse(self,ppb=1,shift=0.5,rtol=1.e-5,atol=1.e-5,repeat=True):
-        """Find (almost) identical nodes and return a compressed set.
+        """Find (almost) coinciding points and return a compressed set.
 
-        This method finds the points that are very close and replaces them
-        with a single point.
+        This method finds the points that are very close to each other
+        and replaces them with a single point. See Notes below for
+        explanation about the method being used and the parameters being
+        used. In most cases, `atol` and `rtol` are probably the only
+        ones you want to change from the defaults. Two points will be
+        considered the same if all their coordinates differ less than
+        `rtol` relatively, and less than `atol` absolutely.
 
-        Parameters: (for explanation, see below: Method)
+        Parameters
+        ----------
+        ppb: int, optional
+            Average number of points per box. The box sizes and number
+            of boxes will be determined to approximate this number.
+        shift: float (0.0 .. 1.0), optional
+            Relative shift value for the box grid. Applying a shift of 0.5
+            will make the lowest coordinate values fall at the center
+            of the outer boxes.
+        rtol: float, optional
+            Relative tolerance used when considering two points for fusing.
+        atol: float, optional
+            Absolute tolerance used when considering two points for fusing.
+        repeat: bool, optional
+            If True, repeat the procedure with a second shift value.
 
-        - `ppb`: int: targeted number of points per box.
-        - `shift`: float: relative shift to be applied on the boxes.
-        - `rtol`: float: relative tolerance to consider points for fusing.
-        - `atol`: float: absolute tolerance to consider points for fusing.
-        - `repeat`: bool: if True, repeat the procedure with a second shift
-          value.
+        Returns
+        -------
+        coords: Coords object (npts,3)
+            The unique points obtained from merging the very close points
+            of a Coords.
+        index: int array
+            An index in the unique coordinates array `coords` for each of
+            the original points. The shape of the index array is equal to
+            the point shape of the input Coords (``self.pshape()``). All
+            the values are in the range 0..npts.
 
-        Returns a tuple of two arrays:
 
-        - `coords`: the unique points as a :class:`Coords` object with shape
-          (npoints,3),
-        - `index`: an int array holding an index in the unique
-          coordinates array for each of the original nodes. The shape of
-          the index array is equal to the shape of the input coords array
-          minus the last dimension (also given by self.pshape()).
-
-        Method:
-
+        Notes
+        -----
         The procedure works by first dividing the 3D space in a number of
-        equally sized boxes, with a mean population of ppb.
-        The boxes are numbered in the 3 directions and a unique integer scalar
-        is computed, that is then used to sort the nodes.
-        Then only nodes inside the same box are compared on almost equal
-        coordinates, using the numpy allclose() function. Two coordinates are
-        considered close if they are within a relative tolerance rtol or
-        absolute tolerance atol. See numpy for detail. The default atol is
-        set larger than in numpy, because pyFormex typically runs with single
-        precision.
-        Close nodes are replaced by a single one.
+        equally sized boxes, with a average population of `ppb` points. The
+        arguments `pbb` and `shift` are passed to :meth:`boxes` for this
+        purpose.
+        The boxes are identified by 3 integer coordinates, from which a
+        unique integer scalar is computed, which is then used to sort the
+        points.
+        Finally only the points inside the same box need to be compared.
+        Two points are considered equal if all their coordinates differ less
+        than the maximum of `atol` and `rtol * self.maxsize()`.
+        Points considered very close are replaced by a single one, and an index
+        is kept from the original points to the new list of points.
 
-        Running the procedure once does not guarantee to find all close nodes:
+        Running the procedure once does not guarantee finding all close nodes:
         two close nodes might be in adjacent boxes. The performance hit for
         testing adjacent boxes is rather high, and the probability of separating
         two close nodes with the computed box limits is very small.
@@ -3484,15 +3559,21 @@ class Coords(ndarray):
         Specifying repeat=True will automatically do this with a second
         shift value equal to shift+0.25.
 
-        Example:
+        Because fusing points is a very important and frequent step in many
+        geometrical modeling and conversion procedures, the core part of
+        this function is available in a C as well as a Python version,
+        in the module pyformex.lib.misc. The much faster C version will be used
+        if available.
 
-          >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
-          >>> x,e = X.fuse(atol=0.01)
-          >>> print(x)
-          [[ 1.  1.  0. ]
-           [ 1.1 1.  0. ]]
-          >>> print(e)
-          [0 0 1]
+        Examples
+        --------
+        >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
+        >>> x,e = X.fuse(atol=0.01)
+        >>> print(x)
+        [[ 1.  1.  0. ]
+         [ 1.1 1.  0. ]]
+        >>> print(e)
+        [0 0 1]
 
         """
         from pyformex.lib import misc
@@ -3503,7 +3584,8 @@ class Coords(ndarray):
         if repeat:
             # Apply twice with different shift value
             coords, index = self.fuse(ppb, shift, rtol, atol, repeat=False)
-            coords, index2 = coords.fuse(ppb, shift+0.25, rtol, atol, repeat=False)
+            newshift = shift + (0.25 if shift <= 0.5 else -0.25)
+            coords, index2 = coords.fuse(ppb, newshift, rtol, atol, repeat=False)
             index = index2[index]
             return coords, index
 
@@ -3530,12 +3612,12 @@ class Coords(ndarray):
         # rearrange the data according to the sort order
         val = val[srt]
         x = x[srt]
-        # make sure we use int32 (for the fast fuse function)
+        # make sure we use int32 (for the fast C fuse function)
         # Using int32 limits this procedure to 10**9 points, which is more
         # than enough for all practical purposes
         x = x.astype(float32)
         val = val.astype(int32)
-        tol = float32(max(abs(rtol*self.sizes()).max(), atol))
+        tol = float32(max(rtol*self.maxsize(), atol))
         nnod = val.shape[0]
         flag = ones((nnod,), dtype=int32)   # 1 = new, 0 = existing node
         # new fusing algorithm
@@ -3549,8 +3631,8 @@ class Coords(ndarray):
     def unique(self,**kargs):
         """Returns the unique points after fusing.
 
-        This works just like :meth:`fuse` and takes the same arguments,
-        but only returns the first argument.
+        This is just like :meth:`fuse` and takes the same arguments,
+        but only returns the first argument: the unique points in the Coords.
         """
         return self.fuse(**kargs)[0]
 
@@ -3558,21 +3640,25 @@ class Coords(ndarray):
     def adjust(self,**kargs):
         """Find (almost) identical nodes and adjust them to be identical.
 
-        This function is very much like the :func:`fuse` operation, but
-        it does not fuse the close neigbours to a single point. Instead
-        it adjust the coordinates of the points to be identical.
+        This is like the :meth:`fuse` operation, but it does not fuse the
+        close neigbours to a single point.
+        Instead it adjust the coordinates of the points to be identical.
 
-        The parameters are the same as for the :func:`fuse` method.
+        The parameters are the same as for the :meth:`fuse` method.
 
-        Returns a Coords with the same shape as the input.
+        Returns
+        -------
+        Coords
+            A Coords with the same shape as the input, but where close
+            points now have identical coordinates.
 
-        Example:
-
-          >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
-          >>> print(X.adjust(atol=0.01))
-          [[ 1.  1.  0. ]
-           [ 1.  1.  0. ]
-           [ 1.1 1.  0. ]]
+        Examples
+        --------
+        >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
+        >>> print(X.adjust(atol=0.01))
+        [[ 1.  1.  0. ]
+         [ 1.  1.  0. ]
+         [ 1.1 1.  0. ]]
 
         """
         coords,index = self.fuse(**kargs)
@@ -3580,40 +3666,41 @@ class Coords(ndarray):
 
 
     def match(self,coords,**kargs):
-        """Match points from another Coords object.
+        """Match points in another :class:`Coords` object.
 
-        Find the points from the passed `coords` object that coincide with
-        (or are very close to) points of `self`.
+        Find the points from another Coords object that coincide with
+        (or are very close to) points of ``self``.
         This method works by concatenating the serialized point sets of
         both Coords and then fusing them.
 
         Parameters
         ----------
         coords: Coords
-            A Coords instance
+            The Coords object to compare the points with.
         **kargs: keyword arguments
             Keyword arguments passed to the :meth:`fuse` method.
 
         Returns
         -------
         : 1-dim int array
-            The array has a length of `coords.npoints()` and holds the
-            index of the points in `self` coinciding with those in `coords`.
-            If no point in `self` coincides, a value -1 is returned. If
-            multiple points in `self` coincide with the point in `coords`,
-            any of the coinciding indices may be returned. To avoid this
-            ambiguity, fuse() the Coords first.
+            The array has a length of `coords.npoints()`. For each point
+            in `coords` it holds the index of a point in `self` coinciding
+            with it, or a value -1 if there is no matching point.
+            If there are multiple matching points in `self`, it is undefined
+            which one will be returned. To avoid this ambiguity, you can
+            first fuse the points of `self`.
 
         See Also
         --------
         hasMatch
+        fuse
 
         Examples
         --------
         >>> X = Coords([[1.],[2.],[3.],[1.]])
-        >>> Y = Coords([[1.],[2.00001],[4.]])
+        >>> Y = Coords([[1.],[4.],[2.00001]])
         >>> print(X.match(Y))
-        [ 0  1 -1]
+        [ 0 -1  1]
 
         """
         if 'clean' in kargs:
@@ -3626,34 +3713,46 @@ class Coords(ndarray):
         return findFirst(e0, e1)
 
 
+    # TODO: This is incorrect: doubles in self are not reported
+    # It is documented, but should we fix it or remove this method??
     def hasMatch(self,coords,**kargs):
-        """Find points also in another Coords object.
+        """_Find out which points are also in another Coords object.
 
-        Find the points from the passed `coords` object that coincide with
-        (or are very close to) points of `self`.
+        Find the points from self that coincide with (or are very close to)
+        some point of `coords`.
         This method is very similar to :meth:`match`, but does not give
         information about which point of `self` matches which point of
         `coords`.
 
-        Parameters:
+        Parameters
+        ----------
+        coords: Coords
+            The Coords object to compare the points with.
+        **kargs: keyword arguments
+            Keyword arguments passed to the :meth:`fuse` method.
 
-        - `coords`: a Coords object
-        - `**kargs`: keyword arguments that you want to pass to the
-          :meth:`fuse` method.
+        Returns
+        -------
+        int array
+            A 1-dim int array with the unique sorted indices of the points
+            in `self` that have a (nearly) matching point in `coords`.
 
-        Returns a 1D int array with the unique sorted indices of the points
-        in `self` that have a (nearly) matching point in `coords`.
+        Warning
+        -------
         If multiple points in `self` coincide with the same point in
-        `coords`, only one index will be returned for this case.
+        `coords`, only one index will be returned for this case. To avoid
+        this, you can fuse `self` before using this method.
 
-        Example:
+        See also
+        --------
+        match
 
+        Examples
+        --------
         >>> X = Coords([[1.],[2.],[3.],[1.]])
-        >>> Y = Coords([[1.],[2.00001],[4.]])
+        >>> Y = Coords([[1.],[4.],[2.00001]])
         >>> print(X.hasMatch(Y))
         [0 1]
-
-        See also: :meth:`match`.
 
         """
         matches = self.match(coords,**kargs)
@@ -3661,33 +3760,85 @@ class Coords(ndarray):
 
 
     def append(self, coords):
-        """Append coords to a Coords object.
+        """Append more coords to a Coords object.
 
         The appended coords should have matching dimensions in all
         but the first axis.
 
-        Returns the concatenated Coords object, without changing the current.
+        Parameters
+        ----------
+        coords: Coords object
+            A Coords having a shape with ``shape[1:]`` equal to
+            ``self.shape[1:]``.
 
+        Returns
+        -------
+        Coords
+            The concatenated Coords object (self,coords).
+
+        Notes
+        -----
         This is comparable to :func:`numpy.append`, but the result
         is a :class:`Coords` object, the default axis is the first one
         instead of the last, and it is a method rather than a function.
+
+        See Also
+        --------
+        concatenate: concatenate a list of Coords
+
+        Examples
+        --------
+        >>> X = Coords([[1],[2]])
+        >>> Y = Coords([[3],[4]])
+        >>> X.append(Y)
+        Coords([[ 1.,  0.,  0.],
+               [ 2.,  0.,  0.],
+               [ 3.,  0.,  0.],
+               [ 4.,  0.,  0.]])
         """
         return Coords(append(self, coords, axis=0))
 
 
     @classmethod
     def concatenate(clas,L,axis=0):
-        """Concatenate a list of :class:`Coords` object.
+        """Concatenate a list of :class:`Coords` objects.
 
-        All :class:`Coords` object in the list L should have the same shape
-        except for the length of the specified axis.
-        This function is equivalent to the numpy concatenate, but makes
-        sure the result is a :class:`Coords` object,and the default axis
-        is the first one instead of the last.
+        Class method to concatenate a list of Coords along the given axis.
 
-        The result is at least a 2D array, even when the list contains
-        a single Coords with a single point.
+        Parameters
+        ----------
+        L: list of Coords objects
+            The Coords objects to be concatenated. All should have the same
+            shape except for the length of the specified axis.
 
+        Returns
+        -------
+        Coords
+            A Coords with at least two dimensions, even when the list contains
+            only a single Coords with a single point, or is empty.
+
+        Raises
+        ------
+        ValueError
+            If the shape of the Coords in the list do not match or if
+            concatenation along the last axis is attempted.
+
+        Notes
+        -----
+        This is a class method. It is commonly invoked as
+        ``Coords.concatenate``, and if used as a method on a Coords object,
+        that object will not be included in the list.
+
+        It is like :func:`numpy.concatenate` (which it uses internally),
+        but makes sure to return :class:`Coords` object, and sets the first
+        axis as default instead of the last (which would not make sense).
+
+        See Also
+        --------
+        append: append a Coords to self
+
+        Examples
+        --------
         >>> X = Coords([1.,1.,0.])
         >>> Y = Coords([[2.,2.,0.],[3.,3.,0.]])
         >>> print(Coords.concatenate([X,Y]))
@@ -3697,11 +3848,21 @@ class Coords(ndarray):
         >>> print(Coords.concatenate([X,X]))
         [[ 1. 1. 0.]
          [ 1. 1. 0.]]
+        >>> print(Coords.concatenate([X]))
+        [[ 1. 1. 0.]]
         >>> print(Coords.concatenate([Y]))
         [[ 2. 2. 0.]
          [ 3. 3. 0.]]
-        >>> print(Coords.concatenate([X]))
-        [[ 1. 1. 0.]]
+        >>> print(X.concatenate([Y]))
+        [[ 2. 2. 0.]
+         [ 3. 3. 0.]]
+        >>> Coords.concatenate([])
+        Coords([], shape=(0, 3))
+        >>> Coords.concatenate([[Y],[Y]],axis=1)
+        Coords([[[ 2.,  2.,  0.],
+                [ 3.,  3.,  0.],
+                [ 2.,  2.,  0.],
+                [ 3.,  3.,  0.]]])
         """
         L2 = atleast_2d(*L)
         if len(L2) == 0 or max([len(x) for x in L2]) == 0:
@@ -3713,36 +3874,62 @@ class Coords(ndarray):
 
 
     @classmethod
-    def fromstring(clas,fil,sep=' ',ndim=3,count=-1):
+    def fromstring(clas,s,sep=' ',ndim=3,count=-1):
         """Create a :class:`Coords` object with data from a string.
 
-        This convenience function uses the :func:`numpy.fromstring`
-        function to read coordinates from a string.
+        This uses :func:`numpy.fromstring` to read coordinates from a
+        string and creates a Coords object from them.
 
-        Parameters:
+        Parameters
+        ----------
+        s: str
+            A string containing a single sequence of float numbers separated
+            by whitespace and a possible separator string.
+        sep: str
+            The separator used between the coordinates. If not a space,
+            all extra whitespace is ignored.
+        ndim: int,
+            Number of coordinates per point. Should be 1, 2 or 3 (default).
+            If 1, resp. 2, the coordinate string only holds x, resp. x,y
+            values.
+        count: int, optional
+            Total number of coordinates to read. This should be a multiple
+            of `ndim`. The default is to read all the coordinates in the
+            string.
 
-        - `fil`: a string containing a single sequence of float numbers separated
-          by whitespace and a possible separator string.
+        Returns
+        -------
+        Coords
+            A Coords object with the coordinates read from the string.
 
-        - `sep`: the separator used between the coordinates. If not a space,
-          all extra whitespace is ignored.
+        Raises
+        ------
+        ValueError
+            If count was provided and the string does not contain that exact
+            number of coordinates.
 
-        - `ndim`: number of coordinates per point. Should be 1, 2 or 3 (default).
-          If 1, resp. 2, the coordinate string only holds x, resp. x,y
-          values.
+        Notes
+        -----
+        For writing the coordinates to a string, :func:`numpy.tostring` can
+        be used.
 
-        - `count`: total number of coordinates to read. This should be a multiple
-          of 3. The default is to read all the coordinates in the string.
-          count can be used to force an error condition if the string
-          does not contain the expected number of values.
+        Examples
+        --------
+        >>> Coords.fromstring('4 0 0 3 1 2 6 5 7')
+        Coords([[ 4.,  0.,  0.],
+               [ 3.,  1.,  2.],
+               [ 6.,  5.,  7.]])
+        >>> Coords.fromstring('1 2 3 4 5 6',ndim=2)
+        Coords([[ 1.,  2.,  0.],
+               [ 3.,  4.,  0.],
+               [ 5.,  6.,  0.]])
 
-        The return value is  Coords object.
         """
-        x = fromstring(fil, dtype=Float, sep=sep, count=count)
+        x = fromstring(s, dtype=Float, sep=sep, count=count)
         if count > 0 and x.size != count :
-            raise RuntimeError("Number of coordinates read: %s, expected %s!" % (x.size, count))
+            raise ValueError("Number of coordinates read: %s, expected %s!" % (x.size, count))
         if x.size % ndim != 0 :
-            raise RuntimeError("Number of coordinates read: %s, expected a multiple of %s!" % (x.size, ndim))
+            raise ValueError("Number of coordinates read: %s, expected a multiple of %s!" % (x.size, ndim))
         return Coords(x.reshape(-1, ndim))
 
 
@@ -3750,43 +3937,86 @@ class Coords(ndarray):
     def fromfile(clas,fil,**kargs):
         """Read a :class:`Coords` from file.
 
-        This convenience function uses the numpy fromfile function to read
-        the coordinates from file.
-        You just have to make sure that the coordinates are read in order
-        (X,Y,Z) for subsequent points, and that the total number of
-        coordinates read is a multiple of 3.
+        This uses :func:`numpy.fromfile` to read coordinates from a file
+        and create a Coords. Coordinates X, Y and Z for subsequent points
+        are read from the file. The total number of coordinates on the file
+        should be a multiple of 3.
+
+        Parameters
+        ----------
+        fil: str or file
+            If str, ir is a file name. An open file object can also be passed
+        **kargs:
+            Arguments to be passed to :func:`numpy.fromfile`.
+
+        Returns
+        -------
+        Coords
+            A Coords formed by reading all coordinates from the specified file.
+
+        Raises
+        ------
+        ValueError
+            If the number of coordinates read is not a multiple of 3.
+
+        See Also
+        --------
+        numpy.fromfile: read an array to file
+        numpy.tofile: write an array to file
+
         """
         x = fromfile(fil,dtype=Float,**kargs)
         if x.size % 3 != 0 :
-            raise RuntimeError("Number of coordinates read: %s, should be multiple of 3!" % x.size)
+            raise ValueError("Number of coordinates read: %s, should be multiple of 3!" % x.size)
         return Coords(x.reshape(-1, 3))
 
 
     def interpolate(self, X, div):
-        """Create interpolations between two :class:`Coords`.
+        """Create linear interpolations between two :class:`Coords`.
 
-        Parameters:
+        A linear interpolation of two equally shaped Coords X and Y at
+        parameter value t is a Coords with the same shape as X and Y
+        and with coordinates given by ``X * (1.0-t) + Y * t``.
 
-        - `X`: a :class:`Coords` with same shape as `self`.
-        - `div`: a list of floating point values, or an int. If an int
-          is specified, a list with (div+1) values for `div` is created
-          by dividing the interval [0..1] into `div` equal distances.
+        Parameters
+        ----------
+        X: Coords object
+            A Coords object with same shape as `self`.
+        div: int or list of floats
+            The list of parameter values for which to compute the
+            interpolation. Usually, they are in the range 0.0 (self)
+            to 1.0 (X). Values outside the range can be used however
+            and result in linear extrapolations.
 
-        Returns:
+            If an int is provided, a list with ``(div+1)`` parameter
+            values is used, obtained by dividing the interval [0..1] into
+            `div` equal segments. This ``F.interpolate(G,n)`` is equivalent with
+            ``F.interpolate(G,arange(0,n+1)/float(n))``.
 
-          A :class:`Coords` with an extra (first) axis, containing the
-          concatenation of the interpolations of `self` and `X` at all
-          values in `div`.
-          Its shape is (n,) + self.shape, where n is the number of values
-          in `div`.
+        Returns
+        -------
+        Coords
+            A Coords object with an extra (first) axis, containing the
+            concatenation of the interpolations of `self` and `X` at all
+            parameter values in `div`.
+            Its shape is (n,) + self.shape, where n is the number of values
+            in `div`.
 
-        An interpolation of F and G at value v is a :class:`Coords` H where
-        each coordinate Hijk is obtained from:  Fijk = Fijk + v * (Gijk-Fijk).
-        Thus, X.interpolate(Y,[0.,0.5,1.0]) will contain all points of
-        X and Y and all points with mean coordinates between those of X and Y.
+        Examples
+        --------
+        >>> X = Coords([0])
+        >>> Y = Coords([1])
+        >>> X.interpolate(Y,4)
+        Coords([[ 0.  ,  0.  ,  0.  ],
+               [ 0.25,  0.  ,  0.  ],
+               [ 0.5 ,  0.  ,  0.  ],
+               [ 0.75,  0.  ,  0.  ],
+               [ 1.  ,  0.  ,  0.  ]])
+        >>> X.interpolate(Y,[-0.1, 0.5, 1.25])
+        Coords([[-0.1 ,  0.  ,  0.  ],
+                [ 0.5 ,  0.  ,  0.  ],
+                [ 1.25,  0.  ,  0.  ]])
 
-        F.interpolate(G,n) is equivalent with
-        F.interpolate(G,arange(0,n+1)/float(n))
         """
         if self.shape != X.shape:
             raise RuntimeError("`X` should have same shape as `self`")
@@ -3795,32 +4025,42 @@ class Coords(ndarray):
 
 
     def convexHull(self,dir=None,return_mesh=False):
-        """Return the convex hull of a Coords.
+        """Return the 2D or 3D convex hull of a :class:`Coords`.
 
-        Parameters:
+        Parameters
+        ----------
+        dir: int (0,1,2), optional
+            If provided, it is one if the global axes and the 2D convex
+            hull in the specified viewing direction will be computed.
+            The default is to compute the 3D convex hull.
+        return_mesh: bool, optional
+            If True, returns the convex hull as a :class:`Mesh` object
+            instead of a :class:`Connectivity`.
 
-        - `dir`: int (0..2): axis. If specified, the 2D convext hull
-          in the specified viewing direction is returned. The default
-          is to return the 3D convex hull.
-        - `return_mesh`: bool. If True, returns the convex hull as a
-          Mesh instead of a Connectivity.
+        Returns
+        -------
+        Connectivity or Mesh
+            The default is to return a Connectivity table containing the
+            indices of the points that constitute the convex hull of the
+            Coords. For a 3D hull, the Connectivity has plexitude 3, and
+            eltype 'tri3'; for a 2D hull these are respectively 2 and 'line2'.
+            The values in the Connectivity refer to the flat points list
+            as obtained from :meth:`points`.
 
-        Returns a :class:`Connectivity` containing the indices of the points
-        that constitute the convex hull of the Coords. For a 3D hull,
-        the Connectivity has plexitude 3, and eltype 'tri3'; for a 2D
-        hull these are respectively 2 and 'line2'. The values in the
-        Connectivity refer to the flattened points array as obtained from
-        :meth:`points`.
+            If `return_mesh` is True, a compacted :class:`Mesh` is returned
+            instead of the Connectivity. For a 3D hull, the Mesh will be a
+            :class:`TriSurface`, otherwise it is a Mesh of 'line2' elements.
 
-        If `return_mesh` is True, returns a compacted :class:`Mesh`
-        instead of the Connectivity. For a 3D hull, the Mesh will be a
-        TriSurface, otherwise a Mesh of 'line2' elements.
+            The returned Connectivity or Mesh will be empty if all the points
+            are in a plane for the 3D version, or an a line in the viewing
+            direction for the 2D version.
 
-        The returned Connectivity or Mesh will be empty if all the points
-        are in a plane (dir=None) or an a line in the viewing direction
-        (dir=0..2).
+        Notes
+        -----
+        This uses SciPy to compute the convex hull. You need to have
+        SciPy version 0.12.0 or higher.
 
-        This requires SciPy version 0.12.0 or higher.
+        See also example ConvexHull.
 
         """
         from pyformex.plugins import scipy_itf
@@ -3837,7 +4077,6 @@ class Coords(ndarray):
                 hull.coords[:,dir] = 0.0
 
         return hull
-
 
 
     def actor(self,**kargs):
@@ -3870,7 +4109,19 @@ class Coords(ndarray):
 #
 
 def otherAxes(i):
-    """Return all global axes except the specified one"""
+    """Return all global axes except the specified one
+
+    Parameters
+    ----------
+    i: int (0,1,2)
+        One of the global axes.
+
+    Returns
+    -------
+    tuple of ints
+        Two ints (j,k) identifying the other global axes in such order
+        that (i,j,k) is a right-handed coordinate system.
+    """
     if i == 0:
         return (1,2)
     elif i == 1:
@@ -3888,28 +4139,38 @@ def bbox(objects):
     in the global Cartesian coordinates, such that no points of the
     objects lie outside that cuboid. The resulting bounding box of the list
     of objects is the smallest bounding box that encloses all the objects
-    in the list. Objects that do not have a :meth:`bbox` method or whose
-    :meth:`bbox` method returns invalid values, are ignored.
+    in the list.
 
-    Parameters:
+    Parameters
+    ----------
+    objects: object or list of objects
+        One or more (list or tuple) objects that have a method :meth:`bbox`
+        returning the object's bounding box as a Coords with two points.
 
-    - `objects`: a list of objects which should all have the method
-      :meth:`bbox`, or a single such object.
+    Returns
+    -------
+    Coords
+        A Coords object with two points: the first contains the minimal
+        coordinate values, the second has the maximal ones of the overall
+        bounding box encompassing all objects.
 
-    Returns:
+    Notes
+    -----
+    Objects that do not have a :meth:`bbox` method or whose :meth:`bbox`
+    method returns invalid values, are silently ignored.
 
-      A Coords object with two points: the first contains the minimal
-      coordinate values, the second has the maximal ones of the overall
-      bounding box.
+    See Also
+    --------
+    Coords.bbox: compute the bounding box of a :class:`Coords` object.
 
-    Example:
-
-    >>> bbox([Coords([-1.,1.,0.]),Coords([2,-3])])
+    Examples
+    --------
+    >>> bbox((Coords([-1.,1.,0.]),Coords([2,-3])))
     Coords([[-1., -3.,  0.],
             [ 2.,  1.,  0.]])
 
     """
-    if not isinstance(objects,list):
+    if not isinstance(objects,(list,tuple)):
         objects = [ objects ]
     bboxes = [f.bbox() for f in objects if hasattr(f, 'bbox') and not isnan(f.bbox()).any()]
     bboxes = [bb for bb in bboxes if bb is not None]
@@ -3919,55 +4180,88 @@ def bbox(objects):
     return Coords(concatenate(bboxes)).bbox()
 
 
-# TODO: should give a warning/ return None when no intersection?
 def bboxIntersection(A, B):
     """Compute the intersection of the bounding box of two objects.
 
-    A and B are objects having a bbox method. The intersection of the two
-    bounding boxes is returned in boox format.
+    Parameters
+    ----------
+    A: first object
+        An object having a bbox method returning its boundary box.
+    B: second object
+        Another object having a bbox method returning its boundary box.
+
+    Returns
+    -------
+    Coords (2,3)
+        A Coords specifying the intersection of the bounding boxes of
+        the two objects. This again has the format of a bounding box:
+        a coords with two points: one with the minimal and one with
+        the maximal coordinates. If the two bounding boxes do not
+        intersect, an empty Coords is returned.
+
+    Notes
+    -----
+    Since bounding boxes are Coords objects, it is possible to pass
+    computed bounding boxes as arguments. The bounding boxes are indeed
+    their own bounding box.
+
+    Examples
+    --------
+    >>> A = Coords([[-1.,1.],[2,-3]])
+    >>> B = Coords([[0.,1.],[4,2]])
+    >>> C = Coords([[0.,2.],[4,2]])
+    >>> bbox((A,B))
+    Coords([[-1., -3.,  0.],
+            [ 4.,  2.,  0.]])
+
+    The intersection of the bounding boxes of A and B
+    degenerates into a line segment parallel to the x-axis:
+
+    >>> bboxIntersection(A,B)
+    Coords([[ 0.,  1.,  0.],
+            [ 2.,  1.,  0.]])
+
+    The bounding boxes of A and C do not intersect:
+
+    >>> bboxIntersection(A,C)
+    Coords([], shape=(0, 3))
+
     """
     Amin, Amax = A.bbox()
     Bmin, Bmax = B.bbox()
     min = where(Amin>Bmin, Amin, Bmin)
     max = where(Amax<Bmax, Amax, Bmax)
-    return Coords([min, max])
-
-#
-# TODO: this could be merged with the test method by allowing a list for
-#       the parameters dir, min, max
-#
-def testBbox(A,bb,dirs=[0, 1, 2],nodes='any',atol=0.):
-    """Test which part of A is inside a given bbox, applied in directions dirs.
-
-    Parameters:
-
-    - `A`: is any object having bbox and a test method (Formex, Mesh).
-    - `bb`: is a bounding box, i.e. a (2,3) shape float array.
-    - `dirs`: is a list of the three coordinate axes or a subset thereof.
-    - `nodes`: has the same meaning as in Formex.test and Mesh.test.
-
-    The result is a bool array flagging the elements that are inside the given
-    bounding box.
-    """
-    test = [ A.test(nodes=nodes, dir=i, min=bb[0][i], max=bb[1][i], atol=atol) for i in dirs ]
-    return stack(test).all(axis=0)
+    if (min > max).any():
+        bb = Coords()
+    else:
+        bb = Coords([min, max])
+    return bb
 
 
 def origin():
-    """Return a single point with coordinates [0.,0.,0.].
+    """ReturnCreate a Coords holding the origin of the global coordinate system.
 
-    Returns a :class:`Coords` object with shape(3,) holding three zero
-    coordinates.
+    Returns
+    -------
+    Coords (3,)
+        A Coords holding a single point with coordinates (0.,0.,0.).
+
+    Exmaples
+    --------
+    >>> origin()
+    Coords([ 0.,  0.,  0.])
+
     """
-    return Coords(zeros((3), dtype=Float))
+    return Coords(zeros((3)))
 
 
 def pattern(s,aslist=False):
-    """Return a series of points lying on a regular grid.
+    """Generate a sequence of points on a regular grid.
 
-    This function creates a series of points that lie on a regular grid
-    with unit step. These points are created from a string input, interpreting
-    each character as a code specifying how to move to the next point.
+    This function creates a sequence of points that are on a regular grid
+    with unit step. These points are created from a simple string input,
+    interpreting each character as a code specifying how to move from the
+    last to the next point.
     The start position is always the origin (0.,0.,0.).
 
     Currently the following codes are defined:
@@ -4001,26 +4295,40 @@ def pattern(s,aslist=False):
              G    D    H          7    4    8         g    d    h
 
     The special character '/' can be put before any character to make the
-    move without inserting the new point. You need to start
-    the string with a '0' or '9' to include the origin in the output.
+    move without inserting the new point. The string should start
+    with a '0' or '9' to include the starting point (the origin) in the output.
 
-    Parameters:
+    Parameters
+    ----------
+    s: str
+        A string with characters generating subsequent points.
+    aslist: bool, optional
+        If True, the points are returned as lists of **integer**
+        coordinates instead of a :class:`Coords` object.
 
-    - `s`: string: with the characters generating subsequent points.
-    - `aslist`: bool: if True, the points are returned as lists of
-      integer coordinates instead of a :class:`Coords` object.
+    Returns
+    -------
+    Coords or list of ints
+        The default is to return the generated points as a Coords.
+        With ``aslist=True`` however, the points are returned as a list
+        of tuples holding 3 integer grid coordinates.
 
-    Returns a :class:`Coords` with the generated points (default) or a list
-    of tuples with 3 integer coordinates (if `aslist` is True).
+    See Also
+    --------
+    xpattern
 
-    Example:
-
-    >>> print(pattern('0123'))
-    [[ 0. 0. 0.]
-     [ 1. 0. 0.]
-     [ 1. 1. 0.]
-     [ 0. 1. 0.]]
-
+    Examples
+    --------
+    >>> pattern('0123')
+    Coords([[ 0.,  0.,  0.],
+            [ 1.,  0.,  0.],
+            [ 1.,  1.,  0.],
+            [ 0.,  1.,  0.]])
+    >>> pattern('2'*4)
+    Coords([[ 0.,  1.,  0.],
+            [ 0.,  2.,  0.],
+            [ 0.,  3.,  0.],
+            [ 0.,  4.,  0.]])
     """
     x = y = z = 0
     l = []
@@ -4078,16 +4386,31 @@ def pattern(s,aslist=False):
 def xpattern(s,nplex=1):
     """Create a Coords object from a string pattern.
 
-    This is like pattern, but allows grouping the points into elements.
-    First, the string is expanded to a list of points by calling pattern(s).
-    Then the resulting list of points is transformed in a 2D table of points
-    where each row has the length `nplex`.
+    Create a sequence of points using :func:`pattern`, and groups the
+    points by ``nplex`` to create a Coords with shape ``(-1,nplex,3)``.
 
-    If the number of points produced by `s` is not a multiple of `nplex`,
-    an error is raised.
+    Parameters
+    ----------
+    s: str
+        The string to pass to :func:`pattern` to produce the sequence
+        of points.
+    nplex: int
+        The number of subsequent points to group together to create
+        the structured Coords.
 
-    Example:
+    Returns
+    -------
+    Coords
+        A Coords with shape (-1,nplex,3).
 
+    Raises
+    ------
+    ValueError
+        If the number of points produced by the input string `s` is not
+        a multiple of `nplex`.
+
+    Examples
+    --------
     >>> print(xpattern('.12.34',3))
     [[[ 0. 0. 0.]
       [ 1. 0. 0.]
@@ -4104,29 +4427,46 @@ def xpattern(s,nplex=1):
         raise ValueError("Could not reshape points list to plexitude %s" % nplex)
 
 
-def align(L,align,offset=[0., 0., 0.]):
+def align(L,align,offset=(0.,0.,0.)):
     """Align a list of geometrical objects.
 
-    L is a list of geometrical objects (Coords or Geometry or subclasses
-    thereof) and thus having an appropriate ``align`` method.
-    align is a string of three characters, one for each coordinate direction,
-    defining how the subsequent objects have to be aligned in that direction:
+    Parameters
+    ----------
+    L: list of Coords or Geometry objects
+        A list of objects that have an appropriate ``align`` method,
+        like the :class:`Coords` and :class:`Geometry` (and its subclasses).
+    align: str
+        A string of three characters, one for each coordinate direction,
+        that define how the subsequent objects have to be aligned in each of
+        the global axis directions:
 
-    - ``-`` : align on the minimal coordinate value
-    - ``+`` : align on the maximal coordinate value
-    - ``0`` : align on the middle coordinate value
-    - ``|`` : align the minimum value on the maximal value of the previous item
+            - '-' : align on the minimal coordinate value
+            - '+' : align on the maximal coordinate value
+            - '0' : align on the middle coordinate value
+            - '|' : align the minimum value on the maximal value of the
+                    previous item
 
-    E.g., the string ``'|--'`` will juxtapose the objects in the x-direction,
-    while aligning them on their minimal coordinates in the y- and z- direction.
+        Thus the string ``'|--'`` will juxtapose the objects in the x-direction,
+        while aligning them on their minimal coordinates in the y- and
+        z- direction.
+    offset: float array-like (3,), optional
+        An extra translation to be given to each subsequent object. This can
+        be used to create a space between the objects, instead of
+        juxtaposing them.
 
-    An offset may be specified to create a space between the object, instead
-    of juxtaposing them.
+    Returns
+    -------
+    list of objects
+        A list with the aligned objects.
 
-    Returns: a list with the aligned objects.
+    Notes
+    -----
+    See also example Align.
 
-    See also the :meth:`Coords.align` method for aligning a single object
-    with respect to a point.
+    See Also
+    --------
+    Coords.align: align a single object with respect to a point.
+
     """
     r = L[:1]
     al = am =''
@@ -4140,105 +4480,6 @@ def align(L,align,offset=[0., 0., 0.]):
     for o in L[1:]:
         r.append(o.align(al, r[-1].bboxPoint(am)+offset))
     return r
-
-
-def positionCoordsObj(objects,path,normal=0,upvector=2,avgdir=False,enddir=None):
-    """ Position a list of Coords objects along a path.
-
-    At each point of the curve, a copy of the Coords object is created, with
-    its origin in the curve's point, and its normal along the curve's direction.
-    In case of a PolyLine, directions are pointing to the next point by default.
-    If avgdir==True, average directions are taken at the intermediate points
-    avgdir can also be an array like sequence of shape (N,3) to explicitely set
-    the directions for ALL the points of the path
-
-    Missing end directions can explicitely be set by enddir, and are by default
-    taken along the last segment.
-    enddir is a list of 2 array like values of shape (3). one of the two can
-    also be an empty list.
-    If the curve is closed, endpoints are treated as any intermediate point,
-    and the user should normally not specify enddir.
-
-    The return value is a sequence of the repositioned Coords objects.
-    """
-    points = path.coords
-    if isinstance(avgdir, bool):
-        if avgdir:
-            directions = path.avgDirections()
-        else:
-            directions = path.directions()
-    else:
-        directions = asarray(avgdir).reshape(len(avgdir), -1)
-
-    missing = points.shape[0] - directions.shape[0]
-    if missing == 1:
-        lastdir = (points[-1] - points[-2]).reshape(1, 3)
-        directions = concatenate([directions, lastdir], axis=0)
-    elif missing == 2:
-        lastdir = (points[-1] - points[-2]).reshape(1, 3)
-        firstdir = (points[1] - points[0]).reshape(1, 3)
-        directions = concatenate([firstdir, directions, lastdir], axis=0)
-
-    if enddir:
-        for i, j in enumerate([0, -1]):
-            if enddir[i]:
-                directions[j] = Coords(enddir[i])
-
-    directions = normalize(directions)
-
-    if isinstance(normal, int):
-        normal = Coords(unitVector(normal))
-
-    if isinstance(upvector, int):
-        upvector = Coords(unitVector(upvector))
-
-    sequence = [ object.rotate(rotMatrix2(normal, d, upvector)).translate(p)
-                 for object, d, p in zip(objects, directions, points)
-                 ]
-
-    return sequence
-
-
-def sweepCoords(self,path,origin=[0.,0.,0.],scalex=None,scaley=None,scalez=None,**kwargs):
-    """ Sweep a Coords object along a path, returning a series of copies.
-
-    origin and normal define the local path position and direction on the mesh.
-
-    At each point of the curve, a copy of the Coords object is created, with
-    its origin in the curve's point.
-
-    At each point of the curve, the original Coords object can be scaled in x
-    and y direction by specifying scalex and scaley. The number of values
-    specified in scalex and scaly should be equal to the number of points on
-    the curve.
-    All the kwargs parameters are used to set `positionCoordsObj` function.
-
-    The return value is a sequence of the transformed Coords objects.
-    """
-
-    if scalex is not None:
-        if len(scalex) != path.ncoords():
-            raise ValueError("The number of scale values in x-direction differs from the number of copies that will be created.")
-    else:
-        scalex = ones(path.ncoords())
-
-    if scaley is not None:
-        if len(scaley) != path.ncoords():
-            raise ValueError("The number of scale values in y-direction differs from the number of copies that will be created.")
-    else:
-        scaley = ones(path.ncoords())
-
-    if scalez is not None:
-        if len(scalez) != path.ncoords():
-            raise ValueError("The number of scale values in y-direction differs from the number of copies that will be created.")
-    else:
-        scalez = ones(path.ncoords())
-
-    base = self.translate(-Coords(origin))
-    sequence = [ base.scale([scx, scy, scz]) for scx, scy, scz in zip(scalex, scaley, scalez) ]
-    sequence = positionCoordsObj(sequence,path,**kwargs)
-
-    return sequence
 
 
 ### End

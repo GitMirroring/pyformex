@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -226,7 +226,7 @@ def inside(self,pts,atol='auto',multi=True):
     # Limit the points to the common part
     # Add point numbers as property, to allow return of original numbers
     pts.setProp(arange(pts.nelems()))
-    pts = pts.clip(testBbox(pts, bb, atol=atol))
+    pts = pts.clip(pts.testBbox(bb, atol=atol))
 
     ins = zeros((3, pts.nelems()), dtype=bool)
     if pf.scriptMode == 'script' or not multi:

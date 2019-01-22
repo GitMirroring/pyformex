@@ -415,6 +415,34 @@ class Geometry(object):
     def directionalExtremes(self,*args,**kargs):
         return self.coords.directionalExtremes(*args,**kargs)
 
+
+    def testBbox(self,bb,dirs=(0,1,2),nodes='any',atol=0.):
+        """Test which part of a Formex or Mesh is inside a given bbox.
+
+        The Geometry object needs to have a :meth:`test` method,
+        This is the case for the :class:`Formex` anf :class:`Mesh`
+        classes.
+        The test can be applied in 1, 2 or 3 viewing directions.
+
+        Parameters
+        ----------
+        bb: Coords (2,3) or alike
+            The bounding box to test for.
+        dirs: tuple of ints (0,1,2)
+            The viewing directions in which to check the bbox bounds.
+        nodes:
+            As in :meth:`Formex.test` or :meth:`Mesh.test`.
+
+        Returns
+        -------
+        bool array
+            The array flags the elements that are inside the given
+            bounding box.
+        """
+        test = [ self.test(nodes=nodes, dir=i, min=bb[0][i], max=bb[1][i], atol=atol) for i in dirs ]
+        return np.stack(test).all(axis=0)
+
+
     def __str__(self):
         return self.coords.__str__()
 

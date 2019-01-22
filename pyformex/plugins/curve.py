@@ -535,9 +535,6 @@ class Curve(Geometry):
           that is swept in the direction normal to its plane.
         - `eltype`: string. Name of the element type on the
           returned Meshes.
-        - `**kargs`: keyword arguments that are passed to
-          func:`coords.sweepCoords`, with the same meaning.
-          Usually, you will need to at least set the `normal` parameter.
 
         Returns a Mesh obtained by sweeping the given Mesh over a path.
         The returned Mesh has double plexitude of the original.
@@ -545,11 +542,65 @@ class Curve(Geometry):
 
         .. note:: Sweeping nonplanar objects and/or sweeping along very curly
            curves may result in physically impossible geometries.
+
+        See Also
+        --------
+        sweep2
         """
         loop = self.closed
         mesh = mesh.toMesh()
         seq = self.position(mesh.coords,csys)
         return mesh.connect(seq, eltype=eltype,loop=loop)
+
+
+    def sweep2(self,coords,origin=(0.,0.,0.),scale=None,**kargs):
+        """ Sweep a Coords object along a curve, returning a series of copies.
+
+        At each point of the curve a copy of the coords is created,
+        possibly scaled, and rotated to keep same orientation with
+        respect to the curve.
+
+        Parameters
+        ----------
+        coords: Coords object
+            The Coords object to be copied, possibly scaled and positioned
+            at each point of the curve.
+        origin: float array-like (3,)
+            The local origin in the Coords. This is the point that will
+            be positioned at the curve's points. It is also the center of
+            scaling if `scale` is provided.
+        scale: float array-like, optional
+            If provided, it should have the shape (npts,3). For each point
+            of the curve, it specifies the three scaling factors to be used
+            in the three coordinate directions on the `coords` for the copy
+            that is to be plavced at that point.
+        **kargs: optional keyword arguments
+            Extra keyword arguments that are passed to
+            :func:`positionCoordsObj`.
+
+        Returns
+        -------
+        A sequence of the transformed Coords objects.
+
+        See Also
+        --------
+        sweep
+
+        """
+        if scale is not None:
+            scale = checkArray(scale,shape=(self.ncoords(),3),kind='f',allow='i')
+
+        # translate input coords to origin
+        base = coords.translate(-Coords(origin))
+        # create the scaled copies
+        if scale is not None:
+            sequence = ( base.scale(*sc) for sc in scale )
+        else:
+            sequence = ( base, ) * self.ncoords()
+        # position the copies at the curve's points
+        sequence = positionCoordsObj(sequence,self,**kargs)
+
+        return sequence
 
 
     def toFormex(self,*args,**kargs):
@@ -2544,6 +2595,63 @@ def convertFormexToCurve(self,closed=False):
     return curve
 
 Formex.toCurve = convertFormexToCurve
+
+
+def positionCoordsObj(objects,path,normal=0,upvector=2,avgdir=False,enddir=None):
+    """ Position a sequence of Coords objects along a path.
+
+    At each point of the curve, a copy of the Coords object is created, with
+    its origin in the curve's point, and its normal along the curve's direction.
+    In case of a PolyLine, directions are pointing to the next point by default.
+    If avgdir==True, average directions are taken at the intermediate points
+    avgdir can also be an array like sequence of shape (N,3) to explicitely set
+    the directions for ALL the points of the path
+
+    Missing end directions can explicitely be set by enddir, and are by default
+    taken along the last segment.
+    enddir is a list of 2 array like values of shape (3). one of the two can
+    also be an empty list.
+    If the curve is closed, endpoints are treated as any intermediate point,
+    and the user should normally not specify enddir.
+
+    The return value is a sequence of the repositioned Coords objects.
+    """
+    points = path.coords
+    if isinstance(avgdir, bool):
+        if avgdir:
+            directions = path.avgDirections()
+        else:
+            directions = path.directions()
+    else:
+        directions = asarray(avgdir).reshape(len(avgdir), -1)
+
+    missing = points.shape[0] - directions.shape[0]
+    if missing == 1:
+        lastdir = (points[-1] - points[-2]).reshape(1, 3)
+        directions = concatenate([directions, lastdir], axis=0)
+    elif missing == 2:
+        lastdir = (points[-1] - points[-2]).reshape(1, 3)
+        firstdir = (points[1] - points[0]).reshape(1, 3)
+        directions = concatenate([firstdir, directions, lastdir], axis=0)
+
+    if enddir:
+        for i, j in enumerate([0, -1]):
+            if enddir[i]:
+                directions[j] = Coords(enddir[i])
+
+    directions = normalize(directions)
+
+    if isinstance(normal, int):
+        normal = Coords(unitVector(normal))
+
+    if isinstance(upvector, int):
+        upvector = Coords(unitVector(upvector))
+
+    sequence = [ object.rotate(rotMatrix2(normal, d, upvector)).translate(p)
+                 for object, d, p in zip(objects, directions, points)
+                 ]
+
+    return sequence
 
 
 # End

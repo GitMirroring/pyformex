@@ -2140,7 +2140,7 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
         - `eltype`: string. Name of the element type on the
           returned Meshes.
         - `**kargs`: keyword arguments that are passed to
-          func:`coords.sweepCoords`, with the same meaning.
+          :meth:`curve.sweep2`, with the same meaning.
           Usually, you will need to at least set the `normal` parameter.
 
         Returns a Mesh obtained by sweeping the given Mesh over a path.
@@ -2151,7 +2151,7 @@ The dir,length are in the same order as in the translate method.""" % (dir, leng
         can be any 3D curve.
         """
         loop = path.closed
-        seq = sweepCoords(self.coords,path,**kargs)
+        seq = path.sweep2(self.coords,**kargs)
         return self.connect(seq, eltype=eltype,loop=loop)
 
 
