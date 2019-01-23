@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="27. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
     <link rel="prev" title="25. software — software.py" href="software.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,37 +75,33 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">26. <code class="docutils literal"><span class="pre">gui.widgets</span></code> &#8212; A collection of custom widgets used in the pyFormex GUI</a><ul>
+<li><a class="reference internal" href="#">26. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — A collection of custom widgets used in the pyFormex GUI</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-gui-widgets">26.1. Classes defined in module gui.widgets</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-gui-widgets">26.2. Functions defined in module gui.widgets</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="software.html"
-                        title="previous chapter">25. <code class="docutils literal"><span class="pre">software</span></code> &#8212; software.py</a></p>
+                        title="previous chapter">25. <code class="docutils literal notranslate"><span class="pre">software</span></code> — software.py</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.menu.html"
-                        title="next chapter">27. <code class="docutils literal"><span class="pre">gui.menu</span></code> &#8212; Menus for the pyFormex GUI.</a></p>
-  
+                        title="next chapter">27. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,7 +111,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.widgets">
-<span id="gui-widgets-a-collection-of-custom-widgets-used-in-the-pyformex-gui"></span><span id="sec-ref-gui-widgets"></span><h1>26. <a class="reference internal" href="#module-gui.widgets" title="gui.widgets: A collection of custom widgets used in the pyFormex GUI"><code class="xref py py-mod docutils literal"><span class="pre">gui.widgets</span></code></a> &#8212; A collection of custom widgets used in the pyFormex GUI<a class="headerlink" href="#module-gui.widgets" title="Permalink to this headline">¶</a></h1>
+<span id="gui-widgets-a-collection-of-custom-widgets-used-in-the-pyformex-gui"></span><span id="sec-ref-gui-widgets"></span><h1>26. <a class="reference internal" href="#module-gui.widgets" title="gui.widgets: A collection of custom widgets used in the pyFormex GUI"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.widgets</span></code></a> — A collection of custom widgets used in the pyFormex GUI<a class="headerlink" href="#module-gui.widgets" title="Permalink to this headline">¶</a></h1>
 <p>The widgets in this module were primarily created in function of the
 pyFormex GUI. The user can apply them to change the GUI or to add
 interactive widgets to his scripts. Of course he can also use all the
@@ -190,17 +173,17 @@ normal fashion.</li>
 <li><cite>tooltip</cite>: A descriptive text which is only shown when the user pauses
 the cursor for some time on the widget. It can be used to give
 more comprehensive explanation to first time users.</li>
-<li><cite>spacer</cite>: string. Only the characters &#8216;l&#8217;, &#8216;r&#8217; and &#8216;c&#8217; are relevant.
-If the string contains an &#8216;l&#8217;, a spacer in inserted before the label.
-If the string contains an &#8216;r&#8217;, a spacer in inserted after the input field.
-If the string contains a &#8216;c&#8217;, a spacer in inserted between the label and
+<li><cite>spacer</cite>: string. Only the characters ‘l’, ‘r’ and ‘c’ are relevant.
+If the string contains an ‘l’, a spacer in inserted before the label.
+If the string contains an ‘r’, a spacer in inserted after the input field.
+If the string contains a ‘c’, a spacer in inserted between the label and
 the input filed.</li>
 </ul>
-<p>Subclasses should have an <code class="docutils literal"><span class="pre">__init__()</span></code> method which first constructs
+<p>Subclasses should have an <code class="docutils literal notranslate"><span class="pre">__init__()</span></code> method which first constructs
 a proper widget for the input field, and stores it in the attribute
-<code class="docutils literal"><span class="pre">self.input</span></code>. Then the baseclass should be properly initialized, passing
+<code class="docutils literal notranslate"><span class="pre">self.input</span></code>. Then the baseclass should be properly initialized, passing
 any optional parameters:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">input</span> <span class="o">=</span> <span class="n">SomeInputWidget</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">input</span> <span class="o">=</span> <span class="n">SomeInputWidget</span><span class="p">()</span>
 <span class="n">InputItem</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -208,18 +191,18 @@ any optional parameters:</p>
 the InputItem base class:</p>
 <ul class="simple">
 <li>text(): if the subclass calls the superclass __init__() method with
-a value <code class="docutils literal"><span class="pre">text=''</span></code>. This method should return the value of the
+a value <code class="docutils literal notranslate"><span class="pre">text=''</span></code>. This method should return the value of the
 displayed text.</li>
 <li>value(): if the value of the input field is not given by
-<code class="docutils literal"><span class="pre">self.input.text()</span></code>, i.e. in most cases. This method should
+<code class="docutils literal notranslate"><span class="pre">self.input.text()</span></code>, i.e. in most cases. This method should
 return the value of the input field.</li>
 <li>setValue(val): always, unless the field is readonly. This method should
 change the value of the input widget to the specified value.</li>
 </ul>
-<p>Subclasses are allowed to NOT have a <code class="docutils literal"><span class="pre">self.input</span></code> attribute, IFF they
+<p>Subclasses are allowed to NOT have a <code class="docutils literal notranslate"><span class="pre">self.input</span></code> attribute, IFF they
 redefine both the value() and the setValue() methods.</p>
 <p>Subclasses can set validators on the input, like:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">setValidator</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QIntValidator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">setValidator</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QIntValidator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Subclasses can define a show() method e.g. to select the data in the
@@ -239,13 +222,13 @@ input field on display of the dialog.</p>
 <dl class="method">
 <dt id="gui.widgets.InputItem.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputItem.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -260,7 +243,7 @@ The value should be a simple string without newlines.</p>
 <dl class="method">
 <dt id="gui.widgets.InputInfo.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInfo.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -272,7 +255,7 @@ The value should be a simple string without newlines.</p>
 <dl class="method">
 <dt id="gui.widgets.InputInfo.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInfo.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -293,7 +276,7 @@ ReStructuredText ot html. Specify plain=True to display in plain text.</p>
 <dl class="method">
 <dt id="gui.widgets.InputLabel.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputLabel.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -311,7 +294,7 @@ ReStructuredText ot html. Specify plain=True to display in plain text.</p>
 <dl class="method">
 <dt id="gui.widgets.InputLabel.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputLabel.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -321,7 +304,7 @@ ReStructuredText ot html. Specify plain=True to display in plain text.</p>
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputString</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>max=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputString" title="Permalink to this definition">¶</a></dt>
 <dd><p>A string input field with a label in front.</p>
 <p>If the type of value is not a string, the input string
-will be eval&#8217;ed before returning.</p>
+will be eval’ed before returning.</p>
 <p>Options:</p>
 <ul class="simple">
 <li><cite>max</cite>: the maximum number of characters in the string.</li>
@@ -335,7 +318,7 @@ will be eval&#8217;ed before returning.</p>
 <dl class="method">
 <dt id="gui.widgets.InputString.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputString.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -347,7 +330,7 @@ will be eval&#8217;ed before returning.</p>
 <dl class="method">
 <dt id="gui.widgets.InputString.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputString.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -365,7 +348,7 @@ will be eval&#8217;ed before returning.</p>
 <p>By default, the text format will be guessed to be either plain text,
 ReStructuredText ot html.</p>
 <p>Specify plain=True to display in plain text.</p>
-<p>If the type of value is not a string, the input text will be eval&#8217;ed
+<p>If the type of value is not a string, the input text will be eval’ed
 before returning.</p>
 <dl class="method">
 <dt id="gui.widgets.InputText.show">
@@ -376,13 +359,13 @@ before returning.</p>
 <dl class="method">
 <dt id="gui.widgets.InputText.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputText.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputText.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputText.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -424,13 +407,13 @@ be retrieved.</li>
 <dl class="method">
 <dt id="gui.widgets.InputBool.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputBool.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputBool.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputBool.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -476,13 +459,13 @@ are returned. This option sets single==False.</p>
 <dl class="method">
 <dt id="gui.widgets.InputList.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputList.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -528,19 +511,19 @@ selected option string</p>
 <dl class="method">
 <dt id="gui.widgets.InputCombo.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputCombo.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s current value.</p>
+<dd><p>Change the widget’s current value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputCombo.setChoices">
 <code class="descname">setChoices</code><span class="sig-paren">(</span><em>choices</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo.setChoices" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s choices.</p>
+<dd><p>Change the widget’s choices.</p>
 <p>This also sets the current value to the first in the list.</p>
 </dd></dl>
 
@@ -569,17 +552,17 @@ If value is not in the choices list, it is prepended.
 If value is None, the first item of choices is taken as the default.</p>
 <p>The choices are presented to the user as a hbox with radio buttons,
 of which the default will initially be pressed.
-If direction == &#8216;v&#8217;, the options are in a vbox.</p>
+If direction == ‘v’, the options are in a vbox.</p>
 <dl class="method">
 <dt id="gui.widgets.InputRadio.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputRadio.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputRadio.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputRadio.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -607,7 +590,7 @@ If value is not in the choices list, it is prepended.
 If value is None, the first item of choices is taken as the default.</p>
 <p>The choices are presented to the user as a hbox with push buttons,
 of which the default will initially be selected.
-If direction == &#8216;v&#8217;, the options are in a vbox.</p>
+If direction == ‘v’, the options are in a vbox.</p>
 <p>Extra parameters:</p>
 <ul class="simple">
 <li><cite>func</cite>: the function to call when the button is clicked. The function
@@ -631,19 +614,19 @@ unchanged. If no function is specified, the value can not be changed.</li>
 <dl class="method">
 <dt id="gui.widgets.InputPush.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPush.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPush.doFunc">
 <code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.doFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the value by calling the button&#8217;s func</p>
+<dd><p>Set the value by calling the button’s func</p>
 </dd></dl>
 
 <dl class="method">
@@ -677,13 +660,13 @@ unchanged. If no function is specified, the value can not be changed.</li>
 <dl class="method">
 <dt id="gui.widgets.InputInteger.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInteger.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputInteger.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInteger.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -713,13 +696,13 @@ unchanged. If no function is specified, the value can not be changed.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFloat.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFloat.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputFloat.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFloat.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -758,7 +741,7 @@ may be passed</p>
 <dl class="method">
 <dt id="gui.widgets.InputTable.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputTable.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -770,7 +753,7 @@ may be passed</p>
 <dl class="method">
 <dt id="gui.widgets.InputTable.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputTable.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -806,7 +789,7 @@ when the user releases the slider.</li>
 <dl class="method">
 <dt id="gui.widgets.InputSlider.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputSlider.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -824,7 +807,7 @@ when the user releases the slider.</li>
 <dl class="method">
 <dt id="gui.widgets.InputSlider.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputSlider.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -855,7 +838,7 @@ when the user releases the slider.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFSlider.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFSlider.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -873,7 +856,7 @@ when the user releases the slider.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFSlider.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFSlider.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -886,13 +869,13 @@ when the user releases the slider.</li>
 <dl class="method">
 <dt id="gui.widgets.InputPoint.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPoint.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPoint.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPoint.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -916,13 +899,13 @@ when the user releases the slider.</li>
 <dl class="method">
 <dt id="gui.widgets.InputIVector.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputIVector.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputIVector.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputIVector.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -955,15 +938,9 @@ The function should return the value to be set, or None if it is to be
 unchanged. If no function is specified, the value can not be changed.</li>
 </ul>
 <dl class="method">
-<dt id="gui.widgets.InputButton.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="gui.widgets.InputButton.doFunc">
 <code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton.doFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the value by calling the button&#8217;s func</p>
+<dd><p>Set the value by calling the button’s func</p>
 </dd></dl>
 
 <dl class="method">
@@ -975,13 +952,19 @@ unchanged. If no function is specified, the value can not be changed.</li>
 <dl class="method">
 <dt id="gui.widgets.InputButton.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputButton.text">
 <code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton.text" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the displayed text of the InputItem.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.widgets.InputButton.value">
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton.value" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -998,7 +981,7 @@ Clicking on the button pops up a file dialog.</p>
 See askFilename.</li>
 <li><cite>exist</cite>: boolean. Specifies whether the file should exist,
 or a new one can be created (default).</li>
-<li><cite>preview</cite>: an <a class="reference internal" href="#gui.widgets.ImageView" title="gui.widgets.ImageView"><code class="xref py py-class docutils literal"><span class="pre">ImageView</span></code></a> widget, or another widget having
+<li><cite>preview</cite>: an <a class="reference internal" href="#gui.widgets.ImageView" title="gui.widgets.ImageView"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageView</span></code></a> widget, or another widget having
 a <cite>showImage</cite> method. This can be used with image files to show a
 preview of the selected file. In most cases the preview widget is
 inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
@@ -1012,7 +995,7 @@ inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFilename.doFunc">
 <code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFilename.doFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the value by calling the button&#8217;s func</p>
+<dd><p>Set the value by calling the button’s func</p>
 </dd></dl>
 
 <dl class="method">
@@ -1024,7 +1007,7 @@ inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFilename.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFilename.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1036,7 +1019,7 @@ inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFilename.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFilename.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1057,15 +1040,9 @@ this argument, the fields attributes like name, value, text, can
 be retrieved.</li>
 </ul>
 <dl class="method">
-<dt id="gui.widgets.InputColor.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputColor.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="gui.widgets.InputColor.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputColor.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1080,18 +1057,18 @@ be retrieved.</li>
 <dd><p>Return the displayed text of the InputItem.</p>
 </dd></dl>
 
+<dl class="method">
+<dt id="gui.widgets.InputColor.value">
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputColor.value" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the widget’s value.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="class">
 <dt id="gui.widgets.InputFont">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFont</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input item to select a font.</p>
-<dl class="method">
-<dt id="gui.widgets.InputFont.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
-</dd></dl>
-
 <dl class="method">
 <dt id="gui.widgets.InputFont.name">
 <code class="descname">name</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont.name" title="Permalink to this definition">¶</a></dt>
@@ -1101,13 +1078,19 @@ be retrieved.</li>
 <dl class="method">
 <dt id="gui.widgets.InputFont.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputFont.text">
 <code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont.text" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the displayed text of the InputItem.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.widgets.InputFont.value">
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont.value" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1121,7 +1104,7 @@ value,pattern,exist,multi,dir,compr.</p>
 <dl class="method">
 <dt id="gui.widgets.InputFile.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFile.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1145,7 +1128,7 @@ value,pattern,exist,multi,dir,compr.</p>
 <p>The widget should have:</p>
 <ul class="simple">
 <li>a results attribute that is set to a dict with the resulting input
-values when the widget&#8217;s acceptData() is called.</li>
+values when the widget’s acceptData() is called.</li>
 <li>an acceptData() method, that sets the widgets results dict.</li>
 <li>a setValue(dict) method that sets the widgets values to those
 specified in the dict.</li>
@@ -1160,13 +1143,13 @@ specified in the dict.</li>
 <dl class="method">
 <dt id="gui.widgets.InputWidget.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputWidget.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputWidget.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputWidget.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1202,13 +1185,13 @@ in which items can be layed out using tab pages.</p>
 <dl class="method">
 <dt id="gui.widgets.InputGroup.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputGroup.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the widget&#8217;s value.</p>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputGroup.setValue">
 <code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputGroup.setValue" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the widget&#8217;s value.</p>
+<dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1254,7 +1237,7 @@ while using a short name for handling the value in your script.</li>
 </ul>
 <p>For convenience, simple items can also be specified as a tuple.
 A tuple (key,value) will be transformed to a dict
-{&#8216;key&#8217;:key, &#8216;value&#8217;:value}.</p>
+{‘key’:key, ‘value’:value}.</p>
 <p>Other arguments</p>
 <ul class="simple">
 <li>caption: the window title to be shown in the window decoration</li>
@@ -1264,7 +1247,7 @@ reject or accept the input values.</li>
 <li>default: the default action</li>
 <li>parent: the parent widget (by default, this is the pyFormex main window)</li>
 <li>autoprefix: if True, the names of items inside tabs and group boxes will
-get prefixed with the tab and group names, separated with a &#8216;/&#8217;.</li>
+get prefixed with the tab and group names, separated with a ‘/’.</li>
 <li>flat: if True, the results are returned in a single (flat) dictionary,
 with keys being the specified or autoprefixed ones. If False, the results
 will be structured: the value of a tab or a group is a dictionary with
@@ -1272,7 +1255,7 @@ the results of its fields. The default value is equal to the value of
 autoprefix.</li>
 <li>flags:</li>
 <li>modal:</li>
-<li><cite>enablers</cite>: a list of tuples (key,value,key1,...) where the first two
+<li><cite>enablers</cite>: a list of tuples (key,value,key1,…) where the first two
 items indicate the key and value of the enabler, and the next items
 are keys of fields that are enabled when the field key has the specified
 value. Currentley, key should be a field of type boolean, [radio],
@@ -1328,9 +1311,9 @@ For a modal dialog, this is implicitely executed by getResults().</p>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.acceptData">
-<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide.QtGui.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.acceptData" title="Permalink to this definition">¶</a></dt>
-<dd><p>Update the dialog&#8217;s return value from the field values.</p>
-<p>This function is connected to the &#8216;accepted()&#8217; signal.
+<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide2.QtWidgets.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.acceptData" title="Permalink to this definition">¶</a></dt>
+<dd><p>Update the dialog’s return value from the field values.</p>
+<p>This function is connected to the ‘accepted()’ signal.
 Modal dialogs should normally not need to call it.
 In non-modal dialogs however, you can call it to update the
 results without having to raise the accepted() signal (which
@@ -1392,7 +1375,7 @@ Item storage order is row by row.</li>
 <li><cite>rhead</cite>: optional list of (nrows) row headers</li>
 <li><cite>celltype</cite>: callable: if specified, it is used to map all items.
 This is only used if neither <cite>rowtype</cite> nor <cite>coltype</cite> are specified.
-If unspecified, it will be set to &#8216;str&#8217;, unless <cite>data</cite> is a numpy array,
+If unspecified, it will be set to ‘str’, unless <cite>data</cite> is a numpy array,
 in which case it will be set to the datatype of the array.</li>
 <li><cite>rowtype</cite>: list of nrows callables: if specified, the items of each row
 are mapped by the corresponding callable.
@@ -1452,7 +1435,7 @@ it is set equal to the <cite>edit</cite>.</li>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.setData">
-<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.setData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.setData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 </dd></dl>
 
@@ -1522,7 +1505,7 @@ the data readonly.</li>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.setData">
-<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.setData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.setData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 </dd></dl>
 
@@ -1588,7 +1571,7 @@ adjust the column widths.</p>
 <dl class="method">
 <dt id="gui.widgets.Table.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.Table.value" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the Table&#8217;s value.</p>
+<dd><p>Return the Table’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1603,17 +1586,17 @@ system, possibly even multiple files, create new files or directories.</p>
 <p>Parameters:</p>
 <ul>
 <li><p class="first"><cite>path</cite>: the path shown on initial display of the dialog. It should
-be an existing path in the file system. The default is &#8216;.&#8217; for the
+be an existing path in the file system. The default is ‘.’ for the
 current directory.</p>
 </li>
 <li><p class="first"><cite>pattern</cite>: a string or a list of strings: specifies one or more UNIX
 glob patterns, used to limit the set of displayed filenames to those
 matching the glob. Each string can contain multiple globs, and an
 explanation string can be place in front:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="s1">&#39;Image files (*.png *.jpg)&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;Image files (*.png *.jpg)&#39;</span>
 </pre></div>
 </div>
-<p>The <cite>pattern</cite> argument is passed to the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal"><span class="pre">utils.fileDescription()</span></code></a>
+<p>The <cite>pattern</cite> argument is passed to the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.fileDescription()</span></code></a>
 function, together with the <cite>compr</cite> argument, to generate the actual
 pattern set. This allows the creation of filters for common file types
 with a minimal input.</p>
@@ -1632,10 +1615,10 @@ be selected.</p>
 </li>
 <li><p class="first"><cite>compr</cite>: bool: if True, compressed files of the specified type will be
 selectable as well. This is passed together with the <cite>pattern</cite> argument
-to the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal"><span class="pre">utils.fileDescription()</span></code></a> to generate the actual patterns.</p>
+to the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.fileDescription()</span></code></a> to generate the actual patterns.</p>
 </li>
 <li><p class="first"><cite>button</cite>: string: the label to be displayed on the accept button. The
-default is set to &#8216;Save&#8217; if new files are allowed or &#8216;Open&#8217; if only
+default is set to ‘Save’ if new files are allowed or ‘Open’ if only
 existing files can be selected.</p>
 </li>
 </ul>
@@ -1651,7 +1634,7 @@ existing files can be selected.</p>
 <dd><p>Ask the user to fill in the dialog.</p>
 <p>Returns a dict.
 If the user accepts the results, the dict has a single entry with
-key &#8216;fn&#8217; and the selected filename(s) as value.
+key ‘fn’ and the selected filename(s) as value.
 If the user hits CANCEL or ESC, an empty dict is returned.</p>
 </dd></dl>
 
@@ -1661,7 +1644,7 @@ If the user hits CANCEL or ESC, an empty dict is returned.</p>
 <dd><p>Ask for filename(s) by user interaction.</p>
 <p>Returns the filename(s) selected by the user if the user
 accepts the selection. This is equivalent with
-<cite>self.getResults(timeout)[&#8216;fn&#8217;]</cite>.
+<cite>self.getResults(timeout)[‘fn’]</cite>.
 Returns None if the user hits CANCEL or ESC.</p>
 </dd></dl>
 
@@ -1670,7 +1653,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 <dl class="attribute">
 <dt id="gui.widgets.FileSelection">
 <code class="descclassname">gui.widgets.</code><code class="descname">FileSelection</code><a class="headerlink" href="#gui.widgets.FileSelection" title="Permalink to this definition">¶</a></dt>
-<dd><p>alias of <a class="reference internal" href="#gui.widgets.FileDialog" title="gui.widgets.FileDialog"><code class="xref py py-class docutils literal"><span class="pre">FileDialog</span></code></a></p>
+<dd><p>alias of <a class="reference internal" href="#gui.widgets.FileDialog" title="gui.widgets.FileDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">gui.widgets.FileDialog</span></code></a></p>
 </dd></dl>
 
 <dl class="class">
@@ -1693,7 +1676,7 @@ If the user hits CANCEL or ESC, an empty dict is returned.</p>
 <dd><p>Ask for filename(s) by user interaction.</p>
 <p>Returns the filename(s) selected by the user if the user
 accepts the selection. This is equivalent with
-<cite>self.getResults(timeout)[&#8216;fn&#8217;]</cite>.
+<cite>self.getResults(timeout)[‘fn’]</cite>.
 Returns None if the user hits CANCEL or ESC.</p>
 </dd></dl>
 
@@ -1708,7 +1691,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 <dl class="attribute">
 <dt id="gui.widgets.GeometryFileSelection">
 <code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileSelection</code><a class="headerlink" href="#gui.widgets.GeometryFileSelection" title="Permalink to this definition">¶</a></dt>
-<dd><p>alias of <a class="reference internal" href="#gui.widgets.GeometryFileDialog" title="gui.widgets.GeometryFileDialog"><code class="xref py py-class docutils literal"><span class="pre">GeometryFileDialog</span></code></a></p>
+<dd><p>alias of <a class="reference internal" href="#gui.widgets.GeometryFileDialog" title="gui.widgets.GeometryFileDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">gui.widgets.GeometryFileDialog</span></code></a></p>
 </dd></dl>
 
 <dl class="class">
@@ -1721,7 +1704,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 <dd><p>Ask for filename(s) by user interaction.</p>
 <p>Returns the filename(s) selected by the user if the user
 accepts the selection. This is equivalent with
-<cite>self.getResults(timeout)[&#8216;fn&#8217;]</cite>.
+<cite>self.getResults(timeout)[‘fn’]</cite>.
 Returns None if the user hits CANCEL or ESC.</p>
 </dd></dl>
 
@@ -1741,8 +1724,8 @@ Returns None if the user hits CANCEL or ESC.</p>
 extra fields to set the Save Image parameters:</p>
 <ul class="simple">
 <li><cite>Grab Screen</cite>: If checked, the image will be cropped from the
-screen video buffers. This is implied by the &#8216;Whole Window&#8217;
-and &#8216;Add Border&#8217; options</li>
+screen video buffers. This is implied by the ‘Whole Window’
+and ‘Add Border’ options</li>
 <li><cite>Whole Window</cite>: If checked, the whole pyFormex main window will be
 saved. If unchecked, only the current OpenGL viewport is saved.</li>
 </ul>
@@ -1752,7 +1735,7 @@ saved. If unchecked, only the current OpenGL viewport is saved.</li>
 <dd><p>Ask for filename(s) by user interaction.</p>
 <p>Returns the filename(s) selected by the user if the user
 accepts the selection. This is equivalent with
-<cite>self.getResults(timeout)[&#8216;fn&#8217;]</cite>.
+<cite>self.getResults(timeout)[‘fn’]</cite>.
 Returns None if the user hits CANCEL or ESC.</p>
 </dd></dl>
 
@@ -1796,9 +1779,9 @@ value.</p>
 
 <dl class="method">
 <dt id="gui.widgets.ListSelection.acceptData">
-<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide.QtGui.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListSelection.acceptData" title="Permalink to this definition">¶</a></dt>
-<dd><p>Update the dialog&#8217;s return value from the field values.</p>
-<p>This function is connected to the &#8216;accepted()&#8217; signal.
+<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide2.QtWidgets.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListSelection.acceptData" title="Permalink to this definition">¶</a></dt>
+<dd><p>Update the dialog’s return value from the field values.</p>
+<p>This function is connected to the ‘accepted()’ signal.
 Modal dialogs should normally not need to call it.
 In non-modal dialogs however, you can call it to update the
 results without having to raise the accepted() signal (which
@@ -1874,9 +1857,9 @@ layout. At the bottom is a horizontal button box with possible actions.</p>
 <li><cite>title</cite>: the window title for the dialog</li>
 <li><cite>parent</cite>: the parent widget. If None, it is set to pf.GUI.</li>
 <li><cite>actions</cite>: the actions to include in the bottom button box. By default,
-an &#8216;OK&#8217; button is displayed to close the dialog. Can be set to None
+an ‘OK’ button is displayed to close the dialog. Can be set to None
 to avoid creation of a button box.</li>
-<li><cite>default</cite>: the default action, &#8216;OK&#8217; by default.</li>
+<li><cite>default</cite>: the default action, ‘OK’ by default.</li>
 </ul>
 </dd></dl>
 
@@ -1889,24 +1872,24 @@ and a number of push buttons.</p>
 <ul class="simple">
 <li><cite>text</cite>: the text to be shown. This can be either plain text or html
 or reStructuredText.</li>
-<li><cite>format</cite>: the text format: either &#8216;plain&#8217;, &#8216;html&#8217; or &#8216;rest&#8217;.
+<li><cite>format</cite>: the text format: either ‘plain’, ‘html’ or ‘rest’.
 Any other value will try automatic recognition.
 Recognition of plain text and html is automatic.
 A text is autorecognized to be reStructuredText if its first
-line starts with &#8216;..&#8217; and is followed by a blank line.</li>
+line starts with ‘..’ and is followed by a blank line.</li>
 <li><cite>level</cite>: defines the icon that will be shown together with the text.
-If one of &#8216;question&#8217;, &#8216;info&#8217;, &#8216;warning&#8217; or &#8216;error&#8217;, a matching icon
+If one of ‘question’, ‘info’, ‘warning’ or ‘error’, a matching icon
 will be shown to hint the user about the type of message. Any other
 value will suppress the icon.</li>
 <li><cite>actions</cite>: a list of strings. For each string a pushbutton will be
 created which can be used to exit the dialog and remove the message.
-By default there is a single button labeled &#8216;OK&#8217;.</li>
+By default there is a single button labeled ‘OK’.</li>
 </ul>
-<p>When the MessageBox is displayed with the <a class="reference internal" href="#gui.widgets.MessageBox.getResults" title="gui.widgets.MessageBox.getResults"><code class="xref py py-meth docutils literal"><span class="pre">getResults()</span></code></a> method,
+<p>When the MessageBox is displayed with the <a class="reference internal" href="#gui.widgets.MessageBox.getResults" title="gui.widgets.MessageBox.getResults"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getResults()</span></code></a> method,
 a modal dialog is created, i.e. the user will have to click a button
 or hit the ESC key before he can continue.</p>
 <p>If you want a modeless dialog, allowing the user to continue while the
-message stays open, use the <code class="xref py py-meth docutils literal"><span class="pre">show()</span></code> method to display it.</p>
+message stays open, use the <code class="xref py py-meth docutils literal notranslate"><span class="pre">show()</span></code> method to display it.</p>
 <dl class="method">
 <dt id="gui.widgets.MessageBox.addCheck">
 <code class="descname">addCheck</code><span class="sig-paren">(</span><em>text</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.MessageBox.addCheck" title="Permalink to this definition">¶</a></dt>
@@ -1929,9 +1912,9 @@ an empty string if ESC was hit.</p>
 <dt id="gui.widgets.TextBox">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">TextBox</code><span class="sig-paren">(</span><em>text, format=None, actions=[('OK',)], modal=None, parent=None, caption=None, mono=False, timeout=None, flags=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TextBox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Display a text and wait for user response.</p>
-<p>Possible choices are &#8216;OK&#8217; and &#8216;CANCEL&#8217;.
-The function returns True if the OK button was clicked or &#8216;ENTER&#8217;
-was pressed, False if the &#8216;CANCEL&#8217; button was pressed or ESC was pressed.</p>
+<p>Possible choices are ‘OK’ and ‘CANCEL’.
+The function returns True if the OK button was clicked or ‘ENTER’
+was pressed, False if the ‘CANCEL’ button was pressed or ESC was pressed.</p>
 </dd></dl>
 
 <dl class="class">
@@ -2031,7 +2014,7 @@ it may exclude the space for docking panels).</p>
 <code class="descclassname">gui.widgets.</code><code class="descname">addTimeOut</code><span class="sig-paren">(</span><em>widget</em>, <em>timeout=None</em>, <em>timeoutfunc=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.addTimeOut" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a timeout to a widget.</p>
 <ul class="simple">
-<li><cite>timeoutfunc</cite> is a callable. If None it will be set to the widget&#8217;s
+<li><cite>timeoutfunc</cite> is a callable. If None it will be set to the widget’s
 <cite>timeout</cite> method if one exists.</li>
 <li><cite>timeout</cite> is a float value. If None, it will be set to to the global
 <cite>input_timeout</cite>.</li>
@@ -2140,25 +2123,25 @@ a hex #RRGGBB string. If the dialog is canceled, None is returned.</p>
 <code class="descclassname">gui.widgets.</code><code class="descname">updateText</code><span class="sig-paren">(</span><em>widget</em>, <em>text</em>, <em>format=''</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.updateText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the text of a text display widget.</p>
 <ul class="simple">
-<li><cite>widget</cite>: a widget that has the <code class="xref py py-meth docutils literal"><span class="pre">setText()</span></code>, <code class="xref py py-meth docutils literal"><span class="pre">setPlainText()</span></code>
-and <code class="xref py py-meth docutils literal"><span class="pre">setHtml()</span></code> methods to set the widget&#8217;s text.
-Examples are <code class="xref py py-class docutils literal"><span class="pre">QMessageBox</span></code> and <code class="xref py py-class docutils literal"><span class="pre">QTextEdit</span></code>.</li>
+<li><cite>widget</cite>: a widget that has the <code class="xref py py-meth docutils literal notranslate"><span class="pre">setText()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">setPlainText()</span></code>
+and <code class="xref py py-meth docutils literal notranslate"><span class="pre">setHtml()</span></code> methods to set the widget’s text.
+Examples are <code class="xref py py-class docutils literal notranslate"><span class="pre">QMessageBox</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">QTextEdit</span></code>.</li>
 <li><cite>text</cite>: a multiline string with the text to be displayed.</li>
 <li><cite>format</cite>: the format of the text. If empty, autorecognition will be
-tried. Currently available formats are: <code class="docutils literal"><span class="pre">plain</span></code>, <code class="docutils literal"><span class="pre">html</span></code> and
-<code class="docutils literal"><span class="pre">rest</span></code> (reStructuredText).</li>
+tried. Currently available formats are: <code class="docutils literal notranslate"><span class="pre">plain</span></code>, <code class="docutils literal notranslate"><span class="pre">html</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rest</span></code> (reStructuredText).</li>
 </ul>
 <p>This function allows to display other text formats besides the
 plain text and html supported by the widget.
-Any format other than <code class="docutils literal"><span class="pre">plain</span></code> or <code class="docutils literal"><span class="pre">html</span></code> will be converted to one
+Any format other than <code class="docutils literal notranslate"><span class="pre">plain</span></code> or <code class="docutils literal notranslate"><span class="pre">html</span></code> will be converted to one
 of these before sending it to the widget. Currently, we convert the
 following formats:</p>
 <ul class="simple">
-<li><code class="docutils literal"><span class="pre">rest</span></code> (reStructuredText):
+<li><code class="docutils literal notranslate"><span class="pre">rest</span></code> (reStructuredText):
 If the :mod:docutils is available, <cite>rest</cite> text is converted to <cite>html</cite>,
 otherwise it will be displayed as plain text.
 A text is autorecognized as reStructuredText if its first
-line starts with &#8216;..&#8217;. Note: If you add a &#8216;..&#8217; line to your text to
+line starts with ‘..’. Note: If you add a ‘..’ line to your text to
 have it autorecognized as reST, be sure to have it followed with a
 blank line, or your first paragraph could be turned into comments.</li>
 </ul>
@@ -2171,11 +2154,11 @@ blank line, or your first paragraph could be turned into comments.</li>
 <p>layout is a QLayout</p>
 <p>actions is a list of tuples (name,) or (name,function).
 If a function is specified, it will be executed on pressing the button.
-If no function is specified, and name is one of &#8216;ok&#8217; or &#8216;cancel&#8217; (case
-is ignored), the button will be bound to the dialog&#8217;s &#8216;accept&#8217;
-or &#8216;reject&#8217; slot.
+If no function is specified, and name is one of ‘ok’ or ‘cancel’ (case
+is ignored), the button will be bound to the dialog’s ‘accept’
+or ‘reject’ slot.
 If actions is None (default), it will be set to the default
-<code class="docutils literal"><span class="pre">[('Cancel',),('OK',)]</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">[('Cancel',),('OK',)]</span></code>.</p>
 <p>default is the name of the action to set as the default. If no default
 is given, it is set to the LAST button.</p>
 <p>Returns a list of QPushButtons.</p>
@@ -2221,9 +2204,9 @@ colors.RGBcolor</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>18. geomtools — Basic geometrical operations. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="19. inertia — Compute inertia related quantities of geometrical models." href="inertia.html" />
     <link rel="prev" title="17. geomfile — Handling pyFormex Geometry Files" href="geomfile.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,36 +75,32 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">18. <code class="docutils literal"><span class="pre">geomtools</span></code> &#8212; Basic geometrical operations.</a><ul>
+<li><a class="reference internal" href="#">18. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-geomtools">18.1. Functions defined in module geomtools</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="geomfile.html"
-                        title="previous chapter">17. <code class="docutils literal"><span class="pre">geomfile</span></code> &#8212; Handling pyFormex Geometry Files</a></p>
+                        title="previous chapter">17. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Handling pyFormex Geometry Files</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="inertia.html"
-                        title="next chapter">19. <code class="docutils literal"><span class="pre">inertia</span></code> &#8212; Compute inertia related quantities of geometrical models.</a></p>
-  
+                        title="next chapter">19. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -127,21 +110,21 @@
           <div class="body" role="main">
             
   <div class="section" id="module-geomtools">
-<span id="geomtools-basic-geometrical-operations"></span><span id="sec-ref-geomtools"></span><h1>18. <a class="reference internal" href="#module-geomtools" title="geomtools: Basic geometrical operations."><code class="xref py py-mod docutils literal"><span class="pre">geomtools</span></code></a> &#8212; Basic geometrical operations.<a class="headerlink" href="#module-geomtools" title="Permalink to this headline">¶</a></h1>
+<span id="geomtools-basic-geometrical-operations"></span><span id="sec-ref-geomtools"></span><h1>18. <a class="reference internal" href="#module-geomtools" title="geomtools: Basic geometrical operations."><code class="xref py py-mod docutils literal notranslate"><span class="pre">geomtools</span></code></a> — Basic geometrical operations.<a class="headerlink" href="#module-geomtools" title="Permalink to this headline">¶</a></h1>
 <p>This module defines some basic operations on simple geometrical entities
 such as points, lines, planes, vectors, segments, triangles, circles.</p>
 <p>The operations include intersection, projection, distance computing.</p>
 <p>Many of the functions in this module are exported as methods on the
 Coords and Geometry classes and subclasses.</p>
 <p>Renamed functions:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">intersectionPointsLWL</span>    <span class="o">-&gt;</span> <span class="n">intersectLineWithLine</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">intersectionPointsLWL</span>    <span class="o">-&gt;</span> <span class="n">intersectLineWithLine</span>
 <span class="n">intersectionTimesLWL</span>     <span class="o">-&gt;</span> <span class="n">intersectLineWithLine</span>
 <span class="n">intersectionPointsLWP</span>    <span class="o">-&gt;</span> <span class="n">intersectLineWithPlane</span>
 <span class="n">intersectionTimesLWP</span>     <span class="o">-&gt;</span> <span class="n">intersectLineWithPlane</span>
 </pre></div>
 </div>
 <p>Planned renaming of functions:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">areaNormals</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">areaNormals</span>
 <span class="n">degenerate</span>
 <span class="n">levelVolumes</span>
 <span class="n">smallestDirection</span>
@@ -194,7 +177,7 @@ Coords and Geometry classes and subclasses.</p>
 <dd><p>Return the points of lines (q,m) at parameter values t.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>q</cite>,`m`: (...,3) shaped arrays of points and vectors, defining
+<li><cite>q</cite>,`m`: (…,3) shaped arrays of points and vectors, defining
 a single line or a set of lines. The vectors do not need to
 have unit length.</li>
 <li><cite>t</cite>: array of parameter values, broadcast compatible with <cite>q</cite> and <cite>m</cite>.
@@ -209,7 +192,7 @@ Parametric value 0 is at point q, parametric value 1 ia at q+m.</li>
 <dd><p>Return the points of line segments S at parameter values t.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>S</cite>: (...,2,3) shaped array, defining a single line segment or
+<li><cite>S</cite>: (…,2,3) shaped array, defining a single line segment or
 a set of line segments.</li>
 <li><cite>t</cite>: array of parameter values, broadcast compatible with <cite>S</cite>.</li>
 </ul>
@@ -227,10 +210,10 @@ corresponding points will coincide.</p>
 <ul class="simple">
 <li><cite>qi</cite>,`mi` (i=1,2): (nqi,3) shaped arrays of points and vectors defining
 nqi lines.</li>
-<li><cite>mode</cite>: &#8216;all&#8217; or &#8216;pair:<ul>
-<li>if &#8216;all&#8217;, the interesection of all lines q1,m1 with all lines q2,m2
+<li><cite>mode</cite>: ‘all’ or ‘pair:<ul>
+<li>if ‘all’, the interesection of all lines q1,m1 with all lines q2,m2
 is computed; <cite>nq1</cite> and <cite>nq2</cite> can be different.</li>
-<li>if &#8216;pair&#8217;: <cite>nq1</cite> and <cite>nq2</cite> should be equal (or 1) and the intersection
+<li>if ‘pair’: <cite>nq1</cite> and <cite>nq2</cite> should be equal (or 1) and the intersection
 of pairs of lines are computed (using broadcasting for
 length 1 data).</li>
 </ul>
@@ -241,18 +224,18 @@ intersection points instead of the intersection points themselves.</li>
 <p>Returns two Coords arrays with the intersection points on lines (q1,m1)
 and (q2,m2) respectively (or, if <cite>times</cite> is True, two float arrays
 with the parameter values of these points).
-The size of the Coords arrays is (nq1,nq2,3) for mode &#8216;all&#8217; and (nq1,3)
-for mode &#8216;pair&#8217;. With <cite>times</cite> True, the size of the returned parameter
-arrays is (nq1,nq2,3) for mode &#8216;all&#8217; and size (nq1,3) for mode &#8216;pair&#8217;.</p>
+The size of the Coords arrays is (nq1,nq2,3) for mode ‘all’ and (nq1,3)
+for mode ‘pair’. With <cite>times</cite> True, the size of the returned parameter
+arrays is (nq1,nq2,3) for mode ‘all’ and size (nq1,3) for mode ‘pair’.</p>
 <p>Note: taking the intersection of two parallel lines will result in
 nan values. These are not removed from the result. The user can do
 it if he so wishes.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="p">,</span><span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="p">,</span><span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]]</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x1</span><span class="p">,</span><span class="n">x2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x1</span><span class="p">,</span><span class="n">x2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span>
 <span class="go">[[[  2.  0.  0.]</span>
 <span class="go">  [  0.  0.  0.]]</span>
@@ -273,7 +256,7 @@ it if he so wishes.</p>
 <span class="go">  [  0.  0.  3.]]]</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x1</span><span class="p">,</span><span class="n">x2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x1</span><span class="p">,</span><span class="n">x2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span>
 <span class="go">[[ 2. 0. 0.]</span>
 <span class="go"> [ 0. 0. 1.]]</span>
@@ -282,7 +265,7 @@ it if he so wishes.</p>
 <span class="go"> [ 0. 0. 1.]]</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t1</span><span class="p">,</span><span class="n">t2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t1</span><span class="p">,</span><span class="n">t2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
 <span class="go">[[  2. -0.]</span>
 <span class="go"> [  2. -0.]</span>
@@ -293,7 +276,7 @@ it if he so wishes.</p>
 <span class="go"> [ nan  3.]]</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t1</span><span class="p">,</span><span class="n">t2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t1</span><span class="p">,</span><span class="n">t2</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
 <span class="go">[ 2. -0.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span>
@@ -323,11 +306,11 @@ such that the intersection points are given by q+t*m.</p>
 <p>Notice that the result will contain an INF value for lines that are
 parallel to the plane.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="p">,</span><span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="p">,</span><span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]]</span>
 </pre></div>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
 <span class="go">[[  2.  3.]</span>
 <span class="go"> [  1.  2.]</span>
@@ -368,7 +351,7 @@ all planes (p,n) or <cite>pair</cite> for pairwise intersections.</li>
 </ul>
 <p>Returns a (nS,np) shaped (<cite>mode=all</cite>) array of parameter values t,
 such that the intersection points are given by
-<cite>(1-t)*S[...,0,:] + t*S[...,1,:]</cite>.</p>
+<cite>(1-t)*S[…,0,:] + t*S[…,1,:]</cite>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -408,9 +391,9 @@ segments (n &lt;= nS*nP)</li>
 <dt id="geomtools.intersectionPointsSWP">
 <code class="descclassname">geomtools.</code><code class="descname">intersectionPointsSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>return_all=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionPointsSWP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection points of line segments S with planes (p,n) within tolerance atol.</p>
-<p>This is like <a class="reference internal" href="#geomtools.intersectionSWP" title="geomtools.intersectionSWP"><code class="xref py py-func docutils literal"><span class="pre">intersectionSWP()</span></code></a> but does not return the parameter
+<p>This is like <a class="reference internal" href="#geomtools.intersectionSWP" title="geomtools.intersectionSWP"><code class="xref py py-func docutils literal notranslate"><span class="pre">intersectionSWP()</span></code></a> but does not return the parameter
 values. It is equivalent to:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">intersectionSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">return_all</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">intersectionSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">return_all</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -477,7 +460,7 @@ all triangles F or <cite>pair</cite> for pairwise intersections.</li>
 </ul>
 <p>Returns a (nS,nF) shaped (<cite>mode=all</cite>) array of parameter values t,
 such that the intersection points are given by
-<cite>(1-t)*S[...,0,:] + t*S[...,1,:]</cite>.</p>
+<cite>(1-t)*S[…,0,:] + t*S[…,1,:]</cite>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -514,7 +497,7 @@ and line and plane indices with shape (n), where n &lt;= nS*nF.</td>
 <dd><p>Return the intersection points of planes (p1,n1), (p2,n2) and (p3,n3).</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>pi</cite>,`ni` (i=1...3): (npi,3) shaped arrays of points and normals
+<li><cite>pi</cite>,`ni` (i=1…3): (npi,3) shaped arrays of points and normals
 (<cite>mode=all</cite>)
 or broadcast compatible arrays (<cite>mode=pair</cite>), defining a single plane
 or a set of planes.</li>
@@ -530,7 +513,7 @@ all planes (p2,n2) and (p3,n3) or <cite>pair</cite> for pairwise intersections.<
 <dd><p>Return the intersection lines of planes (p1,n1) and (p2,n2).</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>pi</cite>,`ni` (i=1...2): (npi,3) shaped arrays of points and normals (<cite>mode=all</cite>)
+<li><cite>pi</cite>,`ni` (i=1…2): (npi,3) shaped arrays of points and normals (<cite>mode=all</cite>)
 or broadcast compatible arrays (<cite>mode=pair</cite>), defining a single plane
 or a set of planes.</li>
 <li><cite>mode</cite>: <cite>all</cite> to calculate the intersection of each plane (p1,n1) with
@@ -538,7 +521,7 @@ all planes (p2,n2) or <cite>pair</cite> for pairwise intersections.</li>
 </ul>
 <p>Returns a tuple of (np1,np2,3) shaped (<cite>mode=all</cite>) arrays of intersection
 points q and vectors m, such that the intersection lines are given by
-<code class="docutils literal"><span class="pre">q+t*m</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">q+t*m</span></code>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -560,19 +543,19 @@ tuple x,y.</p>
 <ul class="simple">
 <li><cite>X</cite>: a (nx,3) shaped array of points.</li>
 <li><cite>p</cite>, <cite>n</cite>: (np,3) shaped arrays of points and normals defining <cite>np</cite> planes.</li>
-<li><cite>mode</cite>: &#8216;all&#8217; or &#8216;pair:<ul>
-<li>if &#8216;all&#8217;, the projection of all points on all planes is computed;
+<li><cite>mode</cite>: ‘all’ or ‘pair:<ul>
+<li>if ‘all’, the projection of all points on all planes is computed;
 <cite>nx</cite> and <cite>np</cite> can be different.</li>
-<li>if &#8216;pair&#8217;: <cite>nx</cite> and <cite>np</cite> should be equal (or 1) and the projection
+<li>if ‘pair’: <cite>nx</cite> and <cite>np</cite> should be equal (or 1) and the projection
 of pairs of point and plane are computed (using broadcasting for
 length 1 data).</li>
 </ul>
 </li>
 </ul>
-<p>Returns a float array of size (nx,np,3) for mode &#8216;all&#8217;, or size (nx,3)
-for mode &#8216;pair&#8217;.</p>
+<p>Returns a float array of size (nx,np,3) for mode ‘all’, or size (nx,3)
+for mode ‘pair’.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">projectPointOnPlane</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
 <span class="go">[[[ 2. 1. 0.]</span>
@@ -594,15 +577,15 @@ for mode &#8216;pair&#8217;.</p>
 <dt id="geomtools.projectPointOnPlaneTimes">
 <code class="descclassname">geomtools.</code><code class="descname">projectPointOnPlaneTimes</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectPointOnPlaneTimes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of points X on planes (p,n).</p>
-<p>This is like <a class="reference internal" href="#geomtools.projectPointOnPlane" title="geomtools.projectPointOnPlane"><code class="xref py py-meth docutils literal"><span class="pre">projectPointOnPlane()</span></code></a> but instead of returning
+<p>This is like <a class="reference internal" href="#geomtools.projectPointOnPlane" title="geomtools.projectPointOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projectPointOnPlane()</span></code></a> but instead of returning
 the projected points, returns the parametric values t along the
 lines (X,n), such that the projection points can be computed from
 X+t*n.</p>
-<p>Parameters: see <a class="reference internal" href="#geomtools.projectPointOnPlane" title="geomtools.projectPointOnPlane"><code class="xref py py-meth docutils literal"><span class="pre">projectPointOnPlane()</span></code></a>.</p>
-<p>Returns a float array of size (nx,np) for mode &#8216;all&#8217;, or size (nx,)
-for mode &#8216;pair&#8217;.</p>
+<p>Parameters: see <a class="reference internal" href="#geomtools.projectPointOnPlane" title="geomtools.projectPointOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projectPointOnPlane()</span></code></a>.</p>
+<p>Returns a float array of size (nx,np) for mode ‘all’, or size (nx,)
+for mode ‘pair’.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">projectPointOnPlaneTimes</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
 <span class="go">[[ 2.  0.]</span>
@@ -622,19 +605,19 @@ for mode &#8216;pair&#8217;.</p>
 <ul class="simple">
 <li><cite>X</cite>: a (nx,3) shaped array of points.</li>
 <li><cite>p</cite>, <cite>n</cite>: (np,3) shaped arrays of points and vectors defining <cite>np</cite> lines.</li>
-<li><cite>mode</cite>: &#8216;all&#8217; or &#8216;pair:<ul>
-<li>if &#8216;all&#8217;, the projection of all points on all lines is computed;
+<li><cite>mode</cite>: ‘all’ or ‘pair:<ul>
+<li>if ‘all’, the projection of all points on all lines is computed;
 <cite>nx</cite> and <cite>np</cite> can be different.</li>
-<li>if &#8216;pair&#8217;: <cite>nx</cite> and <cite>np</cite> should be equal (or 1) and the projection
+<li>if ‘pair’: <cite>nx</cite> and <cite>np</cite> should be equal (or 1) and the projection
 of pairs of point and line are computed (using broadcasting for
 length 1 data).</li>
 </ul>
 </li>
 </ul>
-<p>Returns a float array of size (nx,np,3) for mode &#8216;all&#8217;, or size (nx,3)
-for mode &#8216;pair&#8217;.</p>
+<p>Returns a float array of size (nx,np,3) for mode ‘all’, or size (nx,3)
+for mode ‘pair’.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">projectPointOnLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
 <span class="go">[[[ 2. 1. 0.]</span>
@@ -656,15 +639,15 @@ for mode &#8216;pair&#8217;.</p>
 <dt id="geomtools.projectPointOnLineTimes">
 <code class="descclassname">geomtools.</code><code class="descname">projectPointOnLineTimes</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectPointOnLineTimes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of points X on lines (p,n).</p>
-<p>This is like <a class="reference internal" href="#geomtools.projectPointOnLine" title="geomtools.projectPointOnLine"><code class="xref py py-meth docutils literal"><span class="pre">projectPointOnLine()</span></code></a> but instead of returning
+<p>This is like <a class="reference internal" href="#geomtools.projectPointOnLine" title="geomtools.projectPointOnLine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projectPointOnLine()</span></code></a> but instead of returning
 the projected points, returns the parametric values t along the
 lines (X,n), such that the projection points can be computed from
 p+t*n.</p>
-<p>Parameters: see <a class="reference internal" href="#geomtools.projectPointOnLine" title="geomtools.projectPointOnLine"><code class="xref py py-meth docutils literal"><span class="pre">projectPointOnLine()</span></code></a>.</p>
-<p>Returns a float array of size (nx,np) for mode &#8216;all&#8217;, or size (nx,)
-for mode &#8216;pair&#8217;.</p>
+<p>Parameters: see <a class="reference internal" href="#geomtools.projectPointOnLine" title="geomtools.projectPointOnLine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projectPointOnLine()</span></code></a>.</p>
+<p>Returns a float array of size (nx,np) for mode ‘all’, or size (nx,)
+for mode ‘pair’.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">projectPointOnLineTimes</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
 <span class="go">[[ 1. 0.]</span>
@@ -689,19 +672,19 @@ respectively points and vectors defining <cite>np</cite> lines;</li>
 <li>an (np,2,3) shaped array containing two points of each line.</li>
 </ul>
 </li>
-<li><cite>mode</cite>: &#8216;all&#8217; or &#8216;pair:<ul>
-<li>if &#8216;all&#8217;, the distance of all points to all lines is computed;
+<li><cite>mode</cite>: ‘all’ or ‘pair:<ul>
+<li>if ‘all’, the distance of all points to all lines is computed;
 <cite>nx</cite> and <cite>np</cite> can be different.</li>
-<li>if &#8216;pair&#8217;: <cite>nx</cite> and <cite>np</cite> should be equal (or 1) and the distance
+<li>if ‘pair’: <cite>nx</cite> and <cite>np</cite> should be equal (or 1) and the distance
 of pairs of point and line are computed (using broadcasting for
 length 1 data).</li>
 </ul>
 </li>
 </ul>
-<p>Returns a float array of size (nx,np) for mode &#8216;all&#8217;, or size (nx)
-for mode &#8216;pair&#8217;.</p>
+<p>Returns a float array of size (nx,np) for mode ‘all’, or size (nx)
+for mode ‘pair’.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">L</span> <span class="o">=</span> <span class="n">Line</span><span class="p">([[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">L</span><span class="p">))</span>
 <span class="go">[[ 2. 0.]</span>
@@ -733,7 +716,7 @@ for mode &#8216;pair&#8217;.</p>
 </ul>
 <p>Returns a list of arrays with sorted point indices for each of the lines.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">pointNearLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="mf">1.5</span><span class="p">))</span>
 <span class="go">[array([1]), array([0, 1])]</span>
@@ -806,7 +789,7 @@ triangles. The area is always positive. The normal vectors are normalized.</p>
 <code class="descclassname">geomtools.</code><code class="descname">degenerate</code><span class="sig-paren">(</span><em>area</em>, <em>normals</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.degenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of the degenerate faces according to area and normals.</p>
 <p>area,normals are equal sized arrays with the areas and normals of a
-list of faces, such as the output of the <a class="reference internal" href="#geomtools.areaNormals" title="geomtools.areaNormals"><code class="xref py py-func docutils literal"><span class="pre">areaNormals()</span></code></a> function.</p>
+list of faces, such as the output of the <a class="reference internal" href="#geomtools.areaNormals" title="geomtools.areaNormals"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaNormals()</span></code></a> function.</p>
 <p>A face is degenerate if its area is less or equal to zero or the
 normal has a nan (not-a-number) value.</p>
 <p>Returns a list of the degenerate element numbers as a sorted array.</p>
@@ -825,7 +808,7 @@ hexahedrons formed by each 8-tuple of vertices. The volume is obained
 by dividing the hexahedron in 24 tetrahedrons and using the formulas
 from <a class="reference external" href="http://www.osti.gov/scitech/servlets/purl/632793">http://www.osti.gov/scitech/servlets/purl/632793</a></p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Hex8</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Hex8</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">Hex8</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">hexVolume</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
 <span class="go">[ 1.]</span>
@@ -866,8 +849,8 @@ these directions, ordered from the smallest to the largest direction.</p>
 <dd><p>Return the direction of the smallest dimension of a Coords</p>
 <ul class="simple">
 <li><cite>x</cite>: a Coords-like array</li>
-<li><cite>method</cite>: one of &#8216;inertia&#8217; or &#8216;random&#8217;</li>
-<li>return_size: if True and <cite>method</cite> is &#8216;inertia&#8217;, a tuple of a direction
+<li><cite>method</cite>: one of ‘inertia’ or ‘random’</li>
+<li>return_size: if True and <cite>method</cite> is ‘inertia’, a tuple of a direction
 vector and the size  along that direction and the cross directions;
 else, only return the direction vector.</li>
 </ul>
@@ -879,7 +862,7 @@ else, only return the direction vector.</li>
 <dd><p>Return the direction of the largest dimension of a Coords.</p>
 <ul class="simple">
 <li><cite>x</cite>: a Coords-like array</li>
-<li>return_size: if True and <cite>method</cite> is &#8216;inertia&#8217;, a tuple of a direction
+<li>return_size: if True and <cite>method</cite> is ‘inertia’, a tuple of a direction
 vector and the size  along that direction and the cross directions;
 else, only return the direction vector.</li>
 </ul>
@@ -986,7 +969,7 @@ in the triangle.</p>
 <p>Returns a tuple r,C,n with the radii, Center and unit normals of the
 incircles.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]))</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mf">120.</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]))</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mf">120.</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="go">{[1.0,0.0,0.0], [-0.5,0.866025,0.0], [-0.5,-0.866025,0.0]}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">radius</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">normal</span> <span class="o">=</span> <span class="n">triangleInCircle</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
@@ -1014,7 +997,7 @@ circles going through the vertices of each triangle.</p>
 <dd><p>Compute the bounding circles of the triangles x</p>
 <p>The bounding circle is the smallest circle in the plane of the triangle
 such that all vertices of the triangle are on or inside the circle.
-If the triangle is acute, this is equivalent to the triangle&#8217;s
+If the triangle is acute, this is equivalent to the triangle’s
 circumcircle. It the triangle is obtuse, the longest edge is the
 diameter of the bounding circle.</p>
 <p>x is a Coords array with shape (ntri,3,3) representing ntri triangles.</p>
@@ -1170,9 +1153,9 @@ triangles.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

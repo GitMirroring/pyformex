@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>67. plugins.webgl — View and manipulate 3D models in your browser. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="68. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
     <link rel="prev" title="66. plugins.web — Tools to access files from the web" href="plugins.web.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,37 +75,33 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">67. <code class="docutils literal"><span class="pre">plugins.webgl</span></code> &#8212; View and manipulate 3D models in your browser.</a><ul>
+<li><a class="reference internal" href="#">67. <code class="docutils literal notranslate"><span class="pre">plugins.webgl</span></code> — View and manipulate 3D models in your browser.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-plugins-webgl">67.1. Classes defined in module plugins.webgl</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-plugins-webgl">67.2. Functions defined in module plugins.webgl</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.web.html"
-                        title="previous chapter">66. <code class="docutils literal"><span class="pre">plugins.web</span></code> &#8212; Tools to access files from the web</a></p>
+                        title="previous chapter">66. <code class="docutils literal notranslate"><span class="pre">plugins.web</span></code> — Tools to access files from the web</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="opengl.camera.html"
-                        title="next chapter">68. <code class="docutils literal"><span class="pre">opengl.camera</span></code> &#8212; OpenGL camera handling</a></p>
-  
+                        title="next chapter">68. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,7 +111,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.webgl">
-<span id="plugins-webgl-view-and-manipulate-3d-models-in-your-browser"></span><span id="sec-ref-plugins-webgl"></span><h1>67. <a class="reference internal" href="#module-plugins.webgl" title="plugins.webgl: View and manipulate 3D models in your browser."><code class="xref py py-mod docutils literal"><span class="pre">plugins.webgl</span></code></a> &#8212; View and manipulate 3D models in your browser.<a class="headerlink" href="#module-plugins.webgl" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-webgl-view-and-manipulate-3d-models-in-your-browser"></span><span id="sec-ref-plugins-webgl"></span><h1>67. <a class="reference internal" href="#module-plugins.webgl" title="plugins.webgl: View and manipulate 3D models in your browser."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.webgl</span></code></a> — View and manipulate 3D models in your browser.<a class="headerlink" href="#module-plugins.webgl" title="Permalink to this headline">¶</a></h1>
 <p>This module defines some classes and function to help with the creation
 of WebGL models. A WebGL model can be viewed directly from a compatible
 browser (see <a class="reference external" href="http://en.wikipedia.org/wiki/WebGL">http://en.wikipedia.org/wiki/WebGL</a>).</p>
@@ -165,7 +148,7 @@ add other files.</li>
 for the rendering of the scene.</li>
 <li><cite>bgcolor</cite>: string: the background color of the rendered page. This
 can be the name of a color or a hexadecimal WEB color string like
-&#8216;#F0A0F0&#8217;.</li>
+‘#F0A0F0’.</li>
 <li><cite>title</cite>: string: an optional title to be set in the .html file. If not
 specified, the <cite>name</cite> is used.</li>
 <li><cite>description</cite>, <cite>keywords</cite>, <cite>author</cite>: strings: if specified, these
@@ -176,16 +159,16 @@ of the exported html file. It should be  al legal html string.</li>
 <li><cite>jsheader</cite>: string: a string to be included at the start of
 the javascript file. It should be a legal javascript text.
 Usually, it is only used to insert comments, in which case
-all lines should start with &#8216;//&#8217;, or the whole text should
-be included in a &#8216;/<em>&#8216;, &#8216;</em>/&#8217; pair.</li>
+all lines should start with ‘//’, or the whole text should
+be included in a ‘/<em>’, ‘</em>/’ pair.</li>
 <li><cite>dataformat</cite>: string: the extension of the data files used for storing
 the geometry. This should be an extension supported by the webgl
 rendering script.
-The default (<a class="reference external" href="https://net.feops.com/public/webgl/fewgl-0.2.js">https://net.feops.com/public/webgl/fewgl-0.2.js</a>&#8221;)
-will always support pyFormex native formats &#8216;.pgf&#8217; and &#8216;.pgf.gz&#8217;.
+The default (<a class="reference external" href="https://net.feops.com/public/webgl/fewgl-0.2.js">https://net.feops.com/public/webgl/fewgl-0.2.js</a>”)
+will always support pyFormex native formats ‘.pgf’ and ‘.pgf.gz’.
 Some other formats (like .stl) may also be supported, but the use of
 the native formats is prefered, because they are a lot smaller.
-Default is to use the compressed &#8216;.pgf.gz&#8217; format.</li>
+Default is to use the compressed ‘.pgf.gz’ format.</li>
 <li><cite>urlprefix</cite>: string: if specified, this string gets prepended to the
 exported .js filename in the .html file, and to the datafiles in the
 exported .js file. This can be used to serve the models from a web
@@ -199,15 +182,6 @@ structure used by the exported, will be deleted from the file system.
 Currently, this includes files with name patterns NAME.html*, NAME.js*
 NAME_*.pgf* and NAME_*.stl*.</li>
 </ul>
-<dl class="method">
-<dt id="plugins.webgl.WebGL.addActor">
-<code class="descname">addActor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.addActor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add an actor to the model.</p>
-<p>The actor&#8217;s drawable objects are added to the WebGL model
-as a list.
-The actor&#8217;s controller attributes are added to the controller gui.</p>
-</dd></dl>
-
 <dl class="method">
 <dt id="plugins.webgl.WebGL.addScene">
 <code class="descname">addScene</code><span class="sig-paren">(</span><em>name=None</em>, <em>camera=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.addScene" title="Permalink to this definition">¶</a></dt>
@@ -225,7 +199,7 @@ exported geometry files. For a single scene export, the name may
 be omitted, and will then be set equal to the name of the WebGL
 exporter. If no name is specified, the model is not exported.
 This allows the user to add more scenes to the same model, and
-then to explicitely export it with <a class="reference internal" href="#plugins.webgl.WebGL.exportScene" title="plugins.webgl.WebGL.exportScene"><code class="xref py py-func docutils literal"><span class="pre">exportScene()</span></code></a>.</li>
+then to explicitely export it with <a class="reference internal" href="#plugins.webgl.WebGL.exportScene" title="plugins.webgl.WebGL.exportScene"><code class="xref py py-func docutils literal notranslate"><span class="pre">exportScene()</span></code></a>.</li>
 <li><cite>camera</cite>: bool or dict : if True, sets the current viewport camera as the
 camera in the WebGL model. If False the default camera values of WebGL
 will be used. If dict the camera values will be taken from the dictionary.</li>
@@ -233,51 +207,12 @@ will be used. If dict the camera values will be taken from the dictionary.</li>
 </dd></dl>
 
 <dl class="method">
-<dt id="plugins.webgl.WebGL.export">
-<code class="descname">export</code><span class="sig-paren">(</span><em>body=''</em>, <em>createdby=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.export" title="Permalink to this definition">¶</a></dt>
-<dd><p>Finish the export by creating the html file.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>body</cite>: an HTML section to be put in the body</li>
-<li><cite>createdby</cite>: int. If not zero, a logo &#8216;Created by pyFormex&#8217;
-will appear on the page. If &gt; 0, it specifies the width of the
-logo field. If &lt; 0, the logo will be displayed on its natural
-width.</li>
-</ul>
-<p>Returns the full path of the create html file.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.exportScene">
-<code class="descname">exportScene</code><span class="sig-paren">(</span><em>name=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.exportScene" title="Permalink to this definition">¶</a></dt>
-<dd><p>Export the current OpenGL scene to the WebGL model.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>name</cite>: string: the name of the model in the current
-scene. When multiple scenes are exported, they will be identified
-by this name. This name is also used as the basename for the
-exported geometry files. For a single scene export, the name may
-be omitted, and will then be set equal to the name of the WebGL
-exporter.</li>
-</ul>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.format_actor">
-<code class="descname">format_actor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_actor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Export an actor in Javascript format for fewgl.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.format_gui">
-<code class="descname">format_gui</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create the controller GUI script</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.webgl.WebGL.format_gui_controller">
-<code class="descname">format_gui_controller</code><span class="sig-paren">(</span><em>name</em>, <em>attr</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui_controller" title="Permalink to this definition">¶</a></dt>
-<dd><p>Format a single controller</p>
+<dt id="plugins.webgl.WebGL.addActor">
+<code class="descname">addActor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.addActor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add an actor to the model.</p>
+<p>The actor’s drawable objects are added to the WebGL model
+as a list.
+The actor’s controller attributes are added to the controller gui.</p>
 </dd></dl>
 
 <dl class="method">
@@ -296,6 +231,24 @@ the upwards direction of the camera. The default is [0.,1.,0.].</li>
 </dd></dl>
 
 <dl class="method">
+<dt id="plugins.webgl.WebGL.format_actor">
+<code class="descname">format_actor</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_actor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Export an actor in Javascript format for fewgl.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.format_gui_controller">
+<code class="descname">format_gui_controller</code><span class="sig-paren">(</span><em>name</em>, <em>attr</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui_controller" title="Permalink to this definition">¶</a></dt>
+<dd><p>Format a single controller</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.format_gui">
+<code class="descname">format_gui</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.format_gui" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the controller GUI script</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="plugins.webgl.WebGL.start_js">
 <code class="descname">start_js</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.start_js" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export the start of the js file.</p>
@@ -307,6 +260,36 @@ by default when displaying the webgl html page</li>
 <p>This function should only be executed once, before any
 other export functions. It is called automatically by
 the first call to exportScene.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.exportScene">
+<code class="descname">exportScene</code><span class="sig-paren">(</span><em>name=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.exportScene" title="Permalink to this definition">¶</a></dt>
+<dd><p>Export the current OpenGL scene to the WebGL model.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>name</cite>: string: the name of the model in the current
+scene. When multiple scenes are exported, they will be identified
+by this name. This name is also used as the basename for the
+exported geometry files. For a single scene export, the name may
+be omitted, and will then be set equal to the name of the WebGL
+exporter.</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.webgl.WebGL.export">
+<code class="descname">export</code><span class="sig-paren">(</span><em>body=''</em>, <em>createdby=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.WebGL.export" title="Permalink to this definition">¶</a></dt>
+<dd><p>Finish the export by creating the html file.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>body</cite>: an HTML section to be put in the body</li>
+<li><cite>createdby</cite>: int. If not zero, a logo ‘Created by pyFormex’
+will appear on the page. If &gt; 0, it specifies the width of the
+logo field. If &lt; 0, the logo will be displayed on its natural
+width.</li>
+</ul>
+<p>Returns the full path of the create html file.</p>
 </dd></dl>
 
 </dd></dl>
@@ -324,7 +307,7 @@ the first call to exportScene.</p>
 <dt id="plugins.webgl.properties">
 <code class="descclassname">plugins.webgl.</code><code class="descname">properties</code><span class="sig-paren">(</span><em>o</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.webgl.properties" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return properties of an object</p>
-<p>properties are public attributes (not starting with an &#8216;_&#8217;) that
+<p>properties are public attributes (not starting with an ‘_’) that
 are not callable.</p>
 </dd></dl>
 
@@ -390,9 +373,9 @@ are not callable.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

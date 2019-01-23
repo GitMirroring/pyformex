@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>40. plugins.dxf — Read/write geometry in DXF format. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="41. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
     <link rel="prev" title="39. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,37 +75,33 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">40. <code class="docutils literal"><span class="pre">plugins.dxf</span></code> &#8212; Read/write geometry in DXF format.</a><ul>
+<li><a class="reference internal" href="#">40. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-plugins-dxf">40.1. Classes defined in module plugins.dxf</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-plugins-dxf">40.2. Functions defined in module plugins.dxf</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.datareader.html"
-                        title="previous chapter">39. <code class="docutils literal"><span class="pre">plugins.datareader</span></code> &#8212; Numerical data reader</a></p>
+                        title="previous chapter">39. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.export.html"
-                        title="next chapter">41. <code class="docutils literal"><span class="pre">plugins.export</span></code> &#8212; Classes and functions for exporting geometry in various formats.</a></p>
-  
+                        title="next chapter">41. <code class="docutils literal notranslate"><span class="pre">plugins.export</span></code> — Classes and functions for exporting geometry in various formats.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,7 +111,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.dxf">
-<span id="plugins-dxf-read-write-geometry-in-dxf-format"></span><span id="sec-ref-plugins-dxf"></span><h1>40. <a class="reference internal" href="#module-plugins.dxf" title="plugins.dxf: Read/write geometry in DXF format."><code class="xref py py-mod docutils literal"><span class="pre">plugins.dxf</span></code></a> &#8212; Read/write geometry in DXF format.<a class="headerlink" href="#module-plugins.dxf" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-dxf-read-write-geometry-in-dxf-format"></span><span id="sec-ref-plugins-dxf"></span><h1>40. <a class="reference internal" href="#module-plugins.dxf" title="plugins.dxf: Read/write geometry in DXF format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.dxf</span></code></a> — Read/write geometry in DXF format.<a class="headerlink" href="#module-plugins.dxf" title="Permalink to this headline">¶</a></h1>
 <p>This module allows to import and export some simple geometrical items
 in DXF format.</p>
 <div class="section" id="classes-defined-in-module-plugins-dxf">
@@ -231,10 +214,10 @@ The return value is a list of pyFormex objects.</p>
 <ul class="simple">
 <li>First the DXF file is scanned and the recognized entities are
 formatted into a text with standard function calling syntax.
-See <a class="reference internal" href="#plugins.dxf.readDXF" title="plugins.dxf.readDXF"><code class="xref py py-func docutils literal"><span class="pre">readDXF()</span></code></a>.</li>
+See <a class="reference internal" href="#plugins.dxf.readDXF" title="plugins.dxf.readDXF"><code class="xref py py-func docutils literal notranslate"><span class="pre">readDXF()</span></code></a>.</li>
 <li>Then the created text is executed as a Python script, producing
 equivalent pyFormex objects.
-See <a class="reference internal" href="#plugins.dxf.convertDXF" title="plugins.dxf.convertDXF"><code class="xref py py-func docutils literal"><span class="pre">convertDXF()</span></code></a>.</li>
+See <a class="reference internal" href="#plugins.dxf.convertDXF" title="plugins.dxf.convertDXF"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertDXF()</span></code></a>.</li>
 </ul>
 </dd></dl>
 
@@ -244,10 +227,10 @@ See <a class="reference internal" href="#plugins.dxf.convertDXF" title="plugins.
 <dd><p>Read a DXF file and extract the recognized entities.</p>
 <p><cite>filename</cite>: name of a .DXF file.</p>
 <p>Returns a multiline string with one line for each recognized entity,
-in a format that can directly be used by <a class="reference internal" href="#plugins.dxf.convertDXF" title="plugins.dxf.convertDXF"><code class="xref py py-func docutils literal"><span class="pre">convertDXF()</span></code></a>.</p>
+in a format that can directly be used by <a class="reference internal" href="#plugins.dxf.convertDXF" title="plugins.dxf.convertDXF"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertDXF()</span></code></a>.</p>
 <p>This function requires the external program <cite>dxfparser</cite> which comes
 with the pyFormex distribution. It currently recognizes entities of
-type &#8216;Arc&#8217;, &#8216;Line&#8217;, &#8216;Polyline&#8217;, &#8216;Vertex&#8217;.</p>
+type ‘Arc’, ‘Line’, ‘Polyline’, ‘Vertex’.</p>
 </dd></dl>
 
 <dl class="function">
@@ -255,11 +238,11 @@ type &#8216;Arc&#8217;, &#8216;Line&#8217;, &#8216;Polyline&#8217;, &#8216;Verte
 <code class="descclassname">plugins.dxf.</code><code class="descname">convertDXF</code><span class="sig-paren">(</span><em>text</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.dxf.convertDXF" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a textual representation of a DXF format to pyFormex objects.</p>
 <dl class="docutils">
-<dt><cite>text</cite></dt>
- <span class="classifier-delimiter">:</span> <span class="classifier">a multiline text representation of the contents of a DXF file.</span><dd><p class="first">This text representation can e.g. be obtained by the function
-<a class="reference internal" href="#plugins.dxf.readDXF" title="plugins.dxf.readDXF"><code class="xref py py-func docutils literal"><span class="pre">readDXF()</span></code></a>. It contains lines defining DXF entities. A small
+<dt><cite>text</cite> <span class="classifier-delimiter">:</span> <span class="classifier">a multiline text representation of the contents of a DXF file.</span></dt>
+<dd><p class="first">This text representation can e.g. be obtained by the function
+<a class="reference internal" href="#plugins.dxf.readDXF" title="plugins.dxf.readDXF"><code class="xref py py-func docutils literal notranslate"><span class="pre">readDXF()</span></code></a>. It contains lines defining DXF entities. A small
 example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">Arc</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="o">-</span><span class="mf">90.</span><span class="p">,</span><span class="mf">90.</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Arc</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="o">-</span><span class="mf">90.</span><span class="p">,</span><span class="mf">90.</span><span class="p">)</span>
 <span class="n">Arc</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="o">-</span><span class="mf">90.</span><span class="p">,</span><span class="mf">90.</span><span class="p">)</span>
 <span class="n">Line</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">)</span>
 <span class="n">Polyline</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -273,7 +256,7 @@ example:</p>
 <p class="last">Each line of the text defines a single entity or starts a multiple
 component entity. The text should be well aligned to constitute a
 proper Python script. Currently, the only defined entities are
-&#8216;Arc&#8217;, &#8216;Line&#8217;, &#8216;Polyline&#8217;, &#8216;Vertex&#8217;.</p>
+‘Arc’, ‘Line’, ‘Polyline’, ‘Vertex’.</p>
 </dd>
 </dl>
 <p>Returns a list of pyFormex objects corresponding to the text. The
@@ -291,13 +274,13 @@ returned objects are of the following type:</p>
 </thead>
 <tbody valign="top">
 <tr class="row-even"><td>Arc</td>
-<td><a class="reference internal" href="plugins.curve.html#plugins.curve.Arc" title="plugins.curve.Arc"><code class="xref py py-class docutils literal"><span class="pre">plugins.curve.Arc</span></code></a></td>
+<td><a class="reference internal" href="plugins.curve.html#plugins.curve.Arc" title="plugins.curve.Arc"><code class="xref py py-class docutils literal notranslate"><span class="pre">plugins.curve.Arc</span></code></a></td>
 </tr>
 <tr class="row-odd"><td>Line</td>
-<td><a class="reference internal" href="plugins.curve.html#plugins.curve.Line" title="plugins.curve.Line"><code class="xref py py-class docutils literal"><span class="pre">plugins.curve.Line</span></code></a></td>
+<td><a class="reference internal" href="plugins.curve.html#plugins.curve.Line" title="plugins.curve.Line"><code class="xref py py-class docutils literal notranslate"><span class="pre">plugins.curve.Line</span></code></a></td>
 </tr>
 <tr class="row-even"><td>Polyline</td>
-<td><a class="reference internal" href="plugins.curve.html#plugins.curve.PolyLine" title="plugins.curve.PolyLine"><code class="xref py py-class docutils literal"><span class="pre">plugins.curve.PolyLine</span></code></a></td>
+<td><a class="reference internal" href="plugins.curve.html#plugins.curve.PolyLine" title="plugins.curve.PolyLine"><code class="xref py py-class docutils literal notranslate"><span class="pre">plugins.curve.PolyLine</span></code></a></td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +301,7 @@ vertices of a PolyLine.</p>
 <dd><p>Convert the dxf entities in a dxf collection to a plex-2 Formex</p>
 <p>This converts Lines, Arcs and PolyLines to plex-2 elements and collects
 them in a single Formex.
-The chordal and arcdiv parameters are passed to <code class="xref py py-meth docutils literal"><span class="pre">Arc.approx()</span></code> to set
+The chordal and arcdiv parameters are passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Arc.approx()</span></code> to set
 the accuracy for the approximation of the Arc by line segments.</p>
 </dd></dl>
 
@@ -334,7 +317,7 @@ the accuracy for the approximation of the Arc by line segments.</p>
 <code class="descclassname">plugins.dxf.</code><code class="descname">exportDxf</code><span class="sig-paren">(</span><em>filename</em>, <em>coll</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.dxf.exportDxf" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a collection of dxf parts a DXF file</p>
 <p>coll is a list of dxf objects</p>
-<p>Currently, only dxf objects of type &#8216;Line&#8217; and &#8216;Arc&#8217; can be exported.</p>
+<p>Currently, only dxf objects of type ‘Line’ and ‘Arc’ can be exported.</p>
 </dd></dl>
 
 <dl class="function">
@@ -375,9 +358,9 @@ the accuracy for the approximation of the Arc by line segments.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

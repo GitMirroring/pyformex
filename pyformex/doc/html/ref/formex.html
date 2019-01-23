@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="3. arraytools — A collection of numerical utilities." href="arraytools.html" />
     <link rel="prev" title="1. coords — A structured collection of 3D coordinates." href="coords.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,37 +75,33 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">2. <code class="docutils literal"><span class="pre">formex</span></code> &#8212; Formex algebra in Python</a><ul>
+<li><a class="reference internal" href="#">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-formex">2.1. Classes defined in module formex</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-formex">2.2. Functions defined in module formex</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="coords.html"
-                        title="previous chapter">1. <code class="docutils literal"><span class="pre">coords</span></code> &#8212; A structured collection of 3D coordinates.</a></p>
+                        title="previous chapter">1. <code class="docutils literal notranslate"><span class="pre">coords</span></code> — A structured collection of 3D coordinates.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="arraytools.html"
-                        title="next chapter">3. <code class="docutils literal"><span class="pre">arraytools</span></code> &#8212; A collection of numerical utilities.</a></p>
-  
+                        title="next chapter">3. <code class="docutils literal notranslate"><span class="pre">arraytools</span></code> — A collection of numerical utilities.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,8 +111,8 @@
           <div class="body" role="main">
             
   <div class="section" id="module-formex">
-<span id="formex-formex-algebra-in-python"></span><span id="sec-ref-formex"></span><h1>2. <a class="reference internal" href="#module-formex" title="formex: Formex algebra in Python"><code class="xref py py-mod docutils literal"><span class="pre">formex</span></code></a> &#8212; Formex algebra in Python<a class="headerlink" href="#module-formex" title="Permalink to this headline">¶</a></h1>
-<p>This module defines the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal"><span class="pre">Formex</span></code></a> class, which is the major class for
+<span id="formex-formex-algebra-in-python"></span><span id="sec-ref-formex"></span><h1>2. <a class="reference internal" href="#module-formex" title="formex: Formex algebra in Python"><code class="xref py py-mod docutils literal notranslate"><span class="pre">formex</span></code></a> — Formex algebra in Python<a class="headerlink" href="#module-formex" title="Permalink to this headline">¶</a></h1>
+<p>This module defines the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> class, which is the major class for
 representing geometry in pyFormex. The Formex class implements most
 functionality of Formex algebra in a consistent and easy to understand
 syntax.</p>
@@ -142,12 +125,12 @@ syntax.</p>
 <p>A Formex is a collection of points in the 3D space, that are structured
 into a set of elements all having the same number of points (e.g. a
 collection of line segments or a collection of triangles.)</p>
-<p>The Formex basically contains (in its <cite>coords</cite> attribute) a <code class="xref py py-class docutils literal"><span class="pre">Coords</span></code>
+<p>The Formex basically contains (in its <cite>coords</cite> attribute) a <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>
 object, which is a Float type array with 3 axes (numbered 0,1,2).
 A scalar element of this array represents a coordinate.</p>
 <p>A row along the last axis (2) is a set of coordinates and represents
 a point (aka. node, vertex).
-For simplicity&#8217;s sake, the current implementation only deals with points
+For simplicity’s sake, the current implementation only deals with points
 in a 3-dimensional space. This means that the length of axis 2 is always 3.
 The user can create Formices (plural of Formex) in a 2-D space, but
 internally these will be stored with 3 coordinates, by adding a third
@@ -156,7 +139,7 @@ exists to extract only a limited set of coordinates from the results,
 permitting to return to a 2-D environment</p>
 <p>A plane along the axes 2 and 1 is a set of points or element. This can be
 thought of as a geometrical shape (2 points form a line segment, 3 points
-make a triangle, ...) or as an element in Finite Element terms.
+make a triangle, …) or as an element in Finite Element terms.
 But it really is up to the user as to how this set of points is to be
 interpreted.</p>
 <p>Finally, the whole Formex represents a collection of such elements.</p>
@@ -178,7 +161,7 @@ pattern functions to create a coordinate list.
 If 2D coordinates are given, a 3-rd coordinate 0.0 is added.
 Internally, Formices always work with 3D coordinates.
 Thus:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
 </pre></div>
 </div>
 <p>creates a Formex with two elements, each having 2 points in the global
@@ -191,11 +174,11 @@ This number is called the plexitude of the Formex.</p>
 <p>A Formex may be initialized with a string instead of the numerical
 coordinate data. The string has the format <cite>#:data</cite> where <cite>#</cite> is a
 leader specifying the plexitude of the elements to be created.
-The <cite>data</cite> part of the string is passed to the <a class="reference internal" href="coords.html#coords.pattern" title="coords.pattern"><code class="xref py py-func docutils literal"><span class="pre">coords.pattern()</span></code></a>
+The <cite>data</cite> part of the string is passed to the <a class="reference internal" href="coords.html#coords.pattern" title="coords.pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">coords.pattern()</span></code></a>
 function to generate a list of points on a regular grid of unit distances.
 Then the generated points are grouped in elements. If <cite>#</cite> is a number
 it just specifies the plexitude:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:012034&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:012034&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This creates six points, grouped by 3, thus leading to two elements
@@ -203,7 +186,7 @@ it just specifies the plexitude:</p>
 each generated point is turned into a 2-point (line) element, by
 connecting it to the previous point. The following are two equivalent
 definitions of (the circumference of) a triangle:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;2:010207&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;2:010207&#39;</span><span class="p">)</span>
 <span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:127&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -212,11 +195,11 @@ If a prop argument is specified, the setProp() function will be
 called to assign the specified properties. eltype can be used to
 specify a non-default element type. The default element type is
 derived from the plexitude as follows: 1 = point, 2 = line segment,
-3 = triangle, 4 or more is a polygon. Specifying <code class="docutils literal"><span class="pre">eltype</span> <span class="pre">=</span> <span class="pre">'tet4'</span></code>
+3 = triangle, 4 or more is a polygon. Specifying <code class="docutils literal notranslate"><span class="pre">eltype</span> <span class="pre">=</span> <span class="pre">'tet4'</span></code>
 will e.g. interprete 4 point elements as a tetraeder.</p>
-<p>Because the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal"><span class="pre">Formex</span></code></a> class is derived from <code class="xref py py-class docutils literal"><span class="pre">Geometry</span></code>,
-the following <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal"><span class="pre">Formex</span></code></a> methods exist and return the value of the
-same method applied on the <a class="reference internal" href="coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-attr docutils literal"><span class="pre">coords</span></code></a> attribute:
+<p>Because the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> class is derived from <code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code>,
+the following <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> methods exist and return the value of the
+same method applied on the <a class="reference internal" href="coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords</span></code></a> attribute:
 <cite>x</cite>,
 <cite>y</cite>,
 <cite>z</cite>,
@@ -233,13 +216,13 @@ same method applied on the <a class="reference internal" href="coords.html#modul
 <cite>directionalWidth</cite>,
 <cite>directionalExtremes</cite>,
 <cite>__str__</cite>.
-Refer to the correponding <code class="xref py py-class docutils literal"><span class="pre">Coords</span></code> method for their usage.</p>
-<p>Also, the following <code class="xref py py-class docutils literal"><span class="pre">Coords</span></code> transformation methods can be
-directly applied to a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal"><span class="pre">Formex</span></code></a> object or a derived class object.
+Refer to the correponding <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> method for their usage.</p>
+<p>Also, the following <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> transformation methods can be
+directly applied to a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> object or a derived class object.
 The return value is a new object identical to the original,
 except for the coordinates,
 which will have been transformed by the specified method.
-Refer to the correponding <code class="xref py py-class docutils literal"><span class="pre">Coords</span></code> method for the usage of these
+Refer to the correponding <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> method for the usage of these
 methods:
 <cite>scale</cite>,
 <cite>translate</cite>,
@@ -266,7 +249,7 @@ methods:
 <cite>rot</cite>,
 <cite>trl</cite>.</p>
 <p>Example:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]))</span>
 <span class="go">{[0.0,1.0,0.0], [2.0,3.0,0.0]}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;1:0123&#39;</span><span class="p">))</span>
 <span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [1.0,1.0,0.0], [0.0,1.0,0.0]}</span>
@@ -366,7 +349,7 @@ Thus we have the following values:</p>
 3: volumes</p>
 <p>Because the geometrical meaning of a Formex is not always defined,
 the level may be unknown. In that case, -1 is returned.</p>
-<p>If the Formex has an &#8216;eltype&#8217; set, the value is determined from
+<p>If the Formex has an ‘eltype’ set, the value is determined from
 the Element database. Else, the value is equal to the plexitude minus
 one for plexitudes up to 3, an equal to 2 for any higher plexitude
 (since the default is to interprete a higher plexitude as a polygon).</p>
@@ -417,8 +400,8 @@ the coordinates of the unique nodes of the Formex. The second is
 an integer array with the node numbers connected by each element.
 The elements come in the same order as they are in the Formex, but
 the order of the nodes is unspecified.
-By the way, the reverse operation of <code class="docutils literal"><span class="pre">coords,elems=fuse(F)</span></code>
-is accomplished by <code class="docutils literal"><span class="pre">F=Formex(coords[elems])</span></code></p>
+By the way, the reverse operation of <code class="docutils literal notranslate"><span class="pre">coords,elems=fuse(F)</span></code>
+is accomplished by <code class="docutils literal notranslate"><span class="pre">F=Formex(coords[elems])</span></code></p>
 <p>There is a (very small) probability that two very close nodes are
 not equivalenced  by this procedure. Use it multiple times with
 different parameters to check.
@@ -460,13 +443,13 @@ equivalent with the Formex.</p>
 
 <dl class="classmethod">
 <dt id="formex.Formex.point2str">
-<em class="property">classmethod </em><code class="descname">point2str</code><span class="sig-paren">(</span><em>clas</em>, <em>point</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.point2str" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">point2str</code><span class="sig-paren">(</span><em>point</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.point2str" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a string representation of a point</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.element2str">
-<em class="property">classmethod </em><code class="descname">element2str</code><span class="sig-paren">(</span><em>clas</em>, <em>elem</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.element2str" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">element2str</code><span class="sig-paren">(</span><em>elem</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.element2str" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a string representation of an element</p>
 </dd></dl>
 
@@ -477,7 +460,7 @@ equivalent with the Formex.</p>
 <p>Coordinates are separated by commas, points are separated
 by semicolons and grouped between brackets, elements are
 separated by commas and grouped between braces:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 <span class="go">{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]}</span>
 </pre></div>
@@ -489,7 +472,7 @@ separated by commas and grouped between braces:</p>
 <code class="descname">asFormexWithProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.asFormexWithProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation as Formex with properties.</p>
 <p>The string representation as done by asFormex() is followed by
-the words &#8220;with prop&#8221; and a list of the properties.</p>
+the words “with prop” and a list of the properties.</p>
 </dd></dl>
 
 <dl class="method">
@@ -500,7 +483,7 @@ the words &#8220;with prop&#8221; and a list of the properties.</p>
 
 <dl class="classmethod">
 <dt id="formex.Formex.setPrintFunction">
-<em class="property">classmethod </em><code class="descname">setPrintFunction</code><span class="sig-paren">(</span><em>clas</em>, <em>func</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.setPrintFunction" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">setPrintFunction</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.setPrintFunction" title="Permalink to this definition">¶</a></dt>
 <dd><p>Choose the default formatting for printing formices.</p>
 <p>This sets how formices will be formatted by a print statement.
 Currently there are two available functions: asFormex, asArray.
@@ -515,7 +498,7 @@ Formex.setPrintFunction(Formex.asArray).</p>
 <dd><p>Append the members of Formex F to this one.</p>
 <p>This function changes (and returns) the original object!
 Use __add__ if what you want is a copy with the sum.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]]])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 <span class="go">{[1.0,1.0,1.0], [1.0,1.0,1.0]}</span>
@@ -525,7 +508,7 @@ Use __add__ if what you want is a copy with the sum.</p>
 
 <dl class="classmethod">
 <dt id="formex.Formex.concatenate">
-<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>clas</em>, <em>Flist</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.concatenate" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>Flist</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.concatenate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Concatenate all Formices in Flist.</p>
 <p>All the Formices in the list should have the same plexitude,
 If any of the Formices has property numbers, the resulting Formex will
@@ -535,7 +518,7 @@ If all Formices are without properties, so will be the result.
 The eltype of the resulting Formex will be that of the first Formex in
 the list.</p>
 <p>This is a class method, not an instance method!</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]],</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]],</span><span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">]))</span>
 <span class="go">{[1.0,2.0,3.0], [1.0,2.0,3.0], [1.0,2.0,3.0]}</span>
 </pre></div>
@@ -545,7 +528,7 @@ The latter is simpler to write for a list with a few elements.
 If the list becomes large, or the number of items in the list
 is not fixed, the concatenate method is easier (and faster).
 We made it a class method and not a global function, because that
-would interfere with NumPy&#8217;s own concatenate function.</p>
+would interfere with NumPy’s own concatenate function.</p>
 </dd></dl>
 
 <dl class="method">
@@ -593,7 +576,7 @@ coincident. By default any permutation of point order is also allowed.</p>
 compared to atol or if their difference divided by the second value
 is small compared to rtol.</p>
 <p>If permutations is set False, two elements are not considered equal
-if one&#8217;s points are a permutation of the other&#8217;s.</p>
+if one’s points are a permutation of the other’s.</p>
 </dd></dl>
 
 <dl class="method">
@@ -616,8 +599,8 @@ are points and should also evaluate to (3,) shaped arrays.</p>
 It should be one of the following:
 - a single (integer) point number (&lt; the number of points in the Formex)
 - a list of point numbers
-- one of the special strings: &#8216;all&#8217;, &#8216;any&#8217;, &#8216;none&#8217;
-The default (&#8216;all&#8217;) will flag all the elements that have all their
+- one of the special strings: ‘all’, ‘any’, ‘none’
+The default (‘all’) will flag all the elements that have all their
 nodes between the planes x=min and x=max, i.e. the elements that
 fall completely between these planes. One of the two clipping planes
 may be left unspecified.</p>
@@ -664,7 +647,7 @@ wireframe draw mode to show all elements disconnected. A factor above
 <dd><p>Return a Formex where all elements have been reversed.</p>
 <p>Reversing an element means reversing the order of its points.
 This is equivalent to:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -684,7 +667,7 @@ like reflect().</p>
 <dd><p>Replicate a Formex n times with fixed step in any direction.</p>
 <p>Returns a Formex which is the concatenation of n copies, where each
 copy is equal to the previous one translated over <cite>(dir,step)</cite>, where
-<cite>dir</cite> and <cite>step</cite> are interpreted just like in the <a class="reference internal" href="#formex.Formex.translate" title="formex.Formex.translate"><code class="xref py py-meth docutils literal"><span class="pre">translate()</span></code></a>
+<cite>dir</cite> and <cite>step</cite> are interpreted just like in the <a class="reference internal" href="#formex.Formex.translate" title="formex.Formex.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">translate()</span></code></a>
 method. The first of the copies is equal to the original.</p>
 </dd></dl>
 
@@ -727,7 +710,7 @@ directions</li>
 operation will also work if they are of unequal length, but only the
 shortest length will be observed. This makes it easy to use the default
 values of length 3 even with a replication in only two directions.</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">replicm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">replicm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
 <span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}</span>
 </pre></div>
 </div>
@@ -770,7 +753,7 @@ to translate in calculated directions.</p>
 <p>The Formex is extruded over a given length in the given direction.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>div</cite>: a value accepted as input by the <a class="reference internal" href="mesh.html#mesh.smartSeed" title="mesh.smartSeed"><code class="xref py py-func docutils literal"><span class="pre">mesh.smartSeed()</span></code></a>
+<li><cite>div</cite>: a value accepted as input by the <a class="reference internal" href="mesh.html#mesh.smartSeed" title="mesh.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">mesh.smartSeed()</span></code></a>
 function.
 It specifies how the extruded direction will be subdivided in
 elements.</li>
@@ -783,10 +766,10 @@ number or a direction vector.</li>
 given <cite>length</cite> in direction <cite>dir</cite>, subdividing this length according
 to the seeds specified by <cite>dir</cite>. The plexitude of the result will be
 double that of the input.</p>
-<p>This method works by converting the Formex to a <code class="xref py py-class docutils literal"><span class="pre">Mesh</span></code>,
-using the <code class="xref py py-func docutils literal"><span class="pre">Mesh.extrude()</span></code> and then converting the result
+<p>This method works by converting the Formex to a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
+using the <code class="xref py py-func docutils literal notranslate"><span class="pre">Mesh.extrude()</span></code> and then converting the result
 back to a Formex.</p>
-<p>See the <a class="reference internal" href="#formex.connect" title="formex.connect"><code class="xref py py-func docutils literal"><span class="pre">connect()</span></code></a> function for a more general tool to create
+<p>See the <a class="reference internal" href="#formex.connect" title="formex.connect"><code class="xref py py-func docutils literal notranslate"><span class="pre">connect()</span></code></a> function for a more general tool to create
 new Formices out of existing ones.</p>
 </dd></dl>
 
@@ -828,7 +811,7 @@ In case of a Formex of plexitude 2, both <cite>p</cite> and <cite>n</cite> have 
 In case of plexitude 3, <cite>p</cite> and/or <cite>n</cite> can be sequences of
 points, resp. vectors, allowing cutting with multiple planes.
 Both <cite>p</cite> and <cite>n</cite> can have shape (3) or (nplanes,3).</li>
-<li><cite>side</cite>: either an empty string, or one of &#8216;+&#8217; or &#8216;-&#8216;. In the latter
+<li><cite>side</cite>: either an empty string, or one of ‘+’ or ‘-‘. In the latter
 cases, only the part at the positive, resp. negative side of the
 plane (as defined by its normal) is returned. The (default) empty
 string makes both parts being returned as a tuple (pos,neg).</li>
@@ -843,7 +826,7 @@ Formex at the positive side of the plane (as defined by the normal
 vector), and Fneg is the part at the negative side.
 Elements of the input Formex that are lying completely on one side
 of the plane will return unaltered. Elements that are crossing the
-plane will be cut and split up into multiple parts.<p>When side = &#8216;+&#8217; or &#8216;-&#8216; (or &#8216;positive&#8217;or &#8216;negative&#8217;), only one
+plane will be cut and split up into multiple parts.<p>When side = ‘+’ or ‘-‘ (or ‘positive’or ‘negative’), only one
 of the sides is returned.</p>
 </td>
 </tr>
@@ -875,18 +858,63 @@ three points.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="formex.Formex.volumes">
+<code class="descname">volumes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.volumes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Compute the volume of all elements of a 4-plex Formex.</p>
+<p>The volume of an element is the volume of the tetraeder formed
+by its points.</p>
+</dd></dl>
+
+<dl class="classmethod">
+<dt id="formex.Formex.fromstring">
+<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromstring" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> from coodinates in a string.</p>
+<p>This uses the <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.fromstring()</span></code> method to read coordinates
+from a string and restructures them into a Formex of the specified
+plexitude.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>fil</cite>: a string containing a single sequence of float numbers separated
+by whitespace and a possible separator string.</li>
+<li><cite>sep</cite>: the separator used between the coordinates. If not a space,
+all extra whitespace is ignored.</li>
+<li><cite>ndim</cite>: number of coordinates per point. Should be 1, 2 or 3 (default).
+If 1, resp. 2, the coordinate string only holds x, resp. x,y values.</li>
+<li><cite>count</cite>: total number of coordinates to read. This should be a multiple
+of 3. The default is to read all the coordinates in the string.
+<code class="docutils literal notranslate"><span class="pre">count</span></code> can be used to force an error condition if the string
+does not contain the expected number of values.</li>
+</ul>
+<p>The return value is a <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> object.</p>
+</dd></dl>
+
+<dl class="classmethod">
+<dt id="formex.Formex.fromfile">
+<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromfile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read the coordinates of a Formex from a file</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.nnodes">
+<code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.nnodes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the number of points in the formex.</p>
+<p>This is the product of the number of elements in the formex
+with the number of nodes per element.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="formex.Formex.addField">
 <code class="descname">addField</code><span class="sig-paren">(</span><em>fldtype</em>, <em>data</em>, <em>fldname</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.addField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a data field to the geometry.</p>
 <p>Add a scalar or vectorial field defined over the domain of the
-Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a> instance with the specified
+Geometry. This creates a <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a> instance with the specified
 parameters and adds it to the Geometry object.
 Fields stored inside a Geometry object are exported to PGF file
 whenever the object is exported.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>fldtype</cite>, <cite>data</cite>, <cite>fldname</cite>: are passed together with the
-Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal"><span class="pre">field.Field</span></code></a>
+Geometry object to the Field initialization. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">field.Field</span></code></a>
 for details.</li>
 </ul>
 </dd></dl>
@@ -894,62 +922,62 @@ for details.</li>
 <dl class="method">
 <dt id="formex.Formex.addNoise">
 <code class="descname">addNoise</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.addNoise" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;addNoise&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
+<dd><p>Apply ‘addNoise’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.addNoise" title="coords.Coords.addNoise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.addNoise()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.adjust">
 <code class="descname">adjust</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.adjust" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;adjust&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
+<dd><p>Apply ‘adjust’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.adjust" title="coords.Coords.adjust"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.adjust()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.affine">
 <code class="descname">affine</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.affine" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;affine&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
+<dd><p>Apply ‘affine’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.affine" title="coords.Coords.affine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.affine()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.align">
 <code class="descname">align</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.align" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;align&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
+<dd><p>Apply ‘align’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.align" title="coords.Coords.align"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.align()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.bump" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;bump&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
+<dd><p>Apply ‘bump’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.bump()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>For a Formex, this is equivalent with cselect(sel).
 For a Mesh, this is equivalent with cselect(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#formex.Formex.cselect" title="formex.Formex.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for more information.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#formex.Formex.clip" title="formex.Formex.clip"><code class="xref py py-meth docutils literal"><span class="pre">clip()</span></code></a>.</p>
+<p>See <a class="reference internal" href="#formex.Formex.cselect" title="formex.Formex.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for more information.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#formex.Formex.clip" title="formex.Formex.clip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clip()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.centered">
 <code class="descname">centered</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.centered" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;centered&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
+<dd><p>Apply ‘centered’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.centered" title="coords.Coords.centered"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.centered()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>For a Formex, this is equivalent with select(sel).
 For a Mesh, this is equivalent with select(sel,compact=True).</p>
-<p>See <a class="reference internal" href="#formex.Formex.select" title="formex.Formex.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a> for more information.</p>
+<p>See <a class="reference internal" href="#formex.Formex.select" title="formex.Formex.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> for more information.</p>
 </dd></dl>
 
 <dl class="method">
@@ -963,9 +991,9 @@ For a Mesh, this is equivalent with select(sel,compact=True).</p>
 <dt id="formex.Formex.convexHull">
 <code class="descname">convexHull</code><span class="sig-paren">(</span><em>dir=None</em>, <em>return_mesh=True</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.convexHull" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the convex hull of a Coords.</p>
-<p>This works like <code class="xref py py-meth docutils literal"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
+<p>This works like <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.convexHull()</span></code>, but has return_mesh=True
 as default. It is equivalent with:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">return_mesh</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -981,13 +1009,13 @@ all of its data independent of the former.</p>
 <dl class="method">
 <dt id="formex.Formex.copyAxes">
 <code class="descname">copyAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.copyAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;copyAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.copyAxes" title="coords.Coords.copyAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.copyAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘copyAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.copyAxes" title="coords.Coords.copyAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.copyAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1016,7 +1044,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with all but the selected elements.</p>
-<p>This is the complimentary operation of <a class="reference internal" href="#formex.Formex.select" title="formex.Formex.select"><code class="xref py py-meth docutils literal"><span class="pre">select()</span></code></a>.</p>
+<p>This is the complimentary operation of <a class="reference internal" href="#formex.Formex.select" title="formex.Formex.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1034,8 +1062,8 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="formex.Formex.cylindrical">
 <code class="descname">cylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.cylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;cylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘cylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.cylindrical" title="coords.Coords.cylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.cylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1054,15 +1082,15 @@ The returned object inherits the matching properties.</p>
 <dl class="method">
 <dt id="formex.Formex.flare">
 <code class="descname">flare</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.flare" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;flare&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
+<dd><p>Apply ‘flare’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.flare" title="coords.Coords.flare"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.flare()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.fromCS">
 <code class="descname">fromCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;fromCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘fromCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.fromCS" title="coords.Coords.fromCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fromCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1084,74 +1112,74 @@ to define the geometry.</p>
 <dl class="method">
 <dt id="formex.Formex.hyperCylindrical">
 <code class="descname">hyperCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.hyperCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;hyperCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.hyperCylindrical" title="coords.Coords.hyperCylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.hyperCylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘hyperCylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.hyperCylindrical" title="coords.Coords.hyperCylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.hyperCylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.isopar">
 <code class="descname">isopar</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.isopar" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;isopar&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
+<dd><p>Apply ‘isopar’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.isopar" title="coords.Coords.isopar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.isopar()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.map">
 <code class="descname">map</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.map" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
+<dd><p>Apply ‘map’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.map1">
 <code class="descname">map1</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.map1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;map1&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
+<dd><p>Apply ‘map1’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.map1" title="coords.Coords.map1"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.map1()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.mapd">
 <code class="descname">mapd</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.mapd" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;mapd&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
+<dd><p>Apply ‘mapd’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.mapd" title="coords.Coords.mapd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.mapd()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.position">
 <code class="descname">position</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.position" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;position&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
+<dd><p>Apply ‘position’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.position" title="coords.Coords.position"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.position()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.projectOnCylinder">
 <code class="descname">projectOnCylinder</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.projectOnCylinder" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnCylinder&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnCylinder’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnCylinder" title="coords.Coords.projectOnCylinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnCylinder()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.projectOnPlane">
 <code class="descname">projectOnPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.projectOnPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnPlane&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnPlane’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnPlane" title="coords.Coords.projectOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnPlane()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.projectOnSphere">
 <code class="descname">projectOnSphere</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.projectOnSphere" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;projectOnSphere&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
+<dd><p>Apply ‘projectOnSphere’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.projectOnSphere" title="coords.Coords.projectOnSphere"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.projectOnSphere()</span></code></a> for details.</p>
 </dd></dl>
 
-<dl class="method">
+<dl class="classmethod">
 <dt id="formex.Formex.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>clas</em>, <em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.read" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Geometry from a PGF file.</p>
 <p>This reads a single object (the object) from a PGF file
 and returns it.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1159,8 +1187,8 @@ and returns it.</p>
 <dl class="method">
 <dt id="formex.Formex.reflect">
 <code class="descname">reflect</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.reflect" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;reflect&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.reflect()</span></code></a> for details.</p>
+<dd><p>Apply ‘reflect’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.reflect()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1177,34 +1205,34 @@ the maximum size are not rescaled.</p>
 <dl class="method">
 <dt id="formex.Formex.rollAxes">
 <code class="descname">rollAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.rollAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rollAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘rollAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rollAxes" title="coords.Coords.rollAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rollAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.rot">
 <code class="descname">rot</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.rot" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.rotate">
 <code class="descname">rotate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.rotate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;rotate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
+<dd><p>Apply ‘rotate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.rotate" title="coords.Coords.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.rotate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.scale">
 <code class="descname">scale</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.scale" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;scale&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
+<dd><p>Apply ‘scale’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.scale" title="coords.Coords.scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.scale()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>*_args</em>, <em>**_kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1221,7 +1249,7 @@ the unused nodes are removed and the nodes are renumbered from
 zero. If False, returns the node set and numbers unchanged.</li>
 </ul>
 <p>Returns a Geometry (or subclass) with only the selected elements.</p>
-<p>See <a class="reference internal" href="#formex.Formex.cselect" title="formex.Formex.cselect"><code class="xref py py-meth docutils literal"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
+<p>See <a class="reference internal" href="#formex.Formex.cselect" title="formex.Formex.cselect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></a> for the complementary operation.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1253,7 +1281,7 @@ color.</p>
 <li><p class="first"><cite>prop</cite>: a single integer value or a list/array of integer values.
 If the number of passed values is less than the number of elements,
 they wil be repeated. If you give more, they will be ignored.</p>
-<p>The special value &#8216;range&#8217; will set the property numbers
+<p>The special value ‘range’ will set the property numbers
 equal to the element number.</p>
 <p>A value None (default) removes the properties from the Geometry.</p>
 </li>
@@ -1275,15 +1303,15 @@ Notice that unlike most other Geometry methods, this method changes
 <dl class="method">
 <dt id="formex.Formex.shear">
 <code class="descname">shear</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.shear" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;shear&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
+<dd><p>Apply ‘shear’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.shear" title="coords.Coords.shear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.shear()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.spherical">
 <code class="descname">spherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.spherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;spherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘spherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.spherical" title="coords.Coords.spherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.spherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1307,23 +1335,23 @@ list is returned.</p>
 <dl class="method">
 <dt id="formex.Formex.superSpherical">
 <code class="descname">superSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.superSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;superSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘superSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.superSpherical" title="coords.Coords.superSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.superSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.swapAxes">
 <code class="descname">swapAxes</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.swapAxes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;swapAxes&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
+<dd><p>Apply ‘swapAxes’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.swapAxes" title="coords.Coords.swapAxes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.swapAxes()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.testBbox">
 <code class="descname">testBbox</code><span class="sig-paren">(</span><em>bb</em>, <em>dirs=(0</em>, <em>1</em>, <em>2)</em>, <em>nodes='any'</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.testBbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test which part of a Formex or Mesh is inside a given bbox.</p>
-<p>The Geometry object needs to have a <a class="reference internal" href="#formex.Formex.test" title="formex.Formex.test"><code class="xref py py-meth docutils literal"><span class="pre">test()</span></code></a> method,
-This is the case for the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal"><span class="pre">Formex</span></code></a> anf <code class="xref py py-class docutils literal"><span class="pre">Mesh</span></code>
+<p>The Geometry object needs to have a <a class="reference internal" href="#formex.Formex.test" title="formex.Formex.test"><code class="xref py py-meth docutils literal notranslate"><span class="pre">test()</span></code></a> method,
+This is the case for the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> anf <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>
 classes.
 The test can be applied in 1, 2 or 3 viewing directions.</p>
 <table class="docutils field-list" frame="void" rules="none">
@@ -1331,13 +1359,13 @@ The test can be applied in 1, 2 or 3 viewing directions.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>bb</strong> (<em>Coords (2,3) or alike</em>) &#8211; The bounding box to test for.</li>
-<li><strong>dirs</strong> (<em>tuple of ints (0,1,2)</em>) &#8211; The viewing directions in which to check the bbox bounds.</li>
-<li><strong>nodes</strong> &#8211; As in <a class="reference internal" href="#formex.Formex.test" title="formex.Formex.test"><code class="xref py py-meth docutils literal"><span class="pre">Formex.test()</span></code></a> or <code class="xref py py-meth docutils literal"><span class="pre">Mesh.test()</span></code>.</li>
+<li><strong>bb</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a><em> (</em><em>2</em><em>,</em><em>3</em><em>) or </em><em>alike</em>) – The bounding box to test for.</li>
+<li><strong>dirs</strong> (<em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – The viewing directions in which to check the bbox bounds.</li>
+<li><strong>nodes</strong> – As in <a class="reference internal" href="#formex.Formex.test" title="formex.Formex.test"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Formex.test()</span></code></a> or <code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.test()</span></code>.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>bool array</em> &#8211; The array flags the elements that are inside the given
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>bool array</em> – The array flags the elements that are inside the given
 bounding box.</p>
 </td>
 </tr>
@@ -1348,15 +1376,15 @@ bounding box.</p>
 <dl class="method">
 <dt id="formex.Formex.toCS">
 <code class="descname">toCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.toCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCS" title="coords.Coords.toCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.toCylindrical">
 <code class="descname">toCylindrical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.toCylindrical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toCylindrical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toCylindrical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toCylindrical" title="coords.Coords.toCylindrical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toCylindrical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1370,37 +1398,29 @@ length self.nelems(), and converting the data type to integer.</p>
 <dl class="method">
 <dt id="formex.Formex.toSpherical">
 <code class="descname">toSpherical</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.toSpherical" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;toSpherical&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
+<dd><p>Apply ‘toSpherical’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.toSpherical" title="coords.Coords.toSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.toSpherical()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.transformCS">
 <code class="descname">transformCS</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.transformCS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;transformCS&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
+<dd><p>Apply ‘transformCS’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.transformCS" title="coords.Coords.transformCS"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.transformCS()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.translate">
 <code class="descname">translate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.translate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.trl">
 <code class="descname">trl</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.trl" title="Permalink to this definition">¶</a></dt>
-<dd><p>Apply &#8216;translate&#8217; transformation to the Geometry object.</p>
-<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.volumes">
-<code class="descname">volumes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.volumes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Compute the volume of all elements of a 4-plex Formex.</p>
-<p>The volume of an element is the volume of the tetraeder formed
-by its points.</p>
+<dd><p>Apply ‘translate’ transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.translate" title="coords.Coords.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.translate()</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1420,46 +1440,9 @@ elements that have the property val, resp. one of the values in val.</p>
 <p>This writes the Geometry to a pyFormex Geometry File (PGF) with
 the specified name.</p>
 <p>It is a convenient shorthand for:</p>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
-</dd></dl>
-
-<dl class="classmethod">
-<dt id="formex.Formex.fromstring">
-<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>clas</em>, <em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromstring" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal"><span class="pre">Formex</span></code></a> from coodinates in a string.</p>
-<p>This uses the <code class="xref py py-meth docutils literal"><span class="pre">Coords.fromstring()</span></code> method to read coordinates
-from a string and restructures them into a Formex of the specified
-plexitude.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fil</cite>: a string containing a single sequence of float numbers separated
-by whitespace and a possible separator string.</li>
-<li><cite>sep</cite>: the separator used between the coordinates. If not a space,
-all extra whitespace is ignored.</li>
-<li><cite>ndim</cite>: number of coordinates per point. Should be 1, 2 or 3 (default).
-If 1, resp. 2, the coordinate string only holds x, resp. x,y values.</li>
-<li><cite>count</cite>: total number of coordinates to read. This should be a multiple
-of 3. The default is to read all the coordinates in the string.
-<code class="docutils literal"><span class="pre">count</span></code> can be used to force an error condition if the string
-does not contain the expected number of values.</li>
-</ul>
-<p>The return value is a <code class="xref py py-class docutils literal"><span class="pre">Coords</span></code> object.</p>
-</dd></dl>
-
-<dl class="classmethod">
-<dt id="formex.Formex.fromfile">
-<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>clas</em>, <em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromfile" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read the coordinates of a Formex from a file</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.nnodes">
-<code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.nnodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the number of points in the formex.</p>
-<p>This is the product of the number of elements in the formex
-with the number of nodes per element.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1517,7 +1500,7 @@ interpolations.</p>
 <p>F is a plex 2 Formex and t is an array with F.nelems() float values which
 are interpreted as local parameters along the edges of the Formex, such
 that the first node has value 0.0 and the last has value 1.0.
-The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal"><span class="pre">coords.Coords</span></code></a> array with the points at values t.</p>
+The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">coords.Coords</span></code></a> array with the points at values t.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1539,13 +1522,13 @@ p is a point specified by 3 coordinates.
 n is the normal vector to a plane, specified by 3 components.</p>
 <p>The return value is:</p>
 <ul class="simple">
-<li>with side = &#8216;+&#8217; or &#8216;-&#8216; or &#8216;positive&#8217;or &#8216;negative&#8217; :
+<li>with side = ‘+’ or ‘-‘ or ‘positive’or ‘negative’ :
 a Formex of the same plexitude with all elements
 located completely at the positive/negative side of the plane(s) (p,n)
 retained, all elements lying completely at the negative/positive side
 removed and the elements intersecting the plane(s) replaced by new
 elements filling up the parts at the positive/negative side.</li>
-<li>with side = &#8216;&#8217;: two Formices of the same plexitude, one representing
+<li>with side = ‘’: two Formices of the same plexitude, one representing
 the positive side and one representing the negative side.</li>
 </ul>
 <p>To avoid roundoff errors and creation of very small elements,
@@ -1564,13 +1547,13 @@ n is the normal vector to a plane or a list of normal vectors.
 Both p and n have shape (3) or (npoints,3).</p>
 <p>The return value is:</p>
 <ul class="simple">
-<li>with side=&#8217;+&#8217; or &#8216;-&#8216; or &#8216;positive&#8217;or &#8216;negative&#8217; :
+<li>with side=’+’ or ‘-‘ or ‘positive’or ‘negative’ :
 a Formex of the same plexitude with all elements
 located completely at the positive/negative side of the plane(s) (p,n)
 retained, all elements lying completely at the negative/positive side
 removed and the elements intersecting the plane(s) replaced by new
 elements filling up the parts at the positive/negative side.</li>
-<li>with side=&#8217;&#8216;: two Formices of the same plexitude, one representing
+<li>with side=’‘: two Formices of the same plexitude, one representing
 the positive side and one representing the negative side.</li>
 </ul>
 <p>Let <img class="math" src="../_images/math/7e7c6d34b58912d8410cce5e17858ea112f514e4.png" alt="dist"/> be the signed distance of the vertices to a plane.
@@ -1600,7 +1583,7 @@ elements with following properties:</p>
 <p>Should it be called by the user? or only via cut3AtPlane?
 For now, lets suppose the last, so no need to check arguments here.</p>
 <p>newprops should be a list of 7 values: each an integer or None
-side is either &#8216;+&#8217;, &#8216;-&#8216; or &#8216;&#8217;</p>
+side is either ‘+’, ‘-‘ or ‘’</p>
 </dd></dl>
 
 </div>
@@ -1635,9 +1618,9 @@ side is either &#8216;+&#8217;, &#8216;-&#8216; or &#8216;&#8217;</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

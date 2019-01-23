@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>27. gui.menu — Menus for the pyFormex GUI. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="28. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
     <link rel="prev" title="26. gui.widgets — A collection of custom widgets used in the pyFormex GUI" href="gui.widgets.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,37 +75,33 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">27. <code class="docutils literal"><span class="pre">gui.menu</span></code> &#8212; Menus for the pyFormex GUI.</a><ul>
+<li><a class="reference internal" href="#">27. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-gui-menu">27.1. Classes defined in module gui.menu</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-gui-menu">27.2. Functions defined in module gui.menu</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.widgets.html"
-                        title="previous chapter">26. <code class="docutils literal"><span class="pre">gui.widgets</span></code> &#8212; A collection of custom widgets used in the pyFormex GUI</a></p>
+                        title="previous chapter">26. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — A collection of custom widgets used in the pyFormex GUI</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.colorscale.html"
-                        title="next chapter">28. <code class="docutils literal"><span class="pre">gui.colorscale</span></code> &#8212; Mapping numerical values into colors.</a></p>
-  
+                        title="next chapter">28. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,7 +111,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.menu">
-<span id="gui-menu-menus-for-the-pyformex-gui"></span><span id="sec-ref-gui-menu"></span><h1>27. <a class="reference internal" href="#module-gui.menu" title="gui.menu: Menus for the pyFormex GUI."><code class="xref py py-mod docutils literal"><span class="pre">gui.menu</span></code></a> &#8212; Menus for the pyFormex GUI.<a class="headerlink" href="#module-gui.menu" title="Permalink to this headline">¶</a></h1>
+<span id="gui-menu-menus-for-the-pyformex-gui"></span><span id="sec-ref-gui-menu"></span><h1>27. <a class="reference internal" href="#module-gui.menu" title="gui.menu: Menus for the pyFormex GUI."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.menu</span></code></a> — Menus for the pyFormex GUI.<a class="headerlink" href="#module-gui.menu" title="Permalink to this headline">¶</a></h1>
 <p>This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.</p>
 <div class="section" id="classes-defined-in-module-gui-menu">
@@ -138,7 +121,7 @@ the pyFormex GUI menu system.</p>
 <em class="property">class </em><code class="descclassname">gui.menu.</code><code class="descname">BaseMenu</code><span class="sig-paren">(</span><em>title='AMenu'</em>, <em>parent=None</em>, <em>before=None</em>, <em>items=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.menu.BaseMenu" title="Permalink to this definition">¶</a></dt>
 <dd><p>A general menu class.</p>
 <p>A hierarchical menu that keeps a list of its item names and actions.
-The item names are normalized by removing all &#8216;&amp;&#8217; characters and
+The item names are normalized by removing all ‘&amp;’ characters and
 converting the result to lower case.
 It thus becomes easy to search for an existing item in a menu.</p>
 <p>This class is not intended for direct use, but through subclasses.
@@ -183,7 +166,7 @@ Subclasses should implement at least the following methods:</p>
 <dd><p>Return the action with specified text.</p>
 <p>First, a normal action is tried. If none is found,
 a separator is tried.</p>
-<p>See also <a class="reference internal" href="#gui.menu.BaseMenu.item" title="gui.menu.BaseMenu.item"><code class="xref py py-meth docutils literal"><span class="pre">item()</span></code></a>.</p>
+<p>See also <a class="reference internal" href="#gui.menu.BaseMenu.item" title="gui.menu.BaseMenu.item"><code class="xref py py-meth docutils literal notranslate"><span class="pre">item()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -242,7 +225,7 @@ If the item is the last, None is returned.</p>
 or three elements: (text, action, options):<ul>
 <li><cite>text</cite>: the text that will be displayed in the menu item.
 It is stored in a normalized way: all lower case and with
-&#8216;&amp;&#8217; removed.</li>
+‘&amp;’ removed.</li>
 <li><cite>action</cite>: can be any of the following:<ul>
 <li>a Python function or instance method : it will be called when the
 item is selected,</li>
@@ -281,7 +264,7 @@ items will be inserted before the specified item.</li>
 <dd><p>Return the action with specified text.</p>
 <p>First, a normal action is tried. If none is found,
 a separator is tried.</p>
-<p>See also <a class="reference internal" href="#gui.menu.Menu.item" title="gui.menu.Menu.item"><code class="xref py py-meth docutils literal"><span class="pre">item()</span></code></a>.</p>
+<p>See also <a class="reference internal" href="#gui.menu.Menu.item" title="gui.menu.Menu.item"><code class="xref py py-meth docutils literal notranslate"><span class="pre">item()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -319,7 +302,7 @@ a separator is tried.</p>
 or three elements: (text, action, options):<ul>
 <li><cite>text</cite>: the text that will be displayed in the menu item.
 It is stored in a normalized way: all lower case and with
-&#8216;&amp;&#8217; removed.</li>
+‘&amp;’ removed.</li>
 <li><cite>action</cite>: can be any of the following:<ul>
 <li>a Python function or instance method : it will be called when the
 item is selected,</li>
@@ -404,7 +387,7 @@ If the item is the last, None is returned.</p>
 <dd><p>Return the action with specified text.</p>
 <p>First, a normal action is tried. If none is found,
 a separator is tried.</p>
-<p>See also <a class="reference internal" href="#gui.menu.MenuBar.item" title="gui.menu.MenuBar.item"><code class="xref py py-meth docutils literal"><span class="pre">item()</span></code></a>.</p>
+<p>See also <a class="reference internal" href="#gui.menu.MenuBar.item" title="gui.menu.MenuBar.item"><code class="xref py py-meth docutils literal notranslate"><span class="pre">item()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -442,7 +425,7 @@ a separator is tried.</p>
 or three elements: (text, action, options):<ul>
 <li><cite>text</cite>: the text that will be displayed in the menu item.
 It is stored in a normalized way: all lower case and with
-&#8216;&amp;&#8217; removed.</li>
+‘&amp;’ removed.</li>
 <li><cite>action</cite>: can be any of the following:<ul>
 <li>a Python function or instance method : it will be called when the
 item is selected,</li>
@@ -521,7 +504,7 @@ If the item is the last, None is returned.</p>
 <dt id="gui.menu.DAction">
 <em class="property">class </em><code class="descclassname">gui.menu.</code><code class="descname">DAction</code><span class="sig-paren">(</span><em>name</em>, <em>icon=None</em>, <em>data=None</em>, <em>signal=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.menu.DAction" title="Permalink to this definition">¶</a></dt>
 <dd><p>A DAction is a QAction that emits a signal with a string parameter.</p>
-<p>When triggered, this action sends a signal (default &#8216;CLICKED&#8217;) with a
+<p>When triggered, this action sends a signal (default ‘CLICKED’) with a
 custom string as parameter. The connected slot can then act depending
 on this parameter.</p>
 </dd></dl>
@@ -543,7 +526,7 @@ connected to this signal to act dependent on the string value.</p>
 a matching button will be inserted in each of these.
 If an icon is specified, it will be used on the menu and toolbar.
 The icon is either a filename or a QIcon object.
-If text is specified, it is displayed instead of the action&#8217;s name.</p>
+If text is specified, it is displayed instead of the action’s name.</p>
 </dd></dl>
 
 <dl class="method">
@@ -595,9 +578,9 @@ If text is specified, it is displayed instead of the action&#8217;s name.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,32 +33,19 @@
 -->
     <title>69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="../index.html" />
-    <link rel="up" title="pyFormex reference manual" href="../refman.html" />
     <link rel="next" title="70. opengl.decors — Decorations for the OpenGL canvas." href="opengl.decors.html" />
     <link rel="prev" title="68. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -88,37 +75,33 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">69. <code class="docutils literal"><span class="pre">opengl.canvas</span></code> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
+<li><a class="reference internal" href="#">69. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-opengl-canvas">69.1. Classes defined in module opengl.canvas</a></li>
 <li><a class="reference internal" href="#functions-defined-in-module-opengl-canvas">69.2. Functions defined in module opengl.canvas</a></li>
 </ul>
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="opengl.camera.html"
-                        title="previous chapter">68. <code class="docutils literal"><span class="pre">opengl.camera</span></code> &#8212; OpenGL camera handling</a></p>
+                        title="previous chapter">68. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="opengl.decors.html"
-                        title="next chapter">70. <code class="docutils literal"><span class="pre">opengl.decors</span></code> &#8212; Decorations for the OpenGL canvas.</a></p>
-  
+                        title="next chapter">70. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -128,7 +111,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-opengl.canvas">
-<span id="opengl-canvas-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-canvas"></span><h1>69. <a class="reference internal" href="#module-opengl.canvas" title="opengl.canvas: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal"><span class="pre">opengl.canvas</span></code></a> &#8212; This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.canvas" title="Permalink to this headline">¶</a></h1>
+<span id="opengl-canvas-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-canvas"></span><h1>69. <a class="reference internal" href="#module-opengl.canvas" title="opengl.canvas: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.canvas</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.canvas" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="classes-defined-in-module-opengl-canvas">
 <h2>69.1. Classes defined in module opengl.canvas<a class="headerlink" href="#classes-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
@@ -207,7 +190,7 @@ An optional dictionary may be specified to override (some of) these defaults.</p
 
 <dl class="classmethod">
 <dt id="opengl.canvas.CanvasSettings.checkDict">
-<em class="property">classmethod </em><code class="descname">checkDict</code><span class="sig-paren">(</span><em>clas</em>, <em>dict</em>, <em>strict=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.canvas.CanvasSettings.checkDict" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">checkDict</code><span class="sig-paren">(</span><em>dict</em>, <em>strict=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.canvas.CanvasSettings.checkDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a dict to acceptable settings.</p>
 </dd></dl>
 
@@ -410,12 +393,12 @@ four colors.</li>
 <p>Display the Triade on the current viewport.
 The Triade is a reserved Actor displaying the orientation of
 the global axes. It has special methods to show/hide it.
-See also: <a class="reference internal" href="#opengl.canvas.Canvas.removeTriade" title="opengl.canvas.Canvas.removeTriade"><code class="xref py py-meth docutils literal"><span class="pre">removeTriade()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasTriade" title="opengl.canvas.Canvas.hasTriade"><code class="xref py py-meth docutils literal"><span class="pre">hasTriade()</span></code></a></p>
+See also: <a class="reference internal" href="#opengl.canvas.Canvas.removeTriade" title="opengl.canvas.Canvas.removeTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeTriade()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasTriade" title="opengl.canvas.Canvas.hasTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasTriade()</span></code></a></p>
 <p>Parameters:</p>
 <ul>
 <li><p class="first"><cite>pos</cite>: string of two characters. The characters define the horizontal
-(one of &#8216;l&#8217;, &#8216;c&#8217;, or &#8216;r&#8217;) and vertical (one of &#8216;t&#8217;, &#8216;c&#8217;, &#8216;b&#8217;) position
-on the camera&#8217;s viewport. Default is left-bottom.</p>
+(one of ‘l’, ‘c’, or ‘r’) and vertical (one of ‘t’, ‘c’, ‘b’) position
+on the camera’s viewport. Default is left-bottom.</p>
 </li>
 <li><p class="first"><cite>siz</cite>: float: intended size (in pixels) of the triade.</p>
 </li>
@@ -424,7 +407,7 @@ representing the global axes.</p>
 <p>If None, use the previously set triade, or set a default if no
 previous.</p>
 <p>If Geometry, use this to represent the axes. To be useful and properly
-displayed, the Geometry&#8217;s bbox should be around [(-1,-1,-1),(1,1,1)].
+displayed, the Geometry’s bbox should be around [(-1,-1,-1),(1,1,1)].
 Drawing attributes may be set on the Geometry to influence
 the appearence. This allows to fully customize the Triade.</p>
 </li>
@@ -438,7 +421,7 @@ the appearence. This allows to fully customize the Triade.</p>
 <p>Remove the Triade from the current viewport.
 The Triade is a reserved Actor displaying the orientation of
 the global axes. It has special methods to draw/undraw it.
-See also: <a class="reference internal" href="#opengl.canvas.Canvas.setTriade" title="opengl.canvas.Canvas.setTriade"><code class="xref py py-meth docutils literal"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasTriade" title="opengl.canvas.Canvas.hasTriade"><code class="xref py py-meth docutils literal"><span class="pre">hasTriade()</span></code></a></p>
+See also: <a class="reference internal" href="#opengl.canvas.Canvas.setTriade" title="opengl.canvas.Canvas.setTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasTriade" title="opengl.canvas.Canvas.hasTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasTriade()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -448,7 +431,7 @@ See also: <a class="reference internal" href="#opengl.canvas.Canvas.setTriade" t
 <p>Return True if the Triade is currently displayed.
 The Triade is a reserved Actor displaying the orientation of
 the global axes.
-See also: <a class="reference internal" href="#opengl.canvas.Canvas.setTriade" title="opengl.canvas.Canvas.setTriade"><code class="xref py py-meth docutils literal"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.removeTriade" title="opengl.canvas.Canvas.removeTriade"><code class="xref py py-meth docutils literal"><span class="pre">removeTriade()</span></code></a></p>
+See also: <a class="reference internal" href="#opengl.canvas.Canvas.setTriade" title="opengl.canvas.Canvas.setTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setTriade()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.removeTriade" title="opengl.canvas.Canvas.removeTriade"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeTriade()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -457,7 +440,7 @@ See also: <a class="reference internal" href="#opengl.canvas.Canvas.setTriade" t
 <dd><p>Set the canvas Grid for this canvas.</p>
 <p>Display the Grid on the current viewport.
 The Grid is a 2D grid fixed to the canvas.
-See also: <a class="reference internal" href="#opengl.canvas.Canvas.removeGrid" title="opengl.canvas.Canvas.removeGrid"><code class="xref py py-meth docutils literal"><span class="pre">removeGrid()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasGrid" title="opengl.canvas.Canvas.hasGrid"><code class="xref py py-meth docutils literal"><span class="pre">hasGrid()</span></code></a></p>
+See also: <a class="reference internal" href="#opengl.canvas.Canvas.removeGrid" title="opengl.canvas.Canvas.removeGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeGrid()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasGrid" title="opengl.canvas.Canvas.hasGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasGrid()</span></code></a></p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>grid</cite>: None or Actor: The Actor to be displayed as grid. This will
@@ -471,7 +454,7 @@ normall be a Grid2D Actor.</li>
 <dd><p>Remove the Grid from the canvas.</p>
 <p>Remove the Grid from the current viewport.
 The Grid is a 2D grid fixed to the canvas.
-See also: <a class="reference internal" href="#opengl.canvas.Canvas.setGrid" title="opengl.canvas.Canvas.setGrid"><code class="xref py py-meth docutils literal"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasGrid" title="opengl.canvas.Canvas.hasGrid"><code class="xref py py-meth docutils literal"><span class="pre">hasGrid()</span></code></a></p>
+See also: <a class="reference internal" href="#opengl.canvas.Canvas.setGrid" title="opengl.canvas.Canvas.setGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.hasGrid" title="opengl.canvas.Canvas.hasGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasGrid()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -480,7 +463,7 @@ See also: <a class="reference internal" href="#opengl.canvas.Canvas.setGrid" tit
 <dd><p>Check if the canvas has a Grid displayed.</p>
 <p>Return True if the Grid is currently displayed.
 The Grid is a 2D grid fixed to the canvas.
-See also: <a class="reference internal" href="#opengl.canvas.Canvas.setGrid" title="opengl.canvas.Canvas.setGrid"><code class="xref py py-meth docutils literal"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.removeGrid" title="opengl.canvas.Canvas.removeGrid"><code class="xref py py-meth docutils literal"><span class="pre">removeGrid()</span></code></a></p>
+See also: <a class="reference internal" href="#opengl.canvas.Canvas.setGrid" title="opengl.canvas.Canvas.setGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setGrid()</span></code></a>, <a class="reference internal" href="#opengl.canvas.Canvas.removeGrid" title="opengl.canvas.Canvas.removeGrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeGrid()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -601,7 +584,7 @@ changing the camera distance.</p>
 <code class="descname">zoom</code><span class="sig-paren">(</span><em>f</em>, <em>dolly=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.canvas.Canvas.zoom" title="Permalink to this definition">¶</a></dt>
 <dd><p>Dolly zooming.</p>
 <p>Zooms in with a factor <cite>f</cite> by moving the camera closer
-to the scene. This does noet change the camera&#8217;s FOV setting.
+to the scene. This does noet change the camera’s FOV setting.
 It will change the perspective view though.</p>
 </dd></dl>
 
@@ -667,8 +650,8 @@ off-center zooming.</p>
 <dt id="opengl.canvas.Canvas.pick_parts">
 <code class="descname">pick_parts</code><span class="sig-paren">(</span><em>obj_type</em>, <em>store_closest=False</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.canvas.Canvas.pick_parts" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the list of actor parts inside the pick_window.</p>
-<p>obj_type can be &#8216;element&#8217;, &#8216;face&#8217;, &#8216;edge&#8217; or &#8216;point&#8217;.
-&#8216;face&#8217; and &#8216;edge&#8217; are only available for Mesh type geometry.</p>
+<p>obj_type can be ‘element’, ‘face’, ‘edge’ or ‘point’.
+‘face’ and ‘edge’ are only available for Mesh type geometry.</p>
 <p>The picked object numbers are stored in self.picked.
 If store_closest==True, the closest picked object is stored in as a
 tuple ( [actor,object] ,distance) in self.picked_closest</p>
@@ -819,9 +802,9 @@ that are canvas settings, the second one the rest.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>

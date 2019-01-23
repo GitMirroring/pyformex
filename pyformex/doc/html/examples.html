@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <!--
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,31 +33,19 @@
 -->
     <title>pyFormex example scripts &#8212; pyFormex 1.0.5-a2 documentation</title>
 
-    
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    './',
-        VERSION:     '1.0.5-a2',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  false
-      };
-    </script>
+    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
     <script type="text/javascript" src="_static/jquery.js"></script>
     <script type="text/javascript" src="_static/underscore.js"></script>
     <script type="text/javascript" src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="top" title="pyFormex 1.0.5-a2 documentation" href="index.html" />
     <link rel="next" title="pyFormex reference manual" href="refman.html" />
     <link rel="prev" title="Configuring pyFormex" href="config.html" />
 <link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
 
-  </head>
-  <body role="document">
+  </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
@@ -86,8 +74,6 @@
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   
   <h3><a href="index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">pyFormex example scripts</a><ul>
@@ -107,26 +93,24 @@
 </li>
 </ul>
 
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="config.html"
                         title="previous chapter">Configuring pyFormex</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="refman.html"
                         title="next chapter">pyFormex reference manual</a></p>
-  
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
+    <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
-      <div><input type="text" name="q" /></div>
-      <div><input type="submit" value="Go" /></div>
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
     </form>
+    </div>
 </div>
 <script type="text/javascript">$('#searchbox').show(0);</script>
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
-
         </div>
       </div>
 
@@ -149,9 +133,9 @@ distribution.</p>
 <div class="section" id="wirestent">
 <span id="sec-creating-geometry"></span><h2>WireStent<a class="headerlink" href="#wirestent" title="Permalink to this headline">¶</a></h2>
 <p>To get acquainted with the modus operandi of pyFormex,
-the <code class="file docutils literal"><span class="pre">WireStent.py</span></code> script is studied step by step. The lines are numbered
+the <code class="file docutils literal notranslate"><span class="pre">WireStent.py</span></code> script is studied step by step. The lines are numbered
 for easy referencing, but are not part of the script itself.</p>
-<div class="highlight-python"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre>  1
+<div class="highlight-python notranslate"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre>  1
   2
   3
   4
@@ -439,21 +423,21 @@ for easy referencing, but are not part of the script itself.</p>
 </pre></div>
 </td></tr></table></div>
 <p>As all pyFormex scripts, it starts with a comments line holding the word
-<code class="docutils literal"><span class="pre">pyformex</span></code> (line 1). This is followed more comments lines specifying the
+<code class="docutils literal notranslate"><span class="pre">pyformex</span></code> (line 1). This is followed more comments lines specifying the
 copyright and license notices. If you intend to distribute your scripts, you should give these certainly special consideration.</p>
 <p>Next is a documentation string explaining
 the purpose of the script (lines 25-30).
 The script then starts by importing all definitions from
-other modules required to run the <code class="file docutils literal"><span class="pre">WireStent.py</span></code>
+other modules required to run the <code class="file docutils literal notranslate"><span class="pre">WireStent.py</span></code>
 script (line 32).</p>
-<p>Subsequently, the class <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> is defined which
+<p>Subsequently, the class <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> is defined which
 allows the simple use of the geometrical model in other scripts for e.g.
 parametric, optimization and finite element analyses of braided wire stents.
 Consequently, the latter scripts do not have to contain the wire stent geometry
 building and can be condensed and conveniently arranged. The definition of the
 class starts with a documentation string, explaining
 its aim and functioning (lines 34-60).</p>
-<p>The constructor <code class="docutils literal"><span class="pre">__init__</span></code> of the <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> class requires 8
+<p>The constructor <code class="docutils literal notranslate"><span class="pre">__init__</span></code> of the <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> class requires 8
 arguments (line 61):</p>
 <ul class="simple">
 <li>stent external diameter <img class="math" src="_images/math/df6595af770e4ee116f235123c84bee5c157751e.png" alt="De"/> (mm).</li>
@@ -469,7 +453,7 @@ distance between two crossing wires of exactly <img class="math" src="_images/ma
 <img class="math" src="_images/math/141a6177638ebad8a110091fae90f3040af8e256.png" alt="nb"/> (-). As every base element is a straight line, multiple elements are
 required to approximate the curvature of the stent wires. The default value of 4
 elements in a strut is a good assumption.</li>
-<li>If <code class="docutils literal"><span class="pre">connectors=True</span></code>, extra elements are created at the positions where
+<li>If <code class="docutils literal notranslate"><span class="pre">connectors=True</span></code>, extra elements are created at the positions where
 there is physical contact between the crossing wires. These elements are
 required to enable contact between these wires in finite element analyses.</li>
 </ul>
@@ -483,11 +467,11 @@ structure, which is easily parametric adaptable.</p>
 <h3>Creating the base module<a class="headerlink" href="#creating-the-base-module" title="Permalink to this headline">¶</a></h3>
 <p>(lines 63-71)</p>
 <p>Depending on the specified arguments in the constructor, the mean stent diameter
-<img class="math" src="_images/math/3cf5aa5abe312e6fd4996975341a43aa566e8d8d.png" alt="D"/>, the average stent radius <img class="math" src="_images/math/eaa6ad49a7f78fe5a13b486690163bf2dc7e3e60.png" alt="r"/>, the <code class="docutils literal"><span class="pre">bump</span></code> or curvature of the
+<img class="math" src="_images/math/3cf5aa5abe312e6fd4996975341a43aa566e8d8d.png" alt="D"/>, the average stent radius <img class="math" src="_images/math/eaa6ad49a7f78fe5a13b486690163bf2dc7e3e60.png" alt="r"/>, the <code class="docutils literal notranslate"><span class="pre">bump</span></code> or curvature of the
 wires <img class="math" src="_images/math/706878ee9755948a6e9e4f55a2fd387782604b20.png" alt="dz"/>, the pitch <img class="math" src="_images/math/27d463da4622be5b3ef1d4176ced7d7a323c6425.png" alt="p"/> and the number of base modules in the
 axial direction <img class="math" src="_images/math/0e60f731d077dbbf6d08aa1d656b73a369631f29.png" alt="ny"/> are calculated with the following script. As the wire
 stent structure is obtained by braiding, the wires have an undulating course and
-the <code class="docutils literal"><span class="pre">bump</span> <span class="pre">dz</span></code> corresponds to the amplitude of the wave. If no extra distance
+the <code class="docutils literal notranslate"><span class="pre">bump</span> <span class="pre">dz</span></code> corresponds to the amplitude of the wave. If no extra distance
 <img class="math" src="_images/math/6fd4cab9231c6f6cf9bb31890a32734031ba7f6c.png" alt="ds"/> is specified, there will be exactly one wire diameter between the
 centre lines of the crossing wires. The number of modules in the axial direction
 <img class="math" src="_images/math/0e60f731d077dbbf6d08aa1d656b73a369631f29.png" alt="ny"/> is an integer, therefore, the actual length of the stent model might
@@ -495,13 +479,13 @@ differ slightly from the specified, desired length <img class="math" src="_image
 difference has a negligible impact on the numerical results.</p>
 <p>Of now, all parameters to describe the stent geometry are specified and
 available to start the construction of the wire stent. Initially a simple Formex
-is created using the <code class="docutils literal"><span class="pre">pattern()</span></code>-function: a straigth line segment of length
-1 oriented along the X-axis (East or <img class="math" src="_images/math/d839e144267ecbb8a87acbc8a7dfda7824a1693e.png" alt="1"/>-direction). The <code class="docutils literal"><span class="pre">replic()</span></code>-functionality replicates this line segment <img class="math" src="_images/math/141a6177638ebad8a110091fae90f3040af8e256.png" alt="nb"/> times with step 1 in the
+is created using the <code class="docutils literal notranslate"><span class="pre">pattern()</span></code>-function: a straigth line segment of length
+1 oriented along the X-axis (East or <img class="math" src="_images/math/d839e144267ecbb8a87acbc8a7dfda7824a1693e.png" alt="1"/>-direction). The <code class="docutils literal notranslate"><span class="pre">replic()</span></code>-functionality replicates this line segment <img class="math" src="_images/math/141a6177638ebad8a110091fae90f3040af8e256.png" alt="nb"/> times with step 1 in the
 X-direction (<img class="math" src="_images/math/532f3248d6552e7ac6b785bd935f404ad593e6a9.png" alt="0"/>-direction). Subsequently, these <img class="math" src="_images/math/141a6177638ebad8a110091fae90f3040af8e256.png" alt="nb"/> line
-segments form a new Formex which is given a one-dimensional <code class="docutils literal"><span class="pre">bump</span></code> with the
-<code class="docutils literal"><span class="pre">bump1()</span></code>-function. The Formex undergoes a deformation in the Z-direction
-(<img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/>-direction), forced by the point <code class="docutils literal"><span class="pre">[0,0,dz]</span></code>. The <code class="docutils literal"><span class="pre">bump</span></code>
-intensity is specified by the quadratic <code class="docutils literal"><span class="pre">bump_z</span></code> function and varies along the
+segments form a new Formex which is given a one-dimensional <code class="docutils literal notranslate"><span class="pre">bump</span></code> with the
+<code class="docutils literal notranslate"><span class="pre">bump1()</span></code>-function. The Formex undergoes a deformation in the Z-direction
+(<img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/>-direction), forced by the point <code class="docutils literal notranslate"><span class="pre">[0,0,dz]</span></code>. The <code class="docutils literal notranslate"><span class="pre">bump</span></code>
+intensity is specified by the quadratic <code class="docutils literal notranslate"><span class="pre">bump_z</span></code> function and varies along the
 X-axis (<img class="math" src="_images/math/532f3248d6552e7ac6b785bd935f404ad593e6a9.png" alt="0"/>-axis). The creation of this single bumped strut, oriented
 along the X-axis is summarized in the next script and depicted in figures
 <a class="reference internal" href="#fig-straight"><span class="std std-ref">A straight line segment</span></a>, <a class="reference internal" href="#fig-replicated"><span class="std std-ref">The line segment with replications</span></a> and <a class="reference internal" href="#fig-bumped"><span class="std std-ref">A bumped line segment</span></a>,.</p>
@@ -517,23 +501,23 @@ along the X-axis is summarized in the next script and depicted in figures
 <span id="fig-bumped"></span><a class="reference internal image-reference" href="_images/WireStentDemot2Step03.png"><img alt="bumped line segment" src="_images/WireStentDemot2Step03.png" style="width: 300px;" /></a>
 <p class="caption"><span class="caption-text">A bumped line segment</span></p>
 </div>
-<p>The single bumped strut (<code class="docutils literal"><span class="pre">base</span></code>) is rescaled homothetically in the XY-plane to
-size one with the <code class="docutils literal"><span class="pre">scale()</span></code>-function. Subsequently, the <code class="docutils literal"><span class="pre">shear()</span></code>-functionality generates a new <code class="docutils literal"><span class="pre">NE</span></code> Formex by skewing the <code class="docutils literal"><span class="pre">base</span></code> Formex in
-the Y-direction (<img class="math" src="_images/math/d839e144267ecbb8a87acbc8a7dfda7824a1693e.png" alt="1"/>-direction) with a <code class="docutils literal"><span class="pre">skew</span></code> factor of <img class="math" src="_images/math/d839e144267ecbb8a87acbc8a7dfda7824a1693e.png" alt="1"/> in
-the YX-plane. As a result, the Y-coordinates of the <code class="docutils literal"><span class="pre">base</span></code> Formex are altered
+<p>The single bumped strut (<code class="docutils literal notranslate"><span class="pre">base</span></code>) is rescaled homothetically in the XY-plane to
+size one with the <code class="docutils literal notranslate"><span class="pre">scale()</span></code>-function. Subsequently, the <code class="docutils literal notranslate"><span class="pre">shear()</span></code>-functionality generates a new <code class="docutils literal notranslate"><span class="pre">NE</span></code> Formex by skewing the <code class="docutils literal notranslate"><span class="pre">base</span></code> Formex in
+the Y-direction (<img class="math" src="_images/math/d839e144267ecbb8a87acbc8a7dfda7824a1693e.png" alt="1"/>-direction) with a <code class="docutils literal notranslate"><span class="pre">skew</span></code> factor of <img class="math" src="_images/math/d839e144267ecbb8a87acbc8a7dfda7824a1693e.png" alt="1"/> in
+the YX-plane. As a result, the Y-coordinates of the <code class="docutils literal notranslate"><span class="pre">base</span></code> Formex are altered
 according to the following rule: <img class="math" src="_images/math/82c8223a6c4784d3562eed1ea60430bb892bfb83.png" alt="y_2 = y_1 + skew \* x_1"/>. Similarly a
-<code class="docutils literal"><span class="pre">SE</span></code> Formex is generated by a <code class="docutils literal"><span class="pre">shear()</span></code> operation on a mirrored copy of the
-<code class="docutils literal"><span class="pre">base</span></code> Formex. The <code class="docutils literal"><span class="pre">base</span></code> copy, mirrored in the direction of the XY-plane
-(perpendicular to the <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/>-axis), is obtained by the <code class="docutils literal"><span class="pre">reflect()</span></code>
+<code class="docutils literal notranslate"><span class="pre">SE</span></code> Formex is generated by a <code class="docutils literal notranslate"><span class="pre">shear()</span></code> operation on a mirrored copy of the
+<code class="docutils literal notranslate"><span class="pre">base</span></code> Formex. The <code class="docutils literal notranslate"><span class="pre">base</span></code> copy, mirrored in the direction of the XY-plane
+(perpendicular to the <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/>-axis), is obtained by the <code class="docutils literal notranslate"><span class="pre">reflect()</span></code>
 command. Both Formices are given a different property number by the
-<code class="docutils literal"><span class="pre">setProp()</span></code>-function, visualised by the different color codes in Figure
+<code class="docutils literal notranslate"><span class="pre">setProp()</span></code>-function, visualised by the different color codes in Figure
 <a class="reference internal" href="#fig-unit-cell"><span class="std std-ref">Unit cell of crossing wires and connectors</span></a> This number can be used as an entry in a database, which holds some
 sort of property. The Formex and the database are two seperate entities, only
-linked by the property numbers. The <code class="docutils literal"><span class="pre">rosette()</span></code>-function creates a unit cell
+linked by the property numbers. The <code class="docutils literal notranslate"><span class="pre">rosette()</span></code>-function creates a unit cell
 of crossing struts by <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/> rotational replications with an angular step of
 [180]:math:<cite>deg</cite> around the Z-axis (the original Formex is the first of the
 <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/> replicas). If specified in the constructor, an additional Formex with
-property <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/> connects the first points of the <code class="docutils literal"><span class="pre">NE</span></code> and <code class="docutils literal"><span class="pre">SE</span></code> Formices.</p>
+property <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf2474c220.png" alt="2"/> connects the first points of the <code class="docutils literal notranslate"><span class="pre">NE</span></code> and <code class="docutils literal notranslate"><span class="pre">SE</span></code> Formices.</p>
 <p>(lines 72-83)</p>
 <div class="figure align-center" id="id4">
 <span id="fig-rescaled"></span><a class="reference internal image-reference" href="_images/WireStentDemot2Step04.png"><img alt="rescaled bumped line segment" src="_images/WireStentDemot2Step04.png" style="width: 300px;" /></a>
@@ -552,13 +536,13 @@ property <img class="math" src="_images/math/16d14f59441fe3b3d7c57975e6e10cbf247
 <h3>Extending the base module<a class="headerlink" href="#extending-the-base-module" title="Permalink to this headline">¶</a></h3>
 <p>Subsequently, a mirrored copy of the base cell is generated (Figure
 <a class="reference internal" href="#fig-mirrored-unit-cell"><span class="std std-ref">Mirrored unit cell</span></a>). Both Formices are
-translated to their appropriate side by side position with the <code class="docutils literal"><span class="pre">translate()</span></code>-option and form the complete extended base module with 4 by 4 dimensions as
+translated to their appropriate side by side position with the <code class="docutils literal notranslate"><span class="pre">translate()</span></code>-option and form the complete extended base module with 4 by 4 dimensions as
 depicted in Figure <a class="reference internal" href="#fig-base-module"><span class="std std-ref">Completed base module</span></a>.
 Furthermore, both Formices are defined as an
-attribute of the <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> class by the <code class="docutils literal"><span class="pre">self</span></code>-statement,
-allowing their use after every <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> initialisation. Such further
-use is impossible with local variables, such as for example the <code class="docutils literal"><span class="pre">NE</span></code> and
-<code class="docutils literal"><span class="pre">SE</span></code> Formices.</p>
+attribute of the <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> class by the <code class="docutils literal notranslate"><span class="pre">self</span></code>-statement,
+allowing their use after every <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> initialisation. Such further
+use is impossible with local variables, such as for example the <code class="docutils literal notranslate"><span class="pre">NE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SE</span></code> Formices.</p>
 <p>(lines 84-89)</p>
 <div class="figure align-center" id="id7">
 <span id="fig-mirrored-unit-cell"></span><a class="reference internal image-reference" href="_images/WireStentDemot2Step10.png"><img alt="mirrored unit cell" src="_images/WireStentDemot2Step10.png" style="width: 300px;" /></a>
@@ -572,7 +556,7 @@ use is impossible with local variables, such as for example the <code class="doc
 <div class="section" id="full-nearly-planar-pattern">
 <h3>Full nearly planar pattern<a class="headerlink" href="#full-nearly-planar-pattern" title="Permalink to this headline">¶</a></h3>
 <p>The fully nearly planar pattern is obtained by copying the base module in two
-directions and shown in Figure <a class="reference internal" href="#fig-full-plane"><span class="std std-ref">Full planar topology</span></a>. <code class="docutils literal"><span class="pre">replic2()</span></code> generates this
+directions and shown in Figure <a class="reference internal" href="#fig-full-plane"><span class="std std-ref">Full planar topology</span></a>. <code class="docutils literal notranslate"><span class="pre">replic2()</span></code> generates this
 pattern with <img class="math" src="_images/math/37ecd609a169ee30c7d6fc3c9d4165f52f3ae956.png" alt="nx"/> and <img class="math" src="_images/math/0e60f731d077dbbf6d08aa1d656b73a369631f29.png" alt="ny"/> replications with steps <img class="math" src="_images/math/a0fba1111fb08ada16b5c455e227418c0aa07874.png" alt="dx"/> and
 <img class="math" src="_images/math/c79c965e2ebd7b4cf0724beb64c8929aed7d635d.png" alt="dy"/> in respectively, the default X- and Y-direction.</p>
 <p>(lines 90-93)</p>
@@ -591,13 +575,13 @@ pattern with <img class="math" src="_images/math/37ecd609a169ee30c7d6fc3c9d4165f
 Z-direction and transformed to the cylindrical stent structure by a coordinate
 transformation with the Z-coordinates as distance <img class="math" src="_images/math/eaa6ad49a7f78fe5a13b486690163bf2dc7e3e60.png" alt="r"/>, the X-coordinates
 as angle <img class="math" src="_images/math/3be04d4207434584251f6921820c24ac9fa8c6f1.png" alt="\theta"/> and the Y-coordinates as height <img class="math" src="_images/math/683f2dd9129a91d21aaf1c04afa6f78b39d4cb0a.png" alt="z"/>. The
-<code class="docutils literal"><span class="pre">scale()</span></code>-operator rescales the stent structure to the correct circumference
+<code class="docutils literal notranslate"><span class="pre">scale()</span></code>-operator rescales the stent structure to the correct circumference
 and length. The resulting stent geometry is depicted in Figure <a class="reference internal" href="#fig-stent"><span class="std std-ref">Cylindrical stent</span></a>.
 (lines 94-96)</p>
-<p>In addition to the stent initialization, the <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> class script
-contains a function <code class="docutils literal"><span class="pre">all()</span></code> representing the complete stent Formex.
-Consequently, the <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> class has four attributes: the Formices
-<code class="docutils literal"><span class="pre">cell1</span></code>, <code class="docutils literal"><span class="pre">cell2</span></code> and <code class="docutils literal"><span class="pre">all</span></code>; and the number <img class="math" src="_images/math/0e60f731d077dbbf6d08aa1d656b73a369631f29.png" alt="ny"/>.
+<p>In addition to the stent initialization, the <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> class script
+contains a function <code class="docutils literal notranslate"><span class="pre">all()</span></code> representing the complete stent Formex.
+Consequently, the <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> class has four attributes: the Formices
+<code class="docutils literal notranslate"><span class="pre">cell1</span></code>, <code class="docutils literal notranslate"><span class="pre">cell2</span></code> and <code class="docutils literal notranslate"><span class="pre">all</span></code>; and the number <img class="math" src="_images/math/0e60f731d077dbbf6d08aa1d656b73a369631f29.png" alt="ny"/>.
 (lines 97-100)</p>
 <div class="figure align-center" id="id11">
 <span id="fig-stent"></span><a class="reference internal image-reference" href="_images/WireStentDemot2Step16.png"><img alt="cylindrical stent" src="_images/WireStentDemot2Step16.png" style="width: 300px;" /></a>
@@ -616,8 +600,8 @@ for parametric analyses and illustrated in figures
 <a class="reference internal" href="#fig-stent-d16l40d22n6b25"><span class="std std-ref">Stent variant with </span></a>: these wire
 stents are all created with the same script, but with other values of the
 parameters <img class="math" src="_images/math/df6595af770e4ee116f235123c84bee5c157751e.png" alt="De"/>, <img class="math" src="_images/math/37ecd609a169ee30c7d6fc3c9d4165f52f3ae956.png" alt="nx"/> and <img class="math" src="_images/math/410a9d0df9c135dd73b269cba7ef04dcfd932b1f.png" alt="\beta"/>. As the script for building
-the wire stent geometry is defined as a the <code class="docutils literal"><span class="pre">DoubleHelixStent</span></code> class in the
-(<code class="file docutils literal"><span class="pre">WireStent.py</span></code>) script, it can easily be imported for e.g. this purpose.</p>
+the wire stent geometry is defined as a the <code class="docutils literal notranslate"><span class="pre">DoubleHelixStent</span></code> class in the
+(<code class="file docutils literal notranslate"><span class="pre">WireStent.py</span></code>) script, it can easily be imported for e.g. this purpose.</p>
 <div class="figure align-center" id="id13">
 <span id="fig-stent-d16l40d22n6b25"></span><a class="reference internal image-reference" href="_images/WireStentD16L40d22n6b25.png"><img alt="Stent variant" src="_images/WireStentD16L40d22n6b25.png" style="width: 300px;" /></a>
 <p class="caption"><span class="caption-text">Stent variant with <img class="math" src="_images/math/745b24528e122d6562bc2ed4adc6269fe663e82e.png" alt="De=16, nx=6, \beta=25"/></span></p>
@@ -650,7 +634,7 @@ the wire stent geometry is defined as a the <code class="docutils literal"><span
 <span id="fig-stent-d32l40d22n10b50"></span><a class="reference internal image-reference" href="_images/WireStentD32L40d22n10b50.png"><img alt="Stent variant" src="_images/WireStentD32L40d22n10b50.png" style="width: 300px;" /></a>
 <p class="caption"><span class="caption-text">Stent variant with <img class="math" src="_images/math/b7aab7d712c412eebb4f67b141b3375ab2026207.png" alt="De=32, nx=10, \beta=50"/></span></p>
 </div>
-<div class="highlight-default"><div class="highlight"><pre><span></span><span class="c1"># $Id$   *** pyformex ***</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># $Id$   *** pyformex ***</span>
 <span class="c1">##</span>
 <span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
@@ -718,15 +702,15 @@ The same functions offers for creating geometries can also be employed to
 investigate triangulated meshes. A simple unroll operation of the stent gives a
 much better overview of the complete geometrical structure and allows easier
 analysis (see figure <a class="reference internal" href="#fig-cypher-stent-unroll"><span class="std std-ref">Result of the unroll operation</span></a>).</p>
-<p><code class="docutils literal"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">F.toCylindrical().scale([1.,2*radius*pi/360,1.])</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">F.toCylindrical().scale([1.,2*radius*pi/360,1.])</span></code></p>
 <div class="figure align-center" id="id22">
 <span id="fig-cypher-stent-unroll"></span><img alt="Cypher stent unrolled" src="_images/cypher-stent-unroll.png" />
 <p class="caption"><span class="caption-text">Result of the unroll operation</span></p>
 </div>
 <p>The unrolled geometry can then be used for further investigations. An important
 property of such a stent is the circumference of a single stent cell. The
-<code class="docutils literal"><span class="pre">clip()</span></code> method can be used to isolate a single stent cell. In order to obtain
-a line describing the stent cell, the function <code class="docutils literal"><span class="pre">intersectionLinesWithPlane()</span></code>
+<code class="docutils literal notranslate"><span class="pre">clip()</span></code> method can be used to isolate a single stent cell. In order to obtain
+a line describing the stent cell, the function <code class="docutils literal notranslate"><span class="pre">intersectionLinesWithPlane()</span></code>
 has been used. The result can be seen in figures <a class="reference internal" href="#fig-cypher-stent-cell-full"><span class="std std-ref">Part of the intersection with a plane</span></a>.</p>
 <div class="figure align-center" id="id23">
 <span id="fig-cypher-stent-cell-full"></span><img alt="Intersection with plane" src="_images/stent-cell-full.png" />
@@ -734,7 +718,7 @@ has been used. The result can be seen in figures <a class="reference internal" h
 </div>
 <p>Finally, one connected circumference of a stent cell is selected
 (figure <a class="reference internal" href="#fig-cypher-stent-cell"><span class="std std-ref">Circumference of a stent cell</span></a>)
-and the <code class="docutils literal"><span class="pre">length()</span></code> function returns its length, which
+and the <code class="docutils literal notranslate"><span class="pre">length()</span></code> function returns its length, which
 is 9.19 mm.</p>
 <div class="figure align-center" id="id24">
 <span id="fig-cypher-stent-cell"></span><img alt="circumference of stent cell" src="_images/stent-cell.png" />
@@ -772,9 +756,9 @@ is 9.19 mm.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 22, 2019.
+      Last updated on Jan 23, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
     </div>
   </body>
