@@ -26,12 +26,11 @@
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
+
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.coords import Coords
-
-import numpy as np
-
 
 
 ###########################################################################
@@ -86,8 +85,28 @@ class CoordSys(object):
     are ignored. If not, and `points` is provided, this takes precedence
     and the remaining are ignored. If neither `oab` nor `points` are
     provided, `rot` and `trl` are used and have default values equal
-    to the roation matrix and translation vector of the global coordinatee
+    to the rotation matrix and translation vector of the global coordinatee
     axes.
+
+
+    A Coords object has a number of attributes that provide quick acces
+    to its internal data. Of these, `trl` and `rot` can be used to set
+    the data of the CoordSys and thus change the CoordSys in-place.
+
+    Attributes
+    ----------
+    trl: float array (3,)
+        The origin of the CoordSys
+    rot: float array (3,3)
+        The rotation matrix of the CoordSys
+    u: float array (3,)
+        The unit vector along the first axis (0).
+    v: float array (3,)
+        The unit vector along the second axis (1).
+    w: float array (3,)
+        The unit vector along the third axis (2).
+    o: float array (3,)
+        The origin of the CoordSys.
 
     Examples
     --------
@@ -115,7 +134,7 @@ class CoordSys(object):
                                     [-0.5   0.87  0.  ]
                                     [ 0.   -0.    1.  ]]
 
-    Reverse x,y-axes. The resulting CoordSys is still righthanded. This is
+    Reverse axes x and y. The resulting CoordSys is still righthanded. This is
     equivalent to a rotation over 180 degrees around z-axis.
 
     >>> print(C.reverse(0,1))
@@ -124,8 +143,7 @@ class CoordSys(object):
                                     [ 0.   -0.    1.  ]]
 
     Now rotate C over 150 degrees around z-axis to become parallel with
-    the global axes. Remember that transformations change the CoordSys
-    in place (unlike Geometry classes).
+    the global axes.
 
     >>> print(C.rotate(150,2))
     CoordSys: trl=[ 0.  0.  5.]; rot=[[ 1.  0.  0.]
@@ -163,7 +181,6 @@ class CoordSys(object):
         """Set the origin to (3,) value"""
         self._trl =  at.checkArray(value,shape=(3,),kind='f')
 
-
     @property
     def rot(self):
         """Return the (3,3) rotation matrix"""
@@ -198,13 +215,53 @@ class CoordSys(object):
     origin = o
     axes = rot
 
-    def points(self):
-        """Return origin and endpoints of unit vectors along axes."""
-        return Coords.concatenate([self.axes+self.trl, self.trl])
 
     def axis(self,i):
-        """Return the unit vector along the axis i (0..2)."""
+        """Return the unit vector along an axis.
+
+        Parameters
+        ----------
+        i: int (0,1,2)
+            The axis number.
+
+        Returns
+        -------
+        float array (3,)
+            A unit vector along axis `i`.
+
+        Notes
+        -----
+        If the axis is known in advance, it is more appropriate
+        to use one of the u, v or w attributes
+
+        Examples
+        --------
+        >>> CoordSys().rotate(30).axis(1)
+        array([-0.5 ,  0.87,  0.  ], dtype=float32)
+        """
         return self.rot[i]
+
+
+    def points(self):
+        """Return origin and endpoints of unit vectors along axes.
+
+        Returns
+        -------
+        Coords (4,3)
+            A Coords object with four points: the endpoints of the
+            unit vectors along the three axes of the CoordSys, and
+            the origin of the CoordSys.
+
+        Examples
+        --------
+        >>> CoordSys().rotate(30).points()
+        Coords([[ 0.87,  0.5 ,  0.  ],
+                [-0.5 ,  0.87,  0.  ],
+                [ 0.  ,  0.  ,  1.  ],
+                [ 0.  ,  0.  ,  0.  ]])
+
+        """
+        return Coords.concatenate([self.axes+self.trl, self.trl])
 
     # Simple transformation methods
     # These methods modify the object inplace
@@ -214,7 +271,10 @@ class CoordSys(object):
         """Translate the CoordSys.
 
         Translates the origin of the CoordSys, keeping its axes directions.
+
+        This changes the CoordSys in place!
         """
+        trl = checkArray(rot,shape=(3,),kind='f',allow='i')
         self.trl += trl
         return self
 
@@ -223,8 +283,10 @@ class CoordSys(object):
         """Rotate the CoordSys.
 
         Parameters: (3,3) rotation matrix
+
+        This changes the CoordSys in place!
         """
-        rot = checkArray(rot,(3,3))
+        rot = checkArray(rot,shape=(3,3),kind='f',allow='i')
         self.rot = np.dot(self.rot,rot)
         return self
 
@@ -232,12 +294,38 @@ class CoordSys(object):
     def translate(self,*args,**kargs):
         """Translate the CoordSys like a Coords object.
 
+        Parameters are like :meth:`Coords.translate`.
+
+        Returns
+        -------
+            A new CoordSys obtained by giving `self` a translation.
+
+        Examples
+        --------
+        >>> print(CoordSys().translate([-2.,-1.,5.]))
+        CoordSys: trl=[-2. -1.  5.]; rot=[[ 1.  0.  0.]
+                                          [ 0.  1.  0.]
+                                          [ 0.  0.  1.]]
+
         """
         return CoordSys(points=self.points().translate(*args,**kargs))
 
 
     def rotate(self,*args,**kargs):
         """Rotate the CoordSys like a Coords object.
+
+        Parameters are like :meth:`Coords.rotate`.
+
+        Returns
+        -------
+            A new CoordSys obtained by giving `self` a rotation.
+
+        Examples
+        --------
+        >>> print(CoordSys().rotate(30))
+        CoordSys: trl=[ 0.  0.  0.]; rot=[[ 0.87  0.5   0.  ]
+                                          [-0.5   0.87  0.  ]
+                                          [ 0.    0.    1.  ]]
 
         """
         return CoordSys(points=self.points().rotate(*args,**kargs))
@@ -271,6 +359,7 @@ class CoordSys(object):
 
 
     def __str__(self):
+        """User friendly string representation"""
         return at.stringar("CoordSys: trl=%s; rot=" % self.trl,self.rot)
 
 
