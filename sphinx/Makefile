@@ -1,4 +1,4 @@
-# $Id 4422e53 on Sat Feb 7 16:53:32 2015 +0100 by Benedict Verhegghe $
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
