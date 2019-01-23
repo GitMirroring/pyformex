@@ -308,6 +308,14 @@ tag:
 pushtag:
 	git push origin release-${RELEASE}
 
+# Tag the release in the git repository
+tagint:
+	git tag -s -a ${RELEASE} -m "This is the alpha version ${RELEASE} of pyFormex"
+
+# Push the release tag to origin
+pushtagint:
+	git push origin ${RELEASE}
+
 
 # Creates statistics
 stats:

@@ -34,7 +34,7 @@ import os, sys
 import time, datetime
 
 __prog__ = "pyformex"
-__version__ = "1.0.5-a2"
+__version__ = "1.0.5-a3"
 __revision__ = __version__
 
 Copyright = 'Copyright (C) 2004-2019 Benedict Verhegghe'
