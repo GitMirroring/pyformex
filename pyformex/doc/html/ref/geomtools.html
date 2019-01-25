@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>18. geomtools — Basic geometrical operations. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>18. geomtools — Basic geometrical operations. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="19. inertia — Compute inertia related quantities of geometrical models." href="inertia.html" />
     <link rel="prev" title="17. geomfile — Handling pyFormex Geometry Files" href="geomfile.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="geomfile.html" title="17. geomfile — Handling pyFormex Geometry Files"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">18. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a><ul>
@@ -103,6 +108,7 @@
 <script type="text/javascript">$('#searchbox').show(0);</script>
         </div>
       </div>
+
 
     <div class="document">
       <div class="documentwrapper">
@@ -173,7 +179,7 @@ Coords and Geometry classes and subclasses.</p>
 <h2>18.1. Functions defined in module geomtools<a class="headerlink" href="#functions-defined-in-module-geomtools" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="geomtools.pointsAtLines">
-<code class="descclassname">geomtools.</code><code class="descname">pointsAtLines</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.pointsAtLines" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">pointsAtLines</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#pointsAtLines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.pointsAtLines" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points of lines (q,m) at parameter values t.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -188,7 +194,7 @@ Parametric value 0 is at point q, parametric value 1 ia at q+m.</li>
 
 <dl class="function">
 <dt id="geomtools.pointsAtSegments">
-<code class="descclassname">geomtools.</code><code class="descname">pointsAtSegments</code><span class="sig-paren">(</span><em>S</em>, <em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.pointsAtSegments" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">pointsAtSegments</code><span class="sig-paren">(</span><em>S</em>, <em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#pointsAtSegments"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.pointsAtSegments" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points of line segments S at parameter values t.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -201,7 +207,7 @@ a set of line segments.</li>
 
 <dl class="function">
 <dt id="geomtools.intersectLineWithLine">
-<code class="descclassname">geomtools.</code><code class="descname">intersectLineWithLine</code><span class="sig-paren">(</span><em>q1</em>, <em>m1</em>, <em>q2</em>, <em>m2</em>, <em>mode='all'</em>, <em>times=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectLineWithLine" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectLineWithLine</code><span class="sig-paren">(</span><em>q1</em>, <em>m1</em>, <em>q2</em>, <em>m2</em>, <em>mode='all'</em>, <em>times=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectLineWithLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectLineWithLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the common perpendicular of lines (q1,m1) and lines (q2,m2)</p>
 <p>Return the intersection points of lines (q1,m1) and lines (q2,m2)
 with the perpendiculars between them. For intersecting lines, the
@@ -287,7 +293,7 @@ it if he so wishes.</p>
 
 <dl class="function">
 <dt id="geomtools.intersectLineWithPlane">
-<code class="descclassname">geomtools.</code><code class="descname">intersectLineWithPlane</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>times=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectLineWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectLineWithPlane</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>times=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectLineWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectLineWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the intersection of lines (q,m) and planes (p,n)</p>
 <p>Return the intersection points of lines (q,m) and planes (p,n).</p>
 <p>Parameters:</p>
@@ -335,7 +341,7 @@ parallel to the plane.</p>
 
 <dl class="function">
 <dt id="geomtools.intersectionTimesSWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionTimesSWP" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionTimesSWP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionTimesSWP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection of line segments S with planes (p,n).</p>
 <p>This is like intersectionTimesLWP, but the lines are defined by two points
 instead of by a point and a vector.
@@ -356,7 +362,7 @@ such that the intersection points are given by
 
 <dl class="function">
 <dt id="geomtools.intersectionSWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>return_all=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionSWP" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>return_all=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionSWP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionSWP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection points of line segments S with planes (p,n).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -389,7 +395,7 @@ segments (n &lt;= nS*nP)</li>
 
 <dl class="function">
 <dt id="geomtools.intersectionPointsSWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>return_all=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionPointsSWP" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>return_all=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionPointsSWP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionPointsSWP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection points of line segments S with planes (p,n) within tolerance atol.</p>
 <p>This is like <a class="reference internal" href="#geomtools.intersectionSWP" title="geomtools.intersectionSWP"><code class="xref py py-func docutils literal notranslate"><span class="pre">intersectionSWP()</span></code></a> but does not return the parameter
 values. It is equivalent to:</p>
@@ -400,7 +406,7 @@ values. It is equivalent to:</p>
 
 <dl class="function">
 <dt id="geomtools.intersectionTimesLWT">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesLWT</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>F</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionTimesLWT" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesLWT</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>F</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionTimesLWT"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionTimesLWT" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection of lines (q,m) with triangles F.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -420,7 +426,7 @@ all triangles F or <cite>pair</cite> for pairwise intersections.</li>
 
 <dl class="function">
 <dt id="geomtools.intersectionPointsLWT">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsLWT</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>F</em>, <em>mode='all'</em>, <em>return_all=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionPointsLWT" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsLWT</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>F</em>, <em>mode='all'</em>, <em>return_all=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionPointsLWT"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionPointsLWT" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection points of lines (q,m) with triangles F.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -447,7 +453,7 @@ and line and plane indices with shape (n), where n &lt;= nq*nF.</td>
 
 <dl class="function">
 <dt id="geomtools.intersectionTimesSWT">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesSWT</code><span class="sig-paren">(</span><em>S</em>, <em>F</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionTimesSWT" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionTimesSWT</code><span class="sig-paren">(</span><em>S</em>, <em>F</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionTimesSWT"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionTimesSWT" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection of lines segments S with triangles F.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -465,7 +471,7 @@ such that the intersection points are given by
 
 <dl class="function">
 <dt id="geomtools.intersectionPointsSWT">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsSWT</code><span class="sig-paren">(</span><em>S</em>, <em>F</em>, <em>mode='all'</em>, <em>return_all=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionPointsSWT" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsSWT</code><span class="sig-paren">(</span><em>S</em>, <em>F</em>, <em>mode='all'</em>, <em>return_all=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionPointsSWT"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionPointsSWT" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection points of lines segments S with triangles F.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -493,7 +499,7 @@ and line and plane indices with shape (n), where n &lt;= nS*nF.</td>
 
 <dl class="function">
 <dt id="geomtools.intersectionPointsPWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsPWP</code><span class="sig-paren">(</span><em>p1</em>, <em>n1</em>, <em>p2</em>, <em>n2</em>, <em>p3</em>, <em>n3</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionPointsPWP" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionPointsPWP</code><span class="sig-paren">(</span><em>p1</em>, <em>n1</em>, <em>p2</em>, <em>n2</em>, <em>p3</em>, <em>n3</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionPointsPWP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionPointsPWP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection points of planes (p1,n1), (p2,n2) and (p3,n3).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -509,7 +515,7 @@ all planes (p2,n2) and (p3,n3) or <cite>pair</cite> for pairwise intersections.<
 
 <dl class="function">
 <dt id="geomtools.intersectionLinesPWP">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionLinesPWP</code><span class="sig-paren">(</span><em>p1</em>, <em>n1</em>, <em>p2</em>, <em>n2</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionLinesPWP" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionLinesPWP</code><span class="sig-paren">(</span><em>p1</em>, <em>n1</em>, <em>p2</em>, <em>n2</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionLinesPWP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionLinesPWP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection lines of planes (p1,n1) and (p2,n2).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -526,7 +532,7 @@ points q and vectors m, such that the intersection lines are given by
 
 <dl class="function">
 <dt id="geomtools.intersectionSphereSphere">
-<code class="descclassname">geomtools.</code><code class="descname">intersectionSphereSphere</code><span class="sig-paren">(</span><em>R</em>, <em>r</em>, <em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.intersectionSphereSphere" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">intersectionSphereSphere</code><span class="sig-paren">(</span><em>R</em>, <em>r</em>, <em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionSphereSphere"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionSphereSphere" title="Permalink to this definition">¶</a></dt>
 <dd><p>Intersection of two spheres (or two circles in the x,y plane).</p>
 <p>Computes the intersection of two spheres with radii R, resp. r, having
 their centres at distance d &lt;= R+r. The intersection is a circle with
@@ -537,7 +543,7 @@ tuple x,y.</p>
 
 <dl class="function">
 <dt id="geomtools.projectPointOnPlane">
-<code class="descclassname">geomtools.</code><code class="descname">projectPointOnPlane</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectPointOnPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectPointOnPlane</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectPointOnPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectPointOnPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of points X on planes (p,n).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -575,7 +581,7 @@ for mode ‘pair’.</p>
 
 <dl class="function">
 <dt id="geomtools.projectPointOnPlaneTimes">
-<code class="descclassname">geomtools.</code><code class="descname">projectPointOnPlaneTimes</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectPointOnPlaneTimes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectPointOnPlaneTimes</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectPointOnPlaneTimes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectPointOnPlaneTimes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of points X on planes (p,n).</p>
 <p>This is like <a class="reference internal" href="#geomtools.projectPointOnPlane" title="geomtools.projectPointOnPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projectPointOnPlane()</span></code></a> but instead of returning
 the projected points, returns the parametric values t along the
@@ -599,7 +605,7 @@ for mode ‘pair’.</p>
 
 <dl class="function">
 <dt id="geomtools.projectPointOnLine">
-<code class="descclassname">geomtools.</code><code class="descname">projectPointOnLine</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectPointOnLine" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectPointOnLine</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectPointOnLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectPointOnLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of points X on lines (p,n).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -637,7 +643,7 @@ for mode ‘pair’.</p>
 
 <dl class="function">
 <dt id="geomtools.projectPointOnLineTimes">
-<code class="descclassname">geomtools.</code><code class="descname">projectPointOnLineTimes</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectPointOnLineTimes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectPointOnLineTimes</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectPointOnLineTimes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectPointOnLineTimes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of points X on lines (p,n).</p>
 <p>This is like <a class="reference internal" href="#geomtools.projectPointOnLine" title="geomtools.projectPointOnLine"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projectPointOnLine()</span></code></a> but instead of returning
 the projected points, returns the parametric values t along the
@@ -661,7 +667,7 @@ for mode ‘pair’.</p>
 
 <dl class="function">
 <dt id="geomtools.distanceFromLine">
-<code class="descclassname">geomtools.</code><code class="descname">distanceFromLine</code><span class="sig-paren">(</span><em>X</em>, <em>lines</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.distanceFromLine" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">distanceFromLine</code><span class="sig-paren">(</span><em>X</em>, <em>lines</em>, <em>mode='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#distanceFromLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.distanceFromLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the distance of points X from lines (p,n).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -705,7 +711,7 @@ for mode ‘pair’.</p>
 
 <dl class="function">
 <dt id="geomtools.pointNearLine">
-<code class="descclassname">geomtools.</code><code class="descname">pointNearLine</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>atol</em>, <em>nproc=1</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.pointNearLine" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">pointNearLine</code><span class="sig-paren">(</span><em>X</em>, <em>p</em>, <em>n</em>, <em>atol</em>, <em>nproc=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#pointNearLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.pointNearLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the points from X that are near to lines (p,n).</p>
 <p>Finds the points from X that are closer than atol to any of the lines (p,n).</p>
 <p>Parameters:</p>
@@ -728,7 +734,7 @@ for mode ‘pair’.</p>
 
 <dl class="function">
 <dt id="geomtools.faceDistance">
-<code class="descclassname">geomtools.</code><code class="descname">faceDistance</code><span class="sig-paren">(</span><em>X</em>, <em>Fp</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.faceDistance" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">faceDistance</code><span class="sig-paren">(</span><em>X</em>, <em>Fp</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#faceDistance"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.faceDistance" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the closest perpendicular distance to a set of triangles.</p>
 <p>X is a (nX,3) shaped array of points.
 Fp is a (nF,3,3) shaped array of triangles.</p>
@@ -745,7 +751,7 @@ and is only returned if return_points = True.</li>
 
 <dl class="function">
 <dt id="geomtools.edgeDistance">
-<code class="descclassname">geomtools.</code><code class="descname">edgeDistance</code><span class="sig-paren">(</span><em>X</em>, <em>Ep</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.edgeDistance" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">edgeDistance</code><span class="sig-paren">(</span><em>X</em>, <em>Ep</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#edgeDistance"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.edgeDistance" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the closest perpendicular distance of points X to a set of edges.</p>
 <p>X is a (nX,3) shaped array of points.
 Ep is a (nE,2,3) shaped array of edge vertices.</p>
@@ -762,7 +768,7 @@ and is only returned if return_points = True.</li>
 
 <dl class="function">
 <dt id="geomtools.vertexDistance">
-<code class="descclassname">geomtools.</code><code class="descname">vertexDistance</code><span class="sig-paren">(</span><em>X</em>, <em>Vp</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.vertexDistance" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">vertexDistance</code><span class="sig-paren">(</span><em>X</em>, <em>Vp</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#vertexDistance"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.vertexDistance" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the closest distance of points X to a set of vertices.</p>
 <p>X is a (nX,3) shaped array of points.
 Vp is a (nV,3) shaped array of vertices.</p>
@@ -776,7 +782,7 @@ and is only returned if return_points = True.</li>
 
 <dl class="function">
 <dt id="geomtools.areaNormals">
-<code class="descclassname">geomtools.</code><code class="descname">areaNormals</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.areaNormals" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">areaNormals</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#areaNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.areaNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the area and normal vectors of a collection of triangles.</p>
 <p>x is an (ntri,3,3) array with the coordinates of the vertices of ntri
 triangles.</p>
@@ -786,7 +792,7 @@ triangles. The area is always positive. The normal vectors are normalized.</p>
 
 <dl class="function">
 <dt id="geomtools.degenerate">
-<code class="descclassname">geomtools.</code><code class="descname">degenerate</code><span class="sig-paren">(</span><em>area</em>, <em>normals</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.degenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">degenerate</code><span class="sig-paren">(</span><em>area</em>, <em>normals</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#degenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.degenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of the degenerate faces according to area and normals.</p>
 <p>area,normals are equal sized arrays with the areas and normals of a
 list of faces, such as the output of the <a class="reference internal" href="#geomtools.areaNormals" title="geomtools.areaNormals"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaNormals()</span></code></a> function.</p>
@@ -797,7 +803,7 @@ normal has a nan (not-a-number) value.</p>
 
 <dl class="function">
 <dt id="geomtools.hexVolume">
-<code class="descclassname">geomtools.</code><code class="descname">hexVolume</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.hexVolume" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">hexVolume</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#hexVolume"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.hexVolume" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the volume of hexahedrons.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -818,7 +824,7 @@ from <a class="reference external" href="http://www.osti.gov/scitech/servlets/pu
 
 <dl class="function">
 <dt id="geomtools.levelVolumes">
-<code class="descclassname">geomtools.</code><code class="descname">levelVolumes</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.levelVolumes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">levelVolumes</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#levelVolumes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.levelVolumes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the level volumes of a collection of elements.</p>
 <p>x is an (nelems,nplex,3) array with the coordinates of the nplex vertices
 of nelems elements, with nplex equal to 2, 3 or 4.</p>
@@ -834,7 +840,7 @@ If succesful, returns an (nelems,) shaped float array.</p>
 
 <dl class="function">
 <dt id="geomtools.inertialDirections">
-<code class="descclassname">geomtools.</code><code class="descname">inertialDirections</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.inertialDirections" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">inertialDirections</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#inertialDirections"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.inertialDirections" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the directions and dimension of a Coords based of inertia.</p>
 <ul class="simple">
 <li><cite>x</cite>: a Coords-like array</li>
@@ -845,7 +851,7 @@ these directions, ordered from the smallest to the largest direction.</p>
 
 <dl class="function">
 <dt id="geomtools.smallestDirection">
-<code class="descclassname">geomtools.</code><code class="descname">smallestDirection</code><span class="sig-paren">(</span><em>x</em>, <em>method='inertia'</em>, <em>return_size=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.smallestDirection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">smallestDirection</code><span class="sig-paren">(</span><em>x</em>, <em>method='inertia'</em>, <em>return_size=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#smallestDirection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.smallestDirection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the direction of the smallest dimension of a Coords</p>
 <ul class="simple">
 <li><cite>x</cite>: a Coords-like array</li>
@@ -858,7 +864,7 @@ else, only return the direction vector.</li>
 
 <dl class="function">
 <dt id="geomtools.largestDirection">
-<code class="descclassname">geomtools.</code><code class="descname">largestDirection</code><span class="sig-paren">(</span><em>x</em>, <em>return_size=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.largestDirection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">largestDirection</code><span class="sig-paren">(</span><em>x</em>, <em>return_size=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#largestDirection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.largestDirection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the direction of the largest dimension of a Coords.</p>
 <ul class="simple">
 <li><cite>x</cite>: a Coords-like array</li>
@@ -870,7 +876,7 @@ else, only return the direction vector.</li>
 
 <dl class="function">
 <dt id="geomtools.distance">
-<code class="descclassname">geomtools.</code><code class="descname">distance</code><span class="sig-paren">(</span><em>X</em>, <em>Y</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.distance" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">distance</code><span class="sig-paren">(</span><em>X</em>, <em>Y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#distance"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.distance" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the distance of all points of X to those of Y.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -883,7 +889,7 @@ X and Y.</p>
 
 <dl class="function">
 <dt id="geomtools.closest">
-<code class="descclassname">geomtools.</code><code class="descname">closest</code><span class="sig-paren">(</span><em>X</em>, <em>Y=None</em>, <em>return_dist=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.closest" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">closest</code><span class="sig-paren">(</span><em>X</em>, <em>Y=None</em>, <em>return_dist=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#closest"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.closest" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the point of Y closest to each of the points of X.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -906,7 +912,7 @@ is equal to length(X-Y[ind]). It is only returned if return_dist is True.</li>
 
 <dl class="function">
 <dt id="geomtools.closestPair">
-<code class="descclassname">geomtools.</code><code class="descname">closestPair</code><span class="sig-paren">(</span><em>X</em>, <em>Y</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.closestPair" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">closestPair</code><span class="sig-paren">(</span><em>X</em>, <em>Y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#closestPair"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.closestPair" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the closest pair of points from X and Y.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -919,7 +925,7 @@ the closest points, and d is the distance between them.</p>
 
 <dl class="function">
 <dt id="geomtools.projectedArea">
-<code class="descclassname">geomtools.</code><code class="descname">projectedArea</code><span class="sig-paren">(</span><em>x</em>, <em>dir</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectedArea" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectedArea</code><span class="sig-paren">(</span><em>x</em>, <em>dir</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectedArea"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectedArea" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute projected area inside a polygon.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -939,7 +945,7 @@ direction is, since the projected polygon is a planar one.</p>
 
 <dl class="function">
 <dt id="geomtools.polygonNormals">
-<code class="descclassname">geomtools.</code><code class="descname">polygonNormals</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.polygonNormals" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">polygonNormals</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#polygonNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.polygonNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute normals in all points of polygons in x.</p>
 <p>x is an (nel,nplex,3) coordinate array representing nel (possibly nonplanar)
 polygons.</p>
@@ -949,7 +955,7 @@ two edges ending in each point.</p>
 
 <dl class="function">
 <dt id="geomtools.averageNormals">
-<code class="descclassname">geomtools.</code><code class="descname">averageNormals</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>atNodes=False</em>, <em>treshold=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.averageNormals" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">averageNormals</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>atNodes=False</em>, <em>treshold=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#averageNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.averageNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute average normals at all points of elems.</p>
 <p>coords is a (ncoords,3) array of nodal coordinates.
 elems is an (nel,nplex) array of element connectivity.</p>
@@ -961,7 +967,7 @@ at the nodes is returned.</p>
 
 <dl class="function">
 <dt id="geomtools.triangleInCircle">
-<code class="descclassname">geomtools.</code><code class="descname">triangleInCircle</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.triangleInCircle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">triangleInCircle</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#triangleInCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.triangleInCircle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the incircles of the triangles x</p>
 <p>The incircle of a triangle is the largest circle that can be inscribed
 in the triangle.</p>
@@ -983,7 +989,7 @@ incircles.</p>
 
 <dl class="function">
 <dt id="geomtools.triangleCircumCircle">
-<code class="descclassname">geomtools.</code><code class="descname">triangleCircumCircle</code><span class="sig-paren">(</span><em>x</em>, <em>bounding=False</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.triangleCircumCircle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">triangleCircumCircle</code><span class="sig-paren">(</span><em>x</em>, <em>bounding=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#triangleCircumCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.triangleCircumCircle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the circumcircles of the triangles x</p>
 <p>x is a Coords array with shape (ntri,3,3) representing ntri triangles.</p>
 <p>Returns a tuple r,C,n with the radii, Center and unit normals of the
@@ -993,7 +999,7 @@ circles going through the vertices of each triangle.</p>
 
 <dl class="function">
 <dt id="geomtools.triangleBoundingCircle">
-<code class="descclassname">geomtools.</code><code class="descname">triangleBoundingCircle</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.triangleBoundingCircle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">triangleBoundingCircle</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#triangleBoundingCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.triangleBoundingCircle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the bounding circles of the triangles x</p>
 <p>The bounding circle is the smallest circle in the plane of the triangle
 such that all vertices of the triangle are on or inside the circle.
@@ -1007,7 +1013,7 @@ bounding circles.</p>
 
 <dl class="function">
 <dt id="geomtools.triangleObtuse">
-<code class="descclassname">geomtools.</code><code class="descname">triangleObtuse</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.triangleObtuse" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">triangleObtuse</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#triangleObtuse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.triangleObtuse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks for obtuse triangles</p>
 <p>x is a Coords array with shape (ntri,3,3) representing ntri triangles.</p>
 <p>Returns an (ntri) array of True/False values indicating whether the
@@ -1016,7 +1022,7 @@ triangles are obtuse.</p>
 
 <dl class="function">
 <dt id="geomtools.displaceLines">
-<code class="descclassname">geomtools.</code><code class="descname">displaceLines</code><span class="sig-paren">(</span><em>A</em>, <em>N</em>, <em>C</em>, <em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.displaceLines" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">displaceLines</code><span class="sig-paren">(</span><em>A</em>, <em>N</em>, <em>C</em>, <em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#displaceLines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.displaceLines" title="Permalink to this definition">¶</a></dt>
 <dd><p>Move all lines (A,N) over a distance a in the direction of point C.</p>
 <p>A,N are arrays with points and directions defining the lines.
 C is a point.
@@ -1028,7 +1034,7 @@ Returns a new set of lines (A,N).</p>
 
 <dl class="function">
 <dt id="geomtools.segmentOrientation">
-<code class="descclassname">geomtools.</code><code class="descname">segmentOrientation</code><span class="sig-paren">(</span><em>vertices</em>, <em>vertices2=None</em>, <em>point=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.segmentOrientation" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">segmentOrientation</code><span class="sig-paren">(</span><em>vertices</em>, <em>vertices2=None</em>, <em>point=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#segmentOrientation"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.segmentOrientation" title="Permalink to this definition">¶</a></dt>
 <dd><p>Determine the orientation of a set of line segments.</p>
 <p>vertices and vertices2 are matching sets of points.
 point is a single point.
@@ -1044,7 +1050,7 @@ positively around the point.</p>
 
 <dl class="function">
 <dt id="geomtools.rotationAngle">
-<code class="descclassname">geomtools.</code><code class="descname">rotationAngle</code><span class="sig-paren">(</span><em>A</em>, <em>B</em>, <em>m=None</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.rotationAngle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">rotationAngle</code><span class="sig-paren">(</span><em>A</em>, <em>B</em>, <em>m=None</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#rotationAngle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.rotationAngle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return rotation angles and vectors for rotations of A to B.</p>
 <p>A and B are (n,3) shaped arrays where each line represents a vector.
 This function computes the rotation from each vector of A to the
@@ -1061,7 +1067,7 @@ Specify angle_spec=RAD to get the angles in radians.</p>
 
 <dl class="function">
 <dt id="geomtools.anyPerpendicularVector">
-<code class="descclassname">geomtools.</code><code class="descname">anyPerpendicularVector</code><span class="sig-paren">(</span><em>A</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.anyPerpendicularVector" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">anyPerpendicularVector</code><span class="sig-paren">(</span><em>A</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#anyPerpendicularVector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.anyPerpendicularVector" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return arbitrary vectors perpendicular to vectors of A.</p>
 <p>A is a (n,3) shaped array of vectors.
 The return value is a (n,3) shaped array of perpendicular vectors.</p>
@@ -1071,25 +1077,25 @@ is the z-axis, the result is the x-axis.</p>
 
 <dl class="function">
 <dt id="geomtools.perpendicularVector">
-<code class="descclassname">geomtools.</code><code class="descname">perpendicularVector</code><span class="sig-paren">(</span><em>A</em>, <em>B</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.perpendicularVector" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">perpendicularVector</code><span class="sig-paren">(</span><em>A</em>, <em>B</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#perpendicularVector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.perpendicularVector" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return vectors perpendicular on both A and B.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="geomtools.projectionVOV">
-<code class="descclassname">geomtools.</code><code class="descname">projectionVOV</code><span class="sig-paren">(</span><em>A</em>, <em>B</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectionVOV" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectionVOV</code><span class="sig-paren">(</span><em>A</em>, <em>B</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectionVOV"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectionVOV" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of vector of A on vector of B.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="geomtools.projectionVOP">
-<code class="descclassname">geomtools.</code><code class="descname">projectionVOP</code><span class="sig-paren">(</span><em>A</em>, <em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.projectionVOP" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">projectionVOP</code><span class="sig-paren">(</span><em>A</em>, <em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#projectionVOP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.projectionVOP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the projection of vector of A on plane of B.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="geomtools.baryCoords">
-<code class="descclassname">geomtools.</code><code class="descname">baryCoords</code><span class="sig-paren">(</span><em>S</em>, <em>P</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.baryCoords" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">baryCoords</code><span class="sig-paren">(</span><em>S</em>, <em>P</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#baryCoords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.baryCoords" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the barycentric coordinates of points  P wrt. simplexes S.</p>
 <p>S is a (nel,nplex,3) shaped array of n-simplexes (n=nplex-1):
 - 1-simplex: line segment
@@ -1101,7 +1107,7 @@ P is a (npts,3), (npts,nel,3) or (npts,1,3) shaped array of points.</p>
 
 <dl class="function">
 <dt id="geomtools.insideSimplex">
-<code class="descclassname">geomtools.</code><code class="descname">insideSimplex</code><span class="sig-paren">(</span><em>BC</em>, <em>bound=True</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.insideSimplex" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">insideSimplex</code><span class="sig-paren">(</span><em>BC</em>, <em>bound=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#insideSimplex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.insideSimplex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check if points are in simplexes.</p>
 <p>BC is an array of barycentric coordinates (along the first axis),
 which sum up to one.
@@ -1111,7 +1117,7 @@ be inside the simplex.</p>
 
 <dl class="function">
 <dt id="geomtools.insideTriangle">
-<code class="descclassname">geomtools.</code><code class="descname">insideTriangle</code><span class="sig-paren">(</span><em>x</em>, <em>P</em>, <em>method='bary'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomtools.insideTriangle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">geomtools.</code><code class="descname">insideTriangle</code><span class="sig-paren">(</span><em>x</em>, <em>P</em>, <em>method='bary'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#insideTriangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.insideTriangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether the points P are inside triangles x.</p>
 <p>x is a Coords array with shape (ntri,3,3) representing ntri triangles.
 P is a Coords array with shape (npts,ntri,3) representing npts points
@@ -1128,6 +1134,7 @@ triangles.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1145,7 +1152,7 @@ triangles.</p>
         <li class="right" >
           <a href="geomfile.html" title="17. geomfile — Handling pyFormex Geometry Files"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1153,7 +1160,7 @@ triangles.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

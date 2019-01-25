@@ -1,0 +1,441 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+##
+##  This file is part of the pyFormex project.
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: http://pyformex.org
+##  Project page:  http://savannah.nongnu.org/projects/pyformex/
+##  Copyright (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+-->
+    <title>filewrite &#8212; pyFormex 1.0.5-a3 documentation</title>
+
+    <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script type="text/javascript" src="../_static/jquery.js"></script>
+    <script type="text/javascript" src="../_static/underscore.js"></script>
+    <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
+
+  </head><body>
+
+<div class="header">
+  <a href="http://pyformex.org">
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  </a>
+</div>
+
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
+      </ul>
+    </div>
+
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for filewrite</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1">##</span>
+<span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
+<span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
+<span class="c1">##  geometrical models by sequences of mathematical operations.</span>
+<span class="c1">##  Home page: http://pyformex.org</span>
+<span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
+<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
+<span class="c1">##</span>
+<span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
+<span class="c1">##  it under the terms of the GNU General Public License as published by</span>
+<span class="c1">##  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="c1">##  (at your option) any later version.</span>
+<span class="c1">##</span>
+<span class="c1">##  This program is distributed in the hope that it will be useful,</span>
+<span class="c1">##  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="c1">##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="c1">##  GNU General Public License for more details.</span>
+<span class="c1">##</span>
+<span class="c1">##  You should have received a copy of the GNU General Public License</span>
+<span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
+<span class="c1">##</span>
+
+<span class="sd">&quot;&quot;&quot;Write geometry to file in a whole number of formats.</span>
+
+<span class="sd">This module defines bothe the basic routines to write geometrical data</span>
+<span class="sd">to a file and the specialized exporters to write files in a number of</span>
+<span class="sd">well known standardized formats.</span>
+
+<span class="sd">The basic routines are very versatile as well as optimized (using the version</span>
+<span class="sd">in the pyFormex C-library) and allow to easily create new exporters for</span>
+<span class="sd">other formats.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
+
+
+<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">checkArray</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+
+
+<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
+    <span class="c1"># We can not use the accelerated functions yet</span>
+    <span class="kn">from</span> <span class="nn">pyformex.lib.misc_e</span> <span class="k">import</span> <span class="n">tofile_int32</span><span class="p">,</span> <span class="n">tofile_float32</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">pyformex.lib</span> <span class="k">import</span> <span class="n">misc</span>
+    <span class="n">tofile_int32</span> <span class="o">=</span> <span class="n">misc</span><span class="o">.</span><span class="n">tofile_int32</span>
+    <span class="n">tofile_float32</span> <span class="o">=</span> <span class="n">misc</span><span class="o">.</span><span class="n">tofile_float32</span>
+
+<span class="c1">#</span>
+<span class="c1"># DEVS: Do not use Int and Float here, but np.int32 and np.float32</span>
+<span class="c1">#</span>
+
+
+<div class="viewcode-block" id="writeData"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeData">[docs]</a><span class="k">def</span> <span class="nf">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write an array of numerical data to an open file.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fil`: an open file object</span>
+<span class="sd">    - `data`: a numerical array of int or float type</span>
+<span class="sd">    - `sep`: a string to be used as separator in case no `fmt` is specified.</span>
+<span class="sd">      If an empty string, the data are written in binary mode. This is the</span>
+<span class="sd">      default. For any other string, the data are written in ascii mode with</span>
+<span class="sd">      the specified string inserted as separator between any two items, and a</span>
+<span class="sd">      newline appended at the end.</span>
+<span class="sd">      In both cases, the data are written using the `numpy.tofile`</span>
+<span class="sd">      function.</span>
+<span class="sd">    - `fmt`: a format string compatible with the array data type.</span>
+<span class="sd">      If specified, the `sep` argument is ignored and the data are written</span>
+<span class="sd">      according to the specified format. This uses the pyFormex functions</span>
+<span class="sd">      `misc.tofile_int32` or `misc.tofile_float32`, which have accelerated</span>
+<span class="sd">      versions in the pyFormex C library. This also means that the data arrays</span>
+<span class="sd">      will be forced to type `float32` or `int32` before writing.</span>
+
+<span class="sd">      The format string should contain a valid format converter for a</span>
+<span class="sd">      a single data item in both Python and C. They should also contain</span>
+<span class="sd">      the necessary spacing or separator. Examples are &#39;%5i &#39; for int data</span>
+<span class="sd">      and &#39;%f,&#39; or &#39;%10.3e&#39; for float data. The array will be converted</span>
+<span class="sd">      to a 2D array, keeping the length of the last axis. Then all elements</span>
+<span class="sd">      will be written row by row using the specified format string, and the</span>
+<span class="sd">      `end` string will be added after each row.</span>
+<span class="sd">    - `end`: a string to be written at the end of the data block (if no `fmt`)</span>
+<span class="sd">      or at the end of each row (with `fmt`). The default</span>
+<span class="sd">      value is a newline character.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
+            <span class="n">tofile_int32</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">fil</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+            <span class="n">tofile_float32</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">fil</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not write data fo type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">end</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">end</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="writeIData"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeIData">[docs]</a><span class="k">def</span> <span class="nf">writeIData</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">fil</span><span class="p">,</span><span class="n">fmt</span><span class="p">,</span><span class="n">ind</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write an indexed array of numerical data to an open file.</span>
+
+<span class="sd">    ind = i: autoindex from i</span>
+<span class="sd">          array: use these indices</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">nrows</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ind</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="n">ind</span> <span class="o">=</span> <span class="n">ind</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nrows</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ind</span> <span class="o">=</span> <span class="n">ind</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ind</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nrows</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Index should have same length as data&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;This is not implemented yet&quot;</span><span class="p">)</span>
+        <span class="n">misc</span><span class="o">.</span><span class="n">tofile_iint32</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">fil</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+        <span class="n">misc</span><span class="o">.</span><span class="n">tofile_ifloat32</span><span class="p">(</span><span class="n">ind</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">val</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">fil</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not write data fo type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+<span class="c1"># Output of mesh file formats</span>
+
+<div class="viewcode-block" id="writeOFF"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeOFF">[docs]</a><span class="k">def</span> <span class="nf">writeOFF</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">mesh</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a mesh of polygons to a file in OFF format.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fn`: file name, by preference ending on &#39;.off&#39;</span>
+<span class="sd">    - `mesh`: a Mesh</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">coords</span>
+    <span class="n">elems</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span>
+    <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;OFF</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%d</span><span class="s2"> </span><span class="si">%d</span><span class="s2"> 0</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%f</span><span class="s1"> &#39;</span><span class="p">)</span>
+    <span class="n">nelems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">elems</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">nelems</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">elemdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">nelems</span><span class="p">,</span> <span class="n">elems</span><span class="p">])</span>
+    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">elemdata</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1"> &#39;</span><span class="p">)</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="writeOBJ"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeOBJ">[docs]</a><span class="k">def</span> <span class="nf">writeOBJ</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a mesh of polygons to a file in OBJ format.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fn`: file name, by preference ending on &#39;.obj&#39;</span>
+<span class="sd">    - `mesh`: a Mesh</span>
+<span class="sd">    - `name`: name of the Mesh to be written into the file. If None, and the</span>
+<span class="sd">      Mesh has an .attrib.name, that name will be used.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">pyformex.plugins.export</span> <span class="k">import</span> <span class="n">ObjFile</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span><span class="s1">&#39;attrib&#39;</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">name</span>
+    <span class="k">with</span> <span class="n">ObjFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="writePLY"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writePLY">[docs]</a><span class="k">def</span> <span class="nf">writePLY</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a mesh to a file in PLY format.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fn`: file name, by preference ending on &#39;.ply&#39;</span>
+<span class="sd">    - `mesh`: a Mesh</span>
+<span class="sd">    - `comment`: an extra comment to add in the file header.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">pyformex.plugins.export</span> <span class="k">import</span> <span class="n">PlyFile</span>
+    <span class="k">with</span> <span class="n">PlyFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span><span class="n">comment</span><span class="p">)</span></div>
+
+
+<span class="c1"># Output of surface file formats</span>
+
+<div class="viewcode-block" id="writeGTS"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeGTS">[docs]</a><span class="k">def</span> <span class="nf">writeGTS</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">faces</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a mesh of triangles to a file in GTS format.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fn`: file name, by preference ending on &#39;.gts&#39;</span>
+<span class="sd">    - `coords`: float array with shape (ncoords,3), with the coordinates of</span>
+<span class="sd">      `ncoords` vertices</span>
+<span class="sd">    - `edges`: int array with shape (nedges,2), with the definition of</span>
+<span class="sd">      `nedges` edges in function of the vertex indices</span>
+<span class="sd">    - `faces`: int array with shape (nfaces,3), with the definition of</span>
+<span class="sd">      `nfaces` triangles in function of the edge indices</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">coords</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">&#39;f&#39;</span> <span class="ow">or</span> <span class="n">coords</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">edges</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">&#39;i&#39;</span> <span class="ow">or</span> <span class="n">edges</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">edges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">faces</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">&#39;i&#39;</span> <span class="ow">or</span> <span class="n">faces</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Invalid type or shape of argument(s)&quot;</span><span class="p">)</span>
+
+    <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%d</span><span class="s2"> </span><span class="si">%d</span><span class="s2"> </span><span class="si">%d</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">edges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%f</span><span class="s1"> &#39;</span><span class="p">)</span>
+    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">edges</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1"> &#39;</span><span class="p">)</span>
+    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">faces</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1"> &#39;</span><span class="p">)</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;#GTS file written by </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">Version</span><span class="p">())</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+<span class="c1"># Output of surface file formats</span>
+
+<div class="viewcode-block" id="writeSTL"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeSTL">[docs]</a><span class="k">def</span> <span class="nf">writeSTL</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a collection of triangles to an STL file.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fn`: file name, by preference ending with &#39;.stl&#39; or &#39;.stla&#39;</span>
+<span class="sd">    - `x`: (ntriangles,3,3) shaped array with the vertices of the</span>
+<span class="sd">      triangles</span>
+<span class="sd">    - `n`: (ntriangles,3) shaped array with the normals of the</span>
+<span class="sd">      triangles. If not specified, they will be calculated.</span>
+<span class="sd">    - `binary`: if True, the output file format  will be a binary STL.</span>
+<span class="sd">      The default is an ascii STL. Note that creation of a binary STL</span>
+<span class="sd">      requires the extermal program &#39;admesh&#39;.</span>
+<span class="sd">    - `color`: a single color can be passed to a binary STL and will be</span>
+<span class="sd">      stpored in the header.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an (ntri,3,3) array, got </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomtools</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">areaNormals</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">degen</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">degenerate</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The model contains </span><span class="si">%d</span><span class="s2"> degenerate triangles&quot;</span> <span class="o">%</span> <span class="n">degen</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">n</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">x</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">binary</span><span class="p">:</span>
+        <span class="n">write_stl_bin</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">write_stl_asc</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="write_stl_bin"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.write_stl_bin">[docs]</a><span class="k">def</span> <span class="nf">write_stl_bin</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a binary stl.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `x`: (ntri,4,3) float array describin ntri triangles.</span>
+<span class="sd">      The first item of each triangle is the normal, the other</span>
+<span class="sd">      three are the vertices.</span>
+<span class="sd">    - `color`: (4,) int array with values in the range 0..255. These are</span>
+<span class="sd">      the red, green, blue and alpha components of the color. This is a</span>
+<span class="sd">      single color for all the triangles, and will be stored in the header</span>
+<span class="sd">      of the STL file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1">#color = checkArray(color, shape=(4,), kind=&#39;i&#39;).astype(np.uint8)</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;u&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">addTriangle</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+        <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">fil</span><span class="p">)</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\x00\x00</span><span class="s1">&#39;</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing binary STL </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
+    <span class="n">ver</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ver</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">:</span>
+        <span class="n">ver</span> <span class="o">=</span> <span class="n">ver</span><span class="p">[:</span><span class="mi">50</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="s2">&quot;COLOR=</span><span class="si">%4s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">color</span><span class="o">.</span><span class="n">tostring</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Adding </span><span class="si">%s</span><span class="s2"> to the header&quot;</span> <span class="o">%</span> <span class="n">color</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">head</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%-50s%-30s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ver</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
+        <span class="n">ntri</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of triangles: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">ntri</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ntri</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">fil</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="p">[</span> <span class="n">addTriangle</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ntri</span><span class="p">)</span> <span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finished writing binary STL, </span><span class="si">%s</span><span class="s2"> bytes&quot;</span> <span class="o">%</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileSize</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="write_stl_asc"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.write_stl_asc">[docs]</a><span class="k">def</span> <span class="nf">write_stl_asc</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write a collection of triangles to an ascii .stl file.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `fn`: file name, by preference ending with &#39;.stl&#39; or &#39;.stla&#39;</span>
+<span class="sd">    - `x`: (ntriangles,3,3) shaped array with the vertices of the</span>
+<span class="sd">      triangles</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an (ntri,4,3) array, got </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing ascii STL </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;solid  Created by </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;  facet normal </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;    outer loop</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;      vertex </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;    endloop</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;  endfacet</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;endsolid</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finished writing ascii STL, </span><span class="si">%s</span><span class="s2"> bytes&quot;</span> <span class="o">%</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileSize</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span></div>
+
+
+<span class="c1"># End</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+    <span class="left">
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
+    </span>
+      Last updated on Jan 25, 2019.
+    <span class="right">
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+    </span>
+    </div>
+  </body>
+</html>

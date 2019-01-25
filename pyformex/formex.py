@@ -29,11 +29,11 @@ functionality of Formex algebra in a consistent and easy to understand
 syntax.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
+
+import re
 
 from pyformex.coords import *
 from pyformex.geometry import Geometry
-import re
 
 
 ###########################################################################
@@ -50,23 +50,23 @@ class Formex(Geometry):
     into a set of elements all having the same number of points (e.g. a
     collection of line segments or a collection of triangles.)
 
-    The Formex basically contains (in its `coords` attribute) a :class:`Coords`
-    object, which is a Float type array with 3 axes (numbered 0,1,2).
-    A scalar element of this array represents a coordinate.
+    A Formex object has a `coords` attribute which is a :class:`~coords.Coords`
+    object (which is basically an array) with 3 axes (numbered 0,1,2).
+    Each scalar element of this array represents a coordinate.
 
-    A row along the last axis (2) is a set of coordinates and represents
+    A row along the last axis (2) is a set of 3 coordinates and represents
     a point (aka. node, vertex).
     For simplicity's sake, the current implementation only deals with points
     in a 3-dimensional space. This means that the length of axis 2 is always 3.
     The user can create Formices (plural of Formex) in a 2-D space, but
     internally these will be stored with 3 coordinates, by adding a third
-    value 0. All operations work with 3-D coordinate sets. However, a method
-    exists to extract only a limited set of coordinates from the results,
+    value 0. All operations work with 3-D coordinate sets. However, it is
+    easy to extract only a limited set of coordinates from the results,
     permitting to return to a 2-D environment
 
-    A plane along the axes 2 and 1 is a set of points or element. This can be
-    thought of as a geometrical shape (2 points form a line segment, 3 points
-    make a triangle, ...) or as an element in Finite Element terms.
+    A plane of the array along the axes 2 and 1 is a set of points or element.
+    This can be thought of as a geometrical shape (2 points form a line segment,
+    3 points make a triangle, ...) or as an element in Finite Element terms.
     But it really is up to the user as to how this set of points is to be
     interpreted.
 
@@ -129,7 +129,8 @@ class Formex(Geometry):
     3 = triangle, 4 or more is a polygon. Specifying ``eltype = 'tet4'``
     will e.g. interprete 4 point elements as a tetraeder.
 
-    Because the :class:`Formex` class is derived from :class:`Geometry`,
+    Because the :class:`Formex` class is derived from
+    :class:`~geometry.Geometry`,
     the following :class:`Formex` methods exist and return the value of the
     same method applied on the :attr:`coords` attribute:
     `x`,
@@ -148,15 +149,15 @@ class Formex(Geometry):
     `directionalWidth`,
     `directionalExtremes`,
     `__str__`.
-    Refer to the correponding :class:`Coords` method for their usage.
+    Refer to the corresponding :class:`~coords.Coords` method for their usage.
 
-    Also, the following :class:`Coords` transformation methods can be
+    Also, the following Coords transformation methods can be
     directly applied to a :class:`Formex` object or a derived class object.
     The return value is a new object identical to the original,
     except for the coordinates,
     which will have been transformed by the specified method.
-    Refer to the correponding :class:`Coords` method for the usage of these
-    methods:
+    Refer to the corresponding :class:`~coords.Coords` method
+    for the usage of these methods:
     `scale`,
     `translate`,
     `rotate`,
@@ -182,8 +183,8 @@ class Formex(Geometry):
     `rot`,
     `trl`.
 
-    Example:
-
+    Examples
+    --------
     >>> print(Formex([[0,1],[2,3]]))
     {[0.0,1.0,0.0], [2.0,3.0,0.0]}
     >>> print(Formex('1:0123'))
@@ -309,6 +310,7 @@ class Formex(Geometry):
             del state['f']
         self.__dict__.update(state)
 
+
     def element(self, i):
         """Return element i of the Formex"""
         return self.coords[i]
@@ -326,7 +328,16 @@ class Formex(Geometry):
 #   Return information about a Formex
 #
     def nelems(self):
-        """Return the number of elements in the formex."""
+        """Return the number of elements of the :class:`Formex`.
+
+        The number of elements is the length of the first axis of the
+        coords array.
+
+        Returns
+        -------
+        int
+            The number of elements in the Formex
+        """
         return self.coords.shape[0]
 
 
@@ -334,7 +345,10 @@ class Formex(Geometry):
 
 
     def nplex(self):
-        """Return the number of points per element.
+        """Return the plexitude of the :class:`Formex`.
+
+        The plexitude is the number of points per element. This is
+        the length of the second axis of the coords array.
 
         Examples:
 
@@ -344,6 +358,7 @@ class Formex(Geometry):
         4. tetraeders or quadrilaterals or cubic line elements.
         """
         return self.coords.shape[1]
+
 
     def ndim(self):
         """Return the number of dimensions.
@@ -1111,7 +1126,7 @@ maxprop  = %s
         to the seeds specified by `dir`. The plexitude of the result will be
         double that of the input.
 
-        This method works by converting the Formex to a :class:`Mesh`,
+        This method works by converting the Formex to a :class:`~mesh.Mesh`,
         using the :func:`Mesh.extrude` and then converting the result
         back to a Formex.
 
@@ -1297,7 +1312,7 @@ maxprop  = %s
           ``count`` can be used to force an error condition if the string
           does not contain the expected number of values.
 
-        The return value is a :class:`Coords` object.
+        The return value is a :class:`~coords.Coords` object.
         """
         x = Coords.fromstring(fil, sep=sep, ndim=ndim, count=count)
         if x.shape[0] % nplex != 0:
@@ -1419,7 +1434,7 @@ def pointsAt(F, t):
     F is a plex 2 Formex and t is an array with F.nelems() float values which
     are interpreted as local parameters along the edges of the Formex, such
     that the first node has value 0.0 and the last has value 1.0.
-    The return value is a :class:`coords.Coords` array with the points at values t.
+    The return value is a :class:`~coords.Coords` array with the points at values t.
     """
     f = F.coords
     t = t[:, newaxis]

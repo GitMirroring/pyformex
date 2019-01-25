@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="72. opengl.matrix — opengl/matrix.py" href="opengl.matrix.html" />
     <link rel="prev" title="70. opengl.decors — Decorations for the OpenGL canvas." href="opengl.decors.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="opengl.decors.html" title="70. opengl.decors — Decorations for the OpenGL canvas."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">71. <code class="docutils literal notranslate"><span class="pre">opengl.drawable</span></code> — OpenGL rendering objects for the new OpenGL2 engine.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-opengl-drawable">71.1. Classes defined in module opengl.drawable</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-opengl-drawable">71.2. Functions defined in module opengl.drawable</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +121,7 @@
 <h2>71.1. Classes defined in module opengl.drawable<a class="headerlink" href="#classes-defined-in-module-opengl-drawable" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.drawable.Drawable">
-<em class="property">class </em><code class="descclassname">opengl.drawable.</code><code class="descname">Drawable</code><span class="sig-paren">(</span><em>parent</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.drawable.</code><code class="descname">Drawable</code><span class="sig-paren">(</span><em>parent</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable" title="Permalink to this definition">¶</a></dt>
 <dd><p>Base class for objects that can be rendered by the OpenGL engine.</p>
 <p>This is the basic drawable object in the pyFormex OpenGL rendering
 engine. It collects all the data that are needed to properly described
@@ -195,13 +200,13 @@ depends on canvas and renderer.</li>
 </ul>
 <dl class="method">
 <dt id="opengl.drawable.Drawable.prepareColor">
-<code class="descname">prepareColor</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.prepareColor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">prepareColor</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable.prepareColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable.prepareColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prepare the colors for the shader.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Drawable.changeVertexColor">
-<code class="descname">changeVertexColor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.changeVertexColor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">changeVertexColor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable.changeVertexColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable.changeVertexColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the vertex color buffer of the object.</p>
 <p>This is experimental!!!
 Just make sure that the passed data have the correct shape!</p>
@@ -209,13 +214,13 @@ Just make sure that the passed data have the correct shape!</p>
 
 <dl class="method">
 <dt id="opengl.drawable.Drawable.prepareTexture">
-<code class="descname">prepareTexture</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.prepareTexture" title="Permalink to this definition">¶</a></dt>
+<code class="descname">prepareTexture</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable.prepareTexture"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable.prepareTexture" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prepare texture and texture coords</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Drawable.prepareSubelems">
-<code class="descname">prepareSubelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.prepareSubelems" title="Permalink to this definition">¶</a></dt>
+<code class="descname">prepareSubelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable.prepareSubelems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable.prepareSubelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an index buffer to draw subelements</p>
 <p>This is always used for nplex &gt; 3, but also to draw the edges
 for nplex=3.</p>
@@ -223,13 +228,13 @@ for nplex=3.</p>
 
 <dl class="method">
 <dt id="opengl.drawable.Drawable.render">
-<code class="descname">render</code><span class="sig-paren">(</span><em>renderer</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.render" title="Permalink to this definition">¶</a></dt>
+<code class="descname">render</code><span class="sig-paren">(</span><em>renderer</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable.render"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable.render" title="Permalink to this definition">¶</a></dt>
 <dd><p>Render the geometry of this object</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Drawable.pick">
-<code class="descname">pick</code><span class="sig-paren">(</span><em>renderer</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.pick" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pick</code><span class="sig-paren">(</span><em>renderer</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Drawable.pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Drawable.pick" title="Permalink to this definition">¶</a></dt>
 <dd><p>Pick the geometry of this object</p>
 </dd></dl>
 
@@ -261,7 +266,7 @@ default value if get found a KeyError.</p>
 
 <dl class="class">
 <dt id="opengl.drawable.BaseActor">
-<em class="property">class </em><code class="descclassname">opengl.drawable.</code><code class="descname">BaseActor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.drawable.</code><code class="descname">BaseActor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#BaseActor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.BaseActor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Base class for all drawn objects (Actors) in pyFormex.</p>
 <p>This defines the interface for all drawn objects, but does not
 implement any drawn objects.
@@ -289,25 +294,25 @@ stored.</p>
 </ul>
 <dl class="method">
 <dt id="opengl.drawable.BaseActor.setLineWidth">
-<code class="descname">setLineWidth</code><span class="sig-paren">(</span><em>linewidth</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.setLineWidth" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setLineWidth</code><span class="sig-paren">(</span><em>linewidth</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#BaseActor.setLineWidth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.BaseActor.setLineWidth" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.BaseActor.setLineStipple">
-<code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.setLineStipple" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#BaseActor.setLineStipple"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.BaseActor.setLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth of the Drawable.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.BaseActor.setColor">
-<code class="descname">setColor</code><span class="sig-paren">(</span><em>color=None</em>, <em>colormap=None</em>, <em>ncolors=1</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.setColor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setColor</code><span class="sig-paren">(</span><em>color=None</em>, <em>colormap=None</em>, <em>ncolors=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#BaseActor.setColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.BaseActor.setColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the color of the Drawable.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.BaseActor.setTexture">
-<code class="descname">setTexture</code><span class="sig-paren">(</span><em>texture</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.setTexture" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setTexture</code><span class="sig-paren">(</span><em>texture</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#BaseActor.setTexture"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.BaseActor.setTexture" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the texture data of the Drawable.</p>
 </dd></dl>
 
@@ -339,7 +344,7 @@ default value if get found a KeyError.</p>
 
 <dl class="class">
 <dt id="opengl.drawable.Actor">
-<em class="property">class </em><code class="descclassname">opengl.drawable.</code><code class="descname">Actor</code><span class="sig-paren">(</span><em>obj</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.drawable.</code><code class="descname">Actor</code><span class="sig-paren">(</span><em>obj</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Proposal for drawn objects</p>
 <p>__init__:  store all static values: attributes, geometry, vbo’s
 prepare: creates sanitized and derived attributes/data
@@ -355,7 +360,7 @@ default one.</p>
 <p>The actor has the following attributes, initialized or computed on demand</p>
 <dl class="method">
 <dt id="opengl.drawable.Actor.prepare">
-<code class="descname">prepare</code><span class="sig-paren">(</span><em>canvas</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.prepare" title="Permalink to this definition">¶</a></dt>
+<code class="descname">prepare</code><span class="sig-paren">(</span><em>canvas</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.prepare"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.prepare" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prepare the attributes for the renderer.</p>
 <p>This sanitizes and completes the attributes for the renderer.
 Since the attributes may be dependent on the rendering mode,
@@ -364,19 +369,19 @@ this method is called on each mode change.</p>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.changeMode">
-<code class="descname">changeMode</code><span class="sig-paren">(</span><em>canvas</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.changeMode" title="Permalink to this definition">¶</a></dt>
+<code class="descname">changeMode</code><span class="sig-paren">(</span><em>canvas</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.changeMode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.changeMode" title="Permalink to this definition">¶</a></dt>
 <dd><p>Modify the actor according to the specified mode</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.fullElems">
-<code class="descname">fullElems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.fullElems" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fullElems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.fullElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.fullElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return an elems index for the full coords set</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.subElems">
-<code class="descname">subElems</code><span class="sig-paren">(</span><em>nsel=None</em>, <em>esel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.subElems" title="Permalink to this definition">¶</a></dt>
+<code class="descname">subElems</code><span class="sig-paren">(</span><em>nsel=None</em>, <em>esel=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.subElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.subElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an index for the drawable subelems</p>
 <p>This index always refers to the full coords (fcoords).</p>
 <p>The esel selects the elements to be used (default all).</p>
@@ -388,7 +393,7 @@ selected elements</p>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.highlighted">
-<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.highlighted" title="Permalink to this definition">¶</a></dt>
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.highlighted"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.highlighted" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if the Actor is highlighted.</p>
 <p>The highlight can be full (self.highlight=1) or partial
 (self._highlight is not None).</p>
@@ -396,33 +401,33 @@ selected elements</p>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.removeHighlight">
-<code class="descname">removeHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.removeHighlight" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.removeHighlight"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.removeHighlight" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the highlight for the current actor.</p>
 <p>Remove the highlight (whether full or partial) from the actor.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.setHighlight">
-<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setHighlight" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setHighlight</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.setHighlight"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.setHighlight" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add full highlighting of the actor.</p>
 <p>This makes the whole actor being drawn in the highlight color.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.addHighlightElements">
-<code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.addHighlightElements" title="Permalink to this definition">¶</a></dt>
+<code class="descname">addHighlightElements</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.addHighlightElements"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.addHighlightElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected elements. Default is all.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.addHighlightPoints">
-<code class="descname">addHighlightPoints</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.addHighlightPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">addHighlightPoints</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.addHighlightPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.addHighlightPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a highlight for the selected points. Default is all.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.okColor">
-<code class="descname">okColor</code><span class="sig-paren">(</span><em>color</em>, <em>colormap=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.okColor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">okColor</code><span class="sig-paren">(</span><em>color</em>, <em>colormap=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.okColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.okColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute a color usable by the shader.</p>
 <p>The shader (currently) only supports 3*float type of colors:</p>
 <ul class="simple">
@@ -434,25 +439,25 @@ selected elements</p>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.setAlpha">
-<code class="descname">setAlpha</code><span class="sig-paren">(</span><em>alpha</em>, <em>bkalpha=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setAlpha" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setAlpha</code><span class="sig-paren">(</span><em>alpha</em>, <em>bkalpha=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.setAlpha"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.setAlpha" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the Actors alpha value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.setTexture">
-<code class="descname">setTexture</code><span class="sig-paren">(</span><em>texture</em>, <em>texcoords=None</em>, <em>texmode=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setTexture" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setTexture</code><span class="sig-paren">(</span><em>texture</em>, <em>texcoords=None</em>, <em>texmode=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.setTexture"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.setTexture" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the texture data of the Drawable.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.render">
-<code class="descname">render</code><span class="sig-paren">(</span><em>renderer</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.render" title="Permalink to this definition">¶</a></dt>
+<code class="descname">render</code><span class="sig-paren">(</span><em>renderer</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.render"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.render" title="Permalink to this definition">¶</a></dt>
 <dd><p>Render the geometry of this object</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.drawable.Actor.inside">
-<code class="descname">inside</code><span class="sig-paren">(</span><em>camera</em>, <em>rect=None</em>, <em>mode='actor'</em>, <em>sel='any'</em>, <em>return_depth=False</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.inside" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inside</code><span class="sig-paren">(</span><em>camera</em>, <em>rect=None</em>, <em>mode='actor'</em>, <em>sel='any'</em>, <em>return_depth=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.inside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.inside" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test whether the actor is rendered inside rect of camera.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -533,15 +538,13 @@ default value if get found a KeyError.</p>
 </dd></dl>
 
 </div>
-<div class="section" id="functions-defined-in-module-opengl-drawable">
-<h2>71.2. Functions defined in module opengl.drawable<a class="headerlink" href="#functions-defined-in-module-opengl-drawable" title="Permalink to this headline">¶</a></h2>
-</div>
 </div>
 
 
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -559,7 +562,7 @@ default value if get found a KeyError.</p>
         <li class="right" >
           <a href="opengl.decors.html" title="70. opengl.decors — Decorations for the OpenGL canvas."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -567,7 +570,7 @@ default value if get found a KeyError.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

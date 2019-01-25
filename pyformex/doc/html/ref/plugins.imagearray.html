@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>46. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>46. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="47. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
     <link rel="prev" title="45. plugins.flavia —" href="plugins.flavia.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.flavia.html" title="45. plugins.flavia —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">46. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@ arrays and vice versa.</p>
 <h2>46.1. Classes defined in module plugins.imagearray<a class="headerlink" href="#classes-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.imagearray.DicomStack">
-<em class="property">class </em><code class="descclassname">plugins.imagearray.</code><code class="descname">DicomStack</code><span class="sig-paren">(</span><em>files</em>, <em>zsort=True</em>, <em>reverse=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.imagearray.</code><code class="descname">DicomStack</code><span class="sig-paren">(</span><em>files</em>, <em>zsort=True</em>, <em>reverse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack" title="Permalink to this definition">¶</a></dt>
 <dd><p>A stack of DICOM images.</p>
 <p>The DicomStack class stores a collection of DICOM images
 and provides conversion to ndarray.</p>
@@ -145,25 +151,25 @@ in the same order as <cite>files</cite>.</li>
 </ul>
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.nfiles">
-<code class="descname">nfiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.nfiles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nfiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.nfiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.nfiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of accepted files.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.files">
-<code class="descname">files</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.files" title="Permalink to this definition">¶</a></dt>
+<code class="descname">files</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.files"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.files" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of accepted filenames</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.rejected">
-<code class="descname">rejected</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.rejected" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rejected</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.rejected"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.rejected" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of rejected filenames</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.spacing">
-<code class="descname">spacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.spacing" title="Permalink to this definition">¶</a></dt>
+<code class="descname">spacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.spacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.spacing" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the pixel spacing and slice thickness.</p>
 <p>Return the pixel spacing (x,y) and the slice thickness (z)
 in the accepted images.</p>
@@ -172,7 +178,7 @@ in the accepted images.</p>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.origin">
-<code class="descname">origin</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.origin" title="Permalink to this definition">¶</a></dt>
+<code class="descname">origin</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.origin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.origin" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the origin of all accepted images.</p>
 <p>Return the world position of the pixel (0,0) in all accepted images.</p>
 <p>Returns: a float array of shape (nfiles,3).</p>
@@ -180,7 +186,7 @@ in the accepted images.</p>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.zvalue">
-<code class="descname">zvalue</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.zvalue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">zvalue</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.zvalue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.zvalue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the zvalue of all accepted images.</p>
 <p>The zvalue is the z value of the origin of the image.</p>
 <p>Returns: a float array of shape (nfiles).</p>
@@ -188,13 +194,13 @@ in the accepted images.</p>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.image">
-<code class="descname">image</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.image" title="Permalink to this definition">¶</a></dt>
+<code class="descname">image</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.image"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.image" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the image at index i</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.pixar">
-<code class="descname">pixar</code><span class="sig-paren">(</span><em>raw=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.DicomStack.pixar" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pixar</code><span class="sig-paren">(</span><em>raw=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.pixar"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.pixar" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the DicomStack as an array</p>
 <p>Returns all images in a single array. This is only succesful
 if all accepted images have the same size.</p>
@@ -207,7 +213,7 @@ if all accepted images have the same size.</p>
 <h2>46.2. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.imagearray.resizeImage">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">resizeImage</code><span class="sig-paren">(</span><em>image</em>, <em>w=0</em>, <em>h=0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.resizeImage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">resizeImage</code><span class="sig-paren">(</span><em>image</em>, <em>w=0</em>, <em>h=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#resizeImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.resizeImage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load and optionally resize an image.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -222,7 +228,7 @@ the image.</li>
 
 <dl class="function">
 <dt id="plugins.imagearray.qimage2numpy">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">qimage2numpy</code><span class="sig-paren">(</span><em>image</em>, <em>resize=(0</em>, <em>0)</em>, <em>order='RGBA'</em>, <em>flip=True</em>, <em>indexed=None</em>, <em>expand=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.qimage2numpy" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">qimage2numpy</code><span class="sig-paren">(</span><em>image</em>, <em>resize=(0</em>, <em>0)</em>, <em>order='RGBA'</em>, <em>flip=True</em>, <em>indexed=None</em>, <em>expand=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#qimage2numpy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.qimage2numpy" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform an image to a Numpy array.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -278,7 +284,7 @@ and colortable is None.</li>
 
 <dl class="function">
 <dt id="plugins.imagearray.numpy2qimage">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">numpy2qimage</code><span class="sig-paren">(</span><em>array</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.numpy2qimage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">numpy2qimage</code><span class="sig-paren">(</span><em>array</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#numpy2qimage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.numpy2qimage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a 2D or 3D integer numpy array into a QImage</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -293,14 +299,14 @@ and rgb2qimage for a 3D array.</p>
 
 <dl class="function">
 <dt id="plugins.imagearray.gray2qimage">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">gray2qimage</code><span class="sig-paren">(</span><em>gray</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.gray2qimage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">gray2qimage</code><span class="sig-paren">(</span><em>gray</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#gray2qimage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.gray2qimage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the 2D numpy array <cite>gray</cite> into a 8-bit QImage with a gray
 colormap.  The first dimension represents the vertical image axis.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.imagearray.rgb2qimage">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">rgb2qimage</code><span class="sig-paren">(</span><em>rgb</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.rgb2qimage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">rgb2qimage</code><span class="sig-paren">(</span><em>rgb</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#rgb2qimage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.rgb2qimage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the 3D numpy array into a 32-bit QImage.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -313,7 +319,7 @@ RGB32 (3channel) or ARGB32 (4channel).</p>
 
 <dl class="function">
 <dt id="plugins.imagearray.qimage2glcolor">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">qimage2glcolor</code><span class="sig-paren">(</span><em>image</em>, <em>resize=(0</em>, <em>0)</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.qimage2glcolor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">qimage2glcolor</code><span class="sig-paren">(</span><em>image</em>, <em>resize=(0</em>, <em>0)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#qimage2glcolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.qimage2glcolor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a bitmap image to corresponding OpenGL colors.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -332,7 +338,7 @@ OpenGL axis points upwards, while bitmap images are stored downwards.</p>
 
 <dl class="function">
 <dt id="plugins.imagearray.removeAlpha">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">removeAlpha</code><span class="sig-paren">(</span><em>qim</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.removeAlpha" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">removeAlpha</code><span class="sig-paren">(</span><em>qim</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#removeAlpha"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.removeAlpha" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the alpha channel from a QImage.</p>
 <p>Directly saving a QImage grabbed from the OpenGL buffers always
 results in an image with transparency.
@@ -345,7 +351,7 @@ so we go through a conversion to a numpy array and back.</p>
 
 <dl class="function">
 <dt id="plugins.imagearray.loadImage_gdcm">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">loadImage_gdcm</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.loadImage_gdcm" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">loadImage_gdcm</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#loadImage_gdcm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.loadImage_gdcm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load a DICOM image into a numpy array.</p>
 <p>This function uses the python-gdcm module to load a DICOM image
 into a numpy array. See also <code class="xref py py-func docutils literal notranslate"><span class="pre">loadImage_dicom()</span></code> for an
@@ -387,7 +393,7 @@ It also sets the _dicom_slope, _dicom_intercept global variables.</p>
 
 <dl class="function">
 <dt id="plugins.imagearray.dicom2numpy">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">dicom2numpy</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.dicom2numpy" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">dicom2numpy</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#dicom2numpy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.dicom2numpy" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a set of DICOM image files.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -405,7 +411,7 @@ axis is the <cite>z</cite> value, the last the <cite>x</cite>.</li>
 
 <dl class="function">
 <dt id="plugins.imagearray.saveGreyImage">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">saveGreyImage</code><span class="sig-paren">(</span><em>a</em>, <em>f</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.saveGreyImage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.imagearray.</code><code class="descname">saveGreyImage</code><span class="sig-paren">(</span><em>a</em>, <em>f</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#saveGreyImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.saveGreyImage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Save a 2D int array as a grey image.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -425,6 +431,7 @@ downwards, use flip=False.</li>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -442,7 +449,7 @@ downwards, use flip=False.</li>
         <li class="right" >
           <a href="plugins.flavia.html" title="45. plugins.flavia —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -450,7 +457,7 @@ downwards, use flip=False.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

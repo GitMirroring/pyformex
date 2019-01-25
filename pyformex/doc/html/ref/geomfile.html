@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>17. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>17. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="18. geomtools — Basic geometrical operations." href="geomtools.html" />
     <link rel="prev" title="16. project — project.py" href="project.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="project.html" title="16. project — project.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">17. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Handling pyFormex Geometry Files</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-geomfile">17.1. Classes defined in module geomfile</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-geomfile">17.2. Functions defined in module geomfile</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -118,7 +123,7 @@ pyFormex Geometry File Format.</p>
 <h2>17.1. Classes defined in module geomfile<a class="headerlink" href="#classes-defined-in-module-geomfile" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="geomfile.GeometryFile">
-<em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=' '</em>, <em>ffmt=' '</em>, <em>version=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=' '</em>, <em>ffmt=' '</em>, <em>version=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class to handle files in the pyFormex Geometry File format.</p>
 <p>The pyFormex Geometry File (PGF) format allows the persistent storage
 of most of the geometrical objects available in pyFormex using a format
@@ -179,20 +184,20 @@ Available: ‘1.9’, ‘2.0’(default)</li>
 </ul>
 <dl class="method">
 <dt id="geomfile.GeometryFile.reopen">
-<code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='r'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.reopen" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='r'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.reopen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.reopen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reopen the file, possibly changing the mode.</p>
 <p>The default mode for the reopen is ‘r’</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.close">
-<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.close" title="Permalink to this definition">¶</a></dt>
+<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.close"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close the file.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeHeader">
-<code class="descname">writeHeader</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeHeader" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeHeader</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeHeader"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeHeader" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the header of a pyFormex geometry file.</p>
 <p>The header identifies the file as a pyFormex geometry file
 and sets the following global values:</p>
@@ -205,7 +210,7 @@ the data block</li>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeData">
-<code class="descname">writeData</code><span class="sig-paren">(</span><em>data</em>, <em>sep</em>, <em>fmt=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeData</code><span class="sig-paren">(</span><em>data</em>, <em>sep</em>, <em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an array of data to a pyFormex geometry file.</p>
 <p>If fmt is None, the data are written using numpy.tofile, with
 the specified separator. If sep is an empty string, the data block
@@ -215,7 +220,7 @@ If fmt is specified, each</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>geom</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>geom</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a collection of Geometry objects to the Geometry File.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -230,7 +235,7 @@ Currently exported geometry objects are
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeGeometry">
-<code class="descname">writeGeometry</code><span class="sig-paren">(</span><em>geom</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeGeometry" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeGeometry</code><span class="sig-paren">(</span><em>geom</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeGeometry"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeGeometry" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a single Geometry object to the Geometry File.</p>
 <p>Writes a single Geometry object to the Geometry File, using the
 specified name and separator.</p>
@@ -260,7 +265,7 @@ be used. This argument allows to override it on a per object base.</li>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeAttrib">
-<code class="descname">writeAttrib</code><span class="sig-paren">(</span><em>attrib</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeAttrib" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeAttrib</code><span class="sig-paren">(</span><em>attrib</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeAttrib"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeAttrib" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the Attributes block of the Geometry</p>
 <p>attrib: the Attributes dict of a Geometry object</p>
 <p>Beware: this is work in progress. Not all Attributes can currently
@@ -269,7 +274,7 @@ be stored in the PGF format.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeMesh">
-<code class="descname">writeMesh</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>objtype='Mesh'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeMesh</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>objtype='Mesh'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a Mesh to a pyFormex geometry file.</p>
 <p>This writes a header line with these attributes and arguments:
 objtype, ncoords, nelems, nplex, props(True/False),
@@ -281,21 +286,21 @@ normals, color</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeFormex">
-<code class="descname">writeFormex</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeFormex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeFormex</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a Formex to the geometry file.</p>
 <p>This is equivalent to writeMesh(F,name,sep,objtype=’Formex’)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeTriSurface">
-<code class="descname">writeTriSurface</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeTriSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeTriSurface</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeTriSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeTriSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a TriSurface to a pyFormex geometry file.</p>
 <p>This is equivalent to writeMesh(F,name,sep,objtype=’TriSurface’)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeCurve">
-<code class="descname">writeCurve</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>objtype=None</em>, <em>extra=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeCurve</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>objtype=None</em>, <em>extra=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a Curve to a pyFormex geometry file.</p>
 <p>This function writes any curve type to the geometry file.
 The <cite>objtype</cite> is automatically detected but can be overridden.</p>
@@ -306,21 +311,21 @@ The following attributes are written as arrays: coords</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writePolyLine">
-<code class="descname">writePolyLine</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writePolyLine" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writePolyLine</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writePolyLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writePolyLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a PolyLine to a pyFormex geometry file.</p>
 <p>This is equivalent to writeCurve(F,name,sep,objtype=’PolyLine’)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeBezierSpline">
-<code class="descname">writeBezierSpline</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeBezierSpline" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeBezierSpline</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeBezierSpline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeBezierSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a BezierSpline to a pyFormex geometry file.</p>
 <p>This is equivalent to writeCurve(F,name,sep,objtype=’BezierSpline’)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeNurbsCurve">
-<code class="descname">writeNurbsCurve</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>extra=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeNurbsCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeNurbsCurve</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>extra=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeNurbsCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeNurbsCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a NurbsCurve to a pyFormex geometry file.</p>
 <p>This function writes a NurbsCurve instance to the geometry file.</p>
 <p>The following attributes and arguments are written in the header:
@@ -330,7 +335,7 @@ The following attributes are written as arrays: coords, knots</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeNurbsSurface">
-<code class="descname">writeNurbsSurface</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>extra=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.writeNurbsSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeNurbsSurface</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>extra=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeNurbsSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeNurbsSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a NurbsSurface to a pyFormex geometry file.</p>
 <p>This function writes a NurbsSurface instance to the geometry file.</p>
 <p>The following attributes and arguments are written in the header:
@@ -340,7 +345,7 @@ The following attributes are written as arrays: coords, knotsu, knotsv</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>count=-1</em>, <em>warn_version=True</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.read" title="Permalink to this definition">¶</a></dt>
+<code class="descname">read</code><span class="sig-paren">(</span><em>count=-1</em>, <em>warn_version=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read objects from a pyFormex Geometry File.</p>
 <p>This function reads objects from a Geometry File until the file
 ends, or until <cite>count</cite> objects have been read.
@@ -357,14 +362,14 @@ these formats may be removed in future.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.decode">
-<code class="descname">decode</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.decode" title="Permalink to this definition">¶</a></dt>
+<code class="descname">decode</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.decode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.decode" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decode the announcement line.</p>
 <p>Returns a dict with the interpreted values of the line.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readHeader">
-<code class="descname">readHeader</code><span class="sig-paren">(</span><em>s=None</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readHeader" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readHeader</code><span class="sig-paren">(</span><em>s=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readHeader"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readHeader" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the header of a pyFormex geometry file.</p>
 <p>Without argument, reads a line from the file and interpretes it as
 a header line. This is normally used to read the first line of the
@@ -374,33 +379,33 @@ a header line.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.doHeader">
-<code class="descname">doHeader</code><span class="sig-paren">(</span><em>version='1.1'</em>, <em>sep=''</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.doHeader" title="Permalink to this definition">¶</a></dt>
+<code class="descname">doHeader</code><span class="sig-paren">(</span><em>version='1.1'</em>, <em>sep=''</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.doHeader"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.doHeader" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the header of a pyFormex geometry file.</p>
 <p>Sets detected default values</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readGeometry">
-<code class="descname">readGeometry</code><span class="sig-paren">(</span><em>objtype='Formex'</em>, <em>name=None</em>, <em>nelems=None</em>, <em>ncoords=None</em>, <em>nplex=None</em>, <em>props=None</em>, <em>eltype=None</em>, <em>normals=None</em>, <em>color=None</em>, <em>colormap=None</em>, <em>closed=None</em>, <em>degree=None</em>, <em>nknots=None</em>, <em>sep=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readGeometry" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readGeometry</code><span class="sig-paren">(</span><em>objtype='Formex'</em>, <em>name=None</em>, <em>nelems=None</em>, <em>ncoords=None</em>, <em>nplex=None</em>, <em>props=None</em>, <em>eltype=None</em>, <em>normals=None</em>, <em>color=None</em>, <em>colormap=None</em>, <em>closed=None</em>, <em>degree=None</em>, <em>nknots=None</em>, <em>sep=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readGeometry"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readGeometry" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a geometry record of a pyFormex geometry file.</p>
 <p>If an object was succesfully read, it is set in self.geometry</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readField">
-<code class="descname">readField</code><span class="sig-paren">(</span><em>field=None</em>, <em>fldtype=None</em>, <em>shape=None</em>, <em>sep=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readField" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readField</code><span class="sig-paren">(</span><em>field=None</em>, <em>fldtype=None</em>, <em>shape=None</em>, <em>sep=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readField"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Field defined on the last read geometry.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readAttrib">
-<code class="descname">readAttrib</code><span class="sig-paren">(</span><em>attrib=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readAttrib" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readAttrib</code><span class="sig-paren">(</span><em>attrib=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readAttrib"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readAttrib" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read an Attributes dict defined on the last read geometry.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readFormex">
-<code class="descname">readFormex</code><span class="sig-paren">(</span><em>nelems</em>, <em>nplex</em>, <em>props</em>, <em>eltype</em>, <em>sep</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readFormex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readFormex</code><span class="sig-paren">(</span><em>nelems</em>, <em>nplex</em>, <em>props</em>, <em>eltype</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Formex from a pyFormex geometry file.</p>
 <p>The coordinate array for nelems*nplex points is read from the file.
 If present, the property numbers for nelems elements are read.
@@ -409,7 +414,7 @@ From the coords and props a Formex is created and returned.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readMesh">
-<code class="descname">readMesh</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nelems</em>, <em>nplex</em>, <em>props</em>, <em>eltype</em>, <em>normals</em>, <em>sep</em>, <em>objtype='Mesh'</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readMesh</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nelems</em>, <em>nplex</em>, <em>props</em>, <em>eltype</em>, <em>normals</em>, <em>sep</em>, <em>objtype='Mesh'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Mesh from a pyFormex geometry file.</p>
 <p>The following arrays are read from the file:
 - a coordinate array with <cite>ncoords</cite> points,
@@ -421,7 +426,7 @@ an objtype is specified.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readPolyLine">
-<code class="descname">readPolyLine</code><span class="sig-paren">(</span><em>ncoords</em>, <em>closed</em>, <em>sep</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readPolyLine" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readPolyLine</code><span class="sig-paren">(</span><em>ncoords</em>, <em>closed</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readPolyLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readPolyLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a Curve from a pyFormex geometry file.</p>
 <p>The coordinate array for ncoords points is read from the file
 and a Curve of type <cite>objtype</cite> is returned.</p>
@@ -429,7 +434,7 @@ and a Curve of type <cite>objtype</cite> is returned.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readBezierSpline">
-<code class="descname">readBezierSpline</code><span class="sig-paren">(</span><em>ncoords</em>, <em>closed</em>, <em>degree</em>, <em>sep</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readBezierSpline" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readBezierSpline</code><span class="sig-paren">(</span><em>ncoords</em>, <em>closed</em>, <em>degree</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readBezierSpline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readBezierSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a BezierSpline from a pyFormex geometry file.</p>
 <p>The coordinate array for ncoords points is read from the file
 and a BezierSpline of the given degree is returned.</p>
@@ -437,7 +442,7 @@ and a BezierSpline of the given degree is returned.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readNurbsCurve">
-<code class="descname">readNurbsCurve</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nknots</em>, <em>closed</em>, <em>sep</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readNurbsCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readNurbsCurve</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nknots</em>, <em>closed</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readNurbsCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readNurbsCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a NurbsCurve from a pyFormex geometry file.</p>
 <p>The coordinate array for ncoords control points and the nknots
 knot values are read from the file.
@@ -446,7 +451,7 @@ A NurbsCurve of degree p = nknots - ncoords - 1 is returned.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readNurbsSurface">
-<code class="descname">readNurbsSurface</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nuknots</em>, <em>nvknots</em>, <em>uclosed</em>, <em>vclosed</em>, <em>sep</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readNurbsSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readNurbsSurface</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nuknots</em>, <em>nvknots</em>, <em>uclosed</em>, <em>vclosed</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readNurbsSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readNurbsSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a NurbsSurface from a pyFormex geometry file.</p>
 <p>The coordinate array for ncoords control points and the nuknots and
 nvknots values of uknots and vknots are read from the file.
@@ -456,7 +461,7 @@ A NurbsSurface of degree <code class="docutils literal notranslate"><span class=
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.readLegacy">
-<code class="descname">readLegacy</code><span class="sig-paren">(</span><em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.readLegacy" title="Permalink to this definition">¶</a></dt>
+<code class="descname">readLegacy</code><span class="sig-paren">(</span><em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readLegacy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readLegacy" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the objects from a pyFormex Geometry File format &lt;= 1.7.</p>
 <p>This function reads all the objects of a Geometry File.
 The File should have been opened for reading, and the header
@@ -469,7 +474,7 @@ object names, they will be autogenerated from the file name.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.oldReadBezierSpline">
-<code class="descname">oldReadBezierSpline</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nparts</em>, <em>closed</em>, <em>sep</em><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.oldReadBezierSpline" title="Permalink to this definition">¶</a></dt>
+<code class="descname">oldReadBezierSpline</code><span class="sig-paren">(</span><em>ncoords</em>, <em>nparts</em>, <em>closed</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.oldReadBezierSpline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.oldReadBezierSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a BezierSpline from a pyFormex geometry file version 1.3.</p>
 <p>The coordinate array for ncoords points and control point array
 for (nparts,2) control points are read from the file.
@@ -478,7 +483,7 @@ A BezierSpline is constructed and returned.</p>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.rewrite">
-<code class="descname">rewrite</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#geomfile.GeometryFile.rewrite" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rewrite</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.rewrite"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.rewrite" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the geometry file to the latest format.</p>
 <p>The conversion is done by reading all objects from the geometry file
 and writing them back. Parts that could not be succesfully read will
@@ -488,15 +493,13 @@ be skipped.</p>
 </dd></dl>
 
 </div>
-<div class="section" id="functions-defined-in-module-geomfile">
-<h2>17.2. Functions defined in module geomfile<a class="headerlink" href="#functions-defined-in-module-geomfile" title="Permalink to this headline">¶</a></h2>
-</div>
 </div>
 
 
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -514,7 +517,7 @@ be skipped.</p>
         <li class="right" >
           <a href="project.html" title="16. project — project.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -522,7 +525,7 @@ be skipped.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

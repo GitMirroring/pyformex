@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>53. plugins.partition — Partitioning tools &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>53. plugins.partition — Partitioning tools &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="54. plugins.plot2d — plot2d.py" href="plugins.plot2d.html" />
     <link rel="prev" title="52. plugins.objects — Selection of objects from the global dictionary." href="plugins.objects.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.objects.html" title="52. plugins.objects — Selection of objects from the global dictionary."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">53. <code class="docutils literal notranslate"><span class="pre">plugins.partition</span></code> — Partitioning tools</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -115,19 +121,19 @@
 <h2>53.1. Functions defined in module plugins.partition<a class="headerlink" href="#functions-defined-in-module-plugins-partition" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.partition.prepare">
-<code class="descclassname">plugins.partition.</code><code class="descname">prepare</code><span class="sig-paren">(</span><em>V</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.partition.prepare" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.partition.</code><code class="descname">prepare</code><span class="sig-paren">(</span><em>V</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/partition.html#prepare"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.partition.prepare" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prepare the surface for slicing operation.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.partition.colorCut">
-<code class="descclassname">plugins.partition.</code><code class="descname">colorCut</code><span class="sig-paren">(</span><em>F</em>, <em>P</em>, <em>N</em>, <em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.partition.colorCut" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.partition.</code><code class="descname">colorCut</code><span class="sig-paren">(</span><em>F</em>, <em>P</em>, <em>N</em>, <em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/partition.html#colorCut"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.partition.colorCut" title="Permalink to this definition">¶</a></dt>
 <dd><p>Color a Formex in two by a plane (P,N)</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.partition.splitProp">
-<code class="descclassname">plugins.partition.</code><code class="descname">splitProp</code><span class="sig-paren">(</span><em>G</em>, <em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.partition.splitProp" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.partition.</code><code class="descname">splitProp</code><span class="sig-paren">(</span><em>G</em>, <em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/partition.html#splitProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.partition.splitProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Partition a Formex according to its prop values and export the results.</p>
 <p>If G has property numbers, the structure is split and according
 to the property values, and the (compacted) parts are exported
@@ -136,7 +142,7 @@ with names ‘name-propnumber’.</p>
 
 <dl class="function">
 <dt id="plugins.partition.partition">
-<code class="descclassname">plugins.partition.</code><code class="descname">partition</code><span class="sig-paren">(</span><em>Fin</em>, <em>prop=0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.partition.partition" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.partition.</code><code class="descname">partition</code><span class="sig-paren">(</span><em>Fin</em>, <em>prop=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/partition.html#partition"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.partition.partition" title="Permalink to this definition">¶</a></dt>
 <dd><p>Interactively partition a Formex.</p>
 <p>By default, the parts will get properties 0,1,…
 If prop &gt;= 0, the parts will get incremental props starting from prop.</p>
@@ -159,6 +165,7 @@ If you wish to restore the original properties, you should copy them
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -176,7 +183,7 @@ If you wish to restore the original properties, you should copy them
         <li class="right" >
           <a href="plugins.objects.html" title="52. plugins.objects — Selection of objects from the global dictionary."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -184,7 +191,7 @@ If you wish to restore the original properties, you should copy them
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="44. plugins.fe_post — A class for holding results from Finite Element simulations." href="plugins.fe_post.html" />
     <link rel="prev" title="42. plugins.fe — Finite Element Models in pyFormex." href="plugins.fe.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">43. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -134,7 +140,7 @@ the data involved with the finite element model.</p>
 <h2>43.1. Classes defined in module plugins.fe_abq<a class="headerlink" href="#classes-defined-in-module-plugins-fe-abq" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.fe_abq.Command">
-<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Command</code><span class="sig-paren">(</span><em>cmd</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.Command" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Command</code><span class="sig-paren">(</span><em>cmd</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#Command"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.Command" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class to format a keyword block in an INP file.</p>
 <p>Parameters (all are optional, except for <cite>cmd</cite>):</p>
 <ul class="simple">
@@ -178,7 +184,7 @@ more parts to the command.</p>
 </div>
 <dl class="method">
 <dt id="plugins.fe_abq.Command.add">
-<code class="descname">add</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.Command.add" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#Command.add"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.Command.add" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add more parts to the Command.</p>
 <p>This method takes all the parameters as the initializer,
 except for <cite>cmd</cite>. Specifying <cite>data</cite> will overwrite any
@@ -190,7 +196,7 @@ will be added to the already existing.</p>
 
 <dl class="class">
 <dt id="plugins.fe_abq.Output">
-<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Output</code><span class="sig-paren">(</span><em>kind=''</em>, <em>vars='PRESELECT'</em>, <em>set=None</em>, <em>typeset=None</em>, <em>type='FIELD'</em>, <em>options=''</em>, <em>extra=''</em>, <em>variable=None</em>, <em>keys=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.Output" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Output</code><span class="sig-paren">(</span><em>kind=''</em>, <em>vars='PRESELECT'</em>, <em>set=None</em>, <em>typeset=None</em>, <em>type='FIELD'</em>, <em>options=''</em>, <em>extra=''</em>, <em>variable=None</em>, <em>keys=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#Output"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.Output" title="Permalink to this definition">¶</a></dt>
 <dd><p>A request for output to .odb.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -242,7 +248,7 @@ and optional data.</li>
 </div>
 <dl class="method">
 <dt id="plugins.fe_abq.Output.fmt">
-<code class="descname">fmt</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.Output.fmt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fmt</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#Output.fmt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.Output.fmt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format an output request.</p>
 <p>Return a string with the formatted output command.</p>
 </dd></dl>
@@ -275,7 +281,7 @@ default value if get found a KeyError.</p>
 
 <dl class="class">
 <dt id="plugins.fe_abq.Result">
-<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Result</code><span class="sig-paren">(</span><em>kind</em>, <em>keys</em>, <em>set=None</em>, <em>output='FILE'</em>, <em>freq=1</em>, <em>time=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.Result" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">Result</code><span class="sig-paren">(</span><em>kind</em>, <em>keys</em>, <em>set=None</em>, <em>output='FILE'</em>, <em>freq=1</em>, <em>time=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#Result"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.Result" title="Permalink to this definition">¶</a></dt>
 <dd><p>A request for output of results on nodes or elements.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -319,7 +325,7 @@ default value if get found a KeyError.</p>
 
 <dl class="class">
 <dt id="plugins.fe_abq.AbqData">
-<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">AbqData</code><span class="sig-paren">(</span><em>model</em>, <em>prop</em>, <em>nprop=None</em>, <em>eprop=None</em>, <em>steps=[]</em>, <em>res=[]</em>, <em>out=[]</em>, <em>initial=None</em>, <em>eofs=1</em>, <em>nofs=1</em>, <em>extra=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.AbqData" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">AbqData</code><span class="sig-paren">(</span><em>model</em>, <em>prop</em>, <em>nprop=None</em>, <em>eprop=None</em>, <em>steps=[]</em>, <em>res=[]</em>, <em>out=[]</em>, <em>initial=None</em>, <em>eofs=1</em>, <em>nofs=1</em>, <em>extra=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#AbqData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.AbqData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Contains all data required to write the Abaqus input file.</p>
 <ul class="simple">
 <li><cite>model</cite> : a <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code> instance.</li>
@@ -340,7 +346,7 @@ Default value is 1.</li>
 </ul>
 <dl class="method">
 <dt id="plugins.fe_abq.AbqData.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>jobname=None</em>, <em>group_by_eset=True</em>, <em>group_by_group=False</em>, <em>subsets=True</em>, <em>comment=None</em>, <em>header=''</em>, <em>create_part=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.AbqData.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>jobname=None</em>, <em>group_by_eset=True</em>, <em>group_by_group=False</em>, <em>subsets=True</em>, <em>comment=None</em>, <em>header=''</em>, <em>create_part=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#AbqData.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.AbqData.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an Abaqus input (INP) file.</p>
 <ul class="simple">
 <li><cite>jobname</cite>: relative or absolute path name of the exported Abaqus INP
@@ -369,7 +375,7 @@ followed by an assembly of that part.</li>
 <h2>43.2. Functions defined in module plugins.fe_abq<a class="headerlink" href="#functions-defined-in-module-plugins-fe-abq" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.fe_abq.abqInputNames">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">abqInputNames</code><span class="sig-paren">(</span><em>job</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.abqInputNames" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">abqInputNames</code><span class="sig-paren">(</span><em>job</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#abqInputNames"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.abqInputNames" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns corresponding Abq jobname and input filename.</p>
 <p>job can be either a jobname or input file name, with or without
 directory part, with or without extension (.inp)</p>
@@ -379,19 +385,19 @@ The abq filename is the abspath of the job with extension ‘.inp’</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.nsetName">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">nsetName</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.nsetName" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">nsetName</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#nsetName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.nsetName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Determine the name for writing a node set property.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.esetName">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">esetName</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.esetName" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">esetName</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#esetName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.esetName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Determine the name for writing an element set property.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtData2d">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtData2d</code><span class="sig-paren">(</span><em>data</em>, <em>linesep='\n'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtData2d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtData2d</code><span class="sig-paren">(</span><em>data</em>, <em>linesep='\n'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtData2d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtData2d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format 2D data.</p>
 <p><cite>data</cite>: list.</p>
 <p>Each item of data is formatted using fmtData1D and the resulting
@@ -406,7 +412,7 @@ strings are joined with linesep.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtData">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtData</code><span class="sig-paren">(</span><em>data</em>, <em>linesep='\n'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtData" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtData</code><span class="sig-paren">(</span><em>data</em>, <em>linesep='\n'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the data section</p>
 <p>If data is a list of tuples, or data is a 2D array, each item/row of
 data will be formatted on a separate line.
@@ -425,7 +431,7 @@ Lines are separated with linesep.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtKeyword">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtKeyword</code><span class="sig-paren">(</span><em>keyword</em>, <em>options=''</em>, <em>data=None</em>, <em>extra=''</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtKeyword" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtKeyword</code><span class="sig-paren">(</span><em>keyword</em>, <em>options=''</em>, <em>data=None</em>, <em>extra=''</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtKeyword"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtKeyword" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format any keyword block in INP file.</p>
 <ul class="simple">
 <li><cite>keyword</cite>: string, keyword command, possibly including options</li>
@@ -443,13 +449,13 @@ between <cite>keyword</cite> and <cite>options</cite>.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtOption">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOption</code><span class="sig-paren">(</span><em>key</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtOption" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOption</code><span class="sig-paren">(</span><em>key</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtOption"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtOption" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a single option.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtOptions">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOptions</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtOptions" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOptions</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtOptions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtOptions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the options of an Abaqus command line.</p>
 <p>Each key,value pair in the argument list is formated into s string
 ‘KEY=value’, or just ‘KEY’ if the value is an empty string.
@@ -470,7 +476,7 @@ Also note that the order in which the options appear is unspecified.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtWatermark">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtWatermark</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtWatermark" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtWatermark</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtWatermark"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtWatermark" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the pyFormex watermark.</p>
 <p>The pyFormex watermark contains the version used to create the output.
 This should always be the first line of the output file.</p>
@@ -483,7 +489,7 @@ This should always be the first line of the output file.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtComment">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtComment</code><span class="sig-paren">(</span><em>text=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtComment" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtComment</code><span class="sig-paren">(</span><em>text=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtComment"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtComment" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the initial comment section.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtComment</span><span class="p">(</span><span class="s2">&quot;This is a comment</span><span class="se">\n</span><span class="s2"> of two lines.&quot;</span><span class="p">))</span>
 <span class="go">**This is a comment</span>
@@ -494,7 +500,7 @@ This should always be the first line of the output file.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtHeading">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtHeading</code><span class="sig-paren">(</span><em>text=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtHeading" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtHeading</code><span class="sig-paren">(</span><em>text=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtHeading"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtHeading" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the heading section.</p>
 <p>Any specified text will be included in the heading section.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="s2">&quot;This is the heading&quot;</span><span class="p">))</span>
@@ -507,19 +513,19 @@ This should always be the first line of the output file.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSectionHeading">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSectionHeading</code><span class="sig-paren">(</span><em>text=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSectionHeading" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSectionHeading</code><span class="sig-paren">(</span><em>text=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSectionHeading"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSectionHeading" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a section heading of the Abaqus input file.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtPart">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtPart</code><span class="sig-paren">(</span><em>name='Part-1'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtPart" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtPart</code><span class="sig-paren">(</span><em>name='Part-1'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtPart"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtPart" title="Permalink to this definition">¶</a></dt>
 <dd><p>Start a new Part.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtMaterial">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtMaterial</code><span class="sig-paren">(</span><em>mat</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtMaterial" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtMaterial</code><span class="sig-paren">(</span><em>mat</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtMaterial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtMaterial" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a material section.</p>
 <p><cite>mat</cite> is the property dict of the material. The following keys are
 recognized and output accordingly. The keys labeled (opt) are optional.</p>
@@ -641,25 +647,25 @@ name. See the examples below.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtConnectorElasticity">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConnectorElasticity</code><span class="sig-paren">(</span><em>elas</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtConnectorElasticity" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConnectorElasticity</code><span class="sig-paren">(</span><em>elas</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtConnectorElasticity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtConnectorElasticity" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format connector elasticity behavior.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtConnectorStop">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConnectorStop</code><span class="sig-paren">(</span><em>stop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtConnectorStop" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConnectorStop</code><span class="sig-paren">(</span><em>stop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtConnectorStop"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtConnectorStop" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format connector stop behavior.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.elementClass">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">elementClass</code><span class="sig-paren">(</span><em>eltype</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.elementClass" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">elementClass</code><span class="sig-paren">(</span><em>eltype</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#elementClass"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.elementClass" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the general element class for Abaqus eltype</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSolidSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSolidSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSolidSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSolidSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSolidSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSolidSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a solid section for the named element set.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -737,7 +743,7 @@ are to be applied.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtShellSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtShellSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtShellSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtShellSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtShellSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtShellSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a SHELL SECTION keyword.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys in the section dict:</p>
@@ -752,7 +758,7 @@ are to be applied.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtMembraneSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtMembraneSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtMembraneSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtMembraneSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtMembraneSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtMembraneSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a MEMBRANE SECTION keyword.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys in the section dict:</p>
@@ -763,7 +769,7 @@ are to be applied.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSurfaceSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSurfaceSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSurfaceSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSurfaceSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSurfaceSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSurfaceSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a SURFACE SECTION keyword.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys in the section dict:</p>
@@ -774,7 +780,7 @@ are to be applied.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtBeamSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtBeamSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtBeamSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtBeamSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtBeamSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtBeamSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a beam section for the named element set.</p>
 <p>Note that there are two Beam section keywords:</p>
 <ul class="simple">
@@ -797,7 +803,7 @@ See Abaqus manual.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtGeneralBeamSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtGeneralBeamSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtGeneralBeamSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtGeneralBeamSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtGeneralBeamSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtGeneralBeamSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a general beam section for the named element set.</p>
 <p>This specifies a beam section when numerical integration over the section
 is not required and the material constants are specified directly.
@@ -842,7 +848,7 @@ instead (see below).</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtFrameSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtFrameSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtFrameSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtFrameSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtFrameSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtFrameSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a frame section for the named element set.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys:</p>
@@ -878,7 +884,7 @@ instead (see below).</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtTrussSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtTrussSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtTrussSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtTrussSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtTrussSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtTrussSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a truss section for the named element set.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys:</p>
@@ -906,7 +912,7 @@ instead (see below).</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtConnectorSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConnectorSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtConnectorSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConnectorSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtConnectorSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtConnectorSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a connector section.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite>.</p>
 <p>Recognized keys:</p>
@@ -920,7 +926,7 @@ instead (see below).</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSpringOrDashpot">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSpringOrDashpot</code><span class="sig-paren">(</span><em>eltype</em>, <em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSpringOrDashpot" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSpringOrDashpot</code><span class="sig-paren">(</span><em>eltype</em>, <em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSpringOrDashpot"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSpringOrDashpot" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a section of type spring or dashpot.</p>
 <p>Parameters (see also <cite>func:fmtSolidSection</cite>):</p>
 <ul class="simple">
@@ -936,19 +942,19 @@ per relative velocity.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSpringSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSpringSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSpringSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSpringSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSpringSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSpringSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Shorthand for <cite>fmtSpringOrDashpot(“SPRING”, section, setname)</cite></p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtDashpotSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtDashpotSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtDashpotSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtDashpotSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtDashpotSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtDashpotSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Shorthand for <cite>fmtSpringOrDashpot(“SPRING”, section, setname)</cite></p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtMassSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtMassSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtMassSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtMassSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtMassSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtMassSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a section of type mass.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite></p>
 <p>Recognized keys:</p>
@@ -959,7 +965,7 @@ per relative velocity.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtInertiaSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtInertiaSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtInertiaSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtInertiaSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtInertiaSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtInertiaSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a section of type inertia.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite></p>
 <p>Recognized keys:</p>
@@ -970,7 +976,7 @@ per relative velocity.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtRigidSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtRigidSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtRigidSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtRigidSection</code><span class="sig-paren">(</span><em>section</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtRigidSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtRigidSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format rigid body sectiontype.</p>
 <p>Parameters: see <cite>func:fmtSolidSection</cite></p>
 <p>Recognized keys:</p>
@@ -983,7 +989,7 @@ per relative velocity.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtTransform">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtTransform</code><span class="sig-paren">(</span><em>csys</em>, <em>setname</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtTransform" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtTransform</code><span class="sig-paren">(</span><em>csys</em>, <em>setname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtTransform"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtTransform" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a coordinate transfor for the given set.</p>
 <ul class="simple">
 <li><cite>setname</cite> is the name of a node set</li>
@@ -993,7 +999,7 @@ per relative velocity.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtOrientation">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOrientation</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtOrientation" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtOrientation</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtOrientation"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtOrientation" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the orientation.</p>
 <p>Optional:</p>
 <ul class="simple">
@@ -1006,7 +1012,7 @@ per relative velocity.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSurface">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSurface</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSurface</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the surface definitions.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1066,7 +1072,7 @@ a</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtAnalyticalSurface">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtAnalyticalSurface</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtAnalyticalSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtAnalyticalSurface</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtAnalyticalSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtAnalyticalSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the analytical surface rigid body.</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1083,7 +1089,7 @@ a</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtSurfaceInteraction">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSurfaceInteraction</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtSurfaceInteraction" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtSurfaceInteraction</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtSurfaceInteraction"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtSurfaceInteraction" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the interactions.</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1100,7 +1106,7 @@ a</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtContact">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtContact</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtContact" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtContact</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtContact"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtContact" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a contact property record.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1168,7 +1174,7 @@ master surface. They are strings with the name of defined orientations.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtContactPair">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtContactPair</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtContactPair" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtContactPair</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtContactPair"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtContactPair" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format the contact pair.</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1186,7 +1192,7 @@ master surface. They are strings with the name of defined orientations.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtConstraint">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConstraint</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtConstraint" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtConstraint</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtConstraint"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtConstraint" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format Tie constraint</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1211,7 +1217,7 @@ master surface. They are strings with the name of defined orientations.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtInitialConditions">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtInitialConditions</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtInitialConditions" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtInitialConditions</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtInitialConditions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtInitialConditions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format initial conditions</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1227,7 +1233,7 @@ master surface. They are strings with the name of defined orientations.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtEquation">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtEquation</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtEquation" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtEquation</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtEquation"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtEquation" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format multi-point constraint using an equation</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1261,7 +1267,7 @@ master surface. They are strings with the name of defined orientations.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtInertia">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtInertia</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtInertia" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtInertia</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtInertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtInertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format rotary inertia</p>
 <p>Required:</p>
 <ul class="simple">
@@ -1272,7 +1278,7 @@ master surface. They are strings with the name of defined orientations.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtBoundary">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtBoundary</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtBoundary" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtBoundary</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtBoundary"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtBoundary" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format nodal boundary conditions.</p>
 <p>prop is a node property record having the ‘bound’ key.</p>
 <p>Recognized keys:</p>
@@ -1314,14 +1320,14 @@ discouraged (see above).</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeSection">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeSection</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeSection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeSection</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an element section.</p>
 <p>prop is an element property record with a section and eltype attribute</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeNodes">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em>, <em>name='Nall'</em>, <em>nofs=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeNodes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em>, <em>name='Nall'</em>, <em>nofs=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write nodal coordinates.</p>
 <p>The nodes are added to the named node set.
 If a name different from ‘Nall’ is specified, the nodes will also
@@ -1332,7 +1338,7 @@ The default is 1, because Abaqus numbering starts at 1.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeElems">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeElems</code><span class="sig-paren">(</span><em>fil</em>, <em>elems</em>, <em>type</em>, <em>name='Eall'</em>, <em>eid=None</em>, <em>eofs=1</em>, <em>nofs=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeElems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeElems</code><span class="sig-paren">(</span><em>fil</em>, <em>elems</em>, <em>type</em>, <em>name='Eall'</em>, <em>eid=None</em>, <em>eofs=1</em>, <em>nofs=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write element group of given type.</p>
 <p>elems is the list with the element node numbers.
 The elements are added to the named element set.
@@ -1345,7 +1351,7 @@ If eid is specified, it contains the element numbers increased with eofs.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeSet">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeSet</code><span class="sig-paren">(</span><em>fil</em>, <em>type</em>, <em>name</em>, <em>set</em>, <em>ofs=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeSet" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeSet</code><span class="sig-paren">(</span><em>fil</em>, <em>type</em>, <em>name</em>, <em>set</em>, <em>ofs=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeSet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeSet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a named set of nodes or elements (type=NSET|ELSET)</p>
 <p><cite>set</cite> : an ndarray. <cite>set</cite> can be a list of node/element numbers,
 in which case the <cite>ofs</cite> value will be added to them,
@@ -1354,7 +1360,7 @@ or a list of names the name of another already defined set.</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeDistribution">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeDistribution</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeDistribution" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeDistribution</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeDistribution"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeDistribution" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a distribution table.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1382,7 +1388,7 @@ NB For the first line used in Abaqus as default, the element_or_node_number shou
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeDisplacements">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeDisplacements</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em>, <em>btype</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeDisplacements" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeDisplacements</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em>, <em>btype</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeDisplacements"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeDisplacements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write prescribed displacements, velocities or accelerations</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1410,7 +1416,7 @@ multiplied with the values to have the time history of the variable.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.fmtLoad">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtLoad</code><span class="sig-paren">(</span><em>key</em>, <em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.fmtLoad" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">fmtLoad</code><span class="sig-paren">(</span><em>key</em>, <em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#fmtLoad"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.fmtLoad" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a load input block.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1441,7 +1447,7 @@ multiplied with the values to have the time history of the variable.</li>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeAmplitude">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeAmplitude</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeAmplitude" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeAmplitude</code><span class="sig-paren">(</span><em>fil</em>, <em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeAmplitude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeAmplitude" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write Amplitude.</p>
 <p>Parameters:</p>
 <p>-<cite>prop</cite>: list of property records having an attribute <cite>amplitude</cite>.</p>
@@ -1461,7 +1467,7 @@ P.Prop(amplitude=amp,name=’ampl1’,options=’definition=TABULAR,smooth=0.1�
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeNodeResult">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeNodeResult</code><span class="sig-paren">(</span><em>fil</em>, <em>kind</em>, <em>keys</em>, <em>set='Nall'</em>, <em>output='FILE'</em>, <em>freq=1</em>, <em>globalaxes=False</em>, <em>lastmode=None</em>, <em>summary=False</em>, <em>total=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeNodeResult" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeNodeResult</code><span class="sig-paren">(</span><em>fil</em>, <em>kind</em>, <em>keys</em>, <em>set='Nall'</em>, <em>output='FILE'</em>, <em>freq=1</em>, <em>globalaxes=False</em>, <em>lastmode=None</em>, <em>summary=False</em>, <em>total=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeNodeResult"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeNodeResult" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a request for nodal result output to the .fil or .dat file.</p>
 <ul class="simple">
 <li><cite>keys</cite>: a list of NODE output identifiers</li>
@@ -1488,7 +1494,7 @@ easily call it with a <cite>Results</cite> dict as arguments.’</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeElemResult">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeElemResult</code><span class="sig-paren">(</span><em>fil</em>, <em>kind</em>, <em>keys</em>, <em>set='Eall'</em>, <em>output='FILE'</em>, <em>freq=1</em>, <em>pos=None</em>, <em>summary=False</em>, <em>total=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeElemResult" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeElemResult</code><span class="sig-paren">(</span><em>fil</em>, <em>kind</em>, <em>keys</em>, <em>set='Eall'</em>, <em>output='FILE'</em>, <em>freq=1</em>, <em>pos=None</em>, <em>summary=False</em>, <em>total=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeElemResult"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeElemResult" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a request for element result output to the .fil or .dat file.</p>
 <ul class="simple">
 <li><cite>keys</cite>: a list of ELEMENT output identifiers</li>
@@ -1523,13 +1529,13 @@ easily call it with a Results dict as arguments</p>
 
 <dl class="function">
 <dt id="plugins.fe_abq.writeFileOutput">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeFileOutput</code><span class="sig-paren">(</span><em>fil</em>, <em>resfreq=1</em>, <em>timemarks=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.writeFileOutput" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">writeFileOutput</code><span class="sig-paren">(</span><em>fil</em>, <em>resfreq=1</em>, <em>timemarks=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#writeFileOutput"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.writeFileOutput" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the FILE OUTPUT command for Abaqus/Explicit</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.fe_abq.exportMesh">
-<code class="descclassname">plugins.fe_abq.</code><code class="descname">exportMesh</code><span class="sig-paren">(</span><em>filename</em>, <em>mesh</em>, <em>eltype</em>, <em>header=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_abq.exportMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.fe_abq.</code><code class="descname">exportMesh</code><span class="sig-paren">(</span><em>filename</em>, <em>mesh</em>, <em>eltype</em>, <em>header=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#exportMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.exportMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a finite element mesh in Abaqus .inp format.</p>
 <p>This is a convenience function to quickly export a mesh to Abaqus
 without having to go through the whole setup of a complete
@@ -1550,6 +1556,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1567,7 +1574,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1575,7 +1582,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

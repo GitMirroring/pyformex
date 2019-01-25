@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>25. software — software.py &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>25. software — software.py &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="26. gui.widgets — A collection of custom widgets used in the pyFormex GUI" href="gui.widgets.html" />
     <link rel="prev" title="24. multi — Framework for multi-processing in pyFormex" href="multi.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="multi.html" title="24. multi — Framework for multi-processing in pyFormex"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">25. <code class="docutils literal notranslate"><span class="pre">software</span></code> — software.py</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@ moved here from utils.py.</p>
 <h2>25.1. Functions defined in module software<a class="headerlink" href="#functions-defined-in-module-software" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="software.checkVersion">
-<code class="descclassname">software.</code><code class="descname">checkVersion</code><span class="sig-paren">(</span><em>name</em>, <em>version</em>, <em>external=False</em><span class="sig-paren">)</span><a class="headerlink" href="#software.checkVersion" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkVersion</code><span class="sig-paren">(</span><em>name</em>, <em>version</em>, <em>external=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkVersion"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkVersion" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks a version of a program/module.</p>
 <p>name is either a module or an external program whose availability has
 been registered.
@@ -132,7 +138,7 @@ Returns -2 if no version found.</p>
 
 <dl class="function">
 <dt id="software.hasModule">
-<code class="descclassname">software.</code><code class="descname">hasModule</code><span class="sig-paren">(</span><em>name</em>, <em>check=False</em><span class="sig-paren">)</span><a class="headerlink" href="#software.hasModule" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">hasModule</code><span class="sig-paren">(</span><em>name</em>, <em>check=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#hasModule"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.hasModule" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test if we have the named module available.</p>
 <p>Returns a nonzero (version) string if the module is available,
 or an empty string if it is not.</p>
@@ -143,7 +149,7 @@ The optional argument check==True forces a new detection.</p>
 
 <dl class="function">
 <dt id="software.requireModule">
-<code class="descclassname">software.</code><code class="descname">requireModule</code><span class="sig-paren">(</span><em>name</em>, <em>version=None</em>, <em>comp='ge'</em><span class="sig-paren">)</span><a class="headerlink" href="#software.requireModule" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">requireModule</code><span class="sig-paren">(</span><em>name</em>, <em>version=None</em>, <em>comp='ge'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#requireModule"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.requireModule" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ensure that the named Python module/version is available.</p>
 <p>Checks that the specified module is available, and that its version
 number is not lower than the specified version.
@@ -156,13 +162,13 @@ error is raised.</p>
 
 <dl class="function">
 <dt id="software.checkAllModules">
-<code class="descclassname">software.</code><code class="descname">checkAllModules</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#software.checkAllModules" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkAllModules</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkAllModules"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkAllModules" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check the existence of all known modules.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.checkModule">
-<code class="descclassname">software.</code><code class="descname">checkModule</code><span class="sig-paren">(</span><em>name</em>, <em>ver=()</em>, <em>fatal=False</em>, <em>quiet=False</em><span class="sig-paren">)</span><a class="headerlink" href="#software.checkModule" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkModule</code><span class="sig-paren">(</span><em>name</em>, <em>ver=()</em>, <em>fatal=False</em>, <em>quiet=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkModule"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkModule" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check if the named Python module is available, and record its version.</p>
 <p>ver is a tuple of:</p>
 <ul class="simple">
@@ -178,7 +184,7 @@ The (name,version) pair is also inserted into the the_version dict.</p>
 
 <dl class="function">
 <dt id="software.hasExternal">
-<code class="descclassname">software.</code><code class="descname">hasExternal</code><span class="sig-paren">(</span><em>name</em>, <em>force=False</em><span class="sig-paren">)</span><a class="headerlink" href="#software.hasExternal" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">hasExternal</code><span class="sig-paren">(</span><em>name</em>, <em>force=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#hasExternal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.hasExternal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test if we have the external command ‘name’ available.</p>
 <p>Returns a nonzero string if the command is available,
 or an empty string if it is not.</p>
@@ -188,14 +194,14 @@ The result is remembered in the the_external dict.</p>
 
 <dl class="function">
 <dt id="software.requireExternal">
-<code class="descclassname">software.</code><code class="descname">requireExternal</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#software.requireExternal" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">requireExternal</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#requireExternal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.requireExternal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ensure that the named external program is available.</p>
 <p>If the module is not available, an error is raised.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.checkAllExternals">
-<code class="descclassname">software.</code><code class="descname">checkAllExternals</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#software.checkAllExternals" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkAllExternals</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkAllExternals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkAllExternals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check the existence of all known externals.</p>
 <p>Returns a dict with all the known externals, detected or not.
 The detected ones have a non-zero value, usually the version number.</p>
@@ -203,7 +209,7 @@ The detected ones have a non-zero value, usually the version number.</p>
 
 <dl class="function">
 <dt id="software.checkExternal">
-<code class="descclassname">software.</code><code class="descname">checkExternal</code><span class="sig-paren">(</span><em>name</em>, <em>command=None</em>, <em>answer=None</em>, <em>quiet=False</em><span class="sig-paren">)</span><a class="headerlink" href="#software.checkExternal" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkExternal</code><span class="sig-paren">(</span><em>name</em>, <em>command=None</em>, <em>answer=None</em>, <em>quiet=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkExternal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkExternal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check if the named external command is available on the system.</p>
 <p>name is the generic command name,
 command is the command as it will be executed to check its operation,
@@ -221,7 +227,7 @@ that can be checked by their name alone.</p>
 
 <dl class="function">
 <dt id="software.Shaders">
-<code class="descclassname">software.</code><code class="descname">Shaders</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#software.Shaders" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">Shaders</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#Shaders"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.Shaders" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of the available GPU shader programs.</p>
 <p>Shader programs are in the pyformex/glsl directory and consist
 at least of two files:
@@ -233,13 +239,13 @@ currently available. The default shader programs do not have the
 
 <dl class="function">
 <dt id="software.detectedSoftware">
-<code class="descclassname">software.</code><code class="descname">detectedSoftware</code><span class="sig-paren">(</span><em>all=True</em><span class="sig-paren">)</span><a class="headerlink" href="#software.detectedSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">detectedSoftware</code><span class="sig-paren">(</span><em>all=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#detectedSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.detectedSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a dict with all detected helper software</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.formatDict">
-<code class="descclassname">software.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em>, <em>indent=4</em><span class="sig-paren">)</span><a class="headerlink" href="#software.formatDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em>, <em>indent=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.formatDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a dict in nicely formatted Python source representation.</p>
 <p>Each (key,value) pair is formatted on a line of the form:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">value</span>
@@ -254,7 +260,7 @@ on a file and executed.</p>
 
 <dl class="function">
 <dt id="software.compareVersion">
-<code class="descclassname">software.</code><code class="descname">compareVersion</code><span class="sig-paren">(</span><em>has</em>, <em>want</em><span class="sig-paren">)</span><a class="headerlink" href="#software.compareVersion" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">compareVersion</code><span class="sig-paren">(</span><em>has</em>, <em>want</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#compareVersion"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.compareVersion" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether a detected version matches the requirements.</p>
 <p>has is the version string detected.
 want is the required version string, possibly preceded by one
@@ -280,13 +286,13 @@ version than x.y.z.</p>
 
 <dl class="function">
 <dt id="software.checkDict">
-<code class="descclassname">software.</code><code class="descname">checkDict</code><span class="sig-paren">(</span><em>has</em>, <em>want</em><span class="sig-paren">)</span><a class="headerlink" href="#software.checkDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkDict</code><span class="sig-paren">(</span><em>has</em>, <em>want</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check that software dict has has the versions required in want</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.checkSoftware">
-<code class="descclassname">software.</code><code class="descname">checkSoftware</code><span class="sig-paren">(</span><em>req</em>, <em>report=False</em><span class="sig-paren">)</span><a class="headerlink" href="#software.checkSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">checkSoftware</code><span class="sig-paren">(</span><em>req</em>, <em>report=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#checkSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.checkSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check that we have the matching components</p>
 <p>Returns True or False.
 If report=True, also returns a string with a full report.</p>
@@ -294,31 +300,31 @@ If report=True, also returns a string with a full report.</p>
 
 <dl class="function">
 <dt id="software.registerSoftware">
-<code class="descclassname">software.</code><code class="descname">registerSoftware</code><span class="sig-paren">(</span><em>req</em><span class="sig-paren">)</span><a class="headerlink" href="#software.registerSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">registerSoftware</code><span class="sig-paren">(</span><em>req</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#registerSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.registerSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Register the current values of required software</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.soft2config">
-<code class="descclassname">software.</code><code class="descname">soft2config</code><span class="sig-paren">(</span><em>soft</em><span class="sig-paren">)</span><a class="headerlink" href="#software.soft2config" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">soft2config</code><span class="sig-paren">(</span><em>soft</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#soft2config"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.soft2config" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert software collection to config</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.config2soft">
-<code class="descclassname">software.</code><code class="descname">config2soft</code><span class="sig-paren">(</span><em>conf</em><span class="sig-paren">)</span><a class="headerlink" href="#software.config2soft" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">config2soft</code><span class="sig-paren">(</span><em>conf</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#config2soft"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.config2soft" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert software collection from config</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.storeSoftware">
-<code class="descclassname">software.</code><code class="descname">storeSoftware</code><span class="sig-paren">(</span><em>soft</em>, <em>fn</em>, <em>mode='pretty'</em><span class="sig-paren">)</span><a class="headerlink" href="#software.storeSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">storeSoftware</code><span class="sig-paren">(</span><em>soft</em>, <em>fn</em>, <em>mode='pretty'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#storeSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.storeSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Store the software collection on file.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.readSoftware">
-<code class="descclassname">software.</code><code class="descname">readSoftware</code><span class="sig-paren">(</span><em>fn</em>, <em>mode='python'</em><span class="sig-paren">)</span><a class="headerlink" href="#software.readSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">readSoftware</code><span class="sig-paren">(</span><em>fn</em>, <em>mode='python'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#readSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.readSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the software collection from file.</p>
 <ul class="simple">
 <li><cite>mode</cite> = ‘pretty’: readable, editable</li>
@@ -335,6 +341,7 @@ If report=True, also returns a string with a full report.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -352,7 +359,7 @@ If report=True, also returns a string with a full report.</p>
         <li class="right" >
           <a href="multi.html" title="24. multi — Framework for multi-processing in pyFormex"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -360,7 +367,7 @@ If report=True, also returns a string with a full report.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

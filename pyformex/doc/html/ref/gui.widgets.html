@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="27. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
     <link rel="prev" title="25. software — software.py" href="software.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="software.html" title="25. software — software.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">26. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — A collection of custom widgets used in the pyFormex GUI</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -120,7 +126,7 @@ Qt widgets directly.</p>
 <h2>26.1. Classes defined in module gui.widgets<a class="headerlink" href="#classes-defined-in-module-gui-widgets" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.widgets.InputItem">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputItem</code><span class="sig-paren">(</span><em>name</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputItem</code><span class="sig-paren">(</span><em>name</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputItem" title="Permalink to this definition">¶</a></dt>
 <dd><p>A single input item.</p>
 <p>This is the base class for widgets holding a single input item.
 A single input item is any item that is treated as a unit and
@@ -209,25 +215,25 @@ redefine both the value() and the setValue() methods.</p>
 input field on display of the dialog.</p>
 <dl class="method">
 <dt id="gui.widgets.InputItem.name">
-<code class="descname">name</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem.name" title="Permalink to this definition">¶</a></dt>
+<code class="descname">name</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputItem.name"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputItem.name" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the name of the InputItem.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputItem.text">
-<code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem.text" title="Permalink to this definition">¶</a></dt>
+<code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputItem.text"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputItem.text" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the displayed text of the InputItem.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputItem.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputItem.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputItem.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputItem.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputItem.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputItem.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputItem.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -235,14 +241,14 @@ input field on display of the dialog.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputInfo">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputInfo</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInfo" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputInfo</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInfo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInfo" title="Permalink to this definition">¶</a></dt>
 <dd><p>An unchangeable input field with a label in front.</p>
 <p>It is just like an InputString, but the text can not be edited.
 The value should be a simple string without newlines.</p>
 <p>There are no specific options.</p>
 <dl class="method">
 <dt id="gui.widgets.InputInfo.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInfo.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInfo.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInfo.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
@@ -268,14 +274,14 @@ The value should be a simple string without newlines.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputLabel">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputLabel</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputLabel" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputLabel</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputLabel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputLabel" title="Permalink to this definition">¶</a></dt>
 <dd><p>An unchangeable information field.</p>
 <p>The value is displayed as a string, but may contain more complex texts.</p>
 <p>By default, the text format will be guessed to be either plain text,
 ReStructuredText ot html. Specify plain=True to display in plain text.</p>
 <dl class="method">
 <dt id="gui.widgets.InputLabel.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputLabel.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputLabel.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputLabel.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -301,7 +307,7 @@ ReStructuredText ot html. Specify plain=True to display in plain text.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputString">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputString</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>max=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputString" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputString</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>max=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputString"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputString" title="Permalink to this definition">¶</a></dt>
 <dd><p>A string input field with a label in front.</p>
 <p>If the type of value is not a string, the input string
 will be eval’ed before returning.</p>
@@ -311,13 +317,13 @@ will be eval’ed before returning.</p>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputString.show">
-<code class="descname">show</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputString.show" title="Permalink to this definition">¶</a></dt>
+<code class="descname">show</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputString.show"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputString.show" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select all text on first display.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputString.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputString.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputString.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputString.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
@@ -343,7 +349,7 @@ will be eval’ed before returning.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputText">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputText</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputText" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputText</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputText" title="Permalink to this definition">¶</a></dt>
 <dd><p>A scrollable text input field with a label in front.</p>
 <p>By default, the text format will be guessed to be either plain text,
 ReStructuredText ot html.</p>
@@ -352,19 +358,19 @@ ReStructuredText ot html.</p>
 before returning.</p>
 <dl class="method">
 <dt id="gui.widgets.InputText.show">
-<code class="descname">show</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputText.show" title="Permalink to this definition">¶</a></dt>
+<code class="descname">show</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputText.show"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputText.show" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select all text on first display.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputText.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputText.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputText.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputText.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputText.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputText.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputText.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputText.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -384,7 +390,7 @@ before returning.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputBool">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputBool</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputBool" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputBool</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputBool"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputBool" title="Permalink to this definition">¶</a></dt>
 <dd><p>A boolean input item.</p>
 <p>Creates a new checkbox for the input of a boolean value.</p>
 <p>Displays the name next to a checkbox, which will initially be set
@@ -400,19 +406,19 @@ be retrieved.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputBool.text">
-<code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputBool.text" title="Permalink to this definition">¶</a></dt>
+<code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputBool.text"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputBool.text" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the displayed text.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputBool.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputBool.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputBool.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputBool.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputBool.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputBool.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputBool.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputBool.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -426,7 +432,7 @@ be retrieved.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputList">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputList</code><span class="sig-paren">(</span><em>name</em>, <em>default=[]</em>, <em>choices=[]</em>, <em>sort=False</em>, <em>single=False</em>, <em>check=False</em>, <em>fast_sel=False</em>, <em>maxh=-1</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputList</code><span class="sig-paren">(</span><em>name</em>, <em>default=[]</em>, <em>choices=[]</em>, <em>sort=False</em>, <em>single=False</em>, <em>check=False</em>, <em>fast_sel=False</em>, <em>maxh=-1</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList" title="Permalink to this definition">¶</a></dt>
 <dd><p>A list selection InputItem.</p>
 <p>A list selection is a widget allowing the selection of zero, one or more
 items from a list.</p>
@@ -446,37 +452,37 @@ widget the required height to show all items</p>
 are returned. This option sets single==False.</p>
 <dl class="method">
 <dt id="gui.widgets.InputList.setSelected">
-<code class="descname">setSelected</code><span class="sig-paren">(</span><em>selected</em>, <em>flag=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.setSelected" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setSelected</code><span class="sig-paren">(</span><em>selected</em>, <em>flag=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList.setSelected"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList.setSelected" title="Permalink to this definition">¶</a></dt>
 <dd><p>Mark the specified items as selected or not.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputList.setChecked">
-<code class="descname">setChecked</code><span class="sig-paren">(</span><em>selected</em>, <em>flag=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.setChecked" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setChecked</code><span class="sig-paren">(</span><em>selected</em>, <em>flag=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList.setChecked"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList.setChecked" title="Permalink to this definition">¶</a></dt>
 <dd><p>Mark the specified items as checked or not.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputList.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputList.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputList.setAll">
-<code class="descname">setAll</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.setAll" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setAll</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList.setAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList.setAll" title="Permalink to this definition">¶</a></dt>
 <dd><p>Mark all items as selected/checked.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputList.setNone">
-<code class="descname">setNone</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputList.setNone" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setNone</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputList.setNone"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputList.setNone" title="Permalink to this definition">¶</a></dt>
 <dd><p>Mark all items as not selected/checked.</p>
 </dd></dl>
 
@@ -496,7 +502,7 @@ are returned. This option sets single==False.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputCombo">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputCombo</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>choices=[]</em>, <em>onselect=None</em>, <em>func=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputCombo</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>choices=[]</em>, <em>onselect=None</em>, <em>func=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputCombo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputCombo" title="Permalink to this definition">¶</a></dt>
 <dd><p>A combobox InputItem.</p>
 <p>A combobox is a widget allowing the selection of an item from a drop
 down list.</p>
@@ -510,19 +516,19 @@ whenever the current selection changes. The function is passed the
 selected option string</p>
 <dl class="method">
 <dt id="gui.widgets.InputCombo.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputCombo.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputCombo.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputCombo.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputCombo.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputCombo.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s current value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputCombo.setChoices">
-<code class="descname">setChoices</code><span class="sig-paren">(</span><em>choices</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputCombo.setChoices" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setChoices</code><span class="sig-paren">(</span><em>choices</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputCombo.setChoices"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputCombo.setChoices" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s choices.</p>
 <p>This also sets the current value to the first in the list.</p>
 </dd></dl>
@@ -543,7 +549,7 @@ selected option string</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputRadio">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputRadio</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>choices=[]</em>, <em>direction='h'</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputRadio" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputRadio</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>choices=[]</em>, <em>direction='h'</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputRadio"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputRadio" title="Permalink to this definition">¶</a></dt>
 <dd><p>A radiobuttons InputItem.</p>
 <p>Radio buttons are a set of buttons used to select a value from a list.</p>
 <p>choices is a list/tuple of possible values.
@@ -555,13 +561,13 @@ of which the default will initially be pressed.
 If direction == ‘v’, the options are in a vbox.</p>
 <dl class="method">
 <dt id="gui.widgets.InputRadio.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputRadio.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputRadio.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputRadio.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputRadio.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputRadio.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputRadio.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputRadio.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -581,7 +587,7 @@ If direction == ‘v’, the options are in a vbox.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputPush">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputPush</code><span class="sig-paren">(</span><em>name</em>, <em>value=None</em>, <em>choices=[]</em>, <em>direction='h'</em>, <em>count=0</em>, <em>icon=None</em>, <em>iconsonly=False</em>, <em>func=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputPush</code><span class="sig-paren">(</span><em>name</em>, <em>value=None</em>, <em>choices=[]</em>, <em>direction='h'</em>, <em>count=0</em>, <em>icon=None</em>, <em>iconsonly=False</em>, <em>func=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPush"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPush" title="Permalink to this definition">¶</a></dt>
 <dd><p>A pushbuttons InputItem.</p>
 <p>Creates pushbuttons for the selection of a value from a list.</p>
 <p>choices is a list/tuple of possible values.
@@ -601,31 +607,31 @@ unchanged. If no function is specified, the value can not be changed.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputPush.setText">
-<code class="descname">setText</code><span class="sig-paren">(</span><em>text</em>, <em>index=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.setText" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setText</code><span class="sig-paren">(</span><em>text</em>, <em>index=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPush.setText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPush.setText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the text on button index.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPush.setIcon">
-<code class="descname">setIcon</code><span class="sig-paren">(</span><em>icon</em>, <em>index=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.setIcon" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setIcon</code><span class="sig-paren">(</span><em>icon</em>, <em>index=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPush.setIcon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPush.setIcon" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the icon on button index.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPush.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPush.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPush.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPush.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPush.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPush.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPush.doFunc">
-<code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPush.doFunc" title="Permalink to this definition">¶</a></dt>
+<code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPush.doFunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPush.doFunc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value by calling the button’s func</p>
 </dd></dl>
 
@@ -645,7 +651,7 @@ unchanged. If no function is specified, the value can not be changed.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputInteger">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputInteger</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInteger" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputInteger</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger" title="Permalink to this definition">¶</a></dt>
 <dd><p>An integer input item.</p>
 <p>Options:</p>
 <ul class="simple">
@@ -653,19 +659,19 @@ unchanged. If no function is specified, the value can not be changed.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputInteger.show">
-<code class="descname">show</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInteger.show" title="Permalink to this definition">¶</a></dt>
+<code class="descname">show</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger.show"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger.show" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select all text on first display.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputInteger.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInteger.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputInteger.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputInteger.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -685,23 +691,23 @@ unchanged. If no function is specified, the value can not be changed.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputFloat">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFloat</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFloat" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFloat</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFloat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFloat" title="Permalink to this definition">¶</a></dt>
 <dd><p>A float input item.</p>
 <dl class="method">
 <dt id="gui.widgets.InputFloat.show">
-<code class="descname">show</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFloat.show" title="Permalink to this definition">¶</a></dt>
+<code class="descname">show</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFloat.show"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFloat.show" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select all text on first display.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputFloat.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFloat.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFloat.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFloat.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputFloat.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFloat.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFloat.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFloat.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -721,7 +727,7 @@ unchanged. If no function is specified, the value can not be changed.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputTable">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputTable</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>celltype=None</em>, <em>rowtype=None</em>, <em>coltype=None</em>, <em>edit=True</em>, <em>resize=None</em>, <em>autowidth=True</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputTable" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputTable</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>celltype=None</em>, <em>rowtype=None</em>, <em>coltype=None</em>, <em>edit=True</em>, <em>resize=None</em>, <em>autowidth=True</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputTable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputTable" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input item for tabular data.</p>
 <ul>
 <li><p class="first"><cite>value</cite>: a 2-D array of items, with <cite>nrow</cite> rows and <cite>ncol</cite> columns.</p>
@@ -740,7 +746,7 @@ may be passed</p>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputTable.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputTable.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputTable.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputTable.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
@@ -766,7 +772,7 @@ may be passed</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputSlider">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputSlider</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputSlider" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputSlider</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputSlider"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputSlider" title="Permalink to this definition">¶</a></dt>
 <dd><p>An integer input item using a slider.</p>
 <p>Options:</p>
 <ul class="simple">
@@ -814,7 +820,7 @@ when the user releases the slider.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputFSlider">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFSlider</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFSlider" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFSlider</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFSlider"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFSlider" title="Permalink to this definition">¶</a></dt>
 <dd><p>A float input item using a slider.</p>
 <p>Options:</p>
 <ul class="simple">
@@ -863,18 +869,18 @@ when the user releases the slider.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputPoint">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputPoint</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>ndim=3</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPoint" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputPoint</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>ndim=3</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPoint"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPoint" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 2D/3D point/vector input item.</p>
 <p>The default gives fields x, y and z. With ndim=2, only x and y.</p>
 <dl class="method">
 <dt id="gui.widgets.InputPoint.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPoint.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPoint.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPoint.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputPoint.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputPoint.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputPoint.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputPoint.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -894,17 +900,17 @@ when the user releases the slider.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputIVector">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputIVector</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputIVector" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputIVector</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputIVector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputIVector" title="Permalink to this definition">¶</a></dt>
 <dd><p>A vector of int values.</p>
 <dl class="method">
 <dt id="gui.widgets.InputIVector.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputIVector.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputIVector.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputIVector.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputIVector.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputIVector.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputIVector.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputIVector.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -924,7 +930,7 @@ when the user releases the slider.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputButton">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputButton</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputButton</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>A button input item.</p>
 <p>The button input field is a button displaying the current value.
 Clicking on the button executes a function responsible for changing
@@ -939,7 +945,7 @@ unchanged. If no function is specified, the value can not be changed.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputButton.doFunc">
-<code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputButton.doFunc" title="Permalink to this definition">¶</a></dt>
+<code class="descname">doFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputButton.doFunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputButton.doFunc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value by calling the button’s func</p>
 </dd></dl>
 
@@ -971,7 +977,7 @@ unchanged. If no function is specified, the value can not be changed.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputFilename">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFilename</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>filter='*'</em>, <em>exist=False</em>, <em>preview=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFilename" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFilename</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>filter='*'</em>, <em>exist=False</em>, <em>preview=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>A filename input item.</p>
 <p>This is a button input field displaying a file name.
 Clicking on the button pops up a file dialog.</p>
@@ -988,7 +994,7 @@ inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputFilename.changeFilename">
-<code class="descname">changeFilename</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFilename.changeFilename" title="Permalink to this definition">¶</a></dt>
+<code class="descname">changeFilename</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename.changeFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename.changeFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Pop up a FileDialog to change the filename</p>
 </dd></dl>
 
@@ -1026,7 +1032,7 @@ inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputColor">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputColor</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputColor" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputColor</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>A color input item.
 Creates a new color input field with a label in front.</p>
 <p>The color input field is a button displaying the current color.
@@ -1041,7 +1047,7 @@ be retrieved.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputColor.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputColor.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputColor.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputColor.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -1067,7 +1073,7 @@ be retrieved.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputFont">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFont</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFont" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFont</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input item to select a font.</p>
 <dl class="method">
 <dt id="gui.widgets.InputFont.name">
@@ -1097,13 +1103,13 @@ be retrieved.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputFile">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFile</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>pattern='*'</em>, <em>exist=False</em>, <em>multi=False</em>, <em>dir=False</em>, <em>compr=False</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFile" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFile</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>pattern='*'</em>, <em>exist=False</em>, <em>multi=False</em>, <em>dir=False</em>, <em>compr=False</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input item to select a file.</p>
 <p>The following arguments are passed to the FileDialog widget:
 value,pattern,exist,multi,dir,compr.</p>
 <dl class="method">
 <dt id="gui.widgets.InputFile.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputFile.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFile.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFile.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
@@ -1123,7 +1129,7 @@ value,pattern,exist,multi,dir,compr.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputWidget">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputWidget</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputWidget" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputWidget</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputWidget"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputWidget" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input item containing any other widget.</p>
 <p>The widget should have:</p>
 <ul class="simple">
@@ -1136,19 +1142,19 @@ specified in the dict.</li>
 <p>The return value of this item is an OrderedDict.</p>
 <dl class="method">
 <dt id="gui.widgets.InputWidget.text">
-<code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputWidget.text" title="Permalink to this definition">¶</a></dt>
+<code class="descname">text</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputWidget.text"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputWidget.text" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the displayed text.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputWidget.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputWidget.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputWidget.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputWidget.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputWidget.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputWidget.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputWidget.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputWidget.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -1162,7 +1168,7 @@ specified in the dict.</li>
 
 <dl class="class">
 <dt id="gui.widgets.InputForm">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputForm</code><a class="headerlink" href="#gui.widgets.InputForm" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputForm</code><a class="reference internal" href="../_modules/gui/widgets.html#InputForm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputForm" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input form.</p>
 <p>The input form is a layout box in which the items are layed out
 vertically. The layout can also contain any number of tab widgets
@@ -1171,7 +1177,7 @@ in which items can be layed out using tab pages.</p>
 
 <dl class="class">
 <dt id="gui.widgets.ScrollForm">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ScrollForm</code><a class="headerlink" href="#gui.widgets.ScrollForm" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ScrollForm</code><a class="reference internal" href="../_modules/gui/widgets.html#ScrollForm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ScrollForm" title="Permalink to this definition">¶</a></dt>
 <dd><p>An scrolling input form.</p>
 <p>The input form is a layout box in which the items are layed out
 vertically. The layout can also contain any number of tab widgets
@@ -1180,17 +1186,17 @@ in which items can be layed out using tab pages.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputGroup">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputGroup</code><span class="sig-paren">(</span><em>name</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputGroup" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputGroup</code><span class="sig-paren">(</span><em>name</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputGroup"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputGroup" title="Permalink to this definition">¶</a></dt>
 <dd><p>A boxed group of InputItems.</p>
 <dl class="method">
 <dt id="gui.widgets.InputGroup.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputGroup.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputGroup.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputGroup.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputGroup.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputGroup.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputGroup.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputGroup.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -1198,13 +1204,13 @@ in which items can be layed out using tab pages.</p>
 
 <dl class="class">
 <dt id="gui.widgets.InputTab">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputTab</code><span class="sig-paren">(</span><em>name</em>, <em>tab</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputTab" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputTab</code><span class="sig-paren">(</span><em>name</em>, <em>tab</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputTab"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputTab" title="Permalink to this definition">¶</a></dt>
 <dd><p>A tab page in an input form.</p>
 </dd></dl>
 
 <dl class="class">
 <dt id="gui.widgets.InputDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputDialog</code><span class="sig-paren">(</span><em>items</em>, <em>caption=None</em>, <em>parent=None</em>, <em>flags=None</em>, <em>actions=None</em>, <em>default=None</em>, <em>store=None</em>, <em>prefix=''</em>, <em>autoprefix=False</em>, <em>flat=None</em>, <em>modal=None</em>, <em>enablers=[]</em>, <em>scroll=False</em>, <em>size=None</em>, <em>align_right=False</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputDialog</code><span class="sig-paren">(</span><em>items</em>, <em>caption=None</em>, <em>parent=None</em>, <em>flags=None</em>, <em>actions=None</em>, <em>default=None</em>, <em>store=None</em>, <em>prefix=''</em>, <em>autoprefix=False</em>, <em>flat=None</em>, <em>modal=None</em>, <em>enablers=[]</em>, <em>scroll=False</em>, <em>size=None</em>, <em>align_right=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A dialog widget to interactively set the value of one or more items.</p>
 <p>Overview</p>
 <p>The pyFormex user has full access to the Qt4 framework on which the
@@ -1263,7 +1269,7 @@ combo or group. Also, any input field should only have one enabler!</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.InputDialog.add_items">
-<code class="descname">add_items</code><span class="sig-paren">(</span><em>items</em>, <em>form</em>, <em>prefix=''</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.add_items" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add_items</code><span class="sig-paren">(</span><em>items</em>, <em>form</em>, <em>prefix=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_items"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_items" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add input items to form.</p>
 <p>items is a list of input item data
 layout is the widget layout where the input widgets will be added</p>
@@ -1271,37 +1277,37 @@ layout is the widget layout where the input widgets will be added</p>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.add_tab">
-<code class="descname">add_tab</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.add_tab" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add_tab</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_tab"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_tab" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a Tab page of input items.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.add_group">
-<code class="descname">add_group</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.add_group" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add_group</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_group"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_group" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a group of input items.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.add_input">
-<code class="descname">add_input</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>**item</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.add_input" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add_input</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>**item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_input"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_input" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a single input item to the form.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.timeout">
-<code class="descname">timeout</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.timeout" title="Permalink to this definition">¶</a></dt>
+<code class="descname">timeout</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.timeout"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.timeout" title="Permalink to this definition">¶</a></dt>
 <dd><p>Hide the dialog and set the result code to TIMEOUT</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.timedOut">
-<code class="descname">timedOut</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.timedOut" title="Permalink to this definition">¶</a></dt>
+<code class="descname">timedOut</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.timedOut"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.timedOut" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns True if the result code was set to TIMEOUT</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.show">
-<code class="descname">show</code><span class="sig-paren">(</span><em>timeout=None</em>, <em>timeoutfunc=None</em>, <em>modal=False</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.show" title="Permalink to this definition">¶</a></dt>
+<code class="descname">show</code><span class="sig-paren">(</span><em>timeout=None</em>, <em>timeoutfunc=None</em>, <em>modal=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.show"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.show" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show the dialog.</p>
 <p>For a non-modal dialog, the user has to call this function to
 display the dialog.
@@ -1311,7 +1317,7 @@ For a modal dialog, this is implicitely executed by getResults().</p>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.acceptData">
-<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide2.QtWidgets.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.acceptData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide2.QtWidgets.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.acceptData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.acceptData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the dialog’s return value from the field values.</p>
 <p>This function is connected to the ‘accepted()’ signal.
 Modal dialogs should normally not need to call it.
@@ -1322,7 +1328,7 @@ would close the dialog).</p>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.updateData">
-<code class="descname">updateData</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.updateData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">updateData</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.updateData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.updateData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update a dialog from the data in given dictionary.</p>
 <p>d is a dictionary where the keys are field names in the dialog.
 The values will be set in the corresponding input items.</p>
@@ -1330,7 +1336,7 @@ The values will be set in the corresponding input items.</p>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.getResults">
-<code class="descname">getResults</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.InputDialog.getResults" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getResults</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.getResults"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.getResults" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the results from the input dialog.</p>
 <p>This fuction is used to present a modal dialog to the user (i.e. a
 dialog that must be ended before the user can continue with the
@@ -1353,13 +1359,13 @@ Its value will be one of ACCEPTED, REJECTED ot TIMEOUT.</p>
 
 <dl class="class">
 <dt id="gui.widgets.ListWidget">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ListWidget</code><span class="sig-paren">(</span><em>maxh=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListWidget" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ListWidget</code><span class="sig-paren">(</span><em>maxh=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ListWidget"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ListWidget" title="Permalink to this definition">¶</a></dt>
 <dd><p>A customized QListWidget with ability to compute its required size.</p>
 </dd></dl>
 
 <dl class="class">
 <dt id="gui.widgets.TableModel">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">TableModel</code><span class="sig-paren">(</span><em>data</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>celltype=None</em>, <em>rowtype=None</em>, <em>coltype=None</em>, <em>edit=True</em>, <em>resize=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">TableModel</code><span class="sig-paren">(</span><em>data</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>celltype=None</em>, <em>rowtype=None</em>, <em>coltype=None</em>, <em>edit=True</em>, <em>resize=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel" title="Permalink to this definition">¶</a></dt>
 <dd><p>A model representing a two-dimensional array of items.</p>
 <ul class="simple">
 <li><cite>data</cite>: any tabular data organized in a fixed number of rows and colums.
@@ -1393,7 +1399,7 @@ If <cite>rowtype</cite> is specified, the number of rows can not be changed.</li
 </ul>
 <dl class="method">
 <dt id="gui.widgets.TableModel.makeEditable">
-<code class="descname">makeEditable</code><span class="sig-paren">(</span><em>edit=True</em>, <em>resize=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.makeEditable" title="Permalink to this definition">¶</a></dt>
+<code class="descname">makeEditable</code><span class="sig-paren">(</span><em>edit=True</em>, <em>resize=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.makeEditable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.makeEditable" title="Permalink to this definition">¶</a></dt>
 <dd><p>Make the table editable or not.</p>
 <ul class="simple">
 <li><cite>edit</cite>: bool: makes the items in the table editable or not.</li>
@@ -1404,62 +1410,62 @@ it is set equal to the <cite>edit</cite>.</li>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.rowCount">
-<code class="descname">rowCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.rowCount" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rowCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.rowCount"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.rowCount" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return number of rows in the table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.columnCount">
-<code class="descname">columnCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.columnCount" title="Permalink to this definition">¶</a></dt>
+<code class="descname">columnCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.columnCount"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.columnCount" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return number of columns in the table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.data">
-<code class="descname">data</code><span class="sig-paren">(</span><em>index</em>, <em>role</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.data" title="Permalink to this definition">¶</a></dt>
+<code class="descname">data</code><span class="sig-paren">(</span><em>index</em>, <em>role</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.data"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.data" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the data at the specified index</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.cellType">
-<code class="descname">cellType</code><span class="sig-paren">(</span><em>r</em>, <em>c</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.cellType" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cellType</code><span class="sig-paren">(</span><em>r</em>, <em>c</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.cellType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.cellType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the type of the item at the specified position</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.setCellData">
-<code class="descname">setCellData</code><span class="sig-paren">(</span><em>r</em>, <em>c</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.setCellData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setCellData</code><span class="sig-paren">(</span><em>r</em>, <em>c</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.setCellData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.setCellData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 <p>This changes the stored data, not the interface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.setData">
-<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.setData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.setData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.setData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.headerData">
-<code class="descname">headerData</code><span class="sig-paren">(</span><em>col</em>, <em>orientation</em>, <em>role</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.headerData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">headerData</code><span class="sig-paren">(</span><em>col</em>, <em>orientation</em>, <em>role</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.headerData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.headerData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the header data for the sepcified row or column</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.insertRows">
-<code class="descname">insertRows</code><span class="sig-paren">(</span><em>row=None</em>, <em>count=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.insertRows" title="Permalink to this definition">¶</a></dt>
+<code class="descname">insertRows</code><span class="sig-paren">(</span><em>row=None</em>, <em>count=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.insertRows"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.insertRows" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert row(s) in table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.removeRows">
-<code class="descname">removeRows</code><span class="sig-paren">(</span><em>row=None</em>, <em>count=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.removeRows" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeRows</code><span class="sig-paren">(</span><em>row=None</em>, <em>count=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.removeRows"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.removeRows" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove row(s) from table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.flags">
-<code class="descname">flags</code><span class="sig-paren">(</span><em>index</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TableModel.flags" title="Permalink to this definition">¶</a></dt>
+<code class="descname">flags</code><span class="sig-paren">(</span><em>index</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.flags"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.flags" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the TableModel flags.</p>
 </dd></dl>
 
@@ -1467,7 +1473,7 @@ it is set equal to the <cite>edit</cite>.</li>
 
 <dl class="class">
 <dt id="gui.widgets.ArrayModel">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ArrayModel</code><span class="sig-paren">(</span><em>data</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>edit=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ArrayModel</code><span class="sig-paren">(</span><em>data</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>edit=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel" title="Permalink to this definition">¶</a></dt>
 <dd><p>A model representing a two-dimensional numpy array.</p>
 <ul class="simple">
 <li><cite>data</cite>: a numpy array with two dimensions.</li>
@@ -1478,7 +1484,7 @@ the data readonly.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.makeEditable">
-<code class="descname">makeEditable</code><span class="sig-paren">(</span><em>edit=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.makeEditable" title="Permalink to this definition">¶</a></dt>
+<code class="descname">makeEditable</code><span class="sig-paren">(</span><em>edit=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.makeEditable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.makeEditable" title="Permalink to this definition">¶</a></dt>
 <dd><p>Make the table editable or not.</p>
 <ul class="simple">
 <li><cite>edit</cite>: bool: makes the items in the table editable or not.</li>
@@ -1487,37 +1493,37 @@ the data readonly.</li>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.rowCount">
-<code class="descname">rowCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.rowCount" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rowCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.rowCount"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.rowCount" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return number of rows in the table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.columnCount">
-<code class="descname">columnCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.columnCount" title="Permalink to this definition">¶</a></dt>
+<code class="descname">columnCount</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.columnCount"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.columnCount" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return number of columns in the table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.cellType">
-<code class="descname">cellType</code><span class="sig-paren">(</span><em>r</em>, <em>c</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.cellType" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cellType</code><span class="sig-paren">(</span><em>r</em>, <em>c</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.cellType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.cellType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the type of the item at the specified position</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.setData">
-<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.setData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.setData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.setData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.headerData">
-<code class="descname">headerData</code><span class="sig-paren">(</span><em>col</em>, <em>orientation</em>, <em>role</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.headerData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">headerData</code><span class="sig-paren">(</span><em>col</em>, <em>orientation</em>, <em>role</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.headerData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.headerData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the header data for the sepcified row or column</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.flags">
-<code class="descname">flags</code><span class="sig-paren">(</span><em>index</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ArrayModel.flags" title="Permalink to this definition">¶</a></dt>
+<code class="descname">flags</code><span class="sig-paren">(</span><em>index</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.flags"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.flags" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the TableModel flags.</p>
 </dd></dl>
 
@@ -1525,7 +1531,7 @@ the data readonly.</li>
 
 <dl class="class">
 <dt id="gui.widgets.Table">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">Table</code><span class="sig-paren">(</span><em>data</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>label=None</em>, <em>celltype=None</em>, <em>rowtype=None</em>, <em>coltype=None</em>, <em>edit=True</em>, <em>resize=None</em>, <em>parent=None</em>, <em>autowidth=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.Table" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">Table</code><span class="sig-paren">(</span><em>data</em>, <em>chead=None</em>, <em>rhead=None</em>, <em>label=None</em>, <em>celltype=None</em>, <em>rowtype=None</em>, <em>coltype=None</em>, <em>edit=True</em>, <em>resize=None</em>, <em>parent=None</em>, <em>autowidth=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#Table"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.Table" title="Permalink to this definition">¶</a></dt>
 <dd><p>A widget to show/edit a two-dimensional array of items.</p>
 <ul>
 <li><p class="first"><cite>data</cite>: a 2-D array of items, with <cite>nrow</cite> rows and <cite>ncol</cite> columns.</p>
@@ -1549,19 +1555,19 @@ TableModel or ArrayModel may be passed</p>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.Table.colWidths">
-<code class="descname">colWidths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.Table.colWidths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">colWidths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#Table.colWidths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.Table.colWidths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the width of the columns in the table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.Table.rowHeights">
-<code class="descname">rowHeights</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.Table.rowHeights" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rowHeights</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#Table.rowHeights"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.Table.rowHeights" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the height of the rows in the table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.Table.update">
-<code class="descname">update</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.Table.update" title="Permalink to this definition">¶</a></dt>
+<code class="descname">update</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#Table.update"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.Table.update" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the table.</p>
 <p>This method should be called to update the widget when the data of
 the table have changed. If autowidth is True, this will also
@@ -1570,7 +1576,7 @@ adjust the column widths.</p>
 
 <dl class="method">
 <dt id="gui.widgets.Table.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.Table.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#Table.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.Table.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the Table’s value.</p>
 </dd></dl>
 
@@ -1578,7 +1584,7 @@ adjust the column widths.</p>
 
 <dl class="class">
 <dt id="gui.widgets.FileDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">FileDialog</code><span class="sig-paren">(</span><em>path='.'</em>, <em>pattern='*'</em>, <em>exist=False</em>, <em>multi=False</em>, <em>dir=False</em>, <em>compr=False</em>, <em>button=None</em>, <em>sidebar=None</em>, <em>caption=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.FileDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">FileDialog</code><span class="sig-paren">(</span><em>path='.'</em>, <em>pattern='*'</em>, <em>exist=False</em>, <em>multi=False</em>, <em>dir=False</em>, <em>compr=False</em>, <em>button=None</em>, <em>sidebar=None</em>, <em>caption=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A file selection dialog.</p>
 <p>The FileDialog dialog is a special purpose complex dialog widget
 that allows to interactively select a file or directory from the file
@@ -1624,13 +1630,13 @@ existing files can be selected.</p>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.FileDialog.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.FileDialog.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the selected value</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.FileDialog.getResults">
-<code class="descname">getResults</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.FileDialog.getResults" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getResults</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog.getResults"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog.getResults" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask the user to fill in the dialog.</p>
 <p>Returns a dict.
 If the user accepts the results, the dict has a single entry with
@@ -1640,7 +1646,7 @@ If the user hits CANCEL or ESC, an empty dict is returned.</p>
 
 <dl class="method">
 <dt id="gui.widgets.FileDialog.getFilename">
-<code class="descname">getFilename</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.FileDialog.getFilename" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getFilename</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog.getFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog.getFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask for filename(s) by user interaction.</p>
 <p>Returns the filename(s) selected by the user if the user
 accepts the selection. This is equivalent with
@@ -1658,11 +1664,11 @@ Returns None if the user hits CANCEL or ESC.</p>
 
 <dl class="class">
 <dt id="gui.widgets.GeometryFileDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>sep=' '</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.GeometryFileDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>sep=' '</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#GeometryFileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.GeometryFileDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A file selection dialog specialized for opening pgf files.</p>
 <dl class="method">
 <dt id="gui.widgets.GeometryFileDialog.getResults">
-<code class="descname">getResults</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.GeometryFileDialog.getResults" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getResults</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#GeometryFileDialog.getResults"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.GeometryFileDialog.getResults" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask the user to fill in the dialog.</p>
 <p>Returns a Dict or dict.
 If the user accepts the results, a Dict with the following entries
@@ -1696,7 +1702,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 
 <dl class="class">
 <dt id="gui.widgets.ProjectSelection">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ProjectSelection</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ProjectSelection" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ProjectSelection</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ProjectSelection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ProjectSelection" title="Permalink to this definition">¶</a></dt>
 <dd><p>A file selection dialog specialized for opening projects.</p>
 <dl class="method">
 <dt id="gui.widgets.ProjectSelection.getFilename">
@@ -1718,7 +1724,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 
 <dl class="class">
 <dt id="gui.widgets.SaveImageDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">SaveImageDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>multi=False</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.SaveImageDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">SaveImageDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>multi=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#SaveImageDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.SaveImageDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A dialog for saving to an image file.</p>
 <p>The dialog contains the normal file selection widget plus some
 extra fields to set the Save Image parameters:</p>
@@ -1749,7 +1755,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 
 <dl class="class">
 <dt id="gui.widgets.ListSelection">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ListSelection</code><span class="sig-paren">(</span><em>choices</em>, <em>caption='ListSelection'</em>, <em>default=[]</em>, <em>single=False</em>, <em>check=False</em>, <em>sort=False</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListSelection" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ListSelection</code><span class="sig-paren">(</span><em>choices</em>, <em>caption='ListSelection'</em>, <em>default=[]</em>, <em>single=False</em>, <em>check=False</em>, <em>sort=False</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ListSelection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ListSelection" title="Permalink to this definition">¶</a></dt>
 <dd><p>A dialog for selecting one or more items from a list.</p>
 <p>This is a convenient class which constructs an input dialog with a single
 input item: an InputList. It allows the user to select one or more items
@@ -1758,19 +1764,19 @@ the InputList classes. The return value is the value of the InputList,
 not the result of the InputDialog.</p>
 <dl class="method">
 <dt id="gui.widgets.ListSelection.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>selected</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListSelection.setValue" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>selected</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ListSelection.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ListSelection.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Mark the specified items as selected.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ListSelection.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListSelection.value" title="Permalink to this definition">¶</a></dt>
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ListSelection.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ListSelection.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the selected items.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ListSelection.getResults">
-<code class="descname">getResults</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ListSelection.getResults" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getResults</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ListSelection.getResults"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ListSelection.getResults" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show the modal dialog and return the list of selected values.</p>
 <p>If the user cancels the selection operation, the return value is None.
 Else, the result is always a list, possibly empty or with a single
@@ -1848,7 +1854,7 @@ The values will be set in the corresponding input items.</p>
 
 <dl class="class">
 <dt id="gui.widgets.GenericDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GenericDialog</code><span class="sig-paren">(</span><em>widgets, title=None, parent=None, actions=[('OK',)], default='OK'</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.GenericDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GenericDialog</code><span class="sig-paren">(</span><em>widgets, title=None, parent=None, actions=[('OK',)], default='OK'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#GenericDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.GenericDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A generic dialog widget.</p>
 <p>The dialog is formed by a number of widgets stacked in a vertical box
 layout. At the bottom is a horizontal button box with possible actions.</p>
@@ -1865,7 +1871,7 @@ to avoid creation of a button box.</li>
 
 <dl class="class">
 <dt id="gui.widgets.MessageBox">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">MessageBox</code><span class="sig-paren">(</span><em>text, format='', level='info', actions=['OK'], default=None, timeout=None, modal=None, parent=None, check=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.MessageBox" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">MessageBox</code><span class="sig-paren">(</span><em>text, format='', level='info', actions=['OK'], default=None, timeout=None, modal=None, parent=None, check=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#MessageBox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.MessageBox" title="Permalink to this definition">¶</a></dt>
 <dd><p>A message box is a widget displaying a short text for the user.</p>
 <p>The message box displays a text, an optional icon depending on the level
 and a number of push buttons.</p>
@@ -1892,13 +1898,13 @@ or hit the ESC key before he can continue.</p>
 message stays open, use the <code class="xref py py-meth docutils literal notranslate"><span class="pre">show()</span></code> method to display it.</p>
 <dl class="method">
 <dt id="gui.widgets.MessageBox.addCheck">
-<code class="descname">addCheck</code><span class="sig-paren">(</span><em>text</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.MessageBox.addCheck" title="Permalink to this definition">¶</a></dt>
+<code class="descname">addCheck</code><span class="sig-paren">(</span><em>text</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#MessageBox.addCheck"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.MessageBox.addCheck" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a check field at the bottom of the layout.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.MessageBox.getResults">
-<code class="descname">getResults</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.MessageBox.getResults" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getResults</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#MessageBox.getResults"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.MessageBox.getResults" title="Permalink to this definition">¶</a></dt>
 <dd><p>Display the message box and wait for user to click a button.</p>
 <p>This will show the message box as a modal dialog, so that the
 user has to click a button (or hit the ESC key) before he can continue.
@@ -1910,7 +1916,7 @@ an empty string if ESC was hit.</p>
 
 <dl class="class">
 <dt id="gui.widgets.TextBox">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">TextBox</code><span class="sig-paren">(</span><em>text, format=None, actions=[('OK',)], modal=None, parent=None, caption=None, mono=False, timeout=None, flags=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.TextBox" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">TextBox</code><span class="sig-paren">(</span><em>text, format=None, actions=[('OK',)], modal=None, parent=None, caption=None, mono=False, timeout=None, flags=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TextBox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TextBox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Display a text and wait for user response.</p>
 <p>Possible choices are ‘OK’ and ‘CANCEL’.
 The function returns True if the OK button was clicked or ‘ENTER’
@@ -1919,7 +1925,7 @@ was pressed, False if the ‘CANCEL’ button was pressed or ESC was pressed.</p
 
 <dl class="class">
 <dt id="gui.widgets.ButtonBox">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ButtonBox</code><span class="sig-paren">(</span><em>name='', actions=None, default=None, parent=None, spacer=False, stretch=[-1, -1], cmargin=(2, 2, 2, 2)</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ButtonBox" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ButtonBox</code><span class="sig-paren">(</span><em>name='', actions=None, default=None, parent=None, spacer=False, stretch=[-1, -1], cmargin=(2, 2, 2, 2)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ButtonBox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ButtonBox" title="Permalink to this definition">¶</a></dt>
 <dd><p>A box with action buttons.</p>
 <ul class="simple">
 <li><cite>name</cite>: a label to be displayed in front of the button box. An empty
@@ -1936,13 +1942,13 @@ widgets.ACCEPTED or widgets.REJECTED.</li>
 </ul>
 <dl class="method">
 <dt id="gui.widgets.ButtonBox.setText">
-<code class="descname">setText</code><span class="sig-paren">(</span><em>text</em>, <em>index=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ButtonBox.setText" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setText</code><span class="sig-paren">(</span><em>text</em>, <em>index=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ButtonBox.setText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ButtonBox.setText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the text on button index.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.ButtonBox.setIcon">
-<code class="descname">setIcon</code><span class="sig-paren">(</span><em>icon</em>, <em>index=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ButtonBox.setIcon" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setIcon</code><span class="sig-paren">(</span><em>icon</em>, <em>index=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ButtonBox.setIcon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ButtonBox.setIcon" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the icon on button index.</p>
 </dd></dl>
 
@@ -1950,17 +1956,17 @@ widgets.ACCEPTED or widgets.REJECTED.</li>
 
 <dl class="class">
 <dt id="gui.widgets.CoordsBox">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">CoordsBox</code><span class="sig-paren">(</span><em>ndim=3</em>, <em>readonly=False</em>, <em>*args</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.CoordsBox" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">CoordsBox</code><span class="sig-paren">(</span><em>ndim=3</em>, <em>readonly=False</em>, <em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#CoordsBox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.CoordsBox" title="Permalink to this definition">¶</a></dt>
 <dd><p>A widget displaying the coordinates of a point.</p>
 <dl class="method">
 <dt id="gui.widgets.CoordsBox.getValues">
-<code class="descname">getValues</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.CoordsBox.getValues" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getValues</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#CoordsBox.getValues"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.CoordsBox.getValues" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the current x,y,z values as a list of floats.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.widgets.CoordsBox.setValues">
-<code class="descname">setValues</code><span class="sig-paren">(</span><em>values</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.CoordsBox.setValues" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setValues</code><span class="sig-paren">(</span><em>values</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#CoordsBox.setValues"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.CoordsBox.setValues" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the three values of the widget.</p>
 </dd></dl>
 
@@ -1968,11 +1974,11 @@ widgets.ACCEPTED or widgets.REJECTED.</li>
 
 <dl class="class">
 <dt id="gui.widgets.ImageView">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ImageView</code><span class="sig-paren">(</span><em>image=None</em>, <em>maxheight=None</em>, <em>parent=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ImageView" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ImageView</code><span class="sig-paren">(</span><em>image=None</em>, <em>maxheight=None</em>, <em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ImageView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ImageView" title="Permalink to this definition">¶</a></dt>
 <dd><p>A widget displaying an image.</p>
 <dl class="method">
 <dt id="gui.widgets.ImageView.showImage">
-<code class="descname">showImage</code><span class="sig-paren">(</span><em>image</em>, <em>maxheight=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.ImageView.showImage" title="Permalink to this definition">¶</a></dt>
+<code class="descname">showImage</code><span class="sig-paren">(</span><em>image</em>, <em>maxheight=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ImageView.showImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ImageView.showImage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show an image in the viewer.</p>
 <p>image: either a filename or an existing QImage instance. If a filename,
 it should be an image file that can be read by the QImage constructor.
@@ -1987,7 +1993,7 @@ gui.image.image_formats_qtr provides a list.</p>
 <h2>26.2. Functions defined in module gui.widgets<a class="headerlink" href="#functions-defined-in-module-gui-widgets" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.widgets.pyformexIcon">
-<code class="descclassname">gui.widgets.</code><code class="descname">pyformexIcon</code><span class="sig-paren">(</span><em>icon</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.pyformexIcon" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">pyformexIcon</code><span class="sig-paren">(</span><em>icon</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#pyformexIcon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.pyformexIcon" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a pyFormex icon.</p>
 <p>Returns a QIcon with an image taken from the pyFormex icons
 directory. <cite>icon</cite> is the basename of the image file (.xpm or .png).</p>
@@ -1995,14 +2001,14 @@ directory. <cite>icon</cite> is the basename of the image file (.xpm or .png).</
 
 <dl class="function">
 <dt id="gui.widgets.objSize">
-<code class="descclassname">gui.widgets.</code><code class="descname">objSize</code><span class="sig-paren">(</span><em>object</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.objSize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">objSize</code><span class="sig-paren">(</span><em>object</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#objSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.objSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the width and height of an object.</p>
 <p>Returns a tuple w,h for any object that has width and height methods.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.widgets.maxWinSize">
-<code class="descclassname">gui.widgets.</code><code class="descname">maxWinSize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.maxWinSize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">maxWinSize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#maxWinSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.maxWinSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the maximum widget size.</p>
 <p>The maximum widget size is the maximum size for a window on the screen.
 The available size may be smaller than the physical screen size (e.g.
@@ -2011,7 +2017,7 @@ it may exclude the space for docking panels).</p>
 
 <dl class="function">
 <dt id="gui.widgets.addTimeOut">
-<code class="descclassname">gui.widgets.</code><code class="descname">addTimeOut</code><span class="sig-paren">(</span><em>widget</em>, <em>timeout=None</em>, <em>timeoutfunc=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.addTimeOut" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">addTimeOut</code><span class="sig-paren">(</span><em>widget</em>, <em>timeout=None</em>, <em>timeoutfunc=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#addTimeOut"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.addTimeOut" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a timeout to a widget.</p>
 <ul class="simple">
 <li><cite>timeoutfunc</cite> is a callable. If None it will be set to the widget’s
@@ -2028,31 +2034,31 @@ be called is if the widget is destructed before the timer has finished.</p>
 
 <dl class="function">
 <dt id="gui.widgets.defaultItemType">
-<code class="descclassname">gui.widgets.</code><code class="descname">defaultItemType</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.defaultItemType" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">defaultItemType</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#defaultItemType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.defaultItemType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Guess the InputItem type from the value</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.widgets.simpleInputItem">
-<code class="descclassname">gui.widgets.</code><code class="descname">simpleInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>value=None</em>, <em>itemtype=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.simpleInputItem" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">simpleInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>value=None</em>, <em>itemtype=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#simpleInputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.simpleInputItem" title="Permalink to this definition">¶</a></dt>
 <dd><p>A convenience function to create an InputItem dictionary</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.widgets.groupInputItem">
-<code class="descclassname">gui.widgets.</code><code class="descname">groupInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>items=[]</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.groupInputItem" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">groupInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>items=[]</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#groupInputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.groupInputItem" title="Permalink to this definition">¶</a></dt>
 <dd><p>A convenience function to create an InputItem dictionary</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.widgets.tabInputItem">
-<code class="descclassname">gui.widgets.</code><code class="descname">tabInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>items=[]</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.tabInputItem" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">tabInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>items=[]</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#tabInputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.tabInputItem" title="Permalink to this definition">¶</a></dt>
 <dd><p>A convenience function to create an InputItem dictionary</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.widgets.convertInputItem">
-<code class="descclassname">gui.widgets.</code><code class="descname">convertInputItem</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.convertInputItem" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">convertInputItem</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#convertInputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.convertInputItem" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert InputItem item to a dict or a widget.</p>
 <p>This function tries to convert some old style or sloppy InputItem item
 to a proper InputItem item dict.</p>
@@ -2068,7 +2074,7 @@ is tried, using the item items as arguments.</li>
 
 <dl class="function">
 <dt id="gui.widgets.inputAny">
-<code class="descclassname">gui.widgets.</code><code class="descname">inputAny</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>itemtype</em>, <em>**options</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.inputAny" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">inputAny</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>itemtype</em>, <em>**options</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#inputAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.inputAny" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an InputItem of any type, depending on the arguments.</p>
 <p>Arguments: only name, value and itemtype are required</p>
 <ul class="simple">
@@ -2080,7 +2086,7 @@ is tried, using the item items as arguments.</li>
 
 <dl class="function">
 <dt id="gui.widgets.updateDialogItems">
-<code class="descclassname">gui.widgets.</code><code class="descname">updateDialogItems</code><span class="sig-paren">(</span><em>data</em>, <em>newdata</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.updateDialogItems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">updateDialogItems</code><span class="sig-paren">(</span><em>data</em>, <em>newdata</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#updateDialogItems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.updateDialogItems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the input data fields with new data values</p>
 <ul class="simple">
 <li>data: a list of dialog items, as required by an InputDialog.</li>
@@ -2094,13 +2100,13 @@ this value is None.</p>
 
 <dl class="function">
 <dt id="gui.widgets.fileUrls">
-<code class="descclassname">gui.widgets.</code><code class="descname">fileUrls</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.fileUrls" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">fileUrls</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#fileUrls"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.fileUrls" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a list of local file names to urls</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.widgets.selectFont">
-<code class="descclassname">gui.widgets.</code><code class="descname">selectFont</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.selectFont" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">selectFont</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#selectFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.selectFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask the user to select a font.</p>
 <p>A font selection dialog widget is displayed and the user is requested
 to select a font.
@@ -2111,7 +2117,7 @@ Returns None if the user clicked <span class="guilabel">CANCEL</span>.</p>
 
 <dl class="function">
 <dt id="gui.widgets.getColor">
-<code class="descclassname">gui.widgets.</code><code class="descname">getColor</code><span class="sig-paren">(</span><em>col=None</em>, <em>caption=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.getColor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">getColor</code><span class="sig-paren">(</span><em>col=None</em>, <em>caption=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#getColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.getColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a color selection dialog and return the selected color.</p>
 <p>col is the initial selection.
 If a valid color is selected, its string name is returned, usually as
@@ -2120,7 +2126,7 @@ a hex #RRGGBB string. If the dialog is canceled, None is returned.</p>
 
 <dl class="function">
 <dt id="gui.widgets.updateText">
-<code class="descclassname">gui.widgets.</code><code class="descname">updateText</code><span class="sig-paren">(</span><em>widget</em>, <em>text</em>, <em>format=''</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.updateText" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">updateText</code><span class="sig-paren">(</span><em>widget</em>, <em>text</em>, <em>format=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#updateText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.updateText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the text of a text display widget.</p>
 <ul class="simple">
 <li><cite>widget</cite>: a widget that has the <code class="xref py py-meth docutils literal notranslate"><span class="pre">setText()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">setPlainText()</span></code>
@@ -2149,7 +2155,7 @@ blank line, or your first paragraph could be turned into comments.</li>
 
 <dl class="function">
 <dt id="gui.widgets.addActionButtons">
-<code class="descclassname">gui.widgets.</code><code class="descname">addActionButtons</code><span class="sig-paren">(</span><em>layout, actions=[('Cancel',), ('OK',)], default=None, parent=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.addActionButtons" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">addActionButtons</code><span class="sig-paren">(</span><em>layout, actions=[('Cancel',), ('OK',)], default=None, parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#addActionButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.addActionButtons" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a set of action buttons to a layout</p>
 <p>layout is a QLayout</p>
 <p>actions is a list of tuples (name,) or (name,function).
@@ -2166,7 +2172,7 @@ is given, it is set to the LAST button.</p>
 
 <dl class="function">
 <dt id="gui.widgets.setCustomColors">
-<code class="descclassname">gui.widgets.</code><code class="descname">setCustomColors</code><span class="sig-paren">(</span><em>col</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.widgets.setCustomColors" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.widgets.</code><code class="descname">setCustomColors</code><span class="sig-paren">(</span><em>col</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#setCustomColors"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.setCustomColors" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set QColorDialog Custom colors.</p>
 <p>col is a list of max. 16 color values (any values accepted by
 colors.RGBcolor</p>
@@ -2179,6 +2185,7 @@ colors.RGBcolor</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -2196,7 +2203,7 @@ colors.RGBcolor</p>
         <li class="right" >
           <a href="software.html" title="25. software — software.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2204,7 +2211,7 @@ colors.RGBcolor</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>51. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>51. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="52. plugins.objects — Selection of objects from the global dictionary." href="plugins.objects.html" />
     <link rel="prev" title="50. plugins.neu_exp — Gambit neutral file exporter." href="plugins.neu_exp.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.neu_exp.html" title="50. plugins.neu_exp — Gambit neutral file exporter."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">51. <code class="docutils literal notranslate"><span class="pre">plugins.nurbs</span></code> — Using NURBS in pyFormex.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -118,7 +124,7 @@ NURBS curves and surface in pyFormex.</p>
 <h2>51.1. Classes defined in module plugins.nurbs<a class="headerlink" href="#classes-defined-in-module-plugins-nurbs" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.nurbs.Coords4">
-<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">Coords4</code><a class="headerlink" href="#plugins.nurbs.Coords4" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">Coords4</code><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4" title="Permalink to this definition">¶</a></dt>
 <dd><p>A collection of points represented by their homogeneous coordinates.</p>
 <p>While most of the pyFormex implementation is based on the 3D Cartesian
 coordinates class <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, some applications may benefit from using
@@ -126,7 +132,7 @@ homogeneous coordinates. The class <a class="reference internal" href="#plugins.
 functions and conversion to and from cartesian coordinates.
 Through the conversion, all other pyFormex functions, such as
 transformations, are available.</p>
-<p><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is implemented as a float type <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>
+<p><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is implemented as a float type <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>
 whose last axis has a length equal to 4.
 Each set of 4 values (x,y,z,w) along the last axis represents a
 single point in 3D space. The cartesian coordinates of the point
@@ -138,7 +144,7 @@ values in the resulting object.</p>
 responsibility of the user to keep this consistent throughout the
 lifetime of the object.</p>
 <p>Just like <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, the class <a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is derived from
-<code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>.</p>
+<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
 <p>Parameters:</p>
 <dl class="docutils">
 <dt><cite>data</cite>: array_like</dt>
@@ -160,11 +166,11 @@ is used, or the default <code class="xref py py-data docutils literal notranslat
 <dt><cite>copy</cite>: boolean</dt>
 <dd>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. By default, the original data are
 used if possible, e.g. if a correctly shaped and typed
-<code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> is specified.</dd>
+<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is specified.</dd>
 </dl>
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.normalize">
-<code class="descname">normalize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.normalize" title="Permalink to this definition">¶</a></dt>
+<code class="descname">normalize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.normalize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.normalize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Normalize the homogeneous coordinates.</p>
 <p>Two sets of homogeneous coordinates that differ only by a
 multiplicative constant refer to the same points in cartesian space.
@@ -181,7 +187,7 @@ NaN values.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.deNormalize">
-<code class="descname">deNormalize</code><span class="sig-paren">(</span><em>w</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.deNormalize" title="Permalink to this definition">¶</a></dt>
+<code class="descname">deNormalize</code><span class="sig-paren">(</span><em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.deNormalize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.deNormalize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Denormalizes the homogeneous coordinates.</p>
 <p>This multiplies the homogeneous coordinates with the values w.
 w normally is a constant or an array with shape
@@ -196,7 +202,7 @@ its 4-th coordinate value after the call.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.toCoords">
-<code class="descname">toCoords</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.toCoords" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toCoords</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.toCoords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.toCoords" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert homogeneous coordinates to cartesian coordinates.</p>
 <p>Returns:</p>
 <p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> object with the cartesian coordinates
@@ -208,7 +214,7 @@ resulting <code class="xref py py-class docutils literal notranslate"><span clas
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.npoints">
-<code class="descname">npoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.npoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">npoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.npoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.npoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the total number of points.</p>
 </dd></dl>
 
@@ -220,31 +226,31 @@ resulting <code class="xref py py-class docutils literal notranslate"><span clas
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.x">
-<code class="descname">x</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.x" title="Permalink to this definition">¶</a></dt>
+<code class="descname">x</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.x"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.x" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the x-plane</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.y">
-<code class="descname">y</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.y" title="Permalink to this definition">¶</a></dt>
+<code class="descname">y</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.y"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.y" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the y-plane</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.z">
-<code class="descname">z</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.z" title="Permalink to this definition">¶</a></dt>
+<code class="descname">z</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.z"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.z" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the z-plane</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.w">
-<code class="descname">w</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.w" title="Permalink to this definition">¶</a></dt>
+<code class="descname">w</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.w"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.w" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the w-plane</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.bbox">
-<code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.bbox" title="Permalink to this definition">¶</a></dt>
+<code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.bbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the bounding box of a set of points.</p>
 <p>Returns the bounding box of the cartesian coordinates of
 the object.</p>
@@ -252,7 +258,7 @@ the object.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.actor">
-<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.Coords4.actor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.actor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.actor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Graphical representation</p>
 </dd></dl>
 
@@ -260,13 +266,13 @@ the object.</p>
 
 <dl class="class">
 <dt id="plugins.nurbs.Geometry4">
-<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">Geometry4</code><a class="headerlink" href="#plugins.nurbs.Geometry4" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">Geometry4</code><a class="reference internal" href="../_modules/plugins/nurbs.html#Geometry4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Geometry4" title="Permalink to this definition">¶</a></dt>
 <dd><p>This is a preliminary class intended to provide some transforms in 4D</p>
 </dd></dl>
 
 <dl class="class">
 <dt id="plugins.nurbs.KnotVector">
-<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">KnotVector</code><span class="sig-paren">(</span><em>data=None</em>, <em>val=None</em>, <em>mul=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">KnotVector</code><span class="sig-paren">(</span><em>data=None</em>, <em>val=None</em>, <em>mul=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector" title="Permalink to this definition">¶</a></dt>
 <dd><p>A knot vector</p>
 <p>A knot vector is sequence of float values sorted in ascending order.
 Values can occur multiple times. In they typical use case for this
@@ -305,26 +311,26 @@ Therefore, the knot vector is stored in two arrays of the same length:</p>
 </div>
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.nknots">
-<code class="descname">nknots</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.nknots" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nknots</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.nknots"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.nknots" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the total number of knots</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.values">
-<code class="descname">values</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.values" title="Permalink to this definition">¶</a></dt>
+<code class="descname">values</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.values"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.values" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the full list of knot values</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.index">
-<code class="descname">index</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.index" title="Permalink to this definition">¶</a></dt>
+<code class="descname">index</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.index"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.index" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the index of knot value u.</p>
 <p>If the value does not exist, a ValueError is raised.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.mult">
-<code class="descname">mult</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.mult" title="Permalink to this definition">¶</a></dt>
+<code class="descname">mult</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.mult"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.mult" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the multiplicity of knot value u.</p>
 <p>Returns an int with the multiplicity of the knot value u, or 0 if
 the value is not in the KNotVector.</p>
@@ -332,21 +338,21 @@ the value is not in the KNotVector.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.span">
-<code class="descname">span</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.span" title="Permalink to this definition">¶</a></dt>
+<code class="descname">span</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.span"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.span" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the (first) index of knot value u in the full knot values vector.</p>
 <p>If the value does not exist, a ValueError is raised.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.copy">
-<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.copy" title="Permalink to this definition">¶</a></dt>
+<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.copy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.copy" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a copy of the KnotVector.</p>
 <p>Changing the copy will not change the original.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.KnotVector.reverse">
-<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.KnotVector.reverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the reverse knot vector.</p>
 <p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">KnotVector</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">8</span><span class="p">])</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
@@ -359,7 +365,7 @@ the value is not in the KNotVector.</p>
 
 <dl class="class">
 <dt id="plugins.nurbs.NurbsCurve">
-<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsCurve</code><span class="sig-paren">(</span><em>control</em>, <em>degree=None</em>, <em>wts=None</em>, <em>knots=None</em>, <em>closed=False</em>, <em>blended=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsCurve</code><span class="sig-paren">(</span><em>control</em>, <em>degree=None</em>, <em>wts=None</em>, <em>knots=None</em>, <em>closed=False</em>, <em>blended=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>A NURBS curve</p>
 <p>The Nurbs curve is defined by nctrl control points, a degree (&gt;= 1) and
 a knot vector with nknots = nctrl+degree+1 parameter values.</p>
@@ -390,25 +396,25 @@ The number of control points should be a multiple of the degree, plus one.      
 </ul>
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.nctrl">
-<code class="descname">nctrl</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.nctrl" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nctrl</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.nctrl"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.nctrl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of control points</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.nknots">
-<code class="descname">nknots</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.nknots" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nknots</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.nknots"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.nknots" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of knots</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.order">
-<code class="descname">order</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.order" title="Permalink to this definition">¶</a></dt>
+<code class="descname">order</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.order"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.order" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the order of the Nurbs curve</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.urange">
-<code class="descname">urange</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.urange" title="Permalink to this definition">¶</a></dt>
+<code class="descname">urange</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.urange"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.urange" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the parameter range on which the curve is defined.</p>
 <p>Returns a (2,) float array with the minimum and maximum parameter
 value for which the curve is defined.</p>
@@ -416,7 +422,7 @@ value for which the curve is defined.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.isClamped">
-<code class="descname">isClamped</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isClamped" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isClamped</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.isClamped"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isClamped" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if the NurbsCurve uses a clamped knot vector.</p>
 <p>A clamped knot vector has a multiplicity p+1 for the first and
 last knot. All our generated knot vectors are clamped.</p>
@@ -424,14 +430,14 @@ last knot. All our generated knot vectors are clamped.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.isUniform">
-<code class="descname">isUniform</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isUniform" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isUniform</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.isUniform"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isUniform" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if the NurbsCurve has a uniform knot vector.</p>
 <p>A uniform knot vector has a constant spacing between the knot values.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.isRational">
-<code class="descname">isRational</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isRational" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isRational</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.isRational"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isRational" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if the NurbsCurve is rational.</p>
 <p>The curve is rational if the weights are not constant.
 The curve is polygonal if the weights are constant.</p>
@@ -440,7 +446,7 @@ The curve is polygonal if the weights are constant.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.isBlended">
-<code class="descname">isBlended</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isBlended" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isBlended</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.isBlended"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.isBlended" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if the NurbsCurve is blended.</p>
 <p>An clamped NurbsCurve is unblended (or decomposed) if it consists
 of a chain of independent Bezier curves.
@@ -454,20 +460,20 @@ first clamp it.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.bbox">
-<code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.bbox" title="Permalink to this definition">¶</a></dt>
+<code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.bbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the bounding box of the NURBS curve.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.copy">
-<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.copy" title="Permalink to this definition">¶</a></dt>
+<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.copy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.copy" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a (deep) copy of self.</p>
 <p>Changing the copy will not change the original.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.pointsAt">
-<code class="descname">pointsAt</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.pointsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pointsAt</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.pointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.pointsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points on the Nurbs curve at given parametric values.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -481,7 +487,7 @@ parametric values.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.derivs">
-<code class="descname">derivs</code><span class="sig-paren">(</span><em>u</em>, <em>d=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.derivs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">derivs</code><span class="sig-paren">(</span><em>u</em>, <em>d=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.derivs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.derivs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the points and derivatives up to d at parameter values u</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -500,7 +506,7 @@ and derivatives.</li>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.frenet">
-<code class="descname">frenet</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.frenet" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frenet</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.frenet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.frenet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute Frenet vectors, curvature and torsion at parameter values u</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -526,7 +532,7 @@ and derivatives.</li>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.curvature">
-<code class="descname">curvature</code><span class="sig-paren">(</span><em>u</em>, <em>torsion=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.curvature" title="Permalink to this definition">¶</a></dt>
+<code class="descname">curvature</code><span class="sig-paren">(</span><em>u</em>, <em>torsion=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.curvature" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute Frenet vectors, curvature and torsion at parameter values u</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -548,7 +554,7 @@ torsion at parameter values <cite>u</cite>.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.knotPoints">
-<code class="descname">knotPoints</code><span class="sig-paren">(</span><em>multiple=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.knotPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">knotPoints</code><span class="sig-paren">(</span><em>multiple=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.knotPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.knotPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the points at the knot values.</p>
 <p>If multiple is True, points are returned with their multiplicity.
 The default is to return all points just once.</p>
@@ -556,7 +562,7 @@ The default is to return all points just once.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.insertKnots">
-<code class="descname">insertKnots</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.insertKnots" title="Permalink to this definition">¶</a></dt>
+<code class="descname">insertKnots</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.insertKnots"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.insertKnots" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert a set of knots in the Nurbs curve.</p>
 <p>u is a vector with knot parameter values to be inserted into the
 curve. The control points are adapted to keep the curve unchanged.</p>
@@ -568,7 +574,7 @@ points adapted.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.requireKnots">
-<code class="descname">requireKnots</code><span class="sig-paren">(</span><em>val</em>, <em>mul</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.requireKnots" title="Permalink to this definition">¶</a></dt>
+<code class="descname">requireKnots</code><span class="sig-paren">(</span><em>val</em>, <em>mul</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.requireKnots"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.requireKnots" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert knots until the required multiplicity reached.</p>
 <p>Inserts knot values only if they are currently not there or their
 multiplicity is lower than the required one.</p>
@@ -586,7 +592,7 @@ fulfilled at the beginning, returns self.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.subCurve">
-<code class="descname">subCurve</code><span class="sig-paren">(</span><em>u1</em>, <em>u2</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.subCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descname">subCurve</code><span class="sig-paren">(</span><em>u1</em>, <em>u2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.subCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.subCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extract the subcurve between parameter values u1 and u2</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -598,7 +604,7 @@ curve to extract. These values do not have to be knot values.</li>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.clamp">
-<code class="descname">clamp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.clamp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clamp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.clamp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.clamp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Clamp the knot vector of the curve.</p>
 <p>A clamped knot vector starts and ends with multiplicities p-1.
 See also <a class="reference internal" href="#plugins.nurbs.NurbsCurve.isClamped" title="plugins.nurbs.NurbsCurve.isClamped"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClamped()</span></code></a>.</p>
@@ -611,7 +617,7 @@ curves from legacy systems using unclamped knot vectors.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.unclamp">
-<code class="descname">unclamp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.unclamp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">unclamp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.unclamp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.unclamp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Unclamp the knot vector of the curve.</p>
 <p>An unclamped knot vector starts and ends with multiplicities p-1.
 See also <a class="reference internal" href="#plugins.nurbs.NurbsCurve.isClamped" title="plugins.nurbs.NurbsCurve.isClamped"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClamped()</span></code></a>.</p>
@@ -624,7 +630,7 @@ curves to legacy systems that only handle unclamped knot vectors.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.unblend">
-<code class="descname">unblend</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.unblend" title="Permalink to this definition">¶</a></dt>
+<code class="descname">unblend</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.unblend"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.unblend" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decomposes a curve in subsequent Bezier curves.</p>
 <p>Returns an equivalent unblended Nurbs.</p>
 <p>See also <a class="reference internal" href="#plugins.nurbs.NurbsCurve.toBezier" title="plugins.nurbs.NurbsCurve.toBezier"><code class="xref py py-meth docutils literal notranslate"><span class="pre">toBezier()</span></code></a></p>
@@ -640,7 +646,7 @@ curves to legacy systems that only handle unclamped knot vectors.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.toCurve">
-<code class="descname">toCurve</code><span class="sig-paren">(</span><em>force_Bezier=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.toCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toCurve</code><span class="sig-paren">(</span><em>force_Bezier=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.toCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.toCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a (nonrational) NurbsCurve to a BezierSpline or PolyLine.</p>
 <p>This decomposes the curve in a chain of Bezier curves and converts
 the chain to a BezierSpline or PolyLine.</p>
@@ -655,7 +661,7 @@ nonrational NurbsCurves.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.toBezier">
-<code class="descname">toBezier</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.toBezier" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toBezier</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.toBezier"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.toBezier" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a (nonrational) NurbsCurve to a BezierSpline.</p>
 <p>This is equivalent with toCurve(force_Bezier=True) and returns
 a BezierSpline in all cases.</p>
@@ -663,7 +669,7 @@ a BezierSpline in all cases.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.removeKnot">
-<code class="descname">removeKnot</code><span class="sig-paren">(</span><em>u</em>, <em>m</em>, <em>tol=1e-05</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.removeKnot" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeKnot</code><span class="sig-paren">(</span><em>u</em>, <em>m</em>, <em>tol=1e-05</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.removeKnot"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.removeKnot" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove a knot from the knot vector of the Nurbs curve.</p>
 <p>u: knot value to remove
 m: how many times to remove (if negative, remove maximally)</p>
@@ -676,7 +682,7 @@ accordingly.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.removeAllKnots">
-<code class="descname">removeAllKnots</code><span class="sig-paren">(</span><em>tol=1e-05</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.removeAllKnots" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeAllKnots</code><span class="sig-paren">(</span><em>tol=1e-05</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.removeAllKnots"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.removeAllKnots" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove all removable knots</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -700,7 +706,7 @@ extraneous knots removed.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.elevateDegree">
-<code class="descname">elevateDegree</code><span class="sig-paren">(</span><em>t=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.elevateDegree" title="Permalink to this definition">¶</a></dt>
+<code class="descname">elevateDegree</code><span class="sig-paren">(</span><em>t=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.elevateDegree"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.elevateDegree" title="Permalink to this definition">¶</a></dt>
 <dd><p>Elevate the degree of the Nurbs curve.</p>
 <p>t: how much to elevate the degree</p>
 <p>Returns:</p>
@@ -709,7 +715,7 @@ extraneous knots removed.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.reduceDegree">
-<code class="descname">reduceDegree</code><span class="sig-paren">(</span><em>t=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.reduceDegree" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reduceDegree</code><span class="sig-paren">(</span><em>t=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.reduceDegree"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.reduceDegree" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reduce the degree of the Nurbs curve.</p>
 <p>t: how much to reduce the degree (max. = degree-1)</p>
 <p>Returns:</p>
@@ -718,7 +724,7 @@ extraneous knots removed.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.projectPoint">
-<code class="descname">projectPoint</code><span class="sig-paren">(</span><em>P</em>, <em>eps1=1e-05</em>, <em>eps2=1e-05</em>, <em>maxit=20</em>, <em>nseed=20</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.projectPoint" title="Permalink to this definition">¶</a></dt>
+<code class="descname">projectPoint</code><span class="sig-paren">(</span><em>P</em>, <em>eps1=1e-05</em>, <em>eps2=1e-05</em>, <em>maxit=20</em>, <em>nseed=20</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.projectPoint"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.projectPoint" title="Permalink to this definition">¶</a></dt>
 <dd><p>Project a given point on the Nurbs curve.</p>
 <p>This can also be used to determine the parameter value of a point
 lying on the curve.</p>
@@ -738,7 +744,7 @@ on the NurbsCurve.</li>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.approx">
-<code class="descname">approx</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>nseg=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.approx" title="Permalink to this definition">¶</a></dt>
+<code class="descname">approx</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>nseg=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.approx"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.approx" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a PolyLine approximation of the Nurbs curve</p>
 <p>If no <cite>nseg</cite> is given, the curve is approximated by a PolyLine
 through equidistant <cite>ndiv+1</cite> point in parameter space. These points
@@ -750,13 +756,13 @@ based on the first approximation with <cite>ndiv</cite> segments.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.actor">
-<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.actor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.actor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.actor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Graphical representation</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.reverse">
-<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCurve.reverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the reversed Nurbs curve.</p>
 <p>The reversed curve is geometrically identical, but start and en point
 are interchanged and parameter values increase in the opposite direction.</p>
@@ -766,7 +772,7 @@ are interchanged and parameter values increase in the opposite direction.</p>
 
 <dl class="class">
 <dt id="plugins.nurbs.NurbsSurface">
-<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsSurface</code><span class="sig-paren">(</span><em>control</em>, <em>degree=(None</em>, <em>None)</em>, <em>wts=None</em>, <em>knots=(None</em>, <em>None)</em>, <em>closed=(False</em>, <em>False)</em>, <em>blended=(True</em>, <em>True)</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsSurface</code><span class="sig-paren">(</span><em>control</em>, <em>degree=(None</em>, <em>None)</em>, <em>wts=None</em>, <em>knots=(None</em>, <em>None)</em>, <em>closed=(False</em>, <em>False)</em>, <em>blended=(True</em>, <em>True)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>A NURBS surface</p>
 <p>The Nurbs surface is defined as a tensor product of NURBS curves in two
 parametrical directions u and v. The control points form a grid of
@@ -784,7 +790,7 @@ the degree is not set larger than 3.</p>
 </div>
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.urange">
-<code class="descname">urange</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.urange" title="Permalink to this definition">¶</a></dt>
+<code class="descname">urange</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.urange"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.urange" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the u-parameter range on which the curve is defined.</p>
 <p>Returns a (2,) float array with the minimum and maximum parameter
 value u for which the curve is defined.</p>
@@ -792,7 +798,7 @@ value u for which the curve is defined.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.vrange">
-<code class="descname">vrange</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.vrange" title="Permalink to this definition">¶</a></dt>
+<code class="descname">vrange</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.vrange"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.vrange" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the v-parameter range on which the curve is defined.</p>
 <p>Returns a (2,) float array with the minimum and maximum parameter
 value v for which the curve is defined.</p>
@@ -800,13 +806,13 @@ value v for which the curve is defined.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.bbox">
-<code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.bbox" title="Permalink to this definition">¶</a></dt>
+<code class="descname">bbox</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.bbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the bounding box of the NURBS surface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.pointsAt">
-<code class="descname">pointsAt</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.pointsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pointsAt</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.pointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.pointsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points on the Nurbs surface at given parametric values.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -819,7 +825,7 @@ parametric values.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.derivs">
-<code class="descname">derivs</code><span class="sig-paren">(</span><em>u</em>, <em>m</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.derivs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">derivs</code><span class="sig-paren">(</span><em>u</em>, <em>m</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.derivs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.derivs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return points and derivatives at given parametric values.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -836,7 +842,7 @@ points.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.approx">
-<code class="descname">approx</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.approx" title="Permalink to this definition">¶</a></dt>
+<code class="descname">approx</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.approx"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.approx" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Quad4 Mesh approximation of the Nurbs surface</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -846,7 +852,7 @@ points.</p>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsSurface.actor">
-<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsSurface.actor" title="Permalink to this definition">¶</a></dt>
+<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsSurface.actor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsSurface.actor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Graphical representation</p>
 </dd></dl>
 
@@ -857,7 +863,7 @@ points.</p>
 <h2>51.2. Functions defined in module plugins.nurbs<a class="headerlink" href="#functions-defined-in-module-plugins-nurbs" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.nurbs.genKnotVector">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">genKnotVector</code><span class="sig-paren">(</span><em>nctrl</em>, <em>degree</em>, <em>blended=True</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.genKnotVector" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">genKnotVector</code><span class="sig-paren">(</span><em>nctrl</em>, <em>degree</em>, <em>blended=True</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#genKnotVector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.genKnotVector" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute sensible knot vector for a Nurbs curve.</p>
 <p>A knot vector is a sequence of non-decreasing parametric values. These
 values define the <cite>knots</cite>, i.e. the points where the analytical expression
@@ -894,7 +900,7 @@ of <code class="docutils literal notranslate"><span class="pre">degree</span></c
 
 <dl class="function">
 <dt id="plugins.nurbs.globalInterpolationCurve">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">globalInterpolationCurve</code><span class="sig-paren">(</span><em>Q</em>, <em>degree=3</em>, <em>strategy=0.5</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.globalInterpolationCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">globalInterpolationCurve</code><span class="sig-paren">(</span><em>Q</em>, <em>degree=3</em>, <em>strategy=0.5</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#globalInterpolationCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.globalInterpolationCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a global interpolation NurbsCurve.</p>
 <p>Given an ordered set of points Q, the globalInterpolationCurve
 is a NURBS curve of the given degree, passing through all the
@@ -920,7 +926,7 @@ Typical values are:</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.NurbsCircle">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsCircle</code><span class="sig-paren">(</span><em>O=[0.0, 0.0, 0.0], r=1.0, X=[1.0, 0.0, 0.0], Y=[0.0, 1.0, 0.0], ths=0.0, the=360.0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.NurbsCircle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsCircle</code><span class="sig-paren">(</span><em>O=[0.0, 0.0, 0.0], r=1.0, X=[1.0, 0.0, 0.0], Y=[0.0, 1.0, 0.0], ths=0.0, the=360.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCircle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a NurbsCurve representing a perfect circle or arc.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -936,7 +942,7 @@ Typical values are:</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.toCoords4">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">toCoords4</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.toCoords4" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">toCoords4</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#toCoords4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.toCoords4" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert cartesian coordinates to homogeneous</p>
 <dl class="docutils">
 <dt><cite>x</cite>: <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></dt>
@@ -947,7 +953,7 @@ Typical values are:</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.pointsOnBezierCurve">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">pointsOnBezierCurve</code><span class="sig-paren">(</span><em>P</em>, <em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.pointsOnBezierCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">pointsOnBezierCurve</code><span class="sig-paren">(</span><em>P</em>, <em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#pointsOnBezierCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.pointsOnBezierCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute points on a Bezier curve</p>
 <p>Parameters:</p>
 <p>P is an array with n+1 points defining a Bezier curve of degree n.
@@ -962,7 +968,7 @@ examples BezierCurve, Casteljau</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.deCasteljau">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">deCasteljau</code><span class="sig-paren">(</span><em>P</em>, <em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.deCasteljau" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">deCasteljau</code><span class="sig-paren">(</span><em>P</em>, <em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#deCasteljau"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.deCasteljau" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute points on a Bezier curve using deCasteljau algorithm</p>
 <p>Parameters:</p>
 <p>P is an array with n+1 points defining a Bezier curve of degree n.
@@ -976,7 +982,7 @@ is the point on the Bezier curve.</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.splitBezierCurve">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">splitBezierCurve</code><span class="sig-paren">(</span><em>P</em>, <em>u</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.splitBezierCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">splitBezierCurve</code><span class="sig-paren">(</span><em>P</em>, <em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#splitBezierCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.splitBezierCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a Bezier curve at parametric values</p>
 <p>Parameters:</p>
 <p>P is an array with n+1 points defining a Bezier curve of degree n.
@@ -989,7 +995,7 @@ corresponding curve.</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.frenet">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">frenet</code><span class="sig-paren">(</span><em>d1</em>, <em>d2</em>, <em>d3=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.nurbs.frenet" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">frenet</code><span class="sig-paren">(</span><em>d1</em>, <em>d2</em>, <em>d3=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#frenet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.frenet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute Frenet vectors, curvature and torsion.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1017,6 +1023,7 @@ corresponding curve.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1034,7 +1041,7 @@ corresponding curve.</p>
         <li class="right" >
           <a href="plugins.neu_exp.html" title="50. plugins.neu_exp — Gambit neutral file exporter."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1042,7 +1049,7 @@ corresponding curve.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

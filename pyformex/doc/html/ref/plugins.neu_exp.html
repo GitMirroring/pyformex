@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>50. plugins.neu_exp — Gambit neutral file exporter. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>50. plugins.neu_exp — Gambit neutral file exporter. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="51. plugins.nurbs — Using NURBS in pyFormex." href="plugins.nurbs.html" />
     <link rel="prev" title="49. plugins.lima — Lindenmayer Systems" href="plugins.lima.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.lima.html" title="49. plugins.lima — Lindenmayer Systems"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">50. <code class="docutils literal notranslate"><span class="pre">plugins.neu_exp</span></code> — Gambit neutral file exporter.</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -117,32 +123,32 @@ pyFormex mesh models to Gambit neutral files.</p>
 <h2>50.1. Functions defined in module plugins.neu_exp<a class="headerlink" href="#functions-defined-in-module-plugins-neu-exp" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.neu_exp.writeHeading">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeHeading</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em>, <em>elems</em>, <em>nbsets=0</em>, <em>heading=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.writeHeading" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeHeading</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em>, <em>elems</em>, <em>nbsets=0</em>, <em>heading=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#writeHeading"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.writeHeading" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the heading of the Gambit neutral file.</p>
 <p><cite>nbsets</cite>: number of boundary condition sets (border patches).</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.neu_exp.writeNodes">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.writeNodes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fil</em>, <em>nodes</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#writeNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.writeNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write nodal coordinates.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.neu_exp.writeElems">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeElems</code><span class="sig-paren">(</span><em>fil</em>, <em>elems</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.writeElems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeElems</code><span class="sig-paren">(</span><em>fil</em>, <em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#writeElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.writeElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write element connectivity.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.neu_exp.writeGroup">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeGroup</code><span class="sig-paren">(</span><em>fil</em>, <em>elems</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.writeGroup" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeGroup</code><span class="sig-paren">(</span><em>fil</em>, <em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#writeGroup"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.writeGroup" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write group of elements.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.neu_exp.writeBCsets">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeBCsets</code><span class="sig-paren">(</span><em>fil</em>, <em>bcsets</em>, <em>elgeotype</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.writeBCsets" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">writeBCsets</code><span class="sig-paren">(</span><em>fil</em>, <em>bcsets</em>, <em>elgeotype</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#writeBCsets"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.writeBCsets" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write boundary condition sets of faces.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -190,7 +196,7 @@ for the description of the neu file syntax.</p>
 
 <dl class="function">
 <dt id="plugins.neu_exp.read_tetgen">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">read_tetgen</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.read_tetgen" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">read_tetgen</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#read_tetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.read_tetgen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen tetraedral model.</p>
 <p>filename is the base of the path of the input files.
 For a filename ‘proj’, nodes are expected in ‘proj.1.node’  and
@@ -199,7 +205,7 @@ elems are in file ‘proj.1.ele’.</p>
 
 <dl class="function">
 <dt id="plugins.neu_exp.write_neu">
-<code class="descclassname">plugins.neu_exp.</code><code class="descname">write_neu</code><span class="sig-paren">(</span><em>fil</em>, <em>mesh</em>, <em>bcsets=None</em>, <em>heading='generated with pyFormex'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.neu_exp.write_neu" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.neu_exp.</code><code class="descname">write_neu</code><span class="sig-paren">(</span><em>fil</em>, <em>mesh</em>, <em>bcsets=None</em>, <em>heading='generated with pyFormex'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/neu_exp.html#write_neu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.neu_exp.write_neu" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a mesh as .neu file (For use in Gambit/Fluent)</p>
 <ul class="simple">
 <li><cite>fil</cite>: file name</li>
@@ -216,6 +222,7 @@ elems are in file ‘proj.1.ele’.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -233,7 +240,7 @@ elems are in file ‘proj.1.ele’.</p>
         <li class="right" >
           <a href="plugins.lima.html" title="49. plugins.lima — Lindenmayer Systems"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -241,7 +248,7 @@ elems are in file ‘proj.1.ele’.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

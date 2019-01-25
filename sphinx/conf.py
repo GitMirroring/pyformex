@@ -49,7 +49,9 @@ sys.path.insert(0,os.path.abspath('../pyformex/plugins'))
 sys.path.insert(0,os.path.abspath('../pyformex'))
 sys.path.insert(0,os.path.abspath('..'))
 #sys.path.insert(0,os.path.abspath('.'))  # for our patched numpydoc
-print sys.path
+
+parentdir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+print("Parent dir: %s" % parentdir)
 
 import sphinx
 from sphinx.directives.other import *
@@ -267,7 +269,7 @@ if sphinx.__version__ >= SaneVersion('1.7'):
     from sphinx.environment.collectors.toctree import TocTreeCollector
     TocTreeCollector.assign_section_numbers = assign_section_numbers
 
-elif sphinx.__version__ == SaneVersion('1.4'):
+elif sphinx.__version__ >= SaneVersion('1.4'):
     print("ok version 1.4")
 
     class MyTocTree(Directive):
@@ -470,8 +472,8 @@ else:
 
 # Add any Sphinx extension module names here, as strings. They can be extensions
 # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
-extensions = ['sphinx.ext.autodoc','sphinx.ext.imgmath', 'sphinx.ext.autosummary', 'sphinx.ext.napoleon']
-#  'sphinx.ext.viewcode'] #'sphinx.ext.jsmath',
+extensions = ['sphinx.ext.autodoc', 'sphinx.ext.imgmath', 'sphinx.ext.autosummary', 'sphinx.ext.intersphinx', 'sphinx.ext.napoleon', 'sphinx.ext.viewcode' ]
+#  'sphinx.ext.linkcode' #'sphinx.ext.jsmath',
 
 #render_class_autosummary = False
 
@@ -552,6 +554,24 @@ pygments_style = 'sphinx'
 #napoleon_use_param = True
 napoleon_use_rtype = False
 
+# intersphinx settings
+intersphinx_mapping ={
+#    'python': ('http://docs.python.org/2', None),
+    'numpy': ('http://docs.scipy.org/doc/numpy', None),
+#    'scipy': ('http://docs.scipy.org/doc/scipy/reference', None),
+#    'matplotlib': ('http://matplotlib.sourceforge.net', None),
+}
+#{'numpy': ('https://docs.scipy.org/doc/numpy-1.12.0/reference', None)}
+
+# linkcode config
+def linkcode_resolve(domain, info):
+    if domain != 'py':
+        return None
+    if not info['module']:
+        return None
+    filename = info['module'].replace('.', '/')
+    return "file://%s/pyformex/%s.py" % (parentdir,filename)
+
 # -- Options for HTML output ---------------------------------------------------
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
@@ -587,7 +607,7 @@ html_theme_path = ['.']
 # The name of an image file (within the static path) to use as favicon of the
 # docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
 # pixels large.
-#html_favicon = 'favicon.ico'
+html_favicon = 'favicon.ico'
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
@@ -718,6 +738,5 @@ man_pages = [
     ('index', 'sometext', u'sometext Documentation',
      [u'we'], 1)
 ]
-
 
 # End

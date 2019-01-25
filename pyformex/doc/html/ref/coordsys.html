@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>22. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>22. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="23. field — Field data in pyFormex." href="field.html" />
     <link rel="prev" title="21. filewrite — Write geometry to file in a whole number of formats." href="filewrite.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="filewrite.html" title="21. filewrite — Write geometry to file in a whole number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">22. <code class="docutils literal notranslate"><span class="pre">coordsys</span></code> — Coordinate Systems.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-coordsys">22.1. Classes defined in module coordsys</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-coordsys">22.2. Functions defined in module coordsys</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +121,7 @@
 <h2>22.1. Classes defined in module coordsys<a class="headerlink" href="#classes-defined-in-module-coordsys" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="coordsys.CoordSys">
-<em class="property">class </em><code class="descclassname">coordsys.</code><code class="descname">CoordSys</code><span class="sig-paren">(</span><em>oab=None</em>, <em>points=None</em>, <em>rot=None</em>, <em>trl=None</em><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">coordsys.</code><code class="descname">CoordSys</code><span class="sig-paren">(</span><em>oab=None</em>, <em>points=None</em>, <em>rot=None</em>, <em>trl=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coordsys.html#CoordSys"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coordsys.CoordSys" title="Permalink to this definition">¶</a></dt>
 <dd><p>A Cartesian coordinate system in 3D space.</p>
 <p>The coordinate system is stored as a rotation matrix and a translation
 vector, which transform the global coordinate axes into the axes of the
@@ -239,7 +244,7 @@ the global axes.</p>
 </div>
 <dl class="method">
 <dt id="coordsys.CoordSys.axis">
-<code class="descname">axis</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys.axis" title="Permalink to this definition">¶</a></dt>
+<code class="descname">axis</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coordsys.html#CoordSys.axis"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coordsys.CoordSys.axis" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the unit vector along an axis.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -263,7 +268,7 @@ to use one of the u, v or w attributes</p>
 
 <dl class="method">
 <dt id="coordsys.CoordSys.points">
-<code class="descname">points</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys.points" title="Permalink to this definition">¶</a></dt>
+<code class="descname">points</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coordsys.html#CoordSys.points"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coordsys.CoordSys.points" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return origin and endpoints of unit vectors along axes.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -287,7 +292,7 @@ the origin of the CoordSys.</td>
 
 <dl class="method">
 <dt id="coordsys.CoordSys.translate">
-<code class="descname">translate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys.translate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">translate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coordsys.html#CoordSys.translate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coordsys.CoordSys.translate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Translate the CoordSys like a Coords object.</p>
 <p>Parameters are like <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.translate()</span></code>.</p>
 <table class="docutils field-list" frame="void" rules="none">
@@ -309,7 +314,7 @@ the origin of the CoordSys.</td>
 
 <dl class="method">
 <dt id="coordsys.CoordSys.rotate">
-<code class="descname">rotate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys.rotate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rotate</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coordsys.html#CoordSys.rotate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coordsys.CoordSys.rotate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Rotate the CoordSys like a Coords object.</p>
 <p>Parameters are like <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.rotate()</span></code>.</p>
 <table class="docutils field-list" frame="void" rules="none">
@@ -331,7 +336,7 @@ the origin of the CoordSys.</td>
 
 <dl class="method">
 <dt id="coordsys.CoordSys.reverse">
-<code class="descname">reverse</code><span class="sig-paren">(</span><em>*axes</em><span class="sig-paren">)</span><a class="headerlink" href="#coordsys.CoordSys.reverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reverse</code><span class="sig-paren">(</span><em>*axes</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coordsys.html#CoordSys.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coordsys.CoordSys.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reverse some axes of the CoordSys.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -359,15 +364,13 @@ this method is normally used only with two axes.</p>
 </dd></dl>
 
 </div>
-<div class="section" id="functions-defined-in-module-coordsys">
-<h2>22.2. Functions defined in module coordsys<a class="headerlink" href="#functions-defined-in-module-coordsys" title="Permalink to this headline">¶</a></h2>
-</div>
 </div>
 
 
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -385,7 +388,7 @@ this method is normally used only with two axes.</p>
         <li class="right" >
           <a href="filewrite.html" title="21. filewrite — Write geometry to file in a whole number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -393,7 +396,7 @@ this method is normally used only with two axes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

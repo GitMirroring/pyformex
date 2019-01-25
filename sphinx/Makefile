@@ -87,7 +87,6 @@ clean:
 html: prereq
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	rsync images/README  $(BUILDDIR)/html/_images
-	ln -sfn ../_static $(BUILDDIR)/html/ref
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 	@echo "Run 'make incdoc' to include the new docs in the dev version"

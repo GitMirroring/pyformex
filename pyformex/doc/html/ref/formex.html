@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="3. arraytools — A collection of numerical utilities." href="arraytools.html" />
     <link rel="prev" title="1. coords — A structured collection of 3D coordinates." href="coords.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -120,26 +126,26 @@ syntax.</p>
 <h2>2.1. Classes defined in module formex<a class="headerlink" href="#classes-defined-in-module-formex" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="formex.Formex">
-<em class="property">class </em><code class="descclassname">formex.</code><code class="descname">Formex</code><span class="sig-paren">(</span><em>data=[]</em>, <em>prop=None</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">formex.</code><code class="descname">Formex</code><span class="sig-paren">(</span><em>data=[]</em>, <em>prop=None</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex" title="Permalink to this definition">¶</a></dt>
 <dd><p>A structured collection of points in 3D space.</p>
 <p>A Formex is a collection of points in the 3D space, that are structured
 into a set of elements all having the same number of points (e.g. a
 collection of line segments or a collection of triangles.)</p>
-<p>The Formex basically contains (in its <cite>coords</cite> attribute) a <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>
-object, which is a Float type array with 3 axes (numbered 0,1,2).
-A scalar element of this array represents a coordinate.</p>
-<p>A row along the last axis (2) is a set of coordinates and represents
+<p>A Formex object has a <cite>coords</cite> attribute which is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>
+object (which is basically an array) with 3 axes (numbered 0,1,2).
+Each scalar element of this array represents a coordinate.</p>
+<p>A row along the last axis (2) is a set of 3 coordinates and represents
 a point (aka. node, vertex).
 For simplicity’s sake, the current implementation only deals with points
 in a 3-dimensional space. This means that the length of axis 2 is always 3.
 The user can create Formices (plural of Formex) in a 2-D space, but
 internally these will be stored with 3 coordinates, by adding a third
-value 0. All operations work with 3-D coordinate sets. However, a method
-exists to extract only a limited set of coordinates from the results,
+value 0. All operations work with 3-D coordinate sets. However, it is
+easy to extract only a limited set of coordinates from the results,
 permitting to return to a 2-D environment</p>
-<p>A plane along the axes 2 and 1 is a set of points or element. This can be
-thought of as a geometrical shape (2 points form a line segment, 3 points
-make a triangle, …) or as an element in Finite Element terms.
+<p>A plane of the array along the axes 2 and 1 is a set of points or element.
+This can be thought of as a geometrical shape (2 points form a line segment,
+3 points make a triangle, …) or as an element in Finite Element terms.
 But it really is up to the user as to how this set of points is to be
 interpreted.</p>
 <p>Finally, the whole Formex represents a collection of such elements.</p>
@@ -197,7 +203,8 @@ specify a non-default element type. The default element type is
 derived from the plexitude as follows: 1 = point, 2 = line segment,
 3 = triangle, 4 or more is a polygon. Specifying <code class="docutils literal notranslate"><span class="pre">eltype</span> <span class="pre">=</span> <span class="pre">'tet4'</span></code>
 will e.g. interprete 4 point elements as a tetraeder.</p>
-<p>Because the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> class is derived from <code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code>,
+<p>Because the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> class is derived from
+<a class="reference internal" href="geometry.html#geometry.Geometry" title="geometry.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a>,
 the following <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> methods exist and return the value of the
 same method applied on the <a class="reference internal" href="coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords</span></code></a> attribute:
 <cite>x</cite>,
@@ -216,14 +223,14 @@ same method applied on the <a class="reference internal" href="coords.html#modul
 <cite>directionalWidth</cite>,
 <cite>directionalExtremes</cite>,
 <cite>__str__</cite>.
-Refer to the correponding <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> method for their usage.</p>
-<p>Also, the following <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> transformation methods can be
+Refer to the corresponding <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> method for their usage.</p>
+<p>Also, the following Coords transformation methods can be
 directly applied to a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> object or a derived class object.
 The return value is a new object identical to the original,
 except for the coordinates,
 which will have been transformed by the specified method.
-Refer to the correponding <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> method for the usage of these
-methods:
+Refer to the corresponding <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> method
+for the usage of these methods:
 <cite>scale</cite>,
 <cite>translate</cite>,
 <cite>rotate</cite>,
@@ -248,7 +255,7 @@ methods:
 <cite>projectOnCylinder</cite>,
 <cite>rot</cite>,
 <cite>trl</cite>.</p>
-<p>Example:</p>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]))</span>
 <span class="go">{[0.0,1.0,0.0], [2.0,3.0,0.0]}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;1:0123&#39;</span><span class="p">))</span>
@@ -263,32 +270,44 @@ methods:
 </div>
 <dl class="method">
 <dt id="formex.Formex.element">
-<code class="descname">element</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.element" title="Permalink to this definition">¶</a></dt>
+<code class="descname">element</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.element"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.element" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return element i of the Formex</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.point">
-<code class="descname">point</code><span class="sig-paren">(</span><em>i</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.point" title="Permalink to this definition">¶</a></dt>
+<code class="descname">point</code><span class="sig-paren">(</span><em>i</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.point"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.point" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return point j of element i</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.coord">
-<code class="descname">coord</code><span class="sig-paren">(</span><em>i</em>, <em>j</em>, <em>k</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.coord" title="Permalink to this definition">¶</a></dt>
+<code class="descname">coord</code><span class="sig-paren">(</span><em>i</em>, <em>j</em>, <em>k</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.coord"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.coord" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return coord k of point j of element i</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.nelems">
-<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.nelems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the number of elements in the formex.</p>
+<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.nelems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.nelems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the number of elements of the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a>.</p>
+<p>The number of elements is the length of the first axis of the
+coords array.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The number of elements in the Formex</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.nplex">
-<code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.nplex" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the number of points per element.</p>
+<code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.nplex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.nplex" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the plexitude of the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a>.</p>
+<p>The plexitude is the number of points per element. This is
+the length of the second axis of the coords array.</p>
 <p>Examples:</p>
 <ol class="arabic simple">
 <li>unconnected points,</li>
@@ -300,7 +319,7 @@ methods:
 
 <dl class="method">
 <dt id="formex.Formex.ndim">
-<code class="descname">ndim</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.ndim" title="Permalink to this definition">¶</a></dt>
+<code class="descname">ndim</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.ndim"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.ndim" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of dimensions.</p>
 <p>This is the number of coordinates for each point. In the
 current implementation this is always 3, though you can
@@ -310,7 +329,7 @@ will automatically be set to zero.</p>
 
 <dl class="method">
 <dt id="formex.Formex.npoints">
-<code class="descname">npoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.npoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">npoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.npoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.npoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of points in the formex.</p>
 <p>This is the product of the number of elements in the formex
 with the number of nodes per element.</p>
@@ -326,19 +345,19 @@ with the number of nodes per element.</p>
 
 <dl class="method">
 <dt id="formex.Formex.elType">
-<code class="descname">elType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.elType" title="Permalink to this definition">¶</a></dt>
+<code class="descname">elType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.elType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.elType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the element type, or None</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.elName">
-<code class="descname">elName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.elName" title="Permalink to this definition">¶</a></dt>
+<code class="descname">elName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.elName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.elName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the element type name, or None</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.level">
-<code class="descname">level</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.level" title="Permalink to this definition">¶</a></dt>
+<code class="descname">level</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.level"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.level" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the level (dimensionality) of the Formex.</p>
 <p>The level or dimensionality of a geometrical object is the minimum
 number of parametric directions required to describe the object.
@@ -357,7 +376,7 @@ one for plexitudes up to 3, an equal to 2 for any higher plexitude
 
 <dl class="method">
 <dt id="formex.Formex.view">
-<code class="descname">view</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.view" title="Permalink to this definition">¶</a></dt>
+<code class="descname">view</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.view"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.view" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the Formex coordinates as a numpy array (ndarray).</p>
 <p>Since the ndarray object has a method view() returning a view on
 the ndarray, this method allows writing code that works with both
@@ -366,25 +385,25 @@ Formex and ndarray instances. The results is always an ndarray.</p>
 
 <dl class="method">
 <dt id="formex.Formex.getProp">
-<code class="descname">getProp</code><span class="sig-paren">(</span><em>index=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.getProp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getProp</code><span class="sig-paren">(</span><em>index=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.getProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.getProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the property numbers of the element in index</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.maxProp">
-<code class="descname">maxProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.maxProp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">maxProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.maxProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.maxProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the highest property value used, or None</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.propSet">
-<code class="descname">propSet</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.propSet" title="Permalink to this definition">¶</a></dt>
+<code class="descname">propSet</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.propSet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.propSet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with unique property values on this Formex.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.centroids">
-<code class="descname">centroids</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.centroids" title="Permalink to this definition">¶</a></dt>
+<code class="descname">centroids</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.centroids"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.centroids" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the centroids of all elements of the Formex.</p>
 <p>The centroid of an element is the point whose coordinates
 are the mean values of all points of the element.
@@ -393,7 +412,7 @@ The return value is a Coords object with nelems points.</p>
 
 <dl class="method">
 <dt id="formex.Formex.fuse">
-<code class="descname">fuse</code><span class="sig-paren">(</span><em>repeat=True</em>, <em>ppb=1</em>, <em>rtol=1e-05</em>, <em>atol=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fuse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fuse</code><span class="sig-paren">(</span><em>repeat=True</em>, <em>ppb=1</em>, <em>rtol=1e-05</em>, <em>atol=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fuse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fuse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a tuple of nodal coordinates and element connectivity.</p>
 <p>A tuple of two arrays is returned. The first is float array with
 the coordinates of the unique nodes of the Formex. The second is
@@ -412,7 +431,7 @@ The default settting for atol is rtol * self.dsize()</p>
 
 <dl class="method">
 <dt id="formex.Formex.toMesh">
-<code class="descname">toMesh</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.toMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toMesh</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.toMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Formex to a Mesh.</p>
 <p>Converts a geometry in Formex model to the equivalent Mesh model.
 In the Mesh model, all points with nearly identical coordinates
@@ -422,7 +441,7 @@ connectivity table with integers pointing to the corresponding vertex.</p>
 
 <dl class="method">
 <dt id="formex.Formex.toSurface">
-<code class="descname">toSurface</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.toSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toSurface</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.toSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.toSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Formex to a Surface.</p>
 <p>Tries to convert the Formex to a TriSurface.
 First the Formex is converted to a Mesh, and then the resulting Mesh
@@ -437,25 +456,25 @@ equivalent with the Formex.</p>
 
 <dl class="method">
 <dt id="formex.Formex.info">
-<code class="descname">info</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.info" title="Permalink to this definition">¶</a></dt>
+<code class="descname">info</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.info"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.info" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return formatted information about a Formex.</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.point2str">
-<em class="property">classmethod </em><code class="descname">point2str</code><span class="sig-paren">(</span><em>point</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.point2str" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">point2str</code><span class="sig-paren">(</span><em>point</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.point2str"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.point2str" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a string representation of a point</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.element2str">
-<em class="property">classmethod </em><code class="descname">element2str</code><span class="sig-paren">(</span><em>elem</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.element2str" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">element2str</code><span class="sig-paren">(</span><em>elem</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.element2str"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.element2str" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a string representation of an element</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.asFormex">
-<code class="descname">asFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.asFormex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">asFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation of a Formex as in Formian.</p>
 <p>Coordinates are separated by commas, points are separated
 by semicolons and grouped between brackets, elements are
@@ -469,7 +488,7 @@ separated by commas and grouped between braces:</p>
 
 <dl class="method">
 <dt id="formex.Formex.asFormexWithProp">
-<code class="descname">asFormexWithProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.asFormexWithProp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">asFormexWithProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asFormexWithProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asFormexWithProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation as Formex with properties.</p>
 <p>The string representation as done by asFormex() is followed by
 the words “with prop” and a list of the properties.</p>
@@ -477,13 +496,13 @@ the words “with prop” and a list of the properties.</p>
 
 <dl class="method">
 <dt id="formex.Formex.asArray">
-<code class="descname">asArray</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.asArray" title="Permalink to this definition">¶</a></dt>
+<code class="descname">asArray</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation as a numpy array.</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.setPrintFunction">
-<em class="property">classmethod </em><code class="descname">setPrintFunction</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.setPrintFunction" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">setPrintFunction</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.setPrintFunction"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.setPrintFunction" title="Permalink to this definition">¶</a></dt>
 <dd><p>Choose the default formatting for printing formices.</p>
 <p>This sets how formices will be formatted by a print statement.
 Currently there are two available functions: asFormex, asArray.
@@ -494,7 +513,7 @@ Formex.setPrintFunction(Formex.asArray).</p>
 
 <dl class="method">
 <dt id="formex.Formex.append">
-<code class="descname">append</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.append" title="Permalink to this definition">¶</a></dt>
+<code class="descname">append</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.append"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.append" title="Permalink to this definition">¶</a></dt>
 <dd><p>Append the members of Formex F to this one.</p>
 <p>This function changes (and returns) the original object!
 Use __add__ if what you want is a copy with the sum.</p>
@@ -508,7 +527,7 @@ Use __add__ if what you want is a copy with the sum.</p>
 
 <dl class="classmethod">
 <dt id="formex.Formex.concatenate">
-<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>Flist</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.concatenate" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>Flist</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.concatenate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.concatenate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Concatenate all Formices in Flist.</p>
 <p>All the Formices in the list should have the same plexitude,
 If any of the Formices has property numbers, the resulting Formex will
@@ -533,7 +552,7 @@ would interfere with NumPy’s own concatenate function.</p>
 
 <dl class="method">
 <dt id="formex.Formex.selectNodes">
-<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>idx</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.selectNodes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>idx</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.selectNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which holds only some nodes of the parent.</p>
 <p>idx is a list of node numbers to select.
 Thus, if F is a plex 3 Formex representing triangles, the sides of
@@ -544,7 +563,7 @@ The returned Formex inherits the property of its parent.</p>
 
 <dl class="method">
 <dt id="formex.Formex.asPoints">
-<code class="descname">asPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.asPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">asPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex containing only the points.</p>
 <p>This is obviously a Formex with plexitude 1. It holds the same data
 as the original Formex, but in another shape: the number of points
@@ -558,7 +577,7 @@ with a simple list of points.</p>
 
 <dl class="method">
 <dt id="formex.Formex.remove">
-<code class="descname">remove</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.remove" title="Permalink to this definition">¶</a></dt>
+<code class="descname">remove</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.remove"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.remove" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex where the elements in F have been removed.</p>
 <p>This is also the subtraction of the current Formex with F.
 Elements are only removed if they have the same nodes in the same
@@ -568,7 +587,7 @@ avoid it where possible.</p>
 
 <dl class="method">
 <dt id="formex.Formex.removeDuplicate">
-<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em>, <em>rtol=0.0001</em>, <em>atol=1e-06</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.removeDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em>, <em>rtol=0.0001</em>, <em>atol=1e-06</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which holds only the unique elements.</p>
 <p>Two elements are considered equal when all its points are (nearly)
 coincident. By default any permutation of point order is also allowed.</p>
@@ -581,7 +600,7 @@ if one’s points are a permutation of the other’s.</p>
 
 <dl class="method">
 <dt id="formex.Formex.test">
-<code class="descname">test</code><span class="sig-paren">(</span><em>nodes='all'</em>, <em>dir=0</em>, <em>min=None</em>, <em>max=None</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.test" title="Permalink to this definition">¶</a></dt>
+<code class="descname">test</code><span class="sig-paren">(</span><em>nodes='all'</em>, <em>dir=0</em>, <em>min=None</em>, <em>max=None</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.test"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.test" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flag elements having nodal coordinates between min and max.</p>
 <p>This function is very convenient in clipping a Formex in a specified
 direction. It returns a 1D integer array flagging (with a value 1 or
@@ -608,7 +627,7 @@ may be left unspecified.</p>
 
 <dl class="method">
 <dt id="formex.Formex.circulize">
-<code class="descname">circulize</code><span class="sig-paren">(</span><em>angle</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.circulize" title="Permalink to this definition">¶</a></dt>
+<code class="descname">circulize</code><span class="sig-paren">(</span><em>angle</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.circulize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.circulize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a linear sector into a circular one.</p>
 <p>A sector of the (0,1) plane with given angle, starting from the 0 axis,
 is transformed as follows: points on the sector borders remain in
@@ -620,7 +639,7 @@ angle. See Diamatic example.</p>
 
 <dl class="method">
 <dt id="formex.Formex.circulize1">
-<code class="descname">circulize1</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.circulize1" title="Permalink to this definition">¶</a></dt>
+<code class="descname">circulize1</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.circulize1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.circulize1" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transforms the first octant of the 0-1 plane into 1/6 of a circle.</p>
 <p>Points on the 0-axis keep their position. Lines parallel to the 1-axis
 are transformed into circular arcs. The bisector of the first quadrant
@@ -631,7 +650,7 @@ all bars have nearly same length. See the Diamatic example.</p>
 
 <dl class="method">
 <dt id="formex.Formex.shrink">
-<code class="descname">shrink</code><span class="sig-paren">(</span><em>factor</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.shrink" title="Permalink to this definition">¶</a></dt>
+<code class="descname">shrink</code><span class="sig-paren">(</span><em>factor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.shrink" title="Permalink to this definition">¶</a></dt>
 <dd><p>Shrinks each element with respect to its own center.</p>
 <p>Each element is scaled with the given factor in a local coordinate
 system with origin at the element center. The element center is the
@@ -643,7 +662,7 @@ wireframe draw mode to show all elements disconnected. A factor above
 
 <dl class="method">
 <dt id="formex.Formex.reverse">
-<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.reverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex where all elements have been reversed.</p>
 <p>Reversing an element means reversing the order of its points.
 This is equivalent to:</p>
@@ -654,7 +673,7 @@ This is equivalent to:</p>
 
 <dl class="method">
 <dt id="formex.Formex.mirror">
-<code class="descname">mirror</code><span class="sig-paren">(</span><em>dir=2</em>, <em>pos=0</em>, <em>keep_orig=True</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.mirror" title="Permalink to this definition">¶</a></dt>
+<code class="descname">mirror</code><span class="sig-paren">(</span><em>dir=2</em>, <em>pos=0</em>, <em>keep_orig=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.mirror"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.mirror" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reflect a Formex in one of the coordinate directions</p>
 <p>This method behaves like reflect(), but adds the reflected
 part to the original. Setting keep_orig=False makes it behave just
@@ -663,7 +682,7 @@ like reflect().</p>
 
 <dl class="method">
 <dt id="formex.Formex.replicate">
-<code class="descname">replicate</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.replicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">replicate</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Replicate a Formex n times with fixed step in any direction.</p>
 <p>Returns a Formex which is the concatenation of n copies, where each
 copy is equal to the previous one translated over <cite>(dir,step)</cite>, where
@@ -673,7 +692,7 @@ method. The first of the copies is equal to the original.</p>
 
 <dl class="method">
 <dt id="formex.Formex.rep">
-<code class="descname">rep</code><span class="sig-paren">(</span><em>n</em>, <em>dir=None</em>, <em>step=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.rep" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rep</code><span class="sig-paren">(</span><em>n</em>, <em>dir=None</em>, <em>step=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.rep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.rep" title="Permalink to this definition">¶</a></dt>
 <dd><p>Like replicate, but allow repeated replication</p>
 <p>n, dir and step are lists. Default values for dir are [0,1,2]
 and [1.0,1.0,1.0], cutoff at the length of the specified n.</p>
@@ -681,14 +700,14 @@ and [1.0,1.0,1.0], cutoff at the length of the specified n.</p>
 
 <dl class="method">
 <dt id="formex.Formex.replic">
-<code class="descname">replic</code><span class="sig-paren">(</span><em>n</em>, <em>step=1.0</em>, <em>dir=0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.replic" title="Permalink to this definition">¶</a></dt>
+<code class="descname">replic</code><span class="sig-paren">(</span><em>n</em>, <em>step=1.0</em>, <em>dir=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replic"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replic" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex with n replications in direction dir with step.</p>
 <p>The original Formex is the first of the n replicas.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.replic2">
-<code class="descname">replic2</code><span class="sig-paren">(</span><em>n1</em>, <em>n2</em>, <em>t1=1.0</em>, <em>t2=1.0</em>, <em>d1=0</em>, <em>d2=1</em>, <em>bias=0</em>, <em>taper=0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.replic2" title="Permalink to this definition">¶</a></dt>
+<code class="descname">replic2</code><span class="sig-paren">(</span><em>n1</em>, <em>n2</em>, <em>t1=1.0</em>, <em>t2=1.0</em>, <em>d1=0</em>, <em>d2=1</em>, <em>bias=0</em>, <em>taper=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replic2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replic2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Replicate in two directions.</p>
 <p>n1,n2 number of replications with steps t1,t2 in directions d1,d2
 bias, taper : extra step and extra number of generations in direction
@@ -697,7 +716,7 @@ d1 for each generation in direction d2</p>
 
 <dl class="method">
 <dt id="formex.Formex.replicm">
-<code class="descname">replicm</code><span class="sig-paren">(</span><em>n</em>, <em>t=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>d=(0</em>, <em>1</em>, <em>2)</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.replicm" title="Permalink to this definition">¶</a></dt>
+<code class="descname">replicm</code><span class="sig-paren">(</span><em>n</em>, <em>t=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>d=(0</em>, <em>1</em>, <em>2)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replicm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replicm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Replicate in multiple global axis directions.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -718,7 +737,7 @@ values of length 3 even with a replication in only two directions.</p>
 
 <dl class="method">
 <dt id="formex.Formex.rosette">
-<code class="descname">rosette</code><span class="sig-paren">(</span><em>n, angle, axis=2, point=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.rosette" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rosette</code><span class="sig-paren">(</span><em>n, angle, axis=2, point=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.rosette"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.rosette" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex with n rotational replications with angular
 step angle around an axis parallel with one of the coordinate axes
 going through the given point. axis is the number of the axis (0,1,2).
@@ -738,7 +757,7 @@ The original Formex is the first of the n replicas.</p>
 
 <dl class="method">
 <dt id="formex.Formex.translatem">
-<code class="descname">translatem</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.translatem" title="Permalink to this definition">¶</a></dt>
+<code class="descname">translatem</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.translatem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.translatem" title="Permalink to this definition">¶</a></dt>
 <dd><p>Multiple subsequent translations in axis directions.</p>
 <p>The argument list is a sequence of tuples (axis, step).
 Thus translatem((0,x),(2,z),(1,y)) is equivalent to
@@ -748,7 +767,7 @@ to translate in calculated directions.</p>
 
 <dl class="method">
 <dt id="formex.Formex.extrude">
-<code class="descname">extrude</code><span class="sig-paren">(</span><em>div</em>, <em>dir=0</em>, <em>length=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.extrude" title="Permalink to this definition">¶</a></dt>
+<code class="descname">extrude</code><span class="sig-paren">(</span><em>div</em>, <em>dir=0</em>, <em>length=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.extrude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.extrude" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extrude a Formex along a straight line.</p>
 <p>The Formex is extruded over a given length in the given direction.</p>
 <p>Parameters:</p>
@@ -766,7 +785,7 @@ number or a direction vector.</li>
 given <cite>length</cite> in direction <cite>dir</cite>, subdividing this length according
 to the seeds specified by <cite>dir</cite>. The plexitude of the result will be
 double that of the input.</p>
-<p>This method works by converting the Formex to a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
+<p>This method works by converting the Formex to a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>,
 using the <code class="xref py py-func docutils literal notranslate"><span class="pre">Mesh.extrude()</span></code> and then converting the result
 back to a Formex.</p>
 <p>See the <a class="reference internal" href="#formex.connect" title="formex.connect"><code class="xref py py-func docutils literal notranslate"><span class="pre">connect()</span></code></a> function for a more general tool to create
@@ -775,7 +794,7 @@ new Formices out of existing ones.</p>
 
 <dl class="method">
 <dt id="formex.Formex.divide">
-<code class="descname">divide</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.divide" title="Permalink to this definition">¶</a></dt>
+<code class="descname">divide</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.divide"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.divide" title="Permalink to this definition">¶</a></dt>
 <dd><p>Divide a plex-2 Formex at the values in div.</p>
 <p>Replaces each member of the Formex by a sequence of members obtained
 by dividing the Formex at the relative values specified in div.
@@ -787,7 +806,7 @@ number of divisions for the interval [0..1].</p>
 
 <dl class="method">
 <dt id="formex.Formex.intersectionWithPlane">
-<code class="descname">intersectionWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>atol=0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.intersectionWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descname">intersectionWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>atol=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.intersectionWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.intersectionWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection of a Formex with the plane (p,n) within tolerance atol.</p>
 <p>Currently this only works for plex-2 and plex-3 Formices.</p>
 <p>The intersection of the Formex with a plane specified by a point p
@@ -798,7 +817,7 @@ Formex will be of plexitude 1 (points). For a plex-3 Formex
 
 <dl class="method">
 <dt id="formex.Formex.cutWithPlane">
-<code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.cutWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.cutWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.cutWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Cut a Formex with the plane(s) (p,n).</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
@@ -836,7 +855,7 @@ of the sides is returned.</p>
 
 <dl class="method">
 <dt id="formex.Formex.split">
-<code class="descname">split</code><span class="sig-paren">(</span><em>n=1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.split" title="Permalink to this definition">¶</a></dt>
+<code class="descname">split</code><span class="sig-paren">(</span><em>n=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.split" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a Formex in subFormices containing n elements.</p>
 <p>The number of elements in the Formex should be a multiple of n.
 Returns a list of Formices each comprising n elements.</p>
@@ -844,14 +863,14 @@ Returns a list of Formices each comprising n elements.</p>
 
 <dl class="method">
 <dt id="formex.Formex.lengths">
-<code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.lengths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.lengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.lengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the length of all elements of a 2-plex Formex.</p>
 <p>The length of an element is the distance between its two points.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.areas">
-<code class="descname">areas</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.areas" title="Permalink to this definition">¶</a></dt>
+<code class="descname">areas</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.areas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.areas" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the areas of all elements of a 3-plex Formex.</p>
 <p>The area of an element is the aread of the triangle formed by its
 three points.</p>
@@ -859,7 +878,7 @@ three points.</p>
 
 <dl class="method">
 <dt id="formex.Formex.volumes">
-<code class="descname">volumes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.volumes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">volumes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.volumes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.volumes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the volume of all elements of a 4-plex Formex.</p>
 <p>The volume of an element is the volume of the tetraeder formed
 by its points.</p>
@@ -867,7 +886,7 @@ by its points.</p>
 
 <dl class="classmethod">
 <dt id="formex.Formex.fromstring">
-<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromstring" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fromstring"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fromstring" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> from coodinates in a string.</p>
 <p>This uses the <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.fromstring()</span></code> method to read coordinates
 from a string and restructures them into a Formex of the specified
@@ -885,12 +904,12 @@ of 3. The default is to read all the coordinates in the string.
 <code class="docutils literal notranslate"><span class="pre">count</span></code> can be used to force an error condition if the string
 does not contain the expected number of values.</li>
 </ul>
-<p>The return value is a <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> object.</p>
+<p>The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.fromfile">
-<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.fromfile" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fromfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fromfile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the coordinates of a Formex from a file</p>
 </dd></dl>
 
@@ -1286,8 +1305,6 @@ equal to the element number.</p>
 <p>A value None (default) removes the properties from the Geometry.</p>
 </li>
 <li><p class="first"><cite>blocks</cite>: a single integer value or a list/array of integer values.
-If the number of passed values is less than the length of <cite>prop</cite>,
-they wil be repeated. If you give more, they will be ignored.
 Every prop will be repeated the corresponding number of times
 specified in blocks.</p>
 </li>
@@ -1452,7 +1469,7 @@ the specified name.</p>
 <h2>2.2. Functions defined in module formex<a class="headerlink" href="#functions-defined-in-module-formex" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="formex.connect">
-<code class="descclassname">formex.</code><code class="descname">connect</code><span class="sig-paren">(</span><em>Flist</em>, <em>nodid=None</em>, <em>bias=None</em>, <em>loop=False</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.connect" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">connect</code><span class="sig-paren">(</span><em>Flist</em>, <em>nodid=None</em>, <em>bias=None</em>, <em>loop=False</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#connect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.connect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which connects the Formices in list.</p>
 <p>Flist is a list of formices, nodid is an optional list of nod ids and
 bias is an optional list of element bias values. All lists should have
@@ -1472,7 +1489,7 @@ encountered, and the order of the result is the maximum order in Flist.</p>
 
 <dl class="function">
 <dt id="formex.interpolate">
-<code class="descclassname">formex.</code><code class="descname">interpolate</code><span class="sig-paren">(</span><em>F</em>, <em>G</em>, <em>div</em>, <em>swap=False</em>, <em>concat=True</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.interpolate" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">interpolate</code><span class="sig-paren">(</span><em>F</em>, <em>G</em>, <em>div</em>, <em>swap=False</em>, <em>concat=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#interpolate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.interpolate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create interpolations between two formices.</p>
 <p>F and G are two Formices with the same shape.
 div is a list of floating point values.
@@ -1495,17 +1512,17 @@ interpolations.</p>
 
 <dl class="function">
 <dt id="formex.pointsAt">
-<code class="descclassname">formex.</code><code class="descname">pointsAt</code><span class="sig-paren">(</span><em>F</em>, <em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.pointsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">pointsAt</code><span class="sig-paren">(</span><em>F</em>, <em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#pointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.pointsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points of a plex-2 Formex at times t.</p>
 <p>F is a plex 2 Formex and t is an array with F.nelems() float values which
 are interpreted as local parameters along the edges of the Formex, such
 that the first node has value 0.0 and the last has value 1.0.
-The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">coords.Coords</span></code></a> array with the points at values t.</p>
+The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> array with the points at values t.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="formex.intersectionLinesWithPlane">
-<code class="descclassname">formex.</code><code class="descname">intersectionLinesWithPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>atol=0.0001</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.intersectionLinesWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">intersectionLinesWithPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>atol=0.0001</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#intersectionLinesWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.intersectionLinesWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection lines of a plex-3 Formex with plane (p,n).</p>
 <p>F is a Formex of plexitude 3.
 p is a point specified by 3 coordinates.
@@ -1515,7 +1532,7 @@ atol is a tolerance factor defining whether an edge is intersected by the plane.
 
 <dl class="function">
 <dt id="formex.cut2AtPlane">
-<code class="descclassname">formex.</code><code class="descname">cut2AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.cut2AtPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">cut2AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cut2AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cut2AtPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns all elements of the Formex cut at plane.</p>
 <p>F is a Formex of plexitude 2.
 p is a point specified by 3 coordinates.
@@ -1539,7 +1556,7 @@ these points.</p>
 
 <dl class="function">
 <dt id="formex.cut3AtPlane">
-<code class="descclassname">formex.</code><code class="descname">cut3AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.cut3AtPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">cut3AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cut3AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cut3AtPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns all elements of the Formex cut at plane(s).</p>
 <p>F is a Formex of plexitude 3.
 p is a point or a list of points.
@@ -1578,7 +1595,7 @@ elements with following properties:</p>
 
 <dl class="function">
 <dt id="formex.cutElements3AtPlane">
-<code class="descclassname">formex.</code><code class="descname">cutElements3AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>newprops=None</em>, <em>side=''</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.cutElements3AtPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">formex.</code><code class="descname">cutElements3AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>newprops=None</em>, <em>side=''</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cutElements3AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cutElements3AtPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>This function needs documentation.</p>
 <p>Should it be called by the user? or only via cut3AtPlane?
 For now, lets suppose the last, so no need to check arguments here.</p>
@@ -1593,6 +1610,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1610,7 +1628,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1618,7 +1636,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>11. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="12. utils — A collection of miscellaneous utility functions." href="utils.html" />
     <link rel="prev" title="10. elements — Definition of elements." href="elements.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="elements.html" title="10. elements — Definition of elements."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@ a triangulated surface.</p>
 <h2>11.1. Classes defined in module trisurface<a class="headerlink" href="#classes-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="trisurface.TriSurface">
-<em class="property">class </em><code class="descclassname">trisurface.</code><code class="descname">TriSurface</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">trisurface.</code><code class="descname">TriSurface</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a triangulated 3D surface.</p>
 <p>The surface contains <cite>ntri</cite> triangles, each having 3 vertices with
 3 coordinates. The surface can be initialized from one of the following:</p>
@@ -137,55 +143,55 @@ an (ntri,3) integer array of edges numbers.</li>
 set property values.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.nedges">
-<code class="descname">nedges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.nedges" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nedges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.nedges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.nedges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of edges of the TriSurface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.nfaces">
-<code class="descname">nfaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.nfaces" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nfaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.nfaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.nfaces" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of faces of the TriSurface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.vertices">
-<code class="descname">vertices</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.vertices" title="Permalink to this definition">¶</a></dt>
+<code class="descname">vertices</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.vertices"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.vertices" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the coordinates of the nodes of the TriSurface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.shape">
-<code class="descname">shape</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.shape" title="Permalink to this definition">¶</a></dt>
+<code class="descname">shape</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.shape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.shape" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of points, edges, faces of the TriSurface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.getElemEdges">
-<code class="descname">getElemEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.getElemEdges" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getElemEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.getElemEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.getElemEdges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the faces’ edge numbers.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.setCoords">
-<code class="descname">setCoords</code><span class="sig-paren">(</span><em>coords</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.setCoords" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setCoords</code><span class="sig-paren">(</span><em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.setCoords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.setCoords" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the coords.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.setElems">
-<code class="descname">setElems</code><span class="sig-paren">(</span><em>elems</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.setElems" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setElems</code><span class="sig-paren">(</span><em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.setElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.setElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the elems.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.setEdgesAndFaces">
-<code class="descname">setEdgesAndFaces</code><span class="sig-paren">(</span><em>edges</em>, <em>faces</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.setEdgesAndFaces" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setEdgesAndFaces</code><span class="sig-paren">(</span><em>edges</em>, <em>faces</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.setEdgesAndFaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.setEdgesAndFaces" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the edges and faces.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.append">
-<code class="descname">append</code><span class="sig-paren">(</span><em>S</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.append" title="Permalink to this definition">¶</a></dt>
+<code class="descname">append</code><span class="sig-paren">(</span><em>S</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.append"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.append" title="Permalink to this definition">¶</a></dt>
 <dd><p>Merge another surface with self.</p>
 <p>This just merges the data sets, and does not check
 whether the surfaces intersect or are connected!
@@ -194,7 +200,7 @@ This is intended mostly for use inside higher level functions.</p>
 
 <dl class="classmethod">
 <dt id="trisurface.TriSurface.read">
-<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>fn</em>, <em>ftype=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.read" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">read</code><span class="sig-paren">(</span><em>fn</em>, <em>ftype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface from file.</p>
 <p>If no file type is specified, it is derived from the filename
 extension.
@@ -216,7 +222,7 @@ where the extension does not directly specify the file type.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>fname</em>, <em>ftype=None</em>, <em>color=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>fname</em>, <em>ftype=None</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the surface to file.</p>
 <p>If no filetype is given, it is deduced from the filename extension.
 If the filename has no extension, the ‘off’ file type is used.
@@ -227,13 +233,13 @@ The color is only useful for ‘stlb’ format.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.avgVertexNormals">
-<code class="descname">avgVertexNormals</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.avgVertexNormals" title="Permalink to this definition">¶</a></dt>
+<code class="descname">avgVertexNormals</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.avgVertexNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.avgVertexNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the average normals at the vertices.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.areaNormals">
-<code class="descname">areaNormals</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.areaNormals" title="Permalink to this definition">¶</a></dt>
+<code class="descname">areaNormals</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.areaNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.areaNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the area and normal vectors of the surface triangles.</p>
 <p>The normal vectors are normalized.
 The area is always positive.</p>
@@ -242,20 +248,20 @@ The area is always positive.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.areas">
-<code class="descname">areas</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.areas" title="Permalink to this definition">¶</a></dt>
+<code class="descname">areas</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.areas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.areas" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the areas of all facets</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.volume">
-<code class="descname">volume</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.volume" title="Permalink to this definition">¶</a></dt>
+<code class="descname">volume</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.volume"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.volume" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the enclosed volume of the surface.</p>
 <p>This will only be correct if the surface is a closed manifold.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.volumeInertia">
-<code class="descname">volumeInertia</code><span class="sig-paren">(</span><em>density=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.volumeInertia" title="Permalink to this definition">¶</a></dt>
+<code class="descname">volumeInertia</code><span class="sig-paren">(</span><em>density=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.volumeInertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.volumeInertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the inertia properties of the enclosed volume of the surface.</p>
 <p>The surface should be a closed manifold and is supposed to be
 the border of a volume of constant density 1.</p>
@@ -285,7 +291,7 @@ the border of a volume of constant density 1.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.curvature">
-<code class="descname">curvature</code><span class="sig-paren">(</span><em>neighbours=1</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.curvature" title="Permalink to this definition">¶</a></dt>
+<code class="descname">curvature</code><span class="sig-paren">(</span><em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.curvature" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the curvature parameters at the nodes.</p>
 <p>This uses the nodes that are connected to the node via a shortest
 path of ‘neighbours’ edges.
@@ -296,7 +302,7 @@ principal directions.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.inertia">
-<code class="descname">inertia</code><span class="sig-paren">(</span><em>volume=False</em>, <em>density=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.inertia" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inertia</code><span class="sig-paren">(</span><em>volume=False</em>, <em>density=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.inertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return inertia related quantities of the surface.</p>
 <p>This computes the inertia properties of the centroids of the
 triangles, using the triangle area as a weight. The result is
@@ -309,13 +315,13 @@ inertia, the principal moments of inertia and the inertia tensor.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.surfaceType">
-<code class="descname">surfaceType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.surfaceType" title="Permalink to this definition">¶</a></dt>
+<code class="descname">surfaceType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.surfaceType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.surfaceType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether the TriSurface is a manifold and if it’s closed.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.borderEdges">
-<code class="descname">borderEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.borderEdges" title="Permalink to this definition">¶</a></dt>
+<code class="descname">borderEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.borderEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.borderEdges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Detect the border elements of TriSurface.</p>
 <p>The border elements are the edges having less than 2 connected elements.
 Returns True where edge is on the border.</p>
@@ -323,13 +329,13 @@ Returns True where edge is on the border.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.borderEdgeNrs">
-<code class="descname">borderEdgeNrs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.borderEdgeNrs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">borderEdgeNrs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.borderEdgeNrs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.borderEdgeNrs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the numbers of the border edges.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.borderNodeNrs">
-<code class="descname">borderNodeNrs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.borderNodeNrs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">borderNodeNrs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.borderNodeNrs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.borderNodeNrs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Detect the border nodes of TriSurface.</p>
 <p>The border nodes are the vertices belonging to the border edges.
 Returns a list of vertex numbers.</p>
@@ -337,7 +343,7 @@ Returns a list of vertex numbers.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.isManifold">
-<code class="descname">isManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.isManifold" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.isManifold"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.isManifold" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether the TriSurface is a manifold.</p>
 <p>A surface is a manifold if a small sphere exists that cuts the surface
 to a surface that can continously be deformed to an open disk.</p>
@@ -345,7 +351,7 @@ to a surface that can continously be deformed to an open disk.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.nonManifoldEdges">
-<code class="descname">nonManifoldEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.nonManifoldEdges" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nonManifoldEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.nonManifoldEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.nonManifoldEdges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the non-manifold edges.</p>
 <p>Non-manifold edges are edges having more than two triangles
 connected to them.</p>
@@ -354,7 +360,7 @@ connected to them.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.nonManifoldEdgesFaces">
-<code class="descname">nonManifoldEdgesFaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.nonManifoldEdgesFaces" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nonManifoldEdgesFaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.nonManifoldEdgesFaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.nonManifoldEdgesFaces" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the non-manifold edges and faces.</p>
 <p>Returns a tuple of:</p>
 <ul class="simple">
@@ -365,19 +371,19 @@ connected to them.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.isClosedManifold">
-<code class="descname">isClosedManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.isClosedManifold" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isClosedManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.isClosedManifold"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.isClosedManifold" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether the TriSurface is a closed manifold.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.isConvexManifold">
-<code class="descname">isConvexManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.isConvexManifold" title="Permalink to this definition">¶</a></dt>
+<code class="descname">isConvexManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.isConvexManifold"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.isConvexManifold" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether the TriSurface is a convex manifold.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.removeNonManifold">
-<code class="descname">removeNonManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.removeNonManifold" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeNonManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.removeNonManifold"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.removeNonManifold" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the non-manifold edges.</p>
 <p>Removes the non-manifold edges by iteratively applying two
 <a class="reference internal" href="#trisurface.TriSurface.removeDuplicate" title="trisurface.TriSurface.removeDuplicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeDuplicate()</span></code></a> and <a class="reference internal" href="#trisurface.TriSurface.collapseEdge" title="trisurface.TriSurface.collapseEdge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">collapseEdge()</span></code></a> until no edge
@@ -387,7 +393,7 @@ has more than two connected triangles.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.checkBorder">
-<code class="descname">checkBorder</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.checkBorder" title="Permalink to this definition">¶</a></dt>
+<code class="descname">checkBorder</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.checkBorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.checkBorder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the border of TriSurface.</p>
 <p>Returns a list of connectivity tables. Each table holds the
 subsequent line segments of one continuous contour of the border
@@ -396,7 +402,7 @@ of the surface.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.border">
-<code class="descname">border</code><span class="sig-paren">(</span><em>compact=True</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.border" title="Permalink to this definition">¶</a></dt>
+<code class="descname">border</code><span class="sig-paren">(</span><em>compact=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.border"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.border" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the border(s) of TriSurface.</p>
 <p>The complete border of the surface is returned as a list
 of plex-2 Meshes. Each Mesh constitutes a continuous part
@@ -408,7 +414,7 @@ border and adding to the surface.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.fillBorder">
-<code class="descname">fillBorder</code><span class="sig-paren">(</span><em>method='radial'</em>, <em>dir=None</em>, <em>compact=True</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.fillBorder" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fillBorder</code><span class="sig-paren">(</span><em>method='radial'</em>, <em>dir=None</em>, <em>compact=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.fillBorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.fillBorder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Fill the border areas of a surface to make it closed.</p>
 <p>Returns a list of surfaces, each of which fills a singly connected
 part of the border of the input surface. Adding these surfaces to
@@ -421,13 +427,13 @@ corresponding to the methods of the <a class="reference internal" href="#trisurf
 
 <dl class="method">
 <dt id="trisurface.TriSurface.close">
-<code class="descname">close</code><span class="sig-paren">(</span><em>method='radial'</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.close" title="Permalink to this definition">¶</a></dt>
+<code class="descname">close</code><span class="sig-paren">(</span><em>method='radial'</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.close"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>This method needs documentation!!!!</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.edgeCosAngles">
-<code class="descname">edgeCosAngles</code><span class="sig-paren">(</span><em>return_mask=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.edgeCosAngles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">edgeCosAngles</code><span class="sig-paren">(</span><em>return_mask=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.edgeCosAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.edgeCosAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the cos of the angles over all edges.</p>
 <p>The surface should be a manifold (max. 2 elements per edge).
 Edges adjacent to only one element get cosangles = 1.0.
@@ -439,13 +445,13 @@ elem_edges and edges attributes.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.edgeAngles">
-<code class="descname">edgeAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.edgeAngles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">edgeAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.edgeAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.edgeAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the angles over all edges (in degrees). It is the angle (0 to 180) between 2 face normals.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.edgeSignedAngles">
-<code class="descname">edgeSignedAngles</code><span class="sig-paren">(</span><em>return_mask=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.edgeSignedAngles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">edgeSignedAngles</code><span class="sig-paren">(</span><em>return_mask=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.edgeSignedAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.edgeSignedAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the signed angles over all edges (in degrees). It is the angle (-180 to 180) between 2 face normals.</p>
 <p>Positive/negative angles are associated to convexity/concavity at that edge.
 The border edges attached to one triangle have angle 0.
@@ -455,7 +461,7 @@ this check be done?</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.edgeLengths">
-<code class="descname">edgeLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.edgeLengths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">edgeLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.edgeLengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.edgeLengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the lengths of all edges</p>
 <p>Returns an array with the length of all the edges in the
 surface. As a side effect, this stores the connectivities
@@ -465,13 +471,13 @@ attributes edges, resp. elem_edges.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.perimeters">
-<code class="descname">perimeters</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.perimeters" title="Permalink to this definition">¶</a></dt>
+<code class="descname">perimeters</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.perimeters"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.perimeters" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the perimeters of all triangles.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.quality">
-<code class="descname">quality</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.quality" title="Permalink to this definition">¶</a></dt>
+<code class="descname">quality</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.quality"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.quality" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute a quality measure for the triangle schapes.</p>
 <p>The quality of a triangle is defined as the ratio of the square
 root of its surface area to its perimeter relative to this same
@@ -482,7 +488,7 @@ very stretched triangle.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.aspectRatio">
-<code class="descname">aspectRatio</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.aspectRatio" title="Permalink to this definition">¶</a></dt>
+<code class="descname">aspectRatio</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.aspectRatio"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.aspectRatio" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the apect ratio of the triangles of the surface.</p>
 <p>The aspect ratio of a triangle is the ratio of the longest edge
 over the smallest altitude of the triangle.</p>
@@ -491,31 +497,31 @@ over the smallest altitude of the triangle.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.smallestAltitude">
-<code class="descname">smallestAltitude</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.smallestAltitude" title="Permalink to this definition">¶</a></dt>
+<code class="descname">smallestAltitude</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.smallestAltitude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.smallestAltitude" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the smallest altitude of the triangles of the surface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.longestEdge">
-<code class="descname">longestEdge</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.longestEdge" title="Permalink to this definition">¶</a></dt>
+<code class="descname">longestEdge</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.longestEdge"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.longestEdge" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the longest edge of the triangles of the surface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.shortestEdge">
-<code class="descname">shortestEdge</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.shortestEdge" title="Permalink to this definition">¶</a></dt>
+<code class="descname">shortestEdge</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.shortestEdge"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.shortestEdge" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the shortest edge of the triangles of the surface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.stats">
-<code class="descname">stats</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.stats" title="Permalink to this definition">¶</a></dt>
+<code class="descname">stats</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.stats"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.stats" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a text with full statistics.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.distanceOfPoints">
-<code class="descname">distanceOfPoints</code><span class="sig-paren">(</span><em>X</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.distanceOfPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">distanceOfPoints</code><span class="sig-paren">(</span><em>X</em>, <em>return_points=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.distanceOfPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.distanceOfPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the distances of points X to the TriSurface.</p>
 <p>The distance of a point is either:
 - the closest perpendicular distance to the facets;
@@ -528,7 +534,7 @@ the closest (foot)points matching X.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.degenerate">
-<code class="descname">degenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.degenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">degenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.degenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.degenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of the degenerate faces according to area and normals.</p>
 <p>A face is degenerate if its surface is less or equal to zero or the
 normal has a nan.</p>
@@ -537,7 +543,7 @@ normal has a nan.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.removeDegenerate">
-<code class="descname">removeDegenerate</code><span class="sig-paren">(</span><em>compact=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.removeDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDegenerate</code><span class="sig-paren">(</span><em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.removeDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.removeDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the degenerate elements from a TriSurface.</p>
 <p>Returns a TriSurface with all degenerate elements removed.
 By default, the coords set is unaltered and will still contain
@@ -548,7 +554,7 @@ or use the <a class="reference internal" href="#trisurface.TriSurface.compact" t
 
 <dl class="method">
 <dt id="trisurface.TriSurface.collapseEdge">
-<code class="descname">collapseEdge</code><span class="sig-paren">(</span><em>edg</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.collapseEdge" title="Permalink to this definition">¶</a></dt>
+<code class="descname">collapseEdge</code><span class="sig-paren">(</span><em>edg</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.collapseEdge"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.collapseEdge" title="Permalink to this definition">¶</a></dt>
 <dd><p>Collapse an edge in a TriSurface.</p>
 <p>Collapsing an edge removes all the triangles connected to the edge
 and replaces the two vertices by a single one, placed at the center
@@ -564,7 +570,7 @@ array of edges as returned by <a class="reference internal" href="#trisurface.Tr
 
 <dl class="method">
 <dt id="trisurface.TriSurface.offset">
-<code class="descname">offset</code><span class="sig-paren">(</span><em>distance=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.offset" title="Permalink to this definition">¶</a></dt>
+<code class="descname">offset</code><span class="sig-paren">(</span><em>distance=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.offset"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.offset" title="Permalink to this definition">¶</a></dt>
 <dd><p>Offset a surface with a certain distance.</p>
 <p>All the nodes of the surface are translated over a specified distance
 along their normal vector.</p>
@@ -572,7 +578,7 @@ along their normal vector.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.dualMesh">
-<code class="descname">dualMesh</code><span class="sig-paren">(</span><em>method='median'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.dualMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">dualMesh</code><span class="sig-paren">(</span><em>method='median'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.dualMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.dualMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the dual mesh of a compacted triangulated surface.</p>
 <p>It creates a new triangular mesh where all triangles with prop <cite>p</cite>
 represent the dual mesh region around the original surface node <cite>p</cite>.
@@ -591,7 +597,7 @@ original surface area.</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.featureEdges">
-<code class="descname">featureEdges</code><span class="sig-paren">(</span><em>angle=60.0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.featureEdges" title="Permalink to this definition">¶</a></dt>
+<code class="descname">featureEdges</code><span class="sig-paren">(</span><em>angle=60.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.featureEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.featureEdges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the feature edges of the surface.</p>
 <p>Feature edges are edges that are prominent features of the geometry.
 They are either border edges or edges where the normals on the two
@@ -619,7 +625,7 @@ constructs a Mesh with the feature edges of a surface S:</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.partitionByAngle">
-<code class="descname">partitionByAngle</code><span class="sig-paren">(</span><em>angle=60.0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.partitionByAngle" title="Permalink to this definition">¶</a></dt>
+<code class="descname">partitionByAngle</code><span class="sig-paren">(</span><em>angle=60.0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.partitionByAngle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.partitionByAngle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Partition the surface by splitting it at sharp edges.</p>
 <p>The surface is partitioned in parts in which all elements can be
 reach without ever crossing a sharp edge angle. More precisely,
@@ -639,7 +645,7 @@ method first to remove those elements.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.cutWithPlane1">
-<code class="descname">cutWithPlane1</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em>, <em>return_intersection=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cutWithPlane1" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cutWithPlane1</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em>, <em>return_intersection=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.cutWithPlane1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.cutWithPlane1" title="Permalink to this definition">¶</a></dt>
 <dd><p>Cut a surface with a plane.</p>
 <p>Cuts the surface with a plane defined by a point p and normal n.</p>
 <p>Parameters:</p>
@@ -661,7 +667,7 @@ the elements resulted.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.cutWithPlane">
-<code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.cutWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.cutWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.cutWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Cut a surface with a plane or a set of planes.</p>
 <p>Cuts the surface with one or more plane and returns either one side
 or both.</p>
@@ -678,7 +684,7 @@ The returned surface will have its normals fixed wherever possible.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.intersectionWithPlane">
-<code class="descname">intersectionWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>atol=0.0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.intersectionWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descname">intersectionWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>atol=0.0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.intersectionWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.intersectionWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection lines with plane (p,n).</p>
 <p>Returns a plex-2 mesh with the line segments obtained by cutting
 all triangles of the surface with the plane (p,n)
@@ -697,7 +703,7 @@ distance from the point p.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.slice">
-<code class="descname">slice</code><span class="sig-paren">(</span><em>dir=0</em>, <em>nplanes=20</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.slice" title="Permalink to this definition">¶</a></dt>
+<code class="descname">slice</code><span class="sig-paren">(</span><em>dir=0</em>, <em>nplanes=20</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.slice"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.slice" title="Permalink to this definition">¶</a></dt>
 <dd><p>Intersect a surface with a sequence of planes.</p>
 <p>A sequence of nplanes planes with normal dir is constructed
 at equal distances spread over the bbox of the surface.</p>
@@ -709,7 +715,7 @@ property number.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.smooth">
-<code class="descname">smooth</code><span class="sig-paren">(</span><em>method='lowpass'</em>, <em>iterations=1</em>, <em>lambda_value=0.5</em>, <em>neighbourhood=1</em>, <em>alpha=0.0</em>, <em>beta=0.2</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.smooth" title="Permalink to this definition">¶</a></dt>
+<code class="descname">smooth</code><span class="sig-paren">(</span><em>method='lowpass'</em>, <em>iterations=1</em>, <em>lambda_value=0.5</em>, <em>neighbourhood=1</em>, <em>alpha=0.0</em>, <em>beta=0.2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.smooth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.smooth" title="Permalink to this definition">¶</a></dt>
 <dd><p>Smooth the surface.</p>
 <p>Returns a TriSurface which is a smoothed version of the original.
 Two smoothing methods are available: ‘lowpass’ and ‘laplace’.</p>
@@ -733,19 +739,19 @@ the node neighbourhood</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.smoothLowPass">
-<code class="descname">smoothLowPass</code><span class="sig-paren">(</span><em>iterations=2</em>, <em>lambda_value=0.5</em>, <em>neighbours=1</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.smoothLowPass" title="Permalink to this definition">¶</a></dt>
+<code class="descname">smoothLowPass</code><span class="sig-paren">(</span><em>iterations=2</em>, <em>lambda_value=0.5</em>, <em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.smoothLowPass"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.smoothLowPass" title="Permalink to this definition">¶</a></dt>
 <dd><p>Apply a low pass smoothing to the surface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.smoothLaplaceHC">
-<code class="descname">smoothLaplaceHC</code><span class="sig-paren">(</span><em>iterations=2</em>, <em>lambda_value=0.5</em>, <em>alpha=0.0</em>, <em>beta=0.2</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.smoothLaplaceHC" title="Permalink to this definition">¶</a></dt>
+<code class="descname">smoothLaplaceHC</code><span class="sig-paren">(</span><em>iterations=2</em>, <em>lambda_value=0.5</em>, <em>alpha=0.0</em>, <em>beta=0.2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.smoothLaplaceHC"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.smoothLaplaceHC" title="Permalink to this definition">¶</a></dt>
 <dd><p>Apply Laplace smoothing with shrinkage compensation to the surface.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.refine">
-<code class="descname">refine</code><span class="sig-paren">(</span><em>max_edges=None</em>, <em>min_cost=None</em>, <em>method='gts'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.refine" title="Permalink to this definition">¶</a></dt>
+<code class="descname">refine</code><span class="sig-paren">(</span><em>max_edges=None</em>, <em>min_cost=None</em>, <em>method='gts'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.refine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.refine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Refine the TriSurface.</p>
 <p>Refining a TriSurface means increasing the number of triangles and
 reducing their size, while keeping the changes to the modeled surface
@@ -767,7 +773,7 @@ an edge is smaller</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.similarity">
-<code class="descname">similarity</code><span class="sig-paren">(</span><em>S</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.similarity" title="Permalink to this definition">¶</a></dt>
+<code class="descname">similarity</code><span class="sig-paren">(</span><em>S</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.similarity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.similarity" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the similarity with another TriSurface.</p>
 <p>Compute a quantitative measure of the similarity of the volumes
 enclosed by two TriSurfaces. Both the calling and the passed
@@ -791,7 +797,7 @@ If that fails, nan values are returned.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.fixNormals">
-<code class="descname">fixNormals</code><span class="sig-paren">(</span><em>outwards=True</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.fixNormals" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fixNormals</code><span class="sig-paren">(</span><em>outwards=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.fixNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.fixNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Fix the orientation of the normals.</p>
 <p>Some surface operations may result in improperly oriented normals,
 switching directions from one triangle to the adjacent one.
@@ -814,7 +820,7 @@ test and the (possible) reversal of the normals.</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.check">
-<code class="descname">check</code><span class="sig-paren">(</span><em>matched=True</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.check" title="Permalink to this definition">¶</a></dt>
+<code class="descname">check</code><span class="sig-paren">(</span><em>matched=True</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.check"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.check" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check the surface using gtscheck.</p>
 <p>Uses <cite>gtscheck</cite> to check whether the surface is an orientable,
 non self-intersecting manifold.</p>
@@ -844,7 +850,7 @@ command.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.split">
-<code class="descname">split</code><span class="sig-paren">(</span><em>base</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.split" title="Permalink to this definition">¶</a></dt>
+<code class="descname">split</code><span class="sig-paren">(</span><em>base</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.split" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split the surface using gtssplit.</p>
 <p>Splits the surface into connected and manifold components.
 This uses the external program <cite>gtssplit</cite>. The surface
@@ -856,7 +862,7 @@ each file contains a single connected manifold.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.coarsen">
-<code class="descname">coarsen</code><span class="sig-paren">(</span><em>min_edges=None</em>, <em>max_cost=None</em>, <em>mid_vertex=False</em>, <em>length_cost=False</em>, <em>max_fold=1.0</em>, <em>volume_weight=0.5</em>, <em>boundary_weight=0.5</em>, <em>shape_weight=0.0</em>, <em>progressive=False</em>, <em>log=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.coarsen" title="Permalink to this definition">¶</a></dt>
+<code class="descname">coarsen</code><span class="sig-paren">(</span><em>min_edges=None</em>, <em>max_cost=None</em>, <em>mid_vertex=False</em>, <em>length_cost=False</em>, <em>max_fold=1.0</em>, <em>volume_weight=0.5</em>, <em>boundary_weight=0.5</em>, <em>shape_weight=0.0</em>, <em>progressive=False</em>, <em>log=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.coarsen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.coarsen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Coarsen the surface using gtscoarsen.</p>
 <p>Construct a coarsened version of the surface.
 This uses the external program <cite>gtscoarsen</cite>. The surface
@@ -884,7 +890,7 @@ default optimized point cost</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.gts_refine">
-<code class="descname">gts_refine</code><span class="sig-paren">(</span><em>max_edges=None</em>, <em>min_cost=None</em>, <em>log=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.gts_refine" title="Permalink to this definition">¶</a></dt>
+<code class="descname">gts_refine</code><span class="sig-paren">(</span><em>max_edges=None</em>, <em>min_cost=None</em>, <em>log=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.gts_refine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.gts_refine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Refine the TriSurface.</p>
 <p>Refining a TriSurface means increasing the number of triangles and
 reducing their size, while keeping the changes to the modeled surface
@@ -906,7 +912,7 @@ an edge is smaller</li>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.gts_smooth">
-<code class="descname">gts_smooth</code><span class="sig-paren">(</span><em>iterations=1</em>, <em>lambda_value=0.5</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.gts_smooth" title="Permalink to this definition">¶</a></dt>
+<code class="descname">gts_smooth</code><span class="sig-paren">(</span><em>iterations=1</em>, <em>lambda_value=0.5</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.gts_smooth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.gts_smooth" title="Permalink to this definition">¶</a></dt>
 <dd><p>Smooth the surface using gtssmooth.</p>
 <p>Smooth a surface by applying iterations of a Laplacian filter.
 This uses the external program <cite>gtssmooth</cite>. The surface
@@ -923,7 +929,7 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 
 <dl class="method">
 <dt id="trisurface.TriSurface.inside">
-<code class="descname">inside</code><span class="sig-paren">(</span><em>pts</em>, <em>method='gts'</em>, <em>tol='auto'</em>, <em>multi=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.inside" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inside</code><span class="sig-paren">(</span><em>pts</em>, <em>method='gts'</em>, <em>tol='auto'</em>, <em>multi=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.inside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.inside" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test which of the points pts are inside the surface.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -943,7 +949,7 @@ of points as obtained from pts.points().</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.voxelize">
-<code class="descname">voxelize</code><span class="sig-paren">(</span><em>n</em>, <em>bbox=0.01</em>, <em>return_formex=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.voxelize" title="Permalink to this definition">¶</a></dt>
+<code class="descname">voxelize</code><span class="sig-paren">(</span><em>n</em>, <em>bbox=0.01</em>, <em>return_formex=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.voxelize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.voxelize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Voxelize the volume inside a closed surface.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -972,7 +978,7 @@ of binary images.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.tetgen">
-<code class="descname">tetgen</code><span class="sig-paren">(</span><em>quality=True</em>, <em>volume=None</em>, <em>filename=None</em>, <em>format='.off'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.tetgen" title="Permalink to this definition">¶</a></dt>
+<code class="descname">tetgen</code><span class="sig-paren">(</span><em>quality=True</em>, <em>volume=None</em>, <em>filename=None</em>, <em>format='.off'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.tetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.tetgen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a tetrahedral mesh inside the surface</p>
 <ul class="simple">
 <li><cite>quality</cite>: if True, the output will be a quality mesh
@@ -2438,8 +2444,6 @@ equal to the element number.</p>
 <p>A value None (default) removes the properties from the Geometry.</p>
 </li>
 <li><p class="first"><cite>blocks</cite>: a single integer value or a list/array of integer values.
-If the number of passed values is less than the length of <cite>prop</cite>,
-they wil be repeated. If you give more, they will be ignored.
 Every prop will be repeated the corresponding number of times
 specified in blocks.</p>
 </li>
@@ -2810,7 +2814,7 @@ elements that have the property val, resp. one of the values in val.</p>
 <h2>11.2. Functions defined in module trisurface<a class="headerlink" href="#functions-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="trisurface.stlConvert">
-<code class="descclassname">trisurface.</code><code class="descname">stlConvert</code><span class="sig-paren">(</span><em>stlname</em>, <em>outname=None</em>, <em>binary=False</em>, <em>options='-d'</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.stlConvert" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">stlConvert</code><span class="sig-paren">(</span><em>stlname</em>, <em>outname=None</em>, <em>binary=False</em>, <em>options='-d'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#stlConvert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.stlConvert" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform an .stl file to .off or .gts or binary .stl format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -2835,7 +2839,7 @@ program (or a ‘file is already uptodate’ message).</p>
 
 <dl class="function">
 <dt id="trisurface.read_stl">
-<code class="descclassname">trisurface.</code><code class="descname">read_stl</code><span class="sig-paren">(</span><em>fn</em>, <em>intermediate=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.read_stl" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">read_stl</code><span class="sig-paren">(</span><em>fn</em>, <em>intermediate=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#read_stl"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.read_stl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface from .stl file.</p>
 <p>This is done by first coverting the .stl to .gts or .off format.
 The name of the intermediate file may be specified. If not, it will be
@@ -2847,7 +2851,7 @@ intermediate format.</p>
 
 <dl class="function">
 <dt id="trisurface.curvature">
-<code class="descclassname">trisurface.</code><code class="descname">curvature</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>edges</em>, <em>neighbours=1</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.curvature" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">curvature</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>edges</em>, <em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.curvature" title="Permalink to this definition">¶</a></dt>
 <dd><p>Calculate curvature parameters at the nodes.</p>
 <p>Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
 This uses the nodes that are connected to the node via a shortest
@@ -2859,7 +2863,7 @@ principal directions.</p>
 
 <dl class="function">
 <dt id="trisurface.fillBorder">
-<code class="descclassname">trisurface.</code><code class="descname">fillBorder</code><span class="sig-paren">(</span><em>border</em>, <em>method='radial'</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.fillBorder" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">fillBorder</code><span class="sig-paren">(</span><em>border</em>, <em>method='radial'</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#fillBorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.fillBorder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a surface inside a given closed border line.</p>
 <p>The border line is a closed polygonal line and can be specified as
 one of the following:</p>
@@ -2899,13 +2903,13 @@ object.</p>
 
 <dl class="function">
 <dt id="trisurface.find_row">
-<code class="descclassname">trisurface.</code><code class="descname">find_row</code><span class="sig-paren">(</span><em>mat</em>, <em>row</em>, <em>nmatch=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.find_row" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">find_row</code><span class="sig-paren">(</span><em>mat</em>, <em>row</em>, <em>nmatch=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_row"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_row" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find all rows in matrix matching given row.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="trisurface.find_nodes">
-<code class="descclassname">trisurface.</code><code class="descname">find_nodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>coords</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.find_nodes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">find_nodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_nodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_nodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find nodes with given coordinates in a node set.</p>
 <p>nodes is a (nnodes,3) float array of coordinates.
 coords is a (npts,3) float array of coordinates.</p>
@@ -2915,7 +2919,7 @@ ALL the coordinates of ANY of the given points.</p>
 
 <dl class="function">
 <dt id="trisurface.find_first_nodes">
-<code class="descclassname">trisurface.</code><code class="descname">find_first_nodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>coords</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.find_first_nodes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">find_first_nodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_first_nodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_first_nodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find nodes with given coordinates in a node set.</p>
 <p>nodes is a (nnodes,3) float array of coordinates.
 coords is a (npts,3) float array of coordinates.</p>
@@ -2925,7 +2929,7 @@ ALL the coordinates of EACH of the given points.</p>
 
 <dl class="function">
 <dt id="trisurface.find_triangles">
-<code class="descclassname">trisurface.</code><code class="descname">find_triangles</code><span class="sig-paren">(</span><em>elems</em>, <em>triangles</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.find_triangles" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">find_triangles</code><span class="sig-paren">(</span><em>elems</em>, <em>triangles</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_triangles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_triangles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find triangles with given node numbers in a surface mesh.</p>
 <p>elems is a (nelems,3) integer array of triangles.
 triangles is a (ntri,3) integer array of triangles to find.</p>
@@ -2934,7 +2938,7 @@ triangles is a (ntri,3) integer array of triangles to find.</p>
 
 <dl class="function">
 <dt id="trisurface.remove_triangles">
-<code class="descclassname">trisurface.</code><code class="descname">remove_triangles</code><span class="sig-paren">(</span><em>elems</em>, <em>remove</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.remove_triangles" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">trisurface.</code><code class="descname">remove_triangles</code><span class="sig-paren">(</span><em>elems</em>, <em>remove</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#remove_triangles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.remove_triangles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove triangles from a surface mesh.</p>
 <p>elems is a (nelems,3) integer array of triangles.
 remove is a (nremove,3) integer array of triangles to remove.</p>
@@ -2949,6 +2953,7 @@ nelems where the triangles of remove have been removed.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -2966,7 +2971,7 @@ nelems where the triangles of remove have been removed.</p>
         <li class="right" >
           <a href="elements.html" title="10. elements — Definition of elements."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2974,7 +2979,7 @@ nelems where the triangles of remove have been removed.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

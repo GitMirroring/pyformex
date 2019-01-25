@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>15. simple — Predefined geometries with a simple shape. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>15. simple — Predefined geometries with a simple shape. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="16. project — project.py" href="project.html" />
     <link rel="prev" title="14. adjacency — A class for storing and handling adjacency tables." href="adjacency.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="adjacency.html" title="14. adjacency — A class for storing and handling adjacency tables."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">15. <code class="docutils literal notranslate"><span class="pre">simple</span></code> — Predefined geometries with a simple shape.</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@ contents.</p>
 <h2>15.1. Functions defined in module simple<a class="headerlink" href="#functions-defined-in-module-simple" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="simple.shape">
-<code class="descclassname">simple.</code><code class="descname">shape</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.shape" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">shape</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#shape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.shape" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex with one of the predefined named shapes.</p>
 <p>This is a convenience function returning a plex-2 Formex constructed
 from one of the patterns defined in the simple.Pattern dictionary.
@@ -131,13 +137,13 @@ See the Pattern example.</p>
 
 <dl class="function">
 <dt id="simple.randomPoints">
-<code class="descclassname">simple.</code><code class="descname">randomPoints</code><span class="sig-paren">(</span><em>n, bbox=[[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.randomPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">randomPoints</code><span class="sig-paren">(</span><em>n, bbox=[[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#randomPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.randomPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create n random points in a specified bbox.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="simple.regularGrid">
-<code class="descclassname">simple.</code><code class="descname">regularGrid</code><span class="sig-paren">(</span><em>x0</em>, <em>x1</em>, <em>nx</em>, <em>swapaxes=None</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.regularGrid" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">regularGrid</code><span class="sig-paren">(</span><em>x0</em>, <em>x1</em>, <em>nx</em>, <em>swapaxes=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#regularGrid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.regularGrid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a regular grid of points between two points x0 and x1.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -182,14 +188,14 @@ shape ( nx[0]+1, nx[1]+1, …, ndim ).</p>
 
 <dl class="function">
 <dt id="simple.point">
-<code class="descclassname">simple.</code><code class="descname">point</code><span class="sig-paren">(</span><em>x=0.0</em>, <em>y=0.0</em>, <em>z=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.point" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">point</code><span class="sig-paren">(</span><em>x=0.0</em>, <em>y=0.0</em>, <em>z=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#point"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.point" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which is a point, by default at the origin.</p>
 <p>Each of the coordinates can be specified and is zero by default.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="simple.line">
-<code class="descclassname">simple.</code><code class="descname">line</code><span class="sig-paren">(</span><em>p1=[0.0, 0.0, 0.0], p2=[1.0, 0.0, 0.0], n=1</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.line" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">line</code><span class="sig-paren">(</span><em>p1=[0.0, 0.0, 0.0], p2=[1.0, 0.0, 0.0], n=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#line"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.line" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which is a line between two specified points.</p>
 <p>p1: first point, p2: second point
 The line is split up in n segments.</p>
@@ -197,7 +203,7 @@ The line is split up in n segments.</p>
 
 <dl class="function">
 <dt id="simple.rect">
-<code class="descclassname">simple.</code><code class="descname">rect</code><span class="sig-paren">(</span><em>p1=[0.0, 0.0, 0.0], p2=[1.0, 0.0, 0.0], nx=1, ny=1</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.rect" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">rect</code><span class="sig-paren">(</span><em>p1=[0.0, 0.0, 0.0], p2=[1.0, 0.0, 0.0], nx=1, ny=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#rect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.rect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which is a the circumference of a rectangle.</p>
 <p>p1 and p2 are two opposite corner points of the rectangle.
 The edges of the rectangle are in planes parallel to the z-axis.
@@ -211,7 +217,7 @@ ones in ny parts.</p>
 
 <dl class="function">
 <dt id="simple.rectangle">
-<code class="descclassname">simple.</code><code class="descname">rectangle</code><span class="sig-paren">(</span><em>nx=1</em>, <em>ny=1</em>, <em>b=None</em>, <em>h=None</em>, <em>bias=0.0</em>, <em>diag=None</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.rectangle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">rectangle</code><span class="sig-paren">(</span><em>nx=1</em>, <em>ny=1</em>, <em>b=None</em>, <em>h=None</em>, <em>bias=0.0</em>, <em>diag=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#rectangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.rectangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex representing a rectangular surface.</p>
 <p>The rectangle has a size(b,h) divided into (nx,ny) cells.</p>
 <p>The default b/h values are equal to nx/ny, resulting in a modular grid.
@@ -222,7 +228,7 @@ diagonals are added in /, resp. and both directions, to form triangles.</p>
 
 <dl class="function">
 <dt id="simple.Cube">
-<code class="descclassname">simple.</code><code class="descname">Cube</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#simple.Cube" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">Cube</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#Cube"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.Cube" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create the surface of a cube</p>
 <p>Returns a TriSurface representing the surface of a unit cube.
 Each face of the cube is represented by two triangles.</p>
@@ -230,7 +236,7 @@ Each face of the cube is represented by two triangles.</p>
 
 <dl class="function">
 <dt id="simple.circle">
-<code class="descclassname">simple.</code><code class="descname">circle</code><span class="sig-paren">(</span><em>a1=2.0</em>, <em>a2=0.0</em>, <em>a3=360.0</em>, <em>r=None</em>, <em>n=None</em>, <em>c=None</em>, <em>eltype='line2'</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.circle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">circle</code><span class="sig-paren">(</span><em>a1=2.0</em>, <em>a2=0.0</em>, <em>a3=360.0</em>, <em>r=None</em>, <em>n=None</em>, <em>c=None</em>, <em>eltype='line2'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#circle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.circle" title="Permalink to this definition">¶</a></dt>
 <dd><p>A polygonal approximation of a circle or arc.</p>
 <p>All points generated by this function lie on a circle with unit radius at
 the origin in the x-y-plane.</p>
@@ -262,7 +268,7 @@ in 3D space:</p>
 
 <dl class="function">
 <dt id="simple.polygon">
-<code class="descclassname">simple.</code><code class="descname">polygon</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.polygon" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">polygon</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#polygon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.polygon" title="Permalink to this definition">¶</a></dt>
 <dd><p>A regular polygon with n sides.</p>
 <p>Creates the circumference of a regular polygon with $n$ sides,
 inscribed in a circle with radius 1 and center at the origin.
@@ -273,7 +279,7 @@ This function is equivalent to circle(360./n).</p>
 
 <dl class="function">
 <dt id="simple.triangle">
-<code class="descclassname">simple.</code><code class="descname">triangle</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#simple.triangle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">triangle</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#triangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.triangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>An equilateral triangle with base [0,1] on axis 0.</p>
 <p>Returns an equilateral triangle with side length 1.
 The first point is the origin, the second points is on the axis 0.
@@ -282,7 +288,7 @@ The return value is a plex-3 Formex.</p>
 
 <dl class="function">
 <dt id="simple.quadraticCurve">
-<code class="descclassname">simple.</code><code class="descname">quadraticCurve</code><span class="sig-paren">(</span><em>x=None</em>, <em>n=8</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.quadraticCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">quadraticCurve</code><span class="sig-paren">(</span><em>x=None</em>, <em>n=8</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#quadraticCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.quadraticCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a collection of curves.</p>
 <p>x is a (3,3) shaped array of coordinates, specifying 3 points.</p>
 <p>Return an array with 2*n+1 points lying on the quadratic curve through
@@ -292,7 +298,7 @@ in n segments.</p>
 
 <dl class="function">
 <dt id="simple.sphere">
-<code class="descclassname">simple.</code><code class="descname">sphere</code><span class="sig-paren">(</span><em>ndiv=6</em>, <em>base='icosa'</em>, <em>equiv='max'</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.sphere" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">sphere</code><span class="sig-paren">(</span><em>ndiv=6</em>, <em>base='icosa'</em>, <em>equiv='max'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#sphere"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.sphere" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a triangulated approximation of a spherical surface.</p>
 <p>A (possibly high quality) approximation of a spherical surface is
 constructed as follows. First a simple base triangulated surface
@@ -320,7 +326,7 @@ spherical surface with radius 1 and center at the origin.</p>
 
 <dl class="function">
 <dt id="simple.sphere3">
-<code class="descclassname">simple.</code><code class="descname">sphere3</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em>, <em>r=1</em>, <em>bot=-90.0</em>, <em>top=90.0</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.sphere3" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">sphere3</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em>, <em>r=1</em>, <em>bot=-90.0</em>, <em>top=90.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#sphere3"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.sphere3" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sphere consisting of surface triangles</p>
 <p>A sphere with radius r is modeled by the triangles formed by a regular
 grid of nx longitude circles, ny latitude circles and their diagonals.</p>
@@ -332,7 +338,7 @@ angles (measured in degrees from 0 at north pole to 180 at south pole.</p>
 
 <dl class="function">
 <dt id="simple.sphere2">
-<code class="descclassname">simple.</code><code class="descname">sphere2</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em>, <em>r=1</em>, <em>bot=-90</em>, <em>top=90</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.sphere2" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">sphere2</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em>, <em>r=1</em>, <em>bot=-90</em>, <em>top=90</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#sphere2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.sphere2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sphere consisting of line elements.</p>
 <p>A sphere with radius r is modeled by a regular grid of nx
 longitude circles, ny latitude circles and their diagonals.</p>
@@ -344,7 +350,7 @@ angles (measured in degrees from 0 at north pole to 180 at south pole.</p>
 
 <dl class="function">
 <dt id="simple.connectCurves">
-<code class="descclassname">simple.</code><code class="descname">connectCurves</code><span class="sig-paren">(</span><em>curve1</em>, <em>curve2</em>, <em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.connectCurves" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">connectCurves</code><span class="sig-paren">(</span><em>curve1</em>, <em>curve2</em>, <em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#connectCurves"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.connectCurves" title="Permalink to this definition">¶</a></dt>
 <dd><p>Connect two curves to form a surface.</p>
 <p>curve1, curve2 are plex-2 Formices with the same number of elements.
 The two curves are connected by a surface of quadrilaterals, with n
@@ -353,7 +359,7 @@ elements in the direction between the curves.</p>
 
 <dl class="function">
 <dt id="simple.sector">
-<code class="descclassname">simple.</code><code class="descname">sector</code><span class="sig-paren">(</span><em>r</em>, <em>t</em>, <em>nr</em>, <em>nt</em>, <em>h=0.0</em>, <em>diag=None</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.sector" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">sector</code><span class="sig-paren">(</span><em>r</em>, <em>t</em>, <em>nr</em>, <em>nt</em>, <em>h=0.0</em>, <em>diag=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#sector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.sector" title="Permalink to this definition">¶</a></dt>
 <dd><p>Constructs a Formex which is a sector of a circle/cone.</p>
 <p>A sector with radius r and angle t is modeled by dividing the
 radius in nr parts and the angle in nt parts and then creating
@@ -369,7 +375,7 @@ diagonal and a plex-3 Formex results.</p>
 
 <dl class="function">
 <dt id="simple.cylinder">
-<code class="descclassname">simple.</code><code class="descname">cylinder</code><span class="sig-paren">(</span><em>D</em>, <em>L</em>, <em>nt</em>, <em>nl</em>, <em>D1=None</em>, <em>angle=360.0</em>, <em>bias=0.0</em>, <em>diag=None</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.cylinder" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">cylinder</code><span class="sig-paren">(</span><em>D</em>, <em>L</em>, <em>nt</em>, <em>nl</em>, <em>D1=None</em>, <em>angle=360.0</em>, <em>bias=0.0</em>, <em>diag=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#cylinder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.cylinder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a cylindrical, conical or truncated conical surface.</p>
 <p>Returns a Formex representing (an approximation of) a cylindrical or
 (possibly truncated) conical surface with its axis along the z-axis.
@@ -392,7 +398,7 @@ will put in an ‘up’ or ‘down’ diagonal to create triangles.</li>
 
 <dl class="function">
 <dt id="simple.boxes">
-<code class="descclassname">simple.</code><code class="descname">boxes</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.boxes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">boxes</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#boxes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.boxes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a set of cuboid boxes.</p>
 <p><cite>x</cite>: Coords with shape (nelems,2,3), usually with x[:,0,:] &lt; x[:,1,:]</p>
 <p>Returns a Formex with shape (nelems,8,3) and of type ‘hex8’,
@@ -405,7 +411,7 @@ coordinates are not smaller than the maximum ones.</p>
 
 <dl class="function">
 <dt id="simple.boxes2d">
-<code class="descclassname">simple.</code><code class="descname">boxes2d</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.boxes2d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">boxes2d</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#boxes2d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.boxes2d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a set of rectangular boxes.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -422,7 +428,7 @@ coordinates are not smaller than the maximum ones.</p>
 
 <dl class="function">
 <dt id="simple.cuboid">
-<code class="descclassname">simple.</code><code class="descname">cuboid</code><span class="sig-paren">(</span><em>xmin=[0.0, 0.0, 0.0], xmax=[1.0, 1.0, 1.0], cs=None</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.cuboid" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">cuboid</code><span class="sig-paren">(</span><em>xmin=[0.0, 0.0, 0.0], xmax=[1.0, 1.0, 1.0], cs=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#cuboid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.cuboid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a rectangular prism.</p>
 <p>Create a rectangular prism from two opposite corners. The vertices
 are specified in the global or a given coordinate system. The faces
@@ -439,7 +445,7 @@ coordinate system, and then transformed back to global axes.</li>
 
 <dl class="function">
 <dt id="simple.cuboid2d">
-<code class="descclassname">simple.</code><code class="descname">cuboid2d</code><span class="sig-paren">(</span><em>xmin=[0.0, 0.0, 0.0], xmax=[1.0, 1.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.cuboid2d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">cuboid2d</code><span class="sig-paren">(</span><em>xmin=[0.0, 0.0, 0.0], xmax=[1.0, 1.0, 0.0]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#cuboid2d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.cuboid2d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a rectangle.</p>
 <p>Creates a rectangle with sides parallel to the global y-axis
 and global xz-plane, and having the points xmin and xmax as
@@ -449,7 +455,7 @@ opposite corner points.</p>
 
 <dl class="function">
 <dt id="simple.boundingBox">
-<code class="descclassname">simple.</code><code class="descname">boundingBox</code><span class="sig-paren">(</span><em>obj</em>, <em>cs=None</em><span class="sig-paren">)</span><a class="headerlink" href="#simple.boundingBox" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">boundingBox</code><span class="sig-paren">(</span><em>obj</em>, <em>cs=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#boundingBox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.boundingBox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns a cuboid that is the bounding box of some geometry</p>
 <p>The boundingBox is computed in the specified coordinate system.
 The default is the global axes.</p>
@@ -463,6 +469,7 @@ The default is the global axes.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -480,7 +487,7 @@ The default is the global axes.</p>
         <li class="right" >
           <a href="adjacency.html" title="14. adjacency — A class for storing and handling adjacency tables."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -488,7 +495,7 @@ The default is the global axes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

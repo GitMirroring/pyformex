@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>62. plugins.tetgen — Interface with tetgen &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>62. plugins.tetgen — Interface with tetgen &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="63. plugins.tools — tools.py" href="plugins.tools.html" />
     <link rel="prev" title="61. plugins.sectionize — sectionize.py" href="plugins.sectionize.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.sectionize.html" title="61. plugins.sectionize — sectionize.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">62. <code class="docutils literal notranslate"><span class="pre">plugins.tetgen</span></code> — Interface with tetgen</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,42 +125,42 @@ See <a class="reference external" href="http://tetgen.org">http://tetgen.org</a>
 <h2>62.1. Functions defined in module plugins.tetgen<a class="headerlink" href="#functions-defined-in-module-plugins-tetgen" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.tetgen.readNodeFile">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readNodeFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readNodeFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readNodeFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readNodeFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readNodeFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .node file.</p>
 <p>Returns a tuple as described in readNodesBlock.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.readEleFile">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readEleFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readEleFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readEleFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readEleFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readEleFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .ele file.</p>
 <p>Returns a tuple as described in readElemsBlock.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.readFaceFile">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readFaceFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readFaceFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readFaceFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readFaceFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readFaceFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .face file.</p>
 <p>Returns a tuple as described in readFacesBlock.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.readSmeshFile">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readSmeshFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readSmeshFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readSmeshFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readSmeshFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readSmeshFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .smesh file.</p>
 <p>Returns an array of triangle elements.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.readPolyFile">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readPolyFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readPolyFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readPolyFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readPolyFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readPolyFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .poly file.</p>
 <p>Returns an array of triangle elements.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.readSurface">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readSurface</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readSurface</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen surface from a .node/.face file pair.</p>
 <p>The given filename is either the .node or .face file.
 Returns a tuple of (nodes,elems).</p>
@@ -162,7 +168,7 @@ Returns a tuple of (nodes,elems).</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.skipComments">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">skipComments</code><span class="sig-paren">(</span><em>fil</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.skipComments" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">skipComments</code><span class="sig-paren">(</span><em>fil</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#skipComments"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.skipComments" title="Permalink to this definition">¶</a></dt>
 <dd><p>Skip comments and blank lines on a tetgen file.</p>
 <p>Reads from a file until the first non-comment and non-empty line.
 Then returns the non-empty, non-comment line, stripped from possible
@@ -172,13 +178,13 @@ Returns None if end of file is reached.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.stripLine">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">stripLine</code><span class="sig-paren">(</span><em>line</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.stripLine" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">stripLine</code><span class="sig-paren">(</span><em>line</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#stripLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.stripLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Strip blanks, newline and comments from a line of text.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.getInts">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">getInts</code><span class="sig-paren">(</span><em>line</em>, <em>nint</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.getInts" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">getInts</code><span class="sig-paren">(</span><em>line</em>, <em>nint</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#getInts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.getInts" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a number of ints from a line, adding zero for omitted values.</p>
 <p>line is a string with b;anks separated integer values.
 Returns a list of nint integers. The trailing ones are set to zero
@@ -187,13 +193,13 @@ if the strings contains less values.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.addElem">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">addElem</code><span class="sig-paren">(</span><em>elems</em>, <em>nrs</em>, <em>e</em>, <em>n</em>, <em>nplex</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.addElem" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">addElem</code><span class="sig-paren">(</span><em>elems</em>, <em>nrs</em>, <em>e</em>, <em>n</em>, <em>nplex</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#addElem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.addElem" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add an element to a collection.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.readNodesBlock">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readNodesBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>npts</em>, <em>ndim</em>, <em>nattr</em>, <em>nbmark</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readNodesBlock" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readNodesBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>npts</em>, <em>ndim</em>, <em>nattr</em>, <em>nbmark</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readNodesBlock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readNodesBlock" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen nodes block.</p>
 <p>Returns a tuple with:</p>
 <ul class="simple">
@@ -207,7 +213,7 @@ if the strings contains less values.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.readElemsBlock">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readElemsBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>nelems</em>, <em>nplex</em>, <em>nattr</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readElemsBlock" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readElemsBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>nelems</em>, <em>nplex</em>, <em>nattr</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readElemsBlock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readElemsBlock" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen elems block.</p>
 <p>Returns a tuple with:</p>
 <ul class="simple">
@@ -220,7 +226,7 @@ if the strings contains less values.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.readFacesBlock">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readFacesBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>nelems</em>, <em>nbmark</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readFacesBlock" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readFacesBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>nelems</em>, <em>nbmark</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readFacesBlock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readFacesBlock" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen faces block.</p>
 <p>Returns a a tuple with:</p>
 <ul class="simple">
@@ -233,7 +239,7 @@ if the strings contains less values.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.readSmeshFacetsBlock">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readSmeshFacetsBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>nfacets</em>, <em>nbmark</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readSmeshFacetsBlock" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readSmeshFacetsBlock</code><span class="sig-paren">(</span><em>fil</em>, <em>nfacets</em>, <em>nbmark</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readSmeshFacetsBlock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readSmeshFacetsBlock" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .smesh facets bock.</p>
 <p>Returns a tuple of dictionaries with plexitudes as keys:</p>
 <ul class="simple">
@@ -244,20 +250,20 @@ if the strings contains less values.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.readNeigh">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readNeigh</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readNeigh" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readNeigh</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readNeigh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readNeigh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a tetgen .neigh file.</p>
 <p>Returns an arrays containing the tetrahedra neighbours:</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.writeNodes">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>offset=0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.writeNodes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">writeNodes</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>offset=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#writeNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.writeNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a tetgen .node file.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.writeSmesh">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">writeSmesh</code><span class="sig-paren">(</span><em>fn</em>, <em>facets</em>, <em>coords=None</em>, <em>holes=None</em>, <em>regions=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.writeSmesh" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">writeSmesh</code><span class="sig-paren">(</span><em>fn</em>, <em>facets</em>, <em>coords=None</em>, <em>holes=None</em>, <em>regions=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#writeSmesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.writeSmesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a tetgen .smesh file.</p>
 <p>Currently it only writes the facets of a triangular surface mesh.
 Coords should be written independently to a .node file.</p>
@@ -265,14 +271,14 @@ Coords should be written independently to a .node file.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.writeTmesh">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">writeTmesh</code><span class="sig-paren">(</span><em>fn</em>, <em>elems</em>, <em>offset=0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.writeTmesh" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">writeTmesh</code><span class="sig-paren">(</span><em>fn</em>, <em>elems</em>, <em>offset=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#writeTmesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.writeTmesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a tetgen .ele file.</p>
 <p>Writes elements of a tet4 mesh.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.writeSurface">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">writeSurface</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.writeSurface" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">writeSurface</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#writeSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.writeSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a tetgen surface model to .node and .smesh files.</p>
 <p>The provided file name is either the .node or the .smesh filename,
 or else it is the basename where .node and .smesh extensions will
@@ -281,7 +287,7 @@ be appended.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.writeTetMesh">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">writeTetMesh</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.writeTetMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">writeTetMesh</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#writeTetMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.writeTetMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a tetgen tetrahedral mesh model to .node and .ele files.</p>
 <p>The provided file name is either the .node or the .smesh filename,
 or else it is the basename where .node and .ele extensions will
@@ -290,13 +296,13 @@ be appended.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.nextFilename">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">nextFilename</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.nextFilename" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">nextFilename</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#nextFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.nextFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the next file name in a family of tetgen file names.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.runTetgen">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">runTetgen</code><span class="sig-paren">(</span><em>fn</em>, <em>options=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.runTetgen" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">runTetgen</code><span class="sig-paren">(</span><em>fn</em>, <em>options=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#runTetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.runTetgen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run tetgen mesher on the specified file.</p>
 <p>The input file is a closed triangulated surface.
 tetgen will generate a volume tetraeder mesh inside the surface,
@@ -305,21 +311,21 @@ and create a new approximation of the surface as a by-product.</p>
 
 <dl class="function">
 <dt id="plugins.tetgen.readTetgen">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">readTetgen</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.readTetgen" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">readTetgen</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readTetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readTetgen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read and draw a tetgen file.</p>
 <p>This is an experimental function for the geometry import menu.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.checkSelfIntersectionsWithTetgen">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">checkSelfIntersectionsWithTetgen</code><span class="sig-paren">(</span><em>self</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.checkSelfIntersectionsWithTetgen" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">checkSelfIntersectionsWithTetgen</code><span class="sig-paren">(</span><em>self</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#checkSelfIntersectionsWithTetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.checkSelfIntersectionsWithTetgen" title="Permalink to this definition">¶</a></dt>
 <dd><p>check self intersections using tetgen</p>
 <p>Returns pairs of intersecting triangles</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tetgen.tetMesh">
-<code class="descclassname">plugins.tetgen.</code><code class="descname">tetMesh</code><span class="sig-paren">(</span><em>surfacefile</em>, <em>quality=False</em>, <em>volume=None</em>, <em>outputdir=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tetgen.tetMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tetgen.</code><code class="descname">tetMesh</code><span class="sig-paren">(</span><em>surfacefile</em>, <em>quality=False</em>, <em>volume=None</em>, <em>outputdir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#tetMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.tetMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a tetrahedral mesh inside a surface</p>
 <ul class="simple">
 <li><cite>surfacefile</cite>: a file representing a surface. It can be an .off or
@@ -343,6 +349,7 @@ read back using readTetgen and returned.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -360,7 +367,7 @@ read back using readTetgen and returned.</p>
         <li class="right" >
           <a href="plugins.sectionize.html" title="61. plugins.sectionize — sectionize.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -368,7 +375,7 @@ read back using readTetgen and returned.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

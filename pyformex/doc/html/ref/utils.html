@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>12. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>12. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="13. varray — Working with variable width tables." href="varray.html" />
     <link rel="prev" title="11. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">12. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +122,7 @@
 <h2>12.1. Classes defined in module utils<a class="headerlink" href="#classes-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="utils.File">
-<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">File</code><span class="sig-paren">(</span><em>filename</em>, <em>mode</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.File" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">File</code><span class="sig-paren">(</span><em>filename</em>, <em>mode</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#File"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.File" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transparent file compression.</p>
 <p>This class is a context manager providing transparent file compression
 and decompression. It is commonly used in a <cite>with</cite> statement, as follows:</p>
@@ -176,7 +182,7 @@ things to the file, and close it. The file can be read back similarly:</p>
 </div>
 <dl class="method">
 <dt id="utils.File.open">
-<code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.open" title="Permalink to this definition">¶</a></dt>
+<code class="descname">open</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#File.open"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.File.open" title="Permalink to this definition">¶</a></dt>
 <dd><p>Open the File in the requested mode.</p>
 <p>This can be used to open a File object outside a <cite>with</cite>
 statement. It returns a Python file object that can be used
@@ -193,7 +199,7 @@ its use.</p>
 
 <dl class="method">
 <dt id="utils.File.close">
-<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.close" title="Permalink to this definition">¶</a></dt>
+<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#File.close"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.File.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close the File.</p>
 <p>This can be used to close the File if it was not opened using a
 <cite>with</cite> statement. It performs the following:</p>
@@ -210,7 +216,7 @@ its use.</p>
 
 <dl class="method">
 <dt id="utils.File.reopen">
-<code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='r'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.File.reopen" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='r'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#File.reopen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.File.reopen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reopen the file, possibly in another mode.</p>
 <p>This allows e.g. to read back data from a just saved file
 without having to destroy the File instance.</p>
@@ -221,7 +227,7 @@ without having to destroy the File instance.</p>
 
 <dl class="class">
 <dt id="utils.NameSequence">
-<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">NameSequence</code><span class="sig-paren">(</span><em>name</em>, <em>ext=''</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">NameSequence</code><span class="sig-paren">(</span><em>name</em>, <em>ext=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#NameSequence"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.NameSequence" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for autogenerating sequences of names.</p>
 <p>The name is a string including a numeric part, which is incremented
 at each call of the ‘next()’ method.</p>
@@ -256,13 +262,13 @@ names.</p>
 
 <dl class="method">
 <dt id="utils.NameSequence.peek">
-<code class="descname">peek</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.peek" title="Permalink to this definition">¶</a></dt>
+<code class="descname">peek</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#NameSequence.peek"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.NameSequence.peek" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the next name in the sequence without incrementing.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="utils.NameSequence.glob">
-<code class="descname">glob</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.glob" title="Permalink to this definition">¶</a></dt>
+<code class="descname">glob</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#NameSequence.glob"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.NameSequence.glob" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a UNIX glob pattern for the generated names.</p>
 <p>A NameSequence is often used as a generator for file names.
 The glob() method returns a pattern that can be used in a
@@ -271,7 +277,7 @@ UNIX-like shell command to select all the generated file names.</p>
 
 <dl class="method">
 <dt id="utils.NameSequence.files">
-<code class="descname">files</code><span class="sig-paren">(</span><em>sort=&lt;function hsorted&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.NameSequence.files" title="Permalink to this definition">¶</a></dt>
+<code class="descname">files</code><span class="sig-paren">(</span><em>sort=&lt;function hsorted&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#NameSequence.files"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.NameSequence.files" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a (sorted) list of files matching the name pattern.</p>
 <p>A function may be specified to sort/filter the list of file names.
 The function should take a list of filenames as input. The output
@@ -283,7 +289,7 @@ the filenames in a human order.</p>
 
 <dl class="class">
 <dt id="utils.DictDiff">
-<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">DictDiff</code><span class="sig-paren">(</span><em>current_dict</em>, <em>past_dict</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">DictDiff</code><span class="sig-paren">(</span><em>current_dict</em>, <em>past_dict</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#DictDiff"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.DictDiff" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class to compute the difference between two dictionaries</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -297,31 +303,31 @@ the filenames in a human order.</p>
 - keys same in both and unchanged values</p>
 <dl class="method">
 <dt id="utils.DictDiff.added">
-<code class="descname">added</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.added" title="Permalink to this definition">¶</a></dt>
+<code class="descname">added</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#DictDiff.added"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.DictDiff.added" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys in current_dict but not in past_dict</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="utils.DictDiff.removed">
-<code class="descname">removed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.removed" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#DictDiff.removed"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.DictDiff.removed" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys in past_dict but not in current_dict</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="utils.DictDiff.changed">
-<code class="descname">changed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.changed" title="Permalink to this definition">¶</a></dt>
+<code class="descname">changed</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#DictDiff.changed"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.DictDiff.changed" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys for which the value has changed</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="utils.DictDiff.unchanged">
-<code class="descname">unchanged</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.unchanged" title="Permalink to this definition">¶</a></dt>
+<code class="descname">unchanged</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#DictDiff.unchanged"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.DictDiff.unchanged" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys with same value in both dicts</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="utils.DictDiff.equal">
-<code class="descname">equal</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.DictDiff.equal" title="Permalink to this definition">¶</a></dt>
+<code class="descname">equal</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#DictDiff.equal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.DictDiff.equal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return True if both dicts are equivalent</p>
 </dd></dl>
 
@@ -332,14 +338,14 @@ the filenames in a human order.</p>
 <h2>12.2. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="utils.filterWarning">
-<code class="descclassname">utils.</code><code class="descname">filterWarning</code><span class="sig-paren">(</span><em>message</em>, <em>module=''</em>, <em>category='U'</em>, <em>action='ignore'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.filterWarning" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">filterWarning</code><span class="sig-paren">(</span><em>message</em>, <em>module=''</em>, <em>category='U'</em>, <em>action='ignore'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#filterWarning"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.filterWarning" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a warning message to the warnings filter.</p>
 <p>category can be a Warning subclass or a key in the _warn_category dict</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.warning">
-<code class="descclassname">utils.</code><code class="descname">warning</code><span class="sig-paren">(</span><em>message</em>, <em>level=&lt;class 'UserWarning'&gt;</em>, <em>stacklevel=3</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.warning" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">warning</code><span class="sig-paren">(</span><em>message</em>, <em>level=&lt;class 'UserWarning'&gt;</em>, <em>stacklevel=3</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#warning"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.warning" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to add a warning to a function.</p>
 <p>Adding this decorator to a function will warn the user with the
 supplied message when the decorated function gets executed for
@@ -355,14 +361,14 @@ An option is provided to switch off this warning in future sessions.</p>
 
 <dl class="function">
 <dt id="utils.deprecated">
-<code class="descclassname">utils.</code><code class="descname">deprecated</code><span class="sig-paren">(</span><em>message</em>, <em>stacklevel=4</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.deprecated" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">deprecated</code><span class="sig-paren">(</span><em>message</em>, <em>stacklevel=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#deprecated"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.deprecated" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to deprecate a function</p>
 <p>This is like <a class="reference internal" href="#utils.warning" title="utils.warning"><code class="xref py py-func docutils literal notranslate"><span class="pre">warning()</span></code></a>, but the level is set to DeprecationWarning.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.deprecated_by">
-<code class="descclassname">utils.</code><code class="descname">deprecated_by</code><span class="sig-paren">(</span><em>old</em>, <em>new</em>, <em>stacklevel=4</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.deprecated_by" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">deprecated_by</code><span class="sig-paren">(</span><em>old</em>, <em>new</em>, <em>stacklevel=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#deprecated_by"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.deprecated_by" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to deprecate a function by another one.</p>
 <p>Adding this decorator to a function will warn the user with a
 message that the <cite>old</cite> function is deprecated in favor of <cite>new</cite>,
@@ -372,14 +378,14 @@ at the first execution of <cite>old</cite>.</p>
 
 <dl class="function">
 <dt id="utils.deprecated_future">
-<code class="descclassname">utils.</code><code class="descname">deprecated_future</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.deprecated_future" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">deprecated_future</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#deprecated_future"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.deprecated_future" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to warn that a function may be deprecated in future.</p>
 <p>See also: <a class="reference internal" href="#utils.deprecated" title="utils.deprecated"><code class="xref py py-func docutils literal notranslate"><span class="pre">deprecated()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.system">
-<code class="descclassname">utils.</code><code class="descname">system</code><span class="sig-paren">(</span><em>cmd</em>, <em>timeout=None</em>, <em>wait=True</em>, <em>verbose=False</em>, <em>raise_error=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.system" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">system</code><span class="sig-paren">(</span><em>cmd</em>, <em>timeout=None</em>, <em>wait=True</em>, <em>verbose=False</em>, <em>raise_error=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#system"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.system" title="Permalink to this definition">¶</a></dt>
 <dd><p>Execute an external command.</p>
 <p>This (and the more user oriented <a class="reference internal" href="#utils.command" title="utils.command"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.command()</span></code></a>) are the
 prefered way to execute external commands from inside pyFormex.</p>
@@ -422,7 +428,7 @@ from other places but the caller.</p>
 
 <dl class="function">
 <dt id="utils.command">
-<code class="descclassname">utils.</code><code class="descname">command</code><span class="sig-paren">(</span><em>cmd</em>, <em>verbose=True</em>, <em>raise_error=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.command" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">command</code><span class="sig-paren">(</span><em>cmd</em>, <em>verbose=True</em>, <em>raise_error=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#command"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.command" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run an external command in a user friendly way.</p>
 <p>This is equivalent with the <a class="reference internal" href="#utils.system" title="utils.system"><code class="xref py py-func docutils literal notranslate"><span class="pre">system()</span></code></a> function but having
 verbose=True and raise_error=True by default.</p>
@@ -430,7 +436,7 @@ verbose=True and raise_error=True by default.</p>
 
 <dl class="function">
 <dt id="utils.lastCommandReport">
-<code class="descclassname">utils.</code><code class="descname">lastCommandReport</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.lastCommandReport" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">lastCommandReport</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#lastCommandReport"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.lastCommandReport" title="Permalink to this definition">¶</a></dt>
 <dd><p>Produce a report about the last command.</p>
 <p>This is mostly useful in interactive work, to find out
 why a command failed.</p>
@@ -438,7 +444,7 @@ why a command failed.</p>
 
 <dl class="function">
 <dt id="utils.killProcesses">
-<code class="descclassname">utils.</code><code class="descname">killProcesses</code><span class="sig-paren">(</span><em>pids</em>, <em>signal=15</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.killProcesses" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">killProcesses</code><span class="sig-paren">(</span><em>pids</em>, <em>signal=15</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#killProcesses"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.killProcesses" title="Permalink to this definition">¶</a></dt>
 <dd><p>Send the specified signal to the processes in list</p>
 <ul class="simple">
 <li><cite>pids</cite>: a list of process ids.</li>
@@ -449,7 +455,7 @@ try to terminate the process. See ‘man kill’ for more values.</li>
 
 <dl class="function">
 <dt id="utils.execSource">
-<code class="descclassname">utils.</code><code class="descname">execSource</code><span class="sig-paren">(</span><em>script</em>, <em>glob={}</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.execSource" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">execSource</code><span class="sig-paren">(</span><em>script</em>, <em>glob={}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#execSource"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.execSource" title="Permalink to this definition">¶</a></dt>
 <dd><p>Execute Python code in another thread.</p>
 <ul class="simple">
 <li><cite>script</cite>: a string with executable Python code</li>
@@ -460,7 +466,7 @@ which the source code is executed.</li>
 
 <dl class="function">
 <dt id="utils.splitFileDescription">
-<code class="descclassname">utils.</code><code class="descname">splitFileDescription</code><span class="sig-paren">(</span><em>fdesc</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.splitFileDescription" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">splitFileDescription</code><span class="sig-paren">(</span><em>fdesc</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#splitFileDescription"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.splitFileDescription" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a file descriptor.</p>
 <p>A file descriptor is a string consisting of an initial part followed
 by a second part enclosed in parentheses.
@@ -490,7 +496,7 @@ added.</li>
 
 <dl class="function">
 <dt id="utils.fileExtensionsFromFilter">
-<code class="descclassname">utils.</code><code class="descname">fileExtensionsFromFilter</code><span class="sig-paren">(</span><em>fdesc</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileExtensionsFromFilter" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileExtensionsFromFilter</code><span class="sig-paren">(</span><em>fdesc</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileExtensionsFromFilter"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileExtensionsFromFilter" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of file extensions from a given filter.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -507,7 +513,7 @@ added.</li>
 
 <dl class="function">
 <dt id="utils.fileExtensions">
-<code class="descclassname">utils.</code><code class="descname">fileExtensions</code><span class="sig-paren">(</span><em>ftype</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileExtensions" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileExtensions</code><span class="sig-paren">(</span><em>ftype</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileExtensions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileExtensions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of file extensions from a given type.</p>
 <p>ftype is one of the keys in <code class="xref py py-attr docutils literal notranslate"><span class="pre">utils.file_description</span></code>.</p>
 <p>Returns a list of strings starting with a ‘.’.</p>
@@ -521,7 +527,7 @@ added.</li>
 
 <dl class="function">
 <dt id="utils.fileTypes">
-<code class="descclassname">utils.</code><code class="descname">fileTypes</code><span class="sig-paren">(</span><em>ftype</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileTypes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileTypes</code><span class="sig-paren">(</span><em>ftype</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileTypes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileTypes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of file extension types for a given type.</p>
 <p>This is like fileExtensions, but the strings do not have the
 leading dot and are guaranteed to be lower case.</p>
@@ -536,7 +542,7 @@ leading dot and are guaranteed to be lower case.</p>
 
 <dl class="function">
 <dt id="utils.addCompressedTypes">
-<code class="descclassname">utils.</code><code class="descname">addCompressedTypes</code><span class="sig-paren">(</span><em>ext</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.addCompressedTypes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">addCompressedTypes</code><span class="sig-paren">(</span><em>ext</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#addCompressedTypes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.addCompressedTypes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add the defined compress types to a list of extensions</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">addCompressedTypes</span><span class="p">([</span><span class="s1">&#39;.ccx&#39;</span><span class="p">,</span><span class="s1">&#39;.inp&#39;</span><span class="p">])</span>
 <span class="go">[&#39;.ccx&#39;, &#39;.ccx.gz&#39;, &#39;.ccx.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
@@ -546,7 +552,7 @@ leading dot and are guaranteed to be lower case.</p>
 
 <dl class="function">
 <dt id="utils.fileDescription">
-<code class="descclassname">utils.</code><code class="descname">fileDescription</code><span class="sig-paren">(</span><em>ftype</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileDescription" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileDescription</code><span class="sig-paren">(</span><em>ftype</em>, <em>compr=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileDescription"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileDescription" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a description of the specified file type(s).</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -614,7 +620,7 @@ his filters himself.</li>
 
 <dl class="function">
 <dt id="utils.splitFilename">
-<code class="descclassname">utils.</code><code class="descname">splitFilename</code><span class="sig-paren">(</span><em>filename</em>, <em>accept_ext=None</em>, <em>reject_ext=None</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.splitFilename" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">splitFilename</code><span class="sig-paren">(</span><em>filename</em>, <em>accept_ext=None</em>, <em>reject_ext=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#splitFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.splitFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a file name in dir,base,ext tuple.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -675,7 +681,7 @@ always starts with a ‘.’. A filename with</li>
 
 <dl class="function">
 <dt id="utils.buildFilename">
-<code class="descclassname">utils.</code><code class="descname">buildFilename</code><span class="sig-paren">(</span><em>dirname</em>, <em>basename</em>, <em>ext=''</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.buildFilename" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">buildFilename</code><span class="sig-paren">(</span><em>dirname</em>, <em>basename</em>, <em>ext=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#buildFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.buildFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Build a filename from a directory path, filename and optional extension.</p>
 <p>The dirname and basename are joined using the system path separator,
 and the extension is added at the end. Note that no ‘.’ is added between
@@ -690,7 +696,7 @@ to the filename.</p>
 
 <dl class="function">
 <dt id="utils.changeExt">
-<code class="descclassname">utils.</code><code class="descname">changeExt</code><span class="sig-paren">(</span><em>filename</em>, <em>ext</em>, <em>accept_ext=None</em>, <em>reject_ext=None</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.changeExt" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">changeExt</code><span class="sig-paren">(</span><em>filename</em>, <em>ext</em>, <em>accept_ext=None</em>, <em>reject_ext=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#changeExt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.changeExt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the extension of a file name.</p>
 <p>This function splits the specified file name in a base name and an
 extension, replaces the extension with the specified one, and returns
@@ -723,7 +729,7 @@ These have the same meaning as in <a class="reference internal" href="#utils.spl
 
 <dl class="function">
 <dt id="utils.tildeExpand">
-<code class="descclassname">utils.</code><code class="descname">tildeExpand</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.tildeExpand" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">tildeExpand</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#tildeExpand"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.tildeExpand" title="Permalink to this definition">¶</a></dt>
 <dd><p>Perform tilde expansion on a filename.</p>
 <p>Bash, the most used command shell in Linux, expands a ‘~’ in arguments
 to the users home direction.
@@ -733,7 +739,7 @@ the bash tilde expansion, such as strings in the configuration file.</p>
 
 <dl class="function">
 <dt id="utils.normalizeFileType">
-<code class="descclassname">utils.</code><code class="descname">normalizeFileType</code><span class="sig-paren">(</span><em>ftype</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.normalizeFileType" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">normalizeFileType</code><span class="sig-paren">(</span><em>ftype</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#normalizeFileType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.normalizeFileType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Normalize a filetype string.</p>
 <p>The string is converted to lower case and a leading dot is removed.
 This makes it fit for use with a filename extension.</p>
@@ -752,7 +758,7 @@ This makes it fit for use with a filename extension.</p>
 
 <dl class="function">
 <dt id="utils.splitExt">
-<code class="descclassname">utils.</code><code class="descname">splitExt</code><span class="sig-paren">(</span><em>fname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.splitExt" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">splitExt</code><span class="sig-paren">(</span><em>fname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#splitExt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.splitExt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a file name in a=name and extension.</p>
 <p>The extension is the part of the file name starting from the last dot.
 However, if the file extension is ‘.gz’ or ‘.bz2’, and the filename
@@ -775,7 +781,7 @@ This allows for transparent handling of compressed files.</p>
 
 <dl class="function">
 <dt id="utils.fileTypeFromExt">
-<code class="descclassname">utils.</code><code class="descname">fileTypeFromExt</code><span class="sig-paren">(</span><em>fname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileTypeFromExt" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileTypeFromExt</code><span class="sig-paren">(</span><em>fname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileTypeFromExt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileTypeFromExt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Derive the file type from the file name.</p>
 <p>The derived file type is the file extension part as obtained by
 <a class="reference internal" href="#utils.splitExt" title="utils.splitExt"><code class="xref py py-func docutils literal notranslate"><span class="pre">splitExt()</span></code></a> without the leading dot and in lower case.</p>
@@ -794,7 +800,7 @@ This allows for transparent handling of compressed files.</p>
 
 <dl class="function">
 <dt id="utils.fileTypeComprFromExt">
-<code class="descclassname">utils.</code><code class="descname">fileTypeComprFromExt</code><span class="sig-paren">(</span><em>fname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileTypeComprFromExt" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileTypeComprFromExt</code><span class="sig-paren">(</span><em>fname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileTypeComprFromExt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileTypeComprFromExt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Derive the file type and compression from the file name.</p>
 <p>This derives the uncompressed file type and the compression type
 from the file name extension.</p>
@@ -821,7 +827,7 @@ If the file was uncompressed, this is an empty string.</li>
 
 <dl class="function">
 <dt id="utils.projectName">
-<code class="descclassname">utils.</code><code class="descname">projectName</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.projectName" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">projectName</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#projectName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.projectName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Derive a project name from a file name.</p>
 <p>The project name is the basename of the file without the extension.
 It is equivalent with splitFilename(fn)[1]</p>
@@ -829,20 +835,20 @@ It is equivalent with splitFilename(fn)[1]</p>
 
 <dl class="function">
 <dt id="utils.fileSize">
-<code class="descclassname">utils.</code><code class="descname">fileSize</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.fileSize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">fileSize</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the size in bytes of the file fn</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.findIcon">
-<code class="descclassname">utils.</code><code class="descname">findIcon</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.findIcon" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">findIcon</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#findIcon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.findIcon" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the file name for an icon with given name.</p>
 <p>If no icon file is found, returns the question mark icon.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.listIconNames">
-<code class="descclassname">utils.</code><code class="descname">listIconNames</code><span class="sig-paren">(</span><em>dirs=None</em>, <em>types=None</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.listIconNames" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listIconNames</code><span class="sig-paren">(</span><em>dirs=None</em>, <em>types=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listIconNames"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listIconNames" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of available icons by their name.</p>
 <ul class="simple">
 <li><cite>dirs</cite>: list of paths. If specified, only return names from these
@@ -855,13 +861,13 @@ these file types.</li>
 
 <dl class="function">
 <dt id="utils.prefixFiles">
-<code class="descclassname">utils.</code><code class="descname">prefixFiles</code><span class="sig-paren">(</span><em>prefix</em>, <em>files</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.prefixFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">prefixFiles</code><span class="sig-paren">(</span><em>prefix</em>, <em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#prefixFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.prefixFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prepend a prefix path to a list of filenames.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.unPrefixFiles">
-<code class="descclassname">utils.</code><code class="descname">unPrefixFiles</code><span class="sig-paren">(</span><em>prefix</em>, <em>files</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.unPrefixFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">unPrefixFiles</code><span class="sig-paren">(</span><em>prefix</em>, <em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#unPrefixFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.unPrefixFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove a prefix path from a list of filenames.</p>
 <p>The given prefix path is removed from all filenames that start with
 the prefix. Other filenames are untouched.
@@ -877,37 +883,37 @@ The changed files are guaranteed not to start with a ‘/’.</p>
 
 <dl class="function">
 <dt id="utils.matchMany">
-<code class="descclassname">utils.</code><code class="descname">matchMany</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.matchMany" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">matchMany</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#matchMany"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.matchMany" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return multiple regular expression matches of the same target string.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.matchCount">
-<code class="descclassname">utils.</code><code class="descname">matchCount</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.matchCount" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">matchCount</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#matchCount"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.matchCount" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of matches of target to  regexps.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.matchAny">
-<code class="descclassname">utils.</code><code class="descname">matchAny</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.matchAny" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">matchAny</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#matchAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.matchAny" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether target matches any of the regular expressions.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.matchNone">
-<code class="descclassname">utils.</code><code class="descname">matchNone</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.matchNone" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">matchNone</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#matchNone"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.matchNone" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether target matches none of the regular expressions.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.matchAll">
-<code class="descclassname">utils.</code><code class="descname">matchAll</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.matchAll" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">matchAll</code><span class="sig-paren">(</span><em>regexps</em>, <em>target</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#matchAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.matchAll" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check whether targets matches all of the regular expressions.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.listDir">
-<code class="descclassname">utils.</code><code class="descname">listDir</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.listDir" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listDir</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listDir"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listDir" title="Permalink to this definition">¶</a></dt>
 <dd><p>List the contents of the specified directory path.</p>
 <p>Returns a tuple (dirs,files), where dirs is the list of subdirectories
 in the path, and files is the list of files. Either of the lists can be
@@ -917,7 +923,7 @@ lists are returned.</p>
 
 <dl class="function">
 <dt id="utils.listDirs">
-<code class="descclassname">utils.</code><code class="descname">listDirs</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.listDirs" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listDirs</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listDirs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listDirs" title="Permalink to this definition">¶</a></dt>
 <dd><p>List the subdirectories in the specified directory path.</p>
 <p>Returns a list with the names of all directory type entries in the
 specified path. If there are no directories, or the path does not
@@ -927,7 +933,7 @@ exist or is not accessible, returns an empty list.</p>
 
 <dl class="function">
 <dt id="utils.listFiles">
-<code class="descclassname">utils.</code><code class="descname">listFiles</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.listFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listFiles</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the files of the specified directory path.</p>
 <p>Returns a list with the names of all file type entries in the
 specified path. If there are no files, or the path does not
@@ -937,7 +943,7 @@ exist or is not accessible, returns an empty list.</p>
 
 <dl class="function">
 <dt id="utils.listTree">
-<code class="descclassname">utils.</code><code class="descname">listTree</code><span class="sig-paren">(</span><em>path</em>, <em>listdirs=True</em>, <em>topdown=True</em>, <em>sorted=False</em>, <em>excludedirs=[]</em>, <em>excludefiles=[]</em>, <em>includedirs=[]</em>, <em>includefiles=[]</em>, <em>symlinks=True</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.listTree" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listTree</code><span class="sig-paren">(</span><em>path</em>, <em>listdirs=True</em>, <em>topdown=True</em>, <em>sorted=False</em>, <em>excludedirs=[]</em>, <em>excludefiles=[]</em>, <em>includedirs=[]</em>, <em>includefiles=[]</em>, <em>symlinks=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listTree"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listTree" title="Permalink to this definition">¶</a></dt>
 <dd><p>List all files in path.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">listdirs==False</span></code>, directories are not listed.
 By default the tree is listed top down and entries in the same directory
@@ -952,19 +958,19 @@ directories, resp. files matching any of those patterns.</p>
 
 <dl class="function">
 <dt id="utils.removeFile">
-<code class="descclassname">utils.</code><code class="descname">removeFile</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.removeFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">removeFile</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#removeFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.removeFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove a file, ignoring error when it does not exist.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.removeTree">
-<code class="descclassname">utils.</code><code class="descname">removeTree</code><span class="sig-paren">(</span><em>path</em>, <em>top=True</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.removeTree" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">removeTree</code><span class="sig-paren">(</span><em>path</em>, <em>top=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#removeTree"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.removeTree" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove all files below path. If top==True, also path is removed.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.sourceFiles">
-<code class="descclassname">utils.</code><code class="descname">sourceFiles</code><span class="sig-paren">(</span><em>relative=False</em>, <em>symlinks=True</em>, <em>extended=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.sourceFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">sourceFiles</code><span class="sig-paren">(</span><em>relative=False</em>, <em>symlinks=True</em>, <em>extended=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#sourceFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.sourceFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of the pyFormex source .py files.</p>
 <ul class="simple">
 <li><cite>symlinks</cite>: if False, files that are symbolic links are retained in the
@@ -976,7 +982,7 @@ appdirs and scriptdirs are also added.</li>
 
 <dl class="function">
 <dt id="utils.grepSource">
-<code class="descclassname">utils.</code><code class="descname">grepSource</code><span class="sig-paren">(</span><em>pattern</em>, <em>options=''</em>, <em>relative=True</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.grepSource" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">grepSource</code><span class="sig-paren">(</span><em>pattern</em>, <em>options=''</em>, <em>relative=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#grepSource"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.grepSource" title="Permalink to this definition">¶</a></dt>
 <dd><p>Finds pattern in the pyFormex source .py files.</p>
 <p>Uses the <cite>grep</cite> program to find all occurrences of some specified
 pattern text in the pyFormex source .py files (including the examples).
@@ -987,7 +993,7 @@ more info.</p>
 
 <dl class="function">
 <dt id="utils.moduleList">
-<code class="descclassname">utils.</code><code class="descname">moduleList</code><span class="sig-paren">(</span><em>package='all'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.moduleList" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">moduleList</code><span class="sig-paren">(</span><em>package='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#moduleList"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.moduleList" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of all pyFormex modules in a subpackage.</p>
 <p>This is like <a class="reference internal" href="#utils.sourceFiles" title="utils.sourceFiles"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceFiles()</span></code></a>, but returns the files in a
 Python module syntax.</p>
@@ -995,7 +1001,7 @@ Python module syntax.</p>
 
 <dl class="function">
 <dt id="utils.diskSpace">
-<code class="descclassname">utils.</code><code class="descname">diskSpace</code><span class="sig-paren">(</span><em>path</em>, <em>units=None</em>, <em>ndigits=2</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.diskSpace" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">diskSpace</code><span class="sig-paren">(</span><em>path</em>, <em>units=None</em>, <em>ndigits=2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#diskSpace"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.diskSpace" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the amount of diskspace of a file system.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1012,7 +1018,7 @@ because a file system may (and usually does) have reserved blocks.</p>
 
 <dl class="function">
 <dt id="utils.humanSize">
-<code class="descclassname">utils.</code><code class="descname">humanSize</code><span class="sig-paren">(</span><em>size</em>, <em>units</em>, <em>ndigits=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.humanSize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">humanSize</code><span class="sig-paren">(</span><em>size</em>, <em>units</em>, <em>ndigits=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#humanSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.humanSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a number to a human size.</p>
 <p>Large numbers are often represented in a more human readable
 form using k, M, G prefixes. This function returns the input
@@ -1043,7 +1049,7 @@ the specified number of decimal digits.</li>
 
 <dl class="function">
 <dt id="utils.tempName">
-<code class="descclassname">utils.</code><code class="descname">tempName</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.tempName" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">tempName</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#tempName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.tempName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a temporary file.</p>
 <p>Creates a temporary file by calling <code class="xref py py-func docutils literal notranslate"><span class="pre">tempfile.mkstemp()</span></code> with the
 specified arguments and returns the file name. It is equivalent with:</p>
@@ -1064,7 +1070,7 @@ specified arguments and returns the file name. It is equivalent with:</p>
 
 <dl class="function">
 <dt id="utils.setSaneLocale">
-<code class="descclassname">utils.</code><code class="descname">setSaneLocale</code><span class="sig-paren">(</span><em>localestring=''</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.setSaneLocale" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">setSaneLocale</code><span class="sig-paren">(</span><em>localestring=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#setSaneLocale"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.setSaneLocale" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set a sane local configuration for LC_NUMERIC.</p>
 <p><cite>localestring</cite> is the locale string to be set, e.g. ‘en_US.UTF-8’ or ‘C’
 for no locale.</p>
@@ -1083,7 +1089,7 @@ call this function when pyFormex is starting up.</p>
 
 <dl class="function">
 <dt id="utils.strNorm">
-<code class="descclassname">utils.</code><code class="descname">strNorm</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.strNorm" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">strNorm</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#strNorm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.strNorm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Normalize a string.</p>
 <p>Text normalization removes all ‘&amp;’ characters and converts it to lower case.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">strNorm</span><span class="p">(</span><span class="s2">&quot;&amp;MenuItem&quot;</span><span class="p">)</span>
@@ -1094,7 +1100,7 @@ call this function when pyFormex is starting up.</p>
 
 <dl class="function">
 <dt id="utils.slugify">
-<code class="descclassname">utils.</code><code class="descname">slugify</code><span class="sig-paren">(</span><em>text</em>, <em>delim='-'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.slugify" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">slugify</code><span class="sig-paren">(</span><em>text</em>, <em>delim='-'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#slugify"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.slugify" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a string into a URL-ready readable ascii text.</p>
 <p>Example:
 &gt;&gt;&gt; slugify(“<a class="reference external" href="http://example.com/blog/[Some">http://example.com/blog/[Some</a>] _ Article’s Title–”)
@@ -1105,7 +1111,7 @@ call this function when pyFormex is starting up.</p>
 
 <dl class="function">
 <dt id="utils.forceReST">
-<code class="descclassname">utils.</code><code class="descname">forceReST</code><span class="sig-paren">(</span><em>text</em>, <em>underline=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.forceReST" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">forceReST</code><span class="sig-paren">(</span><em>text</em>, <em>underline=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#forceReST"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.forceReST" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a text string to have it recognized as reStructuredText.</p>
 <p>Returns the text with two lines prepended: a line with ‘..’
 and a blank line. The text display functions will then recognize the
@@ -1117,7 +1123,7 @@ will be underlined to make it appear as a header.</p>
 
 <dl class="function">
 <dt id="utils.underlineHeader">
-<code class="descclassname">utils.</code><code class="descname">underlineHeader</code><span class="sig-paren">(</span><em>s</em>, <em>char='-'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.underlineHeader" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">underlineHeader</code><span class="sig-paren">(</span><em>s</em>, <em>char='-'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#underlineHeader"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.underlineHeader" title="Permalink to this definition">¶</a></dt>
 <dd><p>Underline the first line of a text.</p>
 <p>Adds a new line of text below the first line of s. The new line
 has the same length as the first, but all characters are equal to
@@ -1131,7 +1137,7 @@ the specified char.</p>
 
 <dl class="function">
 <dt id="utils.framedText">
-<code class="descclassname">utils.</code><code class="descname">framedText</code><span class="sig-paren">(</span><em>text, padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0, 0], borderchar='####', cornerchar=None, width=None, adjust='l'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.framedText" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">framedText</code><span class="sig-paren">(</span><em>text, padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0, 0], borderchar='####', cornerchar=None, width=None, adjust='l'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#framedText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.framedText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a text with a frame around it.</p>
 <ul class="simple">
 <li><cite>adjust</cite>: ‘l’, ‘c’ or ‘r’: makes the text lines be adjusted to the
@@ -1148,7 +1154,7 @@ left, center or right.</li>
 
 <dl class="function">
 <dt id="utils.prefixText">
-<code class="descclassname">utils.</code><code class="descname">prefixText</code><span class="sig-paren">(</span><em>text</em>, <em>prefix</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.prefixText" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">prefixText</code><span class="sig-paren">(</span><em>text</em>, <em>prefix</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#prefixText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.prefixText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a prefix to all lines of a text.</p>
 <ul class="simple">
 <li><cite>text</cite>: multiline string</li>
@@ -1163,7 +1169,7 @@ left, center or right.</li>
 
 <dl class="function">
 <dt id="utils.versaText">
-<code class="descclassname">utils.</code><code class="descname">versaText</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.versaText" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">versaText</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#versaText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.versaText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Versatile text creator</p>
 <p>This functions converts any input into a (multiline) string.
 Currently, different inputs are treated as follows:</p>
@@ -1186,19 +1192,19 @@ Currently, different inputs are treated as follows:</p>
 
 <dl class="function">
 <dt id="utils.dos2unix">
-<code class="descclassname">utils.</code><code class="descname">dos2unix</code><span class="sig-paren">(</span><em>infile</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.dos2unix" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">dos2unix</code><span class="sig-paren">(</span><em>infile</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#dos2unix"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.dos2unix" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a text file to unix line endings.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.unix2dos">
-<code class="descclassname">utils.</code><code class="descname">unix2dos</code><span class="sig-paren">(</span><em>infile</em>, <em>outfile=None</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.unix2dos" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">unix2dos</code><span class="sig-paren">(</span><em>infile</em>, <em>outfile=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#unix2dos"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.unix2dos" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a text file to dos line endings.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.gzip">
-<code class="descclassname">utils.</code><code class="descname">gzip</code><span class="sig-paren">(</span><em>filename</em>, <em>gzipped=None</em>, <em>remove=True</em>, <em>level=5</em>, <em>compr='gz'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.gzip" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">gzip</code><span class="sig-paren">(</span><em>filename</em>, <em>gzipped=None</em>, <em>remove=True</em>, <em>level=5</em>, <em>compr='gz'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#gzip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.gzip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compress a file in gzip/bzip2 format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1220,7 +1226,7 @@ bzip2 compression.</li>
 
 <dl class="function">
 <dt id="utils.gunzip">
-<code class="descclassname">utils.</code><code class="descname">gunzip</code><span class="sig-paren">(</span><em>filename</em>, <em>unzipped=None</em>, <em>remove=True</em>, <em>compr='gz'</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.gunzip" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">gunzip</code><span class="sig-paren">(</span><em>filename</em>, <em>unzipped=None</em>, <em>remove=True</em>, <em>compr='gz'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#gunzip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.gunzip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Uncompress a file in gzip/bzip2 format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1247,13 +1253,13 @@ set from the extension. Else, the default ‘gz’ is used.</li>
 
 <dl class="function">
 <dt id="utils.mtime">
-<code class="descclassname">utils.</code><code class="descname">mtime</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.mtime" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">mtime</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#mtime"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.mtime" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the (UNIX) time of last change of file fn.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.timeEval">
-<code class="descclassname">utils.</code><code class="descname">timeEval</code><span class="sig-paren">(</span><em>s</em>, <em>glob=None</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.timeEval" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">timeEval</code><span class="sig-paren">(</span><em>s</em>, <em>glob=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#timeEval"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.timeEval" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the time needed for evaluating a string.</p>
 <p>s is a string with a valid Python instructions.
 The string is evaluated using Python’s eval() and the difference
@@ -1267,19 +1273,19 @@ microlevel execution time.</p>
 
 <dl class="function">
 <dt id="utils.countLines">
-<code class="descclassname">utils.</code><code class="descname">countLines</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.countLines" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">countLines</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#countLines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.countLines" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of lines in a text file.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.userName">
-<code class="descclassname">utils.</code><code class="descname">userName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.userName" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">userName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#userName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.userName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the name of the user.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.is_script">
-<code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#is_script"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
 </dd></dl>
 
@@ -1291,7 +1297,7 @@ microlevel execution time.</p>
 
 <dl class="function">
 <dt id="utils.getDocString">
-<code class="descclassname">utils.</code><code class="descname">getDocString</code><span class="sig-paren">(</span><em>scriptfile</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.getDocString" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">getDocString</code><span class="sig-paren">(</span><em>scriptfile</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#getDocString"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.getDocString" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the docstring from a script file.</p>
 <p>This actually returns the first multiline string (delimited by
 triple double quote characters) from the file.
@@ -1301,7 +1307,7 @@ indeed including a doctring at the beginning of the file.</p>
 
 <dl class="function">
 <dt id="utils.hsorted">
-<code class="descclassname">utils.</code><code class="descname">hsorted</code><span class="sig-paren">(</span><em>l</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.hsorted" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">hsorted</code><span class="sig-paren">(</span><em>l</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#hsorted"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.hsorted" title="Permalink to this definition">¶</a></dt>
 <dd><p>Sort a list of strings in human order.</p>
 <p>When human sort a list of strings, they tend to interprete the
 numerical fields like numbers and sort these parts numerically,
@@ -1314,7 +1320,7 @@ instead of the lexicographic sorting by the computer.</p>
 
 <dl class="function">
 <dt id="utils.numsplit">
-<code class="descclassname">utils.</code><code class="descname">numsplit</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.numsplit" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">numsplit</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#numsplit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.numsplit" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a string in numerical and non-numerical parts.</p>
 <p>Returns a series of substrings of s. The odd items do not contain
 any digits. The even items only contain digits.
@@ -1334,7 +1340,7 @@ digit, the first or last item is an empty string.</p>
 
 <dl class="function">
 <dt id="utils.splitDigits">
-<code class="descclassname">utils.</code><code class="descname">splitDigits</code><span class="sig-paren">(</span><em>s</em>, <em>pos=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.splitDigits" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">splitDigits</code><span class="sig-paren">(</span><em>s</em>, <em>pos=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#splitDigits"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.splitDigits" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a string at a sequence of digits.</p>
 <p>The input string is split in three parts, where the second part is
 a contiguous series of digits. The second argument specifies at which
@@ -1370,7 +1376,7 @@ third items are empty strings.</p>
 
 <dl class="function">
 <dt id="utils.prefixDict">
-<code class="descclassname">utils.</code><code class="descname">prefixDict</code><span class="sig-paren">(</span><em>d</em>, <em>prefix=''</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.prefixDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">prefixDict</code><span class="sig-paren">(</span><em>d</em>, <em>prefix=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#prefixDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.prefixDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prefix all the keys of a dict with the given prefix.</p>
 <ul class="simple">
 <li><cite>d</cite>: a dict where all the keys are strings.</li>
@@ -1387,7 +1393,7 @@ keys have been prefixed with the given string.</p>
 
 <dl class="function">
 <dt id="utils.subDict">
-<code class="descclassname">utils.</code><code class="descname">subDict</code><span class="sig-paren">(</span><em>d</em>, <em>prefix=''</em>, <em>strip=True</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.subDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">subDict</code><span class="sig-paren">(</span><em>d</em>, <em>prefix=''</em>, <em>strip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#subDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.subDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a dict with the items whose key starts with prefix.</p>
 <ul class="simple">
 <li><cite>d</cite>: a dict where all the keys are strings.</li>
@@ -1408,7 +1414,7 @@ stripped off, unless strip=False is specified.</p>
 
 <dl class="function">
 <dt id="utils.selectDict">
-<code class="descclassname">utils.</code><code class="descname">selectDict</code><span class="sig-paren">(</span><em>d</em>, <em>keys</em>, <em>remove=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.selectDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">selectDict</code><span class="sig-paren">(</span><em>d</em>, <em>keys</em>, <em>remove=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#selectDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.selectDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a dict with the items whose key is in keys.</p>
 <ul class="simple">
 <li><cite>d</cite>: a dict.</li>
@@ -1433,7 +1439,7 @@ See <a class="reference internal" href="#utils.removeDict" title="utils.removeDi
 
 <dl class="function">
 <dt id="utils.removeDict">
-<code class="descclassname">utils.</code><code class="descname">removeDict</code><span class="sig-paren">(</span><em>d</em>, <em>keys</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.removeDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">removeDict</code><span class="sig-paren">(</span><em>d</em>, <em>keys</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#removeDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.removeDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove a set of keys from a dict.</p>
 <ul class="simple">
 <li><cite>d</cite>: a dict</li>
@@ -1452,7 +1458,7 @@ This is the complementary operation of selectDict.</p>
 
 <dl class="function">
 <dt id="utils.refreshDict">
-<code class="descclassname">utils.</code><code class="descname">refreshDict</code><span class="sig-paren">(</span><em>d</em>, <em>src</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.refreshDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">refreshDict</code><span class="sig-paren">(</span><em>d</em>, <em>src</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#refreshDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.refreshDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Refresh a dict with values from another dict.</p>
 <p>The values in the dict d are update with those in src.
 Unlike the dict.update method, this will only update existing keys
@@ -1461,7 +1467,7 @@ but not add new keys.</p>
 
 <dl class="function">
 <dt id="utils.inverseDict">
-<code class="descclassname">utils.</code><code class="descname">inverseDict</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.inverseDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">inverseDict</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#inverseDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.inverseDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the inverse of a dictionary.</p>
 <p>Returns a dict with keys and values interchanged.</p>
 <p>Example:</p>
@@ -1473,7 +1479,7 @@ but not add new keys.</p>
 
 <dl class="function">
 <dt id="utils.selectDictValues">
-<code class="descclassname">utils.</code><code class="descname">selectDictValues</code><span class="sig-paren">(</span><em>d</em>, <em>values</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.selectDictValues" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">selectDictValues</code><span class="sig-paren">(</span><em>d</em>, <em>values</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#selectDictValues"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.selectDictValues" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys in a dict which have a specified value</p>
 <ul class="simple">
 <li><cite>d</cite>: a dict where all the keys are strings.</li>
@@ -1491,7 +1497,7 @@ is in keys.</p>
 
 <dl class="function">
 <dt id="utils.dictStr">
-<code class="descclassname">utils.</code><code class="descname">dictStr</code><span class="sig-paren">(</span><em>d</em>, <em>skipkeys=[]</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.dictStr" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">dictStr</code><span class="sig-paren">(</span><em>d</em>, <em>skipkeys=[]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#dictStr"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.dictStr" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a dict to a string.</p>
 <p>This is much like dict.__str__, but formats all keys as
 strings and prints the items with the keys sorted.</p>
@@ -1508,7 +1514,7 @@ printing of some special key values.</p>
 
 <dl class="function">
 <dt id="utils.stuur">
-<code class="descclassname">utils.</code><code class="descname">stuur</code><span class="sig-paren">(</span><em>x</em>, <em>xval</em>, <em>yval</em>, <em>exp=2.5</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.stuur" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">stuur</code><span class="sig-paren">(</span><em>x</em>, <em>xval</em>, <em>yval</em>, <em>exp=2.5</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#stuur"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.stuur" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns a (non)linear response on the input x.</p>
 <p>xval and yval should be lists of 3 values:
 <code class="docutils literal notranslate"><span class="pre">[xmin,x0,xmax],</span> <span class="pre">[ymin,y0,ymax]</span></code>.
@@ -1521,7 +1527,7 @@ is returned.</p>
 
 <dl class="function">
 <dt id="utils.listAllFonts">
-<code class="descclassname">utils.</code><code class="descname">listAllFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.listAllFonts" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listAllFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listAllFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listAllFonts" title="Permalink to this definition">¶</a></dt>
 <dd><p>List all fonts known to the system.</p>
 <p>Returns a sorted list of path names to all the font files
 found on the system.</p>
@@ -1531,25 +1537,25 @@ installed.</p>
 
 <dl class="function">
 <dt id="utils.is_mono_font">
-<code class="descclassname">utils.</code><code class="descname">is_mono_font</code><span class="sig-paren">(</span><em>fontfile</em>, <em>size=24</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_mono_font" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">is_mono_font</code><span class="sig-paren">(</span><em>fontfile</em>, <em>size=24</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#is_mono_font"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.is_mono_font" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test whether a fontfile is a fixed width font or not</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.listMonoFonts">
-<code class="descclassname">utils.</code><code class="descname">listMonoFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.listMonoFonts" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">listMonoFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listMonoFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listMonoFonts" title="Permalink to this definition">¶</a></dt>
 <dd><p>List all monospace fonts files found on the system.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.defaultMonoFont">
-<code class="descclassname">utils.</code><code class="descname">defaultMonoFont</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.defaultMonoFont" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">defaultMonoFont</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#defaultMonoFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.defaultMonoFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a default monospace font for the system.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.currentScript">
-<code class="descclassname">utils.</code><code class="descname">currentScript</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#utils.currentScript" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">currentScript</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#currentScript"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.currentScript" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the text of the script in execution, if any.</p>
 <p>If a script file is currently being executed, returns the text of that
 script, else returns an empty string.</p>
@@ -1557,19 +1563,19 @@ script, else returns an empty string.</p>
 
 <dl class="function">
 <dt id="utils.interrogate">
-<code class="descclassname">utils.</code><code class="descname">interrogate</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.interrogate" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">interrogate</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#interrogate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.interrogate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Print useful information about item.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.memory_report">
-<code class="descclassname">utils.</code><code class="descname">memory_report</code><span class="sig-paren">(</span><em>keys=None</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.memory_report" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">memory_report</code><span class="sig-paren">(</span><em>keys=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#memory_report"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.memory_report" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return info about memory usage</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.totalMemSize">
-<code class="descclassname">utils.</code><code class="descname">totalMemSize</code><span class="sig-paren">(</span><em>o</em>, <em>handlers={}</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.totalMemSize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">totalMemSize</code><span class="sig-paren">(</span><em>o</em>, <em>handlers={}</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#totalMemSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.totalMemSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the approximate total memory footprint of an object.</p>
 <p>This function returns the approximate total memory footprint of an
 object and all of its contents.</p>
@@ -1592,6 +1598,7 @@ To search other containers, add handlers to iterate over their contents:</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1609,7 +1616,7 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1617,7 +1624,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

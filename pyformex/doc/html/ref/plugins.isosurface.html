@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>48. plugins.isosurface — Isosurface: surface reconstruction algorithms &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>48. plugins.isosurface — Isosurface: surface reconstruction algorithms &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="49. plugins.lima — Lindenmayer Systems" href="plugins.lima.html" />
     <link rel="prev" title="47. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.isopar.html" title="47. plugins.isopar — Isoparametric transformations"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">48. <code class="docutils literal notranslate"><span class="pre">plugins.isosurface</span></code> — Isosurface: surface reconstruction algorithms</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -118,7 +124,7 @@
 <h2>48.1. Functions defined in module plugins.isosurface<a class="headerlink" href="#functions-defined-in-module-plugins-isosurface" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.isosurface.isosurface">
-<code class="descclassname">plugins.isosurface.</code><code class="descname">isosurface</code><span class="sig-paren">(</span><em>data</em>, <em>level</em>, <em>nproc=-1</em>, <em>tet=0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.isosurface.isosurface" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.isosurface.</code><code class="descname">isosurface</code><span class="sig-paren">(</span><em>data</em>, <em>level</em>, <em>nproc=-1</em>, <em>tet=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/isosurface.html#isosurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.isosurface.isosurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an isosurface through data at given level.</p>
 <ul class="simple">
 <li><cite>data</cite>: (nx,ny,nz) shaped array of data values at points with
@@ -136,7 +142,7 @@ The result may be empty (if level is outside the data range).</p>
 
 <dl class="function">
 <dt id="plugins.isosurface.isoline">
-<code class="descclassname">plugins.isosurface.</code><code class="descname">isoline</code><span class="sig-paren">(</span><em>data</em>, <em>level</em>, <em>nproc=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.isosurface.isoline" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.isosurface.</code><code class="descname">isoline</code><span class="sig-paren">(</span><em>data</em>, <em>level</em>, <em>nproc=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/isosurface.html#isoline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.isosurface.isoline" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an isocontour through data at given level.</p>
 <ul class="simple">
 <li><cite>data</cite>: (nx,ny,nz) shaped array of data values at points with
@@ -160,6 +166,7 @@ The result may be empty (if level is outside the data range).</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -177,7 +184,7 @@ The result may be empty (if level is outside the data range).</p>
         <li class="right" >
           <a href="plugins.isopar.html" title="47. plugins.isopar — Isoparametric transformations"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -185,7 +192,7 @@ The result may be empty (if level is outside the data range).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

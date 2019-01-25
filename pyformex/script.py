@@ -93,8 +93,7 @@ def Globals():
     or not.
     """
     # :DEV it is not a good idea to put the pf.PF in the globals(),
-    # because pf.PF may contain keys that are not acceptible as
-    # Python names
+    # because pf.PF may contain keys that are not valid Python names
     g = {}
     g.update(globals())
     if pf.GUI:

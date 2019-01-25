@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>75. opengl.sanitize — Sanitize data before rendering. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>75. opengl.sanitize — Sanitize data before rendering. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.scene.html" />
     <link rel="prev" title="74. opengl.renderer — opengl/renderer.py" href="opengl.renderer.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="opengl.renderer.html" title="74. opengl.renderer — opengl/renderer.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">75. <code class="docutils literal notranslate"><span class="pre">opengl.sanitize</span></code> — Sanitize data before rendering.</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -122,7 +128,7 @@ for use in the opengl rendering functions.</p>
 <h2>75.1. Functions defined in module opengl.sanitize<a class="headerlink" href="#functions-defined-in-module-opengl-sanitize" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.sanitize.saneFloat">
-<code class="descclassname">opengl.sanitize.</code><code class="descname">saneFloat</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.sanitize.saneFloat" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.sanitize.</code><code class="descname">saneFloat</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/sanitize.html#saneFloat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.sanitize.saneFloat" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a float value or None.</p>
 <p>If value can be converted to float, the float is returned, else None.</p>
 </dd></dl>
@@ -136,7 +142,7 @@ for use in the opengl rendering functions.</p>
 
 <dl class="function">
 <dt id="opengl.sanitize.saneLineStipple">
-<code class="descclassname">opengl.sanitize.</code><code class="descname">saneLineStipple</code><span class="sig-paren">(</span><em>stipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.sanitize.saneLineStipple" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.sanitize.</code><code class="descname">saneLineStipple</code><span class="sig-paren">(</span><em>stipple</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/sanitize.html#saneLineStipple"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.sanitize.saneLineStipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sane line stipple tuple.</p>
 <p>A line stipple tuple is a tuple (factor,pattern) where
 pattern defines which pixels are on or off (maximum 16 bits),
@@ -145,7 +151,7 @@ factor is a multiplier for each bit.</p>
 
 <dl class="function">
 <dt id="opengl.sanitize.saneColor">
-<code class="descclassname">opengl.sanitize.</code><code class="descname">saneColor</code><span class="sig-paren">(</span><em>color=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.sanitize.saneColor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.sanitize.</code><code class="descname">saneColor</code><span class="sig-paren">(</span><em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/sanitize.html#saneColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.sanitize.saneColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sane color array derived from the input color.</p>
 <p>A sane color is one that will be usable by the draw method.
 The input value of color can be either of the following:</p>
@@ -181,7 +187,7 @@ Turning the single color into a list with one item will work though.
 
 <dl class="function">
 <dt id="opengl.sanitize.saneColorArray">
-<code class="descclassname">opengl.sanitize.</code><code class="descname">saneColorArray</code><span class="sig-paren">(</span><em>color</em>, <em>shape</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.sanitize.saneColorArray" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.sanitize.</code><code class="descname">saneColorArray</code><span class="sig-paren">(</span><em>color</em>, <em>shape</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/sanitize.html#saneColorArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.sanitize.saneColorArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Makes sure the shape of the color array is compatible with shape.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -201,7 +207,7 @@ in direction 0 nelems times</li>
 
 <dl class="function">
 <dt id="opengl.sanitize.saneColorSet">
-<code class="descclassname">opengl.sanitize.</code><code class="descname">saneColorSet</code><span class="sig-paren">(</span><em>color=None</em>, <em>colormap=None</em>, <em>shape=(1</em>, <em>)</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.sanitize.saneColorSet" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.sanitize.</code><code class="descname">saneColorSet</code><span class="sig-paren">(</span><em>color=None</em>, <em>colormap=None</em>, <em>shape=(1</em>, <em>)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/sanitize.html#saneColorSet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.sanitize.saneColorSet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sane set of colors.</p>
 <p>A sane set of colors is one that guarantees correct use by the
 draw functions. This means either
@@ -220,6 +226,7 @@ unless color is an integer array, meaning a color index.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -237,7 +244,7 @@ unless color is an integer array, meaning a color index.</p>
         <li class="right" >
           <a href="opengl.renderer.html" title="74. opengl.renderer — opengl/renderer.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -245,7 +252,7 @@ unless color is an integer array, meaning a color index.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

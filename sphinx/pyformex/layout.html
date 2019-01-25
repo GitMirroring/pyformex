@@ -1,4 +1,4 @@
-{# $Id: #}
+{# #}
 {% extends "basic/layout.html" %}
 {# Add copyright notice in all produced .html documents #}
 {%- block htmltitle -%}
@@ -36,7 +36,7 @@
 
 
 {%- block extrahead %}
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="{{ pathto('_static/pyformex_fav.png',1) }}" />
 {% endblock %}
 
 
@@ -45,25 +45,23 @@
 {#    {{ super() }} #}
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="{{ pathto('_static/scallop_dome_small.png',1) }}" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="{{ pathto('_static/pyformex-logo-2.png',1) }}" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 {% endblock %}
 
 
-{# put the sidebar after the body #}
-{% block sidebar1 %}{{ sidebar() }}{%- endblock %}
-{% block sidebar2 %}{% endblock %}
-
-{%- block sidebartoc %}
+{% block sidebarlogo %}
+<!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
-   {{ super() }}
 {% endblock %}
-
-{%- block sidebarsearch %}
-  {{ super() }}
-<!-- PYFORMEX_WEBSITE_SIDEBAR_BOTTOM -->
+{# The sidebar rendered before the body #}
+{% block sidebar1 %}
+{{ sidebar() }}
+{% endblock %}
+{# The sidebar rendered after the body #}
+{% block sidebar2 %}
 {% endblock %}
 
 {# Use single angle bracket for related bar item separation #}

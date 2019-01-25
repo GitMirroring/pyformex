@@ -29,6 +29,8 @@ Coords class to the derived classes.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
+
 from pyformex import zip
 from pyformex import utils
 from pyformex.coords import Coords, Int
@@ -36,17 +38,37 @@ from pyformex.attributes import Attributes
 from pyformex.odict import OrderedDict
 from pyformex.olist import List
 import pyformex.arraytools as at
-import numpy as np
 
 
 class Geometry(object):
     """A generic geometry object allowing transformation of coords sets.
 
-    The Geometry class is a generic parent class for all geometric classes,
-    intended to make the Coords transformations available without explicit
-    declaration. This class is not intended to be used directly, only
-    through derived classes. Examples of derived classes are :class:`Formex`,
-    :class:`Mesh`, :class:`Curve`.
+    The Geometry class is a generic parent class for all geometry classes.
+    It is not intended to be used directly, only through derived classes.
+    Examples of derived classes are :class:`formex.Formex`, :class:`mesh.Mesh`
+    and its subclass :class:`trisurface.TriSurface`,
+    :class:`plugins.curve.Curve`.
+
+    The __init__ method of the derived class should at least call
+    Geometry.__init__(self) and then assign a :class:`coords.Coords`
+    to self.coords. Furthermore, the class should override the
+    :meth:`nelems` method. Then a newly created instance of the subclass
+    will at least have these attributes:
+
+    Attributes
+    ----------
+    coords: coords.Coords
+        A Coords object that holds the coordinates of the points required
+        to describe the type of geometry.
+    prop: int array
+        An int array with shape (self.nelems(),). Each element of the
+        Geometry can thus be assigned an integer value. It is up the
+        the subclass to define if and how its instances are divided into
+        elements, and how to use this element property number.
+    attrib: :class:`attributes.Attributes`
+        An Attributes object that is primarily used to define persisting
+        drawing attributes (like color) for the Geometry object.
+
 
     The Geometry class defines a set of methods which
     operate on the attribute `coords`, which should be a Coords object.
@@ -144,6 +166,7 @@ class Geometry(object):
 
     def __init__(self):
         """Initialize a Geometry"""
+        self.prop = None
         self.attrib = Attributes()
 
 
@@ -208,7 +231,7 @@ class Geometry(object):
     def nelems(self):
         """Return the number of elements in the Geometry.
 
-        This method should be re-implemented by the derived classes.
+        This method should be implemented by the derived classes.
         For the (empty) Geometry class it always returns 0.
         """
         return 0
@@ -246,8 +269,6 @@ class Geometry(object):
           A value None (default) removes the properties from the Geometry.
 
         - `blocks`: a single integer value or a list/array of integer values.
-          If the number of passed values is less than the length of `prop`,
-          they wil be repeated. If you give more, they will be ignored.
           Every prop will be repeated the corresponding number of times
           specified in blocks.
 

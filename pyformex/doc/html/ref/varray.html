@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>13. varray — Working with variable width tables. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>13. varray — Working with variable width tables. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="14. adjacency — A class for storing and handling adjacency tables." href="adjacency.html" />
     <link rel="prev" title="12. utils — A collection of miscellaneous utility functions." href="utils.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="utils.html" title="12. utils — A collection of miscellaneous utility functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">13. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a><ul>
@@ -104,6 +109,7 @@
 <script type="text/javascript">$('#searchbox').show(0);</script>
         </div>
       </div>
+
 
     <div class="document">
       <div class="documentwrapper">
@@ -185,7 +191,7 @@ by default, but provides methods to sort them when needed.</p>
 <h2>13.1. Classes defined in module varray<a class="headerlink" href="#classes-defined-in-module-varray" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="varray.Varray">
-<em class="property">class </em><code class="descclassname">varray.</code><code class="descname">Varray</code><span class="sig-paren">(</span><em>data=[]</em>, <em>ind=None</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">varray.</code><code class="descname">Varray</code><span class="sig-paren">(</span><em>data=[]</em>, <em>ind=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray" title="Permalink to this definition">¶</a></dt>
 <dd><p>A variable width 2D integer array</p>
 <p>This class provides an efficient way to store tables of
 nonnegative integers when the rows of the table may have
@@ -360,19 +366,19 @@ an empty row.</li>
 </div>
 <dl class="method">
 <dt id="varray.Varray.length">
-<code class="descname">length</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.length" title="Permalink to this definition">¶</a></dt>
+<code class="descname">length</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.length"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.length" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the length of row i</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="varray.Varray.row">
-<code class="descname">row</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.row" title="Permalink to this definition">¶</a></dt>
+<code class="descname">row</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.row"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.row" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the data for row i</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="varray.Varray.col">
-<code class="descname">col</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.col" title="Permalink to this definition">¶</a></dt>
+<code class="descname">col</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.col"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.col" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the data for column i</p>
 <p>This always returns a list of length nrows.
 For rows where the column index i is missing, a value -1 is returned.</p>
@@ -380,7 +386,7 @@ For rows where the column index i is missing, a value -1 is returned.</p>
 
 <dl class="method">
 <dt id="varray.Varray.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.select"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select some rows from the Varray.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -408,7 +414,7 @@ the rows to be returned.</td>
 
 <dl class="method">
 <dt id="varray.Varray.index">
-<code class="descname">index</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.index" title="Permalink to this definition">¶</a></dt>
+<code class="descname">index</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.index"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.index" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a selector to an index.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -436,7 +442,7 @@ value is True will be returned.</td>
 
 <dl class="method">
 <dt id="varray.Varray.rowindex">
-<code class="descname">rowindex</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.rowindex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rowindex</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.rowindex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.rowindex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the rowindex for the elements flagged by selector sel.</p>
 <p>sel is either a list of element numbers or a bool array with
 length self.size</p>
@@ -444,7 +450,7 @@ length self.size</p>
 
 <dl class="method">
 <dt id="varray.Varray.colindex">
-<code class="descname">colindex</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.colindex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">colindex</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.colindex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.colindex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the column index for the elements flagged by selector sel.</p>
 <p>sel is either a list of element numbers or a bool array with
 length self.size</p>
@@ -452,7 +458,7 @@ length self.size</p>
 
 <dl class="method">
 <dt id="varray.Varray.where">
-<code class="descname">where</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.where" title="Permalink to this definition">¶</a></dt>
+<code class="descname">where</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.where"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.where" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return row and column index of the selected elements</p>
 <p>sel is either a list of element numbers or a bool array with
 length self.size</p>
@@ -463,13 +469,13 @@ element selected by sel</p>
 
 <dl class="method">
 <dt id="varray.Varray.index1d">
-<code class="descname">index1d</code><span class="sig-paren">(</span><em>i</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.index1d" title="Permalink to this definition">¶</a></dt>
+<code class="descname">index1d</code><span class="sig-paren">(</span><em>i</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.index1d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.index1d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the sequential index for the element with 2D index i,j</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="varray.Varray.sorted">
-<code class="descname">sorted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.sorted" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sorted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.sorted"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.sorted" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns a sorted Varray.</p>
 <p>Returns a Varray with the same entries but where each
 row is sorted.</p>
@@ -480,7 +486,7 @@ unchanged.</p>
 
 <dl class="method">
 <dt id="varray.Varray.sort">
-<code class="descname">sort</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.sort" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sort</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.sort"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.sort" title="Permalink to this definition">¶</a></dt>
 <dd><p>Sort the Varray inplace.</p>
 <p>Sorting a Varray sorts the elements in each row.
 The sorting is done inplace.</p>
@@ -490,7 +496,7 @@ changing the original.</p>
 
 <dl class="method">
 <dt id="varray.Varray.toArray">
-<code class="descname">toArray</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.toArray" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toArray</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.toArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.toArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the Varray to a 2D array.</p>
 <p>Returns a 2D array with shape (self.nrows,self.width), containing
 the row data of the Varray.
@@ -500,7 +506,7 @@ values -1.</p>
 
 <dl class="method">
 <dt id="varray.Varray.sameLength">
-<code class="descname">sameLength</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.sameLength" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sameLength</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.sameLength"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.sameLength" title="Permalink to this definition">¶</a></dt>
 <dd><p>Groups the rows according to their length.</p>
 <p>Returns a tuple of two lists (lengths,rows):</p>
 <ul class="simple">
@@ -511,7 +517,7 @@ values -1.</p>
 
 <dl class="method">
 <dt id="varray.Varray.split">
-<code class="descname">split</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.split" title="Permalink to this definition">¶</a></dt>
+<code class="descname">split</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.split" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split the Varray into 2D arrays.</p>
 <p>Returns a list of 2D arrays with the same number
 of columns and the indices in the original Varray.</p>
@@ -519,14 +525,14 @@ of columns and the indices in the original Varray.</p>
 
 <dl class="method">
 <dt id="varray.Varray.toList">
-<code class="descname">toList</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.toList" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toList</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.toList"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.toList" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the Varray to a nested list.</p>
 <p>Returns a list of lists of integers.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="varray.Varray.inverse">
-<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.inverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.inverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.inverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the inverse of a Varray.</p>
 <p>The inverse of a Varray is again a Varray. Values k on a row i will
 become values i on row k. The number of data in both Varrays is thus
@@ -566,7 +572,7 @@ same numbers, independent of their order.</p>
 <h2>13.2. Functions defined in module varray<a class="headerlink" href="#functions-defined-in-module-varray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="varray.inverseIndex">
-<code class="descclassname">varray.</code><code class="descname">inverseIndex</code><span class="sig-paren">(</span><em>ind</em>, <em>sort=False</em>, <em>expand=False</em><span class="sig-paren">)</span><a class="headerlink" href="#varray.inverseIndex" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">varray.</code><code class="descname">inverseIndex</code><span class="sig-paren">(</span><em>ind</em>, <em>sort=False</em>, <em>expand=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#inverseIndex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.inverseIndex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create the inverse of a 2D index array.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -577,7 +583,7 @@ While in most cases all values in a row are unique, this is not a
 requirement. Degenerate elements may have the same node number
 appearing multiple times in the same row.</li>
 <li><cite>sort</cite>: bool. If True, rows are sorted.</li>
-<li><cite>expand</cite>: bool. If True, an <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> is returned.</li>
+<li><cite>expand</cite>: bool. If True, an <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is returned.</li>
 </ul>
 <p>Returns the inverse index, as a Varray (default) or as an ndarray (if
 expand is True). If sort is True, rows are sorted.</p>
@@ -600,6 +606,7 @@ expand is True). If sort is True, rows are sorted.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -617,7 +624,7 @@ expand is True). If sort is True, rows are sorted.</p>
         <li class="right" >
           <a href="utils.html" title="12. utils — A collection of miscellaneous utility functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -625,7 +632,7 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

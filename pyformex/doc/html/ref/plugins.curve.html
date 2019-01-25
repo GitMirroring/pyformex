@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>38. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>38. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="39. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
     <link rel="prev" title="37. plugins.ccxinp —" href="plugins.ccxinp.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.ccxinp.html" title="37. plugins.ccxinp —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">38. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -120,7 +126,7 @@ but special cases may be created for handling plane curves.</p>
 <h2>38.1. Classes defined in module plugins.curve<a class="headerlink" href="#classes-defined-in-module-plugins-curve" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.curve.Curve">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Curve</code><a class="headerlink" href="#plugins.curve.Curve" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Curve</code><a class="reference internal" href="../_modules/plugins/curve.html#Curve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Base class for curve type classes.</p>
 <p>This is a virtual class intended to be subclassed.
 It defines the common definitions for all curve types.
@@ -149,42 +155,42 @@ or override them if the defaults are not suitable.</p>
 </ul>
 <dl class="method">
 <dt id="plugins.curve.Curve.endPoints">
-<code class="descname">endPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.endPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">endPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.endPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.endPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return start and end points of the curve.</p>
 <p>Returns a Coords with two points, or None if the curve is closed.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.sub_points">
-<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.sub_points" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.sub_points"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.sub_points" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at values t in part j</p>
 <p>t can be an array of parameter values, j is a single segment number.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.sub_points_2">
-<code class="descname">sub_points_2</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.sub_points_2" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_points_2</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.sub_points_2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.sub_points_2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at values,parts given by zip(t,j)</p>
 <p>t and j can both be arrays, but should have the same length.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.sub_directions">
-<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.sub_directions" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.sub_directions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.sub_directions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the directions at values t in part j</p>
 <p>t can be an array of parameter values, j is a single segment number.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.sub_directions_2">
-<code class="descname">sub_directions_2</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.sub_directions_2" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_directions_2</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.sub_directions_2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.sub_directions_2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the directions at values,parts given by zip(t,j)</p>
 <p>t and j can both be arrays, but should have the same length.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.localParam">
-<code class="descname">localParam</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.localParam" title="Permalink to this definition">¶</a></dt>
+<code class="descname">localParam</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.localParam"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.localParam" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split global parameter value in part number and local parameter</p>
 <p>Parameter values are floating point values. Their integer part
 is interpreted as the curve segment number, and the decimal part
@@ -195,7 +201,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.pointsAt">
-<code class="descname">pointsAt</code><span class="sig-paren">(</span><em>t</em>, <em>return_position=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.pointsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pointsAt</code><span class="sig-paren">(</span><em>t</em>, <em>return_position=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.pointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.pointsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at parameter values t.</p>
 <p>Parameter values are floating point values. Their integer part
 is interpreted as the curve segment number, and the decimal part
@@ -207,7 +213,7 @@ the point are lying and the local parameter values.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.directionsAt">
-<code class="descname">directionsAt</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.directionsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">directionsAt</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.directionsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.directionsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the directions at parameter values t.</p>
 <p>Parameter values are floating point values. Their integer part
 is interpreted as the curve segment number, and the decimal part
@@ -216,7 +222,7 @@ goes from 0 to 1 over the segment.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.subPoints">
-<code class="descname">subPoints</code><span class="sig-paren">(</span><em>div=10, extend=[0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.subPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">subPoints</code><span class="sig-paren">(</span><em>div=10, extend=[0.0, 0.0]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.subPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.subPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sequence of points on the Curve.</p>
 <ul class="simple">
 <li><cite>div</cite>: int or a list of floats (usually in the range [0.,1.])
@@ -238,7 +244,7 @@ If the curve is closed, the extend parameter is disregarded.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.split">
-<code class="descname">split</code><span class="sig-paren">(</span><em>split=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.split" title="Permalink to this definition">¶</a></dt>
+<code class="descname">split</code><span class="sig-paren">(</span><em>split=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.split" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a curve into a list of partial curves</p>
 <p>split is a list of integer values specifying the node numbers
 where the curve is to be split. As a convenience, a single int may
@@ -249,7 +255,7 @@ to split at all nodes.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.length">
-<code class="descname">length</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.length" title="Permalink to this definition">¶</a></dt>
+<code class="descname">length</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.length"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.length" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the total length of the curve.</p>
 <p>This is only available for curves that implement the ‘lengths’
 method.</p>
@@ -257,7 +263,7 @@ method.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.atApproximate">
-<code class="descname">atApproximate</code><span class="sig-paren">(</span><em>nseg=None</em>, <em>ndiv=None</em>, <em>equidistant=False</em>, <em>npre=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.atApproximate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atApproximate</code><span class="sig-paren">(</span><em>nseg=None</em>, <em>ndiv=None</em>, <em>equidistant=False</em>, <em>npre=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.atApproximate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.atApproximate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return parameter values for approximating a Curve with a PolyLine.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -283,7 +289,7 @@ required to compute curve lengths.</li>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.atChordal">
-<code class="descname">atChordal</code><span class="sig-paren">(</span><em>chordal</em>, <em>at=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.atChordal" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atChordal</code><span class="sig-paren">(</span><em>chordal</em>, <em>at=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.atChordal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.atChordal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return parameter values to approximate within given chordal error.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -305,7 +311,7 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.approxAt">
-<code class="descname">approxAt</code><span class="sig-paren">(</span><em>at</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.approxAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">approxAt</code><span class="sig-paren">(</span><em>at</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.approxAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.approxAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a PolyLine approximation with specified parameter values.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -317,7 +323,7 @@ straight segments to form a PolyLine approximation.</li>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.approx">
-<code class="descname">approx</code><span class="sig-paren">(</span><em>nseg=None</em>, <em>ndiv=None</em>, <em>chordal=0.02</em>, <em>equidistant=False</em>, <em>npre=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.approx" title="Permalink to this definition">¶</a></dt>
+<code class="descname">approx</code><span class="sig-paren">(</span><em>nseg=None</em>, <em>ndiv=None</em>, <em>chordal=0.02</em>, <em>equidistant=False</em>, <em>npre=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.approx"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.approx" title="Permalink to this definition">¶</a></dt>
 <dd><p>Approximate a Curve with a PolyLine of n segments</p>
 <p>If neither <cite>nseg</cite> nor <cite>ndiv</cite> are specified (default), a chordal method
 is used limiting the chordal distance of the curve to the PolyLine
@@ -387,7 +393,7 @@ accurate curve lengths).</li>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.frenet">
-<code class="descname">frenet</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>nseg=None</em>, <em>chordal=0.01</em>, <em>upvector=None</em>, <em>avgdir=True</em>, <em>compensate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.frenet" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frenet</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>nseg=None</em>, <em>chordal=0.01</em>, <em>upvector=None</em>, <em>avgdir=True</em>, <em>compensate=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.frenet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.frenet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return points and Frenet frame along the curve.</p>
 <p>A PolyLine approximation for the curve is constructed, using the
 <a class="reference internal" href="#plugins.curve.Curve.approx" title="plugins.curve.Curve.approx"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Curve.approx()</span></code></a> method with the arguments <cite>ndiv</cite>, <cite>nseg</cite>
@@ -433,7 +439,7 @@ ending binormal.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.position">
-<code class="descname">position</code><span class="sig-paren">(</span><em>geom</em>, <em>csys=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.position" title="Permalink to this definition">¶</a></dt>
+<code class="descname">position</code><span class="sig-paren">(</span><em>geom</em>, <em>csys=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.position"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.position" title="Permalink to this definition">¶</a></dt>
 <dd><p>Position a Geometry object along a path.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -449,7 +455,7 @@ point.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.sweep">
-<code class="descname">sweep</code><span class="sig-paren">(</span><em>mesh</em>, <em>eltype=None</em>, <em>csys=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.sweep" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sweep</code><span class="sig-paren">(</span><em>mesh</em>, <em>eltype=None</em>, <em>csys=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.sweep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.sweep" title="Permalink to this definition">¶</a></dt>
 <dd><p>Sweep a mesh along the curve, creating an extrusion.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -474,7 +480,7 @@ curves may result in physically impossible geometries.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.sweep2">
-<code class="descname">sweep2</code><span class="sig-paren">(</span><em>coords</em>, <em>origin=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>scale=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.sweep2" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sweep2</code><span class="sig-paren">(</span><em>coords</em>, <em>origin=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>scale=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.sweep2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.sweep2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Sweep a Coords object along a curve, returning a series of copies.</p>
 <p>At each point of the curve a copy of the coords is created,
 possibly scaled, and rotated to keep same orientation with
@@ -511,7 +517,7 @@ that is to be plavced at that point.</li>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.toFormex">
-<code class="descname">toFormex</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.toFormex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toFormex</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.toFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.toFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a curve to a Formex.</p>
 <p>This creates a polyline approximation as a plex-2 Formex.
 This is mainly used for drawing curves that do not implement
@@ -521,7 +527,7 @@ their own drawing routines.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.toNurbs">
-<code class="descname">toNurbs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.toNurbs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toNurbs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.toNurbs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.toNurbs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a curve to a NurbsCurve.</p>
 <p>This is currently only implemented for BezierSpline and
 PolyLine</p>
@@ -529,7 +535,7 @@ PolyLine</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.setProp">
-<code class="descname">setProp</code><span class="sig-paren">(</span><em>p=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.setProp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setProp</code><span class="sig-paren">(</span><em>p=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.setProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.setProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create or destroy the property number for the Curve.</p>
 <p>A curve can have a single integer as property number.
 If it is set, derived curves and approximations will inherit it.
@@ -793,7 +799,7 @@ to define the geometry.</p>
 <dt id="plugins.curve.Curve.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Curve.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -1058,7 +1064,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.PolyLine">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">PolyLine</code><span class="sig-paren">(</span><em>coords=[]</em>, <em>control=None</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">PolyLine</code><span class="sig-paren">(</span><em>coords=[]</em>, <em>control=None</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a series of straight line segments.</p>
 <p>coords is a (npts,3) shaped array of coordinates of the subsequent
 vertices of the polyline (or a compatible data object).
@@ -1069,7 +1075,7 @@ for symmetry with other Curve classes. If specified, it will override
 the <cite>coords</cite> argument.</p>
 <dl class="method">
 <dt id="plugins.curve.PolyLine.close">
-<code class="descname">close</code><span class="sig-paren">(</span><em>atol=0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.close" title="Permalink to this definition">¶</a></dt>
+<code class="descname">close</code><span class="sig-paren">(</span><em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.close"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.close" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close a PolyLine.</p>
 <p>If the PolyLine is already closed, this does nothing.
 Else it is closed by one of two methods, depending on the distance
@@ -1096,7 +1102,7 @@ segments (see <a class="reference internal" href="#plugins.curve.PolyLine.open" 
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.open">
-<code class="descname">open</code><span class="sig-paren">(</span><em>keep_last=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.open" title="Permalink to this definition">¶</a></dt>
+<code class="descname">open</code><span class="sig-paren">(</span><em>keep_last=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.open"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.open" title="Permalink to this definition">¶</a></dt>
 <dd><p>Open a closed PolyLine.</p>
 <p>If the PolyLine is not closed, this does nothing.</p>
 <p>Else, the PolyLine is opened in one of two ways:</p>
@@ -1120,38 +1126,38 @@ atol value needs to be used in <a class="reference internal" href="#plugins.curv
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.toFormex">
-<code class="descname">toFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.toFormex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.toFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.toFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the PolyLine as a Formex.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.toMesh">
-<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.toMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.toMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the PolyLine to a plex-2 Mesh.</p>
 <p>The returned Mesh is equivalent with the PolyLine.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.sub_points">
-<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.sub_points" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.sub_points"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.sub_points" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at values t in part j</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.sub_points_2">
-<code class="descname">sub_points_2</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.sub_points_2" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_points_2</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.sub_points_2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.sub_points_2" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at value,part pairs (t,j)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.sub_directions">
-<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.sub_directions" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.sub_directions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.sub_directions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the unit direction vectors at values t in part j.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.vectors">
-<code class="descname">vectors</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.vectors" title="Permalink to this definition">¶</a></dt>
+<code class="descname">vectors</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.vectors"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.vectors" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the vectors of each point to the next one.</p>
 <p>The vectors are returned as a Coords object.
 If the curve is not closed, the number of vectors returned is
@@ -1160,7 +1166,7 @@ one less than the number of points.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.directions">
-<code class="descname">directions</code><span class="sig-paren">(</span><em>return_doubles=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.directions" title="Permalink to this definition">¶</a></dt>
+<code class="descname">directions</code><span class="sig-paren">(</span><em>return_doubles=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.directions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.directions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns unit vectors in the direction of the next point.</p>
 <p>This directions are returned as a Coords object with the same
 number of elements as the point set.</p>
@@ -1175,7 +1181,7 @@ and an index of the points that are identical with their follower.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.avgDirections">
-<code class="descname">avgDirections</code><span class="sig-paren">(</span><em>return_doubles=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.avgDirections" title="Permalink to this definition">¶</a></dt>
+<code class="descname">avgDirections</code><span class="sig-paren">(</span><em>return_doubles=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.avgDirections"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.avgDirections" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the average directions at points.</p>
 <p>For each point the returned direction is the average of the direction
 from the preceding point to the current, and the direction from the
@@ -1189,7 +1195,7 @@ segment starting from the last.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.cosAngles">
-<code class="descname">cosAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cosAngles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cosAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.cosAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.cosAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the cosinus of the angles between subsequent segments.</p>
 <p>Returns an array of floats in the range [-1.0..1.0]. The value
 at index i is the cosinus of the angle between the segment i and
@@ -1217,7 +1223,7 @@ subsequent coincident points, NAN values will result.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.splitByAngle">
-<code class="descname">splitByAngle</code><span class="sig-paren">(</span><em>cosangle=0.0</em>, <em>angle=None</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.splitByAngle" title="Permalink to this definition">¶</a></dt>
+<code class="descname">splitByAngle</code><span class="sig-paren">(</span><em>cosangle=0.0</em>, <em>angle=None</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.splitByAngle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.splitByAngle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a curve at points with high change of direction.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1239,31 +1245,31 @@ changes. Major changes in direction occur between the PolyLines.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.roll">
-<code class="descname">roll</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.roll" title="Permalink to this definition">¶</a></dt>
+<code class="descname">roll</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.roll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.roll" title="Permalink to this definition">¶</a></dt>
 <dd><p>Roll the points of a closed PolyLine.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.lengths">
-<code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.lengths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.lengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.lengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the length of the parts of the curve.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.cumLengths">
-<code class="descname">cumLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cumLengths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cumLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.cumLengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.cumLengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the cumulative length of the curve for all vertices.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.relLengths">
-<code class="descname">relLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.relLengths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">relLengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.relLengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.relLengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the relative length of the curve for all vertices.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.atLength">
-<code class="descname">atLength</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.atLength" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atLength</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.atLength"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.atLength" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the parameter values at given relative curve length.</p>
 <p><code class="docutils literal notranslate"><span class="pre">div</span></code> is a list of relative curve lengths (from 0.0 to 1.0).
 As a convenience, a single integer value may be specified,
@@ -1275,13 +1281,13 @@ at the specified relative lengths.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.reverse">
-<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.reverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the same curve with the parameter direction reversed.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.parts">
-<code class="descname">parts</code><span class="sig-paren">(</span><em>j</em>, <em>k</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.parts" title="Permalink to this definition">¶</a></dt>
+<code class="descname">parts</code><span class="sig-paren">(</span><em>j</em>, <em>k</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.parts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.parts" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a PolyLine containing only segments j to k (k not included).</p>
 <p>j and k should be in the range [0:nparts]. For an open curve j &lt; k.
 For a closed curve a value k&lt;=j is allowed, to get parts spanning
@@ -1291,7 +1297,7 @@ the point 0 as a single (open) PolyLine.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.cutWithPlane">
-<code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.cutWithPlane" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.cutWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.cutWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the parts of the PolyLine at one or both sides of a plane.</p>
 <p>If side is ‘+’ or ‘-‘, return a list of PolyLines with the parts at
 the positive or negative side of the plane.</p>
@@ -1303,7 +1309,7 @@ n is the normal vector to a plane, specified by 3 components.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.append">
-<code class="descname">append</code><span class="sig-paren">(</span><em>PL</em>, <em>fuse=True</em>, <em>smart=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.append" title="Permalink to this definition">¶</a></dt>
+<code class="descname">append</code><span class="sig-paren">(</span><em>PL</em>, <em>fuse=True</em>, <em>smart=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.append"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.append" title="Permalink to this definition">¶</a></dt>
 <dd><p>Concatenate two open PolyLines.</p>
 <p>This combines two open PolyLines into a single one. Closed PolyLines
 cannot be concatenated.</p>
@@ -1324,7 +1330,7 @@ achieved using operator syntax: <cite>PolyLine1 + PolyLine2</cite>.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.insertPointsAt">
-<code class="descname">insertPointsAt</code><span class="sig-paren">(</span><em>t</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.insertPointsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">insertPointsAt</code><span class="sig-paren">(</span><em>t</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.insertPointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.insertPointsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert new points at parameter values t.</p>
 <p>Parameter values are floating point values. Their integer part
 is interpreted as the curve segment number, and the decimal part
@@ -1337,7 +1343,7 @@ inserted points in the new PolyLine.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.splitAt">
-<code class="descname">splitAt</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.splitAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">splitAt</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.splitAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.splitAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a PolyLine at parametric values t</p>
 <p>Parameter values are floating point values. Their integer part
 is interpreted as the curve segment number, and the decimal part
@@ -1347,7 +1353,7 @@ goes from 0 to 1 over the segment.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.splitAtLength">
-<code class="descname">splitAtLength</code><span class="sig-paren">(</span><em>L</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.splitAtLength" title="Permalink to this definition">¶</a></dt>
+<code class="descname">splitAtLength</code><span class="sig-paren">(</span><em>L</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.splitAtLength"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.splitAtLength" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a PolyLine at relative lenghts L.</p>
 <p>This is a convenience function equivalent with:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">splitAt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atLength</span><span class="p">(</span><span class="n">L</span><span class="p">))</span>
@@ -1357,7 +1363,7 @@ goes from 0 to 1 over the segment.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.refine">
-<code class="descname">refine</code><span class="sig-paren">(</span><em>maxlen</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.refine" title="Permalink to this definition">¶</a></dt>
+<code class="descname">refine</code><span class="sig-paren">(</span><em>maxlen</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.refine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.refine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert extra points in the PolyLine to reduce the segment length.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1370,7 +1376,7 @@ input PolyLine.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.vertexReductionDP">
-<code class="descname">vertexReductionDP</code><span class="sig-paren">(</span><em>tol, maxlen=None, keep=[0, -1]</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.vertexReductionDP" title="Permalink to this definition">¶</a></dt>
+<code class="descname">vertexReductionDP</code><span class="sig-paren">(</span><em>tol, maxlen=None, keep=[0, -1]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.vertexReductionDP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.vertexReductionDP" title="Permalink to this definition">¶</a></dt>
 <dd><p>Douglas-Peucker vertex reduction.</p>
 <p>For any subpart of the PolyLine, if the distance of all its vertices to
 the line connecting the endpoints is smaller than <cite>tol</cite>, the internal
@@ -1381,7 +1387,7 @@ form.</p>
 
 <dl class="method">
 <dt id="plugins.curve.PolyLine.coarsen">
-<code class="descname">coarsen</code><span class="sig-paren">(</span><em>tol=0.01, maxlen=None, keep=[0, -1]</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.PolyLine.coarsen" title="Permalink to this definition">¶</a></dt>
+<code class="descname">coarsen</code><span class="sig-paren">(</span><em>tol=0.01, maxlen=None, keep=[0, -1]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#PolyLine.coarsen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.PolyLine.coarsen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reduce the number of points of the PolyLine.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -2266,7 +2272,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.Line">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Line</code><span class="sig-paren">(</span><em>coords</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Line" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Line</code><span class="sig-paren">(</span><em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Line"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Line" title="Permalink to this definition">¶</a></dt>
 <dd><p>A Line is a PolyLine with exactly two points.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -3471,7 +3477,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.BezierSpline">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">BezierSpline</code><span class="sig-paren">(</span><em>coords=None</em>, <em>deriv=None</em>, <em>curl=0.3333333333333333</em>, <em>control=None</em>, <em>closed=False</em>, <em>degree=3</em>, <em>endzerocurv=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">BezierSpline</code><span class="sig-paren">(</span><em>coords=None</em>, <em>deriv=None</em>, <em>curl=0.3333333333333333</em>, <em>control=None</em>, <em>closed=False</em>, <em>degree=3</em>, <em>endzerocurv=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a Bezier spline curve of degree 1, 2 or 3.</p>
 <p>A Bezier spline of degree <cite>d</cite> is a continuous curve consisting of <cite>nparts</cite>
 successive parts, where each part is a Bezier curve of the same degree.
@@ -3543,7 +3549,7 @@ This argument is ignored for a closed curve.</p>
 </ul>
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.pointsOn">
-<code class="descname">pointsOn</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.pointsOn" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pointsOn</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.pointsOn"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.pointsOn" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points on the curve.</p>
 <p>This returns a Coords object of shape [nparts+1]. For a closed curve,
 the last point will be equal to the first.</p>
@@ -3551,7 +3557,7 @@ the last point will be equal to the first.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.pointsOff">
-<code class="descname">pointsOff</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.pointsOff" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pointsOff</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.pointsOff"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.pointsOff" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points off the curve (the control points)</p>
 <p>This returns a Coords object of shape [nparts,ndegree-1], or
 an empty Coords if degree &lt;= 1.</p>
@@ -3559,7 +3565,7 @@ an empty Coords if degree &lt;= 1.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.part">
-<code class="descname">part</code><span class="sig-paren">(</span><em>j</em>, <em>k=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.part" title="Permalink to this definition">¶</a></dt>
+<code class="descname">part</code><span class="sig-paren">(</span><em>j</em>, <em>k=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.part"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.part" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the points defining parts [j:k] of the curve.</p>
 <p>If k is None, it is set equal to j+1, resulting in a single
 part with degree+1 points.</p>
@@ -3567,44 +3573,44 @@ part with degree+1 points.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.sub_points">
-<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.sub_points" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.sub_points"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.sub_points" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at values t in part j.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.sub_directions">
-<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.sub_directions" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.sub_directions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.sub_directions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the unit direction vectors at values t in part j.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.sub_curvature">
-<code class="descname">sub_curvature</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.sub_curvature" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_curvature</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.sub_curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.sub_curvature" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the curvature at values t in part j.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.length_intgrnd">
-<code class="descname">length_intgrnd</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.length_intgrnd" title="Permalink to this definition">¶</a></dt>
+<code class="descname">length_intgrnd</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.length_intgrnd"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.length_intgrnd" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the arc length integrand at value t in part j.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.lengths">
-<code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.lengths" title="Permalink to this definition">¶</a></dt>
+<code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.lengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.lengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the length of the parts of the curve.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.parts">
-<code class="descname">parts</code><span class="sig-paren">(</span><em>j</em>, <em>k</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.parts" title="Permalink to this definition">¶</a></dt>
+<code class="descname">parts</code><span class="sig-paren">(</span><em>j</em>, <em>k</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.parts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.parts" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a curve containing only parts j to k (k not included).</p>
 <p>The resulting curve is always open.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.atLength">
-<code class="descname">atLength</code><span class="sig-paren">(</span><em>l</em>, <em>approx=20</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.atLength" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atLength</code><span class="sig-paren">(</span><em>l</em>, <em>approx=20</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.atLength"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.atLength" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the parameter values at given relative curve length.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -3624,7 +3630,7 @@ at the specified relative lengths.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.insertPointsAt">
-<code class="descname">insertPointsAt</code><span class="sig-paren">(</span><em>t</em>, <em>split=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.insertPointsAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">insertPointsAt</code><span class="sig-paren">(</span><em>t</em>, <em>split=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.insertPointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.insertPointsAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert new points on the curve at parameter values t.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -3647,7 +3653,7 @@ If <cite>split</cite> is True, the behavior is that of the <a class="reference i
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.splitAt">
-<code class="descname">splitAt</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.splitAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">splitAt</code><span class="sig-paren">(</span><em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.splitAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.splitAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a BezierSpline at parametric values.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -3665,7 +3671,7 @@ as the input.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.toMesh">
-<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.toMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.toMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the BezierSpline to a Mesh.</p>
 <p>For degrees 1 or 2, the returned Mesh is equivalent with the
 BezierSpline, and will have element type ‘line1’, resp. ‘line2’.</p>
@@ -3675,7 +3681,7 @@ approximation with element type ‘line2’.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.extend">
-<code class="descname">extend</code><span class="sig-paren">(</span><em>extend=[1.0, 1.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.extend" title="Permalink to this definition">¶</a></dt>
+<code class="descname">extend</code><span class="sig-paren">(</span><em>extend=[1.0, 1.0]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.extend"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.extend" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extend the curve beyond its endpoints.</p>
 <p>This function will add a Bezier curve before the first part and/or
 after the last part by applying de Casteljau’s algorithm on this part.</p>
@@ -3683,7 +3689,7 @@ after the last part by applying de Casteljau’s algorithm on this part.</p>
 
 <dl class="method">
 <dt id="plugins.curve.BezierSpline.reverse">
-<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.reverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#BezierSpline.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.BezierSpline.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the same curve with the parameter direction reversed.</p>
 </dd></dl>
 
@@ -4150,7 +4156,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.BezierSpline.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.BezierSpline.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -4584,7 +4590,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.Contour">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Contour</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Contour</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing a contour.</p>
 <p>The contour class stores a continuous (usually closed) curve which consists of
 a sequence of strokes, each stroke either being a straight segment or a quadratic
@@ -4594,40 +4600,40 @@ This format is well suited to store contours of scalable fonts. The contours are
 in that case usually 2D.</p>
 <dl class="method">
 <dt id="plugins.curve.Contour.endPoints">
-<code class="descname">endPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.endPoints" title="Permalink to this definition">¶</a></dt>
+<code class="descname">endPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.endPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.endPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return start and end points of the curve.</p>
 <p>Returns a Coords with two points, or None if the curve is closed.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.part">
-<code class="descname">part</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.part" title="Permalink to this definition">¶</a></dt>
+<code class="descname">part</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.part"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.part" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the points defining part j of the curve.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.stroke">
-<code class="descname">stroke</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.stroke" title="Permalink to this definition">¶</a></dt>
+<code class="descname">stroke</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.stroke"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.stroke" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return curve for part i</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.sub_points">
-<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.sub_points" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_points</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.sub_points"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.sub_points" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points at values t in part j</p>
 <p>t can be an array of parameter values, j is a single segment number.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.sub_directions">
-<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.sub_directions" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sub_directions</code><span class="sig-paren">(</span><em>t</em>, <em>j</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.sub_directions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.sub_directions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the directions at values t in part j</p>
 <p>t can be an array of parameter values, j is a single segment number.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.toMesh">
-<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.toMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.toMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the Contour to a Mesh.</p>
 </dd></dl>
 
@@ -5065,7 +5071,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.Contour.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Contour.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -5499,7 +5505,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.CardinalSpline">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">CardinalSpline</code><span class="sig-paren">(</span><em>coords</em>, <em>tension=0.0</em>, <em>closed=False</em>, <em>endzerocurv=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">CardinalSpline</code><span class="sig-paren">(</span><em>coords</em>, <em>tension=0.0</em>, <em>closed=False</em>, <em>endzerocurv=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#CardinalSpline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.CardinalSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a cardinal spline.</p>
 <p>Create a natural spline through the given points.</p>
 <p>The Cardinal Spline with given tension is a Bezier Spline with curl
@@ -6033,7 +6039,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.CardinalSpline.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -6550,7 +6556,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.CardinalSpline2">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">CardinalSpline2</code><span class="sig-paren">(</span><em>coords</em>, <em>tension=0.0</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">CardinalSpline2</code><span class="sig-paren">(</span><em>coords</em>, <em>tension=0.0</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#CardinalSpline2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.CardinalSpline2" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a cardinal spline.</p>
 <dl class="method">
 <dt id="plugins.curve.CardinalSpline2.addField">
@@ -7015,7 +7021,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.CardinalSpline2.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.CardinalSpline2.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -7456,7 +7462,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.NaturalSpline">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">NaturalSpline</code><span class="sig-paren">(</span><em>coords</em>, <em>closed=False</em>, <em>endzerocurv=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">NaturalSpline</code><span class="sig-paren">(</span><em>coords</em>, <em>closed=False</em>, <em>endzerocurv=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#NaturalSpline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.NaturalSpline" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a natural spline.</p>
 <dl class="method">
 <dt id="plugins.curve.NaturalSpline.addField">
@@ -7921,7 +7927,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.NaturalSpline.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.NaturalSpline.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -8362,7 +8368,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.Arc3">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Arc3</code><span class="sig-paren">(</span><em>coords</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Arc3</code><span class="sig-paren">(</span><em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Arc3"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Arc3" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a circular arc.</p>
 <dl class="method">
 <dt id="plugins.curve.Arc3.addField">
@@ -8827,7 +8833,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.Arc3.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc3.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -9268,7 +9274,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.Arc">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Arc</code><span class="sig-paren">(</span><em>coords=None</em>, <em>center=None</em>, <em>radius=None</em>, <em>angles=None</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Arc</code><span class="sig-paren">(</span><em>coords=None</em>, <em>center=None</em>, <em>radius=None</em>, <em>angles=None</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Arc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Arc" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a circular arc.</p>
 <p>The arc can be specified by 3 points (begin, center, end)
 or by center, radius and two angles. In the latter case, the arc
@@ -9278,7 +9284,7 @@ parallel to the x,y plane if the points are in such plane, else the
 plane will be parallel to the z-axis.</p>
 <dl class="method">
 <dt id="plugins.curve.Arc.approx">
-<code class="descname">approx</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>chordal=0.001</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.approx" title="Permalink to this definition">¶</a></dt>
+<code class="descname">approx</code><span class="sig-paren">(</span><em>ndiv=None</em>, <em>chordal=0.001</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Arc.approx"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Arc.approx" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a PolyLine approximation of the Arc.</p>
 <p>Approximates the Arc by a sequence of inscribed straight line
 segments.</p>
@@ -9718,7 +9724,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.Arc.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Arc.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -10152,7 +10158,7 @@ the specified name.</p>
 
 <dl class="class">
 <dt id="plugins.curve.Spiral">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Spiral</code><span class="sig-paren">(</span><em>turns=2.0</em>, <em>nparts=100</em>, <em>rfunc=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Spiral</code><span class="sig-paren">(</span><em>turns=2.0</em>, <em>nparts=100</em>, <em>rfunc=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Spiral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Spiral" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a spiral curve.</p>
 <dl class="method">
 <dt id="plugins.curve.Spiral.addField">
@@ -10617,7 +10623,7 @@ numbers and t the local parameter values (between 0 and 1).</p>
 <dt id="plugins.curve.Spiral.nelems">
 <code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.Spiral.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Geometry.</p>
-<p>This method should be re-implemented by the derived classes.
+<p>This method should be implemented by the derived classes.
 For the (empty) Geometry class it always returns 0.</p>
 </dd></dl>
 
@@ -11068,7 +11074,7 @@ the specified name.</p>
 <h2>38.2. Functions defined in module plugins.curve<a class="headerlink" href="#functions-defined-in-module-plugins-curve" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.curve.circle">
-<code class="descclassname">plugins.curve.</code><code class="descname">circle</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.circle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">circle</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#circle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.circle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a spline approximation of a circle.</p>
 <p>The returned circle lies in the x,y plane, has its center at (0,0,0)
 and has a radius 1.</p>
@@ -11078,7 +11084,7 @@ with curl 0.375058 through 8 points.</p>
 
 <dl class="function">
 <dt id="plugins.curve.arc2points">
-<code class="descclassname">plugins.curve.</code><code class="descname">arc2points</code><span class="sig-paren">(</span><em>x0</em>, <em>x1</em>, <em>R</em>, <em>pos='-'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.arc2points" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">arc2points</code><span class="sig-paren">(</span><em>x0</em>, <em>x1</em>, <em>R</em>, <em>pos='-'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#arc2points"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.arc2points" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an arc between two points</p>
 <p>Given two points x0 and x1, this constructs an arc with radius R
 through these points. The two points should have the same z-value.
@@ -11093,7 +11099,7 @@ along the chord from x0 to x1, creating an arc larger than a half-circle.</p>
 
 <dl class="function">
 <dt id="plugins.curve.binomial">
-<code class="descclassname">plugins.curve.</code><code class="descname">binomial</code><span class="sig-paren">(</span><em>n</em>, <em>k</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.binomial" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">binomial</code><span class="sig-paren">(</span><em>n</em>, <em>k</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#binomial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.binomial" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the binomial coefficient Cn,k.</p>
 <p>This computes the binomial coefficient Cn,k = fac(n) // fac(k) // fac(n-k).</p>
 <p>Example:</p>
@@ -11105,7 +11111,7 @@ along the chord from x0 to x1, creating an arc larger than a half-circle.</p>
 
 <dl class="function">
 <dt id="plugins.curve.binomialCoeffs">
-<code class="descclassname">plugins.curve.</code><code class="descname">binomialCoeffs</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.binomialCoeffs" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">binomialCoeffs</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#binomialCoeffs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.binomialCoeffs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute all binomial coefficients for a given degree p.</p>
 <p>Returns an array of p+1 values.</p>
 <p>For efficiency reasons, the computed values are stored in the module,
@@ -11120,7 +11126,7 @@ computed values.</p>
 
 <dl class="function">
 <dt id="plugins.curve.bezierPowerMatrix">
-<code class="descclassname">plugins.curve.</code><code class="descname">bezierPowerMatrix</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.bezierPowerMatrix" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">bezierPowerMatrix</code><span class="sig-paren">(</span><em>p</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#bezierPowerMatrix"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.bezierPowerMatrix" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the Bezier to power curve transformation matrix for degree p.</p>
 <p>Bezier curve representations can be converted to power curve representations
 using the coefficients in this matrix.</p>
@@ -11145,7 +11151,7 @@ computed values.</p>
 
 <dl class="function">
 <dt id="plugins.curve.convertFormexToCurve">
-<code class="descclassname">plugins.curve.</code><code class="descname">convertFormexToCurve</code><span class="sig-paren">(</span><em>self</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.convertFormexToCurve" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">convertFormexToCurve</code><span class="sig-paren">(</span><em>self</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#convertFormexToCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.convertFormexToCurve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Formex to a Curve.</p>
 <p>The following Formices can be converted to a Curve:
 - plex 2 : to PolyLine
@@ -11155,7 +11161,7 @@ computed values.</p>
 
 <dl class="function">
 <dt id="plugins.curve.positionCoordsObj">
-<code class="descclassname">plugins.curve.</code><code class="descname">positionCoordsObj</code><span class="sig-paren">(</span><em>objects</em>, <em>path</em>, <em>normal=0</em>, <em>upvector=2</em>, <em>avgdir=False</em>, <em>enddir=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.curve.positionCoordsObj" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.curve.</code><code class="descname">positionCoordsObj</code><span class="sig-paren">(</span><em>objects</em>, <em>path</em>, <em>normal=0</em>, <em>upvector=2</em>, <em>avgdir=False</em>, <em>enddir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#positionCoordsObj"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.positionCoordsObj" title="Permalink to this definition">¶</a></dt>
 <dd><p>Position a sequence of Coords objects along a path.</p>
 <p>At each point of the curve, a copy of the Coords object is created, with
 its origin in the curve’s point, and its normal along the curve’s direction.
@@ -11179,6 +11185,7 @@ and the user should normally not specify enddir.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -11196,7 +11203,7 @@ and the user should normally not specify enddir.</p>
         <li class="right" >
           <a href="plugins.ccxinp.html" title="37. plugins.ccxinp —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -11204,7 +11211,7 @@ and the user should normally not specify enddir.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

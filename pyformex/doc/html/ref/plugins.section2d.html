@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>60. plugins.section2d — Some functions operating on 2D structures. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>60. plugins.section2d — Some functions operating on 2D structures. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="61. plugins.sectionize — sectionize.py" href="plugins.sectionize.html" />
     <link rel="prev" title="59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions." href="plugins.pyformex_gts.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.pyformex_gts.html" title="59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">60. <code class="docutils literal notranslate"><span class="pre">plugins.section2d</span></code> — Some functions operating on 2D structures.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@
 <h2>60.1. Classes defined in module plugins.section2d<a class="headerlink" href="#classes-defined-in-module-plugins-section2d" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.section2d.PlaneSection">
-<em class="property">class </em><code class="descclassname">plugins.section2d.</code><code class="descname">PlaneSection</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.section2d.PlaneSection" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.section2d.</code><code class="descname">PlaneSection</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/section2d.html#PlaneSection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.section2d.PlaneSection" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class describing a general 2D section.</p>
 <p>The 2D section is the area inside a closed curve in the (x,y) plane.
 The curve is decribed by a finite number of points and by straight
@@ -131,7 +137,7 @@ segments connecting them.</p>
 <h2>60.2. Functions defined in module plugins.section2d<a class="headerlink" href="#functions-defined-in-module-plugins-section2d" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.section2d.sectionChar">
-<code class="descclassname">plugins.section2d.</code><code class="descname">sectionChar</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.section2d.sectionChar" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.section2d.</code><code class="descname">sectionChar</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/section2d.html#sectionChar"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.section2d.sectionChar" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute characteristics of plane sections.</p>
 <p>The plane sections are described by their circumference, consisting of a
 sequence of straight segments.
@@ -155,7 +161,7 @@ z axis to yield a positive surface.</p>
 
 <dl class="function">
 <dt id="plugins.section2d.extendedSectionChar">
-<code class="descclassname">plugins.section2d.</code><code class="descname">extendedSectionChar</code><span class="sig-paren">(</span><em>S</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.section2d.extendedSectionChar" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.section2d.</code><code class="descname">extendedSectionChar</code><span class="sig-paren">(</span><em>S</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/section2d.html#extendedSectionChar"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.section2d.extendedSectionChar" title="Permalink to this definition">¶</a></dt>
 <dd><p>Computes extended section characteristics for the given section.</p>
 <p>S is a dict with section basic section characteristics as returned by
 sectionChar().
@@ -173,7 +179,7 @@ second area product is always zero.)</li>
 
 <dl class="function">
 <dt id="plugins.section2d.princTensor2D">
-<code class="descclassname">plugins.section2d.</code><code class="descname">princTensor2D</code><span class="sig-paren">(</span><em>Ixx</em>, <em>Iyy</em>, <em>Ixy</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.section2d.princTensor2D" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.section2d.</code><code class="descname">princTensor2D</code><span class="sig-paren">(</span><em>Ixx</em>, <em>Iyy</em>, <em>Ixy</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/section2d.html#princTensor2D"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.section2d.princTensor2D" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the principal values and directions of a 2D tensor.</p>
 <p>Returns a tuple with three values:</p>
 <ul class="simple">
@@ -189,6 +195,7 @@ second area product is always zero.)</li>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -206,7 +213,7 @@ second area product is always zero.)</li>
         <li class="right" >
           <a href="plugins.pyformex_gts.html" title="59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -214,7 +221,7 @@ second area product is always zero.)</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

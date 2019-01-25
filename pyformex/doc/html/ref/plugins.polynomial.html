@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>56. plugins.polynomial — Polynomials &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>56. plugins.polynomial — Polynomials &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="57. plugins.postproc — Postprocessing functions" href="plugins.postproc.html" />
     <link rel="prev" title="55. plugins.polygon — Polygonal facets." href="plugins.polygon.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.polygon.html" title="55. plugins.polygon — Polygonal facets."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">56. <code class="docutils literal notranslate"><span class="pre">plugins.polynomial</span></code> — Polynomials</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -118,7 +124,7 @@ in n variables.</p>
 <h2>56.1. Classes defined in module plugins.polynomial<a class="headerlink" href="#classes-defined-in-module-plugins-polynomial" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.polynomial.Polynomial">
-<em class="property">class </em><code class="descclassname">plugins.polynomial.</code><code class="descname">Polynomial</code><span class="sig-paren">(</span><em>exp</em>, <em>coeff=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.polynomial.</code><code class="descname">Polynomial</code><span class="sig-paren">(</span><em>exp</em>, <em>coeff=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial" title="Permalink to this definition">¶</a></dt>
 <dd><p>A polynomial in ndim dimensions.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -143,21 +149,21 @@ If not specified, all coefficients are set to 1.</li>
 </div>
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.degrees">
-<code class="descname">degrees</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.degrees" title="Permalink to this definition">¶</a></dt>
+<code class="descname">degrees</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.degrees"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.degrees" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the degree of the polynomial in each of the dimensions.</p>
 <p>The degree is the maximal exponent for each of the dimensions.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.degree">
-<code class="descname">degree</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.degree" title="Permalink to this definition">¶</a></dt>
+<code class="descname">degree</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.degree"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.degree" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the total degree of the polynomial.</p>
 <p>The degree is the sum of the degrees for all dimensions.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.evalAtoms1">
-<code class="descname">evalAtoms1</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.evalAtoms1" title="Permalink to this definition">¶</a></dt>
+<code class="descname">evalAtoms1</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.evalAtoms1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.evalAtoms1" title="Permalink to this definition">¶</a></dt>
 <dd><p>Evaluate the monomials at the given points</p>
 <p>x is an (npoints,ndim) array of points where the polynomial is to
 be evaluated. The result is an (npoints,nterms) array of values.</p>
@@ -165,7 +171,7 @@ be evaluated. The result is an (npoints,nterms) array of values.</p>
 
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.evalAtoms">
-<code class="descname">evalAtoms</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.evalAtoms" title="Permalink to this definition">¶</a></dt>
+<code class="descname">evalAtoms</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.evalAtoms"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.evalAtoms" title="Permalink to this definition">¶</a></dt>
 <dd><p>Evaluate the monomials at the given points</p>
 <p>x is an (npoints,ndim) array of points where the polynomial is to
 be evaluated. The result is an (npoints,nterms) array of values.</p>
@@ -173,7 +179,7 @@ be evaluated. The result is an (npoints,nterms) array of values.</p>
 
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.eval">
-<code class="descname">eval</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.eval" title="Permalink to this definition">¶</a></dt>
+<code class="descname">eval</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.eval"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.eval" title="Permalink to this definition">¶</a></dt>
 <dd><p>Evaluate the polynomial at the given points</p>
 <p>x is an (npoints,ndim) array of points where the polynomial is to
 be evaluated. The result is an (npoints,) array of values.</p>
@@ -181,13 +187,13 @@ be evaluated. The result is an (npoints,) array of values.</p>
 
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.atoms">
-<code class="descname">atoms</code><span class="sig-paren">(</span><em>symbol='xyz'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.atoms" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atoms</code><span class="sig-paren">(</span><em>symbol='xyz'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.atoms"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.atoms" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a human representation of the monomials</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.polynomial.Polynomial.human">
-<code class="descname">human</code><span class="sig-paren">(</span><em>symbol='xyz'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.Polynomial.human" title="Permalink to this definition">¶</a></dt>
+<code class="descname">human</code><span class="sig-paren">(</span><em>symbol='xyz'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial.human"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial.human" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a human representation</p>
 </dd></dl>
 
@@ -198,7 +204,7 @@ be evaluated. The result is an (npoints,) array of values.</p>
 <h2>56.2. Functions defined in module plugins.polynomial<a class="headerlink" href="#functions-defined-in-module-plugins-polynomial" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.polynomial.polynomial">
-<code class="descclassname">plugins.polynomial.</code><code class="descname">polynomial</code><span class="sig-paren">(</span><em>atoms</em>, <em>x</em>, <em>y=0</em>, <em>z=0</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.polynomial" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.polynomial.</code><code class="descname">polynomial</code><span class="sig-paren">(</span><em>atoms</em>, <em>x</em>, <em>y=0</em>, <em>z=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#polynomial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.polynomial" title="Permalink to this definition">¶</a></dt>
 <dd><p>Build a matrix of functions of coords.</p>
 <ul class="simple">
 <li><cite>atoms</cite>: a list of text strings representing a mathematical function of
@@ -211,7 +217,7 @@ be evaluated. The result is an (npoints,) array of values.</p>
 
 <dl class="function">
 <dt id="plugins.polynomial.monomial">
-<code class="descclassname">plugins.polynomial.</code><code class="descname">monomial</code><span class="sig-paren">(</span><em>exp</em>, <em>symbol='xyz'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.polynomial.monomial" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.polynomial.</code><code class="descname">monomial</code><span class="sig-paren">(</span><em>exp</em>, <em>symbol='xyz'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#monomial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.monomial" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the monomials for the given exponents</p>
 <ul class="simple">
 <li><cite>exp</cite>: a tuple of integer exponents</li>
@@ -233,6 +239,7 @@ the symbols to the corresponding exponent.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -250,7 +257,7 @@ the symbols to the corresponding exponent.</p>
         <li class="right" >
           <a href="plugins.polygon.html" title="55. plugins.polygon — Polygonal facets."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -258,7 +265,7 @@ the symbols to the corresponding exponent.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

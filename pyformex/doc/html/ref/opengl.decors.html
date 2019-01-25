@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>70. opengl.decors — Decorations for the OpenGL canvas. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>70. opengl.decors — Decorations for the OpenGL canvas. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine." href="opengl.drawable.html" />
     <link rel="prev" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.canvas.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="opengl.canvas.html" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">70. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -118,7 +124,7 @@ can be useful additions to a geometry scene rendering.</p>
 <h2>70.1. Classes defined in module opengl.decors<a class="headerlink" href="#classes-defined-in-module-opengl-decors" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.decors.BboxActor">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">BboxActor</code><span class="sig-paren">(</span><em>bbox</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.BboxActor" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">BboxActor</code><span class="sig-paren">(</span><em>bbox</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#BboxActor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.BboxActor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draws a bounding bbox.</p>
 <p>A bounding box is a hexaeder in global axes. The hexaeder is
 drawn in wireframe mode with default color black.</p>
@@ -297,7 +303,7 @@ selected elements</p>
 
 <dl class="class">
 <dt id="opengl.decors.Rectangle">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Rectangle</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Rectangle" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Rectangle</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#Rectangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.Rectangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 2D-rectangle on the canvas.</p>
 <dl class="method">
 <dt id="opengl.decors.Rectangle.addHighlightElements">
@@ -474,7 +480,7 @@ selected elements</p>
 
 <dl class="class">
 <dt id="opengl.decors.Line">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Line</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Line" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Line</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#Line"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.Line" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 2D-line on the canvas.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -657,7 +663,7 @@ selected elements</p>
 
 <dl class="class">
 <dt id="opengl.decors.Lines">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Lines</code><span class="sig-paren">(</span><em>data</em>, <em>color=None</em>, <em>linewidth=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Lines" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Lines</code><span class="sig-paren">(</span><em>data</em>, <em>color=None</em>, <em>linewidth=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#Lines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.Lines" title="Permalink to this definition">¶</a></dt>
 <dd><p>A collection of straight lines on the canvas.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -840,7 +846,7 @@ selected elements</p>
 
 <dl class="class">
 <dt id="opengl.decors.Grid2D">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Grid2D</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>nx=1</em>, <em>ny=1</em>, <em>lighting=False</em>, <em>rendertype=2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid2D" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">Grid2D</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>nx=1</em>, <em>ny=1</em>, <em>lighting=False</em>, <em>rendertype=2</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#Grid2D"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.Grid2D" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 2D-grid on the canvas.</p>
 <dl class="method">
 <dt id="opengl.decors.Grid2D.addHighlightElements">
@@ -1017,7 +1023,7 @@ selected elements</p>
 
 <dl class="class">
 <dt id="opengl.decors.ColorLegend">
-<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">ColorLegend</code><span class="sig-paren">(</span><em>colorscale</em>, <em>ncolors</em>, <em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>, <em>ngrid=0</em>, <em>linewidth=None</em>, <em>nlabel=-1</em>, <em>size=18</em>, <em>font=None</em>, <em>textcolor=None</em>, <em>dec=2</em>, <em>scale=0</em>, <em>lefttext=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.ColorLegend" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.decors.</code><code class="descname">ColorLegend</code><span class="sig-paren">(</span><em>colorscale</em>, <em>ncolors</em>, <em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>, <em>ngrid=0</em>, <em>linewidth=None</em>, <em>nlabel=-1</em>, <em>size=18</em>, <em>font=None</em>, <em>textcolor=None</em>, <em>dec=2</em>, <em>scale=0</em>, <em>lefttext=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#ColorLegend"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.ColorLegend" title="Permalink to this definition">¶</a></dt>
 <dd><p>A labeled colorscale legend.</p>
 <p>When showing the distribution of some variable over a domain by means
 of a color encoding, the viewer expects some labeled colorscale as a
@@ -1254,7 +1260,7 @@ selected elements</p>
 <h2>70.2. Functions defined in module opengl.decors<a class="headerlink" href="#functions-defined-in-module-opengl-decors" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.decors.Grid">
-<code class="descclassname">opengl.decors.</code><code class="descname">Grid</code><span class="sig-paren">(</span><em>nx=(1</em>, <em>1</em>, <em>1)</em>, <em>ox=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>dx=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>lines='b'</em>, <em>planes='b'</em>, <em>linecolor=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>planecolor=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>alpha=0.3</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.decors.Grid" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.decors.</code><code class="descname">Grid</code><span class="sig-paren">(</span><em>nx=(1</em>, <em>1</em>, <em>1)</em>, <em>ox=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>dx=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>lines='b'</em>, <em>planes='b'</em>, <em>linecolor=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>planecolor=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>alpha=0.3</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/decors.html#Grid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.decors.Grid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Creates a (set of) grid(s) in (some of) the coordinate planes.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1280,6 +1286,7 @@ and the last, resulting in a box, ‘a’ draws all planes,
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1297,7 +1304,7 @@ and the last, resulting in a box, ‘a’ draws all planes,
         <li class="right" >
           <a href="opengl.canvas.html" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1305,7 +1312,7 @@ and the last, resulting in a box, ‘a’ draws all planes,
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

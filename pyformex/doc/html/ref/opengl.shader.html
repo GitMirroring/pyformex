@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>77. opengl.shader — OpenGL shader programs &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>77. opengl.shader — OpenGL shader programs &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="78. opengl.textext — Text rendering on the OpenGL canvas." href="opengl.textext.html" />
     <link rel="prev" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.scene.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="opengl.scene.html" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">77. <code class="docutils literal notranslate"><span class="pre">opengl.shader</span></code> — OpenGL shader programs</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -122,7 +128,7 @@ and its data onto the graphics system.</p>
 <h2>77.1. Classes defined in module opengl.shader<a class="headerlink" href="#classes-defined-in-module-opengl-shader" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.shader.Shader">
-<em class="property">class </em><code class="descclassname">opengl.shader.</code><code class="descname">Shader</code><span class="sig-paren">(</span><em>vshader=None</em>, <em>fshader=None</em>, <em>attributes=None</em>, <em>uniforms=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.shader.</code><code class="descname">Shader</code><span class="sig-paren">(</span><em>vshader=None</em>, <em>fshader=None</em>, <em>attributes=None</em>, <em>uniforms=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader" title="Permalink to this definition">¶</a></dt>
 <dd><p>An OpenGL shader consisting of a vertex and a fragment shader pair.</p>
 <p>Class attributes:</p>
 <ul class="simple">
@@ -136,56 +142,56 @@ By default, a basic shader supporting fragment colors is defined.</li>
 </ul>
 <dl class="method">
 <dt id="opengl.shader.Shader.locations">
-<code class="descname">locations</code><span class="sig-paren">(</span><em>func</em>, <em>keys</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.locations" title="Permalink to this definition">¶</a></dt>
+<code class="descname">locations</code><span class="sig-paren">(</span><em>func</em>, <em>keys</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.locations"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.locations" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a dict with the locations of the specified keys</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.uniformInt">
-<code class="descname">uniformInt</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.uniformInt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">uniformInt</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.uniformInt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.uniformInt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load a uniform integer or boolean into the shader</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.uniformFloat">
-<code class="descname">uniformFloat</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.uniformFloat" title="Permalink to this definition">¶</a></dt>
+<code class="descname">uniformFloat</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.uniformFloat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.uniformFloat" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load a uniform float into the shader</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.uniformVec3">
-<code class="descname">uniformVec3</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.uniformVec3" title="Permalink to this definition">¶</a></dt>
+<code class="descname">uniformVec3</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.uniformVec3"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.uniformVec3" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load a uniform vec3[n] into the shader</p>
 <p>The value should be a 1D array or list.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.uniformMat4">
-<code class="descname">uniformMat4</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.uniformMat4" title="Permalink to this definition">¶</a></dt>
+<code class="descname">uniformMat4</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.uniformMat4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.uniformMat4" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load a uniform mat4 into the shader</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.uniformMat3">
-<code class="descname">uniformMat3</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.uniformMat3" title="Permalink to this definition">¶</a></dt>
+<code class="descname">uniformMat3</code><span class="sig-paren">(</span><em>name</em>, <em>value</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.uniformMat3"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.uniformMat3" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load a uniform mat3 into the shader</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.bind">
-<code class="descname">bind</code><span class="sig-paren">(</span><em>picking=False</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.bind" title="Permalink to this definition">¶</a></dt>
+<code class="descname">bind</code><span class="sig-paren">(</span><em>picking=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.bind"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.bind" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bind the shader program</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.unbind">
-<code class="descname">unbind</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.unbind" title="Permalink to this definition">¶</a></dt>
+<code class="descname">unbind</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.unbind"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.unbind" title="Permalink to this definition">¶</a></dt>
 <dd><p>Unbind the shader program</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.shader.Shader.loadUniforms">
-<code class="descname">loadUniforms</code><span class="sig-paren">(</span><em>D</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.Shader.loadUniforms" title="Permalink to this definition">¶</a></dt>
+<code class="descname">loadUniforms</code><span class="sig-paren">(</span><em>D</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#Shader.loadUniforms"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.Shader.loadUniforms" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the uniform attributes defined in D</p>
 <p>D is a dict with uniform attributes to be loaded into
 the shader program. The attributes can be of type
@@ -199,7 +205,7 @@ int, float, or vec3.</p>
 <h2>77.2. Functions defined in module opengl.shader<a class="headerlink" href="#functions-defined-in-module-opengl-shader" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.shader.defaultShaders">
-<code class="descclassname">opengl.shader.</code><code class="descname">defaultShaders</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.shader.defaultShaders" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.shader.</code><code class="descname">defaultShaders</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/shader.html#defaultShaders"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.shader.defaultShaders" title="Permalink to this definition">¶</a></dt>
 <dd><p>Determine the default shader programs</p>
 </dd></dl>
 
@@ -210,6 +216,7 @@ int, float, or vec3.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -227,7 +234,7 @@ int, float, or vec3.</p>
         <li class="right" >
           <a href="opengl.scene.html" title="76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -235,7 +242,7 @@ int, float, or vec3.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

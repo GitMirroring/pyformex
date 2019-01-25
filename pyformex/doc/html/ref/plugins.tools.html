@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>63. plugins.tools — tools.py &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>63. plugins.tools — tools.py &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="64. plugins.turtle — Turtle graphics for pyFormex" href="plugins.turtle.html" />
     <link rel="prev" title="62. plugins.tetgen — Interface with tetgen" href="plugins.tetgen.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.tetgen.html" title="62. plugins.tetgen — Interface with tetgen"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">63. <code class="docutils literal notranslate"><span class="pre">plugins.tools</span></code> — tools.py</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,19 +122,19 @@
 <h2>63.1. Functions defined in module plugins.tools<a class="headerlink" href="#functions-defined-in-module-plugins-tools" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.tools.getObjectItems">
-<code class="descclassname">plugins.tools.</code><code class="descname">getObjectItems</code><span class="sig-paren">(</span><em>obj</em>, <em>items</em>, <em>mode</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.getObjectItems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">getObjectItems</code><span class="sig-paren">(</span><em>obj</em>, <em>items</em>, <em>mode</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#getObjectItems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.getObjectItems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the specified items from object.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tools.getCollection">
-<code class="descclassname">plugins.tools.</code><code class="descname">getCollection</code><span class="sig-paren">(</span><em>K</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.getCollection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">getCollection</code><span class="sig-paren">(</span><em>K</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#getCollection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.getCollection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns a collection.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tools.growCollection">
-<code class="descclassname">plugins.tools.</code><code class="descname">growCollection</code><span class="sig-paren">(</span><em>K</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.growCollection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">growCollection</code><span class="sig-paren">(</span><em>K</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#growCollection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.growCollection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Grow the collection with n frontal rings.</p>
 <p>K should be a collection of elements.
 This should work on any objects that have a growSelection method.</p>
@@ -136,7 +142,7 @@ This should work on any objects that have a growSelection method.</p>
 
 <dl class="function">
 <dt id="plugins.tools.partitionCollection">
-<code class="descclassname">plugins.tools.</code><code class="descname">partitionCollection</code><span class="sig-paren">(</span><em>K</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.partitionCollection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">partitionCollection</code><span class="sig-paren">(</span><em>K</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#partitionCollection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.partitionCollection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Partition the collection according to node adjacency.</p>
 <p>The actor numbers will be connected to a collection of property numbers,
 e.g. 0 [1 [4,12] 2 [6,20]], where 0 is the actor number, 1 and 2 are the
@@ -145,13 +151,13 @@ property numbers and 4, 12, 6 and 20 are the element numbers.</p>
 
 <dl class="function">
 <dt id="plugins.tools.getPartition">
-<code class="descclassname">plugins.tools.</code><code class="descname">getPartition</code><span class="sig-paren">(</span><em>K</em>, <em>prop</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.getPartition" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">getPartition</code><span class="sig-paren">(</span><em>K</em>, <em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#getPartition"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.getPartition" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove all partitions with property not in prop.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.tools.exportObjects">
-<code class="descclassname">plugins.tools.</code><code class="descname">exportObjects</code><span class="sig-paren">(</span><em>obj</em>, <em>name</em>, <em>single=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.exportObjects" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">exportObjects</code><span class="sig-paren">(</span><em>obj</em>, <em>name</em>, <em>single=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#exportObjects"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.exportObjects" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a list of objects under the given name.</p>
 <p>If obj is a list, and single=True, each element of the list is exported
 as a single item. The items will be given the names name-0, name-1, etc.
@@ -160,7 +166,7 @@ Else, the obj is exported as is under the name.</p>
 
 <dl class="function">
 <dt id="plugins.tools.actorDialog">
-<code class="descclassname">plugins.tools.</code><code class="descname">actorDialog</code><span class="sig-paren">(</span><em>actorids</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.tools.actorDialog" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.tools.</code><code class="descname">actorDialog</code><span class="sig-paren">(</span><em>actorids</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tools.html#actorDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tools.actorDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an actor dialog for the specified actors (by index)</p>
 </dd></dl>
 
@@ -171,6 +177,7 @@ Else, the obj is exported as is under the name.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -188,7 +195,7 @@ Else, the obj is exported as is under the name.</p>
         <li class="right" >
           <a href="plugins.tetgen.html" title="62. plugins.tetgen — Interface with tetgen"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -196,7 +203,7 @@ Else, the obj is exported as is under the name.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

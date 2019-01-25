@@ -1,4 +1,4 @@
-# $Id$ -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 ##
 ##  This file is part of the pyFormex project.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -22,6 +22,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 # pyFormex documentation build configuration file, created by
 # sphinx-quickstart on Fri Aug 21 15:05:14 2009.
 #
@@ -34,30 +35,36 @@
 # serve to show the default.
 
 import sys, os
+from distutils.version import LooseVersion as SaneVersion
+
+# If your documentation needs a minimal Sphinx version, state it here.
+needs_sphinx = '1.4'
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 sys.path.insert(0,os.path.abspath('../pyformex/examples'))
-#sys.path.insert(0,os.path.abspath('../pyformex/lib'))
 sys.path.insert(0,os.path.abspath('../pyformex/gui'))
+sys.path.insert(0,os.path.abspath('../pyformex/opengl'))
 sys.path.insert(0,os.path.abspath('../pyformex/plugins'))
 sys.path.insert(0,os.path.abspath('../pyformex'))
 sys.path.insert(0,os.path.abspath('..'))
 #sys.path.insert(0,os.path.abspath('.'))  # for our patched numpydoc
 
-# -- General configuration -----------------------------------------------------
+parentdir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+print("Parent dir: %s" % parentdir)
 
-# If your documentation needs a minimal Sphinx version, state it here.
-#needs_sphinx = '1.0'
+# -- General configuration -----------------------------------------------------
 
 # Add any Sphinx extension module names here, as strings. They can be extensions
 # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
-extensions = ['sphinx.ext.autodoc','sphinx.ext.imgmath','sphinx.ext.autosummary','sphinx.ext.extlinks'] #  'sphinx.ext.viewcode'] #'sphinx.ext.jsmath',
+extensions = ['sphinx.ext.autodoc', 'sphinx.ext.imgmath', 'sphinx.ext.autosummary', 'sphinx.ext.intersphinx', 'sphinx.ext.extlinks']
+#  'sphinx.ext.viewcode'] #'sphinx.ext.jsmath',
 
 extlinks = {'mydoc': ('http:///www.nongnu.org/pyformex/doc/%s','doc '),
             'mybug': ('http://savannah.nongnu.org/bugs/?%s','bug '),
             }
+
 #render_class_autosummary = False
 
 # Add both class and __init__ docstrings
@@ -79,7 +86,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'pyFormex'
-copyright = u'2010-2016, Benedict Verhegghe'
+copyright = u'2004-2019, Benedict Verhegghe'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -129,14 +136,17 @@ pygments_style = 'sphinx'
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
+# e.g. sphinxdoc, see also https://sphinx-themes.org/
 html_theme = 'pyformex'
-html_theme_options = dict(
-#    "rightsidebar": "true",
+#html_theme = 'sphinxdoc'
+#html_theme = 'scipy'
+html_theme_options = {
+    "rightsidebar": "true",
 #    sidebarbgcolor = "pink",
 #    relbarbgcolor = "silver",
 #    relbartextcolor  = "#000",
 #    relbarlinkcolor  = "#330",
-)
+}
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
@@ -159,12 +169,12 @@ html_short_title = 'pyFormex Home'
 # The name of an image file (within the static path) to use as favicon of the
 # docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
 # pixels large.
-html_favicon = '../pyformex/icons/favicon.ico'
+html_favicon = 'favicon.ico'
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']
+html_static_path = ['static']
 
 # If not '', a 'Last updated on:' timestamp is inserted at every page bottom,
 # using the given strftime format.

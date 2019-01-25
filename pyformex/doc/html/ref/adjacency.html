@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>14. adjacency — A class for storing and handling adjacency tables. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>14. adjacency — A class for storing and handling adjacency tables. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="15. simple — Predefined geometries with a simple shape." href="simple.html" />
     <link rel="prev" title="13. varray — Working with variable width tables." href="varray.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="varray.html" title="13. varray — Working with variable width tables."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">14. <code class="docutils literal notranslate"><span class="pre">adjacency</span></code> — A class for storing and handling adjacency tables.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@ the adjacent elements.</p>
 <h2>14.1. Classes defined in module adjacency<a class="headerlink" href="#classes-defined-in-module-adjacency" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="adjacency.Adjacency">
-<em class="property">class </em><code class="descclassname">adjacency.</code><code class="descname">Adjacency</code><a class="headerlink" href="#adjacency.Adjacency" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">adjacency.</code><code class="descname">Adjacency</code><a class="reference internal" href="../_modules/adjacency.html#Adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing and handling adjacency tables.</p>
 <p>An adjacency table defines a neighbouring relation between elements of
 a single collection. The nature of the relation is not important, but
@@ -182,20 +188,20 @@ is normalized.</li>
 </div>
 <dl class="method">
 <dt id="adjacency.Adjacency.nelems">
-<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.nelems" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.nelems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Adjacency table.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.maxcon">
-<code class="descname">maxcon</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.maxcon" title="Permalink to this definition">¶</a></dt>
+<code class="descname">maxcon</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.maxcon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.maxcon" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the maximum number of connections for any element.</p>
 <p>This returns the row count of the Adjacency.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.normalize">
-<code class="descname">normalize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.normalize" title="Permalink to this definition">¶</a></dt>
+<code class="descname">normalize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.normalize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.normalize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Normalize an adjacency table.</p>
 <p>A normalized adjacency table is one where each row:</p>
 <ul class="simple">
@@ -233,7 +239,7 @@ padded with -1 values.</p>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.pairs">
-<code class="descname">pairs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.pairs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pairs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.pairs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.pairs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return all pairs of adjacent element.</p>
 <p>Returns an integer array with two columns, where each row contains
 a pair of adjacent elements. The element number in the first columne
@@ -247,7 +253,7 @@ is always the smaller of the two element numbers.</p>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.symdiff">
-<code class="descname">symdiff</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.symdiff" title="Permalink to this definition">¶</a></dt>
+<code class="descname">symdiff</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.symdiff"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.symdiff" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the symmetric difference of two adjacency tables.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -260,7 +266,7 @@ rows of self and adj, except those that occur in both.</p>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.frontGenerator">
-<code class="descname">frontGenerator</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.frontGenerator" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frontGenerator</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.frontGenerator"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.frontGenerator" title="Permalink to this definition">¶</a></dt>
 <dd><p>Generator function returning the frontal elements.</p>
 <p>This is a generator function and is normally not used directly,
 but via the <a class="reference internal" href="#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a> method.</p>
@@ -290,7 +296,7 @@ created, the front value is extra incremented with <cite>partinc</cite>.</p>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.frontWalk">
-<code class="descname">frontWalk</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.frontWalk" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frontWalk</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.frontWalk"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.frontWalk" title="Permalink to this definition">¶</a></dt>
 <dd><p>Walks through the elements by their node front.</p>
 <p>A frontal walk is executed starting from the given element(s).
 A number of steps is executed, each step advancing the front
@@ -325,7 +331,7 @@ the element was reached by the walker.</p>
 
 <dl class="method">
 <dt id="adjacency.Adjacency.front">
-<code class="descname">front</code><span class="sig-paren">(</span><em>startat=0</em>, <em>add=False</em><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.Adjacency.front" title="Permalink to this definition">¶</a></dt>
+<code class="descname">front</code><span class="sig-paren">(</span><em>startat=0</em>, <em>add=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.front"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.front" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the elements of the first node front.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -366,7 +372,7 @@ by frontWalk.</p>
 <h2>14.2. Functions defined in module adjacency<a class="headerlink" href="#functions-defined-in-module-adjacency" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="adjacency.sortAdjacency">
-<code class="descclassname">adjacency.</code><code class="descname">sortAdjacency</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.sortAdjacency" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">adjacency.</code><code class="descname">sortAdjacency</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#sortAdjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.sortAdjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>Sort an adjacency table.</p>
 <p>An adjacency table is an integer array where each row lists the numbers
 of the items that are connected to the item with number equal to the row
@@ -396,7 +402,7 @@ and where columns with only -1 values are removed.</p>
 
 <dl class="function">
 <dt id="adjacency.reduceAdjacency">
-<code class="descclassname">adjacency.</code><code class="descname">reduceAdjacency</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="headerlink" href="#adjacency.reduceAdjacency" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">adjacency.</code><code class="descname">reduceAdjacency</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#reduceAdjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.reduceAdjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reduce an adjacency table.</p>
 <p>An adjacency table is an integer array where each row lists the numbers
 of the items that are connected to the item with number equal to the row
@@ -441,6 +447,7 @@ padded with -1 values.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -458,7 +465,7 @@ padded with -1 values.</p>
         <li class="right" >
           <a href="varray.html" title="13. varray — Working with variable width tables."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -466,7 +473,7 @@ padded with -1 values.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

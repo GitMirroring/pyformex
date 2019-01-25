@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>84. collection — Tools for handling collections of elements belonging to multiple parts. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>84. collection — Tools for handling collections of elements belonging to multiple parts. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="85. config — A general yet simple configuration class." href="config.html" />
     <link rel="prev" title="83. attributes — Attributes" href="attributes.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="attributes.html" title="83. attributes — Attributes"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">84. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-collection">84.1. Classes defined in module collection</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-collection">84.2. Functions defined in module collection</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -117,7 +122,7 @@
 <h2>84.1. Classes defined in module collection<a class="headerlink" href="#classes-defined-in-module-collection" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="collection.Collection">
-<em class="property">class </em><code class="descclassname">collection.</code><code class="descname">Collection</code><span class="sig-paren">(</span><em>object_type=None</em><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">collection.</code><code class="descname">Collection</code><span class="sig-paren">(</span><em>object_type=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection" title="Permalink to this definition">¶</a></dt>
 <dd><p>A collection  is a set of (int,int) tuples.</p>
 <p>The first part of the tuple has a limited number of values and are used
 as the keys in a dict.
@@ -154,7 +159,7 @@ OpenGL actors.</p>
 </div>
 <dl class="method">
 <dt id="collection.Collection.add">
-<code class="descname">add</code><span class="sig-paren">(</span><em>data</em>, <em>key=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection.add" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add</code><span class="sig-paren">(</span><em>data</em>, <em>key=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection.add"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection.add" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add new data to the collection.</p>
 <p>data can be a 2d array with (key,val) tuples or a 1-d array
 of values. In the latter case, the key has to be specified
@@ -165,7 +170,7 @@ type.</p>
 
 <dl class="method">
 <dt id="collection.Collection.set">
-<code class="descname">set</code><span class="sig-paren">(</span><em>data</em>, <em>key=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection.set" title="Permalink to this definition">¶</a></dt>
+<code class="descname">set</code><span class="sig-paren">(</span><em>data</em>, <em>key=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection.set"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection.set" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the collection to the specified data.</p>
 <p>This is equivalent to clearing the corresponding keys
 before adding.</p>
@@ -173,33 +178,30 @@ before adding.</p>
 
 <dl class="method">
 <dt id="collection.Collection.remove">
-<code class="descname">remove</code><span class="sig-paren">(</span><em>data</em>, <em>key=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection.remove" title="Permalink to this definition">¶</a></dt>
+<code class="descname">remove</code><span class="sig-paren">(</span><em>data</em>, <em>key=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection.remove"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection.remove" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove data from the collection.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="collection.Collection.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default=[]</em><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection.get" title="Permalink to this definition">¶</a></dt>
+<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default=[]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection.get"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection.get" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return item with given key or default.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="collection.Collection.keys">
-<code class="descname">keys</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection.keys" title="Permalink to this definition">¶</a></dt>
+<code class="descname">keys</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection.keys"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection.keys" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sorted array with the keys</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="collection.Collection.items">
-<code class="descname">items</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#collection.Collection.items" title="Permalink to this definition">¶</a></dt>
+<code class="descname">items</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/collection.html#Collection.items"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#collection.Collection.items" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return an iterator over (key,value) pairs.</p>
 </dd></dl>
 
 </dd></dl>
 
-</div>
-<div class="section" id="functions-defined-in-module-collection">
-<h2>84.2. Functions defined in module collection<a class="headerlink" href="#functions-defined-in-module-collection" title="Permalink to this headline">¶</a></h2>
 </div>
 </div>
 
@@ -207,6 +209,7 @@ before adding.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -224,7 +227,7 @@ before adding.</p>
         <li class="right" >
           <a href="attributes.html" title="83. attributes — Attributes"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -232,7 +235,7 @@ before adding.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

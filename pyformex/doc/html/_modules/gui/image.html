@@ -1,0 +1,696 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+##
+##  This file is part of the pyFormex project.
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: http://pyformex.org
+##  Project page:  http://savannah.nongnu.org/projects/pyformex/
+##  Copyright (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+-->
+    <title>gui.image &#8212; pyFormex 1.0.5-a3 documentation</title>
+
+    <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script type="text/javascript" src="../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<link rel="icon" type="image/png" href="../../_static/pyformex_fav.png" />
+
+  </head><body>
+
+<div class="header">
+  <a href="http://pyformex.org">
+  <img src="../../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  </a>
+</div>
+
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
+      </ul>
+    </div>
+
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for gui.image</h1><div class="highlight"><pre>
+<span></span><span class="c1"># $Id$</span>
+<span class="c1">##</span>
+<span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
+<span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
+<span class="c1">##  geometrical models by sequences of mathematical operations.</span>
+<span class="c1">##  Home page: http://pyformex.org</span>
+<span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
+<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
+<span class="c1">##</span>
+<span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
+<span class="c1">##  it under the terms of the GNU General Public License as published by</span>
+<span class="c1">##  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="c1">##  (at your option) any later version.</span>
+<span class="c1">##</span>
+<span class="c1">##  This program is distributed in the hope that it will be useful,</span>
+<span class="c1">##  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="c1">##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="c1">##  GNU General Public License for more details.</span>
+<span class="c1">##</span>
+<span class="c1">##  You should have received a copy of the GNU General Public License</span>
+<span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
+<span class="c1">##</span>
+<span class="sd">&quot;&quot;&quot;Saving OpenGL renderings to image files.</span>
+
+<span class="sd">This module defines some functions that can be used to save the</span>
+<span class="sd">OpenGL rendering and the pyFormex GUI to image files. There are even</span>
+<span class="sd">provisions for automatic saving to a series of files and creating</span>
+<span class="sd">a movie from these images.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
+
+
+<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+
+<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtGui</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui.qtutils</span> <span class="k">import</span> <span class="n">relPos</span>
+<span class="kn">import</span> <span class="nn">os</span>
+
+
+<span class="c1"># The image formats recognized by pyFormex</span>
+<span class="n">image_formats_qt</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">image_formats_qtr</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">image_formats_gl2ps</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">image_formats_fromeps</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<div class="viewcode-block" id="imageFormats"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.imageFormats">[docs]</a><span class="k">def</span> <span class="nf">imageFormats</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return a list of the valid image formats.</span>
+
+<span class="sd">    image formats are lower case strings as &#39;png&#39;, &#39;gif&#39;, &#39;ppm&#39;, &#39;eps&#39;, etc.</span>
+<span class="sd">    The available image formats are derived from the installed software.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `mode`: &#39;w&#39; or &#39;r&#39;, for formats that can be written or read.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;r&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">image_formats_qtr</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">image_formats_qt</span> <span class="o">+</span> <span class="n">image_formats_gl2ps</span> <span class="o">+</span> <span class="n">image_formats_fromeps</span></div>
+
+
+
+<span class="c1"># global parameters for multisave mode</span>
+<span class="n">multisave</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># imported module</span>
+<span class="n">gl2ps</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="initialize"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.initialize">[docs]</a><span class="k">def</span> <span class="nf">initialize</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;Initialize the image module.&quot;&quot;&quot;</span>
+    <span class="k">global</span> <span class="n">image_formats_qt</span><span class="p">,</span> <span class="n">image_formats_qtr</span><span class="p">,</span> <span class="n">image_formats_gl2ps</span><span class="p">,</span> <span class="n">image_formats_fromeps</span><span class="p">,</span> <span class="n">gl2ps</span><span class="p">,</span> <span class="n">_producer</span><span class="p">,</span> <span class="n">_gl2ps_types</span>
+
+    <span class="c1"># Find interesting supporting software</span>
+    <span class="n">utils</span><span class="o">.</span><span class="n">hasExternal</span><span class="p">(</span><span class="s1">&#39;imagemagick&#39;</span><span class="p">)</span>
+    <span class="c1"># Set some globals</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Loading Image Formats&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+    <span class="n">image_formats_qt</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QImageWriter</span><span class="o">.</span><span class="n">supportedImageFormats</span><span class="p">()]</span>
+    <span class="n">image_formats_qtr</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QImageReader</span><span class="o">.</span><span class="n">supportedImageFormats</span><span class="p">()]</span>
+    <span class="c1">## if pf.cfg.get(&#39;imagesfromeps&#39;,False):</span>
+    <span class="c1">##     pf.image_formats_qt = []</span>
+
+    <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">hasModule</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">):</span>
+
+        <span class="kn">import</span> <span class="nn">gl2ps</span>
+
+        <span class="n">_producer</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">Version</span><span class="p">()</span> <span class="o">+</span> <span class="s1">&#39; (</span><span class="si">%s</span><span class="s1">)&#39;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;help/website&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="n">_gl2ps_types</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;ps&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_PS</span><span class="p">,</span>
+            <span class="s1">&#39;eps&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_EPS</span><span class="p">,</span>
+            <span class="s1">&#39;tex&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_TEX</span><span class="p">,</span>
+            <span class="s1">&#39;pdf&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_PDF</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">checkVersion</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">,</span> <span class="s1">&#39;1.03&#39;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">_gl2ps_types</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+                <span class="s1">&#39;svg&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_SVG</span><span class="p">,</span>
+                <span class="s1">&#39;pgf&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_PGF</span><span class="p">,</span>
+                <span class="p">})</span>
+        <span class="n">image_formats_gl2ps</span> <span class="o">=</span> <span class="p">[</span> <span class="n">fmt</span> <span class="k">for</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">_gl2ps_types</span> <span class="p">]</span>
+        <span class="n">image_formats_fromeps</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;ppm&#39;</span><span class="p">,</span> <span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="s1">&#39;jpeg&#39;</span><span class="p">,</span> <span class="s1">&#39;rast&#39;</span><span class="p">,</span> <span class="s1">&#39;tiff&#39;</span><span class="p">,</span>
+                                     <span class="s1">&#39;xwd&#39;</span><span class="p">,</span> <span class="s1">&#39;y4m&#39;</span> <span class="p">]</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">Qt image types for saving: </span><span class="si">%s</span><span class="s2"></span>
+<span class="s2">Qt image types for input: </span><span class="si">%s</span><span class="s2"></span>
+<span class="s2">gl2ps image types: </span><span class="si">%s</span><span class="s2"></span>
+<span class="s2">image types converted from EPS: </span><span class="si">%s</span><span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">image_formats_qt</span><span class="p">,</span> <span class="n">image_formats_qtr</span><span class="p">,</span> <span class="n">image_formats_gl2ps</span><span class="p">,</span> <span class="n">image_formats_fromeps</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="o">|</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="checkImageFormat"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.checkImageFormat">[docs]</a><span class="k">def</span> <span class="nf">checkImageFormat</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Checks image format; if verbose, warn if it is not.</span>
+
+<span class="sd">    Returns the image format, or None if it is not OK.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Format requested: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Formats available: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">imageFormats</span><span class="p">(),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">imageFormats</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s1">&#39;tex&#39;</span> <span class="ow">and</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;This will only write a LaTeX fragment to include the &#39;eps&#39; image</span><span class="se">\n</span><span class="s2">You have to create the .eps image file separately.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fmt</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">draw</span>
+            <span class="n">draw</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Sorry, can not save in </span><span class="si">%s</span><span class="s2"> format!</span><span class="se">\n</span><span class="s2">&quot;</span>
+                       <span class="s2">&quot;I suggest you use &#39;png&#39; format ;)&quot;</span><span class="o">%</span><span class="n">fmt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="imageFormatFromExt"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.imageFormatFromExt">[docs]</a><span class="k">def</span> <span class="nf">imageFormatFromExt</span><span class="p">(</span><span class="n">ext</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Determine the image format from an extension.</span>
+
+<span class="sd">    The extension may or may not have an initial dot and may be in upper or</span>
+<span class="sd">    lower case. The format is equal to the extension characters in lower case.</span>
+<span class="sd">    If the supplied extension is empty, the default format &#39;png&#39; is returned.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ext</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;.&#39;</span><span class="p">:</span>
+            <span class="n">ext</span> <span class="o">=</span> <span class="n">ext</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">ext</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="s1">&#39;png&#39;</span>
+    <span class="k">return</span> <span class="n">fmt</span></div>
+
+
+<span class="c1">##### LOW LEVEL FUNCTIONS ##########</span>
+
+<div class="viewcode-block" id="save_canvas"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save_canvas">[docs]</a><span class="k">def</span> <span class="nf">save_canvas</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span><span class="n">fn</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;png&#39;</span><span class="p">,</span><span class="n">quality</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Save the rendering on canvas as an image file.</span>
+
+<span class="sd">    canvas specifies the qtcanvas rendering window.</span>
+<span class="sd">    fn is the name of the file</span>
+<span class="sd">    fmt is the image file format</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># make sure we have the current content displayed (on top)</span>
+    <span class="n">canvas</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>
+    <span class="n">canvas</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
+    <span class="n">canvas</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">image_formats_qt</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Image format can be saved by Qt&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1">#</span>
+            <span class="c1"># Use direct grabbing from current buffer</span>
+            <span class="c1">#</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glFlush</span><span class="p">()</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Saving image from opengl buffer with size </span><span class="si">%s</span><span class="s2">x</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">canvas</span><span class="o">.</span><span class="n">getSize</span><span class="p">(),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+            <span class="n">qim</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">grabFrameBuffer</span><span class="p">(</span><span class="n">withAlpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">wc</span><span class="p">,</span> <span class="n">hc</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">getSize</span><span class="p">()</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">size</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">wc</span><span class="p">,</span> <span class="n">hc</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Saving image from virtual buffer with size </span><span class="si">%s</span><span class="s2">x</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+            <span class="n">qim</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">image</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">remove_alpha</span><span class="o">=</span><span class="ow">not</span> <span class="n">alpha</span><span class="p">)</span>
+
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Image has alpha channel: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">qim</span><span class="o">.</span><span class="n">hasAlphaChannel</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SAVING </span><span class="si">%s</span><span class="s2"> in format </span><span class="si">%s</span><span class="s2"> with quality </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">quality</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">qim</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">quality</span><span class="p">):</span>
+            <span class="n">sta</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sta</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="k">elif</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">image_formats_gl2ps</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Image format can be saved by gl2ps&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+        <span class="n">sta</span> <span class="o">=</span> <span class="n">save_PS</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">image_formats_fromeps</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Image format can be converted from eps&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+        <span class="n">fneps</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;.eps&#39;</span>
+        <span class="n">delete</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fneps</span><span class="p">)</span>
+        <span class="n">save_PS</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span> <span class="n">fneps</span><span class="p">,</span> <span class="s1">&#39;eps&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fneps</span><span class="p">):</span>
+            <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;pstopnm -portrait -stdout </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">fneps</span>
+            <span class="k">if</span> <span class="n">fmt</span> <span class="o">!=</span> <span class="s1">&#39;ppm&#39;</span><span class="p">:</span>
+                <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39;| pnmto</span><span class="si">%s</span><span class="s1"> &gt; </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
+            <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">delete</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">fneps</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">sta</span></div>
+
+<span class="n">initialize</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">gl2ps</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">save_PS</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">filetype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">producer</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">viewport</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; Export OpenGL rendering to PostScript/PDF/TeX format.</span>
+
+<span class="sd">        Exporting OpenGL renderings to PostScript is based on the PS2GL</span>
+<span class="sd">        library by Christophe Geuzaine (http://geuz.org/gl2ps/), linked</span>
+<span class="sd">        to Python by Toby Whites&#39;s wrapper</span>
+<span class="sd">        (http://www.esc.cam.ac.uk/~twhi03/software/python-gl2ps-1.1.2.tar.gz)</span>
+
+<span class="sd">        This function is only defined if the gl2ps module is found.</span>
+
+<span class="sd">        The filetype should be one of &#39;ps&#39;, &#39;eps&#39;, &#39;pdf&#39; or &#39;tex&#39;.</span>
+<span class="sd">        If not specified, the type is derived from the file extension.</span>
+<span class="sd">        In case of the &#39;tex&#39; filetype, two files are written: one with</span>
+<span class="sd">        the .tex extension, and one with .eps extension.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fp</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">filetype</span><span class="p">:</span>
+            <span class="n">filetype</span> <span class="o">=</span> <span class="n">_gl2ps_types</span><span class="p">[</span><span class="n">filetype</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">_gl2ps_types</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="o">+</span><span class="n">ext</span><span class="p">):</span>
+                    <span class="n">filetype</span> <span class="o">=</span> <span class="n">_gl2ps_types</span><span class="p">[</span><span class="n">ext</span><span class="p">]</span>
+                    <span class="k">break</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">filetype</span><span class="p">:</span>
+                <span class="n">filetype</span> <span class="o">=</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_EPS</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">title</span><span class="p">:</span>
+            <span class="n">title</span> <span class="o">=</span> <span class="n">filename</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">viewport</span><span class="p">:</span>
+            <span class="n">viewport</span> <span class="o">=</span> <span class="n">GL</span><span class="o">.</span><span class="n">glGetIntegerv</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_VIEWPORT</span><span class="p">)</span>
+        <span class="n">bufsize</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_OVERFLOW</span>
+        <span class="n">opts</span> <span class="o">=</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_SILENT</span> <span class="o">|</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_SIMPLE_LINE_OFFSET</span> <span class="o">|</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_USE_CURRENT_VIEWPORT</span>
+        <span class="c1">##| gl2ps.GL2PS_NO_BLENDING | gl2ps.GL2PS_OCCLUSION_CULL | gl2ps.GL2PS_BEST_ROOT</span>
+        <span class="c1">##color = GL[[0.,0.,0.,0.]]</span>
+        <span class="c1">#print(&quot;VIEWPORT %s&quot; % str(viewport))</span>
+        <span class="c1">#print(fp)</span>
+        <span class="n">viewport</span><span class="o">=</span><span class="kc">None</span>
+        <span class="k">while</span> <span class="n">state</span> <span class="o">==</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_OVERFLOW</span><span class="p">:</span>
+            <span class="n">bufsize</span> <span class="o">+=</span> <span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span>
+            <span class="n">gl2ps</span><span class="o">.</span><span class="n">gl2psBeginPage</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">_producer</span><span class="p">,</span> <span class="n">viewport</span><span class="p">,</span> <span class="n">filetype</span><span class="p">,</span>
+                                 <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_BSP_SORT</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_RGBA</span><span class="p">,</span>
+                                 <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">bufsize</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+            <span class="n">canvas</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glFinish</span><span class="p">()</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">gl2psEndPage</span><span class="p">()</span>
+        <span class="n">fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+
+<div class="viewcode-block" id="save_window"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save_window">[docs]</a><span class="k">def</span> <span class="nf">save_window</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="nb">format</span><span class="p">,</span><span class="n">quality</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">windowname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">crop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Save a window as an image file.</span>
+
+<span class="sd">    This function needs a filename AND format.</span>
+<span class="sd">    If a window is specified, the named window is saved.</span>
+<span class="sd">    Else, the main pyFormex window is saved.</span>
+
+<span class="sd">    If crop is given, the specified rectangle is cropped.</span>
+<span class="sd">    If crop=&#39;canvas&#39;, windowname is set to main pyFormex window</span>
+<span class="sd">    and crop to canvas rectangle.</span>
+
+<span class="sd">    In all cases, the GUI and current canvas are raised.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">toolbar</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">crop</span> <span class="o">==</span> <span class="s1">&#39;canvas&#39;</span><span class="p">:</span>
+        <span class="n">windowname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()</span>
+        <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">relPos</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="p">)</span>
+        <span class="n">crop</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">height</span><span class="p">())</span>
+
+    <span class="k">if</span> <span class="n">windowname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">windowname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">save_window_rect</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">windowname</span><span class="p">,</span> <span class="n">crop</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="save_window_rect"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save_window_rect">[docs]</a><span class="k">def</span> <span class="nf">save_window_rect</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="nb">format</span><span class="p">,</span><span class="n">quality</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">window</span><span class="o">=</span><span class="s1">&#39;root&#39;</span><span class="p">,</span><span class="n">crop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Save a rectangular part of the screen to a an image file.</span>
+
+<span class="sd">    crop: (x,y,w,h)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">if</span> <span class="n">crop</span><span class="p">:</span>
+        <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">w</span><span class="p">,</span><span class="n">h</span> <span class="o">=</span> <span class="n">crop</span>
+        <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39; -crop &quot;</span><span class="si">%s</span><span class="s1">x</span><span class="si">%s</span><span class="s1">+</span><span class="si">%s</span><span class="s1">+</span><span class="si">%s</span><span class="s1">&quot;&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;import -window &quot;</span><span class="si">%s</span><span class="s1">&quot; </span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">:</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+    <span class="c1"># We need to use shell=True because window name might contain spaces</span>
+    <span class="c1"># thus we need to add quotes, but these are not stripped off when</span>
+    <span class="c1"># splitting the command line.</span>
+    <span class="c1"># TODO: utils should probably be changed to strip quotes after splitting</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>   <span class="c1"># He, isn&#39;t this standard with utils.command?</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
+
+
+<span class="c1">#### USER FUNCTIONS ################</span>
+
+<div class="viewcode-block" id="save"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save">[docs]</a><span class="k">def</span> <span class="nf">save</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">window</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">hotkey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">autosave</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">border</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">grab</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">quality</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">rootcrop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Saves an image to file or Starts/stops multisave mode.</span>
+
+<span class="sd">    With a filename and multi==False (default), the current viewport rendering</span>
+<span class="sd">    is saved to the named file.</span>
+
+<span class="sd">    With a filename and multi==True, multisave mode is started.</span>
+<span class="sd">    Without a filename, multisave mode is turned off.</span>
+<span class="sd">    Two subsequent calls starting multisave mode without an intermediate call</span>
+<span class="sd">    to turn it off, do not cause an error. The first multisave mode will</span>
+<span class="sd">    implicitely be ended before starting the second.</span>
+
+<span class="sd">    In multisave mode, each call to saveNext() will save an image to the</span>
+<span class="sd">    next generated file name.</span>
+<span class="sd">    Filenames are generated by incrementing a numeric part of the name.</span>
+<span class="sd">    If the supplied filename (after removing the extension) has a trailing</span>
+<span class="sd">    numeric part, subsequent images will be numbered continuing from this</span>
+<span class="sd">    number. Otherwise a numeric part &#39;-000&#39; will be added to the filename.</span>
+
+<span class="sd">    If window is True, the full pyFormex window is saved.</span>
+<span class="sd">    If window and border are True, the window decorations will be included.</span>
+<span class="sd">    If window is False, only the current canvas viewport is saved.</span>
+
+<span class="sd">    If grab is True, the external &#39;import&#39; program is used to grab the</span>
+<span class="sd">    window from the screen buffers. This is required by the border and</span>
+<span class="sd">    window options.</span>
+
+<span class="sd">    If hotkey is True, a new image will be saved by hitting the &#39;S&#39; key.</span>
+<span class="sd">    If autosave is True, a new image will be saved on each execution of</span>
+<span class="sd">    the &#39;draw&#39; function.</span>
+<span class="sd">    If neither hotkey nor autosave are True, images can only be saved by</span>
+<span class="sd">    executing the saveNext() function from a script.</span>
+
+<span class="sd">    If no format is specified, it is derived from the filename extension.</span>
+<span class="sd">    fmt should be one of the valid formats as returned by imageFormats()</span>
+
+<span class="sd">    If verbose=True, error/warnings are activated. This is usually done when</span>
+<span class="sd">    this function is called from the GUI.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1">#print &quot;SAVE: quality=%s&quot; % quality</span>
+    <span class="k">global</span> <span class="n">multisave</span>
+
+    <span class="k">if</span> <span class="n">rootcrop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;image.save does no longer support the &#39;rootcrop&#39; option&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Leave multisave mode if no filename or starting new multisave mode</span>
+    <span class="k">if</span> <span class="n">multisave</span> <span class="ow">and</span> <span class="p">(</span><span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">multi</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Leave multisave mode&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">multisave</span><span class="p">[</span><span class="mi">6</span><span class="p">]:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">SAVE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="n">saveNext</span><span class="p">)</span>
+        <span class="n">multisave</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+
+    <span class="c1">#chdir(filename)</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="c1"># Get/Check format</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">format</span><span class="p">:</span> <span class="c1"># is None:</span>
+        <span class="nb">format</span> <span class="o">=</span> <span class="n">checkImageFormat</span><span class="p">(</span><span class="n">imageFormatFromExt</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">format</span><span class="p">:</span>
+        <span class="k">return</span>
+
+    <span class="k">if</span> <span class="n">multi</span><span class="p">:</span> <span class="c1"># Start multisave mode</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">NameSequence</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">ext</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">names</span><span class="o">.</span><span class="n">peek</span><span class="p">()):</span>
+            <span class="nb">next</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start multisave mode to files: </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">names</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">format</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">hotkey</span><span class="p">:</span>
+             <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">SAVE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">saveNext</span><span class="p">)</span>
+             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                 <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Each time you hit the &#39;</span><span class="si">%s</span><span class="s2">&#39; key,</span><span class="se">\n</span><span class="s2">the image will be saved to the next number.&quot;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;keys/save&#39;</span><span class="p">])</span>
+        <span class="n">multisave</span> <span class="o">=</span> <span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">border</span><span class="p">,</span> <span class="n">hotkey</span><span class="p">,</span> <span class="n">autosave</span><span class="p">,</span> <span class="n">grab</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;MULTISAVE </span><span class="si">%s</span><span class="s2"> &quot;</span><span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">multisave</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">multisave</span> <span class="ow">is</span> <span class="kc">None</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Save the image</span>
+        <span class="k">if</span> <span class="n">grab</span><span class="p">:</span>
+            <span class="c1"># Grab from X server buffers (needs external)</span>
+            <span class="c1">#</span>
+            <span class="c1"># TODO: configure command to grab screen rectangle</span>
+            <span class="c1">#</span>
+            <span class="k">if</span> <span class="n">window</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">border</span><span class="p">:</span>
+                    <span class="n">windowname</span> <span class="o">=</span> <span class="s1">&#39;root&#39;</span>
+                    <span class="n">crop</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">frameGeometry</span><span class="p">()</span><span class="o">.</span><span class="n">getRect</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">windowname</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="n">crop</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">windowname</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">crop</span> <span class="o">=</span> <span class="s1">&#39;canvas&#39;</span>
+
+            <span class="n">sta</span> <span class="o">=</span> <span class="n">save_window</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">windowname</span><span class="o">=</span><span class="n">windowname</span><span class="p">,</span> <span class="n">crop</span><span class="o">=</span><span class="n">crop</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Get from OpenGL rendering</span>
+            <span class="k">if</span> <span class="n">size</span> <span class="o">==</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">getSize</span><span class="p">():</span>
+                <span class="c1"># TODO:</span>
+                <span class="c1"># We could grab from the OpenGL buffers here!!</span>
+                <span class="n">size</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="c1"># Render in an off-screen buffer and grab from there</span>
+            <span class="c1">#</span>
+            <span class="c1"># TODO: the offscreen buffer should be properly initialized</span>
+            <span class="c1"># according to the current canvas</span>
+            <span class="c1">#</span>
+            <span class="n">sta</span> <span class="o">=</span> <span class="n">save_canvas</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">sta</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Error while saving image </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Image file </span><span class="si">%s</span><span class="s2"> written&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="k">return</span></div>
+
+
+<span class="c1"># Keep the old name for compatibility</span>
+<span class="n">saveImage</span> <span class="o">=</span> <span class="n">save</span>
+
+
+<div class="viewcode-block" id="saveNext"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.saveNext">[docs]</a><span class="k">def</span> <span class="nf">saveNext</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;In multisave mode, saves the next image.</span>
+
+<span class="sd">    This is a quiet function that does nothing if multisave was not activated.</span>
+<span class="sd">    It can thus safely be called on regular places in scripts where one would</span>
+<span class="sd">    like to have a saved image and then either activate the multisave mode</span>
+<span class="sd">    or not.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">multisave</span><span class="p">:</span>
+        <span class="n">names</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">border</span><span class="p">,</span> <span class="n">hotkey</span><span class="p">,</span> <span class="n">autosave</span><span class="p">,</span> <span class="n">grab</span> <span class="o">=</span> <span class="n">multisave</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+        <span class="n">save</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">hotkey</span><span class="p">,</span> <span class="n">autosave</span><span class="p">,</span> <span class="n">border</span><span class="p">,</span> <span class="n">grab</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="changeBackgroundColorXPM"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.changeBackgroundColorXPM">[docs]</a><span class="k">def</span> <span class="nf">changeBackgroundColorXPM</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Changes the background color of an .xpm image.</span>
+
+<span class="sd">    This changes the background color of an .xpm image to the given value.</span>
+<span class="sd">    fn is the filename of an .xpm image.</span>
+<span class="sd">    color is a string with the new background color, e.g. in web format</span>
+<span class="sd">    (&#39;#FFF&#39; or &#39;#FFFFFF&#39; is white). A special value &#39;None&#39; may be used</span>
+<span class="sd">    to set a transparent background.</span>
+<span class="sd">    The current background color is selected from the lower left pixel.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found &#39;</span><span class="si">%s</span><span class="s2">&#39; as background character&quot;</span> <span class="o">%</span> <span class="n">c</span><span class="p">)</span>
+            <span class="k">break</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">c</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can not change background color of &#39;</span><span class="si">%s</span><span class="s2">&#39; &quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&quot;</span><span class="si">%s</span><span class="s1"> c &#39;</span> <span class="o">%</span> <span class="n">c</span><span class="p">):</span>
+            <span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;&quot;</span><span class="si">%s</span><span class="s1"> c None&quot;,</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">c</span>
+            <span class="k">break</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="saveIcon"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.saveIcon">[docs]</a><span class="k">def</span> <span class="nf">saveIcon</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span><span class="n">transparent</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Save the current rendering as an icon.&quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.xpm&#39;</span><span class="p">):</span>
+        <span class="n">fn</span> <span class="o">+=</span> <span class="s1">&#39;.xpm&#39;</span>
+    <span class="n">save_canvas</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;xpm&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved icon to file </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()))</span>
+    <span class="k">if</span> <span class="n">transparent</span><span class="p">:</span>
+        <span class="n">changeBackgroundColorXPM</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;None&#39;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="autoSaveOn"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.autoSaveOn">[docs]</a><span class="k">def</span> <span class="nf">autoSaveOn</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;Returns True if autosave multisave mode is currently on.</span>
+
+<span class="sd">    Use this function instead of directly accessing the autosave variable.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">multisave</span> <span class="ow">and</span> <span class="n">multisave</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="createMovie"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.createMovie">[docs]</a><span class="k">def</span> <span class="nf">createMovie</span><span class="p">(</span><span class="n">files</span><span class="p">,</span><span class="n">encoder</span><span class="o">=</span><span class="s1">&#39;convert&#39;</span><span class="p">,</span><span class="n">outfn</span><span class="o">=</span><span class="s1">&#39;output&#39;</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Create a movie from a saved sequence of images.</span>
+
+<span class="sd">    Parameters:</span>
+
+<span class="sd">    - `files`: a list of filenames, or a string with one or more filenames</span>
+<span class="sd">      separated by whitespace. The filenames can also contain wildcards</span>
+<span class="sd">      interpreted by the shell.</span>
+<span class="sd">    - `encoder`: string: the external program to be used to create the movie.</span>
+<span class="sd">      This will also define the type of output file, and the extra parameters</span>
+<span class="sd">      that can be passed. The external program has to be installed on the</span>
+<span class="sd">      computer. The default is `convert`, which will create animated gif.</span>
+<span class="sd">      Other possible values are &#39;mencoder&#39; and &#39;ffmeg&#39;, creating meg4</span>
+<span class="sd">      encode movies from jpeg input files.</span>
+<span class="sd">    - `outfn`: string: output file name (not including the extension).</span>
+<span class="sd">      Default is output.</span>
+
+<span class="sd">    Other parameters may be passed and may be needed, depending on the</span>
+<span class="sd">    converter program used. Thus, for the default &#39;convert&#39; program,</span>
+<span class="sd">    each extra keyword parameter will be translated to an option</span>
+<span class="sd">    &#39;-keyword value&#39; for the command.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">      createMovie(&#39;images*.png&#39;,delay=1,colors=256)</span>
+
+<span class="sd">    will create an animated gif &#39;output.gif&#39;.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Encoding </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">files</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">encoder</span> <span class="o">==</span> <span class="s1">&#39;convert&#39;</span><span class="p">:</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">+</span><span class="s1">&#39;.gif&#39;</span>
+        <span class="n">cmd</span><span class="o">=</span> <span class="s2">&quot;convert &quot;</span><span class="o">+</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">&quot;-</span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="n">kargs</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">])</span><span class="o">+</span><span class="s2">&quot; </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">outfile</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">encoder</span> <span class="o">==</span> <span class="s1">&#39;mencoder&#39;</span><span class="p">:</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span> <span class="o">+</span> <span class="s1">&#39;.avi&#39;</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;mencoder </span><span class="se">\&quot;</span><span class="s2">mf://</span><span class="si">%s</span><span class="se">\&quot;</span><span class="s2"> -o </span><span class="si">%s</span><span class="s2"> -mf fps=</span><span class="si">%s</span><span class="s2"> -ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;fps&#39;</span><span class="p">],</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;vbirate&#39;</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">+</span><span class="s1">&#39;.mp4&#39;</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;ffmpeg -qscale 1 -r 1 -i </span><span class="si">%s</span><span class="s2"> output.mp4&quot;</span> <span class="o">%</span> <span class="n">files</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">outfile</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
+
+
+<div class="viewcode-block" id="saveMovie"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.saveMovie">[docs]</a><span class="k">def</span> <span class="nf">saveMovie</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="nb">format</span><span class="p">,</span><span class="n">windowname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Create a movie from the pyFormex window.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">windowname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">windowname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">toolbar</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
+    <span class="n">windowid</span> <span class="o">=</span> <span class="n">windowname</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;xvidcap --fps 5 --window </span><span class="si">%s</span><span class="s2"> --file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">windowid</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
+
+
+<span class="n">initialize</span><span class="p">()</span>
+
+
+<span class="c1">### End</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+    <span class="left">
+        &copy; Copyright 2004-2019, Benedict Verhegghe.
+    </span>
+      Last updated on Jan 25, 2019.
+    <span class="right">
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+    </span>
+    </div>
+  </body>
+</html>

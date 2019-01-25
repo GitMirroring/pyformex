@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>41. plugins.export — Classes and functions for exporting geometry in various formats. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>41. plugins.export — Classes and functions for exporting geometry in various formats. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="42. plugins.fe — Finite Element Models in pyFormex." href="plugins.fe.html" />
     <link rel="prev" title="40. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="plugins.dxf.html" title="40. plugins.dxf — Read/write geometry in DXF format."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">41. <code class="docutils literal notranslate"><span class="pre">plugins.export</span></code> — Classes and functions for exporting geometry in various formats.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-plugins-export">41.1. Classes defined in module plugins.export</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-export">41.2. Functions defined in module plugins.export</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -123,7 +128,7 @@ mesh format geometries.</p>
 <h2>41.1. Classes defined in module plugins.export<a class="headerlink" href="#classes-defined-in-module-plugins-export" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.export.ObjFile">
-<em class="property">class </em><code class="descclassname">plugins.export.</code><code class="descname">ObjFile</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.ObjFile" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.export.</code><code class="descname">ObjFile</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/export.html#ObjFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.export.ObjFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a mesh in OBJ format.</p>
 <p>This class exports a mesh in Wavefront OBJ format
 (see <a class="reference external" href="https://en.wikipedia.org/wiki/Wavefront_.obj_file">https://en.wikipedia.org/wiki/Wavefront_.obj_file</a>).</p>
@@ -137,7 +142,7 @@ The ObjFile instance is a context manager.</p>
 </div>
 <dl class="method">
 <dt id="plugins.export.ObjFile.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>mesh</em>, <em>name=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.ObjFile.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>mesh</em>, <em>name=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/export.html#ObjFile.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.export.ObjFile.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh to file in .obj format.</p>
 <p><cite>mesh</cite> is a Mesh instance or another object having compatible
 coords and elems attributes. <cite>name</cite> is an optional name of the object.</p>
@@ -147,7 +152,7 @@ coords and elems attributes. <cite>name</cite> is an optional name of the object
 
 <dl class="class">
 <dt id="plugins.export.PlyFile">
-<em class="property">class </em><code class="descclassname">plugins.export.</code><code class="descname">PlyFile</code><span class="sig-paren">(</span><em>filename</em>, <em>binary=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.PlyFile" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.export.</code><code class="descname">PlyFile</code><span class="sig-paren">(</span><em>filename</em>, <em>binary=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/export.html#PlyFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.export.PlyFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Export a mesh in PLY format.</p>
 <p>This class exports a mesh in Polygon File Format
 (see <a class="reference external" href="https://en.wikipedia.org/wiki/PLY_(file_format)">https://en.wikipedia.org/wiki/PLY_(file_format)</a>).</p>
@@ -161,7 +166,7 @@ The PlyFile instance is a context manager.</p>
 </div>
 <dl class="method">
 <dt id="plugins.export.PlyFile.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>mesh</em>, <em>comment=None</em>, <em>color_table=None</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.export.PlyFile.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>mesh</em>, <em>comment=None</em>, <em>color_table=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/export.html#PlyFile.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.export.PlyFile.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh to file in .ply format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -182,15 +187,13 @@ converted to RGB integers.</p>
 </dd></dl>
 
 </div>
-<div class="section" id="functions-defined-in-module-plugins-export">
-<h2>41.2. Functions defined in module plugins.export<a class="headerlink" href="#functions-defined-in-module-plugins-export" title="Permalink to this headline">¶</a></h2>
-</div>
 </div>
 
 
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -208,7 +211,7 @@ converted to RGB integers.</p>
         <li class="right" >
           <a href="plugins.dxf.html" title="40. plugins.dxf — Read/write geometry in DXF format."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -216,7 +219,7 @@ converted to RGB integers.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

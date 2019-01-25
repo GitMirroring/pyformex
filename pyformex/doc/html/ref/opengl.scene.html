@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>76. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="77. opengl.shader — OpenGL shader programs" href="opengl.shader.html" />
     <link rel="prev" title="75. opengl.sanitize — Sanitize data before rendering." href="opengl.sanitize.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="opengl.sanitize.html" title="75. opengl.sanitize — Sanitize data before rendering."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">76. <code class="docutils literal notranslate"><span class="pre">opengl.scene</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +122,7 @@
 <h2>76.1. Classes defined in module opengl.scene<a class="headerlink" href="#classes-defined-in-module-opengl-scene" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.scene.ItemList">
-<em class="property">class </em><code class="descclassname">opengl.scene.</code><code class="descname">ItemList</code><span class="sig-paren">(</span><em>scene</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.ItemList" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.scene.</code><code class="descname">ItemList</code><span class="sig-paren">(</span><em>scene</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#ItemList"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.ItemList" title="Permalink to this definition">¶</a></dt>
 <dd><p>A list of drawn objects of the same kind.</p>
 <p>This is used to collect the Actors, Decorations and Annotations
 in a scene.
@@ -124,13 +130,13 @@ Currently the implementation does not check that the objects are of
 the proper type.</p>
 <dl class="method">
 <dt id="opengl.scene.ItemList.add">
-<code class="descname">add</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.ItemList.add" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#ItemList.add"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.ItemList.add" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add an item or a list thereof to a ItemList.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.scene.ItemList.delete">
-<code class="descname">delete</code><span class="sig-paren">(</span><em>items</em>, <em>sticky=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.ItemList.delete" title="Permalink to this definition">¶</a></dt>
+<code class="descname">delete</code><span class="sig-paren">(</span><em>items</em>, <em>sticky=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#ItemList.delete"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.ItemList.delete" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove item(s) from an ItemList.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -143,7 +149,7 @@ Sticky items are items having an attribute sticky=True.</li>
 
 <dl class="method">
 <dt id="opengl.scene.ItemList.clear">
-<code class="descname">clear</code><span class="sig-paren">(</span><em>sticky=False</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.ItemList.clear" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clear</code><span class="sig-paren">(</span><em>sticky=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#ItemList.clear"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.ItemList.clear" title="Permalink to this definition">¶</a></dt>
 <dd><p>Clear the list.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -157,13 +163,13 @@ Sticky items are items having an attribute sticky=True.</li>
 
 <dl class="class">
 <dt id="opengl.scene.Scene">
-<em class="property">class </em><code class="descclassname">opengl.scene.</code><code class="descname">Scene</code><span class="sig-paren">(</span><em>canvas=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.scene.</code><code class="descname">Scene</code><span class="sig-paren">(</span><em>canvas=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene" title="Permalink to this definition">¶</a></dt>
 <dd><p>An OpenGL scene.</p>
 <p>The Scene is a class holding a collection of Actors, Decorations and
 Annotations. It can also have a background.</p>
 <dl class="method">
 <dt id="opengl.scene.Scene.set_bbox">
-<code class="descname">set_bbox</code><span class="sig-paren">(</span><em>bb</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.set_bbox" title="Permalink to this definition">¶</a></dt>
+<code class="descname">set_bbox</code><span class="sig-paren">(</span><em>bb</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.set_bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.set_bbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the bounding box of the scene.</p>
 <p>This can be used to set the scene bounding box to another value
 than the one autocomputed from all actors.</p>
@@ -174,7 +180,7 @@ recomputing the bbox from all Actors.</p>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.changeMode">
-<code class="descname">changeMode</code><span class="sig-paren">(</span><em>canvas</em>, <em>mode=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.changeMode" title="Permalink to this definition">¶</a></dt>
+<code class="descname">changeMode</code><span class="sig-paren">(</span><em>canvas</em>, <em>mode=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.changeMode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.changeMode" title="Permalink to this definition">¶</a></dt>
 <dd><p>This function is called when the rendering mode is changed</p>
 <p>This method should be called to update the actors on a rendering
 mode change.</p>
@@ -182,7 +188,7 @@ mode change.</p>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.addAny">
-<code class="descname">addAny</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.addAny" title="Permalink to this definition">¶</a></dt>
+<code class="descname">addAny</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.addAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.addAny" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add any actor type or a list thereof.</p>
 <p>This will add any actor/annotation/decoration item or a list
 of any such items  to the scene. This is the prefered method to add
@@ -192,7 +198,7 @@ to the proper list.</p>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.removeAny">
-<code class="descname">removeAny</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.removeAny" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeAny</code><span class="sig-paren">(</span><em>actor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.removeAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.removeAny" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove a list of any actor/highlights/annotation/decoration items.</p>
 <p>This will remove the items from any of the canvas lists in which the
 item appears.
@@ -202,40 +208,40 @@ If None is specified, all items from all lists will be removed.</p>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.drawn">
-<code class="descname">drawn</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.drawn" title="Permalink to this definition">¶</a></dt>
+<code class="descname">drawn</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.drawn"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.drawn" title="Permalink to this definition">¶</a></dt>
 <dd><p>List the graphical representations of the given object.</p>
 <p>Returns a list with the actors that point to the specifief object.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.removeDrawn">
-<code class="descname">removeDrawn</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.removeDrawn" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDrawn</code><span class="sig-paren">(</span><em>obj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.removeDrawn"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.removeDrawn" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove all graphical representations of the given object.</p>
 <p>Removes all actors returned by <code class="xref py py-meth docutils literal notranslate"><span class="pre">drawn(obj)()</span></code>.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.clear">
-<code class="descname">clear</code><span class="sig-paren">(</span><em>sticky=False</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.clear" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clear</code><span class="sig-paren">(</span><em>sticky=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.clear"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.clear" title="Permalink to this definition">¶</a></dt>
 <dd><p>Clear the whole scene</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.removeHighlight">
-<code class="descname">removeHighlight</code><span class="sig-paren">(</span><em>actors=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.removeHighlight" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeHighlight</code><span class="sig-paren">(</span><em>actors=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.removeHighlight"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.removeHighlight" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the highlight from the actors in the list.</p>
 <p>If no actors list is specified, all the highlights are removed.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.highlighted">
-<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.highlighted" title="Permalink to this definition">¶</a></dt>
+<code class="descname">highlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.highlighted"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.highlighted" title="Permalink to this definition">¶</a></dt>
 <dd><p>List highlighted actors</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.scene.Scene.removeHighlighted">
-<code class="descname">removeHighlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.Scene.removeHighlighted" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeHighlighted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.removeHighlighted"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.removeHighlighted" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the highlighted actors.</p>
 </dd></dl>
 
@@ -246,7 +252,7 @@ If None is specified, all items from all lists will be removed.</p>
 <h2>76.2. Functions defined in module opengl.scene<a class="headerlink" href="#functions-defined-in-module-opengl-scene" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.scene.sane_bbox">
-<code class="descclassname">opengl.scene.</code><code class="descname">sane_bbox</code><span class="sig-paren">(</span><em>bb</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.scene.sane_bbox" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.scene.</code><code class="descname">sane_bbox</code><span class="sig-paren">(</span><em>bb</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#sane_bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.sane_bbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a sane nonzero bbox.</p>
 <p>bb should be a (2,3) float array or compatible
 Returns a (2,3) float array where the values of the second
@@ -262,6 +268,7 @@ has zero size. Also, any NaNs will be transformed to numbers.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -279,7 +286,7 @@ has zero size. Also, any NaNs will be transformed to numbers.</p>
         <li class="right" >
           <a href="opengl.sanitize.html" title="75. opengl.sanitize — Sanitize data before rendering."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -287,7 +294,7 @@ has zero size. Also, any NaNs will be transformed to numbers.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

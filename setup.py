@@ -29,18 +29,15 @@ To uninstall pyFormex: pyformex --remove
 """
 from __future__ import print_function
 
-#from distutils.command.install import install as _install
-#from distutils.command.install_data import install_data as _install_data
-#from distutils.command.install_scripts import install_scripts as _install_scripts
-#from distutils.command.build_ext import build_ext as _build_ext
+import os,sys
+from glob import glob
+
 from distutils.command.build_py import build_py as _build_py
 from distutils.command.sdist import sdist as _sdist
 from distutils.core import setup, Extension
 from distutils import filelist
 from distutils.util import get_platform
-
-import os,sys
-from glob import glob
+from distutils.util import change_root, convert_path
 
 # Detect platform
 pypy = hasattr(sys, 'pypy_version_info')
@@ -83,12 +80,6 @@ def status_msgs(*msgs):
 class build_py(_build_py):
     description = "Custom build_py preserving file mode in bin subdirectory. Also provides the install_type user option."
 
-    ## user_options = [ ('install-type=', None, "Set the installation type. Default R. Should be set to D when creating distribution specific packages.") ]
-
-    ## def initialize_options(self):
-    ##     _build_py.initialize_options(self)
-    ##     self.install_type = 'R'
-
     def build_package_data (self):
         """Copy data files into build directory
 
@@ -100,7 +91,6 @@ class build_py(_build_py):
         """
         lastdir = None
         for package, src_dir, build_dir, filenames in self.data_files:
-            #print(package, src_dir, build_dir, filenames)
             for filename in filenames:
                 target = os.path.join(build_dir, filename)
                 self.mkpath(os.path.dirname(target))
@@ -111,6 +101,14 @@ class build_py(_build_py):
                         filename.endswith('.sh')
                         )
                     )
+            if package == 'pyformex':
+                # Create some additional symlinks
+                for d in ['ref','_modules']:
+                    src = '../_static'
+                    tgt = os.path.join(build_dir,'doc','html',d,'_static')
+                    print("Creating symlink %s <- %s"% (src,tgt))
+                    os.symlink(src,tgt)
+
         print("Package data built!")
         #print(self.build_temp)
 

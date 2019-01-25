@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="60. plugins.section2d — Some functions operating on 2D structures." href="plugins.section2d.html" />
     <link rel="prev" title="58. plugins.properties — General framework for attributing properties to geometrical elements." href="plugins.properties.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.properties.html" title="58. plugins.properties — General framework for attributing properties to geometrical elements."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">59. <code class="docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code> — Operations on triangulated surfaces using GTS functions.</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +122,7 @@
 <h2>59.1. Functions defined in module plugins.pyformex_gts<a class="headerlink" href="#functions-defined-in-module-plugins-pyformex-gts" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.pyformex_gts.boolean">
-<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">boolean</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>op</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.pyformex_gts.boolean" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">boolean</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>op</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#boolean"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.boolean" title="Permalink to this definition">¶</a></dt>
 <dd><p>Perform a boolean operation with another surface.</p>
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
@@ -140,7 +146,7 @@ if one of them is, the set of self-intersecting faces is written
 
 <dl class="function">
 <dt id="plugins.pyformex_gts.intersection">
-<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">intersection</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.pyformex_gts.intersection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">intersection</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#intersection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.intersection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersection curve of two surfaces.</p>
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
@@ -159,7 +165,7 @@ if one of them is, the set of self-intersecting faces is written
 
 <dl class="function">
 <dt id="plugins.pyformex_gts.inside">
-<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">inside</code><span class="sig-paren">(</span><em>self</em>, <em>pts</em>, <em>atol='auto'</em>, <em>multi=True</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.pyformex_gts.inside" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">inside</code><span class="sig-paren">(</span><em>self</em>, <em>pts</em>, <em>atol='auto'</em>, <em>multi=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#inside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.inside" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test which of the points pts are inside the surface.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -178,6 +184,7 @@ of points as obtained from pts.points().</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -195,7 +202,7 @@ of points as obtained from pts.points().</p>
         <li class="right" >
           <a href="plugins.properties.html" title="58. plugins.properties — General framework for attributing properties to geometrical elements."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -203,7 +210,7 @@ of points as obtained from pts.points().</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

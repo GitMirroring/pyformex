@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>9. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>9. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="10. elements — Definition of elements." href="elements.html" />
     <link rel="prev" title="8. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="geometry.html" title="8. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">9. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -122,7 +128,7 @@ adjacency of elements can easily be detected from common node numbers.</p>
 <h2>9.1. Classes defined in module connectivity<a class="headerlink" href="#classes-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="connectivity.Connectivity">
-<em class="property">class </em><code class="descclassname">connectivity.</code><code class="descname">Connectivity</code><a class="headerlink" href="#connectivity.Connectivity" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">connectivity.</code><code class="descname">Connectivity</code><a class="reference internal" href="../_modules/connectivity.html#Connectivity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for handling element/node connectivity.</p>
 <p>A connectivity object is a 2-dimensional integer array with all
 non-negative values. Each row of the array defines an element by listing
@@ -172,7 +178,7 @@ purposes, the element type may be not important.</li>
 </div>
 <dl class="method">
 <dt id="connectivity.Connectivity.nelems">
-<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.nelems" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nelems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.nelems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.nelems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements in the Connectivity table.</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span>
@@ -183,21 +189,21 @@ purposes, the element type may be not important.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.maxnodes">
-<code class="descname">maxnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.maxnodes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">maxnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.maxnodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.maxnodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return an upper limit for number of nodes in the connectivity.</p>
 <p>This returns the highest node number plus one.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.nnodes">
-<code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.nnodes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.nnodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.nnodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the actual number of nodes in the connectivity.</p>
 <p>This returns the count of the unique node numbers.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.nplex">
-<code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.nplex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.nplex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.nplex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the plexitude of the elements in the Connectivity table.</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span>
@@ -208,13 +214,13 @@ purposes, the element type may be not important.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.report">
-<code class="descname">report</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.report" title="Permalink to this definition">¶</a></dt>
+<code class="descname">report</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.report"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.report" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a Connectivity table</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.testDegenerate">
-<code class="descname">testDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.testDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">testDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.testDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.testDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flag the degenerate elements (rows).</p>
 <p>A degenerate element is a row which contains at least two
 equal values.</p>
@@ -229,7 +235,7 @@ The True values flag the degenerate rows.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.listDegenerate">
-<code class="descname">listDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.listDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">listDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with the numbers of the degenerate elements.</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">listDegenerate</span><span class="p">()</span>
@@ -240,7 +246,7 @@ The True values flag the degenerate rows.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.listNonDegenerate">
-<code class="descname">listNonDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.listNonDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">listNonDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listNonDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listNonDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with the numbers of the non-degenerate elements.</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">listNonDegenerate</span><span class="p">()</span>
@@ -251,7 +257,7 @@ The True values flag the degenerate rows.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.removeDegenerate">
-<code class="descname">removeDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.removeDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.removeDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.removeDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the degenerate elements from a Connectivity table.</p>
 <p>Degenerate elements are rows with repeating values.</p>
 <p>Returns a Connectivity with the degenerate elements removed.</p>
@@ -265,7 +271,7 @@ The True values flag the degenerate rows.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.reduceDegenerate">
-<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reduce degenerate elements to lower plexitude elements.</p>
 <p>This will try to reduce the degenerate elements of the Connectivity
 to a lower plexitude. This is only possible if an element type
@@ -304,7 +310,7 @@ the property numbers into the resulting Meshes.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.testDuplicate">
-<code class="descname">testDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em>, <em>return_multiplicity=False</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.testDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">testDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em>, <em>return_multiplicity=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.testDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.testDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test the Connectivity list for duplicates.</p>
 <p>By default, duplicates are elements that consist of the same set of
 nodes, in any particular order. Setting permutations to False
@@ -340,7 +346,7 @@ multiplicities as keys and a list of elements as value.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.listUnique">
-<code class="descname">listUnique</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.listUnique" title="Permalink to this definition">¶</a></dt>
+<code class="descname">listUnique</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listUnique"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listUnique" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with the numbers of the unique elements.</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">listUnique</span><span class="p">()</span>
@@ -351,7 +357,7 @@ multiplicities as keys and a list of elements as value.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.listDuplicate">
-<code class="descname">listDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.listDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">listDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with the numbers of the duplicate elements.</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">listDuplicate</span><span class="p">()</span>
@@ -362,7 +368,7 @@ multiplicities as keys and a list of elements as value.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.removeDuplicate">
-<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.removeDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove duplicate elements from a Connectivity list.</p>
 <p>By default, duplicates are elements that consist of the same set of
 nodes, in any particular order. Setting permutations to False
@@ -379,7 +385,7 @@ matching positions.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.reorder">
-<code class="descname">reorder</code><span class="sig-paren">(</span><em>order='nodes'</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.reorder" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reorder</code><span class="sig-paren">(</span><em>order='nodes'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.reorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.reorder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reorder the elements of a Connectivity in a specified order.</p>
 <p>This does not actually reorder the elements itself, but returns
 an index with the order of the rows (elements) in the connectivity
@@ -436,7 +442,7 @@ checking that it is indeed a permutation of <code class="docutils literal notran
 
 <dl class="method">
 <dt id="connectivity.Connectivity.renumber">
-<code class="descname">renumber</code><span class="sig-paren">(</span><em>start=0</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.renumber" title="Permalink to this definition">¶</a></dt>
+<code class="descname">renumber</code><span class="sig-paren">(</span><em>start=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.renumber"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.renumber" title="Permalink to this definition">¶</a></dt>
 <dd><p>Renumber the nodes to a consecutive integer range.</p>
 <p>The node numbers in the table are changed thus that they
 form a consecutive integer range starting from the specified
@@ -461,7 +467,7 @@ at position <cite>i - start</cite>.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.inverse">
-<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.inverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.inverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.inverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the inverse index of a Connectivity table.</p>
 <p>Returns the inverse index of the Connectivity, as computed
 by <a class="reference internal" href="arraytools.html#arraytools.inverseIndex" title="arraytools.inverseIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.inverseIndex()</span></code></a>.</p>
@@ -478,7 +484,7 @@ by <a class="reference internal" href="arraytools.html#arraytools.inverseIndex" 
 
 <dl class="method">
 <dt id="connectivity.Connectivity.nParents">
-<code class="descname">nParents</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.nParents" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nParents</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.nParents"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.nParents" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the number of elements connected to each node.</p>
 <p>Returns a 1-D int array with the number of elements connected
 to each node. The length of the array is equal to the highest
@@ -492,7 +498,7 @@ node number + 1. Unused node numbers will have a count of zero.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.connectedTo">
-<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>nodes</em>, <em>return_ncon=False</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.connectedTo" title="Permalink to this definition">¶</a></dt>
+<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>nodes</em>, <em>return_ncon=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.connectedTo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.connectedTo" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check if the elements are connected to the specified nodes.</p>
 <ul class="simple">
 <li><cite>nodes</cite>: a single node number or a list/array thereof,</li>
@@ -515,7 +521,7 @@ of connections for each connected element.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.hits">
-<code class="descname">hits</code><span class="sig-paren">(</span><em>nodes</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.hits" title="Permalink to this definition">¶</a></dt>
+<code class="descname">hits</code><span class="sig-paren">(</span><em>nodes</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.hits"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.hits" title="Permalink to this definition">¶</a></dt>
 <dd><p>Count the nodes from a list connected to the elements.</p>
 <p><cite>nodes</cite>: a single node number or a list/array thereof</p>
 <p>Returns an (nelems,) shaped int array with the number of nodes from
@@ -538,7 +544,7 @@ making it apt for use in selector expressions like:</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.adjacency">
-<code class="descname">adjacency</code><span class="sig-paren">(</span><em>kind='e'</em>, <em>mask=None</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.adjacency" title="Permalink to this definition">¶</a></dt>
+<code class="descname">adjacency</code><span class="sig-paren">(</span><em>kind='e'</em>, <em>mask=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.adjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a table of adjacent items.</p>
 <p>Create an element adjacency table (kind=’e’) or node adjacency
 table (kind=’n’).</p>
@@ -604,7 +610,7 @@ list length for all items.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.frontGenerator">
-<code class="descname">frontGenerator</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.frontGenerator" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frontGenerator</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.frontGenerator"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.frontGenerator" title="Permalink to this definition">¶</a></dt>
 <dd><p>Generator function returning the frontal elements.</p>
 <p>This is a generator function and is normally not used directly,
 but via the <a class="reference internal" href="#connectivity.Connectivity.frontWalk" title="connectivity.Connectivity.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a> method.</p>
@@ -634,7 +640,7 @@ created, the front value is extra incremented with <cite>partinc</cite>.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.frontWalk">
-<code class="descname">frontWalk</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.frontWalk" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frontWalk</code><span class="sig-paren">(</span><em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.frontWalk"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.frontWalk" title="Permalink to this definition">¶</a></dt>
 <dd><p>Walks through the elements by their node front.</p>
 <p>A frontal walk is executed starting from the given element(s).
 A number of steps is executed, each step advancing the front
@@ -669,7 +675,7 @@ the element was reached by the walker.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.front">
-<code class="descname">front</code><span class="sig-paren">(</span><em>startat=0</em>, <em>add=False</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.front" title="Permalink to this definition">¶</a></dt>
+<code class="descname">front</code><span class="sig-paren">(</span><em>startat=0</em>, <em>add=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.front"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.front" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the elements of the first node front.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -692,7 +698,7 @@ by frontWalk.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.selectNodes">
-<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>selector</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.selectNodes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>selector</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.selectNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a <a class="reference internal" href="#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> containing subsets of the nodes.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -727,7 +733,7 @@ of the result is equal to that of the selector, possibly None.</td>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.insertLevel">
-<code class="descname">insertLevel</code><span class="sig-paren">(</span><em>selector</em>, <em>permutations=True</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.insertLevel" title="Permalink to this definition">¶</a></dt>
+<code class="descname">insertLevel</code><span class="sig-paren">(</span><em>selector</em>, <em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.insertLevel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.insertLevel" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert an extra hierarchical level in a Connectivity table.</p>
 <p>A Connectivity table identifies higher hierarchical entities in
 function of lower ones. This method inserts an extra level in the
@@ -796,7 +802,7 @@ The resulting rows may however be permutations of the original.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.combine">
-<code class="descname">combine</code><span class="sig-paren">(</span><em>lo</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.combine" title="Permalink to this definition">¶</a></dt>
+<code class="descname">combine</code><span class="sig-paren">(</span><em>lo</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.combine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.combine" title="Permalink to this definition">¶</a></dt>
 <dd><p>Combine two hierarchical Connectivity levels to a single one.</p>
 <p>self and lo are two hierarchical Connectivity tables, representing
 higher and lower level respectively. This means that the elements
@@ -823,7 +829,7 @@ unique.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.resolve">
-<code class="descname">resolve</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.resolve" title="Permalink to this definition">¶</a></dt>
+<code class="descname">resolve</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.resolve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.resolve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Resolve the connectivity into plex-2 connections.</p>
 <p>Creates a Connectivity table with a plex-2 (edge) connection
 between any two nodes that are connected to a common element.</p>
@@ -846,7 +852,7 @@ pairs. In each element the nodes are sorted.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.sharedNodes">
-<code class="descname">sharedNodes</code><span class="sig-paren">(</span><em>elist=None</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.sharedNodes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">sharedNodes</code><span class="sig-paren">(</span><em>elist=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.sharedNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.sharedNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of nodes shared by all elements in elist</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -868,7 +874,7 @@ empty.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.replic">
-<code class="descname">replic</code><span class="sig-paren">(</span><em>n</em>, <em>inc</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.replic" title="Permalink to this definition">¶</a></dt>
+<code class="descname">replic</code><span class="sig-paren">(</span><em>n</em>, <em>inc</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.replic"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.replic" title="Permalink to this definition">¶</a></dt>
 <dd><p>Repeat a Connectivity with increasing node numbers.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -890,7 +896,7 @@ next one has its node numbers increased by <cite>inc</cite>.</p>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.extrude">
-<code class="descname">extrude</code><span class="sig-paren">(</span><em>nnod</em>, <em>degree</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.Connectivity.extrude" title="Permalink to this definition">¶</a></dt>
+<code class="descname">extrude</code><span class="sig-paren">(</span><em>nnod</em>, <em>degree</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.extrude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.extrude" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extrude a Connectivity to a higher level Connectivity.</p>
 <p>This method is only available if the Connectivity has an
 element type and the element type is extrudable. See
@@ -929,7 +935,7 @@ nodes from it as defined by the <cite>self.eltype.extruded[degree]</cite> value.
 <h2>9.2. Functions defined in module connectivity<a class="headerlink" href="#functions-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="connectivity.findConnectedLineElems">
-<code class="descclassname">connectivity.</code><code class="descname">findConnectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.findConnectedLineElems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">connectivity.</code><code class="descname">findConnectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#findConnectedLineElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.findConnectedLineElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find a single path of connected line elems.</p>
 <p>This function is intended as a helper function for
 <a class="reference internal" href="#connectivity.connectedLineElems" title="connectivity.connectedLineElems"><code class="xref py py-func docutils literal notranslate"><span class="pre">connectedLineElems()</span></code></a>. It should probably not be used directly,
@@ -1007,7 +1013,7 @@ the reverse direction (-1).</li>
 
 <dl class="function">
 <dt id="connectivity.connectedLineElems">
-<code class="descclassname">connectivity.</code><code class="descname">connectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.connectedLineElems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">connectivity.</code><code class="descname">connectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#connectedLineElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.connectedLineElems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Partition a collection of line segments into connected polylines.</p>
 <p>Parameters:</p>
 <ul>
@@ -1101,7 +1107,7 @@ it is returned anyway.</p>
 
 <dl class="function">
 <dt id="connectivity.adjacencyArrays">
-<code class="descclassname">connectivity.</code><code class="descname">adjacencyArrays</code><span class="sig-paren">(</span><em>elems</em>, <em>nsteps=1</em><span class="sig-paren">)</span><a class="headerlink" href="#connectivity.adjacencyArrays" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">connectivity.</code><code class="descname">adjacencyArrays</code><span class="sig-paren">(</span><em>elems</em>, <em>nsteps=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#adjacencyArrays"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.adjacencyArrays" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create adjacency arrays for 2-node elements.</p>
 <p>elems is a (nr,2) shaped integer array.
 The result is a list of adjacency arrays, where row i of adjacency array j
@@ -1139,6 +1145,7 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -1156,7 +1163,7 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
         <li class="right" >
           <a href="geometry.html" title="8. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1164,7 +1171,7 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

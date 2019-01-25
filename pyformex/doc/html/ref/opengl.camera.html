@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>68. opengl.camera — OpenGL camera handling &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>68. opengl.camera — OpenGL camera handling &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes." href="opengl.canvas.html" />
     <link rel="prev" title="67. plugins.webgl — View and manipulate 3D models in your browser." href="plugins.webgl.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.webgl.html" title="67. plugins.webgl — View and manipulate 3D models in your browser."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">68. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -122,7 +128,7 @@ the current OpenGL framework in pyFormex.</p>
 <h2>68.1. Classes defined in module opengl.camera<a class="headerlink" href="#classes-defined-in-module-opengl-camera" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.camera.ViewAngles">
-<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">ViewAngles</code><span class="sig-paren">(</span><em>data={'back': (180.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'bottom': (0.0</em>, <em>-90.0</em>, <em>0.0)</em>, <em>'front': (0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'iso0': (45.0</em>, <em>45.0</em>, <em>0.0)</em>, <em>'iso1': (45.0</em>, <em>135.0</em>, <em>0.0)</em>, <em>'iso2': (45.0</em>, <em>225.0</em>, <em>0.0)</em>, <em>'iso3': (45.0</em>, <em>315.0</em>, <em>0.0)</em>, <em>'iso4': (-45.0</em>, <em>45.0</em>, <em>0.0)</em>, <em>'iso5': (-45.0</em>, <em>135.0</em>, <em>0.0)</em>, <em>'iso6': (-45.0</em>, <em>225.0</em>, <em>0.0)</em>, <em>'iso7': (-45.0</em>, <em>315.0</em>, <em>0.0)</em>, <em>'left': (270.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'right': (90.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'top': (0.0</em>, <em>90.0</em>, <em>0.0)}</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.ViewAngles" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">ViewAngles</code><span class="sig-paren">(</span><em>data={'back': (180.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'bottom': (0.0</em>, <em>-90.0</em>, <em>0.0)</em>, <em>'front': (0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'iso0': (45.0</em>, <em>45.0</em>, <em>0.0)</em>, <em>'iso1': (45.0</em>, <em>135.0</em>, <em>0.0)</em>, <em>'iso2': (45.0</em>, <em>225.0</em>, <em>0.0)</em>, <em>'iso3': (45.0</em>, <em>315.0</em>, <em>0.0)</em>, <em>'iso4': (-45.0</em>, <em>45.0</em>, <em>0.0)</em>, <em>'iso5': (-45.0</em>, <em>135.0</em>, <em>0.0)</em>, <em>'iso6': (-45.0</em>, <em>225.0</em>, <em>0.0)</em>, <em>'iso7': (-45.0</em>, <em>315.0</em>, <em>0.0)</em>, <em>'left': (270.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'right': (90.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'top': (0.0</em>, <em>90.0</em>, <em>0.0)}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#ViewAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.ViewAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>A dict to keep named camera angle settings.</p>
 <p>This class keeps a dictionary of named angle settings. Each value is
 a tuple of (longitude, latitude, twist) camera angles.
@@ -131,7 +137,7 @@ This is a static class which should not need to be instantiated.</p>
 coordinate axes, one isometric view.</p>
 <dl class="method">
 <dt id="opengl.camera.ViewAngles.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.ViewAngles.get" title="Permalink to this definition">¶</a></dt>
+<code class="descname">get</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#ViewAngles.get"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.ViewAngles.get" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the angles for a named view.</p>
 <p>Returns a tuple of angles (longitude, latitude, twist) if the
 named view was defined, or None otherwise</p>
@@ -141,7 +147,7 @@ named view was defined, or None otherwise</p>
 
 <dl class="class">
 <dt id="opengl.camera.Camera">
-<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">Camera</code><span class="sig-paren">(</span><em>focus=[0.0, 0.0, 0.0], angles=[0.0, 0.0, 0.0], dist=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">Camera</code><span class="sig-paren">(</span><em>focus=[0.0, 0.0, 0.0], angles=[0.0, 0.0, 0.0], dist=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera" title="Permalink to this definition">¶</a></dt>
 <dd><p>A camera for 3D model rendering.</p>
 <p>The Camera class holds all the camera parameters related to the
 rendering of a 3D scene onto a 2D canvas. These includes parameters
@@ -221,7 +227,7 @@ the camera distance.</p>
 </ul>
 <dl class="method">
 <dt id="opengl.camera.Camera.setAngles">
-<code class="descname">setAngles</code><span class="sig-paren">(</span><em>angles</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setAngles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setAngles</code><span class="sig-paren">(</span><em>angles</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the rotation angles.</p>
 <p>angles is either:</p>
 <ul class="simple">
@@ -233,7 +239,7 @@ the camera distance.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.lock">
-<code class="descname">lock</code><span class="sig-paren">(</span><em>onoff=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.lock" title="Permalink to this definition">¶</a></dt>
+<code class="descname">lock</code><span class="sig-paren">(</span><em>onoff=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.lock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.lock" title="Permalink to this definition">¶</a></dt>
 <dd><p>Lock/unlock a camera.</p>
 <p>When a camera is locked, its position and lens parameters can not be
 changed.
@@ -243,13 +249,13 @@ views from different angles.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.report">
-<code class="descname">report</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.report" title="Permalink to this definition">¶</a></dt>
+<code class="descname">report</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.report"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.report" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a report of the current camera settings.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.dolly">
-<code class="descname">dolly</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.dolly" title="Permalink to this definition">¶</a></dt>
+<code class="descname">dolly</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.dolly"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.dolly" title="Permalink to this definition">¶</a></dt>
 <dd><p>Move the camera eye towards/away from the scene center.</p>
 <p>This has the effect of zooming. A value &gt; 1 zooms out,
 a value &lt; 1 zooms in. The resulting enlargement of the view
@@ -261,7 +267,7 @@ a dolly operation.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.pan">
-<code class="descname">pan</code><span class="sig-paren">(</span><em>val</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.pan" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pan</code><span class="sig-paren">(</span><em>val</em>, <em>axis=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.pan"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.pan" title="Permalink to this definition">¶</a></dt>
 <dd><p>Rotate the camera around axis through its eye.</p>
 <p>The camera is rotated around an axis through the eye point.
 For axes 0 and 1, this will move the focus, creating a panning
@@ -273,7 +279,7 @@ For axis = 2 the operation is equivalent to the rotate operation.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.tilt">
-<code class="descname">tilt</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.tilt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">tilt</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.tilt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.tilt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Rotate the camera up/down around its own horizontal axis.</p>
 <p>The camera is rotated around and perpendicular to the plane of the
 y-axis and the viewing axis. This has the effect of a vertical pan.
@@ -283,7 +289,7 @@ The value is specified in degrees.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.move">
-<code class="descname">move</code><span class="sig-paren">(</span><em>dx</em>, <em>dy</em>, <em>dz</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.move" title="Permalink to this definition">¶</a></dt>
+<code class="descname">move</code><span class="sig-paren">(</span><em>dx</em>, <em>dy</em>, <em>dz</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.move"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.move" title="Permalink to this definition">¶</a></dt>
 <dd><p>Move the camera over translation (dx,dy,dz) in global coordinates.</p>
 <p>The focus of the camera is moved over the specified translation
 vector. This has the effect of moving the scene in opposite direction.</p>
@@ -291,7 +297,7 @@ vector. This has the effect of moving the scene in opposite direction.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setLens">
-<code class="descname">setLens</code><span class="sig-paren">(</span><em>fovy=None</em>, <em>aspect=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setLens" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setLens</code><span class="sig-paren">(</span><em>fovy=None</em>, <em>aspect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setLens"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setLens" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the field of view of the camera.</p>
 <p>We set the field of view by the vertical opening angle fovy
 and the aspect ratio (width/height) of the viewing volume.
@@ -300,7 +306,7 @@ A parameter that is not specified is left unchanged.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.resetArea">
-<code class="descname">resetArea</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.resetArea" title="Permalink to this definition">¶</a></dt>
+<code class="descname">resetArea</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.resetArea"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.resetArea" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set maximal camera area.</p>
 <p>Resets the camera window area to its maximum values corresponding
 to the fovy setting, symmetrical about the camera axes.</p>
@@ -308,7 +314,7 @@ to the fovy setting, symmetrical about the camera axes.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setArea">
-<code class="descname">setArea</code><span class="sig-paren">(</span><em>hmin</em>, <em>vmin</em>, <em>hmax</em>, <em>vmax</em>, <em>relative=True</em>, <em>focus=False</em>, <em>center=False</em>, <em>clip=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setArea" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setArea</code><span class="sig-paren">(</span><em>hmin</em>, <em>vmin</em>, <em>hmax</em>, <em>vmax</em>, <em>relative=True</em>, <em>focus=False</em>, <em>center=False</em>, <em>clip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setArea"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setArea" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the viewable area of the camera.</p>
 <p>Note: Use relative=False and clip=False if you want to set the zoom
 exactly as in previously recorded values.</p>
@@ -316,7 +322,7 @@ exactly as in previously recorded values.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.zoomArea">
-<code class="descname">zoomArea</code><span class="sig-paren">(</span><em>val=0.5</em>, <em>area=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.zoomArea" title="Permalink to this definition">¶</a></dt>
+<code class="descname">zoomArea</code><span class="sig-paren">(</span><em>val=0.5</em>, <em>area=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.zoomArea"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.zoomArea" title="Permalink to this definition">¶</a></dt>
 <dd><p>Zoom in/out by shrinking/enlarging the camera view area.</p>
 <p>The zoom factor is relative to the current setting.
 Values smaller than 1.0 zoom in, larger values zoom out.</p>
@@ -324,7 +330,7 @@ Values smaller than 1.0 zoom in, larger values zoom out.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.transArea">
-<code class="descname">transArea</code><span class="sig-paren">(</span><em>dx</em>, <em>dy</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.transArea" title="Permalink to this definition">¶</a></dt>
+<code class="descname">transArea</code><span class="sig-paren">(</span><em>dx</em>, <em>dy</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.transArea"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.transArea" title="Permalink to this definition">¶</a></dt>
 <dd><p>Pan by moving the vamera area.</p>
 <p>dx and dy are relative movements in fractions of the
 current area size.</p>
@@ -332,19 +338,19 @@ current area size.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setClip">
-<code class="descname">setClip</code><span class="sig-paren">(</span><em>near</em>, <em>far</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setClip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setClip</code><span class="sig-paren">(</span><em>near</em>, <em>far</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setClip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setClip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the near and far clipping planes</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setTracking">
-<code class="descname">setTracking</code><span class="sig-paren">(</span><em>onoff=True</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setTracking" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setTracking</code><span class="sig-paren">(</span><em>onoff=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setTracking"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setTracking" title="Permalink to this definition">¶</a></dt>
 <dd><p>Enable/disable coordinate tracking using the camera</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setProjection">
-<code class="descname">setProjection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setProjection" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setProjection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setProjection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setProjection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the projection matrix.</p>
 <p>This computes and sets the camera’s projection matrix, depending
 on the current camera settings. The projection can either be
@@ -358,7 +364,7 @@ and can be loaded in the GL context with loadProjection().</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.loadProjection">
-<code class="descname">loadProjection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.loadProjection" title="Permalink to this definition">¶</a></dt>
+<code class="descname">loadProjection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.loadProjection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.loadProjection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the Projection matrix.</p>
 <p>If lens parameters of the camera have been changed, the current
 Projection matrix is rebuild.
@@ -368,7 +374,7 @@ OpenGL engine.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.pickMatrix">
-<code class="descname">pickMatrix</code><span class="sig-paren">(</span><em>rect</em>, <em>viewport=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.pickMatrix" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pickMatrix</code><span class="sig-paren">(</span><em>rect</em>, <em>viewport=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.pickMatrix"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.pickMatrix" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a picking matrix.</p>
 <p>The picking matrix confines the scope of the normalized device
 coordinates to a rectangular subregion of the camera viewport.
@@ -386,7 +392,7 @@ set to the camera viewport.</li>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.eyeToClip">
-<code class="descname">eyeToClip</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.eyeToClip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">eyeToClip</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.eyeToClip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.eyeToClip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a vertex from eye to clip coordinates.</p>
 <p>This transforms the vertex using the current Projection matrix.</p>
 <p>It is equivalent with multiplying the homogeneous
@@ -396,7 +402,7 @@ in an optimized way.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.clipToEye">
-<code class="descname">clipToEye</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.clipToEye" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clipToEye</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.clipToEye"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.clipToEye" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a vertex from clip to eye coordinates.</p>
 <p>This transforms the vertex using the inverse of the
 current Projection matrix.</p>
@@ -407,7 +413,7 @@ here in an optimized way.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.lookAt">
-<code class="descname">lookAt</code><span class="sig-paren">(</span><em>focus=None</em>, <em>eye=None</em>, <em>up=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.lookAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">lookAt</code><span class="sig-paren">(</span><em>focus=None</em>, <em>eye=None</em>, <em>up=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.lookAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.lookAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the Modelview matrix to look at the specified focus point.</p>
 <p>The Modelview matrix is set with the camera positioned at eye
 and looking at the focus points, while the camera up vector is
@@ -419,13 +425,13 @@ will be used.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.rotate">
-<code class="descname">rotate</code><span class="sig-paren">(</span><em>val</em>, <em>vx</em>, <em>vy</em>, <em>vz</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.rotate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rotate</code><span class="sig-paren">(</span><em>val</em>, <em>vx</em>, <em>vy</em>, <em>vz</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.rotate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.rotate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Rotate the camera around current camera axes.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setModelview">
-<code class="descname">setModelview</code><span class="sig-paren">(</span><em>m=None</em>, <em>angles=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.setModelview" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setModelview</code><span class="sig-paren">(</span><em>m=None</em>, <em>angles=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setModelview"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setModelview" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the Modelview matrix.</p>
 <p>The Modelview matrix can be set from one of the following sources:</p>
 <ul class="simple">
@@ -451,7 +457,7 @@ and the viewChanged flag is cleared.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.loadModelview">
-<code class="descname">loadModelview</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.loadModelview" title="Permalink to this definition">¶</a></dt>
+<code class="descname">loadModelview</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.loadModelview"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.loadModelview" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the Modelview matrix.</p>
 <p>If camera positioning parameters have been changed, the current
 Modelview matrix is rebuild.
@@ -461,7 +467,7 @@ OpenGL engine.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.toEye">
-<code class="descname">toEye</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.toEye" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toEye</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.toEye"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.toEye" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a vertex from world to eye coordinates.</p>
 <p>This transforms the vertex using the current Modelview matrix.</p>
 <p>It is equivalent with multiplying the homogeneous
@@ -471,7 +477,7 @@ in an optimized way.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.toWorld">
-<code class="descname">toWorld</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.toWorld" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toWorld</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.toWorld"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.toWorld" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a vertex from eye to world coordinates.</p>
 <p>This transforms the vertex using the inverse of the
 current Modelview matrix.</p>
@@ -482,19 +488,19 @@ here in an optimized way.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.toWindow">
-<code class="descname">toWindow</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.toWindow" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toWindow</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.toWindow"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.toWindow" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert normalized device coordinates to window coordinates</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.fromWindow">
-<code class="descname">fromWindow</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.fromWindow" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fromWindow</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.fromWindow"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.fromWindow" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert window coordinates to  normalized device coordinates</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.toNDC">
-<code class="descname">toNDC</code><span class="sig-paren">(</span><em>x</em>, <em>rect=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.toNDC" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toNDC</code><span class="sig-paren">(</span><em>x</em>, <em>rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.toNDC"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.toNDC" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert world coordinates to normalized device coordinates.</p>
 <p>The normalized device coordinates (NDC) have x and y values
 in the range -1 to +1 for points that are falling within the
@@ -512,7 +518,7 @@ depth information.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.toNDC1">
-<code class="descname">toNDC1</code><span class="sig-paren">(</span><em>x</em>, <em>rect=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.toNDC1" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toNDC1</code><span class="sig-paren">(</span><em>x</em>, <em>rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.toNDC1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.toNDC1" title="Permalink to this definition">¶</a></dt>
 <dd><p>This is like toNDC without the perspective divide</p>
 <p>This function is useful to compute the vertex position of a
 3D point as computed by the vertex shader.</p>
@@ -520,19 +526,19 @@ depth information.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.project">
-<code class="descname">project</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.project" title="Permalink to this definition">¶</a></dt>
+<code class="descname">project</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.project" title="Permalink to this definition">¶</a></dt>
 <dd><p>Map the world coordinates (x,y,z) to window coordinates.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.unproject">
-<code class="descname">unproject</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.unproject" title="Permalink to this definition">¶</a></dt>
+<code class="descname">unproject</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.unproject"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.unproject" title="Permalink to this definition">¶</a></dt>
 <dd><p>Map the window coordinates x to object coordinates.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.inside">
-<code class="descname">inside</code><span class="sig-paren">(</span><em>x</em>, <em>rect=None</em>, <em>return_depth=False</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.inside" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inside</code><span class="sig-paren">(</span><em>x</em>, <em>rect=None</em>, <em>return_depth=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.inside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.inside" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test if points are visible inside camera.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -565,43 +571,43 @@ OpenGL engine.</p>
 <h2>68.2. Functions defined in module opengl.camera<a class="headerlink" href="#functions-defined-in-module-opengl-camera" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.camera.gl_projection">
-<code class="descclassname">opengl.camera.</code><code class="descname">gl_projection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.gl_projection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">gl_projection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_projection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_projection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the OpenGL projection matrix</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.gl_modelview">
-<code class="descclassname">opengl.camera.</code><code class="descname">gl_modelview</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.gl_modelview" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">gl_modelview</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_modelview"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_modelview" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the OpenGL modelview matrix</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.gl_viewport">
-<code class="descclassname">opengl.camera.</code><code class="descname">gl_viewport</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.gl_viewport" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">gl_viewport</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_viewport"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_viewport" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the OpenGL viewport</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.gl_loadmodelview">
-<code class="descclassname">opengl.camera.</code><code class="descname">gl_loadmodelview</code><span class="sig-paren">(</span><em>m</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.gl_loadmodelview" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">gl_loadmodelview</code><span class="sig-paren">(</span><em>m</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_loadmodelview"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_loadmodelview" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the OpenGL modelview matrix</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.gl_loadprojection">
-<code class="descclassname">opengl.camera.</code><code class="descname">gl_loadprojection</code><span class="sig-paren">(</span><em>m</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.gl_loadprojection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">gl_loadprojection</code><span class="sig-paren">(</span><em>m</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_loadprojection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_loadprojection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the OpenGL projection matrix</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.gl_depth">
-<code class="descclassname">opengl.camera.</code><code class="descname">gl_depth</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.gl_depth" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">gl_depth</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_depth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_depth" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the depth value of the pixel at (x,y)</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.normalize">
-<code class="descclassname">opengl.camera.</code><code class="descname">normalize</code><span class="sig-paren">(</span><em>x</em>, <em>w</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.normalize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">normalize</code><span class="sig-paren">(</span><em>x</em>, <em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#normalize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.normalize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Normalized coordinates inside a window.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -615,7 +621,7 @@ become -1 and values w[0]+w[1] become +1.</p>
 
 <dl class="function">
 <dt id="opengl.camera.denormalize">
-<code class="descclassname">opengl.camera.</code><code class="descname">denormalize</code><span class="sig-paren">(</span><em>x</em>, <em>w</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.denormalize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">denormalize</code><span class="sig-paren">(</span><em>x</em>, <em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#denormalize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.denormalize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Map normalized coordinates to fit a window</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -629,19 +635,19 @@ values.</p>
 
 <dl class="function">
 <dt id="opengl.camera.perspective_matrix">
-<code class="descclassname">opengl.camera.</code><code class="descname">perspective_matrix</code><span class="sig-paren">(</span><em>left</em>, <em>right</em>, <em>bottom</em>, <em>top</em>, <em>near</em>, <em>far</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.perspective_matrix" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">perspective_matrix</code><span class="sig-paren">(</span><em>left</em>, <em>right</em>, <em>bottom</em>, <em>top</em>, <em>near</em>, <em>far</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#perspective_matrix"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.perspective_matrix" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a perspective Projection matrix.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.orthogonal_matrix">
-<code class="descclassname">opengl.camera.</code><code class="descname">orthogonal_matrix</code><span class="sig-paren">(</span><em>left</em>, <em>right</em>, <em>bottom</em>, <em>top</em>, <em>near</em>, <em>far</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.orthogonal_matrix" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">orthogonal_matrix</code><span class="sig-paren">(</span><em>left</em>, <em>right</em>, <em>bottom</em>, <em>top</em>, <em>near</em>, <em>far</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#orthogonal_matrix"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.orthogonal_matrix" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an orthogonal Projection matrix.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="opengl.camera.pick_matrix">
-<code class="descclassname">opengl.camera.</code><code class="descname">pick_matrix</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>, <em>viewport</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.pick_matrix" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">opengl.camera.</code><code class="descname">pick_matrix</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>, <em>viewport</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#pick_matrix"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.pick_matrix" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a pick Projection matrix</p>
 </dd></dl>
 
@@ -652,6 +658,7 @@ values.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -669,7 +676,7 @@ values.</p>
         <li class="right" >
           <a href="plugins.webgl.html" title="67. plugins.webgl — View and manipulate 3D models in your browser."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -677,7 +684,7 @@ values.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

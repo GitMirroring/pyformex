@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>32. gui.appMenu — Menu with pyFormex apps. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>32. gui.appMenu — Menu with pyFormex apps. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="33. gui.toolbar — Toolbars for the pyFormex GUI." href="gui.toolbar.html" />
     <link rel="prev" title="31. gui.imageViewer — A general image viewer" href="gui.imageViewer.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="gui.imageViewer.html" title="31. gui.imageViewer — A general image viewer"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">32. <code class="docutils literal notranslate"><span class="pre">gui.appMenu</span></code> — Menu with pyFormex apps.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +122,7 @@
 <h2>32.1. Classes defined in module gui.appMenu<a class="headerlink" href="#classes-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.appMenu.AppMenu">
-<em class="property">class </em><code class="descclassname">gui.appMenu.</code><code class="descname">AppMenu</code><span class="sig-paren">(</span><em>title</em>, <em>dir=None</em>, <em>files=None</em>, <em>mode='app'</em>, <em>ext=None</em>, <em>recursive=None</em>, <em>max=0</em>, <em>autoplay=False</em>, <em>toplevel=True</em>, <em>parent=None</em>, <em>before=None</em>, <em>runall=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.appMenu.</code><code class="descname">AppMenu</code><span class="sig-paren">(</span><em>title</em>, <em>dir=None</em>, <em>files=None</em>, <em>mode='app'</em>, <em>ext=None</em>, <em>recursive=None</em>, <em>max=0</em>, <em>autoplay=False</em>, <em>toplevel=True</em>, <em>parent=None</em>, <em>before=None</em>, <em>runall=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu" title="Permalink to this definition">¶</a></dt>
 <dd><p>A menu of pyFormex applications in a directory or list.</p>
 <p>This class creates a menu of pyFormex applications or scripts
 collected from a directory or specified as a list of modules.
@@ -190,44 +196,44 @@ pyFormex examples.</p>
 when you created a new script file.</p>
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.getFiles">
-<code class="descname">getFiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.getFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getFiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.getFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.getFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get a list of scripts in self.dir</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.filterFiles">
-<code class="descname">filterFiles</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.filterFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">filterFiles</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.filterFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.filterFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Filter a list of scripts</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.loadFiles">
-<code class="descname">loadFiles</code><span class="sig-paren">(</span><em>files=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.loadFiles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">loadFiles</code><span class="sig-paren">(</span><em>files=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.loadFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.loadFiles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the app/script files in this menu</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.fileName">
-<code class="descname">fileName</code><span class="sig-paren">(</span><em>script</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.fileName" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fileName</code><span class="sig-paren">(</span><em>script</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.fileName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.fileName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the full pathname for a script.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.fullAppName">
-<code class="descname">fullAppName</code><span class="sig-paren">(</span><em>app</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.fullAppName" title="Permalink to this definition">¶</a></dt>
+<code class="descname">fullAppName</code><span class="sig-paren">(</span><em>app</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.fullAppName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.fullAppName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the pkg.module name for an app.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.run">
-<code class="descname">run</code><span class="sig-paren">(</span><em>action</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.run" title="Permalink to this definition">¶</a></dt>
+<code class="descname">run</code><span class="sig-paren">(</span><em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.run"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.run" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run the selected app.</p>
 <p>This function is executed when the menu item is selected.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runApp">
-<code class="descname">runApp</code><span class="sig-paren">(</span><em>app</em>, <em>play=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.runApp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">runApp</code><span class="sig-paren">(</span><em>app</em>, <em>play=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runApp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runApp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set/Run the specified app.</p>
 <p>Set the specified app as the current app,
 and run it if play==True.</p>
@@ -235,7 +241,7 @@ and run it if play==True.</p>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runAll">
-<code class="descname">runAll</code><span class="sig-paren">(</span><em>startfrom='A'</em>, <em>stopat='['</em>, <em>count=-1</em>, <em>recursive=True</em>, <em>random=False</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.runAll" title="Permalink to this definition">¶</a></dt>
+<code class="descname">runAll</code><span class="sig-paren">(</span><em>startfrom='A'</em>, <em>stopat='['</em>, <em>count=-1</em>, <em>recursive=True</em>, <em>random=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runAll" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run all apps with a name in the range [startfrom,stopat].</p>
 <p>Runs the apps with a name &gt;= <cite>startfrom</cite> and &lt; <cite>stopat</cite>.
 The default will run all apps starting with a capital (like
@@ -247,7 +253,7 @@ If random is True, the files in any submenu are shuffled before running.</p>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runAllNext">
-<code class="descname">runAllNext</code><span class="sig-paren">(</span><em>offset=1</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.runAllNext" title="Permalink to this definition">¶</a></dt>
+<code class="descname">runAllNext</code><span class="sig-paren">(</span><em>offset=1</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runAllNext"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runAllNext" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run a sequence of apps, starting with the current plus offset.</p>
 <p>If a positive count is specified, at most count scripts
 will be run.
@@ -257,25 +263,25 @@ script.</p>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runCurrent">
-<code class="descname">runCurrent</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.runCurrent" title="Permalink to this definition">¶</a></dt>
+<code class="descname">runCurrent</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runCurrent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runCurrent" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run the current app, or the first if none was played yet.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runNextApp">
-<code class="descname">runNextApp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.runNextApp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">runNextApp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runNextApp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runNextApp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run the next app, or the first if none was played yet.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runRandom">
-<code class="descname">runRandom</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.runRandom" title="Permalink to this definition">¶</a></dt>
+<code class="descname">runRandom</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runRandom"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runRandom" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run a random script.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.reload">
-<code class="descname">reload</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.reload" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reload</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.reload"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.reload" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reload the scripts from dir.</p>
 <p>This is only available if a directory path was specified and
 no files.</p>
@@ -283,7 +289,7 @@ no files.</p>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.add">
-<code class="descname">add</code><span class="sig-paren">(</span><em>name</em>, <em>strict=True</em>, <em>skipconfig=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.AppMenu.add" title="Permalink to this definition">¶</a></dt>
+<code class="descname">add</code><span class="sig-paren">(</span><em>name</em>, <em>strict=True</em>, <em>skipconfig=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.add"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.add" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a new filename to the front of the menu.</p>
 <p>This function is used to add app/scripts to the history menus.
 By default, only legal pyFormex apps or scripts can be added, and
@@ -415,7 +421,7 @@ If the item is the last, None is returned.</p>
 <h2>32.2. Functions defined in module gui.appMenu<a class="headerlink" href="#functions-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.appMenu.sortSets">
-<code class="descclassname">gui.appMenu.</code><code class="descname">sortSets</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.sortSets" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.appMenu.</code><code class="descname">sortSets</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#sortSets"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.sortSets" title="Permalink to this definition">¶</a></dt>
 <dd><p>Turn the set values in d into sorted lists.</p>
 <ul class="simple">
 <li><cite>d</cite>: a Python dictionary</li>
@@ -426,13 +432,13 @@ If the item is the last, None is returned.</p>
 
 <dl class="function">
 <dt id="gui.appMenu.classify">
-<code class="descclassname">gui.appMenu.</code><code class="descname">classify</code><span class="sig-paren">(</span><em>appdir</em>, <em>pkg</em>, <em>nmax=0</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.classify" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.appMenu.</code><code class="descname">classify</code><span class="sig-paren">(</span><em>appdir</em>, <em>pkg</em>, <em>nmax=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#classify"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.classify" title="Permalink to this definition">¶</a></dt>
 <dd><p>Classify the files in submenus according to keywords.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.appMenu.splitAlpha">
-<code class="descclassname">gui.appMenu.</code><code class="descname">splitAlpha</code><span class="sig-paren">(</span><em>strings</em>, <em>n</em>, <em>ignorecase=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.splitAlpha" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.appMenu.</code><code class="descname">splitAlpha</code><span class="sig-paren">(</span><em>strings</em>, <em>n</em>, <em>ignorecase=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#splitAlpha"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.splitAlpha" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split a series of strings in alphabetic collections.</p>
 <p>The strings are split over a series of bins in alphabetical order.
 Each bin can contain strings starting with multiple successive
@@ -455,7 +461,7 @@ corresponding label</li>
 
 <dl class="function">
 <dt id="gui.appMenu.createAppMenu">
-<code class="descclassname">gui.appMenu.</code><code class="descname">createAppMenu</code><span class="sig-paren">(</span><em>mode='app'</em>, <em>parent=None</em>, <em>before=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.createAppMenu" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.appMenu.</code><code class="descname">createAppMenu</code><span class="sig-paren">(</span><em>mode='app'</em>, <em>parent=None</em>, <em>before=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#createAppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.createAppMenu" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create the menu(s) with pyFormex apps</p>
 <p>This creates a menu with all examples distributed with pyFormex.
 By default, this menu is put in the top menu bar with menu label ‘Examples’.</p>
@@ -470,7 +476,7 @@ replaced.</p>
 
 <dl class="function">
 <dt id="gui.appMenu.reloadMenu">
-<code class="descclassname">gui.appMenu.</code><code class="descname">reloadMenu</code><span class="sig-paren">(</span><em>mode='app'</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.appMenu.reloadMenu" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.appMenu.</code><code class="descname">reloadMenu</code><span class="sig-paren">(</span><em>mode='app'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#reloadMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.reloadMenu" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reload the named menu.</p>
 </dd></dl>
 
@@ -481,6 +487,7 @@ replaced.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -498,7 +505,7 @@ replaced.</p>
         <li class="right" >
           <a href="gui.imageViewer.html" title="31. gui.imageViewer — A general image viewer"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -506,7 +513,7 @@ replaced.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

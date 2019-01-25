@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>80. olist — Some convenient shortcuts for common list operations. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>80. olist — Some convenient shortcuts for common list operations. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="81. mydict —" href="mydict.html" />
     <link rel="prev" title="79. opengl.texture — Texture rendering." href="opengl.texture.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="opengl.texture.html" title="79. opengl.texture — Texture rendering."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">80. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -119,7 +125,7 @@ order of the items in the lists.</p>
 <h2>80.1. Classes defined in module olist<a class="headerlink" href="#classes-defined-in-module-olist" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="olist.List">
-<em class="property">class </em><code class="descclassname">olist.</code><code class="descname">List</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.List" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">olist.</code><code class="descname">List</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#List"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.List" title="Permalink to this definition">¶</a></dt>
 <dd><p>A versatile list class.</p>
 <p>This class extends the builtin list type with automatic calling
 of a method for all items in the list.
@@ -140,7 +146,7 @@ with the method applied to each of the items, using the same arguments.</p>
 <h2>80.2. Functions defined in module olist<a class="headerlink" href="#functions-defined-in-module-olist" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="olist.lrange">
-<code class="descclassname">olist.</code><code class="descname">lrange</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.lrange" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">lrange</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#lrange"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.lrange" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a range as a list.</p>
 <p>This is a convenience function for compatibility between Python2
 and Python3. In Python2 the range() function returns a list, in
@@ -150,7 +156,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.roll">
-<code class="descclassname">olist.</code><code class="descname">roll</code><span class="sig-paren">(</span><em>a</em>, <em>n=1</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.roll" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">roll</code><span class="sig-paren">(</span><em>a</em>, <em>n=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#roll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.roll" title="Permalink to this definition">¶</a></dt>
 <dd><p>Roll the elements of a list n positions forward (backward if n &lt; 0)</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">roll</span><span class="p">(</span><span class="n">lrange</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">[2, 3, 4, 0, 1]</span>
@@ -160,7 +166,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.union">
-<code class="descclassname">olist.</code><code class="descname">union</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.union" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">union</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#union"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.union" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with all items in a or in b, in the order of a,b.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">union</span><span class="p">(</span><span class="n">lrange</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">lrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="go">[0, 1, 2, 3]</span>
@@ -170,7 +176,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.difference">
-<code class="descclassname">olist.</code><code class="descname">difference</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.difference" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">difference</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#difference"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.difference" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with all items in a but not in b, in the order of a.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">difference</span><span class="p">(</span><span class="n">lrange</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">lrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="go">[0]</span>
@@ -180,7 +186,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.symdifference">
-<code class="descclassname">olist.</code><code class="descname">symdifference</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.symdifference" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">symdifference</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#symdifference"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.symdifference" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with all items in a or b but not in both.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">symdifference</span><span class="p">(</span><span class="n">lrange</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">lrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="go">[0, 3]</span>
@@ -190,7 +196,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.intersection">
-<code class="descclassname">olist.</code><code class="descname">intersection</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.intersection" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">intersection</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#intersection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.intersection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with all items in a and  in b, in the order of a.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">intersection</span><span class="p">(</span><span class="n">lrange</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">lrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="go">[1, 2]</span>
@@ -200,7 +206,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.concatenate">
-<code class="descclassname">olist.</code><code class="descname">concatenate</code><span class="sig-paren">(</span><em>a</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.concatenate" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">concatenate</code><span class="sig-paren">(</span><em>a</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#concatenate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.concatenate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Concatenate a list of lists.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">concatenate</span><span class="p">([</span><span class="n">lrange</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">lrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">)])</span>
 <span class="go">[0, 1, 2, 1, 2, 3]</span>
@@ -210,7 +216,7 @@ the whole list of numbers (thus not in a for loop).</p>
 
 <dl class="function">
 <dt id="olist.flatten">
-<code class="descclassname">olist.</code><code class="descname">flatten</code><span class="sig-paren">(</span><em>a</em>, <em>recurse=False</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.flatten" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">flatten</code><span class="sig-paren">(</span><em>a</em>, <em>recurse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#flatten"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.flatten" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flatten a nested list.</p>
 <p>By default, lists are flattened one level deep.
 If recurse=True, flattening recurses through all sublists.</p>
@@ -224,7 +230,7 @@ If recurse=True, flattening recurses through all sublists.</p>
 
 <dl class="function">
 <dt id="olist.group">
-<code class="descclassname">olist.</code><code class="descname">group</code><span class="sig-paren">(</span><em>a</em>, <em>n</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.group" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">group</code><span class="sig-paren">(</span><em>a</em>, <em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#group"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.group" title="Permalink to this definition">¶</a></dt>
 <dd><p>Group a list by sequences of maximum n items.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -242,7 +248,7 @@ the last one, which may be shorter.</p>
 
 <dl class="function">
 <dt id="olist.select">
-<code class="descclassname">olist.</code><code class="descname">select</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.select" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">select</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#select"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a subset of items from a list.</p>
 <p>Returns a list with the items of a for which the index is in b.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">select</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">),[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
@@ -253,7 +259,7 @@ the last one, which may be shorter.</p>
 
 <dl class="function">
 <dt id="olist.remove">
-<code class="descclassname">olist.</code><code class="descname">remove</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.remove" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">remove</code><span class="sig-paren">(</span><em>a</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#remove"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.remove" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the complement of select(a,b).</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">remove</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">),[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
 <span class="go">[2, 4]</span>
@@ -263,7 +269,7 @@ the last one, which may be shorter.</p>
 
 <dl class="function">
 <dt id="olist.toFront">
-<code class="descclassname">olist.</code><code class="descname">toFront</code><span class="sig-paren">(</span><em>l</em>, <em>i</em><span class="sig-paren">)</span><a class="headerlink" href="#olist.toFront" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">olist.</code><code class="descname">toFront</code><span class="sig-paren">(</span><em>l</em>, <em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#toFront"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.toFront" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add or move i to the front of list l</p>
 <p>l is a list.
 If i is in the list, it is moved to the front of the list.
@@ -284,6 +290,7 @@ Else i is added at the front of the list.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -301,7 +308,7 @@ Else i is added at the front of the list.</p>
         <li class="right" >
           <a href="opengl.texture.html" title="79. opengl.texture — Texture rendering."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -309,7 +316,7 @@ Else i is added at the front of the list.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

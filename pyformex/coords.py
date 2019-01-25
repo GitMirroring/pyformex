@@ -28,8 +28,9 @@ data structure in pyFormex to store the coordinates of points in a 3D space.
 
 This module implements a data class for storing large sets of 3D coordinates
 and provides an extensive set of methods for transforming these coordinates.
-Most of pyFormex's classes which represent geometry (e.g. :class:`Geometry`,
-:class:`Formex`, :class:`Mesh`, :class:`TriSurface`, :class:`Curve`) use a
+Most of pyFormex's classes which represent geometry (e.g.
+:class:`~formex.Formex`, :class:`~mesh.Mesh`, :class:`~trisurface.TriSurface`,
+:class:`~plugins.curve.Curve`) use a
 :class:`Coords` object to store their coordinates, and thus inherit all the
 transformation methods of this class.
 
@@ -65,8 +66,9 @@ class Coords(ndarray):
 
     The :class:`Coords` class is the basic data structure used throughout
     pyFormex to store the coordinates of points in a 3D space.
-    It is used by other classes, such as :class:`Formex`, :class:`Mesh`
-    and :class:`Curve`, which thus inherit the same transformation
+    It is used by other classes, such as :class:`~formex.Formex`,
+    :class:`~mesh.Mesh`, :class:`~trisurface.TriSurface`,
+    :class:`~plugins.curve.Curve`, which thus inherit the same transformation
     capabilities. Applications will mostly use the higher level
     classes, which have more elaborated consistency checking
     and error handling.
@@ -115,7 +117,7 @@ class Coords(ndarray):
         If no data are provided, an empty Coords with shape (0,3) is created.
     dtyp: float datatype, optional
         It not provided, the datatype of ``data`` is used, or the default
-        :py:attr:`arraytools.Float` (which is equivalent to
+        :py:attr:`~arraytools.Float` (which is equivalent to
         :data:`numpy.float32`).
     copy: bool
         If True, the data are copied. The default setting will try to use
@@ -459,7 +461,8 @@ class Coords(ndarray):
     def pshape(self):
         """Return the points shape of the :class:`Coords` object.
 
-        This is the shape of the `NumPy`_ array with the last axis removed.
+        This is the shape of the :class:`numpy.ndarray` with the last axis
+        removed.
 
         Note
         ----
@@ -919,7 +922,7 @@ class Coords(ndarray):
 
         Returns
         -------
-        :class:`inertia.Inertia`
+        :class:`~inertia.Inertia`
             The Inertia object has the following attributes:
 
             - ``mass``: the total mass (float)
@@ -962,7 +965,7 @@ class Coords(ndarray):
 
         Returns
         -------
-        :class:`coordsys.CoordSys` object.
+        :class:`~coordsys.CoordSys` object.
             Coordinate system aligned along the principal axes of the inertia,
             for the specified point masses. The origin of the CoordSys is
             the center of mass of the Coords.
@@ -1022,7 +1025,7 @@ class Coords(ndarray):
 
         Returns
         -------
-        :class:`coordsys.CoordSys` object.
+        :class:`~coordsys.CoordSys` object.
             Coordinate system with origin at the center of mass of the
             Coords and axes parallel to the global axes.
 
@@ -1315,7 +1318,7 @@ class Coords(ndarray):
 
         Test the position of the points of the :class:`Coords` with respect to
         one or two parallel planes. This method is very convenient in clipping
-        a :class:`Coords` in a specified direction. In most cases the clipping
+        a Coords in a specified direction. In most cases the clipping
         direction is one of the global coordinate axes, but a general
         direction may be used as well. The default (0) uses the global x-axis.
 
@@ -1674,7 +1677,7 @@ class Coords(ndarray):
         angle: float or float array-like (3,3)
             If a float, it is the rotation angle, by default in degrees,
             and the parameters (angle, axis, angel_spec) are passed to
-            :func:`arraytools.rotationMatrix` to produce a (3,3) rotation
+            :func:`~arraytools.rotationMatrix` to produce a (3,3) rotation
             matrix.
             Alternatively, the rotation matrix may be directly provided
             in the `angle` parameter. The `axis` and `angle_spec` are then
@@ -1884,7 +1887,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        cs: :class:`coordsys.CoordSys` object
+        cs: :class:`~coordsys.CoordSys` object
             Cartesian coordinate system in which to take the coordinates of
             the current Coords object.
 
@@ -1934,7 +1937,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        cs: :class:`coordsys.CoordSys` object
+        cs: :class:`~coordsys.CoordSys` object
             Cartesian coordinate system in which the current coordinate
             values are taken.
 
@@ -1962,9 +1965,9 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        cs: :class:`CoordSys`
+        cs: :class:`~coordsys.CoordSys`
             The final coordinate system.
-        cs0: :class:`CoordSys`, optional
+        cs0: :class:`~coordsys.CoordSys`, optional
             The initial coordinate system. If not provided, the global
             coordinate system is used.
 
@@ -2030,8 +2033,8 @@ class Coords(ndarray):
 
         See Also
         --------
-        arraytools.trfmat
-        affine
+        arraytools.trfmat: compute the transformation matrices from points x to y
+        affine: general transform using rotation and translation
 
         Examples
         --------
@@ -2905,12 +2908,12 @@ class Coords(ndarray):
 
         Warning
         -------
-        :meth:`Coords.swapAxes` merely changes the order of the elements
+        Coords.swapAxes merely changes the order of the elements
         along the last axis of the ndarray.
-        This is quite different from NumPy's :meth:`ndarray.swapaxes`,
+        This is quite different from :meth:`numpy.ndarray.swapaxes`,
         which is inherited  by the Coords class. The latter method
         interchanges the array axes of the ndarray, and will not yield
-        a valid Coords object if the intrchange involves the last axis.
+        a valid Coords object if the interchange involves the last axis.
 
         Notes
         -----
@@ -3143,7 +3146,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        S: :class:`TriSurface`
+        S: :class:`~trisurface.TriSurface`
             A triangulated surface
         dir: int (0,1,2) or float array-like (3,)
             The direction of the projection, either a global axis direction
@@ -3255,12 +3258,12 @@ class Coords(ndarray):
     def isopar(self, eltype, coords, oldcoords):
         """Perform an isoparametric transformation on a Coords.
 
-        This creates an isoparametric transformation :class:`Isopar` object
+        This creates an isoparametric transformation :class:`plugins.isopar.Isopar` object
         and uses it to transform the input Coords. It is equivalent to::
 
           Isopar(eltype,coords,oldcoords).transform(self)
 
-        See :class:`Isopar` for parameters.
+        See :class:`~plugins.isopar.Isopar` for parameters.
         """
         from pyformex.plugins.isopar import Isopar
         return Isopar(eltype, coords, oldcoords).transform(self)
@@ -3317,11 +3320,11 @@ class Coords(ndarray):
         -------
         Coords
             A Coords with an extra first axis with length `n`. The new
-        shape thus becomes ``(n,) + self.shape``.
-        The first component along the axis 0 is identical to the
-        original Coords. Each following component is equal to the
-        previous translated over `(dir,step)`, where `dir` and `step` are
-        interpreted just like in the :meth:`translate(dir,step)` method.
+            shape thus becomes ``(n,) + self.shape``.
+            The first component along the axis 0 is identical to the
+            original Coords. Each following component is equal to the
+            previous translated over `(dir,step)`, where `dir` and `step` are
+            interpreted just like in the :meth:`translate` method.
 
         Notes
         -----
@@ -4034,12 +4037,12 @@ class Coords(ndarray):
             hull in the specified viewing direction will be computed.
             The default is to compute the 3D convex hull.
         return_mesh: bool, optional
-            If True, returns the convex hull as a :class:`Mesh` object
-            instead of a :class:`Connectivity`.
+            If True, returns the convex hull as a :class:`~mesh.Mesh` object
+            instead of a :class:`~connectivity.Connectivity`.
 
         Returns
         -------
-        Connectivity or Mesh
+        :class:`~connectivity.Connectivity` or :class:`~mesh.Mesh`
             The default is to return a Connectivity table containing the
             indices of the points that constitute the convex hull of the
             Coords. For a 3D hull, the Connectivity has plexitude 3, and
@@ -4047,9 +4050,10 @@ class Coords(ndarray):
             The values in the Connectivity refer to the flat points list
             as obtained from :meth:`points`.
 
-            If `return_mesh` is True, a compacted :class:`Mesh` is returned
+            If `return_mesh` is True, a compacted Mesh is returned
             instead of the Connectivity. For a 3D hull, the Mesh will be a
-            :class:`TriSurface`, otherwise it is a Mesh of 'line2' elements.
+            :class:`~trisurface.TriSurface`, otherwise
+            it is a Mesh of 'line2' elements.
 
             The returned Connectivity or Mesh will be empty if all the points
             are in a plane for the 3D version, or an a line in the viewing
@@ -4434,7 +4438,8 @@ def align(L,align,offset=(0.,0.,0.)):
     ----------
     L: list of Coords or Geometry objects
         A list of objects that have an appropriate ``align`` method,
-        like the :class:`Coords` and :class:`Geometry` (and its subclasses).
+        like the :class:`Coords` and :class:`~geometry.Geometry`
+        (and its subclasses).
     align: str
         A string of three characters, one for each coordinate direction,
         that define how the subsequent objects have to be aligned in each of

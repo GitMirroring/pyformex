@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>44. plugins.fe_post — A class for holding results from Finite Element simulations. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>44. plugins.fe_post — A class for holding results from Finite Element simulations. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="45. plugins.flavia —" href="plugins.flavia.html" />
     <link rel="prev" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="plugins.fe_abq.html" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">44. <code class="docutils literal notranslate"><span class="pre">plugins.fe_post</span></code> — A class for holding results from Finite Element simulations.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-plugins-fe-post">44.1. Classes defined in module plugins.fe_post</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe-post">44.2. Functions defined in module plugins.fe_post</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +121,7 @@
 <h2>44.1. Classes defined in module plugins.fe_post<a class="headerlink" href="#classes-defined-in-module-plugins-fe-post" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.fe_post.FeResult">
-<em class="property">class </em><code class="descclassname">plugins.fe_post.</code><code class="descname">FeResult</code><span class="sig-paren">(</span><em>name='__FePost__'</em>, <em>datasize={'COORD': 3</em>, <em>'S': 6</em>, <em>'U': 3}</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">plugins.fe_post.</code><code class="descname">FeResult</code><span class="sig-paren">(</span><em>name='__FePost__'</em>, <em>datasize={'COORD': 3</em>, <em>'S': 6</em>, <em>'U': 3}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult" title="Permalink to this definition">¶</a></dt>
 <dd><p>Finite Element Results Database.</p>
 <p>This class can hold a collection of results from a Finite Element
 simulation. While the class was designed for the post-processing
@@ -156,7 +161,7 @@ in Python and pyFormex.</p>
 </ul>
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.Increment">
-<code class="descname">Increment</code><span class="sig-paren">(</span><em>step</em>, <em>inc</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.Increment" title="Permalink to this definition">¶</a></dt>
+<code class="descname">Increment</code><span class="sig-paren">(</span><em>step</em>, <em>inc</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.Increment"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.Increment" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a new step/increment to the database.</p>
 <p>This method can be used to add a new increment to an existing step,
 or to add a new step and set the initial increment, or to just select
@@ -167,13 +172,13 @@ The result record of the specified step/inc becomes the current result.</p>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.Export">
-<code class="descname">Export</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.Export" title="Permalink to this definition">¶</a></dt>
+<code class="descname">Export</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.Export"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.Export" title="Permalink to this definition">¶</a></dt>
 <dd><p>Align on the last increment and export results</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.do_nothing">
-<code class="descname">do_nothing</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.do_nothing" title="Permalink to this definition">¶</a></dt>
+<code class="descname">do_nothing</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.do_nothing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.do_nothing" title="Permalink to this definition">¶</a></dt>
 <dd><p>A do nothing function to stand in for as yet undefined functions.</p>
 </dd></dl>
 
@@ -209,7 +214,7 @@ The result record of the specified step/inc becomes the current result.</p>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.setStepInc">
-<code class="descname">setStepInc</code><span class="sig-paren">(</span><em>step</em>, <em>inc=1</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.setStepInc" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setStepInc</code><span class="sig-paren">(</span><em>step</em>, <em>inc=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.setStepInc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.setStepInc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the database pointer to a given step,inc pair.</p>
 <p>This sets the step and inc attributes to the given values, and puts
 the corresponding results in the R attribute. If the step.inc pair does
@@ -218,25 +223,25 @@ not exist, an empty results dict is set.</p>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.getSteps">
-<code class="descname">getSteps</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.getSteps" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getSteps</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.getSteps"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.getSteps" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return all the step keys.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.getIncs">
-<code class="descname">getIncs</code><span class="sig-paren">(</span><em>step</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.getIncs" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getIncs</code><span class="sig-paren">(</span><em>step</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.getIncs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.getIncs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return all the incs for given step.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.nextStep">
-<code class="descname">nextStep</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.nextStep" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nextStep</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.nextStep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.nextStep" title="Permalink to this definition">¶</a></dt>
 <dd><p>Skips to the start of the next step.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.nextInc">
-<code class="descname">nextInc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.nextInc" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nextInc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.nextInc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.nextInc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Skips to the next increment.</p>
 <p>The next increment is either the next increment of the current step,
 or the first increment of the next step.</p>
@@ -244,13 +249,13 @@ or the first increment of the next step.</p>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.prevStep">
-<code class="descname">prevStep</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.prevStep" title="Permalink to this definition">¶</a></dt>
+<code class="descname">prevStep</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.prevStep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.prevStep" title="Permalink to this definition">¶</a></dt>
 <dd><p>Skips to the start of the previous step.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.prevInc">
-<code class="descname">prevInc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.prevInc" title="Permalink to this definition">¶</a></dt>
+<code class="descname">prevInc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.prevInc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.prevInc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Skips to the previous increment.</p>
 <p>The previous increment is either the previous increment of the current
 step, or the last increment of the previous step.</p>
@@ -258,7 +263,7 @@ step, or the last increment of the previous step.</p>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.getres">
-<code class="descname">getres</code><span class="sig-paren">(</span><em>key</em>, <em>domain='nodes'</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.getres" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getres</code><span class="sig-paren">(</span><em>key</em>, <em>domain='nodes'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.getres"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.getres" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the results of the current step/inc for given key.</p>
 <p>The key may include a component to return only a single column
 of a multicolumn value.</p>
@@ -266,15 +271,12 @@ of a multicolumn value.</p>
 
 <dl class="method">
 <dt id="plugins.fe_post.FeResult.printSteps">
-<code class="descname">printSteps</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#plugins.fe_post.FeResult.printSteps" title="Permalink to this definition">¶</a></dt>
+<code class="descname">printSteps</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_post.html#FeResult.printSteps"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_post.FeResult.printSteps" title="Permalink to this definition">¶</a></dt>
 <dd><p>Print the steps/increments/resultcodes for which we have results.</p>
 </dd></dl>
 
 </dd></dl>
 
-</div>
-<div class="section" id="functions-defined-in-module-plugins-fe-post">
-<h2>44.2. Functions defined in module plugins.fe_post<a class="headerlink" href="#functions-defined-in-module-plugins-fe-post" title="Permalink to this headline">¶</a></h2>
 </div>
 </div>
 
@@ -282,6 +284,7 @@ of a multicolumn value.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -299,7 +302,7 @@ of a multicolumn value.</p>
         <li class="right" >
           <a href="plugins.fe_abq.html" title="43. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -307,7 +310,7 @@ of a multicolumn value.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

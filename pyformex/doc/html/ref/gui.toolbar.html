@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>33. gui.toolbar — Toolbars for the pyFormex GUI. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>33. gui.toolbar — Toolbars for the pyFormex GUI. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="34. plugins.bifmesh — Vascular Sweeping Mesher" href="plugins.bifmesh.html" />
     <link rel="prev" title="32. gui.appMenu — Menu with pyFormex apps." href="gui.appMenu.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="gui.appMenu.html" title="32. gui.appMenu — Menu with pyFormex apps."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">33. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +122,7 @@
 <h2>33.1. Functions defined in module gui.toolbar<a class="headerlink" href="#functions-defined-in-module-gui-toolbar" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.toolbar.addButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">addButton</code><span class="sig-paren">(</span><em>toolbar</em>, <em>tooltip</em>, <em>icon</em>, <em>func</em>, <em>repeat=False</em>, <em>toggle=False</em>, <em>checked=False</em>, <em>icon0=None</em>, <em>enabled=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.addButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">addButton</code><span class="sig-paren">(</span><em>toolbar</em>, <em>tooltip</em>, <em>icon</em>, <em>func</em>, <em>repeat=False</em>, <em>toggle=False</em>, <em>checked=False</em>, <em>icon0=None</em>, <em>enabled=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#addButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.addButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a button to a toolbar.</p>
 <ul class="simple">
 <li><cite>toolbar</cite>: the toolbar where the button will be added</li>
@@ -134,74 +140,74 @@ until pressed again.</li>
 
 <dl class="function">
 <dt id="gui.toolbar.removeButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">removeButton</code><span class="sig-paren">(</span><em>toolbar</em>, <em>button</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.removeButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">removeButton</code><span class="sig-paren">(</span><em>toolbar</em>, <em>button</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#removeButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.removeButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove a button from a toolbar.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.addActionButtons">
-<code class="descclassname">gui.toolbar.</code><code class="descname">addActionButtons</code><span class="sig-paren">(</span><em>toolbar</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.addActionButtons" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">addActionButtons</code><span class="sig-paren">(</span><em>toolbar</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#addActionButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.addActionButtons" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add the script action buttons to the toolbar.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.addCameraButtons">
-<code class="descclassname">gui.toolbar.</code><code class="descname">addCameraButtons</code><span class="sig-paren">(</span><em>toolbar</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.addCameraButtons" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">addCameraButtons</code><span class="sig-paren">(</span><em>toolbar</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#addCameraButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.addCameraButtons" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add the camera buttons to a toolbar.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.toggleButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">toggleButton</code><span class="sig-paren">(</span><em>attr</em>, <em>state=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.toggleButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">toggleButton</code><span class="sig-paren">(</span><em>attr</em>, <em>state=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#toggleButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.toggleButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the corresponding viewport attribute.</p>
 <p>This does not update the button state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.updateButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">updateButton</code><span class="sig-paren">(</span><em>button</em>, <em>attr</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.updateButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">updateButton</code><span class="sig-paren">(</span><em>button</em>, <em>attr</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#updateButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.updateButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the button to correct state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.updateWireButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">updateWireButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.updateWireButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">updateWireButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#updateWireButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.updateWireButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the wire button to correct state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.updateTransparencyButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">updateTransparencyButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.updateTransparencyButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">updateTransparencyButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#updateTransparencyButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.updateTransparencyButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the transparency button to correct state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.updateLightButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">updateLightButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.updateLightButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">updateLightButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#updateLightButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.updateLightButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the light button to correct state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.updateNormalsButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">updateNormalsButton</code><span class="sig-paren">(</span><em>state=True</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.updateNormalsButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">updateNormalsButton</code><span class="sig-paren">(</span><em>state=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#updateNormalsButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.updateNormalsButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the normals button to correct state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.updatePerspectiveButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">updatePerspectiveButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.updatePerspectiveButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">updatePerspectiveButton</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#updatePerspectiveButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.updatePerspectiveButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the normals button to correct state.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.addTimeoutButton">
-<code class="descclassname">gui.toolbar.</code><code class="descname">addTimeoutButton</code><span class="sig-paren">(</span><em>toolbar</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.addTimeoutButton" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">addTimeoutButton</code><span class="sig-paren">(</span><em>toolbar</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#addTimeoutButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.addTimeoutButton" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add or remove the timeout button,depending on cfg.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.toolbar.timeout">
-<code class="descclassname">gui.toolbar.</code><code class="descname">timeout</code><span class="sig-paren">(</span><em>onoff=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.toolbar.timeout" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.toolbar.</code><code class="descname">timeout</code><span class="sig-paren">(</span><em>onoff=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#timeout"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.timeout" title="Permalink to this definition">¶</a></dt>
 <dd><p>Programmatically toggle the timeout button</p>
 </dd></dl>
 
@@ -212,6 +218,7 @@ until pressed again.</li>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -229,7 +236,7 @@ until pressed again.</li>
         <li class="right" >
           <a href="gui.appMenu.html" title="32. gui.appMenu — Menu with pyFormex apps."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -237,7 +244,7 @@ until pressed again.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

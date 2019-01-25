@@ -241,7 +241,8 @@ def do_module(modname,):
 
     ship_start()
     ship_module(modname,module.__doc__)
-    ship_functions(funcnames)
+    if funcnames:
+        ship_functions(funcnames)
     if attrnames:
         ship_section_init('Variables',modname)
         for n in attrnames:
@@ -250,7 +251,8 @@ def do_module(modname,):
         ship_section_init('Classes',modname)
         for c in classes:
             do_class(*c)
-    ship_section_init('Functions',modname)
+    if funcnames:
+        ship_section_init('Functions',modname)
     ship_end()
 
     sys.__stdout__.write(out)

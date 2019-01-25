@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>21. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>21. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="22. coordsys — Coordinate Systems." href="coordsys.html" />
     <link rel="prev" title="20. fileread — Read geometry from file in a whole number of formats." href="fileread.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="fileread.html" title="20. fileread — Read geometry from file in a whole number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">21. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -121,7 +127,7 @@ other formats.</p>
 <h2>21.1. Functions defined in module filewrite<a class="headerlink" href="#functions-defined-in-module-filewrite" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="filewrite.writeData">
-<code class="descclassname">filewrite.</code><code class="descname">writeData</code><span class="sig-paren">(</span><em>fil</em>, <em>data</em>, <em>sep=''</em>, <em>fmt=None</em>, <em>end=''</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writeData" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeData</code><span class="sig-paren">(</span><em>fil</em>, <em>data</em>, <em>sep=''</em>, <em>fmt=None</em>, <em>end=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an array of numerical data to an open file.</p>
 <p>Parameters:</p>
 <ul>
@@ -160,7 +166,7 @@ value is a newline character.</p>
 
 <dl class="function">
 <dt id="filewrite.writeIData">
-<code class="descclassname">filewrite.</code><code class="descname">writeIData</code><span class="sig-paren">(</span><em>data</em>, <em>fil</em>, <em>fmt</em>, <em>ind=1</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writeIData" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeIData</code><span class="sig-paren">(</span><em>data</em>, <em>fil</em>, <em>fmt</em>, <em>ind=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeIData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeIData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an indexed array of numerical data to an open file.</p>
 <dl class="docutils">
 <dt>ind = i: autoindex from i</dt>
@@ -170,7 +176,7 @@ value is a newline character.</p>
 
 <dl class="function">
 <dt id="filewrite.writeOFF">
-<code class="descclassname">filewrite.</code><code class="descname">writeOFF</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writeOFF" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeOFF</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeOFF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeOFF" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh of polygons to a file in OFF format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -181,7 +187,7 @@ value is a newline character.</p>
 
 <dl class="function">
 <dt id="filewrite.writeOBJ">
-<code class="descclassname">filewrite.</code><code class="descname">writeOBJ</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>name=None</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writeOBJ" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeOBJ</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>name=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeOBJ"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeOBJ" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh of polygons to a file in OBJ format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -194,7 +200,7 @@ Mesh has an .attrib.name, that name will be used.</li>
 
 <dl class="function">
 <dt id="filewrite.writePLY">
-<code class="descclassname">filewrite.</code><code class="descname">writePLY</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>comment=None</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writePLY" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writePLY</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>comment=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePLY"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePLY" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh to a file in PLY format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -206,7 +212,7 @@ Mesh has an .attrib.name, that name will be used.</li>
 
 <dl class="function">
 <dt id="filewrite.writeGTS">
-<code class="descclassname">filewrite.</code><code class="descname">writeGTS</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>edges</em>, <em>faces</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writeGTS" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeGTS</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>edges</em>, <em>faces</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeGTS"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeGTS" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh of triangles to a file in GTS format.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -222,7 +228,7 @@ Mesh has an .attrib.name, that name will be used.</li>
 
 <dl class="function">
 <dt id="filewrite.writeSTL">
-<code class="descclassname">filewrite.</code><code class="descname">writeSTL</code><span class="sig-paren">(</span><em>f</em>, <em>x</em>, <em>n=None</em>, <em>binary=False</em>, <em>color=None</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.writeSTL" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeSTL</code><span class="sig-paren">(</span><em>f</em>, <em>x</em>, <em>n=None</em>, <em>binary=False</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeSTL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeSTL" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a collection of triangles to an STL file.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -241,7 +247,7 @@ stpored in the header.</li>
 
 <dl class="function">
 <dt id="filewrite.write_stl_bin">
-<code class="descclassname">filewrite.</code><code class="descname">write_stl_bin</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em>, <em>color=None</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.write_stl_bin" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">write_stl_bin</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#write_stl_bin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.write_stl_bin" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a binary stl.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -257,7 +263,7 @@ of the STL file.</li>
 
 <dl class="function">
 <dt id="filewrite.write_stl_asc">
-<code class="descclassname">filewrite.</code><code class="descname">write_stl_asc</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#filewrite.write_stl_asc" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">write_stl_asc</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#write_stl_asc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.write_stl_asc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a collection of triangles to an ascii .stl file.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -274,6 +280,7 @@ triangles</li>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -291,7 +298,7 @@ triangles</li>
         <li class="right" >
           <a href="fileread.html" title="20. fileread — Read geometry from file in a whole number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -299,7 +306,7 @@ triangles</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

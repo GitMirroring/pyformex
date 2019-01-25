@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>85. config — A general yet simple configuration class. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>85. config — A general yet simple configuration class. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="86. flatkeydb — Flat Text File Database." href="flatkeydb.html" />
     <link rel="prev" title="84. collection — Tools for handling collections of elements belonging to multiple parts." href="collection.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="collection.html" title="84. collection — Tools for handling collections of elements belonging to multiple parts."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">85. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a><ul>
@@ -104,6 +109,7 @@
 <script type="text/javascript">$('#searchbox').show(0);</script>
         </div>
       </div>
+
 
     <div class="document">
       <div class="documentwrapper">
@@ -141,7 +147,7 @@ sectioning.</dd>
 <h2>85.1. Classes defined in module config<a class="headerlink" href="#classes-defined-in-module-config" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="config.Config">
-<em class="property">class </em><code class="descclassname">config.</code><code class="descname">Config</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=None</em><span class="sig-paren">)</span><a class="headerlink" href="#config.Config" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">config.</code><code class="descname">Config</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config" title="Permalink to this definition">¶</a></dt>
 <dd><p>A configuration class allowing Python expressions in the input.</p>
 <p>The configuration settings are stored in the __dict__ of a Python
 object.  An item ‘foo’ in the configuration ‘config’ can be accessed
@@ -197,7 +203,7 @@ variable key (with value ‘value’) available in subsequent Config read()
 method calls.</p>
 <dl class="method">
 <dt id="config.Config.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>name=None</em>, <em>removeLocals=False</em><span class="sig-paren">)</span><a class="headerlink" href="#config.Config.update" title="Permalink to this definition">¶</a></dt>
+<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>name=None</em>, <em>removeLocals=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.update"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.update" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a dictionary to the Config object.</p>
 <p>The data, if specified, should be a valid Python dict.
 If no name is specified, the data are added to the top dictionary
@@ -215,7 +221,7 @@ removeLocals to false.</p>
 
 <dl class="method">
 <dt id="config.Config.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>fil</em>, <em>debug=False</em><span class="sig-paren">)</span><a class="headerlink" href="#config.Config.read" title="Permalink to this definition">¶</a></dt>
+<code class="descname">read</code><span class="sig-paren">(</span><em>fil</em>, <em>debug=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a configuration from a file or text</p>
 <p><cite>fil</cite> is a sequence of strings. Any type that allows a loop like
 <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">line</span> <span class="pre">in</span> <span class="pre">fil:</span></code>
@@ -232,7 +238,7 @@ opened.</p>
 
 <dl class="method">
 <dt id="config.Config.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>filename</em>, <em>header='# Config written by pyFormex    -*- PYTHON -*-\n\n'</em>, <em>trailer='\n# End of config\n'</em><span class="sig-paren">)</span><a class="headerlink" href="#config.Config.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>filename</em>, <em>header='# Config written by pyFormex    -*- PYTHON -*-\n\n'</em>, <em>trailer='\n# End of config\n'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the config to the given file</p>
 <p>The configuration data will be written to the file with the given name
 in a text format that is both readable by humans and by the
@@ -245,7 +251,7 @@ line separators, if you want to be able to read it back.</p>
 
 <dl class="method">
 <dt id="config.Config.keys">
-<code class="descname">keys</code><span class="sig-paren">(</span><em>descend=True</em><span class="sig-paren">)</span><a class="headerlink" href="#config.Config.keys" title="Permalink to this definition">¶</a></dt>
+<code class="descname">keys</code><span class="sig-paren">(</span><em>descend=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.keys"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.keys" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys in the config.</p>
 <p>By default this descends one level of Dicts.</p>
 </dd></dl>
@@ -274,7 +280,7 @@ default value if get found a KeyError.</p>
 <h2>85.2. Functions defined in module config<a class="headerlink" href="#functions-defined-in-module-config" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="config.formatDict">
-<code class="descclassname">config.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#config.formatDict" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">config.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.formatDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format a dict in Python source representation.</p>
 <p>Each (key,value) pair is formatted on a line of the form:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">value</span>
@@ -294,6 +300,7 @@ on a file and executed.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -311,7 +318,7 @@ on a file and executed.</p>
         <li class="right" >
           <a href="collection.html" title="84. collection — Tools for handling collections of elements belonging to multiple parts."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -319,7 +326,7 @@ on a file and executed.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

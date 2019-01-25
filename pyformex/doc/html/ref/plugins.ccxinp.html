@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>37. plugins.ccxinp — &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>37. plugins.ccxinp — &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="38. plugins.curve — Definition of curves in pyFormex." href="plugins.curve.html" />
     <link rel="prev" title="36. plugins.ccxdat —" href="plugins.ccxdat.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="plugins.ccxdat.html" title="36. plugins.ccxdat —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">37. <code class="docutils literal notranslate"><span class="pre">plugins.ccxinp</span></code> —</a><ul>
@@ -104,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -115,7 +121,7 @@
 <h2>37.1. Functions defined in module plugins.ccxinp<a class="headerlink" href="#functions-defined-in-module-plugins-ccxinp" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.ccxinp.abq_eltype">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">abq_eltype</code><span class="sig-paren">(</span><em>eltype</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.abq_eltype" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">abq_eltype</code><span class="sig-paren">(</span><em>eltype</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#abq_eltype"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.abq_eltype" title="Permalink to this definition">¶</a></dt>
 <dd><p>Analyze an Abaqus element type and return eltype characteristics.</p>
 <p>Returns a dictionary with:</p>
 <ul class="simple">
@@ -130,56 +136,56 @@ change ndim and nplex to an int.</p>
 
 <dl class="function">
 <dt id="plugins.ccxinp.pyf_eltype">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">pyf_eltype</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.pyf_eltype" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">pyf_eltype</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#pyf_eltype"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.pyf_eltype" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the best matching pyFormex element type for an abq/ccx element</p>
 <p>d is an element groupdict obtained by scanning the element name.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.startPart">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">startPart</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.startPart" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">startPart</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#startPart"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.startPart" title="Permalink to this definition">¶</a></dt>
 <dd><p>Start a new part.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.readCommand">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">readCommand</code><span class="sig-paren">(</span><em>line</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.readCommand" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">readCommand</code><span class="sig-paren">(</span><em>line</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#readCommand"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.readCommand" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a command line, return the command and a dict with options</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.do_HEADING">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_HEADING</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.do_HEADING" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_HEADING</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#do_HEADING"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.do_HEADING" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the nodal data</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.do_PART">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_PART</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.do_PART" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_PART</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#do_PART"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.do_PART" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the part name</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.do_SYSTEM">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_SYSTEM</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.do_SYSTEM" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_SYSTEM</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#do_SYSTEM"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.do_SYSTEM" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the system data</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.do_NODE">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_NODE</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.do_NODE" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_NODE</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#do_NODE"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.do_NODE" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the nodal data</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.do_ELEMENT">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_ELEMENT</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.do_ELEMENT" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">do_ELEMENT</code><span class="sig-paren">(</span><em>opts</em>, <em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#do_ELEMENT"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.do_ELEMENT" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read element data</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.ccxinp.readInput">
-<code class="descclassname">plugins.ccxinp.</code><code class="descname">readInput</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.ccxinp.readInput" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.ccxinp.</code><code class="descname">readInput</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/ccxinp.html#readInput"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.ccxinp.readInput" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read an input file (.inp)</p>
 <p>Returns an object with the following attributes:</p>
 <ul class="simple">
@@ -203,6 +209,7 @@ change ndim and nplex to an int.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -220,7 +227,7 @@ change ndim and nplex to an int.</p>
         <li class="right" >
           <a href="plugins.ccxdat.html" title="36. plugins.ccxdat —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -228,7 +235,7 @@ change ndim and nplex to an int.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>87. timer — A timer class. &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>87. timer — A timer class. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="pyFormex FAQ ‘n TRICKS" href="../faq.html" />
     <link rel="prev" title="86. flatkeydb — Flat Text File Database." href="flatkeydb.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,17 +70,20 @@
         <li class="right" >
           <a href="flatkeydb.html" title="86. flatkeydb — Flat Text File Database."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">87. <code class="docutils literal notranslate"><span class="pre">timer</span></code> — A timer class.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-timer">87.1. Classes defined in module timer</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-timer">87.2. Functions defined in module timer</a></li>
 </ul>
 </li>
 </ul>
@@ -105,6 +109,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -116,7 +121,7 @@
 <h2>87.1. Classes defined in module timer<a class="headerlink" href="#classes-defined-in-module-timer" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="timer.Timer">
-<em class="property">class </em><code class="descclassname">timer.</code><code class="descname">Timer</code><span class="sig-paren">(</span><em>start=None</em>, <em>tag=None</em><span class="sig-paren">)</span><a class="headerlink" href="#timer.Timer" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">timer.</code><code class="descname">Timer</code><span class="sig-paren">(</span><em>start=None</em>, <em>tag=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/timer.html#Timer"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#timer.Timer" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for measuring elapsed time.</p>
 <p>A Timer object measures elapsed real time since a specified time, which
 by default is the time of the creation of the Timer. A builtin tag can
@@ -156,7 +161,7 @@ ellipses are shown.</p>
 </div>
 <dl class="method">
 <dt id="timer.Timer.reset">
-<code class="descname">reset</code><span class="sig-paren">(</span><em>start=None</em>, <em>tag=None</em><span class="sig-paren">)</span><a class="headerlink" href="#timer.Timer.reset" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reset</code><span class="sig-paren">(</span><em>start=None</em>, <em>tag=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/timer.html#Timer.reset"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#timer.Timer.reset" title="Permalink to this definition">¶</a></dt>
 <dd><p>(Re)Start the timer.</p>
 <p>Sets the start time of the timer to the specified value, or to
 the current time if not specified. Sets the tag to the specified
@@ -171,7 +176,7 @@ returned by datetime.now() is used.</li>
 
 <dl class="method">
 <dt id="timer.Timer.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>reset=False</em><span class="sig-paren">)</span><a class="headerlink" href="#timer.Timer.read" title="Permalink to this definition">¶</a></dt>
+<code class="descname">read</code><span class="sig-paren">(</span><em>reset=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/timer.html#Timer.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#timer.Timer.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the timer.</p>
 <p>Returns the elapsed time since the last reset (or the creation
 of the timer) as a datetime.timedelta object.</p>
@@ -180,7 +185,7 @@ of the timer) as a datetime.timedelta object.</p>
 
 <dl class="method">
 <dt id="timer.Timer.seconds">
-<code class="descname">seconds</code><span class="sig-paren">(</span><em>reset=False</em>, <em>rounded=False</em><span class="sig-paren">)</span><a class="headerlink" href="#timer.Timer.seconds" title="Permalink to this definition">¶</a></dt>
+<code class="descname">seconds</code><span class="sig-paren">(</span><em>reset=False</em>, <em>rounded=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/timer.html#Timer.seconds"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#timer.Timer.seconds" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the timer readings in seconds.</p>
 <p>The default return value is a rounded integer number of seconds.
 With <code class="docutils literal notranslate"><span class="pre">rounded</span> <span class="pre">==</span> <span class="pre">False</span></code>, a floating point value with granularity of
@@ -190,15 +195,12 @@ With <code class="docutils literal notranslate"><span class="pre">rounded</span>
 
 <dl class="method">
 <dt id="timer.Timer.report">
-<code class="descname">report</code><span class="sig-paren">(</span><em>format='%.2f sec.'</em><span class="sig-paren">)</span><a class="headerlink" href="#timer.Timer.report" title="Permalink to this definition">¶</a></dt>
+<code class="descname">report</code><span class="sig-paren">(</span><em>format='%.2f sec.'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/timer.html#Timer.report"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#timer.Timer.report" title="Permalink to this definition">¶</a></dt>
 <dd><p>Report the elapsed time in seconds since last reset</p>
 </dd></dl>
 
 </dd></dl>
 
-</div>
-<div class="section" id="functions-defined-in-module-timer">
-<h2>87.2. Functions defined in module timer<a class="headerlink" href="#functions-defined-in-module-timer" title="Permalink to this headline">¶</a></h2>
 </div>
 </div>
 
@@ -206,6 +208,7 @@ With <code class="docutils literal notranslate"><span class="pre">rounded</span>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -223,7 +226,7 @@ With <code class="docutils literal notranslate"><span class="pre">rounded</span>
         <li class="right" >
           <a href="flatkeydb.html" title="86. flatkeydb — Flat Text File Database."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -231,7 +234,7 @@ With <code class="docutils literal notranslate"><span class="pre">rounded</span>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

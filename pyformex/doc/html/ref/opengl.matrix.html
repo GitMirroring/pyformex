@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>72. opengl.matrix — opengl/matrix.py &#8212; pyFormex 1.0.5-a2 documentation</title>
+    <title>72. opengl.matrix — opengl/matrix.py &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,18 +39,19 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="73. opengl.objectdialog — Interactive modification of the rendered scene" href="opengl.objectdialog.html" />
     <link rel="prev" title="71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine." href="opengl.drawable.html" />
-<link rel="icon" type="image/png" href="_static/pyformex_fav.png" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
 
 <div class="header">
   <a href="http://pyformex.org">
-  <img src="_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
-  <img src="_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
   </a>
 </div>
 
@@ -69,12 +70,16 @@
         <li class="right" >
           <a href="opengl.drawable.html" title="71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
+
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">72. <code class="docutils literal notranslate"><span class="pre">opengl.matrix</span></code> — opengl/matrix.py</a><ul>
@@ -105,6 +110,7 @@
         </div>
       </div>
 
+
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
@@ -122,13 +128,13 @@ the current OpenGL framework in pyFormex.</p>
 <h2>72.1. Classes defined in module opengl.matrix<a class="headerlink" href="#classes-defined-in-module-opengl-matrix" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.matrix.Vector4">
-<em class="property">class </em><code class="descclassname">opengl.matrix.</code><code class="descname">Vector4</code><a class="headerlink" href="#opengl.matrix.Vector4" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.matrix.</code><code class="descname">Vector4</code><a class="reference internal" href="../_modules/opengl/matrix.html#Vector4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Vector4" title="Permalink to this definition">¶</a></dt>
 <dd><p>One or more homogeneous coordinates</p>
 </dd></dl>
 
 <dl class="class">
 <dt id="opengl.matrix.Matrix4">
-<em class="property">class </em><code class="descclassname">opengl.matrix.</code><code class="descname">Matrix4</code><a class="headerlink" href="#opengl.matrix.Matrix4" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.matrix.</code><code class="descname">Matrix4</code><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4" title="Permalink to this definition">¶</a></dt>
 <dd><p>A 4x4 transformation matrix for homogeneous coordinates.</p>
 <p>The matrix is to be used with post-multiplication on
 row vectors (i.e. OpenGL convention).</p>
@@ -160,7 +166,7 @@ another scaling factor):</p>
 </div>
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.gl">
-<code class="descname">gl</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.gl" title="Permalink to this definition">¶</a></dt>
+<code class="descname">gl</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.gl"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.gl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get the transformation matrix as a ‘ready-to-use’-gl version.</p>
 <p>Returns the (4,4) Matrix as a rowwise flattened array of type float32.</p>
 <p>Example:</p>
@@ -173,13 +179,13 @@ another scaling factor):</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.identity">
-<code class="descname">identity</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.identity" title="Permalink to this definition">¶</a></dt>
+<code class="descname">identity</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.identity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.identity" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reset the matrix to a 4x4 identity matrix.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.translate">
-<code class="descname">translate</code><span class="sig-paren">(</span><em>vector</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.translate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">translate</code><span class="sig-paren">(</span><em>vector</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.translate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.translate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Translate a 4x4 matrix by a (3,) vector.</p>
 <ul class="simple">
 <li><cite>vector</cite>: (3,) float array: the translation vector</li>
@@ -197,7 +203,7 @@ another scaling factor):</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.rotate">
-<code class="descname">rotate</code><span class="sig-paren">(</span><em>angle</em>, <em>axis=None</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.rotate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rotate</code><span class="sig-paren">(</span><em>angle</em>, <em>axis=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.rotate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.rotate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Rotate a Matrix4.</p>
 <p>The rotation can be specified by</p>
 <ul class="simple">
@@ -227,7 +233,7 @@ another scaling factor):</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.scale">
-<code class="descname">scale</code><span class="sig-paren">(</span><em>vector</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.scale" title="Permalink to this definition">¶</a></dt>
+<code class="descname">scale</code><span class="sig-paren">(</span><em>vector</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.scale"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.scale" title="Permalink to this definition">¶</a></dt>
 <dd><p>Scale a 4x4 matrix by a (3,) vector.</p>
 <ul class="simple">
 <li><cite>vector</cite>: (3,) float array: the scaling vector</li>
@@ -245,7 +251,7 @@ another scaling factor):</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.swapRows">
-<code class="descname">swapRows</code><span class="sig-paren">(</span><em>row1</em>, <em>row2</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.swapRows" title="Permalink to this definition">¶</a></dt>
+<code class="descname">swapRows</code><span class="sig-paren">(</span><em>row1</em>, <em>row2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.swapRows"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.swapRows" title="Permalink to this definition">¶</a></dt>
 <dd><p>Swap two rows.</p>
 <ul class="simple">
 <li><cite>row1</cite>, <cite>row2</cite>: index of the rows to swap</li>
@@ -254,7 +260,7 @@ another scaling factor):</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.swapCols">
-<code class="descname">swapCols</code><span class="sig-paren">(</span><em>col1</em>, <em>col2</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.swapCols" title="Permalink to this definition">¶</a></dt>
+<code class="descname">swapCols</code><span class="sig-paren">(</span><em>col1</em>, <em>col2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.swapCols"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.swapCols" title="Permalink to this definition">¶</a></dt>
 <dd><p>Swap two columns.</p>
 <ul class="simple">
 <li><cite>col1</cite>, <cite>col2</cite>: index of the columns to swap</li>
@@ -263,13 +269,13 @@ another scaling factor):</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.inverse">
-<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.inverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.inverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.inverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the inverse matrix</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.transform">
-<code class="descname">transform</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.transform" title="Permalink to this definition">¶</a></dt>
+<code class="descname">transform</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.transform"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.transform" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a vertex using this matrix.</p>
 <ul class="simple">
 <li><cite>x</cite>: a (3,) or (4,) vector.</li>
@@ -282,7 +288,7 @@ assumed to be 1, and the product is computed in an optimized way.</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.invtransform">
-<code class="descname">invtransform</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.invtransform" title="Permalink to this definition">¶</a></dt>
+<code class="descname">invtransform</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.invtransform"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.invtransform" title="Permalink to this definition">¶</a></dt>
 <dd><p>Transform a vertex with the inverse of this matrix.</p>
 <ul class="simple">
 <li><cite>x</cite>: a (3,) or (4,) vector.</li>
@@ -291,7 +297,7 @@ assumed to be 1, and the product is computed in an optimized way.</p>
 
 <dl class="method">
 <dt id="opengl.matrix.Matrix4.transinv">
-<code class="descname">transinv</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.matrix.Matrix4.transinv" title="Permalink to this definition">¶</a></dt>
+<code class="descname">transinv</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/matrix.html#Matrix4.transinv"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Matrix4.transinv" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the transpose of the inverse.</p>
 </dd></dl>
 
@@ -307,6 +313,7 @@ assumed to be 1, and the product is computed in an optimized way.</p>
           </div>
         </div>
       </div>
+
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -324,7 +331,7 @@ assumed to be 1, and the product is computed in an optimized way.</p>
         <li class="right" >
           <a href="opengl.drawable.html" title="71. opengl.drawable — OpenGL rendering objects for the new OpenGL2 engine."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -332,7 +339,7 @@ assumed to be 1, and the product is computed in an optimized way.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 23, 2019.
+      Last updated on Jan 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
