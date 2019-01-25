@@ -1,3 +1,6 @@
 #!/bin/bash
 #
-[ -d "$1" ] && sed -i -f sidebar_decorations.sed $1/{,ref/}*.html
+dir=$(dirname $0)
+for d in $@; do
+    [ -d "$d" ] && sed -i -f $dir/sidebar_decorations.sed $d/*.html
+done

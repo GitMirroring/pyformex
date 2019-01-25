@@ -53,7 +53,7 @@ FTPLOCAL= bumps.ugent.be:/var/ftp/pub/pyformex
 
 .PHONY: prereq ref pdf incdoc pubn pub pubpdf publocal
 
-.PHONY: help clean html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest
+.PHONY: help clean html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest pubdoc decorate
 
 # where to search for source files
 PYFORMEXDIR=../pyformex
@@ -201,7 +201,12 @@ incdoc:
 pubdoc:
 	mkdir -p ${PUBDIR_HTML}
 	${RSYNC} -a --exclude 'CVS' --exclude '.svn' --exclude '.buildinfo' --delete _build/html/ ${PUBDIR_HTML}
+	make decorate
+
+decorate:
 	./decorate_webdocs ${PUBDIR_HTML}
+	./decorate_webdocs ${PUBDIR_HTML}/ref
+	./decorate_webdocs ${PUBDIR_HTML}/_modules
 
 # Publish the PDF manual
 

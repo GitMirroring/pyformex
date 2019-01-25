@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex.
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -42,11 +42,15 @@ MANDOCS= _build/html/*
 RSYNC= rsync -v -e ssh
 PDF= _build/latex/pyformex.pdf
 
+# Directories where to place PDF and HTML files for publication
+PUBDIR_PDF= ../dist/pyformex/doc
+PUBDIR_HTML= ../www
+
 SVNDOC= ../pyformex/doc/html
 DOCUPLOAD= ${UPLOAD}/doc
 FTPLOCAL= bumps.ugent.be:/var/ftp/pub/pyformex
 
-.PHONY: help clean html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest berlios berliosn ref
+.PHONY: help clean html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest ref pubdoc decorate
 
 # where to search for source files
 PYFORMEXDIR=../pyformex
@@ -80,6 +84,7 @@ html:
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
+	@echo "Run 'make pubdoc' to include the new docs in the website"
 
 dirhtml:
 	$(SPHINXBUILD) -b dirhtml $(ALLSPHINXOPTS) $(BUILDDIR)/dirhtml
@@ -180,11 +185,15 @@ pyformex.help: ../pyformex/pyformex
 	../pyformex/pyformex --help > $@
 
 
+# Transfer the html docs to www for publication
+pubdoc:
+	mkdir -p ${PUBDIR_HTML}
+	${RSYNC} -a --exclude 'CVS' --exclude '.svn' --exclude '.buildinfo' --delete _build/html/ ${PUBDIR_HTML} -v
+	make decorate
 
-# Transfer the files to www for publication
-
-pub:
-	rsync _build/html/* ../www --exclude CVS --exclude .svn --delete -av
+decorate:
+	../sphinx/decorate_webdocs ${PUBDIR_HTML}
+	../sphinx/decorate_webdocs ${PUBDIR_HTML}/applications
 
 pubpdf: ${PDF}
 	${RSYNC} -t $< ${FTPUPLOAD}
