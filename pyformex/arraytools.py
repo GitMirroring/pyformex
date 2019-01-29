@@ -692,7 +692,7 @@ def multiplex(a,n,axis,warn=True):
         The input array.
     n: int
         Number of times to repeat the data in direction of `axis`.
-    axis: int, olptional
+    axis: int, optional
         Position of the new axis in the expanded array. Should be
         in the range -a.ndim..a.ndim.
 
@@ -701,6 +701,10 @@ def multiplex(a,n,axis,warn=True):
     array
         An array with n times the original data repeated in the direction
         of the specified axis.
+
+    See Also
+    --------
+    repeatValues: Repeat values in a 1-dim array a number of times
 
     Examples
     --------
@@ -731,6 +735,46 @@ def multiplex(a,n,axis,warn=True):
     if warn and axis < 0:
         warnings.warn('warn_multiplex_changed')
     return addAxis(a, axis, warn=False).repeat(n, axis=axis)
+
+
+def repeatValues(a,n):
+    """Repeat values in a 1-dim array a number of times.
+
+    Parameters
+    ----------
+    a: array-like, 1-dim
+        The input array. Can be a list or a single element.
+    n: int array-like, 1-dim
+        Number of times to repeat the corresponding value of ``a``.
+        If ``n`` has less elements than ``a``, it is reused until
+        the end of ``a`` is reached.
+
+    Returns
+    -------
+    array
+        An 1-dim array of the same dtype as ``a`` with the value ``a[i]``
+        repeated ``n[i]`` times.
+
+    See Also
+    --------
+    multiplex: Multiplex an array over a length n in direction of a new axis
+
+    Examples
+    --------
+    >>> repeatValues(2,3)
+    array([2, 2, 2])
+    >>> repeatValues([2,3],2)
+    array([2, 2, 3, 3])
+    >>> repeatValues([2,3,4],[2,3])
+    array([2, 2, 3, 3, 3, 4, 4])
+    >>> repeatValues(1.6,[3,5])
+    array([ 1.6,  1.6,  1.6])
+
+    """
+    a = checkArray1D(a)
+    n = checkArray1D(n,kind='i')
+    n = np.resize(n, a.shape)
+    return np.concatenate([np.resize(ai, ni) for ai, ni in zip(a, n)])
 
 
 def concat(al,axis=0):
