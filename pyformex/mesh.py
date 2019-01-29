@@ -512,16 +512,6 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         return self.coords[self.elems].bboxes()
 
 
-    def getCoords(self):
-        """Get the coords data.
-
-        Returns the full array of coordinates stored in the Mesh object.
-        Note that this may contain points that are not used in the mesh.
-        :meth:`compact` will remove the unused points.
-        """
-        return self.coords
-
-
     def getElems(self):
         """Get the elems data.
 
@@ -1684,6 +1674,8 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
         .. note:: This is currently only implemented for Meshes of type 'tri3'
           and 'quad4' and 'hex8' and for the derived class 'TriSurface'.
+
+
         """
         elname = self.elName()
         try:
@@ -1698,7 +1690,9 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         X = self.coords[self.elems]
         U = dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
         e = concatenate([els+i*wts.shape[0] for i in range(self.nelems())])
-        M = self.__class__(U, e, eltype=self.elType()).setProp(self.prop, blocks=[prod(lndiv)])
+        M = self.__class__(U, e, eltype=self.elType())
+        if self.prop is not None:
+            M.setProp(at.repeatValues(self.prop, prod(lndiv)))
         if kargs.get('fuse', True):
             M = M.fuse()
         return M
