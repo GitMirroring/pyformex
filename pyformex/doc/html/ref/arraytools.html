@@ -709,7 +709,7 @@ the data of the array <cite>n</cite> times in the direction of the new axis.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<em>array-like</em>) – The input array.</li>
 <li><strong>n</strong> (<em>int</em>) – Number of times to repeat the data in direction of <cite>axis</cite>.</li>
-<li><strong>axis</strong> (<em>int</em><em>, </em><em>olptional</em>) – Position of the new axis in the expanded array. Should be
+<li><strong>axis</strong> (<em>int</em><em>, </em><em>optional</em>) – Position of the new axis in the expanded array. Should be
 in the range -a.ndim..a.ndim.</li>
 </ul>
 </td>
@@ -720,6 +720,13 @@ of the specified axis.</p>
 </tr>
 </tbody>
 </table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#arraytools.repeatValues" title="arraytools.repeatValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">repeatValues()</span></code></a></dt>
+<dd>Repeat values in a 1-dim array a number of times</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -743,6 +750,48 @@ of the specified axis.</p>
 <span class="go">  [3 4 5]</span>
 <span class="go">  [3 4 5]</span>
 <span class="go">  [3 4 5]]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.repeatValues">
+<code class="descclassname">arraytools.</code><code class="descname">repeatValues</code><span class="sig-paren">(</span><em>a</em>, <em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#repeatValues"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.repeatValues" title="Permalink to this definition">¶</a></dt>
+<dd><p>Repeat values in a 1-dim array a number of times.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>a</strong> (<em>array-like</em><em>, </em><em>1-dim</em>) – The input array. Can be a list or a single element.</li>
+<li><strong>n</strong> (<em>int array-like</em><em>, </em><em>1-dim</em>) – Number of times to repeat the corresponding value of <code class="docutils literal notranslate"><span class="pre">a</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">n</span></code> has less elements than <code class="docutils literal notranslate"><span class="pre">a</span></code>, it is reused until
+the end of <code class="docutils literal notranslate"><span class="pre">a</span></code> is reached.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – An 1-dim array of the same dtype as <code class="docutils literal notranslate"><span class="pre">a</span></code> with the value <code class="docutils literal notranslate"><span class="pre">a[i]</span></code>
+repeated <code class="docutils literal notranslate"><span class="pre">n[i]</span></code> times.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#arraytools.multiplex" title="arraytools.multiplex"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiplex()</span></code></a></dt>
+<dd>Multiplex an array over a length n in direction of a new axis</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repeatValues</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">array([2, 2, 2])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">repeatValues</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">array([2, 2, 3, 3])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">repeatValues</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+<span class="go">array([2, 2, 3, 3, 3, 4, 4])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">repeatValues</span><span class="p">(</span><span class="mf">1.6</span><span class="p">,[</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span>
+<span class="go">array([ 1.6,  1.6,  1.6])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3831,7 +3880,7 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 29, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

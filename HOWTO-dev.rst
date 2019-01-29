@@ -1505,7 +1505,7 @@ They will need to be tuned for the release.
   If the new package is a fix for the previous package of the same pyFormex
   release, use::
 
-    ./_do preparefix
+    ./_do prepfix
 
   Then carefully edit the changelog file, respecting all whitespace.
 
@@ -1550,7 +1550,7 @@ They will need to be tuned for the release.
 
 - If OK, build final (signed)::
 
-    ./_do clean unpack final | tee log
+    ./_do clean unpack final | tee build.log
 
 - List contents (example) ::
 

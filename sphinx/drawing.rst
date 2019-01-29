@@ -1,5 +1,5 @@
 .. % pyformex manual --- canvas
-.. $Id$  -*- rst -*-
+..   -*- rst -*-
   
 ..
   This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)

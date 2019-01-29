@@ -101,13 +101,13 @@ class build_py(_build_py):
                         filename.endswith('.sh')
                         )
                     )
-            if package == 'pyformex':
-                # Create some additional symlinks
-                for d in ['ref','_modules']:
-                    src = '../_static'
-                    tgt = os.path.join(build_dir,'doc','html',d,'_static')
-                    print("Creating symlink %s <- %s"% (src,tgt))
-                    os.symlink(src,tgt)
+            # if package == 'pyformex':
+            #     # Create some additional symlinks
+            #     for d in ['ref','_modules']:
+            #         src = '../_static'
+            #         tgt = os.path.join(build_dir,'doc','html',d,'_static')
+            #         print("Creating symlink %s <- %s"% (src,tgt))
+            #         os.symlink(src,tgt)
 
         print("Package data built!")
         #print(self.build_temp)

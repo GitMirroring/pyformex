@@ -248,7 +248,8 @@ def do_module(modname,):
         for n in attrnames:
             ship_attribute(n)
     if classes:
-        ship_section_init('Classes',modname)
+        if len(classes) > 1:
+            ship_section_init('Classes',modname)
         for c in classes:
             do_class(*c)
     if funcnames:

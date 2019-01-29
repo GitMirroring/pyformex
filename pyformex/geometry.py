@@ -41,104 +41,68 @@ import pyformex.arraytools as at
 
 
 class Geometry(object):
-    """A generic geometry object allowing transformation of coords sets.
+    """A generic geometry class allowing manipulation of large coordinate sets.
 
     The Geometry class is a generic parent class for all geometry classes.
-    It is not intended to be used directly, only through derived classes.
-    Examples of derived classes are :class:`formex.Formex`, :class:`mesh.Mesh`
-    and its subclass :class:`trisurface.TriSurface`,
-    :class:`plugins.curve.Curve`.
+    It is not intended to be used directly, but only through derived classes.
+    Examples of derived classes are :class:`~formex.Formex`, :class:`~mesh.Mesh`
+    and its subclass :class:`~trisurface.TriSurface`,
+    :class:`~plugins.curve.Curve`.
 
-    The __init__ method of the derived class should at least call
-    Geometry.__init__(self) and then assign a :class:`coords.Coords`
-    to self.coords. Furthermore, the class should override the
-    :meth:`nelems` method. Then a newly created instance of the subclass
-    will at least have these attributes:
-
-    Attributes
-    ----------
-    coords: coords.Coords
-        A Coords object that holds the coordinates of the points required
-        to describe the type of geometry.
-    prop: int array
-        An int array with shape (self.nelems(),). Each element of the
-        Geometry can thus be assigned an integer value. It is up the
-        the subclass to define if and how its instances are divided into
-        elements, and how to use this element property number.
-    attrib: :class:`attributes.Attributes`
-        An Attributes object that is primarily used to define persisting
-        drawing attributes (like color) for the Geometry object.
-
-
-    The Geometry class defines a set of methods which
-    operate on the attribute `coords`, which should be a Coords object.
-    Most of the transformation methods of the Coords class are thus exported
-    through the Geometry class to its derived classes, and when called, will
-    get executed on the `coords` attribute.
-    The derived class constructor should make sure that the `coords` attribute
-    exists, has the proper type and contains the coordinates of all the points
-    that should get transformed under a Coords transformation.
-    The derived classes should also call the Geometry initializer to create the
-    'attrib' attribute.
-
-    Derived classes can (and in most cases should) declare a method
-    `_set_coords(coords)` returning an object that is identical to the
-    original, except for its coords being replaced by new ones with the
-    same array shape.
-
-    The Geometry class provides two possible default implementations:
-
-    - `_set_coords_inplace` sets the coords attribute to the provided new
-      coords, thus changing the object itself, and returns itself,
-    - `_set_coords_copy` creates a deep copy of the object before setting
-      the coords attribute. The original object is unchanged, the returned
-      one is the changed copy.
-
-    When using the first method, a statement like ``B = A.scale(0.5)``
-    will result in both `A` and `B` pointing to the same scaled object,
-    while with the second method, `A` would still be the untransformed
-    object. Since the latter is in line with the design philosophy of
-    pyFormex, it is set as the default `_set_coords` method.
-    Most derived classes that are part of pyFormex however override this
-    default and implement a more efficient copy method.
-
-    The following :class:`Geometry` methods return the value of the same
-    method applied on the `coords` attribute. Refer to the correponding
-    :class:`coords.Coords` method for their precise arguments.
-
+    The basic entity of geometry is the point, defined by its coordinates.
+    The Geometry class expects these to be stored in a :class:`~coords.Coords`
+    object assigned to the ``coords`` attribute (it is the responsability
+    of the derived class object initialisation to do this).
+    The Geometry class exposes a large set of Coords methods for direct used
+    on the derived class objects. These methods are automatically executed
+    on the ``coords`` attribute of the object. One set of such methods are
+    those returning some information about the Coords:
+    :meth:`points`,
     :meth:`x`,
     :meth:`y`,
     :meth:`z`,
+    :meth:`xy`,
+    :meth:`yz`,
+    :meth:`xz`,
+    :meth:`xyz`,
     :meth:`bbox`,
     :meth:`center`,
+    :meth:`bboxPoint`,
     :meth:`centroid`,
     :meth:`sizes`,
     :meth:`dsize`,
     :meth:`bsphere`,
+    :meth:`bboxes`,
     :meth:`inertia`,
+    :meth:`principalCS`,
+    :meth:`principalSizes`,
     :meth:`distanceFromPlane`,
     :meth:`distanceFromLine`,
     :meth:`distanceFromPoint`,
     :meth:`directionalSize`,
     :meth:`directionalWidth`,
     :meth:`directionalExtremes`,
-    :meth:`__str__`.
+    Thus, if F is an instance of class :class:`~formex.Formex`, then one
+    can use ``F.center()`` as a convenient shorthand for ``F.coords.center()``.
 
-
-    The following :class:`Coords` transformation methods can be directly applied
-    to a :class:`Geometry` object or a derived class object. The return value
-    is a new object identical to the original, except for the coordinates,
-    which will have been transformed by the specified method.
-    Refer to the correponding :class:`coords.Coords` method in for the precise
+    Likewise, most of the transformation methods of the :class:~coords.Coords`
+    class are exported through the Geometry class to the derived classes.
+    When called, they will return a new object identical to the original,
+    except for the coordinates, which are transformed by the specified method.
+    Refer to the correponding :class:`~coords.Coords` method for the precise
     arguments of these methods:
-
     :meth:`scale`,
+    :meth:`adjust`,
     :meth:`translate`,
     :meth:`centered`,
+    :meth:`align`,
     :meth:`rotate`,
     :meth:`shear`,
     :meth:`reflect`,
     :meth:`affine`,
+    :meth:`toCS`,
+    :meth:`fromCS`,
+    :meth:`transformCS`,
     :meth:`position`,
     :meth:`cylindrical`,
     :meth:`hyperCylindrical`,
@@ -158,53 +122,87 @@ class Geometry(object):
     :meth:`projectOnSphere`,
     :meth:`projectOnCylinder`,
     :meth:`isopar`,
-    :meth:`transformCS`,
     :meth:`addNoise`,
     :meth:`rot`,
     :meth:`trl`.
+
+    Geometry is a lot more than points however. Therefore the Geometry
+    and its derived classes can represent higher level entities, such as
+    lines, planes, circles, triangles, cubes,... These entities are often
+    represented by multiple points: a line segment would e.g. need two points,
+    a triangle three. Geometry subclasses can implement collections
+    of many such entities, just like the :class:`~coords.Coords` can hold
+    many points. We call these geometric entities 'elements'. The subclass
+    must at least define a method :meth:`nelems` returning the number
+    of elements in the object, even if there is only one.
+
+    The Geometry class allows the attribution of a property number
+    per element. This is an integer number that can be used as the subclass
+    or user wants. It could be just the element number, or a key into
+    a database with lots of more element attributes. The Geometry class
+    provides methods to handle these property numbers.
+
+    The Geometry class provides a separate mechanism to store attributes
+    related to how the geometry should be rendered. For this purpose
+    the class defines an ``attrib`` attribute which is an object of
+    class :class:`~attributes.Attributes`. This attribute is callable
+    to set any key/value pairs in its dict. For example,
+    ``F.attrib(color=yellow)`` will make the object F always be drawn
+    in yellow.
+
+    The Geometry class provides for adding fields to instances of the
+    derived classes. Fields are numerical data (scalar or vectorial)
+    that are defined over the geometry. For example, if the geometry
+    represents a surface, the gaussian curvature of that surface is a
+    field defined over the surface. Field data are stored in
+    :class:`~field.Field` objects and the Geometry object stores them
+    internally in a dict object with the field name as key. The dict is
+    kept in an attribute ``fields`` that is only created when the first
+    Field is added to the object.
+
+    Finally, the Geometry class also provides the interface for storing
+    the Geometry object on a file in pyFormex's own 'pgf' format.
+
+
+    Note
+    ----
+    When subclassing the Geometry class, care should be taken to obey
+    some rules in order for all the above to work properly.
+    See `UserGuide`.
+
+
+    Attributes
+    ----------
+    coords: :class:`~coords.Coords`
+        A Coords object that holds the coordinates of the points required
+        to describe the type of geometry.
+    prop: int array
+        Element property numbers. This is a 1-dim int array with length
+        :meth:`nelems`. Each element of the
+        Geometry can thus be assigned an integer value. It is up the
+        the subclass to define if and how its instances are divided into
+        elements, and how to use this element property number.
+    attrib: :class:`~attributes.Attributes`
+        An Attributes object that is primarily used to define persisting
+        drawing attributes (like color) for the Geometry object.
+    fields: OrderedDict
+        A dict with the Fields defined on the object. This atribute only
+        exists when at least one Field has been defined. See :meth:`addField`.
+
     """
 
     def __init__(self):
         """Initialize a Geometry"""
         self.prop = None
+        self.coords = None
         self.attrib = Attributes()
 
 
-    ########### Information from the coords #################
-
-    def _coords_method(func):
-        """Call a method on the .coords attribute of the object.
-
-        This is a decorator function.
-        """
-        coords_func = getattr(Coords, func.__name__)
-        def newf(self,*args,**kargs):
-            """Call the Coords %s method on the coords attribute"""
-            return coords_func(self.coords,*args,**kargs)
-        newf.__name__ = func.__name__
-        newf.__doc__ ="""Call '%s' method on the coords attribute of the Geometry object.
-
-        See :meth:`coords.Coords.%s` for details.
-""" % (func.__name__, func.__name__)
-        return newf
-
-    ########### Change the coords #################
-
-    def _coords_transform(func):
-        """Perform a transformation on the .coords attribute of the object.
-
-        This is a decorator function.
-        """
-        coords_func = getattr(Coords, func.__name__)
-        def newf(self,*args,**kargs):
-            """Performs the Coords %s transformation on the coords attribute"""
-            return self._set_coords(coords_func(self.coords,*args,**kargs))
-        newf.__name__ = func.__name__
-        newf.__doc__ ="""Apply '%s' transformation to the Geometry object.
-
-        See :meth:`coords.Coords.%s` for details.
-""" % (func.__name__, func.__name__)
-        return newf
+    ##########################################################################
+    #
+    #   Set the coords
+    #
+    ##########################################################################
 
 
     def _set_coords_inplace(self, coords):
@@ -225,123 +223,13 @@ class Geometry(object):
         """
         return self.copy()._set_coords_inplace(coords)
 
+
+    # The default _set_coords inherited by subclasses
     _set_coords = _set_coords_copy
 
-
-    def nelems(self):
-        """Return the number of elements in the Geometry.
-
-        This method should be implemented by the derived classes.
-        For the (empty) Geometry class it always returns 0.
-        """
-        return 0
-
-
-##############################################################################
-#
-#  These are the methods that change a Geometry !
-#
-##############################################################################
-
-    def setProp(self,prop=None,blocks=None):
-        """Create or destroy the property array for the Geometry.
-
-        A property array is a rank-1 integer array with dimension equal
-        to the number of elements in the Geometry. Each element thus has its
-        own property number. These numbers can be used for any purpose.
-        They play an import role when creating new geometry: new elements
-        inherit the property number of their parent element.
-        Properties are also preserved on most geometrical transformations.
-
-        Because elements with different property numbers can be drawn in
-        different colors, the property numbers are also often used to impose
-        color.
-
-        Parameters:
-
-        - `prop`: a single integer value or a list/array of integer values.
-          If the number of passed values is less than the number of elements,
-          they wil be repeated. If you give more, they will be ignored.
-
-          The special value 'range' will set the property numbers
-          equal to the element number.
-
-          A value None (default) removes the properties from the Geometry.
-
-        - `blocks`: a single integer value or a list/array of integer values.
-          Every prop will be repeated the corresponding number of times
-          specified in blocks.
-
-        Returns the Geometry with the new properties inserted or with the
-          properties deleted (if argument is None).
-          Notice that unlike most other Geometry methods, this method changes
-          (and returns) the existing object.
-        """
-        if prop is None:
-            self.prop = None
-        else:
-            if isinstance(prop,str):
-                if prop == 'range':
-                    prop = np.arange(self.nelems())
-            else:
-                prop = np.array(prop)
-
-            if blocks is not None:
-                if isinstance(blocks, int):
-                    blocks = [blocks]
-                blocks = np.resize(blocks, prop.ravel().shape)
-                prop = np.concatenate([np.resize(p, b) for p, b in zip(prop, blocks)]).astype(Int)
-
-            self.prop = self.toProp(prop)
-        return self
-
-
-##############################################################################
-#
-#  All other methods leave the object untouched, and return a copy instead.
-#
-##############################################################################
-
-    def toProp(self, prop):
-        """Converts the argument into a legal set of properties for the object.
-
-        The conversion involves resizing the argument to a 1D array of
-        length self.nelems(), and converting the data type to integer.
-        """
-        return np.resize(prop, (self.nelems(),)).astype(Int)
-
-
-    def whereProp(self, val):
-        """Return the numbers of the elements with property val.
-
-        val is either a single integer, or a list/array of integers.
-        The return value is an array holding all the numbers of all the
-        elements that have the property val, resp. one of the values in val.
-
-        If the object has no properties, a empty array is returned.
-        """
-        if self.prop is not None and np.array(val).size > 0:
-            return np.concatenate([np.where(self.prop==v)[0] for v in np.unique(np.array(val))])
-        return np.array([], dtype=Int)
-
-
-    ########### Return information about the coords #################
-
-    def getCoords(self):
-        """Get the coords data.
-
-        Returns the full array of coordinates stored in the Geometry object.
-        Note that subclasses may store more points in this array than are used
-        to define the geometry.
-        """
-        return self.coords
-
-
-    def points(self):
-        return self.coords.points()
     @property
     def x(self):
-        return self.coords.x
+        return self.coords.y
     @property
     def y(self):
         return self.coords.y
@@ -381,68 +269,152 @@ class Geometry(object):
     @xyz.setter
     def xyz(self, value):
         self.coords.xyz = value
-    def bbox(self):
-        return self.coords.bbox()
-    def center(self):
-        return self.coords.center()
-    def bboxPoint(self,*args,**kargs):
-        return self.coords.bboxPoint(*args,**kargs)
-    def centroid(self):
-        return self.coords.centroid()
-    def sizes(self):
-        return self.coords.sizes()
-    def dsize(self):
-        return self.coords.dsize()
-    def bsphere(self):
-        return self.coords.bsphere()
-    def bboxes(self):
-        return self.coords.bboxes()
-    def inertia(self,*args,**kargs):
-        return self.coords.inertia(*args,**kargs)
-    def principalCS(self,*args,**kargs):
-        return self.coords.principalCS(*args,**kargs)
-    def principalSizes(self):
-        return self.coords.principalSizes()
-    def principalBbox(self):
-        return self.coords.principalBbox()
-    def convexHull(self,dir=None,return_mesh=True):
-        """Return the convex hull of a Coords.
 
-        This works like :meth:`Coords.convexHull`, but has return_mesh=True
-        as default. It is equivalent with::
 
-          self.coords.convexHull(dir,return_mesh)
+    ##########################################################################
+    #
+    #   Return information about the coords
+    #
+    ##########################################################################
+
+
+    def nelems(self):
+        """Return the number of elements in the Geometry.
+
+        Returns
+        -------
+        int
+            The number of elements in the Geometry. This should be
+            implemented by the derived class. The Geometry base class
+            always returns 0.
+        """
+        return 0
+
+
+    def level(self):
+        """Return the dimensionality of the Geometry
+
+        The level of a :class:`Geometry` is the dimensionality of the
+        geometric object(s) represented:
+
+        - 0: points
+        - 1: line objects
+        - 2: surface objects
+        - 3: volume objects
+
+        Returns
+        -------
+        int
+            The level of the Geometry, or -1 if it is unknown. This
+            should be implemented by the derived class. The Geometry
+            base class always returns -1.
 
         """
-        return self.coords.convexHull(dir,return_mesh)
+        return -1
 
 
     def info(self):
-        return "Geometry: coords shape = %s; level = %s" % (self.coords.shape, self.level())
-    def level(self):
-        """Return the dimensionality of the Geometry, or -1 if unknown"""
-        return -1
+        """Return a short string representation about the object
 
+        """
+        return "Geometry: coords shape = %s; level = %s" % (
+            self.coords.shape, self.level())
+
+
+    def _coords_method(func):
+        """Call a method on the .coords attribute of the object.
+
+        This is a decorator function.
+        """
+        coords_func = getattr(Coords, func.__name__)
+        def newf(self,*args,**kargs):
+            """Call the Coords %s method on the coords attribute"""
+            return coords_func(self.coords,*args,**kargs)
+        newf.__name__ = func.__name__
+        newf.__doc__ ="""Call :meth:`~coords.Coords.%s` method on the ``coords`` attribute of the Geometry object.
+
+        See :meth:`coords.Coords.%s` for details.
+""" % (func.__name__, func.__name__)
+        return newf
+
+
+    @_coords_method
+    def points(self):
+        pass
+    @_coords_method
+    def bbox(self):
+        pass
+    @_coords_method
+    def center(self):
+        pass
+    @_coords_method
+    def bboxPoint(self,*args,**kargs):
+        pass
+    @_coords_method
+    def centroid(self):
+        pass
+    @_coords_method
+    def sizes(self):
+        pass
+    @_coords_method
+    def dsize(self):
+        pass
+    @_coords_method
+    def bsphere(self):
+        pass
+    @_coords_method
+    def bboxes(self):
+        pass
+    @_coords_method
+    def inertia(self,*args,**kargs):
+        pass
+    @_coords_method
+    def principalCS(self,*args,**kargs):
+        pass
+    @_coords_method
+    def principalSizes(self):
+        pass
+    @_coords_method
     def distanceFromPlane(self,*args,**kargs):
-        return self.coords.distanceFromPlane(*args,**kargs)
+        pass
+    @_coords_method
     def distanceFromLine(self,*args,**kargs):
-        return self.coords.distanceFromLine(*args,**kargs)
+        pass
+    @_coords_method
     def distanceFromPoint(self,*args,**kargs):
-        return self.coords.distanceFromPoint(*args,**kargs)
+        pass
+    @_coords_method
     def directionalSize(self,*args,**kargs):
-        return self.coords.directionalSize(*args,**kargs)
+        pass
+    @_coords_method
     def directionalWidth(self,*args,**kargs):
-        return self.coords.directionalWidth(*args,**kargs)
+        pass
+    @_coords_method
     def directionalExtremes(self,*args,**kargs):
-        return self.coords.directionalExtremes(*args,**kargs)
+        pass
+
+
+    def convexHull(self,dir=None,return_mesh=True):
+        """Return the convex hull of a Geometry.
+
+        This is the :meth:`~coords.Coords.convexHull` applied to the
+        ``coords`` attribute, but it has ``return_mesh=True`` as
+        default.
+
+        Returns
+        -------
+        Mesh
+            The convex hull of the geometry.
+        """
+        return self.coords.convexHull(dir,return_mesh)
 
 
     def testBbox(self,bb,dirs=(0,1,2),nodes='any',atol=0.):
         """Test which part of a Formex or Mesh is inside a given bbox.
 
         The Geometry object needs to have a :meth:`test` method,
-        This is the case for the :class:`Formex` anf :class:`Mesh`
-        classes.
+        This is the case for the :class:`~formex.Formex` and
+        :class:`~mesh.Mesh` classes.
         The test can be applied in 1, 2 or 3 viewing directions.
 
         Parameters
@@ -452,7 +424,7 @@ class Geometry(object):
         dirs: tuple of ints (0,1,2)
             The viewing directions in which to check the bbox bounds.
         nodes:
-            As in :meth:`Formex.test` or :meth:`Mesh.test`.
+            Same as in :meth:`formex.Formex.test` or :meth:`mesh.Mesh.test`.
 
         Returns
         -------
@@ -464,176 +436,27 @@ class Geometry(object):
         return np.stack(test).all(axis=0)
 
 
-    def __str__(self):
-        return self.coords.__str__()
-
-    ########### Return a copy or selection #################
-
-    def copy(self):
-        """Return a deep copy of the Geometry  object.
-
-        The returned object is an exact copy of the input, but has
-        all of its data independent of the former.
-        """
-        from copy import deepcopy
-        return deepcopy(self)
-
-
-    @utils.warning("warn_select_changed")
-    def select(self,sel,compact=False):
-        """Return a Geometry only containing the selected elements.
-
-        Parameters:
-
-        - `sel`: an object that can be used as an index in an array:
-
-          - a single element number
-          - a list, or array, of element numbers
-          - a bool list, or array, of length self.nelems(), where True values
-            flag the elements to be selected
-
-        - `compact`: boolean. Only useful for Mesh type Geometries.
-          If True (default), the returned Mesh will be compacted, i.e.
-          the unused nodes are removed and the nodes are renumbered from
-          zero. If False, returns the node set and numbers unchanged.
-
-        Returns a Geometry (or subclass) with only the selected elements.
-
-        See :meth:`cselect` for the complementary operation.
-        """
-        return self._select(sel, compact=compact)
-
-
-    @utils.warning("warn_select_changed")
-    def cselect(self,sel,compact=False):
-        """Return a Geometry with the selected elements removed.
-
-        Parameters:
-
-        - `sel`: an object that can be used as an index in an array:
-
-          - a single element number
-          - a list, or array, of element numbers
-          - a bool list, or array, of length self.nelems(), where True values
-            flag the elements to be selected
-
-        - `compact`: boolean. Only useful for Mesh type Geometries.
-          If True (default), the returned Mesh will be compacted, i.e.
-          the unused nodes are removed and the nodes are renumbered from
-          zero. If False, returns the node set and numbers unchanged.
-        - `sel`: an object that can be used as an index in the
-          `elems` array, such as
-
-          - a single element number
-          - a list, or array, of element numbers
-          - a bool list, or array, of length self.nelems(), where True values
-            flag the elements to be selected
-
-        - `compact`: boolean. Only useful for Mesh type Geometries.
-          If True (default), the returned Mesh will be compacted, i.e.
-          the unused nodes are removed and the nodes are renumbered from
-          zero. If False, returns the node set and numbers unchanged.
-
-        Returns a Geometry (or subclass) with all but the selected elements.
-
-        This is the complimentary operation of :meth:`select`.
-        """
-        return self._select(at.complement(sel, self.nelems()), compact=compact)
-
-
-    @utils.warning("warn_clip_changed")
-    def clip(self, sel):
-        """Return a Geometry only containing the selected elements.
-
-        For a Formex, this is equivalent with select(sel).
-        For a Mesh, this is equivalent with select(sel,compact=True).
-
-        See :meth:`select` for more information.
-        """
-        return self.select(sel, compact=True)
-
-
-    @utils.warning("warn_clip_changed")
-    def cclip(self, sel):
-        """Return a Geometry with the selected elements removed.
-
-        For a Formex, this is equivalent with cselect(sel).
-        For a Mesh, this is equivalent with cselect(sel,compact=True).
-
-        See :meth:`cselect` for more information.
-
-        This is the complimentary operation of :meth:`clip`.
-        """
-        return self.cselect(sel, compact=True)
-
-
-    def selectProp(self, val, compact=False):
-        """Return an object which holds only the elements with property val.
-
-        val is either a single integer, or a list/array of integers.
-        The return value is a object holding all the elements that
-        have the property val, resp. one of the values in val.
-        The returned object inherits the matching properties.
-
-        If the object has no properties, a copy with all elements is returned.
-        """
-        if self.prop is None:
-            return self.copy()
-        else:
-            return self._select(self.whereProp(val), compact=compact)
-
-
-    def cselectProp(self, val, compact=False):
-        """Return an object without the elements with property `val`.
-
-        This is the complementary method of selectProp.
-        val is either a single integer, or a list/array of integers.
-        The return value is a object holding all the elements that do not
-        have the property val, resp. one of the values in val.
-        The returned object inherits the matching properties.
-
-        If the object has no properties, a copy with all elements is returned.
-        """
-        if self.prop is None:
-            return self.copy()
-        else:
-            return self.cselect(self.whereProp(val), compact=compact)
-
-
-    def splitProp(self,prop=None,compact=True):
-        """Partition a Geometry (Formex/Mesh) according to the values in prop.
-
-        Parameters:
-
-        - `prop`: an int array with length self.nelems(), or None. If None,
-          the `prop` attribute of the Geometry is used.
-
-        Returns a list of Geometry objects of the same type as the input.
-        Each object contains all the elements having the same value of `prop`.
-        The number of objects in the list is equal to the number of unique
-        values in `prop`. The list is sorted in ascending order of their
-        `prop` value.
-
-        If `prop` is None and the the object has no `prop` attribute, an empty
-        list is returned.
-        """
-        if prop is None:
-            prop = self.prop
-        else:
-            prop = self.toProp(prop)
-        if prop is None:
-            split = []
-        else:
-            split = [ self.select(prop==p,compact=compact) for p in np.unique(prop) ]
-        return List(split)
-
-
     ########### Coords transformations #################
+
+    def _coords_transform(func):
+        """Perform a transformation on the .coords attribute of the object.
+
+        This is a decorator function.
+        """
+        coords_func = getattr(Coords, func.__name__)
+        def newf(self,*args,**kargs):
+            """Apply a transformation to the coords attribute"""
+            return self._set_coords(coords_func(self.coords,*args,**kargs))
+        newf.__name__ = func.__name__
+        newf.__doc__ ="""Apply the :class:`~coords.Coords.%s` transformation to the Geometry object.
+
+        See :meth:`coords.Coords.%s` for details.
+""" % (func.__name__, func.__name__)
+        return newf
 
     @_coords_transform
     def scale(self,*args,**kargs):
         pass
-
 
     def resized(self,size=1.,tol=1.e-5):
         """Return a copy of the Geometry scaled to the given size.
@@ -644,9 +467,8 @@ class Geometry(object):
         Directions for which the geometry has a size smaller than tol times
         the maximum size are not rescaled.
         """
-        from numpy import resize
         s = self.sizes()
-        size = Coords(resize(size, (3,)))
+        size = Coords(np.resize(size, (3,)))
         ignore = s<tol*s.max()
         s[ignore] = size[ignore]
         return self.scale(size/s)
@@ -683,10 +505,11 @@ class Geometry(object):
     def fromCS(self,*args,**kargs):
         pass
     @_coords_transform
+    def transformCS(self,*args,**kargs):
+        pass
+    @_coords_transform
     def position(self,*args,**kargs):
         pass
-
-
     @_coords_transform
     def cylindrical(self,*args,**kargs):
         pass
@@ -720,7 +543,6 @@ class Geometry(object):
     @_coords_transform
     def mapd(self,*args,**kargs):
         pass
-
     @_coords_transform
     def copyAxes(self,*args,**kargs):
         pass
@@ -730,7 +552,6 @@ class Geometry(object):
     @_coords_transform
     def rollAxes(self,*args,**kargs):
         pass
-
     @_coords_transform
     def projectOnPlane(self,*args,**kargs):
         pass
@@ -744,9 +565,6 @@ class Geometry(object):
     def isopar(self,*args,**kargs):
         pass
     @_coords_transform
-    def transformCS(self,*args,**kargs):
-        pass
-    @_coords_transform
     def addNoise(self,*args,**kargs):
         pass
 
@@ -754,9 +572,368 @@ class Geometry(object):
     trl = translate
 
 
+    ##########################################################################
+    #
+    #  Operations on property numbers
+    #
+    ##########################################################################
+
+    def setProp(self,prop=None):
+        """Create or destroy the property array for the Geometry.
+
+        A property array is a 1-dim integer array with length equal
+        to the number of elements in the Geometry. Each element thus has its
+        own property number. These numbers can be used for any purpose.
+        In derived classes like :class:`~formex.Formex` and :class`~mesh.Mesh`
+        they play an import role when creating new geometry: new elements
+        inherit the property number of their parent element.
+        Properties are also preserved on pure coordinate transformations.
+
+        Because elements with different property numbers can be drawn in
+        different colors, the property numbers are also often used to impose
+        color.
+
+        Parameters
+        ----------
+        prop: int, int array-like or 'range'
+            The property number(s) to assign to the elements. If a single int,
+            all elements get the same property value.
+            If the number of passed values is less than the number of elements,
+            the list will be repeated. If more values are passed than the
+            number of elements, the excess ones are ignored.
+
+            A special value ``'range'`` may be given to set the property
+            numbers equal to the element number. This is equivalent to
+            passing ``arange(self.nelems())``.
+
+            A value None (default) removes the properties from the Geometry.
+
+        Returns
+        -------
+            The calling object ``self``, with the new properties inserted
+            or with the properties deleted if argument is None.
+
+        Note
+        ----
+        This is one of the few operations that change the object in-place.
+        It still returns the object itself, so that this operation can be
+        used in a chain with other operations.
+
+        See Also
+        --------
+        toProp: Create a valid set of properties for the object
+        whereProp: Find the elements having some property value
+
+        """
+        if prop is None:
+            self.prop = None
+        else:
+            if isinstance(prop,str):
+                if prop == 'range':
+                    prop = np.arange(self.nelems())
+            self.prop = self.toProp(prop)
+        return self
+
+
+    def toProp(self, prop):
+        """Create a valid set of properties for the object.
+
+        Parameters
+        ----------
+        prop: int or int array-like
+            The property values to turn into a valid set for the object.
+            If a single int, all elements get the same property value.
+            If the number of passed values is less than the number of elements,
+            the list will be repeated. If more values are passed than the
+            number of elements, the excess ones are ignored.
+
+        Returns
+        -------
+        int array
+            A 1-dim int array that is valid as a property array for
+            the Geometry object. The length of the array will is
+            ``self.nelems()`` and the dtype is :attr:`~arraytools.Int`.
+
+        See Also
+        --------
+        setProp: Set the properties for the object
+        whereProp: Find the elements having some property value
+
+        Note
+        ----
+        When you set the properties (using :meth:`setProp`) you do not
+        need to call this method to validate the properties. It is implicitely
+        called from :meth:`setProp`.
+
+        """
+        prop = at.checkArray1D(prop,kind='i')
+        return np.resize(prop, (self.nelems(),)).astype(at.Int)
+
+
+    def whereProp(self, prop):
+        """Find the elements having some property value.
+
+        Parameters
+        ----------
+        prop: int or int array-like
+            The property value(s) to be found.
+
+        Returns
+        -------
+        int array
+           A 1-dim int array with the indices of all the elements that
+           have the property value ``prop``, or one of the values in ``prop``.
+
+           If the object has no properties, an empty array is returned.
+
+        See Also
+        --------
+        setProp: Set the properties for the object
+        toProp: Create a valid set of properties for the object
+        selectProp: Return a Geometry object with only the matching elements
+
+        """
+        if self.prop:
+            prop = np.unique(prop)
+            if prop.size > 0:
+                return np.concatenate([np.where(self.prop==v)[0] for v in prop])
+        return np.array([], dtype=at.Int)
+
+
+    ##########################################################################
+    #
+    #  Making copies and selections
+    #
+    ##########################################################################
+
+    def copy(self):
+        """Return a deep copy of the Geometry  object.
+
+        Returns
+        -------
+        Geometry (or subclass) object
+            An object of the same class as the caller, having all the
+            same data (for :attr:`coords`, :attr:`prop`, :attr:`attrib`,
+            :attr:`fields`, and any other attributes possibly set by the
+            subclass), but not sharing any data with the original object.
+
+        Note
+        ----
+        This is seldomly used, because it may cause wildly superfluous
+        copying of data. Only used it if you absolutely require data
+        that are independent of those of the caller.
+        """
+        from copy import deepcopy
+        return deepcopy(self)
+
+
+    @utils.warning("warn_select_changed")
+    def select(self,sel,compact=False):
+        """Select some element(s) from a Geometry.
+
+        Parameters
+        ----------
+        sel: index-like
+            The index of element(s) to be selected. This can be anything that
+            can be used as an index in an array:
+
+                - a single element number
+                - a list, or array, of element numbers
+                - a bool list, or array, of length self.nelems(),
+                  where True values flag the elements to be selected
+        compact: bool, optional
+            This option is only useful for subclasses that have a
+            ``compact`` method, such as :class:`mesh.Mesh` and its subclasses.
+            If True, the returned object will be compacted, i.e.
+            unused nodes are removed and the nodes are renumbered from
+            zero. If False (default), the node set and numbers
+            are returned unchanged.
+
+        Returns
+        -------
+        Geometry (or subclass) object
+            An object of the same class as the caller, but only containing
+            the selected elements.
+
+        See Also
+        --------
+        cselect: Return all but the selected elements.
+        clip: Like select, but with compact=True as default.
+
+        """
+        return self._select(sel, compact=compact)
+
+
+    @utils.warning("warn_select_changed")
+    def cselect(self,sel,compact=False):
+        """Return the Geometry with the selected elements removed.
+
+        Parameters
+        ----------
+        sel: index-like
+            The index of element(s) to be selected. This can be anything that
+            can be used as an index in an array:
+
+                - a single element number
+                - a list, or array, of element numbers
+                - a bool list, or array, of length self.nelems(),
+                  where True values flag the elements to be selected
+        compact: bool, optional
+            This option is only useful for subclasses that have a
+            ``compact`` method, such as :class:`mesh.Mesh` and its subclasses.
+            If True, the returned object will be compacted, i.e.
+            unused nodes are removed and the nodes are renumbered from
+            zero. If False (default), the node set and numbers
+            are returned unchanged.
+
+        Returns
+        -------
+        Geometry (or subclass) object
+            An object of the same class as the caller, but containing
+            all but the selected elements.
+
+        See Also
+        --------
+        select: Return a Geometry with only the selected elements.
+        cclip: Like cselect, but with compact=True as default.
+
+        """
+        return self._select(at.complement(sel, self.nelems()), compact=compact)
+
+
+    @utils.warning("warn_clip_changed")
+    def clip(self, sel):
+        """Return a Geometry only containing the selected elements.
+
+        This is equivalent with :meth:`select` but having ``compact=True``
+        as default.
+
+        See Also
+        --------
+        select: Return a Geometry with only the selected elements.
+        cclip: The complement of clip, returning all but the selected elements.
+
+        """
+        return self.select(sel, compact=True)
+
+
+    @utils.warning("warn_clip_changed")
+    def cclip(self, sel):
+        """Return a Geometry with the selected elements removed.
+
+        This is equivalent with :meth:`select` but having ``compact=True``
+        as default.
+
+        See Also
+        --------
+        cselect: Return a Geometry with only the selected elements.
+        clip: The complement of cclip, returning only the selected elements.
+        """
+        return self.cselect(sel, compact=True)
+
+
+    def selectProp(self, prop, compact=False):
+        """Select elements by their property value.
+
+        Parameters
+        ----------
+        prop: int or int array-like
+            The property value(s) for which the elements should be selected.
+
+        Returns
+        -------
+        Geometry (or subclass) object
+            An object of the same class as the caller, but only containing
+            the elements that have a property value equal to ``prop``, or
+            one of the values in ``prop``.
+            If the input object has no properties, a copy containing all
+            elements is returned.
+
+        See Also
+        --------
+        cselectProp: Return all but the elements with property ``prop``.
+        whereProp: Get the numbers of the elements having a specified property.
+        select: Select the elements with the specified indices.
+
+        """
+        if self.prop is None:
+            return self.copy()
+        else:
+            return self._select(self.whereProp(prop), compact=compact)
+
+
+    def cselectProp(self, val, compact=False):
+        """Return an object without the elements with property `val`.
+
+        Parameters
+        ----------
+        prop: int or int array-like
+            The property value(s) of the elements that should be left out.
+
+        Returns
+        -------
+        Geometry (or subclass) object
+            An object of the same class as the caller, with all but
+            the elements that have a property value equal to ``prop``, or
+            one of the values in ``prop``.
+            If the input object has no properties, a copy containing all
+            elements is returned.
+
+        See Also
+        --------
+        selectProp: Return only the elements with property ``prop``.
+        whereProp: Get the numbers of the elements having a specified property.
+        cselect: Remove elements by their index.
+
+        """
+        if self.prop is None:
+            return self.copy()
+        else:
+            return self.cselect(self.whereProp(prop), compact=compact)
+
+
+    def splitProp(self,prop=None,compact=True):
+        """Partition a Geometry according to the values in prop.
+
+        Parameters
+        ----------
+        prop: int array-like, optional
+            A 1-dim int array with length ``self.nelems()`` to be used in place
+            of the objects own :attr:`prop` attribute. If None (default),
+            the latter will be used.
+
+        Returns
+        -------
+        :class:`~olist.List` of Geometry objects
+            A list of objects of the same class as the caller.
+            Each object in the list contains all the elements having the
+            same value of `prop`. The number of objects in the list is
+            equal to the number of unique values in `prop`. The list is
+            sorted in ascending order of the `prop` value.
+
+            If `prop` is None and the the object has no `prop` attribute,
+            an empty list is returned.
+        """
+        if prop is None:
+            prop = self.prop
+        else:
+            prop = self.toProp(prop)
+        if prop is None:
+            split = []
+        else:
+            split = [ self.select(prop==p,compact=compact) for p in np.unique(prop) ]
+        return List(split)
+
+
+    ##########################################################################
+    #
+    #  Operations on fields
+    #
+    ##########################################################################
+
     @property
     def fields(self):
-        """Return the Fields dict of this Geometry.
+        """Return the Fields dict of the Geometry.
 
         If the Geometry has no Fields, an empty dict is returned.
         """
@@ -767,19 +944,41 @@ class Geometry(object):
 
 
     def addField(self,fldtype,data,fldname):
-        """Add a data field to the geometry.
+        """Add :class:`~field.Field` data to the :class:`Geometry`.
 
-        Add a scalar or vectorial field defined over the domain of the
-        Geometry. This creates a :class:`field.Field` instance with the specified
-        parameters and adds it to the Geometry object.
-        Fields stored inside a Geometry object are exported to PGF file
-        whenever the object is exported.
+        Field data are scalar or vectorial data defined over the
+        Geometry. This convenience function creates a :class:`~field.Field`
+        object with the specified data and adds it to the Geometry object's
+        :attr:`fields` dict.
 
-        Parameters:
+        Parameters
+        ----------
+        fldtype: str
+            The field type. See :class:`~field.Field` for details.
+        data: array-like
+            The field data. See :class:`~field.Field` for details.
+        fldname: str
+            The field name. See :class:`~field.Field` for details. This name
+            is also used as key to store the Field in the :attr:`fields`
+            dict.
 
-        - `fldtype`, `data`, `fldname`: are passed together with the
-          Geometry object to the Field initialization. See :class:`field.Field`
-          for details.
+        Returns
+        -------
+        :class:`~field.Field`
+            The constructed and stored Field object.
+
+        Note
+        ----
+        Whenever a Geometry object is exported to a PGF file,
+        all Fields stored inside the Geometry object are included
+        in the PGF file.
+
+        See Also
+        --------
+        getField: Retrieve a Field by its name.
+        delField: Deleted a Field.
+        convertField: Convert the Field to another Field type.
+        fieldReport: Return a short report of the stored Fields
 
         """
         from pyformex.field import Field
@@ -788,7 +987,7 @@ class Geometry(object):
             raise ValueError("Can not add field of type '%s' to a %s" % (fldtype,self.__class__.__name__))
 
         fld = Field(self,fldtype,data,fldname)
-        self.add_field(fld)
+        return self.add_field(fld)
 
 
     def add_field(self,field):
@@ -796,46 +995,97 @@ class Geometry(object):
         if not hasattr(self,'_fields'):
             self._fields = OrderedDict()
         self._fields[field.fldname] = field
-
-
-    def convertField(self,fldname,totype,toname):
-        """Convert the data field with the specified name.
-
-        If the data field does not exist, returns None
-        """
-        if fldname in self.fields:
-            fld = self.fields[fldname].convert(totype,toname)
-            self.add_field(fld)
+        return field
 
 
     def getField(self,fldname):
         """Get the data field with the specified name.
 
-        If the data field does not exist, returns None
+        Parameters
+        ----------
+        fldname: str
+            The name of the Field to retrieve.
+
+        Returns
+        -------
+        :class:`~field.Field`
+            The data field with the specified name, if it exists
+            in the Geometry object's :attr:`fields`.
+            Returns None if no such key exists.
         """
         if fldname in self.fields:
             return self.fields[fldname]
 
 
     def delField(self,fldname):
-        """Delete the Field with the given name.
+        """Delete the Field with the specified name.
 
-        A nonexisting name is silently ignored.
+        Parameters
+        ----------
+        fldname: str
+            The name of the Field to delete from the Geometry object.
+            A nonexisting name is silently ignored.
+
+        Returns
+        -------
+        None
         """
         if fldname in self.fields:
             del self.fields[fldname]
 
 
+    def convertField(self,fldname,totype,toname):
+        """Convert the data field with the specified name to another type.
+
+        Parameters
+        ----------
+        fldname: str
+            The name of the data Field to convert to another type.
+            A nonexisting name is silently ignored.
+        totype: str
+            The field type to convert to.
+            See :class:`~field.Field` for details.
+        toname: str
+            The name of the new (converted) Field (and key to store it).
+            If the same name is specified as the old Field, that one will
+            be overwritten by the new. Otherwise, both will be kept in the
+            Geometry object's :attr:`fields` dict.
+
+        Returns
+        -------
+        :class:`~field.Field`
+            The converted and stored data field.
+            Returns None if the original data field does not exist.
+        """
+        if fldname in self.fields:
+            fld = self.fields[fldname].convert(totype,toname)
+            return self.add_field(fld)
+
+
     def fieldReport(self):
-        """Print a short report of the stored fields"""
+        """Return a short report of the stored fields
+
+        Returns
+        -------
+        str
+            A multiline string with the stored Fields' attributes:
+            name, type, dtype and shape.
+
+        """
         return '\n'.join([
             "Field '%s', fldtype '%s', dtype %s, shape %s" % \
             (f.fldname,f.fldtype,f.data.dtype,f.data.shape) \
             for f in self.fields.values() ])
 
 
+    ##########################################################################
+    #
+    #  Export/import to/from PGF files
+    #
+    ##########################################################################
+
     def write(self,filename,sep=' ',mode='w', **kargs):
-        """Write a Geometry to a .pgf file.
+        """Write a Geometry to a PGF file.
 
         This writes the Geometry to a pyFormex Geometry File (PGF) with
         the specified name.
@@ -843,6 +1093,8 @@ class Geometry(object):
         It is a convenient shorthand for::
 
           writeGeomFile(filename, self, sep=sep, mode=mode, **kargs)
+
+        See :func:`~script.writeGeomFile` for details.
 
         """
         from pyformex.script import writeGeomFile
@@ -859,6 +1111,9 @@ class Geometry(object):
         It is a convenient shorthand for::
 
           next(readGeomFile(filename, 1).values())
+
+        See :func:`~script.readGeomFile` for details.
+
         """
         from pyformex.script import readGeomFile
         res = readGeomFile(filename,1)

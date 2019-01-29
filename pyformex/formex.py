@@ -23,10 +23,11 @@
 ##
 """Formex algebra in Python
 
-This module defines the :class:`Formex` class, which is the major class for
-representing geometry in pyFormex. The Formex class implements most
-functionality of Formex algebra in a consistent and easy to understand
-syntax.
+This module defines the :class:`Formex` class, which is one of the two
+major classes for representing geometry in pyFormex (the other one being
+:class:`~mesh.Mesh`). The Formex class represents geometry as a simple
+3-dim Coords array. This allows an implementation of most functionality
+of Formex algebra with a consistent and easy to use syntax.
 """
 from __future__ import absolute_import, division, print_function
 
@@ -193,8 +194,30 @@ class Formex(Geometry):
     {[0.0,0.0,0.0; 1.0,0.0,0.0; 1.0,1.0,0.0; 0.0,1.0,0.0]}
     >>> print(Formex('2:0123'))
     {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}
-    >>> print(Formex('l:1234'))
+    >>> F = Formex('l:1234')
+    >>> print(F)
     {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 1.0,1.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 0.0,0.0,0.0]}
+    >>> print(F.info())
+    shape    = (4, 2, 3)
+    bbox[lo] = [ 0.  0.  0.]
+    bbox[hi] = [ 1.  1.  0.]
+    center   = [ 0.5  0.5  0. ]
+    maxprop  = None
+    <BLANKLINE>
+    >>> F.x
+    array([[ 0.,  1.],
+           [ 1.,  1.],
+           [ 1.,  0.],
+           [ 0.,  0.]], dtype=float32)
+    >>> F.nelems()
+    4
+    >>> F.level()
+    1
+    >>> F.center()
+    Coords([ 0.5,  0.5,  0. ])
+    >>> F.bboxPoint('+++')
+    Coords([ 1.,  1.,  0.])
+
     """
 
 
@@ -1340,7 +1363,7 @@ maxprop  = %s
 
 #########################################################################
     #
-    # Obsolete and deprecated functions
+    # Obsolete and deprecated methods
     #
 
     nnodes = npoints
@@ -1350,6 +1373,7 @@ maxprop  = %s
 #
 #    Functions which are not Formex class methods
 #
+##################################################
 
 def connect(Flist,nodid=None,bias=None,loop=False,eltype=None):
     """Return a Formex which connects the Formices in list.
