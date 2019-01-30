@@ -78,6 +78,9 @@ prepfix() {
 unpack() {
     [ -d "$PYFDIR" ] && rm -rf $PYFDIR
     tar xf $SOURCE
+    # python setup.py does not understand DESTDIR
+    # so we should not use the upstream Makefile
+    rm $PYFDIR/Makefile
     rsync $TEMPLATES $PYFDIR/debian --exclude .svn -a
     ln -fn ${SOURCE} ${ORIG}
     # For now !!!
@@ -86,10 +89,12 @@ unpack() {
 
 
 build() {
+    (
     rsync debian $PYFDIR -av
     pushd $PYFDIR
     debuild -us -uc
     popd
+    )  | tee $PYFDIR.log
 }
 
 

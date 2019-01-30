@@ -24,8 +24,8 @@ build:
 binary:
 	@echo "=== Installing ==="
 	dh binary --with python2
-#	@echo "=== Installing extra ==="
-#	DESTDIR=$(CURDIR)/debian/tmp make -C $(CURDIR)/pyformex/extra prefix=/usr install
+	@echo "=== Installing extra ==="
+	DESTDIR=$(CURDIR)/debian/tmp make -C $(CURDIR)/pyformex/extra prefix=/usr install
 
 
 binary-arch:
@@ -46,7 +46,7 @@ override_dh_auto_install:
 		mv $(CURDIR)/debian/tmp/usr/lib/$$py/dist-packages/pyformex/doc/* $(CURDIR)/debian/tmp/usr/share/doc/pyformex; \
 		done
 
-#	DESTDIR=$(CURDIR)/debian/tmp make -C $(CURDIR)/pyformex/extra install prefix=/usr
+	DESTDIR=$(CURDIR)/debian/tmp make -C $(CURDIR)/pyformex/extra install prefix=/usr
 
 
 override_dh_install:
