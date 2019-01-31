@@ -114,6 +114,8 @@ class Mesh(Geometry):
     ###################################################################
 
 
+    _exclude_members_ = [ 'matchLowerEntitiesMesh', 'matchFaces' ]
+
     fieldtypes = ['node','elemc','elemn']
 
 
@@ -293,27 +295,6 @@ class Mesh(Geometry):
                 except:
                     raise ValueError("I can not restore a Mesh without eltype")
         self.__dict__.update(state)
-
-
-    def getProp(self):
-        """Return the properties as a numpy array (ndarray)"""
-        return self.prop
-
-
-    def maxProp(self):
-        """Return the highest property value used, or None"""
-        if self.prop is None:
-            return None
-        else:
-            return self.prop.max()
-
-
-    def propSet(self):
-        """Return a list with unique property values."""
-        if self.prop is None:
-            return None
-        else:
-            return unique(self.prop)
 
 
     def shallowCopy(self,prop=None):
@@ -1364,7 +1345,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
 
     def _select(self,selected,compact=True):
-        """_Return a Mesh only holding the selected elements.
+        """Return a Mesh only holding the selected elements.
 
         This is the low level select method. The normal user interface
         is via the Geometry.select method.
@@ -3146,32 +3127,6 @@ def quarterCircle(n1, n2):
     M2 = C0.connect(C1, div=n2)
     return M0+M1+M2
 
-
-########### Deprecated #####################
-
-
-# BV:
-# While this function seems to make sense, it should be avoided
-# The creator of the mesh normally KNOWS the correct connectivity,
-# and should immediately fix it, instead of calculating it from
-# coordinate data
-# It could be used in a general Mesh checking/fixing utility
-
-
-@utils.deprecated_future()
-def correctHexMeshOrientation(hm):
-    """_hexahedral elements have an orientation.
-
-    Some geometrical transformation (e.g. reflect) may produce
-    inconsistent orientation, which results in negative (signed)
-    volume of the hexahedral (triple product).
-    This function fixes the hexahedrals without orientation.
-    """
-    from pyformex.formex import vectorTripleProduct
-    hf=hm.coords[hm.elems]
-    tp=vectorTripleProduct(hf[:, 1]-hf[:, 0], hf[:, 2]-hf[:, 1], hf[:, 4]-hf[:, 0])# from formex.py
-    hm.elems[tp<0.]=hm.elems[tp<0.][:,  [4, 5, 6, 7, 0, 1, 2, 3]]
-    return hm
 
 
 # End

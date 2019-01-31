@@ -429,7 +429,7 @@ class Varray(object):
 
 
     def __next__(self):
-        """_Return the next row of the Varray"""
+        """Return the next row of the Varray"""
         if self._row >= self.nrows:
             raise StopIteration
         row = self[self._row]

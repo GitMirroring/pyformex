@@ -48,6 +48,10 @@ import inspect
 ############# Output formatting ##########################
 
 
+def debug(s):
+    sys.__stderr__.write(s)
+
+
 def indent(s,n):
     """Indent all lines of a multinline string with n blanks."""
     return '\n'.join([ ' '*n + si for si in s.split('\n') ])
@@ -125,10 +129,12 @@ def ship_functions(members=[]):
     if members:
         ship("""   :members: %s""" % (','.join(members)))
 
-def ship_class(name,members=[]):
+def ship_class(name,members=[],exclude=[]):
     ship("""
    .. autoclass:: %s
       :members: %s""" % (name,','.join(members)))
+    if exclude:
+        ship("      :exclude-members: %s" % ','.join(exclude))
 
 def ship_attribute(name):
     ship("   .. autodata:: %s" % name)
@@ -163,6 +169,15 @@ def function_key(i):
     obj = i[1]
     return obj.__code__.co_firstlineno
 
+def property_key(i):
+    obj = i[1]
+    if hasattr(obj,'fget'):
+        val = obj.fget.__code__.co_firstlineno
+    else:
+        val = 0
+    #print("Property %s is at %s\n" % (i[0],val))
+    return val
+
 def class_key(i):
     obj = i[1]
     try:
@@ -175,17 +190,40 @@ def class_key(i):
 
 
 def do_class(name,obj):
-    # get class properties#
-    #props = inspect.getmembers(obj,inspect.isdatadescriptor)
-    #props = [ p[0] for p in props if isinstance(p[1],property) ]
-    props = []
-    # get class methods #
-    methods = inspect.getmembers(obj,inspect.ismethod)
-    methods = filter_names(methods)
-    methods = filter_docstrings(methods)
-    methods = sorted(methods,key=function_key)
-    names = [ f[0] for f in methods ]
-    ship_class(name,props+names)
+
+    # Check if _members_ attribute exists
+    try:
+        members = getattr(obj,'_members_')
+    except:
+        members = []
+    try:
+        exclude = getattr(obj,'_exclude_members_')
+    except:
+        exclude = []
+
+    ship_class(name,members=members,exclude=exclude)
+    return
+
+    # # get class attributes
+    # try:
+    #     attrnames = getattr(obj,'_attributes_')
+    # except:
+    #     attrnames = []
+
+    # # get class properties#
+    # # props = inspect.getmembers(obj,inspect.isdatadescriptor)
+    # # props = [ p for p in props if isinstance(p[1],property) ]
+    # # props = filter_names(props)
+    # # props = filter_docstrings(props)
+    # # props = sorted(props,key=property_key)
+    # props = []
+    # # get class methods #
+    # methods = inspect.getmembers(obj,inspect.ismethod)
+    # methods = filter_names(methods)
+    # methods = filter_docstrings(methods)
+    # methods = sorted(methods,key=function_key)
+    # names = [ f[0] for f in props+methods ]
+    # ship_class(name,attrnames+names)
 
 
 def do_list(module):

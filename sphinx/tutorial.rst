@@ -1,5 +1,5 @@
-.. 
-  
+..
+
 ..
   This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,21 +8,21 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: gui.inc
 .. include:: links.inc
@@ -341,8 +341,8 @@ numerical arrays in Python.
 
 .. _sec:formex:
 
-The Formex data model
-=====================
+Formex data model
+=================
 
 .. index::
    single: Formex

@@ -51,20 +51,24 @@ class Geometry(object):
 
     The basic entity of geometry is the point, defined by its coordinates.
     The Geometry class expects these to be stored in a :class:`~coords.Coords`
-    object assigned to the ``coords`` attribute (it is the responsability
+    object assigned to the :attr:`coords` attribute (it is the responsability
     of the derived class object initialisation to do this).
+
+    The Geometry class exposes the following attributes of the :attr:`coords`
+    attribute, so that they can be directly used on the Geometry object:
+    :attr:`xyz`,
+    :attr:`x`,
+    :attr:`y`,
+    :attr:`z`,
+    :attr:`xy`,
+    :attr:`yz`,
+    :attr:`xz`.
+
     The Geometry class exposes a large set of Coords methods for direct used
     on the derived class objects. These methods are automatically executed
     on the ``coords`` attribute of the object. One set of such methods are
     those returning some information about the Coords:
     :meth:`points`,
-    :meth:`x`,
-    :meth:`y`,
-    :meth:`z`,
-    :meth:`xy`,
-    :meth:`yz`,
-    :meth:`xz`,
-    :meth:`xyz`,
     :meth:`bbox`,
     :meth:`center`,
     :meth:`bboxPoint`,
@@ -81,7 +85,7 @@ class Geometry(object):
     :meth:`distanceFromPoint`,
     :meth:`directionalSize`,
     :meth:`directionalWidth`,
-    :meth:`directionalExtremes`,
+    :meth:`directionalExtremes`.
     Thus, if F is an instance of class :class:`~formex.Formex`, then one
     can use ``F.center()`` as a convenient shorthand for ``F.coords.center()``.
 
@@ -190,6 +194,8 @@ class Geometry(object):
         exists when at least one Field has been defined. See :meth:`addField`.
 
     """
+    #_attributes_ = [ 'xyz', 'x', 'y', 'z', 'xy', 'xz', 'yz' ]
+
 
     def __init__(self):
         """Initialize a Geometry"""
@@ -227,27 +233,48 @@ class Geometry(object):
     # The default _set_coords inherited by subclasses
     _set_coords = _set_coords_copy
 
-    @property
-    def x(self):
-        return self.coords.y
-    @property
-    def y(self):
-        return self.coords.y
-    @property
-    def z(self):
-        return self.coords.z
-    @property
-    def xy(self):
-        return self.coords.xy
-    @property
-    def yz(self):
-        return self.coords.yz
-    @property
-    def xz(self):
-        return self.coords.xz
-    @property
-    def xyz(self):
-        return self.coords.xyz
+
+    def _coords_property1(funcname):
+        """Export a property on the .coords attribute of the object.
+
+        This is NOT a decorator function.
+        It would be good to make it into a decorator though.
+        """
+        doc ="""Return the ``%s`` property of the ``coords`` attribute of the Geometry object.
+
+        See :attr:`coords.Coords.%s` for details.
+""" % (funcname,funcname)
+        return property(lambda s: getattr(s.coords,funcname), doc=doc)
+
+
+    def _coords_property3(func):
+        """Call a method on the .coords attribute of the object.
+
+        This is a decorator function.
+        """
+        funcname = func.__name__
+        print(func.__code__.co_firstlineno)
+        @property
+        def newf(self,*args,**kargs):
+            """Call the Coords %s method on the coords attribute"""
+            return getattr(self.coords,funcname)
+        #newf.__name__ = func.__name__
+        newf.fget.__doc__ ="""NEWDOC"""
+        print(newf.fget.__code__.co_firstlineno)# = func.__code__.co_firstlineno
+        return newf
+
+
+    xyz = _coords_property1('xyz')
+    x = _coords_property1('x')
+    y = _coords_property1('y')
+    z = _coords_property1('z')
+    xy = _coords_property1('xy')
+    xz = _coords_property1('xz')
+    yz = _coords_property1('yz')
+
+    @xyz.setter
+    def xyz(self, value):
+        self.coords.xyz = value
     @x.setter
     def x(self, value):
         self.coords.x = value
@@ -266,9 +293,6 @@ class Geometry(object):
     @xz.setter
     def xz(self, value):
         self.coords.xz = value
-    @xyz.setter
-    def xyz(self, value):
-        self.coords.xyz = value
 
 
     ##########################################################################
@@ -336,7 +360,6 @@ class Geometry(object):
         See :meth:`coords.Coords.%s` for details.
 """ % (func.__name__, func.__name__)
         return newf
-
 
     @_coords_method
     def points(self):
@@ -670,6 +693,38 @@ class Geometry(object):
         return np.resize(prop, (self.nelems(),)).astype(at.Int)
 
 
+    def maxProp(self):
+        """Return the highest property value used.
+
+        Returns
+        -------
+        int
+            The highest value used in the properties array, or -1
+            if there are no properties.
+        """
+        if self.prop is None:
+            return -1
+        else:
+            return self.prop.max()
+
+
+    def propSet(self):
+        """Return a list with unique property values in use.
+
+        Returns
+        -------
+        int array
+            The unique values in the properties array. If no
+            properties are defined, an empty array is returned.
+
+
+        """
+        if self.prop is None:
+            return np.array([],dtype=at.Int)
+        else:
+            return np.unique(self.prop)
+
+
     def whereProp(self, prop):
         """Find the elements having some property value.
 
@@ -987,11 +1042,11 @@ class Geometry(object):
             raise ValueError("Can not add field of type '%s' to a %s" % (fldtype,self.__class__.__name__))
 
         fld = Field(self,fldtype,data,fldname)
-        return self.add_field(fld)
+        return self._add_field(fld)
 
 
-    def add_field(self,field):
-        """_Low level function to add a Field"""
+    def _add_field(self,field):
+        """Low level function to add a Field"""
         if not hasattr(self,'_fields'):
             self._fields = OrderedDict()
         self._fields[field.fldname] = field
@@ -1059,7 +1114,7 @@ class Geometry(object):
         """
         if fldname in self.fields:
             fld = self.fields[fldname].convert(totype,toname)
-            return self.add_field(fld)
+            return self._add_field(fld)
 
 
     def fieldReport(self):

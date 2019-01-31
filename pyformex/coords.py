@@ -132,10 +132,16 @@ class Coords(ndarray):
 
 
     The Coords instance has a number of attributes that provide views on
-    part of the data. They are a notational convenience over using indexing.
+    (part of) the data. They are a notational convenience over using indexing.
+    These attributes can be used to set all or some of the coordinates
+    by direct assignment. The assigned data should however be broadcast
+    compatible with the assigned shape: the shape of the Coords can
+    not be changed.
 
     Attributes
     ----------
+    xyz: float array
+        The full coordinate array as an ndarray.
     x: float array
         The X coordinates of the points as an ndarray with shape
         :meth:`pshape()`.
@@ -154,8 +160,6 @@ class Coords(ndarray):
     yz: float array
         The Y and Z coordinates of the points as an ndarray with shape
         :meth:`pshape()` + (2,).
-    xyz: float array
-        The full coordinate array as an ndarray.
 
 
     Examples
@@ -195,6 +199,10 @@ class Coords(ndarray):
      [ 0.  4.  6.]]
     >>> X.coords is X
     True
+    >>> Z.xyz = [1,2,3]
+    >>> print(Z)
+    [[ 1.  2.  3.]
+     [ 1.  2.  3.]]
 
     >>> print(Coords('0123'))  # initialize with string
     [[ 0. 0. 0.]
@@ -203,6 +211,8 @@ class Coords(ndarray):
      [ 0. 1. 0.]]
 
     """
+
+    _exclude_members_ = [ 'actor' ]
 
     #
     # TODO
@@ -282,6 +292,18 @@ class Coords(ndarray):
         return res
 
     ################ property methods ##########
+
+    @property
+    def xyz(self):
+        """Returns the coordinates of the points as an ndarray.
+
+        Returns an ndarray with shape `self.shape` except last axis
+        is reduced to 2, providing a view on all the coordinates
+        of all the points.
+
+        """
+        return self.view(type=ndarray)
+
     @property
     def x(self):
         """Returns the X-coordinates of all points.
@@ -290,7 +312,7 @@ class Coords(ndarray):
         on the X-coordinates of all the points.
 
         """
-        return self[..., 0].view(type=ndarray)
+        return self.xyz[..., 0]
 
     @property
     def y(self):
@@ -300,7 +322,7 @@ class Coords(ndarray):
         on the Y-coordinates of all the points.
 
         """
-        return self[..., 1].view(type=ndarray)
+        return self.xyz[..., 1]
 
     @property
     def z(self):
@@ -321,7 +343,7 @@ class Coords(ndarray):
         of all the points.
 
         """
-        return self[..., :2].view(type=ndarray)
+        return self.xyz[..., :2]
 
     @property
     def xz(self):
@@ -332,7 +354,7 @@ class Coords(ndarray):
         of all the points.
 
         """
-        return self[..., (0,2)].view(type=ndarray)
+        return self.xyz[..., (0,2)]
 
     @property
     def yz(self):
@@ -343,20 +365,15 @@ class Coords(ndarray):
         of all the points.
 
         """
-        return self[..., 1:].view(type=ndarray)
-
-    @property
-    def xyz(self):
-        """Returns the coordinates of all points as an ndarray.
-
-        Returns an ndarray with shape `self.shape` except last axis
-        is reduced to 2, providing a view on all the coordinates
-        of all the points.
-
-        """
-        return self.view(type=ndarray)
+        return self.xyz[..., 1:]
 
     ################ property setters ##############
+
+    @xyz.setter
+    def xyz(self, value):
+        """Set the XYZ coordinates of the points"""
+        self[...] = value
+
     @x.setter
     def x(self, value):
         """Set the X coordinates of the points"""
@@ -377,26 +394,21 @@ class Coords(ndarray):
         """Set the XY coordinates of the points"""
         self[...,:2] = value
 
-    @yz.setter
-    def yz(self, value):
-        """Set the YZ coordinates of the points"""
-        self[...,(0,2)] = value
-
     @xz.setter
     def xz(self, value):
         """Set the XZ coordinates of the points"""
-        self[...,1:] = value
+        self[...,(0,2)] = value
 
-    @xyz.setter
-    def xyz(self, value):
-        """Set the XYZ coordinates of the points"""
-        self[...] = value
+    @yz.setter
+    def yz(self, value):
+        """Set the YZ coordinates of the points"""
+        self[...,1:] = value
 
     @property
     def coords(self):
         """Returns the `Coords` object .
 
-        This is only for consistence with other classes.
+        This exists only for consistency with other classes.
         """
         return self
 
@@ -3719,7 +3731,7 @@ class Coords(ndarray):
     # TODO: This is incorrect: doubles in self are not reported
     # It is documented, but should we fix it or remove this method??
     def hasMatch(self,coords,**kargs):
-        """_Find out which points are also in another Coords object.
+        """Find out which points are also in another Coords object.
 
         Find the points from self that coincide with (or are very close to)
         some point of `coords`.
@@ -4084,7 +4096,7 @@ class Coords(ndarray):
 
 
     def actor(self,**kargs):
-        """_This allows a Coords object to be drawn directly"""
+        """This allows a Coords object to be drawn as Geometry"""
 
         if self.npoints() == 0:
             return None

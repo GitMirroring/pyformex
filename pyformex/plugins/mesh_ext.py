@@ -423,6 +423,32 @@ def fixNormals2(self,outwards=True):
 
 
 
+########### Deprecated #####################
+
+
+# BV:
+# While this function seems to make sense, it should be avoided
+# The creator of the mesh normally KNOWS the correct connectivity,
+# and should immediately fix it, instead of calculating it from
+# coordinate data
+# It could be used in a general Mesh checking/fixing utility
+
+
+@utils.deprecated_future()
+def correctHexMeshOrientation(hm):
+    """_hexahedral elements have an orientation.
+
+    Some geometrical transformation (e.g. reflect) may produce
+    inconsistent orientation, which results in negative (signed)
+    volume of the hexahedral (triple product).
+    This function fixes the hexahedrals without orientation.
+    """
+    from pyformex.formex import vectorTripleProduct
+    hf=hm.coords[hm.elems]
+    tp=vectorTripleProduct(hf[:, 1]-hf[:, 0], hf[:, 2]-hf[:, 1], hf[:, 4]-hf[:, 0])# from formex.py
+    hm.elems[tp<0.]=hm.elems[tp<0.][:,  [4, 5, 6, 7, 0, 1, 2, 3]]
+    return hm
+
 
 #####################################################
 #

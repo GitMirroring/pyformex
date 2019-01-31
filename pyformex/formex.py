@@ -52,7 +52,7 @@ class Formex(Geometry):
     same number of points (e.g. a collection triangles all having three
     points).
 
-    As the Formex class is derived from :class:`geometry.Geometry`,
+    As the Formex class is derived from :class:`~geometry.Geometry`,
     a Formex object has a :attr:`coords` attribute which is a
     :class:`~coords.Coords` object. In a Formex this is always an
     array with 3 axes (numbered 0,1,2).
@@ -77,7 +77,8 @@ class Formex(Geometry):
     interpreted.
 
     Finally, the whole Formex represents a collection of such elements.
-    The Formex concept and layout is made more clear in the :doc:`../tutorial`.
+    The Formex concept and layout is made more clear in
+    :ref:`sec:formex` in the :doc:`../tutorial`.
 
     Additionally, a Formex may have a property set, which is an 1-D array of
     integers. The length of the array is equal to the length of axis 0 of the
@@ -112,7 +113,7 @@ class Formex(Geometry):
     A Formex may be initialized with a string instead of the numerical
     coordinate data. The string has the format `#:data` where `#` is a
     leader specifying the plexitude of the elements to be created.
-    The `data` part of the string is passed to the :func:`coords.pattern`
+    The `data` part of the string is passed to the :func:`~coords.pattern`
     function to generate a list of points on a regular grid of unit distances.
     Then the generated points are grouped in elements. If `#` is a number
     it just specifies the plexitude::
@@ -137,77 +138,85 @@ class Formex(Geometry):
     will e.g. interprete 4 point elements as a tetraeder.
 
     Because the :class:`Formex` class is derived from
-    :class:`~geometry.Geometry`,
-    the following :class:`Formex` methods exist and return the value of the
-    same method applied on the :attr:`coords` attribute:
-    :meth:`points`,
-    :meth:`x`,
-    :meth:`y`,
-    :meth:`z`,
-    :meth:`xy`,
-    :meth:`yz`,
-    :meth:`xz`,
-    :meth:`xyz`,
-    :meth:`bbox`,
-    :meth:`center`,
-    :meth:`bboxPoint`,
-    :meth:`centroid`,
-    :meth:`sizes`,
-    :meth:`dsize`,
-    :meth:`bsphere`,
-    :meth:`bboxes`,
-    :meth:`inertia`,
-    :meth:`principalCS`,
-    :meth:`principalSizes`,
-    :meth:`distanceFromPlane`,
-    :meth:`distanceFromLine`,
-    :meth:`distanceFromPoint`,
-    :meth:`directionalSize`,
-    :meth:`directionalWidth`,
-    :meth:`directionalExtremes`,
-    Refer to the corresponding :class:`~coords.Coords` method for their usage.
+    :class:`~geometry.Geometry`, it has the following attributes:
+
+    - :attr:`~geometry.Geometry.coords`,
+    - :attr:`~geometry.Geometry.prop`,
+    - :attr:`~geometry.Geometry.attrib`,
+    - :attr:`~geometry.Geometry.fields`.
+
+    Furthermore it has the following properties and methods that are applied
+    on the :attr:`~geometry.Geometry.coords` attribute.
+
+    - :attr:`~geometry.Geometry.xyz`,
+    - :attr:`~geometry.Geometry.x`,
+    - :attr:`~geometry.Geometry.y`,
+    - :attr:`~geometry.Geometry.z`,
+    - :attr:`~geometry.Geometry.xy`,
+    - :attr:`~geometry.Geometry.yz`,
+    - :attr:`~geometry.Geometry.xz`,
+    - :meth:`~geometry.Geometry.points`,
+    - :meth:`~geometry.Geometry.bbox`,
+    - :meth:`~geometry.Geometry.center`,
+    - :meth:`~geometry.Geometry.bboxPoint`,
+    - :meth:`~geometry.Geometry.centroid`,
+    - :meth:`~geometry.Geometry.sizes`,
+    - :meth:`~geometry.Geometry.dsize`,
+    - :meth:`~geometry.Geometry.bsphere`,
+    - :meth:`~geometry.Geometry.bboxes`,
+    - :meth:`~geometry.Geometry.inertia`,
+    - :meth:`~geometry.Geometry.principalCS`,
+    - :meth:`~geometry.Geometry.principalSizes`,
+    - :meth:`~geometry.Geometry.distanceFromPlane`,
+    - :meth:`~geometry.Geometry.distanceFromLine`,
+    - :meth:`~geometry.Geometry.distanceFromPoint`,
+    - :meth:`~geometry.Geometry.directionalSize`,
+    - :meth:`~geometry.Geometry.directionalWidth`,
+    - :meth:`~geometry.Geometry.directionalExtremes`,
+
 
     Also, the following Coords transformation methods can be
-    directly applied to a :class:`Formex` object or a derived class object.
-    The return value is a new object identical to the original,
+    directly applied to a :class:`Formex` object.
+    The return value is a new Formex identical to the original,
     except for the coordinates,
-    which will have been transformed by the specified method.
+    which are transformed by the specified method.
     Refer to the corresponding :class:`~coords.Coords` method
     for the usage of these methods:
-    :meth:`scale`,
-    :meth:`adjust`,
-    :meth:`translate`,
-    :meth:`centered`,
-    :meth:`align`,
-    :meth:`rotate`,
-    :meth:`shear`,
-    :meth:`reflect`,
-    :meth:`affine`,
-    :meth:`toCS`,
-    :meth:`fromCS`,
-    :meth:`transformCS`,
-    :meth:`position`,
-    :meth:`cylindrical`,
-    :meth:`hyperCylindrical`,
-    :meth:`toCylindrical`,
-    :meth:`spherical`,
-    :meth:`superSpherical`,
-    :meth:`toSpherical`,
-    :meth:`bump`,
-    :meth:`flare`,
-    :meth:`map`,
-    :meth:`map1`,
-    :meth:`mapd`,
-    :meth:`copyAxes`,
-    :meth:`swapAxes`,
-    :meth:`rollAxes`,
-    :meth:`projectOnPlane`,
-    :meth:`projectOnSphere`,
-    :meth:`projectOnCylinder`,
-    :meth:`isopar`,
-    :meth:`addNoise`,
-    :meth:`rot`,
-    :meth:`trl`.
+
+    - :meth:`~geometry.Geometry.scale`,
+    - :meth:`~geometry.Geometry.adjust`,
+    - :meth:`~geometry.Geometry.translate`,
+    - :meth:`~geometry.Geometry.centered`,
+    - :meth:`~geometry.Geometry.align`,
+    - :meth:`~geometry.Geometry.rotate`,
+    - :meth:`~geometry.Geometry.shear`,
+    - :meth:`~geometry.Geometry.reflect`,
+    - :meth:`~geometry.Geometry.affine`,
+    - :meth:`~geometry.Geometry.toCS`,
+    - :meth:`~geometry.Geometry.fromCS`,
+    - :meth:`~geometry.Geometry.transformCS`,
+    - :meth:`~geometry.Geometry.position`,
+    - :meth:`~geometry.Geometry.cylindrical`,
+    - :meth:`~geometry.Geometry.hyperCylindrical`,
+    - :meth:`~geometry.Geometry.toCylindrical`,
+    - :meth:`~geometry.Geometry.spherical`,
+    - :meth:`~geometry.Geometry.superSpherical`,
+    - :meth:`~geometry.Geometry.toSpherical`,
+    - :meth:`~geometry.Geometry.bump`,
+    - :meth:`~geometry.Geometry.flare`,
+    - :meth:`~geometry.Geometry.map`,
+    - :meth:`~geometry.Geometry.map1`,
+    - :meth:`~geometry.Geometry.mapd`,
+    - :meth:`~geometry.Geometry.copyAxes`,
+    - :meth:`~geometry.Geometry.swapAxes`,
+    - :meth:`~geometry.Geometry.rollAxes`,
+    - :meth:`~geometry.Geometry.projectOnPlane`,
+    - :meth:`~geometry.Geometry.projectOnSphere`,
+    - :meth:`~geometry.Geometry.projectOnCylinder`,
+    - :meth:`~geometry.Geometry.isopar`,
+    - :meth:`~geometry.Geometry.addNoise`,
+    - :meth:`~geometry.Geometry.rot`,
+    - :meth:`~geometry.Geometry.trl`.
 
     Examples
     --------
@@ -249,10 +258,11 @@ class Formex(Geometry):
 
     Attributes
     ----------
-    eltype: None or :class:`elements.ElementType`
+    eltype: None or :class:`~elements.ElementType`
 
     """
 
+    _members_ = []
 
 ###########################################################################
 #
@@ -479,7 +489,7 @@ class Formex(Geometry):
 
         Returns
         -------
-        :class:`elements.ElementType` or None
+        :class:`~elements.ElementType` or None
             If an element type was defined for the Formex, returns
             the corresponding ElementType; else returns None.
         """
@@ -546,28 +556,6 @@ class Formex(Geometry):
         """
         return self.coords.view()
 
-
-    # Properties
-    def getProp(self,index=None):
-        """Return the property numbers of the element in index"""
-        if index is None or self.prop is None:
-            return self.prop
-        else:
-            return self.prop[index]
-
-    def maxProp(self):
-        """Return the highest property value used, or None"""
-        if self.prop is None:
-            return None
-        else:
-            return self.prop.max()
-
-    def propSet(self):
-        """Return a list with unique property values on this Formex."""
-        if self.prop is None:
-            return None
-        else:
-            return unique(self.prop)
 
 
     def centroids(self):
@@ -845,7 +833,7 @@ maxprop  = %s
 
 
     def _select(self,selected,**kargs):
-        """_Return a Formex only holding the selected elements.
+        """Return a Formex only holding the selected elements.
 
         This is the low level select method. The normal user interface
         is via the Geometry.select method.
@@ -1640,7 +1628,7 @@ def intersectionLinesWithPlane(F,p,n,atol=1.e-4):
 
 
 def _sane_side(side):
-    """_Allow some old variants of arguments_"""
+    """Allow some old variants of arguments_"""
     if isinstance(side, str):
         if side.startswith('pos'):
             side = '+'
@@ -1651,7 +1639,7 @@ def _sane_side(side):
     return side
 
 def _select_side(side, alist):
-    """_Return selected parts dependent on side_"""
+    """Return selected parts dependent on side_"""
     if side == '+':
         return alist[0]
     elif side == '-':

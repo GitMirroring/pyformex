@@ -361,6 +361,8 @@ class TriSurface(Mesh):
     set property values.
     """
 
+    _exclude_members_ = [ 'intersectionWithLines' ]
+
     def __init__(self,*args,**kargs):
         """Create a new surface."""
         self._areas = self._fnormals = None
@@ -1632,7 +1634,7 @@ Quality: %s .. %s
 ##
 
     def intersectionWithLines(self,q,q2, method='line',atol=1.e-5):
-        """_Intersects a surface with lines.
+        """Intersects a surface with lines.
 
         Parameters:
 
@@ -1643,7 +1645,8 @@ Quality: %s .. %s
         - `atol` : detected intersection points on the border edges (otherwise
           geomtools.insideTriangle could fail)
 
-        Returns:
+        Returns
+        -------
         - a fused set of intersection points (Coords)
         - a (1,3) array with the indices of intersection point, line and
           triangle
