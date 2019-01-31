@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -64,7 +64,10 @@ class FontTexture(Texture):
         pf.debug("Creating FontTexture(%s) in size %s" % (filename,size),pf.DEBUG.FONT)
         # Load font  and check it is monospace
         face = ft.Face(str(filename))
-        face.set_char_size(int(size*64))
+        try:
+            face.set_char_size(int(size*64))
+        except:
+            raise RuntimeError("Can not load font '%s' at size %s" % (filename,size))
         if not face.is_fixed_width:
             raise RuntimeError("Font is not monospace")
 

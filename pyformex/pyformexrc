@@ -104,6 +104,9 @@ deprec = True  # Show deprecations
 # Warnings from upstream packages can be filtered out here
 filters = [('.*return_index.*','numpy')]
 
+[fonts]
+ignore = [ 'NotoColorEmoji.ttf' ]
+
 [gui]
 bindings = 'any'   # allows any binding
 # other options are 'pyside' 'pyside2' or 'pyqt4' to force one

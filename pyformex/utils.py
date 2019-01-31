@@ -2146,17 +2146,17 @@ def listAllFonts():
     return fonts
 
 
-def is_mono_font(fontfile,size=24):
-    "Test whether a fontfile is a fixed width font or not"""
+def is_valid_mono_font(fontfile):
+    """Filter valid monotype fonts"""
     from pyformex import freetype as ft
-    face = ft.Face(fontfile)
-    return face.is_fixed_width
+    return fontfile.endswith('.ttf') and \
+        os.path.basename(fontfile) not in pf.cfg['fonts/ignore'] and \
+        ft.Face(fontfile).is_fixed_width
 
 
 def listMonoFonts():
-    """List all monospace fonts files found on the system."""
-    fonts = [ f for f in listAllFonts() if f.endswith('.ttf') ]
-    fonts = [ f for f in fonts if is_mono_font(f) ]
+    """List all monospace font files found on the system."""
+    fonts = [ f for f in listAllFonts() if is_valid_mono_font(f) ]
     return sorted(fonts)
 
 

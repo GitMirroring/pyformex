@@ -47,7 +47,6 @@
    and :ref:`modindex` may be helpful in navigating through this
    document.
 
-
 This reference manual describes the classes in functions defined in
 most of the pyFormex modules. It was built automatically from the docstrings in
 the pyFormex sources. The pyFormex modules are placed in three paths:

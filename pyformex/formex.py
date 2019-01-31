@@ -47,31 +47,37 @@ from pyformex.geometry import Geometry
 class Formex(Geometry):
     """A structured collection of points in 3D space.
 
-    A Formex is a collection of points in the 3D space, that are structured
-    into a set of elements all having the same number of points (e.g. a
-    collection of line segments or a collection of triangles.)
+    A Formex is a collection of points in a 3D cartesian space.
+    The collection is structured into a set of elements all having the
+    same number of points (e.g. a collection triangles all having three
+    points).
 
-    A Formex object has a `coords` attribute which is a :class:`~coords.Coords`
-    object (which is basically an array) with 3 axes (numbered 0,1,2).
+    As the Formex class is derived from :class:`geometry.Geometry`,
+    a Formex object has a :attr:`coords` attribute which is a
+    :class:`~coords.Coords` object. In a Formex this is always an
+    array with 3 axes (numbered 0,1,2).
     Each scalar element of this array represents a coordinate.
-
     A row along the last axis (2) is a set of 3 coordinates and represents
     a point (aka. node, vertex).
+
     For simplicity's sake, the current implementation only deals with points
-    in a 3-dimensional space. This means that the length of axis 2 is always 3.
+    in a 3-dimensional space. This means that the length of axis 2 always
+    equals 3.
     The user can create Formices (plural of Formex) in a 2-D space, but
     internally these will be stored with 3 coordinates, by adding a third
     value 0. All operations work with 3-D coordinate sets. However, it is
     easy to extract only a limited set of coordinates from the results,
     permitting to return to a 2-D environment
 
-    A plane of the array along the axes 2 and 1 is a set of points or element.
+    A plane of the array along the axes 2 and 1 is a set of points:
+    we call this an element.
     This can be thought of as a geometrical shape (2 points form a line segment,
     3 points make a triangle, ...) or as an element in Finite Element terms.
     But it really is up to the user as to how this set of points is to be
     interpreted.
 
     Finally, the whole Formex represents a collection of such elements.
+    The Formex concept and layout is made more clear in the :doc:`../tutorial`.
 
     Additionally, a Formex may have a property set, which is an 1-D array of
     integers. The length of the array is equal to the length of axis 0 of the
@@ -134,22 +140,31 @@ class Formex(Geometry):
     :class:`~geometry.Geometry`,
     the following :class:`Formex` methods exist and return the value of the
     same method applied on the :attr:`coords` attribute:
-    `x`,
-    `y`,
-    `z`,
-    `bbox`,
-    `center`,
-    `centroid`,
-    `sizes`,
-    `dsize`,
-    `bsphere`,
-    `distanceFromPlane`,
-    `distanceFromLine`,
-    `distanceFromPoint`,
-    `directionalSize`,
-    `directionalWidth`,
-    `directionalExtremes`,
-    `__str__`.
+    :meth:`points`,
+    :meth:`x`,
+    :meth:`y`,
+    :meth:`z`,
+    :meth:`xy`,
+    :meth:`yz`,
+    :meth:`xz`,
+    :meth:`xyz`,
+    :meth:`bbox`,
+    :meth:`center`,
+    :meth:`bboxPoint`,
+    :meth:`centroid`,
+    :meth:`sizes`,
+    :meth:`dsize`,
+    :meth:`bsphere`,
+    :meth:`bboxes`,
+    :meth:`inertia`,
+    :meth:`principalCS`,
+    :meth:`principalSizes`,
+    :meth:`distanceFromPlane`,
+    :meth:`distanceFromLine`,
+    :meth:`distanceFromPoint`,
+    :meth:`directionalSize`,
+    :meth:`directionalWidth`,
+    :meth:`directionalExtremes`,
     Refer to the corresponding :class:`~coords.Coords` method for their usage.
 
     Also, the following Coords transformation methods can be
@@ -159,30 +174,40 @@ class Formex(Geometry):
     which will have been transformed by the specified method.
     Refer to the corresponding :class:`~coords.Coords` method
     for the usage of these methods:
-    `scale`,
-    `translate`,
-    `rotate`,
-    `shear`,
-    `reflect`,
-    `affine`,
-    `cylindrical`,
-    `hyperCylindrical`,
-    `toCylindrical`,
-    `spherical`,
-    `superSpherical`,
-    `toSpherical`,
-    `bump`,
-    `flare`,
-    `map`,
-    `map1`,
-    `mapd`,
-    `copyAxes`,
-    `swapAxes`,
-    `rollAxes`,
-    `projectOnSphere`,
-    `projectOnCylinder`,
-    `rot`,
-    `trl`.
+    :meth:`scale`,
+    :meth:`adjust`,
+    :meth:`translate`,
+    :meth:`centered`,
+    :meth:`align`,
+    :meth:`rotate`,
+    :meth:`shear`,
+    :meth:`reflect`,
+    :meth:`affine`,
+    :meth:`toCS`,
+    :meth:`fromCS`,
+    :meth:`transformCS`,
+    :meth:`position`,
+    :meth:`cylindrical`,
+    :meth:`hyperCylindrical`,
+    :meth:`toCylindrical`,
+    :meth:`spherical`,
+    :meth:`superSpherical`,
+    :meth:`toSpherical`,
+    :meth:`bump`,
+    :meth:`flare`,
+    :meth:`map`,
+    :meth:`map1`,
+    :meth:`mapd`,
+    :meth:`copyAxes`,
+    :meth:`swapAxes`,
+    :meth:`rollAxes`,
+    :meth:`projectOnPlane`,
+    :meth:`projectOnSphere`,
+    :meth:`projectOnCylinder`,
+    :meth:`isopar`,
+    :meth:`addNoise`,
+    :meth:`rot`,
+    :meth:`trl`.
 
     Examples
     --------
@@ -204,19 +229,27 @@ class Formex(Geometry):
     center   = [ 0.5  0.5  0. ]
     maxprop  = None
     <BLANKLINE>
+    >>> F.nelems()
+    4
+    >>> F.level()
+    1
     >>> F.x
     array([[ 0.,  1.],
            [ 1.,  1.],
            [ 1.,  0.],
            [ 0.,  0.]], dtype=float32)
-    >>> F.nelems()
-    4
-    >>> F.level()
-    1
     >>> F.center()
     Coords([ 0.5,  0.5,  0. ])
     >>> F.bboxPoint('+++')
     Coords([ 1.,  1.,  0.])
+
+
+    The Formex class defines the following attributes above the ones
+    inherited from Geometry:
+
+    Attributes
+    ----------
+    eltype: None or :class:`elements.ElementType`
 
     """
 
@@ -354,7 +387,7 @@ class Formex(Geometry):
         """Return the number of elements of the :class:`Formex`.
 
         The number of elements is the length of the first axis of the
-        coords array.
+        ``coords`` array.
 
         Returns
         -------
@@ -379,6 +412,11 @@ class Formex(Geometry):
         2. straight line elements,
         3. triangles or quadratic line elements,
         4. tetraeders or quadrilaterals or cubic line elements.
+
+        Returns
+        -------
+        int
+            The plexitude of the elements in the Formex
         """
         return self.coords.shape[1]
 
@@ -390,14 +428,30 @@ class Formex(Geometry):
         current implementation this is always 3, though you can
         define 2D Formices by given only two coordinates: the third
         will automatically be set to zero.
+
+        Returns
+        -------
+        int
+            The number of coordinates per point: always 3.
         """
         return self.coords.shape[2]
 
-    def npoints(self):
-        """Return the number of points in the formex.
 
-        This is the product of the number of elements in the formex
-        with the number of nodes per element.
+    def npoints(self):
+        """Return the number of points in the Formex.
+
+        This is the product of the number of elements in the Formex
+        with the plexitude of the elements.
+
+        Returns
+        -------
+        int
+            The total number of points in the Formex
+
+        Notes
+        -----
+        ``ncoords`` is an alias for ``npoints``
+
         """
         return self.coords.shape[0]*self.coords.shape[1]
 
@@ -410,14 +464,25 @@ class Formex(Geometry):
     def shape(self):
         """Return the shape of the Formex.
 
-        The shape of a Formex is the shape of its coords array,
-        i.e. a tuple (nelems, nplex, ndim).
+        The shape of a Formex is the shape of its coords array.
+
+        Returns
+        -------
+        tuple of ints
+            A tuple (nelems, nplex, ndim).
         """
         return self.coords.shape
 
 
     def elType(self):
-        """Return the element type, or None"""
+        """Return the element type of the Formex.
+
+        Returns
+        -------
+        :class:`elements.ElementType` or None
+            If an element type was defined for the Formex, returns
+            the corresponding ElementType; else returns None.
+        """
         from pyformex.elements import elementType
         if self.eltype is not None:
             return elementType(self.eltype)
@@ -426,7 +491,14 @@ class Formex(Geometry):
 
 
     def elName(self):
-        """Return the element type name, or None"""
+        """Return the element name of the Formex.
+
+        Returns
+        -------
+        str or None
+            If an element type was defined for the Formex, returns
+            the name of the ElementType ; else returns None.
+        """
         et = self.elType()
         if et:
             return et.name()

@@ -143,7 +143,7 @@ upload() {
 
 
 REPOHOST=bumps
-REPOPATH=/var/www/repos/debian
+REPOPATH=/srv/packages/deb/mini-dinstall
 REPO=${REPOHOST}:${REPOPATH}/incoming
 uploadlocal() {
     rsync *_$RELEASE[.-]* --exclude '*.upload' $REPO -avn
