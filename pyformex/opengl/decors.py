@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -281,8 +281,8 @@ def Grid(nx=(1, 1, 1),ox=(0.0, 0.0, 0.0),dx=(1.0, 1.0, 1.0),lines='b',planes='b'
                         M = M.replic(n2+1,dir=2,step=d2)
                 P.append(M.rollAxes(-i).toMesh())
             if lines != 'n':
-                M = Formex('1').scale(n0*d0).replic(n1+1,dir=1,step=d1) + \
-                    Formex('2').scale(n1*d1).replic(n0+1,dir=0,step=d0)
+                M = Formex('l:1').scale(n0*d0).replic(n1+1,dir=1,step=d1) + \
+                    Formex('l:2').scale(n1*d1).replic(n0+1,dir=0,step=d0)
                 if n2:
                     if lines == 'b':
                         M = M.replic(2,dir=2,step=n2*d2)

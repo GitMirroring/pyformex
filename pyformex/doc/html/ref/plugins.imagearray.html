@@ -83,8 +83,7 @@
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">46. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-imagearray">46.1. Classes defined in module plugins.imagearray</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">46.2. Functions defined in module plugins.imagearray</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">46.1. Functions defined in module plugins.imagearray</a></li>
 </ul>
 </li>
 </ul>
@@ -121,8 +120,6 @@
 <p>This module contains functions to convert bitmap images into numpy
 arrays and vice versa.</p>
 <p>This code was based on ideas found on the PyQwt mailing list.</p>
-<div class="section" id="classes-defined-in-module-plugins-imagearray">
-<h2>46.1. Classes defined in module plugins.imagearray<a class="headerlink" href="#classes-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.imagearray.DicomStack">
 <em class="property">class </em><code class="descclassname">plugins.imagearray.</code><code class="descname">DicomStack</code><span class="sig-paren">(</span><em>files</em>, <em>zsort=True</em>, <em>reverse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack" title="Permalink to this definition">¶</a></dt>
@@ -149,6 +146,12 @@ and a list of indices of the matching images as value.</li>
 in the same order as <cite>files</cite>.</li>
 <li><cite>rejected</cite>: list of rejected files.</li>
 </ul>
+<dl class="class">
+<dt id="plugins.imagearray.DicomStack.Object">
+<em class="property">class </em><code class="descname">Object</code><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.Object"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.Object" title="Permalink to this definition">¶</a></dt>
+<dd><p>_A dummy object to allow attributes</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="plugins.imagearray.DicomStack.nfiles">
 <code class="descname">nfiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.nfiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.nfiles" title="Permalink to this definition">¶</a></dt>
@@ -208,9 +211,8 @@ if all accepted images have the same size.</p>
 
 </dd></dl>
 
-</div>
 <div class="section" id="functions-defined-in-module-plugins-imagearray">
-<h2>46.2. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
+<h2>46.1. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.imagearray.resizeImage">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">resizeImage</code><span class="sig-paren">(</span><em>image</em>, <em>w=0</em>, <em>h=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#resizeImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.resizeImage" title="Permalink to this definition">¶</a></dt>
@@ -457,7 +459,7 @@ downwards, use flip=False.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

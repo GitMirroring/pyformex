@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>9. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -42,8 +42,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="10. elements — Definition of elements." href="elements.html" />
-    <link rel="prev" title="8. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
+    <link rel="next" title="12. elements — Definition of elements." href="elements.html" />
+    <link rel="prev" title="10. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -65,10 +65,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="10. elements — Definition of elements."
+          <a href="elements.html" title="12. elements — Definition of elements."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="geometry.html" title="8. geometry — A generic interface to the Coords transformation methods"
+          <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -82,19 +82,18 @@
 
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">9. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-connectivity">9.1. Classes defined in module connectivity</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-connectivity">9.2. Functions defined in module connectivity</a></li>
+<li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-connectivity">11.1. Functions defined in module connectivity</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="geometry.html"
-                        title="previous chapter">8. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></p>
+                        title="previous chapter">10. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="elements.html"
-                        title="next chapter">10. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a></p>
+                        title="next chapter">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,15 +116,13 @@
           <div class="body" role="main">
             
   <div class="section" id="module-connectivity">
-<span id="connectivity-a-class-and-functions-for-handling-nodal-connectivity"></span><span id="sec-ref-connectivity"></span><h1>9. <a class="reference internal" href="#module-connectivity" title="connectivity: A class and functions for handling nodal connectivity."><code class="xref py py-mod docutils literal notranslate"><span class="pre">connectivity</span></code></a> — A class and functions for handling nodal connectivity.<a class="headerlink" href="#module-connectivity" title="Permalink to this headline">¶</a></h1>
+<span id="connectivity-a-class-and-functions-for-handling-nodal-connectivity"></span><span id="sec-ref-connectivity"></span><h1>11. <a class="reference internal" href="#module-connectivity" title="connectivity: A class and functions for handling nodal connectivity."><code class="xref py py-mod docutils literal notranslate"><span class="pre">connectivity</span></code></a> — A class and functions for handling nodal connectivity.<a class="headerlink" href="#module-connectivity" title="Permalink to this headline">¶</a></h1>
 <p>This module defines a specialized array class for representing nodal
 connectivity. This is e.g. used in mesh models, where geometry is
 represented by a set of numbered points (nodes) and the geometric elements
 are described by refering to the node numbers.
 In a mesh model, points common to adjacent elements are unique, and
 adjacency of elements can easily be detected from common node numbers.</p>
-<div class="section" id="classes-defined-in-module-connectivity">
-<h2>9.1. Classes defined in module connectivity<a class="headerlink" href="#classes-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="connectivity.Connectivity">
 <em class="property">class </em><code class="descclassname">connectivity.</code><code class="descname">Connectivity</code><a class="reference internal" href="../_modules/connectivity.html#Connectivity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity" title="Permalink to this definition">¶</a></dt>
@@ -851,6 +848,43 @@ pairs. In each element the nodes are sorted.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="connectivity.Connectivity.reorderNodes">
+<code class="descname">reorderNodes</code><span class="sig-paren">(</span><em>reverse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.reorderNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.reorderNodes" title="Permalink to this definition">¶</a></dt>
+<dd><p>_Convert Connectivity to/from foreign node numbering schemes.</p>
+<p>The order in which the element’s nodes are numbered internally in
+pyFormex may be different than the numbering scheme used in external
+software packages. To allow correct export/import to/from other
+software, the nodes have to be renumbered.
+This function provides such a facility.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>schemes</cite>: a dictionary having pyFormex element names as keys and
+the matching nodal permutation arrays as values. The length of
+the array should match the plexitude of the Connectivity.</li>
+<li><cite>reverse</cite>: if True, the conversion is from external to internal.
+In this case, the Connectivity’s eltype is interpreted as the
+pyFormex target element type (and should be set beforehand).</li>
+</ul>
+<p>Returns:</p>
+<ul class="simple">
+<li>If the Connectivity has an element type and <cite>scheme</cite> has a key
+matching the element’s name, a Connectivity with the renumbered
+elements is returned.<ul>
+<li>If <cite>reverse</cite> is False (default), the renumbering is done according
+to the permutation given by the <cite>scheme</cite> value matching the
+element name and the returned Connectivity will have no element
+type.</li>
+<li>If <cite>reverse</cite> is True, the permutation scheme is reversed prior
+to using it. The target element type is retained in the returned
+Connectivity.</li>
+</ul>
+</li>
+<li>If the Connectivity has no element type or <cite>scheme</cite> has no matching
+key, the input Connectivity is returned unchanged.</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
 <dt id="connectivity.Connectivity.sharedNodes">
 <code class="descname">sharedNodes</code><span class="sig-paren">(</span><em>elist=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.sharedNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.sharedNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the list of nodes shared by all elements in elist</p>
@@ -928,11 +962,51 @@ nodes from it as defined by the <cite>self.eltype.extruded[degree]</cite> value.
 </div>
 </dd></dl>
 
+<dl class="staticmethod">
+<dt id="connectivity.Connectivity.connect">
+<em class="property">static </em><code class="descname">connect</code><span class="sig-paren">(</span><em>clist</em>, <em>nodid=None</em>, <em>bias=None</em>, <em>loop=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.connect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.connect" title="Permalink to this definition">¶</a></dt>
+<dd><p>Connect nodes from multiple Connectivity objects.</p>
+<p>clist is a list of Connectivities, nodid is an optional list of node
+indices and
+bias is an optional list of element bias values. All lists should have
+the same length.</p>
+<p>The returned Connectivity has a plexitude equal to the number of
+Connectivities in clist. Each element of the new Connectivity consist
+of a node from the corresponding element of each of the Connectivities
+in clist. By default this will be the first node of that element,
+but a nodid list may be given to specify the node id to be used for each
+of the Connectivities.
+Finally, a list of bias values may be given to specify an offset in
+element number for the subsequent Connectivities.
+If loop==False, the length of the Connectivity will be the minimum
+length of the Connectivities in clist, each minus its respective bias.
+By setting loop=True however, each Connectivity will loop around if
+its end is encountered, and the length of the result is the maximum
+length in clist.</p>
+<p class="rubric">Example</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">10</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">],[</span><span class="mi">13</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="mi">15</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">20</span><span class="p">,</span><span class="mi">21</span><span class="p">],[</span><span class="mi">22</span><span class="p">,</span><span class="mi">23</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Connectivity</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">]))</span>
+<span class="go">[[ 0 10 20]</span>
+<span class="go"> [ 2 13 22]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Connectivity</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">],</span><span class="n">nodid</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
+<span class="go">[[ 1 10 21]</span>
+<span class="go"> [ 3 13 23]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Connectivity</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">],</span><span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
+<span class="go">[[ 2 10 22]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Connectivity</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">],</span><span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">[[ 2 10 22]</span>
+<span class="go"> [ 4 13 20]</span>
+<span class="go"> [ 0 10 22]]</span>
+</pre></div>
+</div>
 </dd></dl>
 
-</div>
+</dd></dl>
+
 <div class="section" id="functions-defined-in-module-connectivity">
-<h2>9.2. Functions defined in module connectivity<a class="headerlink" href="#functions-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
+<h2>11.1. Functions defined in module connectivity<a class="headerlink" href="#functions-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="connectivity.findConnectedLineElems">
 <code class="descclassname">connectivity.</code><code class="descname">findConnectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#findConnectedLineElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.findConnectedLineElems" title="Permalink to this definition">¶</a></dt>
@@ -1158,10 +1232,10 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="10. elements — Definition of elements."
+          <a href="elements.html" title="12. elements — Definition of elements."
              >next</a> |</li>
         <li class="right" >
-          <a href="geometry.html" title="8. geometry — A generic interface to the Coords transformation methods"
+          <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -1171,7 +1245,7 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

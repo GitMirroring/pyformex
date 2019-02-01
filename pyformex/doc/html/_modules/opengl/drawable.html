@@ -159,7 +159,7 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can only draw plexitude &lt;= 3!&quot;</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="Drawable"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable">[docs]</a><span class="k">class</span> <span class="nc">Drawable</span><span class="p">(</span><span class="n">Attributes</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable">[docs]</a><span class="k">class</span> <span class="nc">Drawable</span><span class="p">(</span><span class="n">Attributes</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Base class for objects that can be rendered by the OpenGL engine.</span>
 
 <span class="sd">    This is the basic drawable object in the pyFormex OpenGL rendering</span>
@@ -283,7 +283,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">prepareTexture</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="Drawable.prepareColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable.prepareColor">[docs]</a>    <span class="k">def</span> <span class="nf">prepareColor</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable.prepareColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.prepareColor">[docs]</a>    <span class="k">def</span> <span class="nf">prepareColor</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Prepare the colors for the shader.&quot;&quot;&quot;</span>
         <span class="c1">#</span>
         <span class="c1"># This should probably be moved to Actor</span>
@@ -340,7 +340,7 @@
         <span class="c1">#    print(&quot;CBO DATA %s\n&quot; % self.name,self.cbo.data)</span>
 
 
-<div class="viewcode-block" id="Drawable.changeVertexColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable.changeVertexColor">[docs]</a>    <span class="k">def</span> <span class="nf">changeVertexColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable.changeVertexColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.changeVertexColor">[docs]</a>    <span class="k">def</span> <span class="nf">changeVertexColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Change the vertex color buffer of the object.</span>
 
 <span class="sd">        This is experimental!!!</span>
@@ -362,7 +362,7 @@
             <span class="n">size_report</span><span class="p">(</span><span class="s1">&#39;cbo&#39;</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Drawable.prepareTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable.prepareTexture">[docs]</a>    <span class="k">def</span> <span class="nf">prepareTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable.prepareTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.prepareTexture">[docs]</a>    <span class="k">def</span> <span class="nf">prepareTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Prepare texture and texture coords&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useTexture</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">texcoords</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
@@ -373,7 +373,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">activate</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Drawable.prepareSubelems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable.prepareSubelems">[docs]</a>    <span class="k">def</span> <span class="nf">prepareSubelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable.prepareSubelems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.prepareSubelems">[docs]</a>    <span class="k">def</span> <span class="nf">prepareSubelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create an index buffer to draw subelements</span>
 
 <span class="sd">        This is always used for nplex &gt; 3, but also to draw the edges</span>
@@ -383,7 +383,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">ibo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">subelems</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">int32</span><span class="p">),</span> <span class="n">target</span><span class="o">=</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_ELEMENT_ARRAY_BUFFER</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Drawable.render"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable.render">[docs]</a>    <span class="k">def</span> <span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable.render"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.render">[docs]</a>    <span class="k">def</span> <span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Render the geometry of this object&quot;&quot;&quot;</span>
 
         <span class="k">def</span> <span class="nf">render_geom</span><span class="p">():</span>
@@ -505,7 +505,7 @@
 
 
 
-<div class="viewcode-block" id="Drawable.pick"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Drawable.pick">[docs]</a>    <span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">):</span>
+<div class="viewcode-block" id="Drawable.pick"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.pick">[docs]</a>    <span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Pick the geometry of this object&quot;&quot;&quot;</span>
 
         <span class="k">def</span> <span class="nf">render_geom</span><span class="p">():</span>
@@ -556,7 +556,7 @@
 <span class="c1">########################################################################</span>
 
 
-<div class="viewcode-block" id="BaseActor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.BaseActor">[docs]</a><span class="k">class</span> <span class="nc">BaseActor</span><span class="p">(</span><span class="n">Attributes</span><span class="p">):</span>
+<div class="viewcode-block" id="BaseActor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.BaseActor">[docs]</a><span class="k">class</span> <span class="nc">BaseActor</span><span class="p">(</span><span class="n">Attributes</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Base class for all drawn objects (Actors) in pyFormex.</span>
 
 <span class="sd">    This defines the interface for all drawn objects, but does not</span>
@@ -617,19 +617,19 @@
         <span class="k">return</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">x</span>
 
 
-<div class="viewcode-block" id="BaseActor.setLineWidth"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.BaseActor.setLineWidth">[docs]</a>    <span class="k">def</span> <span class="nf">setLineWidth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">linewidth</span><span class="p">):</span>
+<div class="viewcode-block" id="BaseActor.setLineWidth"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.BaseActor.setLineWidth">[docs]</a>    <span class="k">def</span> <span class="nf">setLineWidth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">linewidth</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the linewidth of the Drawable.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">linewidth</span> <span class="o">=</span> <span class="n">saneFloat</span><span class="p">(</span><span class="n">linewidth</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="BaseActor.setLineStipple"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.BaseActor.setLineStipple">[docs]</a>    <span class="k">def</span> <span class="nf">setLineStipple</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">linestipple</span><span class="p">):</span>
+<div class="viewcode-block" id="BaseActor.setLineStipple"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.BaseActor.setLineStipple">[docs]</a>    <span class="k">def</span> <span class="nf">setLineStipple</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">linestipple</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the linewidth of the Drawable.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">linestipple</span> <span class="o">=</span> <span class="n">saneLineStipple</span><span class="p">(</span><span class="n">linestipple</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="BaseActor.setColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.BaseActor.setColor">[docs]</a>    <span class="k">def</span> <span class="nf">setColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncolors</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="BaseActor.setColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.BaseActor.setColor">[docs]</a>    <span class="k">def</span> <span class="nf">setColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncolors</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the color of the Drawable.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">colormap</span> <span class="o">=</span> <span class="n">saneColorSet</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">colormap</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">ncolors</span><span class="p">,))</span></div>
 
-<div class="viewcode-block" id="BaseActor.setTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.BaseActor.setTexture">[docs]</a>    <span class="k">def</span> <span class="nf">setTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">texture</span><span class="p">):</span>
+<div class="viewcode-block" id="BaseActor.setTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.BaseActor.setTexture">[docs]</a>    <span class="k">def</span> <span class="nf">setTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">texture</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the texture data of the Drawable.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">texture</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">texture</span><span class="p">,</span> <span class="n">Texture</span><span class="p">):</span>
@@ -642,7 +642,7 @@
 
 <span class="c1">########################################################################</span>
 
-<div class="viewcode-block" id="Actor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor">[docs]</a><span class="k">class</span> <span class="nc">Actor</span><span class="p">(</span><span class="n">BaseActor</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor">[docs]</a><span class="k">class</span> <span class="nc">Actor</span><span class="p">(</span><span class="n">BaseActor</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Proposal for drawn objects</span>
 
 <span class="sd">    __init__:  store all static values: attributes, geometry, vbo&#39;s</span>
@@ -849,7 +849,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_avgnormals</span>
 
 
-<div class="viewcode-block" id="Actor.prepare"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.prepare">[docs]</a>    <span class="k">def</span> <span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">canvas</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.prepare"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.prepare">[docs]</a>    <span class="k">def</span> <span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">canvas</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Prepare the attributes for the renderer.</span>
 
 <span class="sd">        This sanitizes and completes the attributes for the renderer.</span>
@@ -878,7 +878,7 @@
             <span class="n">child</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Actor.changeMode"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.changeMode">[docs]</a>    <span class="k">def</span> <span class="nf">changeMode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">canvas</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.changeMode"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.changeMode">[docs]</a>    <span class="k">def</span> <span class="nf">changeMode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">canvas</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Modify the actor according to the specified mode&quot;&quot;&quot;</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;GEOMACTOR.changeMode&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawable</span> <span class="o">=</span> <span class="p">[]</span>
@@ -929,13 +929,13 @@
 
 
 
-<div class="viewcode-block" id="Actor.fullElems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.fullElems">[docs]</a>    <span class="k">def</span> <span class="nf">fullElems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.fullElems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.fullElems">[docs]</a>    <span class="k">def</span> <span class="nf">fullElems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return an elems index for the full coords set&quot;&quot;&quot;</span>
         <span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fcoords</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nelems</span><span class="o">*</span><span class="n">nplex</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Actor.subElems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.subElems">[docs]</a>    <span class="k">def</span> <span class="nf">subElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nsel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">esel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.subElems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.subElems">[docs]</a>    <span class="k">def</span> <span class="nf">subElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nsel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">esel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create an index for the drawable subelems</span>
 
 <span class="sd">        This index always refers to the full coords (fcoords).</span>
@@ -1041,7 +1041,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">drawable</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="Actor.highlighted"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.highlighted">[docs]</a>    <span class="k">def</span> <span class="nf">highlighted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.highlighted"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.highlighted">[docs]</a>    <span class="k">def</span> <span class="nf">highlighted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return True if the Actor is highlighted.</span>
 
 <span class="sd">        The highlight can be full (self.highlight=1) or partial</span>
@@ -1050,7 +1050,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">highlight</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_highlight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="Actor.removeHighlight"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.removeHighlight">[docs]</a>    <span class="k">def</span> <span class="nf">removeHighlight</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.removeHighlight"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.removeHighlight">[docs]</a>    <span class="k">def</span> <span class="nf">removeHighlight</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remove the highlight for the current actor.</span>
 
 <span class="sd">        Remove the highlight (whether full or partial) from the actor.</span>
@@ -1062,7 +1062,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_highlight</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="Actor.setHighlight"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.setHighlight">[docs]</a>    <span class="k">def</span> <span class="nf">setHighlight</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.setHighlight"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.setHighlight">[docs]</a>    <span class="k">def</span> <span class="nf">setHighlight</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add full highlighting of the actor.</span>
 
 <span class="sd">        This makes the whole actor being drawn in the highlight color.</span>
@@ -1070,7 +1070,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">highlight</span> <span class="o">=</span> <span class="mi">1</span></div>
 
 
-<div class="viewcode-block" id="Actor.addHighlightElements"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.addHighlightElements">[docs]</a>    <span class="k">def</span> <span class="nf">addHighlightElements</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.addHighlightElements"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.addHighlightElements">[docs]</a>    <span class="k">def</span> <span class="nf">addHighlightElements</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a highlight for the selected elements. Default is all.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">removeHighlight</span><span class="p">()</span>
         <span class="c1">#print(&quot;ESEL&quot;,sel)</span>
@@ -1094,7 +1094,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">drawable</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_highlight</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Actor.addHighlightPoints"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.addHighlightPoints">[docs]</a>    <span class="k">def</span> <span class="nf">addHighlightPoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.addHighlightPoints"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.addHighlightPoints">[docs]</a>    <span class="k">def</span> <span class="nf">addHighlightPoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a highlight for the selected points. Default is all.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">removeHighlight</span><span class="p">()</span>
         <span class="n">vbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">points</span><span class="p">())</span>
@@ -1103,7 +1103,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">drawable</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_highlight</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Actor.okColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.okColor">[docs]</a>    <span class="k">def</span> <span class="nf">okColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="p">,</span><span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.okColor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.okColor">[docs]</a>    <span class="k">def</span> <span class="nf">okColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="p">,</span><span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Compute a color usable by the shader.</span>
 
 <span class="sd">        The shader (currently) only supports 3*float type of colors:</span>
@@ -1139,7 +1139,7 @@
         <span class="k">return</span> <span class="n">color</span></div>
 
 
-<div class="viewcode-block" id="Actor.setAlpha"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.setAlpha">[docs]</a>    <span class="k">def</span> <span class="nf">setAlpha</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">alpha</span><span class="p">,</span><span class="n">bkalpha</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.setAlpha"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.setAlpha">[docs]</a>    <span class="k">def</span> <span class="nf">setAlpha</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">alpha</span><span class="p">,</span><span class="n">bkalpha</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the Actors alpha value.&quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bkalpha</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
@@ -1154,7 +1154,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">opak</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bkalpha</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Actor.setTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.setTexture">[docs]</a>    <span class="k">def</span> <span class="nf">setTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">texture</span><span class="p">,</span><span class="n">texcoords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">texmode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.setTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.setTexture">[docs]</a>    <span class="k">def</span> <span class="nf">setTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">texture</span><span class="p">,</span><span class="n">texcoords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">texmode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the texture data of the Drawable.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">useTexture</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">if</span> <span class="n">texture</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1198,7 +1198,7 @@
     <span class="c1">##     self.linestipple = saneLineStipple(linestipple)</span>
 
 
-<div class="viewcode-block" id="Actor.render"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.render">[docs]</a>    <span class="k">def</span> <span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.render"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.render">[docs]</a>    <span class="k">def</span> <span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Render the geometry of this object&quot;&quot;&quot;</span>
 
         <span class="c1">## if self.modified:</span>
@@ -1219,7 +1219,7 @@
             <span class="n">obj</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Actor.inside"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.decors.Actor.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">camera</span><span class="p">,</span><span class="n">rect</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span><span class="n">sel</span><span class="o">=</span><span class="s1">&#39;any&#39;</span><span class="p">,</span><span class="n">return_depth</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Actor.inside"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">camera</span><span class="p">,</span><span class="n">rect</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span><span class="n">sel</span><span class="o">=</span><span class="s1">&#39;any&#39;</span><span class="p">,</span><span class="n">return_depth</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Test whether the actor is rendered inside rect of camera.</span>
 
 <span class="sd">        Parameters:</span>
@@ -1402,7 +1402,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -228,10 +228,16 @@
 
 
 <span class="sd">    The Coords instance has a number of attributes that provide views on</span>
-<span class="sd">    part of the data. They are a notational convenience over using indexing.</span>
+<span class="sd">    (part of) the data. They are a notational convenience over using indexing.</span>
+<span class="sd">    These attributes can be used to set all or some of the coordinates</span>
+<span class="sd">    by direct assignment. The assigned data should however be broadcast</span>
+<span class="sd">    compatible with the assigned shape: the shape of the Coords can</span>
+<span class="sd">    not be changed.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
+<span class="sd">    xyz: float array</span>
+<span class="sd">        The full coordinate array as an ndarray.</span>
 <span class="sd">    x: float array</span>
 <span class="sd">        The X coordinates of the points as an ndarray with shape</span>
 <span class="sd">        :meth:`pshape()`.</span>
@@ -250,8 +256,6 @@
 <span class="sd">    yz: float array</span>
 <span class="sd">        The Y and Z coordinates of the points as an ndarray with shape</span>
 <span class="sd">        :meth:`pshape()` + (2,).</span>
-<span class="sd">    xyz: float array</span>
-<span class="sd">        The full coordinate array as an ndarray.</span>
 
 
 <span class="sd">    Examples</span>
@@ -291,6 +295,10 @@
 <span class="sd">     [ 0.  4.  6.]]</span>
 <span class="sd">    &gt;&gt;&gt; X.coords is X</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; Z.xyz = [1,2,3]</span>
+<span class="sd">    &gt;&gt;&gt; print(Z)</span>
+<span class="sd">    [[ 1.  2.  3.]</span>
+<span class="sd">     [ 1.  2.  3.]]</span>
 
 <span class="sd">    &gt;&gt;&gt; print(Coords(&#39;0123&#39;))  # initialize with string</span>
 <span class="sd">    [[ 0. 0. 0.]</span>
@@ -299,6 +307,8 @@
 <span class="sd">     [ 0. 1. 0.]]</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;actor&#39;</span> <span class="p">]</span>
 
     <span class="c1">#</span>
     <span class="c1"># TODO</span>
@@ -371,13 +381,25 @@
 
     <span class="c1"># overload some some ndarray methods that could easily return</span>
     <span class="c1"># invalid Coords</span>
-    <span class="k">def</span> <span class="nf">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.swapaxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.swapaxes">[docs]</a>    <span class="k">def</span> <span class="nf">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">Coords</span><span class="o">.</span><span class="n">__is_valid__</span><span class="p">(</span><span class="n">res</span><span class="p">):</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">res</span>
+        <span class="k">return</span> <span class="n">res</span></div>
 
     <span class="c1">################ property methods ##########</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">xyz</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Returns the coordinates of the points as an ndarray.</span>
+
+<span class="sd">        Returns an ndarray with shape `self.shape` except last axis</span>
+<span class="sd">        is reduced to 2, providing a view on all the coordinates</span>
+<span class="sd">        of all the points.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
+
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">x</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the X-coordinates of all points.</span>
@@ -386,7 +408,7 @@
 <span class="sd">        on the X-coordinates of all the points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">y</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -396,7 +418,7 @@
 <span class="sd">        on the Y-coordinates of all the points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">z</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -417,7 +439,7 @@
 <span class="sd">        of all the points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">xz</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -428,7 +450,7 @@
 <span class="sd">        of all the points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">yz</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -439,20 +461,15 @@
 <span class="sd">        of all the points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">xyz</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Returns the coordinates of all points as an ndarray.</span>
-
-<span class="sd">        Returns an ndarray with shape `self.shape` except last axis</span>
-<span class="sd">        is reduced to 2, providing a view on all the coordinates</span>
-<span class="sd">        of all the points.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">ndarray</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
 
     <span class="c1">################ property setters ##############</span>
+
+    <span class="nd">@xyz</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span> <span class="nf">xyz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the XYZ coordinates of the points&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@x</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">x</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the X coordinates of the points&quot;&quot;&quot;</span>
@@ -473,26 +490,21 @@
         <span class="sd">&quot;&quot;&quot;Set the XY coordinates of the points&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
-    <span class="nd">@yz</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">yz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Set the YZ coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
-
     <span class="nd">@xz</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">xz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the XZ coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
 
-    <span class="nd">@xyz</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">xyz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Set the XYZ coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="nd">@yz</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span> <span class="nf">yz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the YZ coordinates of the points&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the `Coords` object .</span>
 
-<span class="sd">        This is only for consistence with other classes.</span>
+<span class="sd">        This exists only for consistency with other classes.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span>
 
@@ -3814,8 +3826,8 @@
 
     <span class="c1"># TODO: This is incorrect: doubles in self are not reported</span>
     <span class="c1"># It is documented, but should we fix it or remove this method??</span>
-    <span class="k">def</span> <span class="nf">hasMatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;_Find out which points are also in another Coords object.</span>
+<div class="viewcode-block" id="Coords.hasMatch"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.hasMatch">[docs]</a>    <span class="k">def</span> <span class="nf">hasMatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Find out which points are also in another Coords object.</span>
 
 <span class="sd">        Find the points from self that coincide with (or are very close to)</span>
 <span class="sd">        some point of `coords`.</span>
@@ -3855,7 +3867,7 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">matches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">unique</span><span class="p">(</span><span class="n">matches</span><span class="p">[</span><span class="n">matches</span><span class="o">&gt;-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">unique</span><span class="p">(</span><span class="n">matches</span><span class="p">[</span><span class="n">matches</span><span class="o">&gt;-</span><span class="mi">1</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Coords.append"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.append">[docs]</a>    <span class="k">def</span> <span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="p">):</span>
@@ -4180,7 +4192,7 @@
 
 
     <span class="k">def</span> <span class="nf">actor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;_This allows a Coords object to be drawn directly&quot;&quot;&quot;</span>
+        <span class="sd">&quot;&quot;&quot;This allows a Coords object to be drawn as Geometry&quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
@@ -4609,7 +4621,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

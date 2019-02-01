@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>10. elements — Definition of elements. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>12. elements — Definition of elements. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -42,8 +42,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="11. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
-    <link rel="prev" title="9. connectivity — A class and functions for handling nodal connectivity." href="connectivity.html" />
+    <link rel="next" title="13. field — Field data in pyFormex." href="field.html" />
+    <link rel="prev" title="11. connectivity — A class and functions for handling nodal connectivity." href="connectivity.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -65,10 +65,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
+          <a href="field.html" title="13. field — Field data in pyFormex."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="connectivity.html" title="9. connectivity — A class and functions for handling nodal connectivity."
+          <a href="connectivity.html" title="11. connectivity — A class and functions for handling nodal connectivity."
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -82,19 +82,18 @@
 
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">10. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-elements">10.1. Classes defined in module elements</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-elements">10.2. Functions defined in module elements</a></li>
+<li><a class="reference internal" href="#">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-elements">12.1. Functions defined in module elements</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="connectivity.html"
-                        title="previous chapter">9. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a></p>
+                        title="previous chapter">11. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="trisurface.html"
-                        title="next chapter">11. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></p>
+  <p class="topless"><a href="field.html"
+                        title="next chapter">13. <code class="docutils literal notranslate"><span class="pre">field</span></code> — Field data in pyFormex.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,14 +116,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-elements">
-<span id="elements-definition-of-elements"></span><span id="sec-ref-elements"></span><h1>10. <a class="reference internal" href="#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> — Definition of elements.<a class="headerlink" href="#module-elements" title="Permalink to this headline">¶</a></h1>
+<span id="elements-definition-of-elements"></span><span id="sec-ref-elements"></span><h1>12. <a class="reference internal" href="#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> — Definition of elements.<a class="headerlink" href="#module-elements" title="Permalink to this headline">¶</a></h1>
 <p>This modules allows for a consistent local numbering scheme of element
 connectivities throughout pyFormex.
 When interfacing with other programs, one should be aware
 that conversions may be necessary. Conversions to/from external programs
 should be done by the interface modules.</p>
-<div class="section" id="classes-defined-in-module-elements">
-<h2>10.1. Classes defined in module elements<a class="headerlink" href="#classes-defined-in-module-elements" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="elements.ElementType">
 <em class="property">class </em><code class="descclassname">elements.</code><code class="descname">ElementType</code><a class="reference internal" href="../_modules/elements.html#ElementType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType" title="Permalink to this definition">¶</a></dt>
@@ -281,9 +278,8 @@ that consists only of lower case letter.</p>
 
 </dd></dl>
 
-</div>
 <div class="section" id="functions-defined-in-module-elements">
-<h2>10.2. Functions defined in module elements<a class="headerlink" href="#functions-defined-in-module-elements" title="Permalink to this headline">¶</a></h2>
+<h2>12.1. Functions defined in module elements<a class="headerlink" href="#functions-defined-in-module-elements" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="elements.elementType">
 <code class="descclassname">elements.</code><code class="descname">elementType</code><span class="sig-paren">(</span><em>name=None</em>, <em>nplex=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#elementType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.elementType" title="Permalink to this definition">¶</a></dt>
@@ -352,10 +348,10 @@ grouped by their dimensionality.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="11. trisurface — Operations on triangulated surfaces."
+          <a href="field.html" title="13. field — Field data in pyFormex."
              >next</a> |</li>
         <li class="right" >
-          <a href="connectivity.html" title="9. connectivity — A class and functions for handling nodal connectivity."
+          <a href="connectivity.html" title="11. connectivity — A class and functions for handling nodal connectivity."
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -365,7 +361,7 @@ grouped by their dimensionality.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

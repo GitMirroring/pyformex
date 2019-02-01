@@ -80,14 +80,6 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">83. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-attributes">83.1. Classes defined in module attributes</a></li>
-</ul>
-</li>
-</ul>
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="odict.html"
                         title="previous chapter">82. <code class="docutils literal notranslate"><span class="pre">odict</span></code> — Specialized dictionary types.</a></p>
@@ -119,8 +111,6 @@
 <span id="attributes-attributes"></span><span id="sec-ref-attributes"></span><h1>83. <a class="reference internal" href="#module-attributes" title="attributes: Attributes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">attributes</span></code></a> — Attributes<a class="headerlink" href="#module-attributes" title="Permalink to this headline">¶</a></h1>
 <p>This module defines a general class for adding extra attributes to
 other objects without cluttering the name space.</p>
-<div class="section" id="classes-defined-in-module-attributes">
-<h2>83.1. Classes defined in module attributes<a class="headerlink" href="#classes-defined-in-module-attributes" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="attributes.Attributes">
 <em class="property">class </em><code class="descclassname">attributes.</code><code class="descname">Attributes</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/attributes.html#Attributes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#attributes.Attributes" title="Permalink to this definition">¶</a></dt>
@@ -169,33 +159,8 @@ in <cite>default</cite> and that value will be returned.</li>
 <span class="go">{}</span>
 </pre></div>
 </div>
-<dl class="method">
-<dt id="attributes.Attributes.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#attributes.Attributes.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="attributes.Attributes.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#attributes.Attributes.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="attributes.Attributes.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#attributes.Attributes.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
-</dd></dl>
-
-</div>
 </div>
 
 
@@ -228,7 +193,7 @@ default value if get found a KeyError.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

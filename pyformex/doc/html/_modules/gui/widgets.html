@@ -1463,8 +1463,8 @@
         <span class="c1">#self.input.accept()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">value</span><span class="p">()</span></div>
 
-    <span class="k">def</span> <span class="nf">setValue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
+<div class="viewcode-block" id="InputFile.setValue"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputFile.setValue">[docs]</a>    <span class="k">def</span> <span class="nf">setValue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div></div>
 
 
 <div class="viewcode-block" id="InputWidget"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputWidget">[docs]</a><span class="k">class</span> <span class="nc">InputWidget</span><span class="p">(</span><span class="n">InputItem</span><span class="p">):</span>
@@ -2892,7 +2892,7 @@
             <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
 
 
-    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="ProjectSelection.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.ProjectSelection.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">exec_</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">()</span> <span class="o">==</span> <span class="n">ACCEPTED</span><span class="p">:</span>
             <span class="n">opt</span> <span class="o">=</span> <span class="n">mydict</span><span class="o">.</span><span class="n">Dict</span><span class="p">()</span>
@@ -2906,7 +2906,7 @@
             <span class="k">return</span> <span class="n">opt</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{}</span></div>
+            <span class="k">return</span> <span class="p">{}</span></div></div>
 
 
 <div class="viewcode-block" id="SaveImageDialog"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.SaveImageDialog">[docs]</a><span class="k">class</span> <span class="nc">SaveImageDialog</span><span class="p">(</span><span class="n">FileDialog</span><span class="p">):</span>
@@ -2978,7 +2978,7 @@
         <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aut</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 
 
-    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="SaveImageDialog.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.SaveImageDialog.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">exec_</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">()</span> <span class="o">==</span> <span class="n">ACCEPTED</span><span class="p">:</span>
             <span class="n">opt</span> <span class="o">=</span> <span class="n">mydict</span><span class="o">.</span><span class="n">Dict</span><span class="p">()</span>
@@ -3006,7 +3006,7 @@
             <span class="k">return</span> <span class="n">opt</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{}</span></div>
+            <span class="k">return</span> <span class="p">{}</span></div></div>
 
 
 <div class="viewcode-block" id="selectFont"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.selectFont">[docs]</a><span class="k">def</span> <span class="nf">selectFont</span><span class="p">():</span>
@@ -3609,7 +3609,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

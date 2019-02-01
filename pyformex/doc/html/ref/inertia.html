@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>19. inertia — Compute inertia related quantities of geometrical models. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>21. inertia — Compute inertia related quantities of geometrical models. &#8212; pyFormex 1.0.5-a3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -42,8 +42,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="20. fileread — Read geometry from file in a whole number of formats." href="fileread.html" />
-    <link rel="prev" title="18. geomtools — Basic geometrical operations." href="geomtools.html" />
+    <link rel="next" title="22. fileread — Read geometry from file in a whole number of formats." href="fileread.html" />
+    <link rel="prev" title="20. geomtools — Basic geometrical operations." href="geomtools.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -65,10 +65,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="fileread.html" title="20. fileread — Read geometry from file in a whole number of formats."
+          <a href="fileread.html" title="22. fileread — Read geometry from file in a whole number of formats."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="geomtools.html" title="18. geomtools — Basic geometrical operations."
+          <a href="geomtools.html" title="20. geomtools — Basic geometrical operations."
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -82,19 +82,19 @@
 
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">19. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-inertia">19.1. Classes defined in module inertia</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-inertia">19.2. Functions defined in module inertia</a></li>
+<li><a class="reference internal" href="#">21. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-inertia">21.1. Classes defined in module inertia</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-inertia">21.2. Functions defined in module inertia</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="geomtools.html"
-                        title="previous chapter">18. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a></p>
+                        title="previous chapter">20. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="fileread.html"
-                        title="next chapter">20. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from file in a whole number of formats.</a></p>
+                        title="next chapter">22. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from file in a whole number of formats.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,7 +117,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-inertia">
-<span id="inertia-compute-inertia-related-quantities-of-geometrical-models"></span><span id="sec-ref-inertia"></span><h1>19. <a class="reference internal" href="#module-inertia" title="inertia: Compute inertia related quantities of geometrical models."><code class="xref py py-mod docutils literal notranslate"><span class="pre">inertia</span></code></a> — Compute inertia related quantities of geometrical models.<a class="headerlink" href="#module-inertia" title="Permalink to this headline">¶</a></h1>
+<span id="inertia-compute-inertia-related-quantities-of-geometrical-models"></span><span id="sec-ref-inertia"></span><h1>21. <a class="reference internal" href="#module-inertia" title="inertia: Compute inertia related quantities of geometrical models."><code class="xref py py-mod docutils literal notranslate"><span class="pre">inertia</span></code></a> — Compute inertia related quantities of geometrical models.<a class="headerlink" href="#module-inertia" title="Permalink to this headline">¶</a></h1>
 <p>Inertia related quantities of a geometrical model comprise: the total mass,
 the center of mass, the inertia tensor, the principal axes of inertia.</p>
 <p>This module defines some classes to store the inertia data:</p>
@@ -130,7 +130,7 @@ of collections of simple geometric data: points, lines, triangles, tetrahedrons.
 <p>The prefered way to compute inertia data of a geometric model is through the
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">Geometry.inertia()</span></code> methods.</p>
 <div class="section" id="classes-defined-in-module-inertia">
-<h2>19.1. Classes defined in module inertia<a class="headerlink" href="#classes-defined-in-module-inertia" title="Permalink to this headline">¶</a></h2>
+<h2>21.1. Classes defined in module inertia<a class="headerlink" href="#classes-defined-in-module-inertia" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="inertia.Tensor">
 <em class="property">class </em><code class="descclassname">inertia.</code><code class="descname">Tensor</code><a class="reference internal" href="../_modules/inertia.html#Tensor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#inertia.Tensor" title="Permalink to this definition">¶</a></dt>
@@ -188,6 +188,30 @@ Again, suppose the user knows what he is doing.</li>
 <span class="go"> [ 5. 4. 3.]]</span>
 </pre></div>
 </div>
+<dl class="attribute">
+<dt id="inertia.Tensor.contracted">
+<code class="descname">contracted</code><a class="headerlink" href="#inertia.Tensor.contracted" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returned the symmetric tensor data as a numpy array with shape (6,)</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="inertia.Tensor.tensor">
+<code class="descname">tensor</code><a class="headerlink" href="#inertia.Tensor.tensor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returned the tensor data as a numpy array with shape (3,3)</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="inertia.Tensor.sym">
+<code class="descname">sym</code><a class="headerlink" href="#inertia.Tensor.sym" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the symmetric part of the tensor.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="inertia.Tensor.asym">
+<code class="descname">asym</code><a class="headerlink" href="#inertia.Tensor.asym" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the antisymmetric part of the tensor.</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="inertia.Tensor.principal">
 <code class="descname">principal</code><span class="sig-paren">(</span><em>sort=True</em>, <em>right_handed=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/inertia.html#Tensor.principal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#inertia.Tensor.principal" title="Permalink to this definition">¶</a></dt>
@@ -318,63 +342,11 @@ of mass</li>
 <dd><p>Transform the coordinates to another CoordSys.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="inertia.Inertia.principal">
-<code class="descname">principal</code><span class="sig-paren">(</span><em>sort=True</em>, <em>right_handed=True</em><span class="sig-paren">)</span><a class="headerlink" href="#inertia.Inertia.principal" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the principal values and axes of the inertia tensor.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>sort</cite>: bool. If True (default), the return values are sorted
-in order of decreasing principal values. Otherwise they are
-unsorted.</li>
-<li><cite>right_handed</cite>: bool. If True (default), the returned axis vectors
-are guaranteed to form a right-handed coordinate system.
-Otherwise, lef-handed systems may result)</li>
-</ul>
-<p>Returns a tuple (prin,axes) where</p>
-<ul class="simple">
-<li><cite>prin</cite>: is a (3,) array with the principal values,</li>
-<li><cite>axes</cite>: is a (3,3) array with the rotation matrix that
-rotates the global axes to the principal axes. This also
-means that the rows of axes are the unit vectors along
-the principal directions.</li>
-</ul>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">19.</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.3</span><span class="p">,</span> <span class="mf">11.8</span><span class="p">,</span> <span class="mf">6.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.7</span> <span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">principal</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-<span class="go">[ 11.62  -9.   -25.32]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[-0.03  0.86  0.5 ]</span>
-<span class="go"> [-0.62  0.38 -0.69]</span>
-<span class="go"> [-0.78 -0.33  0.53]]</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="method">
-<dt id="inertia.Inertia.rotate">
-<code class="descname">rotate</code><span class="sig-paren">(</span><em>rot</em><span class="sig-paren">)</span><a class="headerlink" href="#inertia.Inertia.rotate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Transform the tensor on coordinate system rotation.</p>
-<p>Note: for an inertia tensor, the inertia should have been
-computed around axes through the center of mass.
-See also translate.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">19.</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.3</span><span class="p">,</span> <span class="mf">11.8</span><span class="p">,</span> <span class="mf">6.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.7</span> <span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span><span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">principal</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">a</span><span class="p">)))</span>
-<span class="go">[[ 11.62   0.     0.  ]</span>
-<span class="go"> [ -0.    -9.    -0.  ]</span>
-<span class="go"> [  0.    -0.   -25.32]]</span>
-</pre></div>
-</div>
-</dd></dl>
-
 </dd></dl>
 
 </div>
 <div class="section" id="functions-defined-in-module-inertia">
-<h2>19.2. Functions defined in module inertia<a class="headerlink" href="#functions-defined-in-module-inertia" title="Permalink to this headline">¶</a></h2>
+<h2>21.2. Functions defined in module inertia<a class="headerlink" href="#functions-defined-in-module-inertia" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="inertia.point_inertia">
 <code class="descclassname">inertia.</code><code class="descname">point_inertia</code><span class="sig-paren">(</span><em>X</em>, <em>mass=None</em>, <em>center_only=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/inertia.html#point_inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#inertia.point_inertia" title="Permalink to this definition">¶</a></dt>
@@ -534,10 +506,10 @@ in case you do not need the inertia tensor.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="fileread.html" title="20. fileread — Read geometry from file in a whole number of formats."
+          <a href="fileread.html" title="22. fileread — Read geometry from file in a whole number of formats."
              >next</a> |</li>
         <li class="right" >
-          <a href="geomtools.html" title="18. geomtools — Basic geometrical operations."
+          <a href="geomtools.html" title="20. geomtools — Basic geometrical operations."
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -547,7 +519,7 @@ in case you do not need the inertia tensor.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

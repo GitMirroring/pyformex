@@ -167,6 +167,18 @@ Sticky items are items having an attribute sticky=True.</li>
 <dd><p>An OpenGL scene.</p>
 <p>The Scene is a class holding a collection of Actors, Decorations and
 Annotations. It can also have a background.</p>
+<dl class="attribute">
+<dt id="opengl.scene.Scene.bbox">
+<code class="descname">bbox</code><a class="headerlink" href="#opengl.scene.Scene.bbox" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the bounding box of the scene.</p>
+<p>The bounding box is normally computed automatically as the
+box enclosing all Actors in the scene. Decorations and
+Annotations are not included. The user can however set the
+bbox himself, in which case that value will be used.
+It can also be set to the special value None to force
+recomputing the bbox from all Actors.</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="opengl.scene.Scene.set_bbox">
 <code class="descname">set_bbox</code><span class="sig-paren">(</span><em>bb</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#Scene.set_bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.Scene.set_bbox" title="Permalink to this definition">¶</a></dt>
@@ -294,7 +306,7 @@ has zero size. Also, any NaNs will be transformed to numbers.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

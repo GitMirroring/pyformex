@@ -210,6 +210,8 @@
     <span class="c1">###################################################################</span>
 
 
+    <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;matchLowerEntitiesMesh&#39;</span><span class="p">,</span> <span class="s1">&#39;matchFaces&#39;</span> <span class="p">]</span>
+
     <span class="n">fieldtypes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;node&#39;</span><span class="p">,</span><span class="s1">&#39;elemc&#39;</span><span class="p">,</span><span class="s1">&#39;elemn&#39;</span><span class="p">]</span>
 
 
@@ -389,27 +391,6 @@
                 <span class="k">except</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;I can not restore a Mesh without eltype&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
-
-
-<div class="viewcode-block" id="Mesh.getProp"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getProp">[docs]</a>    <span class="k">def</span> <span class="nf">getProp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the properties as a numpy array (ndarray)&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span></div>
-
-
-<div class="viewcode-block" id="Mesh.maxProp"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.maxProp">[docs]</a>    <span class="k">def</span> <span class="nf">maxProp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the highest property value used, or None&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="o">.</span><span class="n">max</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="Mesh.propSet"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.propSet">[docs]</a>    <span class="k">def</span> <span class="nf">propSet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return a list with unique property values.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">unique</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Mesh.shallowCopy"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.shallowCopy">[docs]</a>    <span class="k">def</span> <span class="nf">shallowCopy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -606,16 +587,6 @@
 <span class="sd">        in each of the elements of the Mesh.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span><span class="o">.</span><span class="n">bboxes</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="Mesh.getCoords"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getCoords">[docs]</a>    <span class="k">def</span> <span class="nf">getCoords</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Get the coords data.</span>
-
-<span class="sd">        Returns the full array of coordinates stored in the Mesh object.</span>
-<span class="sd">        Note that this may contain points that are not used in the mesh.</span>
-<span class="sd">        :meth:`compact` will remove the unused points.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span></div>
 
 
 <div class="viewcode-block" id="Mesh.getElems"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getElems">[docs]</a>    <span class="k">def</span> <span class="nf">getElems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1470,7 +1441,7 @@
 
 
     <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">selected</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;_Return a Mesh only holding the selected elements.</span>
+        <span class="sd">&quot;&quot;&quot;Return a Mesh only holding the selected elements.</span>
 
 <span class="sd">        This is the low level select method. The normal user interface</span>
 <span class="sd">        is via the Geometry.select method.</span>
@@ -1780,6 +1751,8 @@
 
 <span class="sd">        .. note:: This is currently only implemented for Meshes of type &#39;tri3&#39;</span>
 <span class="sd">          and &#39;quad4&#39; and &#39;hex8&#39; and for the derived class &#39;TriSurface&#39;.</span>
+
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">elname</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
@@ -1794,7 +1767,9 @@
         <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
         <span class="n">U</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">wts</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="n">e</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">els</span><span class="o">+</span><span class="n">i</span><span class="o">*</span><span class="n">wts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())])</span>
-        <span class="n">M</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">())</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="n">blocks</span><span class="o">=</span><span class="p">[</span><span class="n">prod</span><span class="p">(</span><span class="n">lndiv</span><span class="p">)])</span>
+        <span class="n">M</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">())</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">M</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">repeatValues</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="n">prod</span><span class="p">(</span><span class="n">lndiv</span><span class="p">)))</span>
         <span class="k">if</span> <span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;fuse&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
             <span class="n">M</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">fuse</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">M</span></div>
@@ -3249,32 +3224,6 @@
     <span class="k">return</span> <span class="n">M0</span><span class="o">+</span><span class="n">M1</span><span class="o">+</span><span class="n">M2</span></div>
 
 
-<span class="c1">########### Deprecated #####################</span>
-
-
-<span class="c1"># BV:</span>
-<span class="c1"># While this function seems to make sense, it should be avoided</span>
-<span class="c1"># The creator of the mesh normally KNOWS the correct connectivity,</span>
-<span class="c1"># and should immediately fix it, instead of calculating it from</span>
-<span class="c1"># coordinate data</span>
-<span class="c1"># It could be used in a general Mesh checking/fixing utility</span>
-
-
-<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_future</span><span class="p">()</span>
-<span class="k">def</span> <span class="nf">correctHexMeshOrientation</span><span class="p">(</span><span class="n">hm</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;_hexahedral elements have an orientation.</span>
-
-<span class="sd">    Some geometrical transformation (e.g. reflect) may produce</span>
-<span class="sd">    inconsistent orientation, which results in negative (signed)</span>
-<span class="sd">    volume of the hexahedral (triple product).</span>
-<span class="sd">    This function fixes the hexahedrals without orientation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">vectorTripleProduct</span>
-    <span class="n">hf</span><span class="o">=</span><span class="n">hm</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">hm</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
-    <span class="n">tp</span><span class="o">=</span><span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">hf</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">hf</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">hf</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">hf</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">hf</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]</span><span class="o">-</span><span class="n">hf</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span><span class="c1"># from formex.py</span>
-    <span class="n">hm</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="n">tp</span><span class="o">&lt;</span><span class="mf">0.</span><span class="p">]</span><span class="o">=</span><span class="n">hm</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="n">tp</span><span class="o">&lt;</span><span class="mf">0.</span><span class="p">][:,</span>  <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
-    <span class="k">return</span> <span class="n">hm</span>
-
 
 <span class="c1"># End</span>
 </pre></div>
@@ -3302,7 +3251,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

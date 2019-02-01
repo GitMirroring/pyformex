@@ -74,9 +74,10 @@ class Formex(Geometry):
     This can be thought of as a geometrical shape (2 points form a line segment,
     3 points make a triangle, ...) or as an element in Finite Element terms.
     But it really is up to the user as to how this set of points is to be
-    interpreted.
+    interpreted. He can set an element type on the Formex to make this clear
+    (see below).
 
-    Finally, the whole Formex represents a collection of such elements.
+    The whole Formex then represents a collection of such elements.
     The Formex concept and layout is made more clear in
     :ref:`sec:formex` in the :doc:`../tutorial`.
 
@@ -93,8 +94,36 @@ class Formex(Geometry):
     copied in an operation are those that exist at the time of performing
     the operation.
 
-    The Formex data can be initialized by another Formex,
-    by a 2D or 3D coordinate list, or by a string to be used in one of the
+    Finally, a Formex object can have an element type, because plexitude
+    alone does not uniquely define what the geometric entities are, and how
+    they should be rendered. By default, pyFormex will render plex-1 as
+    points, plex-2 as line segments, plex-3 as triangles and any higher
+    plexitude as polygons. But the user could e.g. set
+    ``eltype = 'tet4'`` on a plex-4 Formex, and then that would be rendered
+    as tetraeders.
+
+
+    Parameters
+    ----------
+    data: Formex, Coords, array-like or string
+        Data to initalize the coordinates attribute ``coords`` in the Formex.
+        See more details below.
+    prop: int array-like, optional
+        1-dim int array with non-negative element property numbers.
+        If provided, :meth:`setProp` will be called to assign the
+        specified properties.
+    eltype: str or :class:`~elements.ElementType`, optional
+        The element type of the geometric entities (elements).
+        If provided, it should be one of the :class:`~elements.ElementType`
+        subclasses or the element name of such a subclass.
+        If not provided, the pyFormex default is used when needed and is
+        based on the plexitude: 1 = point, 2 = line segment,
+        3 = triangle, 4 or more is a polygon.
+
+
+    The Formex coordinate data can be initialized by another :class:`Formex`,
+    by a :class:`Coords`, by a 1D, 2D or 3D array-like, or by a string
+    to be used in one of the
     pattern functions to create a coordinate list.
     If 2D coordinates are given, a 3-rd coordinate 0.0 is added.
     Internally, Formices always work with 3D coordinates.
@@ -129,13 +158,12 @@ class Formex(Geometry):
       F = Formex('2:010207')
       G = Formex('l:127')
 
-    The Formex constructor takes two optional arguments: prop and eltype.
-    If a prop argument is specified, the setProp() function will be
-    called to assign the specified properties. eltype can be used to
-    specify a non-default element type. The default element type is
-    derived from the plexitude as follows: 1 = point, 2 = line segment,
-    3 = triangle, 4 or more is a polygon. Specifying ``eltype = 'tet4'``
-    will e.g. interprete 4 point elements as a tetraeder.
+    Note
+    ----
+    The legacy variant of initializing a Formex with a string without the
+    leading '#:' is no longer accepted.
+
+
 
     Because the :class:`Formex` class is derived from
     :class:`~geometry.Geometry`, it has the following attributes:
@@ -172,8 +200,7 @@ class Formex(Geometry):
     - :meth:`~geometry.Geometry.distanceFromPoint`,
     - :meth:`~geometry.Geometry.directionalSize`,
     - :meth:`~geometry.Geometry.directionalWidth`,
-    - :meth:`~geometry.Geometry.directionalExtremes`,
-
+    - :meth:`~geometry.Geometry.directionalExtremes`.
 
     Also, the following Coords transformation methods can be
     directly applied to a :class:`Formex` object.
@@ -236,7 +263,7 @@ class Formex(Geometry):
     bbox[lo] = [ 0.  0.  0.]
     bbox[hi] = [ 1.  1.  0.]
     center   = [ 0.5  0.5  0. ]
-    maxprop  = None
+    maxprop  = -1
     <BLANKLINE>
     >>> F.nelems()
     4
@@ -261,13 +288,13 @@ class Formex(Geometry):
     eltype: None or :class:`~elements.ElementType`
 
     """
+    _re_str_data = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))")
 
-    _members_ = []
 
-###########################################################################
-#
-#   Create a new Formex
-#
+    #######################################################################
+    #
+    #   Create a new Formex
+    #
 
     def __init__(self,data=[],prop=None,eltype=None):
         """Create a new Formex."""
@@ -280,9 +307,11 @@ class Formex(Geometry):
             data = data.coords
         else:
             if isinstance(data, str):
-                d = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))").match(data).groupdict()
+                d =  Formex._re_str_data.match(data).groupdict()
                 base, data = d['base'], d['data']
-                if base is None or base == 'l':
+                if base is None:
+                    raise ValueError("Missing base in string data for Formex")
+                elif base == 'l':
                     data = Coords.concatenate([origin(), pattern(data)])
                     data = stack([data[:-1],data[1:]],axis=1)
                 ## removed in 0.9.1
@@ -377,22 +406,33 @@ class Formex(Geometry):
         self.__dict__.update(state)
 
 
-    def element(self, i):
-        """Return element i of the Formex"""
-        return self.coords[i]
+    #######################################################################
+    #
+    #   Return information about a Formex
+    #
+    #################
 
-    def point(self, i, j):
-        """Return point j of element i"""
-        return self.coords[i, j]
+    @property  # Use a property for analogy with ndarray.shape
+    def shape(self):
+        """Return the shape of the Formex.
 
-    def coord(self, i, j, k):
-        """Return coord k of point j of element i"""
-        return self.coords[i, j, k]
+        The shape of a Formex is the shape of its coords array.
 
-###########################################################################
-#
-#   Return information about a Formex
-#
+        Returns
+        -------
+        tuple of ints
+            A tuple (nelems, nplex, ndim).
+
+        Examples
+        --------
+        >>> Formex('l:1234').shape
+        (4, 2, 3)
+        >>> Formex('1:1234').shape
+        (4, 1, 3)
+        """
+        return self.coords.shape
+
+
     def nelems(self):
         """Return the number of elements of the :class:`Formex`.
 
@@ -403,6 +443,11 @@ class Formex(Geometry):
         -------
         int
             The number of elements in the Formex
+
+        Examples
+        --------
+        >>> Formex('l:1234').nelems()
+        4
         """
         return self.coords.shape[0]
 
@@ -427,6 +472,11 @@ class Formex(Geometry):
         -------
         int
             The plexitude of the elements in the Formex
+
+        Examples
+        --------
+        >>> Formex('l:1234').nplex()
+        2
         """
         return self.coords.shape[1]
 
@@ -442,7 +492,13 @@ class Formex(Geometry):
         Returns
         -------
         int
-            The number of coordinates per point: always 3.
+            The number of coordinates per point: currently, this is
+            always 3.
+
+        Examples
+        --------
+        >>> Formex('l:1234').ndim()
+        3
         """
         return self.coords.shape[2]
 
@@ -462,26 +518,16 @@ class Formex(Geometry):
         -----
         ``ncoords`` is an alias for ``npoints``
 
+        Examples
+        --------
+        >>> Formex('l:1234').npoints()
+        8
+
         """
         return self.coords.shape[0]*self.coords.shape[1]
 
 
     ncoords = npoints
-
-
-    # Making this a property so it can be used as (constant) attribute
-    @property
-    def shape(self):
-        """Return the shape of the Formex.
-
-        The shape of a Formex is the shape of its coords array.
-
-        Returns
-        -------
-        tuple of ints
-            A tuple (nelems, nplex, ndim).
-        """
-        return self.coords.shape
 
 
     def elType(self):
@@ -492,6 +538,16 @@ class Formex(Geometry):
         :class:`~elements.ElementType` or None
             If an element type was defined for the Formex, returns
             the corresponding ElementType; else returns None.
+
+        See Also
+        --------
+        elName: Return the name of the ElementType
+
+        Examples
+        --------
+        >>> Formex('l:1234').elType()
+        >>> Formex('l:1234',eltype='line2').elType()
+        <class 'pyformex.elements.Line2'>
         """
         from pyformex.elements import elementType
         if self.eltype is not None:
@@ -508,6 +564,16 @@ class Formex(Geometry):
         str or None
             If an element type was defined for the Formex, returns
             the name of the ElementType ; else returns None.
+
+        See Also
+        --------
+        elType: Return the ElementType subclass
+
+        Examples
+        --------
+        >>> Formex('l:1234').elName()
+        >>> Formex('l:1234',eltype='line2').elName()
+        'line2'
         """
         et = self.elType()
         if et:
@@ -533,8 +599,26 @@ class Formex(Geometry):
 
         If the Formex has an 'eltype' set, the value is determined from
         the Element database. Else, the value is equal to the plexitude minus
-        one for plexitudes up to 3, an equal to 2 for any higher plexitude
+        one for plexitudes up to 3, and equal to 2 for any higher plexitude
         (since the default is to interprete a higher plexitude as a polygon).
+
+        Returns
+        -------
+        int
+            An int 0..3 giving the number of parametric dimensions of the
+            geometric entities in the Formex.
+
+        Examples
+        --------
+        >>> Formex('1:123').level()
+        0
+        >>> Formex('l:123').level()
+        1
+        >>> Formex('3:123').level()
+        2
+        >>> Formex('3:123',eltype='line3').level()
+        1
+
         """
         et = self.elType()
         if et:
@@ -546,29 +630,118 @@ class Formex(Geometry):
                 return self.nplex()-1
 
 
-    # Coordinates
+    # TODO: This should be deprecated.
     def view(self):
         """Return the Formex coordinates as a numpy array (ndarray).
 
-        Since the ndarray object has a method view() returning a view on
-        the ndarray, this method allows writing code that works with both
-        Formex and ndarray instances. The results is always an ndarray.
+        Returns a view to the Coords array as an ndarray. The use of
+        this method is deprecated: use the :attr:`xyz` property
+        instead.
         """
         return self.coords.view()
 
+
+    def element(self, i):
+        """Return element i of the Formex.
+
+        Parameters
+        ----------
+        i: int
+            The index of the element to return.
+
+        Returns
+        -------
+        Coords object
+            A Coords with shape (self.nplex(), 3)
+
+        Examples
+        --------
+        >>> Formex('l:12').element(0)
+        Coords([[ 0.,  0.,  0.],
+            [ 1.,  0.,  0.]])
+        >>> Formex('l:12').select(0)
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]]])
+        """
+        return self.coords[i]
+
+
+    def point(self, i, j):
+        """Return point j of element i.
+
+        Parameters
+        ----------
+        i: int
+            The index of the element from which to return a point.
+        j: int
+            The index in element i of the point to be returned.
+
+        Returns
+        -------
+        Coords object
+            A Coords with shape (3,), being point j of element i.
+
+        Examples
+        --------
+        >>> Formex('l:12').point(0,1)
+        Coords([ 1.,  0.,  0.])
+        """
+        return self.coords[i, j]
+
+
+    def coord(self, i, j, k):
+        """Return coordinate k of point j of element i.
+
+        Parameters
+        ----------
+        i: int
+            The index of the element from which to return a point.
+        j: int
+            The index in element i of the point for which to return a coordinate.
+        k: int
+            The index in point (i,j) of the coordinate to be returned.
+
+        Returns
+        -------
+        float
+            The value of coordinate k of point j of element i.
+
+        Examples
+        --------
+        >>> Formex('l:12').coord(0,1,0)
+        1.0
+        """
+        return self.coords[i, j, k]
 
 
     def centroids(self):
         """Return the centroids of all elements of the Formex.
 
         The centroid of an element is the point whose coordinates
-        are the mean values of all points of the element.
-        The return value is a Coords object with nelems points.
+        are the average values of all points of the element.
+
+        Returns
+        -------
+        Coords
+            A Coords object with shape (:meth:`nelems`, 3), holding the
+            centroids of all the elements in the Formex.
+
+        Examples
+        --------
+        >>> Formex('l:123').centroids()
+        Coords([[ 0.5,  0. ,  0. ],
+                [ 1. ,  0.5,  0. ],
+                [ 0.5,  1. ,  0. ]])
+
         """
         return self.coords.mean(axis=1)
 
 
-    # Data conversion
+    #######################################################################
+    #
+    #   Data conversion
+    #
+    #################
 
     def fuse(self,repeat=True,ppb=1,rtol=1.e-5,atol=None):
         """Return a tuple of nodal coordinates and element connectivity.
@@ -637,9 +810,12 @@ center   = %s
 maxprop  = %s
 """ % (self.shape, bb[0], bb[1], self.center(), self.maxProp())
 
-##############################################################################
-# Create string representations of a Formex
-#
+
+    #######################################################################
+    #
+    #  String representations of a Formex
+    #
+    #################
 
     @classmethod
     def point2str(clas, point):
@@ -695,11 +871,16 @@ maxprop  = %s
             s += " no prop "
         return s
 
+    def asCoords(self):
+        """Return string representation as a Coords."""
+        return self.coords.__repr__().replace('Coords','Formex')
+
     def asArray(self):
         """Return string representation as a numpy array."""
         return self.coords.__str__()
 
-    #default print function
+    #default string representations
+    __repr__ = asCoords
     __str__ = asFormex
 
     @classmethod
@@ -719,11 +900,11 @@ maxprop  = %s
         self.coords.fprint(*args,**kargs)
 
 
-##############################################################################
-#
-#  These are the methods that change a Formex !
-#
-##############################################################################
+    #######################################################################
+    #
+    #  Methods that change a Formex
+    #
+    #################
 
 
     def append(self, F):
@@ -759,22 +940,28 @@ maxprop  = %s
         return self
 
 
-##############################################################################
-##
-## All the following functions leave the original Formex unchanged and return
-## a new Formex instead.
-## This is a design decision intended so that the user can write statements as
-##   G = F.op1().op2().op3()
-## without having an impact on F. If the user wishes, he can always change an
-## existing Formex by a statement such as
-##   F = F.op()
-## While this may seem to create a lot of intermediate array data, Python and
-## numpy are clever enough to release the memory that is no longer used.
-##
-##############################################################################
-#
-# Create copies, concatenations, subtractions, connections, ...
-#
+    #######################################################################
+    ##
+    ## All the following functions leave the original Formex unchanged and
+    ## return a new Formex instead. This is a design decision intended so
+    ## that the user can write chained statements as
+    ##   G = F.op1().op2().op3()
+    ## without having an impact on F. If the user wishes, he can always
+    ## change an existing Formex by a statement such as
+    ##   F = F.op()
+    ## While this may seem to create a lot of intermediate array data,
+    ## Python and numpy are clever enough to release the memory that is
+    ## no longer used.
+    ##
+    #######################################################################
+
+
+    #######################################################################
+    #
+    #  Create copies, concatenations, subtractions, connections, ...
+    #
+    #################
+
 
     def __add__(self, other):
         """Return the sum of two formices.
@@ -832,6 +1019,8 @@ maxprop  = %s
         return Formex(f, prop, Flist[0].eltype)
 
 
+    # TODO: This requirement should be documented in the
+    # how to subclass Geometry section
     def _select(self,selected,**kargs):
         """Return a Formex only holding the selected elements.
 
@@ -873,13 +1062,6 @@ maxprop  = %s
         return Formex(self.coords.reshape((-1, 1, 3)))
 
 
-    # REMOVED 1.0.0
-    ## # retained for compatibility, deprecated
-    ## @deprecated('depr_vertices')
-    ## def vertices(self):
-    ##     return self.points()
-
-
     def remove(self, F):
         """Return a Formex where the elements in F have been removed.
 
@@ -900,16 +1082,6 @@ maxprop  = %s
         else:
             p = self.prop[flag>0]
         return Formex(self.coords[flag>0], p, self.eltype)
-
-
-    @utils.deprecated_by('Formex.withProp','Formex.selectProp')
-    def withProp(self, val):
-        return self.selectProp(val)
-
-
-    @utils.deprecated_by('Formex.elbbox','Formex.bboxes')
-    def elbbox(self):
-        return Formex(self.bboxes())
 
 
     def removeDuplicate(self,permutations=True,rtol=1.e-4,atol=1.e-6):
@@ -1427,6 +1599,16 @@ maxprop  = %s
     #
 
     nnodes = npoints
+
+
+    @utils.deprecated_by('Formex.withProp','Formex.selectProp')
+    def withProp(self, val):
+        return self.selectProp(val)
+
+
+    @utils.deprecated_by('Formex.elbbox','Formex.bboxes')
+    def elbbox(self):
+        return Formex(self.bboxes())
 
 
 ##############################################################################

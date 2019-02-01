@@ -83,8 +83,7 @@
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">1. <code class="docutils literal notranslate"><span class="pre">coords</span></code> — A structured collection of 3D coordinates.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-coords">1.1. Classes defined in module coords</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-coords">1.2. Functions defined in module coords</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-coords">1.1. Functions defined in module coords</a></li>
 </ul>
 </li>
 </ul>
@@ -129,8 +128,6 @@ Most of pyFormex’s classes which represent geometry (e.g.
 transformation methods of this class.</p>
 <p>While the user will mostly use the higher level classes, he might occasionally
 find good reason to use the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> class directly as well.</p>
-<div class="section" id="classes-defined-in-module-coords">
-<h2>1.1. Classes defined in module coords<a class="headerlink" href="#classes-defined-in-module-coords" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="coords.Coords">
 <em class="property">class </em><code class="descclassname">coords.</code><code class="descname">Coords</code><span class="sig-paren">(</span><em>data=None</em>, <em>dtyp=Float</em>, <em>copy=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords" title="Permalink to this definition">¶</a></dt>
@@ -199,7 +196,17 @@ of floats, with the last axis having a length of 3.</p>
 </tbody>
 </table>
 <p>The Coords instance has a number of attributes that provide views on
-part of the data. They are a notational convenience over using indexing.</p>
+(part of) the data. They are a notational convenience over using indexing.
+These attributes can be used to set all or some of the coordinates
+by direct assignment. The assigned data should however be broadcast
+compatible with the assigned shape: the shape of the Coords can
+not be changed.</p>
+<dl class="attribute">
+<dt id="coords.Coords.xyz">
+<code class="descname">xyz</code><a class="headerlink" href="#coords.Coords.xyz" title="Permalink to this definition">¶</a></dt>
+<dd><p><em>float array</em> – The full coordinate array as an ndarray.</p>
+</dd></dl>
+
 <dl class="attribute">
 <dt id="coords.Coords.x">
 <code class="descname">x</code><a class="headerlink" href="#coords.Coords.x" title="Permalink to this definition">¶</a></dt>
@@ -242,12 +249,6 @@ part of the data. They are a notational convenience over using indexing.</p>
 <a class="reference internal" href="#coords.Coords.pshape" title="coords.Coords.pshape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pshape()</span></code></a> + (2,).</p>
 </dd></dl>
 
-<dl class="attribute">
-<dt id="coords.Coords.xyz">
-<code class="descname">xyz</code><a class="headerlink" href="#coords.Coords.xyz" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array</em> – The full coordinate array as an ndarray.</p>
-</dd></dl>
-
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">])</span>
 <span class="go">Coords([ 1., 2., 0.])</span>
@@ -285,6 +286,10 @@ part of the data. They are a notational convenience over using indexing.</p>
 <span class="go"> [ 0.  4.  6.]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">coords</span> <span class="ow">is</span> <span class="n">X</span>
 <span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Z</span><span class="o">.</span><span class="n">xyz</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+<span class="go">[[ 1.  2.  3.]</span>
+<span class="go"> [ 1.  2.  3.]]</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Coords</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">))</span>  <span class="c1"># initialize with string</span>
@@ -294,6 +299,87 @@ part of the data. They are a notational convenience over using indexing.</p>
 <span class="go"> [ 0. 1. 0.]]</span>
 </pre></div>
 </div>
+<dl class="method">
+<dt id="coords.Coords.swapaxes">
+<code class="descname">swapaxes</code><span class="sig-paren">(</span><em>axis1</em>, <em>axis2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.swapaxes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.swapaxes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a view of the array with <cite>axis1</cite> and <cite>axis2</cite> interchanged.</p>
+<p>Refer to <cite>numpy.swapaxes</cite> for full documentation.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.swapaxes()</span></code></dt>
+<dd>equivalent function</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">xyz</code></dt>
+<dd><p>Returns the coordinates of the points as an ndarray.</p>
+<p>Returns an ndarray with shape <cite>self.shape</cite> except last axis
+is reduced to 2, providing a view on all the coordinates
+of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">x</code></dt>
+<dd><p>Returns the X-coordinates of all points.</p>
+<p>Returns an ndarray with shape <cite>self.pshape()</cite>, providing a view
+on the X-coordinates of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">y</code></dt>
+<dd><p>Returns the Y-coordinates of all points.</p>
+<p>Returns an ndarray with shape <cite>self.pshape()</cite>, providing a view
+on the Y-coordinates of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">z</code></dt>
+<dd><p>Returns the Z-coordinates of all points.</p>
+<p>Returns an ndarray with shape <cite>self.pshape()</cite>, providing a view
+on the Z-coordinates of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">xy</code></dt>
+<dd><p>Returns the X- and Y-coordinates of all points.</p>
+<p>Returns an ndarray with shape <cite>self.shape</cite> except last axis
+is reduced to 2, providing a view on the X- and Y-coordinates
+of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">xz</code></dt>
+<dd><p>Returns the X- and Y-coordinates of all points.</p>
+<p>Returns an ndarray with shape <cite>self.shape</cite> except last axis
+is reduced to 2, providing a view on the X- and Z-coordinates
+of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt>
+<code class="descname">yz</code></dt>
+<dd><p>Returns the X- and Y-coordinates of all points.</p>
+<p>Returns an ndarray with shape <cite>self.shape</cite> except last axis
+is reduced to 2, providing a view on the Y- and Z-coordinates
+of all the points.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="coords.Coords.coords">
+<code class="descname">coords</code><a class="headerlink" href="#coords.Coords.coords" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the <cite>Coords</cite> object .</p>
+<p>This exists only for consistency with other classes.</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="coords.Coords.fprint">
 <code class="descname">fprint</code><span class="sig-paren">(</span><em>fmt='%10.3e %10.3e %10.3e'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.fprint"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.fprint" title="Permalink to this definition">¶</a></dt>
@@ -3186,13 +3272,57 @@ first fuse the points of <cite>self</cite>.</p>
 </table>
 <div class="admonition seealso">
 <p class="first admonition-title">See also</p>
-<p class="last"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasMatch()</span></code>, <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a></p>
+<p class="last"><a class="reference internal" href="#coords.Coords.hasMatch" title="coords.Coords.hasMatch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasMatch()</span></code></a>, <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a></p>
 </div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">],[</span><span class="mf">2.00001</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
 <span class="go">[ 0 -1  1]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="coords.Coords.hasMatch">
+<code class="descname">hasMatch</code><span class="sig-paren">(</span><em>coords</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.hasMatch"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.hasMatch" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find out which points are also in another Coords object.</p>
+<p>Find the points from self that coincide with (or are very close to)
+some point of <cite>coords</cite>.
+This method is very similar to <a class="reference internal" href="#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">match()</span></code></a>, but does not give
+information about which point of <cite>self</cite> matches which point of
+<cite>coords</cite>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>coords</strong> (<a class="reference internal" href="#coords.Coords" title="coords.Coords"><em>Coords</em></a>) – The Coords object to compare the points with.</li>
+<li><strong>**kargs</strong> (<em>keyword arguments</em>) – Keyword arguments passed to the <a class="reference internal" href="#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a> method.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – A 1-dim int array with the unique sorted indices of the points
+in <cite>self</cite> that have a (nearly) matching point in <cite>coords</cite>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">If multiple points in <cite>self</cite> coincide with the same point in
+<cite>coords</cite>, only one index will be returned for this case. To avoid
+this, you can fuse <cite>self</cite> before using this method.</p>
+</div>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">match()</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">],[</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">],[</span><span class="mf">2.00001</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">hasMatch</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+<span class="go">[0 1]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3672,9 +3802,8 @@ interpreted just like in the <a class="reference internal" href="#coords.Coords.
 
 </dd></dl>
 
-</div>
 <div class="section" id="functions-defined-in-module-coords">
-<h2>1.2. Functions defined in module coords<a class="headerlink" href="#functions-defined-in-module-coords" title="Permalink to this headline">¶</a></h2>
+<h2>1.1. Functions defined in module coords<a class="headerlink" href="#functions-defined-in-module-coords" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="coords.otherAxes">
 <code class="descclassname">coords.</code><code class="descname">otherAxes</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#otherAxes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.otherAxes" title="Permalink to this definition">¶</a></dt>
@@ -4006,7 +4135,7 @@ juxtaposing them.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -135,108 +135,18 @@ args and kargs can be used to specify arguments for the
 FlatDB constructor.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="plugins.properties.Database.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.Database.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.Database.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.Database.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
 <dt id="plugins.properties.MaterialDB">
 <em class="property">class </em><code class="descclassname">plugins.properties.</code><code class="descname">MaterialDB</code><span class="sig-paren">(</span><em>data={}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/properties.html#MaterialDB"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.properties.MaterialDB" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing material properties.</p>
-<dl class="method">
-<dt id="plugins.properties.MaterialDB.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.MaterialDB.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.MaterialDB.readDatabase">
-<code class="descname">readDatabase</code><span class="sig-paren">(</span><em>filename</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.MaterialDB.readDatabase" title="Permalink to this definition">¶</a></dt>
-<dd><p>Import all records from a database file.</p>
-<p>For now, it can only read databases using flatkeydb.
-args and kargs can be used to specify arguments for the
-FlatDB constructor.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.MaterialDB.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.MaterialDB.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.MaterialDB.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.MaterialDB.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
 <dt id="plugins.properties.SectionDB">
 <em class="property">class </em><code class="descclassname">plugins.properties.</code><code class="descname">SectionDB</code><span class="sig-paren">(</span><em>data={}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/properties.html#SectionDB"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.properties.SectionDB" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing section properties.</p>
-<dl class="method">
-<dt id="plugins.properties.SectionDB.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.SectionDB.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.SectionDB.readDatabase">
-<code class="descname">readDatabase</code><span class="sig-paren">(</span><em>filename</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.SectionDB.readDatabase" title="Permalink to this definition">¶</a></dt>
-<dd><p>Import all records from a database file.</p>
-<p>For now, it can only read databases using flatkeydb.
-args and kargs can be used to specify arguments for the
-FlatDB constructor.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.SectionDB.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.SectionDB.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.SectionDB.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.SectionDB.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
@@ -312,90 +222,18 @@ If the argument is a string, this string will be used as a key to
 search in the global MaterialDB.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="plugins.properties.ElemSection.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.ElemSection.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.ElemSection.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemSection.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
 <dt id="plugins.properties.ElemLoad">
 <em class="property">class </em><code class="descclassname">plugins.properties.</code><code class="descname">ElemLoad</code><span class="sig-paren">(</span><em>label=None</em>, <em>value=None</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/properties.html#ElemLoad"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.properties.ElemLoad" title="Permalink to this definition">¶</a></dt>
 <dd><p>Distributed loading on an element.</p>
-<dl class="method">
-<dt id="plugins.properties.ElemLoad.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemLoad.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.ElemLoad.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemLoad.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.ElemLoad.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.ElemLoad.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
 <dt id="plugins.properties.EdgeLoad">
 <em class="property">class </em><code class="descclassname">plugins.properties.</code><code class="descname">EdgeLoad</code><span class="sig-paren">(</span><em>edge=-1</em>, <em>label=None</em>, <em>value=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/properties.html#EdgeLoad"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.properties.EdgeLoad" title="Permalink to this definition">¶</a></dt>
 <dd><p>Distributed loading on an element edge.</p>
-<dl class="method">
-<dt id="plugins.properties.EdgeLoad.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.EdgeLoad.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.EdgeLoad.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.EdgeLoad.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.EdgeLoad.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.EdgeLoad.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
@@ -549,30 +387,6 @@ in the Model.</li>
 </ul>
 </dd></dl>
 
-<dl class="method">
-<dt id="plugins.properties.PropertyDB.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.PropertyDB.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.properties.PropertyDB.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.properties.PropertyDB.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 </div>
@@ -712,7 +526,7 @@ such as ndarrays.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

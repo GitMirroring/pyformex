@@ -238,30 +238,6 @@ for nplex=3.</p>
 <dd><p>Pick the geometry of this object</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="opengl.drawable.Drawable.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Drawable.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Drawable.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Drawable.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
@@ -316,30 +292,6 @@ stored.</p>
 <dd><p>Set the texture data of the Drawable.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="opengl.drawable.BaseActor.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.BaseActor.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.BaseActor.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.BaseActor.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
@@ -358,6 +310,58 @@ render: push values to shader and render the object</p>
 <p>If the actor does not have a name, it will be given a
 default one.</p>
 <p>The actor has the following attributes, initialized or computed on demand</p>
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.coords">
+<code class="descname">coords</code><a class="headerlink" href="#opengl.drawable.Actor.coords" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the fused coordinates of the object</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.elems">
+<code class="descname">elems</code><a class="headerlink" href="#opengl.drawable.Actor.elems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the original elems of the object</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.fcoords">
+<code class="descname">fcoords</code><a class="headerlink" href="#opengl.drawable.Actor.fcoords" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the full coordinate set of the object</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.ndim">
+<code class="descname">ndim</code><a class="headerlink" href="#opengl.drawable.Actor.ndim" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the dimensionality of the object.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.faces">
+<code class="descname">faces</code><a class="headerlink" href="#opengl.drawable.Actor.faces" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the elems of the object as they will be drawn</p>
+<p>This returns a 2D index in a single element. All elements
+should have compatible node numberings.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.edges">
+<code class="descname">edges</code><a class="headerlink" href="#opengl.drawable.Actor.edges" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the edges of the object as they will be drawn</p>
+<p>This returns a 2D index in a single element. All elements
+should have compatible node numberings.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.b_normals">
+<code class="descname">b_normals</code><a class="headerlink" href="#opengl.drawable.Actor.b_normals" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return individual normals at all vertices of all elements</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.drawable.Actor.b_avgnormals">
+<code class="descname">b_avgnormals</code><a class="headerlink" href="#opengl.drawable.Actor.b_avgnormals" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return averaged normals at the vertices</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="opengl.drawable.Actor.prepare">
 <code class="descname">prepare</code><span class="sig-paren">(</span><em>canvas</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/drawable.html#Actor.prepare"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.drawable.Actor.prepare" title="Permalink to this definition">¶</a></dt>
@@ -487,48 +491,6 @@ as a positive.</li>
 value of all the objects inside.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="opengl.drawable.Actor.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Actor.setColor">
-<code class="descname">setColor</code><span class="sig-paren">(</span><em>color=None</em>, <em>colormap=None</em>, <em>ncolors=1</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setColor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the color of the Drawable.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Actor.setLineStipple">
-<code class="descname">setLineStipple</code><span class="sig-paren">(</span><em>linestipple</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setLineStipple" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the linewidth of the Drawable.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Actor.setLineWidth">
-<code class="descname">setLineWidth</code><span class="sig-paren">(</span><em>linewidth</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setLineWidth" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the linewidth of the Drawable.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Actor.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.drawable.Actor.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.drawable.Actor.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a dictionary to the Dict object.</p>
-<p>The data can be a dict or Dict type object.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="attribute">
@@ -570,7 +532,7 @@ default value if get found a KeyError.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

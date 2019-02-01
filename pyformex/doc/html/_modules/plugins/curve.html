@@ -858,8 +858,8 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">closed</span> <span class="o">=</span> <span class="kc">False</span></div>
 
 
-    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nparts</span>
+<div class="viewcode-block" id="PolyLine.nelems"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.PolyLine.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nparts</span></div>
 
 
 <div class="viewcode-block" id="PolyLine.toFormex"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.PolyLine.toFormex">[docs]</a>    <span class="k">def</span> <span class="nf">toFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1373,7 +1373,7 @@
     <span class="fm">__add__</span> <span class="o">=</span> <span class="n">append</span>
 
 
-    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="PolyLine.concatenate"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.PolyLine.concatenate">[docs]</a>    <span class="nd">@staticmethod</span>
     <span class="k">def</span> <span class="nf">concatenate</span><span class="p">(</span><span class="n">PLlist</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Concatenate a list of :class:`PolyLine` objects.</span>
 
@@ -1389,7 +1389,7 @@
         <span class="n">PL</span> <span class="o">=</span> <span class="n">PLlist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">pl</span> <span class="ow">in</span> <span class="n">PLlist</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
             <span class="n">PL</span> <span class="o">=</span> <span class="n">PL</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pl</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">PL</span>
+        <span class="k">return</span> <span class="n">PL</span></div>
 
 
 <div class="viewcode-block" id="PolyLine.insertPointsAt"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.PolyLine.insertPointsAt">[docs]</a>    <span class="k">def</span> <span class="nf">insertPointsAt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2187,11 +2187,11 @@
         <span class="k">return</span> <span class="p">[</span> <span class="bp">self</span><span class="o">.</span><span class="n">stroke</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">length</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nparts</span><span class="p">)</span> <span class="p">]</span>
 
 
-    <span class="k">def</span> <span class="nf">atChordal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">chordal</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span><span class="n">at</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Contour.atChordal"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Contour.atChordal">[docs]</a>    <span class="k">def</span> <span class="nf">atChordal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">chordal</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span><span class="n">at</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="c1"># Define specialized preapproximation</span>
         <span class="k">if</span> <span class="n">at</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">at</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">atApproximate</span><span class="p">(</span><span class="n">ndiv</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">lengths</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Curve</span><span class="o">.</span><span class="n">atChordal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">chordal</span><span class="p">,</span><span class="n">at</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Curve</span><span class="o">.</span><span class="n">atChordal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">chordal</span><span class="p">,</span><span class="n">at</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Contour.toMesh"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Contour.toMesh">[docs]</a>    <span class="k">def</span> <span class="nf">toMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -2243,14 +2243,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="mi">2</span><span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="o">-</span><span class="mf">2.</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="o">-</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">3.</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">s</span><span class="p">,</span> <span class="o">-</span><span class="n">s</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]])</span><span class="c1">#pag.429 of open GL</span>
 
 
-    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+<div class="viewcode-block" id="CardinalSpline2.sub_points"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.CardinalSpline2.sub_points">[docs]</a>    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">i</span> <span class="o">=</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span> <span class="o">%</span> <span class="n">n</span>
         <span class="n">P</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
         <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span> <span class="o">*</span> <span class="n">P</span>
         <span class="n">U</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">t</span><span class="o">**</span><span class="mf">3.</span><span class="p">,</span> <span class="n">t</span><span class="o">**</span><span class="mf">2.</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">ones_like</span><span class="p">(</span><span class="n">t</span><span class="p">)])</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">X</span></div>
+        <span class="k">return</span> <span class="n">X</span></div></div>
 
 
 <span class="c1">##############################################################################</span>
@@ -2345,11 +2345,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">C</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 
 
-    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+<div class="viewcode-block" id="NaturalSpline.sub_points"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.NaturalSpline.sub_points">[docs]</a>    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
         <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
         <span class="n">U</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">t</span><span class="o">**</span><span class="mf">3.</span><span class="p">,</span> <span class="n">t</span><span class="o">**</span><span class="mf">2.</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">ones_like</span><span class="p">(</span><span class="n">t</span><span class="p">)])</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">X</span></div>
+        <span class="k">return</span> <span class="n">X</span></div></div>
 
 <span class="c1">##############################################################################</span>
 
@@ -2396,11 +2396,11 @@
         <span class="k">return</span> <span class="n">C</span>
 
 
-    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+<div class="viewcode-block" id="Arc3.sub_points"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Arc3.sub_points">[docs]</a>    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
         <span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">column_stack</span><span class="p">([</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">zeros_like</span><span class="p">(</span><span class="n">a</span><span class="p">)]))</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">DEG</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">X</span></div>
+        <span class="k">return</span> <span class="n">X</span></div></div>
 
 
 <div class="viewcode-block" id="Arc"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Arc">[docs]</a><span class="k">class</span> <span class="nc">Arc</span><span class="p">(</span><span class="n">Curve</span><span class="p">):</span>
@@ -2489,18 +2489,18 @@
         <span class="k">return</span> <span class="s2">&quot;Arc(</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_center</span><span class="p">)</span><span class="o">+</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">]</span><span class="o">+</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getAngles</span><span class="p">()))</span>
 
 
-    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+<div class="viewcode-block" id="Arc.sub_points"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Arc.sub_points">[docs]</a>    <span class="k">def</span> <span class="nf">sub_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
         <span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_angles</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_angles</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">column_stack</span><span class="p">([</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">zeros_like</span><span class="p">(</span><span class="n">a</span><span class="p">)]))</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_angles</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">DEG</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">normal</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_center</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">X</span>
+        <span class="k">return</span> <span class="n">X</span></div>
 
 
-    <span class="k">def</span> <span class="nf">sub_directions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+<div class="viewcode-block" id="Arc.sub_directions"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Arc.sub_directions">[docs]</a>    <span class="k">def</span> <span class="nf">sub_directions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
         <span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_angles</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_angles</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">column_stack</span><span class="p">([</span><span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">zeros_like</span><span class="p">(</span><span class="n">a</span><span class="p">)]))</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_angles</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">DEG</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">normal</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">X</span>
+        <span class="k">return</span> <span class="n">X</span></div>
 
 
 <div class="viewcode-block" id="Arc.approx"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Arc.approx">[docs]</a>    <span class="k">def</span> <span class="nf">approx</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ndiv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">chordal</span><span class="o">=</span><span class="mf">0.001</span><span class="p">):</span>
@@ -2776,7 +2776,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

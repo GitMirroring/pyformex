@@ -119,10 +119,11 @@
 <span class="c1">##</span>
 <span class="sd">&quot;&quot;&quot;Formex algebra in Python</span>
 
-<span class="sd">This module defines the :class:`Formex` class, which is the major class for</span>
-<span class="sd">representing geometry in pyFormex. The Formex class implements most</span>
-<span class="sd">functionality of Formex algebra in a consistent and easy to understand</span>
-<span class="sd">syntax.</span>
+<span class="sd">This module defines the :class:`Formex` class, which is one of the two</span>
+<span class="sd">major classes for representing geometry in pyFormex (the other one being</span>
+<span class="sd">:class:`~mesh.Mesh`). The Formex class represents geometry as a simple</span>
+<span class="sd">3-dim Coords array. This allows an implementation of most functionality</span>
+<span class="sd">of Formex algebra with a consistent and easy to use syntax.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
@@ -142,31 +143,39 @@
 <div class="viewcode-block" id="Formex"><a class="viewcode-back" href="../ref/formex.html#formex.Formex">[docs]</a><span class="k">class</span> <span class="nc">Formex</span><span class="p">(</span><span class="n">Geometry</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A structured collection of points in 3D space.</span>
 
-<span class="sd">    A Formex is a collection of points in the 3D space, that are structured</span>
-<span class="sd">    into a set of elements all having the same number of points (e.g. a</span>
-<span class="sd">    collection of line segments or a collection of triangles.)</span>
+<span class="sd">    A Formex is a collection of points in a 3D cartesian space.</span>
+<span class="sd">    The collection is structured into a set of elements all having the</span>
+<span class="sd">    same number of points (e.g. a collection triangles all having three</span>
+<span class="sd">    points).</span>
 
-<span class="sd">    A Formex object has a `coords` attribute which is a :class:`~coords.Coords`</span>
-<span class="sd">    object (which is basically an array) with 3 axes (numbered 0,1,2).</span>
+<span class="sd">    As the Formex class is derived from :class:`~geometry.Geometry`,</span>
+<span class="sd">    a Formex object has a :attr:`coords` attribute which is a</span>
+<span class="sd">    :class:`~coords.Coords` object. In a Formex this is always an</span>
+<span class="sd">    array with 3 axes (numbered 0,1,2).</span>
 <span class="sd">    Each scalar element of this array represents a coordinate.</span>
-
 <span class="sd">    A row along the last axis (2) is a set of 3 coordinates and represents</span>
 <span class="sd">    a point (aka. node, vertex).</span>
+
 <span class="sd">    For simplicity&#39;s sake, the current implementation only deals with points</span>
-<span class="sd">    in a 3-dimensional space. This means that the length of axis 2 is always 3.</span>
+<span class="sd">    in a 3-dimensional space. This means that the length of axis 2 always</span>
+<span class="sd">    equals 3.</span>
 <span class="sd">    The user can create Formices (plural of Formex) in a 2-D space, but</span>
 <span class="sd">    internally these will be stored with 3 coordinates, by adding a third</span>
 <span class="sd">    value 0. All operations work with 3-D coordinate sets. However, it is</span>
 <span class="sd">    easy to extract only a limited set of coordinates from the results,</span>
 <span class="sd">    permitting to return to a 2-D environment</span>
 
-<span class="sd">    A plane of the array along the axes 2 and 1 is a set of points or element.</span>
+<span class="sd">    A plane of the array along the axes 2 and 1 is a set of points:</span>
+<span class="sd">    we call this an element.</span>
 <span class="sd">    This can be thought of as a geometrical shape (2 points form a line segment,</span>
 <span class="sd">    3 points make a triangle, ...) or as an element in Finite Element terms.</span>
 <span class="sd">    But it really is up to the user as to how this set of points is to be</span>
-<span class="sd">    interpreted.</span>
+<span class="sd">    interpreted. He can set an element type on the Formex to make this clear</span>
+<span class="sd">    (see below).</span>
 
-<span class="sd">    Finally, the whole Formex represents a collection of such elements.</span>
+<span class="sd">    The whole Formex then represents a collection of such elements.</span>
+<span class="sd">    The Formex concept and layout is made more clear in</span>
+<span class="sd">    :ref:`sec:formex` in the :doc:`../tutorial`.</span>
 
 <span class="sd">    Additionally, a Formex may have a property set, which is an 1-D array of</span>
 <span class="sd">    integers. The length of the array is equal to the length of axis 0 of the</span>
@@ -181,8 +190,36 @@
 <span class="sd">    copied in an operation are those that exist at the time of performing</span>
 <span class="sd">    the operation.</span>
 
-<span class="sd">    The Formex data can be initialized by another Formex,</span>
-<span class="sd">    by a 2D or 3D coordinate list, or by a string to be used in one of the</span>
+<span class="sd">    Finally, a Formex object can have an element type, because plexitude</span>
+<span class="sd">    alone does not uniquely define what the geometric entities are, and how</span>
+<span class="sd">    they should be rendered. By default, pyFormex will render plex-1 as</span>
+<span class="sd">    points, plex-2 as line segments, plex-3 as triangles and any higher</span>
+<span class="sd">    plexitude as polygons. But the user could e.g. set</span>
+<span class="sd">    ``eltype = &#39;tet4&#39;`` on a plex-4 Formex, and then that would be rendered</span>
+<span class="sd">    as tetraeders.</span>
+
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data: Formex, Coords, array-like or string</span>
+<span class="sd">        Data to initalize the coordinates attribute ``coords`` in the Formex.</span>
+<span class="sd">        See more details below.</span>
+<span class="sd">    prop: int array-like, optional</span>
+<span class="sd">        1-dim int array with non-negative element property numbers.</span>
+<span class="sd">        If provided, :meth:`setProp` will be called to assign the</span>
+<span class="sd">        specified properties.</span>
+<span class="sd">    eltype: str or :class:`~elements.ElementType`, optional</span>
+<span class="sd">        The element type of the geometric entities (elements).</span>
+<span class="sd">        If provided, it should be one of the :class:`~elements.ElementType`</span>
+<span class="sd">        subclasses or the element name of such a subclass.</span>
+<span class="sd">        If not provided, the pyFormex default is used when needed and is</span>
+<span class="sd">        based on the plexitude: 1 = point, 2 = line segment,</span>
+<span class="sd">        3 = triangle, 4 or more is a polygon.</span>
+
+
+<span class="sd">    The Formex coordinate data can be initialized by another :class:`Formex`,</span>
+<span class="sd">    by a :class:`Coords`, by a 1D, 2D or 3D array-like, or by a string</span>
+<span class="sd">    to be used in one of the</span>
 <span class="sd">    pattern functions to create a coordinate list.</span>
 <span class="sd">    If 2D coordinates are given, a 3-rd coordinate 0.0 is added.</span>
 <span class="sd">    Internally, Formices always work with 3D coordinates.</span>
@@ -201,7 +238,7 @@
 <span class="sd">    A Formex may be initialized with a string instead of the numerical</span>
 <span class="sd">    coordinate data. The string has the format `#:data` where `#` is a</span>
 <span class="sd">    leader specifying the plexitude of the elements to be created.</span>
-<span class="sd">    The `data` part of the string is passed to the :func:`coords.pattern`</span>
+<span class="sd">    The `data` part of the string is passed to the :func:`~coords.pattern`</span>
 <span class="sd">    function to generate a list of points on a regular grid of unit distances.</span>
 <span class="sd">    Then the generated points are grouped in elements. If `#` is a number</span>
 <span class="sd">    it just specifies the plexitude::</span>
@@ -217,67 +254,92 @@
 <span class="sd">      F = Formex(&#39;2:010207&#39;)</span>
 <span class="sd">      G = Formex(&#39;l:127&#39;)</span>
 
-<span class="sd">    The Formex constructor takes two optional arguments: prop and eltype.</span>
-<span class="sd">    If a prop argument is specified, the setProp() function will be</span>
-<span class="sd">    called to assign the specified properties. eltype can be used to</span>
-<span class="sd">    specify a non-default element type. The default element type is</span>
-<span class="sd">    derived from the plexitude as follows: 1 = point, 2 = line segment,</span>
-<span class="sd">    3 = triangle, 4 or more is a polygon. Specifying ``eltype = &#39;tet4&#39;``</span>
-<span class="sd">    will e.g. interprete 4 point elements as a tetraeder.</span>
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    The legacy variant of initializing a Formex with a string without the</span>
+<span class="sd">    leading &#39;#:&#39; is no longer accepted.</span>
+
+
 
 <span class="sd">    Because the :class:`Formex` class is derived from</span>
-<span class="sd">    :class:`~geometry.Geometry`,</span>
-<span class="sd">    the following :class:`Formex` methods exist and return the value of the</span>
-<span class="sd">    same method applied on the :attr:`coords` attribute:</span>
-<span class="sd">    `x`,</span>
-<span class="sd">    `y`,</span>
-<span class="sd">    `z`,</span>
-<span class="sd">    `bbox`,</span>
-<span class="sd">    `center`,</span>
-<span class="sd">    `centroid`,</span>
-<span class="sd">    `sizes`,</span>
-<span class="sd">    `dsize`,</span>
-<span class="sd">    `bsphere`,</span>
-<span class="sd">    `distanceFromPlane`,</span>
-<span class="sd">    `distanceFromLine`,</span>
-<span class="sd">    `distanceFromPoint`,</span>
-<span class="sd">    `directionalSize`,</span>
-<span class="sd">    `directionalWidth`,</span>
-<span class="sd">    `directionalExtremes`,</span>
-<span class="sd">    `__str__`.</span>
-<span class="sd">    Refer to the corresponding :class:`~coords.Coords` method for their usage.</span>
+<span class="sd">    :class:`~geometry.Geometry`, it has the following attributes:</span>
+
+<span class="sd">    - :attr:`~geometry.Geometry.coords`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.prop`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.attrib`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.fields`.</span>
+
+<span class="sd">    Furthermore it has the following properties and methods that are applied</span>
+<span class="sd">    on the :attr:`~geometry.Geometry.coords` attribute.</span>
+
+<span class="sd">    - :attr:`~geometry.Geometry.xyz`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.x`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.y`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.z`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.xy`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.yz`,</span>
+<span class="sd">    - :attr:`~geometry.Geometry.xz`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.points`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.bbox`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.center`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.bboxPoint`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.centroid`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.sizes`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.dsize`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.bsphere`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.bboxes`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.inertia`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.principalCS`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.principalSizes`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.distanceFromPlane`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.distanceFromLine`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.distanceFromPoint`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.directionalSize`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.directionalWidth`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.directionalExtremes`.</span>
 
 <span class="sd">    Also, the following Coords transformation methods can be</span>
-<span class="sd">    directly applied to a :class:`Formex` object or a derived class object.</span>
-<span class="sd">    The return value is a new object identical to the original,</span>
+<span class="sd">    directly applied to a :class:`Formex` object.</span>
+<span class="sd">    The return value is a new Formex identical to the original,</span>
 <span class="sd">    except for the coordinates,</span>
-<span class="sd">    which will have been transformed by the specified method.</span>
+<span class="sd">    which are transformed by the specified method.</span>
 <span class="sd">    Refer to the corresponding :class:`~coords.Coords` method</span>
 <span class="sd">    for the usage of these methods:</span>
-<span class="sd">    `scale`,</span>
-<span class="sd">    `translate`,</span>
-<span class="sd">    `rotate`,</span>
-<span class="sd">    `shear`,</span>
-<span class="sd">    `reflect`,</span>
-<span class="sd">    `affine`,</span>
-<span class="sd">    `cylindrical`,</span>
-<span class="sd">    `hyperCylindrical`,</span>
-<span class="sd">    `toCylindrical`,</span>
-<span class="sd">    `spherical`,</span>
-<span class="sd">    `superSpherical`,</span>
-<span class="sd">    `toSpherical`,</span>
-<span class="sd">    `bump`,</span>
-<span class="sd">    `flare`,</span>
-<span class="sd">    `map`,</span>
-<span class="sd">    `map1`,</span>
-<span class="sd">    `mapd`,</span>
-<span class="sd">    `copyAxes`,</span>
-<span class="sd">    `swapAxes`,</span>
-<span class="sd">    `rollAxes`,</span>
-<span class="sd">    `projectOnSphere`,</span>
-<span class="sd">    `projectOnCylinder`,</span>
-<span class="sd">    `rot`,</span>
-<span class="sd">    `trl`.</span>
+
+<span class="sd">    - :meth:`~geometry.Geometry.scale`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.adjust`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.translate`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.centered`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.align`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.rotate`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.shear`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.reflect`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.affine`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.toCS`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.fromCS`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.transformCS`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.position`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.cylindrical`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.hyperCylindrical`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.toCylindrical`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.spherical`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.superSpherical`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.toSpherical`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.bump`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.flare`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.map`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.map1`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.mapd`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.copyAxes`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.swapAxes`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.rollAxes`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.projectOnPlane`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.projectOnSphere`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.projectOnCylinder`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.isopar`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.addNoise`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.rot`,</span>
+<span class="sd">    - :meth:`~geometry.Geometry.trl`.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -289,15 +351,46 @@
 <span class="sd">    {[0.0,0.0,0.0; 1.0,0.0,0.0; 1.0,1.0,0.0; 0.0,1.0,0.0]}</span>
 <span class="sd">    &gt;&gt;&gt; print(Formex(&#39;2:0123&#39;))</span>
 <span class="sd">    {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}</span>
-<span class="sd">    &gt;&gt;&gt; print(Formex(&#39;l:1234&#39;))</span>
+<span class="sd">    &gt;&gt;&gt; F = Formex(&#39;l:1234&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; print(F)</span>
 <span class="sd">    {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 1.0,1.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 0.0,0.0,0.0]}</span>
+<span class="sd">    &gt;&gt;&gt; print(F.info())</span>
+<span class="sd">    shape    = (4, 2, 3)</span>
+<span class="sd">    bbox[lo] = [ 0.  0.  0.]</span>
+<span class="sd">    bbox[hi] = [ 1.  1.  0.]</span>
+<span class="sd">    center   = [ 0.5  0.5  0. ]</span>
+<span class="sd">    maxprop  = -1</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">    &gt;&gt;&gt; F.nelems()</span>
+<span class="sd">    4</span>
+<span class="sd">    &gt;&gt;&gt; F.level()</span>
+<span class="sd">    1</span>
+<span class="sd">    &gt;&gt;&gt; F.x</span>
+<span class="sd">    array([[ 0.,  1.],</span>
+<span class="sd">           [ 1.,  1.],</span>
+<span class="sd">           [ 1.,  0.],</span>
+<span class="sd">           [ 0.,  0.]], dtype=float32)</span>
+<span class="sd">    &gt;&gt;&gt; F.center()</span>
+<span class="sd">    Coords([ 0.5,  0.5,  0. ])</span>
+<span class="sd">    &gt;&gt;&gt; F.bboxPoint(&#39;+++&#39;)</span>
+<span class="sd">    Coords([ 1.,  1.,  0.])</span>
+
+
+<span class="sd">    The Formex class defines the following attributes above the ones</span>
+<span class="sd">    inherited from Geometry:</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    eltype: None or :class:`~elements.ElementType`</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_re_str_data</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;(((?P&lt;base&gt;[^:]*):)?(?P&lt;data&gt;.*))&quot;</span><span class="p">)</span>
 
 
-<span class="c1">###########################################################################</span>
-<span class="c1">#</span>
-<span class="c1">#   Create a new Formex</span>
-<span class="c1">#</span>
+    <span class="c1">#######################################################################</span>
+    <span class="c1">#</span>
+    <span class="c1">#   Create a new Formex</span>
+    <span class="c1">#</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">[],</span><span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new Formex.&quot;&quot;&quot;</span>
@@ -310,9 +403,11 @@
             <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">coords</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-                <span class="n">d</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;(((?P&lt;base&gt;[^:]*):)?(?P&lt;data&gt;.*))&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
+                <span class="n">d</span> <span class="o">=</span>  <span class="n">Formex</span><span class="o">.</span><span class="n">_re_str_data</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
                 <span class="n">base</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">&#39;base&#39;</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">]</span>
-                <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">base</span> <span class="o">==</span> <span class="s1">&#39;l&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing base in string data for Formex&quot;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">base</span> <span class="o">==</span> <span class="s1">&#39;l&#39;</span><span class="p">:</span>
                     <span class="n">data</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">origin</span><span class="p">(),</span> <span class="n">pattern</span><span class="p">(</span><span class="n">data</span><span class="p">)])</span>
                     <span class="n">data</span> <span class="o">=</span> <span class="n">stack</span><span class="p">([</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">:]],</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
                 <span class="c1">## removed in 0.9.1</span>
@@ -407,32 +502,48 @@
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="Formex.element"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.element">[docs]</a>    <span class="k">def</span> <span class="nf">element</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return element i of the Formex&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></div>
+    <span class="c1">#######################################################################</span>
+    <span class="c1">#</span>
+    <span class="c1">#   Return information about a Formex</span>
+    <span class="c1">#</span>
+    <span class="c1">#################</span>
 
-<div class="viewcode-block" id="Formex.point"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.point">[docs]</a>    <span class="k">def</span> <span class="nf">point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return point j of element i&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span></div>
+    <span class="nd">@property</span>  <span class="c1"># Use a property for analogy with ndarray.shape</span>
+    <span class="k">def</span> <span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the shape of the Formex.</span>
 
-<div class="viewcode-block" id="Formex.coord"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.coord">[docs]</a>    <span class="k">def</span> <span class="nf">coord</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return coord k of point j of element i&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span></div>
+<span class="sd">        The shape of a Formex is the shape of its coords array.</span>
 
-<span class="c1">###########################################################################</span>
-<span class="c1">#</span>
-<span class="c1">#   Return information about a Formex</span>
-<span class="c1">#</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple of ints</span>
+<span class="sd">            A tuple (nelems, nplex, ndim).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).shape</span>
+<span class="sd">        (4, 2, 3)</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;1:1234&#39;).shape</span>
+<span class="sd">        (4, 1, 3)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span>
+
+
 <div class="viewcode-block" id="Formex.nelems"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the number of elements of the :class:`Formex`.</span>
 
 <span class="sd">        The number of elements is the length of the first axis of the</span>
-<span class="sd">        coords array.</span>
+<span class="sd">        ``coords`` array.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        int</span>
 <span class="sd">            The number of elements in the Formex</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).nelems()</span>
+<span class="sd">        4</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 
@@ -452,6 +563,16 @@
 <span class="sd">        2. straight line elements,</span>
 <span class="sd">        3. triangles or quadratic line elements,</span>
 <span class="sd">        4. tetraeders or quadrilaterals or cubic line elements.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            The plexitude of the elements in the Formex</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).nplex()</span>
+<span class="sd">        2</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></div>
 
@@ -463,14 +584,41 @@
 <span class="sd">        current implementation this is always 3, though you can</span>
 <span class="sd">        define 2D Formices by given only two coordinates: the third</span>
 <span class="sd">        will automatically be set to zero.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            The number of coordinates per point: currently, this is</span>
+<span class="sd">            always 3.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).ndim()</span>
+<span class="sd">        3</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span></div>
 
-<div class="viewcode-block" id="Formex.npoints"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.npoints">[docs]</a>    <span class="k">def</span> <span class="nf">npoints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the number of points in the formex.</span>
 
-<span class="sd">        This is the product of the number of elements in the formex</span>
-<span class="sd">        with the number of nodes per element.</span>
+<div class="viewcode-block" id="Formex.npoints"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.npoints">[docs]</a>    <span class="k">def</span> <span class="nf">npoints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the number of points in the Formex.</span>
+
+<span class="sd">        This is the product of the number of elements in the Formex</span>
+<span class="sd">        with the plexitude of the elements.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            The total number of points in the Formex</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        ``ncoords`` is an alias for ``npoints``</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).npoints()</span>
+<span class="sd">        8</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></div>
 
@@ -478,19 +626,25 @@
     <span class="n">ncoords</span> <span class="o">=</span> <span class="n">npoints</span>
 
 
-    <span class="c1"># Making this a property so it can be used as (constant) attribute</span>
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the shape of the Formex.</span>
-
-<span class="sd">        The shape of a Formex is the shape of its coords array,</span>
-<span class="sd">        i.e. a tuple (nelems, nplex, ndim).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span>
-
-
 <div class="viewcode-block" id="Formex.elType"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.elType">[docs]</a>    <span class="k">def</span> <span class="nf">elType</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the element type, or None&quot;&quot;&quot;</span>
+        <span class="sd">&quot;&quot;&quot;Return the element type of the Formex.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        :class:`~elements.ElementType` or None</span>
+<span class="sd">            If an element type was defined for the Formex, returns</span>
+<span class="sd">            the corresponding ElementType; else returns None.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        elName: Return the name of the ElementType</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).elType()</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;,eltype=&#39;line2&#39;).elType()</span>
+<span class="sd">        &lt;class &#39;pyformex.elements.Line2&#39;&gt;</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">elementType</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">elementType</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span>
@@ -499,7 +653,24 @@
 
 
 <div class="viewcode-block" id="Formex.elName"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.elName">[docs]</a>    <span class="k">def</span> <span class="nf">elName</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the element type name, or None&quot;&quot;&quot;</span>
+        <span class="sd">&quot;&quot;&quot;Return the element name of the Formex.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str or None</span>
+<span class="sd">            If an element type was defined for the Formex, returns</span>
+<span class="sd">            the name of the ElementType ; else returns None.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        elType: Return the ElementType subclass</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;).elName()</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:1234&#39;,eltype=&#39;line2&#39;).elName()</span>
+<span class="sd">        &#39;line2&#39;</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">et</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">et</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">et</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
@@ -524,8 +695,26 @@
 
 <span class="sd">        If the Formex has an &#39;eltype&#39; set, the value is determined from</span>
 <span class="sd">        the Element database. Else, the value is equal to the plexitude minus</span>
-<span class="sd">        one for plexitudes up to 3, an equal to 2 for any higher plexitude</span>
+<span class="sd">        one for plexitudes up to 3, and equal to 2 for any higher plexitude</span>
 <span class="sd">        (since the default is to interprete a higher plexitude as a polygon).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            An int 0..3 giving the number of parametric dimensions of the</span>
+<span class="sd">            geometric entities in the Formex.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;1:123&#39;).level()</span>
+<span class="sd">        0</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:123&#39;).level()</span>
+<span class="sd">        1</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;3:123&#39;).level()</span>
+<span class="sd">        2</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;3:123&#39;,eltype=&#39;line3&#39;).level()</span>
+<span class="sd">        1</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">et</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">et</span><span class="p">:</span>
@@ -537,51 +726,118 @@
                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span></div>
 
 
-    <span class="c1"># Coordinates</span>
+    <span class="c1"># TODO: This should be deprecated.</span>
 <div class="viewcode-block" id="Formex.view"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.view">[docs]</a>    <span class="k">def</span> <span class="nf">view</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the Formex coordinates as a numpy array (ndarray).</span>
 
-<span class="sd">        Since the ndarray object has a method view() returning a view on</span>
-<span class="sd">        the ndarray, this method allows writing code that works with both</span>
-<span class="sd">        Formex and ndarray instances. The results is always an ndarray.</span>
+<span class="sd">        Returns a view to the Coords array as an ndarray. The use of</span>
+<span class="sd">        this method is deprecated: use the :attr:`xyz` property</span>
+<span class="sd">        instead.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">view</span><span class="p">()</span></div>
 
 
-    <span class="c1"># Properties</span>
-<div class="viewcode-block" id="Formex.getProp"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.getProp">[docs]</a>    <span class="k">def</span> <span class="nf">getProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the property numbers of the element in index&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">index</span><span class="p">]</span></div>
+<div class="viewcode-block" id="Formex.element"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.element">[docs]</a>    <span class="k">def</span> <span class="nf">element</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return element i of the Formex.</span>
 
-<div class="viewcode-block" id="Formex.maxProp"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.maxProp">[docs]</a>    <span class="k">def</span> <span class="nf">maxProp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the highest property value used, or None&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="o">.</span><span class="n">max</span><span class="p">()</span></div>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        i: int</span>
+<span class="sd">            The index of the element to return.</span>
 
-<div class="viewcode-block" id="Formex.propSet"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.propSet">[docs]</a>    <span class="k">def</span> <span class="nf">propSet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return a list with unique property values on this Formex.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">unique</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span></div>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Coords object</span>
+<span class="sd">            A Coords with shape (self.nplex(), 3)</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:12&#39;).element(0)</span>
+<span class="sd">        Coords([[ 0.,  0.,  0.],</span>
+<span class="sd">            [ 1.,  0.,  0.]])</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:12&#39;).select(0)</span>
+<span class="sd">        Formex([[[ 0.,  0.,  0.],</span>
+<span class="sd">                 [ 1.,  0.,  0.]]])</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Formex.point"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.point">[docs]</a>    <span class="k">def</span> <span class="nf">point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return point j of element i.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        i: int</span>
+<span class="sd">            The index of the element from which to return a point.</span>
+<span class="sd">        j: int</span>
+<span class="sd">            The index in element i of the point to be returned.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Coords object</span>
+<span class="sd">            A Coords with shape (3,), being point j of element i.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:12&#39;).point(0,1)</span>
+<span class="sd">        Coords([ 1.,  0.,  0.])</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Formex.coord"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.coord">[docs]</a>    <span class="k">def</span> <span class="nf">coord</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return coordinate k of point j of element i.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        i: int</span>
+<span class="sd">            The index of the element from which to return a point.</span>
+<span class="sd">        j: int</span>
+<span class="sd">            The index in element i of the point for which to return a coordinate.</span>
+<span class="sd">        k: int</span>
+<span class="sd">            The index in point (i,j) of the coordinate to be returned.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float</span>
+<span class="sd">            The value of coordinate k of point j of element i.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:12&#39;).coord(0,1,0)</span>
+<span class="sd">        1.0</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Formex.centroids"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.centroids">[docs]</a>    <span class="k">def</span> <span class="nf">centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the centroids of all elements of the Formex.</span>
 
 <span class="sd">        The centroid of an element is the point whose coordinates</span>
-<span class="sd">        are the mean values of all points of the element.</span>
-<span class="sd">        The return value is a Coords object with nelems points.</span>
+<span class="sd">        are the average values of all points of the element.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Coords</span>
+<span class="sd">            A Coords object with shape (:meth:`nelems`, 3), holding the</span>
+<span class="sd">            centroids of all the elements in the Formex.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;l:123&#39;).centroids()</span>
+<span class="sd">        Coords([[ 0.5,  0. ,  0. ],</span>
+<span class="sd">                [ 1. ,  0.5,  0. ],</span>
+<span class="sd">                [ 0.5,  1. ,  0. ]])</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
 
 
-    <span class="c1"># Data conversion</span>
+    <span class="c1">#######################################################################</span>
+    <span class="c1">#</span>
+    <span class="c1">#   Data conversion</span>
+    <span class="c1">#</span>
+    <span class="c1">#################</span>
 
 <div class="viewcode-block" id="Formex.fuse"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.fuse">[docs]</a>    <span class="k">def</span> <span class="nf">fuse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">repeat</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a tuple of nodal coordinates and element connectivity.</span>
@@ -650,9 +906,12 @@
 <span class="s2">maxprop  = </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">maxProp</span><span class="p">())</span></div>
 
-<span class="c1">##############################################################################</span>
-<span class="c1"># Create string representations of a Formex</span>
-<span class="c1">#</span>
+
+    <span class="c1">#######################################################################</span>
+    <span class="c1">#</span>
+    <span class="c1">#  String representations of a Formex</span>
+    <span class="c1">#</span>
+    <span class="c1">#################</span>
 
 <div class="viewcode-block" id="Formex.point2str"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.point2str">[docs]</a>    <span class="nd">@classmethod</span>
     <span class="k">def</span> <span class="nf">point2str</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">point</span><span class="p">):</span>
@@ -708,11 +967,16 @@
             <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot; no prop &quot;</span>
         <span class="k">return</span> <span class="n">s</span></div>
 
+<div class="viewcode-block" id="Formex.asCoords"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.asCoords">[docs]</a>    <span class="k">def</span> <span class="nf">asCoords</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return string representation as a Coords.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;Coords&#39;</span><span class="p">,</span><span class="s1">&#39;Formex&#39;</span><span class="p">)</span></div>
+
 <div class="viewcode-block" id="Formex.asArray"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.asArray">[docs]</a>    <span class="k">def</span> <span class="nf">asArray</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return string representation as a numpy array.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="fm">__str__</span><span class="p">()</span></div>
 
-    <span class="c1">#default print function</span>
+    <span class="c1">#default string representations</span>
+    <span class="fm">__repr__</span> <span class="o">=</span> <span class="n">asCoords</span>
     <span class="fm">__str__</span> <span class="o">=</span> <span class="n">asFormex</span>
 
 <div class="viewcode-block" id="Formex.setPrintFunction"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.setPrintFunction">[docs]</a>    <span class="nd">@classmethod</span>
@@ -732,11 +996,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">fprint</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
 
-<span class="c1">##############################################################################</span>
-<span class="c1">#</span>
-<span class="c1">#  These are the methods that change a Formex !</span>
-<span class="c1">#</span>
-<span class="c1">##############################################################################</span>
+    <span class="c1">#######################################################################</span>
+    <span class="c1">#</span>
+    <span class="c1">#  Methods that change a Formex</span>
+    <span class="c1">#</span>
+    <span class="c1">#################</span>
 
 
 <div class="viewcode-block" id="Formex.append"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.append">[docs]</a>    <span class="k">def</span> <span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">):</span>
@@ -772,22 +1036,28 @@
         <span class="k">return</span> <span class="bp">self</span></div>
 
 
-<span class="c1">##############################################################################</span>
-<span class="c1">##</span>
-<span class="c1">## All the following functions leave the original Formex unchanged and return</span>
-<span class="c1">## a new Formex instead.</span>
-<span class="c1">## This is a design decision intended so that the user can write statements as</span>
-<span class="c1">##   G = F.op1().op2().op3()</span>
-<span class="c1">## without having an impact on F. If the user wishes, he can always change an</span>
-<span class="c1">## existing Formex by a statement such as</span>
-<span class="c1">##   F = F.op()</span>
-<span class="c1">## While this may seem to create a lot of intermediate array data, Python and</span>
-<span class="c1">## numpy are clever enough to release the memory that is no longer used.</span>
-<span class="c1">##</span>
-<span class="c1">##############################################################################</span>
-<span class="c1">#</span>
-<span class="c1"># Create copies, concatenations, subtractions, connections, ...</span>
-<span class="c1">#</span>
+    <span class="c1">#######################################################################</span>
+    <span class="c1">##</span>
+    <span class="c1">## All the following functions leave the original Formex unchanged and</span>
+    <span class="c1">## return a new Formex instead. This is a design decision intended so</span>
+    <span class="c1">## that the user can write chained statements as</span>
+    <span class="c1">##   G = F.op1().op2().op3()</span>
+    <span class="c1">## without having an impact on F. If the user wishes, he can always</span>
+    <span class="c1">## change an existing Formex by a statement such as</span>
+    <span class="c1">##   F = F.op()</span>
+    <span class="c1">## While this may seem to create a lot of intermediate array data,</span>
+    <span class="c1">## Python and numpy are clever enough to release the memory that is</span>
+    <span class="c1">## no longer used.</span>
+    <span class="c1">##</span>
+    <span class="c1">#######################################################################</span>
+
+
+    <span class="c1">#######################################################################</span>
+    <span class="c1">#</span>
+    <span class="c1">#  Create copies, concatenations, subtractions, connections, ...</span>
+    <span class="c1">#</span>
+    <span class="c1">#################</span>
+
 
     <span class="k">def</span> <span class="nf">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the sum of two formices.</span>
@@ -845,8 +1115,10 @@
         <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">Flist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span></div>
 
 
+    <span class="c1"># TODO: This requirement should be documented in the</span>
+    <span class="c1"># how to subclass Geometry section</span>
     <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">selected</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;_Return a Formex only holding the selected elements.</span>
+        <span class="sd">&quot;&quot;&quot;Return a Formex only holding the selected elements.</span>
 
 <span class="sd">        This is the low level select method. The normal user interface</span>
 <span class="sd">        is via the Geometry.select method.</span>
@@ -886,13 +1158,6 @@
         <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span></div>
 
 
-    <span class="c1"># REMOVED 1.0.0</span>
-    <span class="c1">## # retained for compatibility, deprecated</span>
-    <span class="c1">## @deprecated(&#39;depr_vertices&#39;)</span>
-    <span class="c1">## def vertices(self):</span>
-    <span class="c1">##     return self.points()</span>
-
-
 <div class="viewcode-block" id="Formex.remove"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.remove">[docs]</a>    <span class="k">def</span> <span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a Formex where the elements in F have been removed.</span>
 
@@ -913,16 +1178,6 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">flag</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">flag</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span></div>
-
-
-    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Formex.withProp&#39;</span><span class="p">,</span><span class="s1">&#39;Formex.selectProp&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">withProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectProp</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
-
-
-    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Formex.elbbox&#39;</span><span class="p">,</span><span class="s1">&#39;Formex.bboxes&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">elbbox</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bboxes</span><span class="p">())</span>
 
 
 <div class="viewcode-block" id="Formex.removeDuplicate"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.removeDuplicate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDuplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-4</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-6</span><span class="p">):</span>
@@ -1436,16 +1691,27 @@
 
 <span class="c1">#########################################################################</span>
     <span class="c1">#</span>
-    <span class="c1"># Obsolete and deprecated functions</span>
+    <span class="c1"># Obsolete and deprecated methods</span>
     <span class="c1">#</span>
 
-    <span class="n">nnodes</span> <span class="o">=</span> <span class="n">npoints</span></div>
+    <span class="n">nnodes</span> <span class="o">=</span> <span class="n">npoints</span>
+
+
+    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Formex.withProp&#39;</span><span class="p">,</span><span class="s1">&#39;Formex.selectProp&#39;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">withProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectProp</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+
+    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Formex.elbbox&#39;</span><span class="p">,</span><span class="s1">&#39;Formex.bboxes&#39;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">elbbox</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bboxes</span><span class="p">())</span></div>
 
 
 <span class="c1">##############################################################################</span>
 <span class="c1">#</span>
 <span class="c1">#    Functions which are not Formex class methods</span>
 <span class="c1">#</span>
+<span class="c1">##################################################</span>
 
 <div class="viewcode-block" id="connect"><a class="viewcode-back" href="../ref/formex.html#formex.connect">[docs]</a><span class="k">def</span> <span class="nf">connect</span><span class="p">(</span><span class="n">Flist</span><span class="p">,</span><span class="n">nodid</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">bias</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">loop</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return a Formex which connects the Formices in list.</span>
@@ -1640,7 +1906,7 @@
 
 
 <span class="k">def</span> <span class="nf">_sane_side</span><span class="p">(</span><span class="n">side</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;_Allow some old variants of arguments_&quot;&quot;&quot;</span>
+    <span class="sd">&quot;&quot;&quot;Allow some old variants of arguments_&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">side</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;pos&#39;</span><span class="p">):</span>
             <span class="n">side</span> <span class="o">=</span> <span class="s1">&#39;+&#39;</span>
@@ -1651,7 +1917,7 @@
     <span class="k">return</span> <span class="n">side</span>
 
 <span class="k">def</span> <span class="nf">_select_side</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">alist</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;_Return selected parts dependent on side_&quot;&quot;&quot;</span>
+    <span class="sd">&quot;&quot;&quot;Return selected parts dependent on side_&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s1">&#39;+&#39;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">alist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">elif</span> <span class="n">side</span> <span class="o">==</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
@@ -2048,7 +2314,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

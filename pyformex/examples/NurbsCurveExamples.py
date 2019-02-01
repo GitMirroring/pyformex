@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -394,8 +394,8 @@ def createNurbs(curv):
             coords,degree = data
         N = NurbsCurve(coords,degree=degree,knots=knots,closed=closed)
     else:
-        C = Formex('12141214').toCurve()
-        #C = Formex('214').toCurve()
+        C = Formex('l:12141214').toCurve()
+        #C = Formex('l:214').toCurve()
         degree = 4
         N = NurbsCurve(C.coords, degree=degree)
     return N

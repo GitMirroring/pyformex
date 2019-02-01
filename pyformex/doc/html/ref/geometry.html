@@ -123,20 +123,22 @@ and its subclass <a class="reference internal" href="trisurface.html#trisurface.
 <a class="reference internal" href="plugins.curve.html#plugins.curve.Curve" title="plugins.curve.Curve"><code class="xref py py-class docutils literal notranslate"><span class="pre">Curve</span></code></a>.</p>
 <p>The basic entity of geometry is the point, defined by its coordinates.
 The Geometry class expects these to be stored in a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>
-object assigned to the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute (it is the responsability
-of the derived class object initialisation to do this).
-The Geometry class exposes a large set of Coords methods for direct used
+object assigned to the <a class="reference internal" href="coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords</span></code></a> attribute (it is the responsability
+of the derived class object initialisation to do this).</p>
+<p>The Geometry class exposes the following attributes of the <a class="reference internal" href="coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords</span></code></a>
+attribute, so that they can be directly used on the Geometry object:
+<a class="reference internal" href="#geometry.Geometry.xyz" title="geometry.Geometry.xyz"><code class="xref py py-attr docutils literal notranslate"><span class="pre">xyz</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.x" title="geometry.Geometry.x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">x</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.y" title="geometry.Geometry.y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">y</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.z" title="geometry.Geometry.z"><code class="xref py py-attr docutils literal notranslate"><span class="pre">z</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.xy" title="geometry.Geometry.xy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">xy</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.yz" title="geometry.Geometry.yz"><code class="xref py py-attr docutils literal notranslate"><span class="pre">yz</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.xz" title="geometry.Geometry.xz"><code class="xref py py-attr docutils literal notranslate"><span class="pre">xz</span></code></a>.</p>
+<p>The Geometry class exposes a large set of Coords methods for direct used
 on the derived class objects. These methods are automatically executed
 on the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the object. One set of such methods are
 those returning some information about the Coords:
 <a class="reference internal" href="#geometry.Geometry.points" title="geometry.Geometry.points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">points()</span></code></a>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">x()</span></code>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">y()</span></code>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">z()</span></code>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">xy()</span></code>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">yz()</span></code>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">xz()</span></code>,
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">xyz()</span></code>,
 <a class="reference internal" href="#geometry.Geometry.bbox" title="geometry.Geometry.bbox"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bbox()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.center" title="geometry.Geometry.center"><code class="xref py py-meth docutils literal notranslate"><span class="pre">center()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.bboxPoint" title="geometry.Geometry.bboxPoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bboxPoint()</span></code></a>,
@@ -153,7 +155,7 @@ those returning some information about the Coords:
 <a class="reference internal" href="#geometry.Geometry.distanceFromPoint" title="geometry.Geometry.distanceFromPoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">distanceFromPoint()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.directionalSize" title="geometry.Geometry.directionalSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">directionalSize()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.directionalWidth" title="geometry.Geometry.directionalWidth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">directionalWidth()</span></code></a>,
-<a class="reference internal" href="#geometry.Geometry.directionalExtremes" title="geometry.Geometry.directionalExtremes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">directionalExtremes()</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.directionalExtremes" title="geometry.Geometry.directionalExtremes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">directionalExtremes()</span></code></a>.
 Thus, if F is an instance of class <a class="reference internal" href="formex.html#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a>, then one
 can use <code class="docutils literal notranslate"><span class="pre">F.center()</span></code> as a convenient shorthand for <code class="docutils literal notranslate"><span class="pre">F.coords.center()</span></code>.</p>
 <p>Likewise, most of the transformation methods of the :class:~coords.Coords`
@@ -263,6 +265,55 @@ drawing attributes (like color) for the Geometry object.</p>
 <code class="descname">fields</code><a class="headerlink" href="#geometry.Geometry.fields" title="Permalink to this definition">¶</a></dt>
 <dd><p><em>OrderedDict</em> – A dict with the Fields defined on the object. This atribute only
 exists when at least one Field has been defined. See <a class="reference internal" href="#geometry.Geometry.addField" title="geometry.Geometry.addField"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addField()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.xyz">
+<code class="descname">xyz</code><a class="headerlink" href="#geometry.Geometry.xyz" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">xyz</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.xyz" title="coords.Coords.xyz"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.xyz</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.x">
+<code class="descname">x</code><a class="headerlink" href="#geometry.Geometry.x" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">x</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.x" title="coords.Coords.x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.x</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.y">
+<code class="descname">y</code><a class="headerlink" href="#geometry.Geometry.y" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">y</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.y" title="coords.Coords.y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.y</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.z">
+<code class="descname">z</code><a class="headerlink" href="#geometry.Geometry.z" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">z</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.z" title="coords.Coords.z"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.z</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.xy">
+<code class="descname">xy</code><a class="headerlink" href="#geometry.Geometry.xy" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">xy</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.xy" title="coords.Coords.xy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.xy</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.yz">
+<code class="descname">yz</code><a class="headerlink" href="#geometry.Geometry.yz" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">yz</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.yz" title="coords.Coords.yz"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.yz</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="geometry.Geometry.xz">
+<code class="descname">xz</code><a class="headerlink" href="#geometry.Geometry.xz" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">xz</span></code> property of the <code class="docutils literal notranslate"><span class="pre">coords</span></code> attribute of the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.xz" title="coords.Coords.xz"><code class="xref py py-attr docutils literal notranslate"><span class="pre">coords.Coords.xz</span></code></a> for details.</p>
 </dd></dl>
 
 <dl class="method">
@@ -822,6 +873,36 @@ called from <a class="reference internal" href="#geometry.Geometry.setProp" titl
 </dd></dl>
 
 <dl class="method">
+<dt id="geometry.Geometry.maxProp">
+<code class="descname">maxProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.maxProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.maxProp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the highest property value used.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The highest value used in the properties array, or -1
+if there are no properties.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="geometry.Geometry.propSet">
+<code class="descname">propSet</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.propSet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.propSet" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a list with unique property values in use.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – The unique values in the properties array. If no
+properties are defined, an empty array is returned.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
 <dt id="geometry.Geometry.whereProp">
 <code class="descname">whereProp</code><span class="sig-paren">(</span><em>prop</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.whereProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.whereProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the elements having some property value.</p>
@@ -1085,6 +1166,13 @@ an empty list is returned.</p>
 </table>
 </dd></dl>
 
+<dl class="attribute">
+<dt>
+<code class="descname">fields</code></dt>
+<dd><p>Return the Fields dict of the Geometry.</p>
+<p>If the Geometry has no Fields, an empty dict is returned.</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="geometry.Geometry.addField">
 <code class="descname">addField</code><span class="sig-paren">(</span><em>fldtype</em>, <em>data</em>, <em>fldname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.addField"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.addField" title="Permalink to this definition">¶</a></dt>
@@ -1270,7 +1358,7 @@ and returns it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 29, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

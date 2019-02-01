@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -319,7 +319,7 @@ def SineWave():
     if not res: return
     shift, per, amp = res['Spacing between lines'], res['Periods'], res['Amplitude']
     n = int(2*pi/shift*per)
-    F = Formex('2').replic(n, shift)
+    F = Formex('l:2').replic(n, shift)
     for i in F:
         i[0, 1] = amp*sin(i[0, 0])
         i[1, 1] = i[0, 1] + 1

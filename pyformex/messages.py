@@ -157,7 +157,6 @@ depr_adjacencyArrays = "adjacencyArrays is deprecated. Use Adjacency.frontWalk()
 depr_qimage2numpy_arg = "The use of the `expand` parameter in qimage2numpy is deprecated. Use the `indexed` parameter instead."
 depr_mesh_getlowerentities_unique = "The use of the unique argument in getLowerEntities is deprecated. Use \n sel = self.elType().getEntities(level) \n lower = self.elems.insertLevel(sel)[1] "
 depr_pathextension = "patchextension is deprecated. Use border().extrude() instead."
-depr_vertices = "vertices is deprecated. Use points() instead."
 
 
 PolyLine_distanceOfPoints = "PolyLine.distanceOfPoints is deprecated"

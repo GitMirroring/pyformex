@@ -1222,7 +1222,7 @@
 
 
     <span class="c1"># BV: UNTESTED !</span>
-    <span class="k">def</span> <span class="nf">reorderNodes</span><span class="p">(</span><span class="n">schemes</span><span class="p">,</span><span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Connectivity.reorderNodes"><a class="viewcode-back" href="../ref/connectivity.html#connectivity.Connectivity.reorderNodes">[docs]</a>    <span class="k">def</span> <span class="nf">reorderNodes</span><span class="p">(</span><span class="n">schemes</span><span class="p">,</span><span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;_Convert Connectivity to/from foreign node numbering schemes.</span>
 
 <span class="sd">        The order in which the element&#39;s nodes are numbered internally in</span>
@@ -1271,7 +1271,7 @@
                     <span class="nb">delattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;eltype&#39;</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">elems</span>
 
-        <span class="k">return</span> <span class="bp">self</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
 
 
 <div class="viewcode-block" id="Connectivity.sharedNodes"><a class="viewcode-back" href="../ref/connectivity.html#connectivity.Connectivity.sharedNodes">[docs]</a>    <span class="k">def</span> <span class="nf">sharedNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">elist</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -1382,7 +1382,7 @@
 <span class="c1">#######################################################################</span>
     <span class="c1"># class and static methods #</span>
 
-    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="Connectivity.connect"><a class="viewcode-back" href="../ref/connectivity.html#connectivity.Connectivity.connect">[docs]</a>    <span class="nd">@staticmethod</span>
     <span class="k">def</span> <span class="nf">connect</span><span class="p">(</span><span class="n">clist</span><span class="p">,</span><span class="n">nodid</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">bias</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">loop</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Connect nodes from multiple Connectivity objects.</span>
 
@@ -1450,7 +1450,7 @@
             <span class="k">if</span> <span class="n">loop</span> <span class="ow">and</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">v</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">v</span><span class="p">,</span> <span class="n">clist</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">]])</span>
             <span class="n">f</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">resize</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div></div>
 
 
 <span class="c1">############################################################################</span>
@@ -1810,7 +1810,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

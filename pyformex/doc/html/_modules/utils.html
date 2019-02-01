@@ -2242,17 +2242,17 @@
     <span class="k">return</span> <span class="n">fonts</span></div>
 
 
-<div class="viewcode-block" id="is_mono_font"><a class="viewcode-back" href="../ref/utils.html#utils.is_mono_font">[docs]</a><span class="k">def</span> <span class="nf">is_mono_font</span><span class="p">(</span><span class="n">fontfile</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">24</span><span class="p">):</span>
-    <span class="s2">&quot;Test whether a fontfile is a fixed width font or not&quot;&quot;&quot;</span>
+<div class="viewcode-block" id="is_valid_mono_font"><a class="viewcode-back" href="../ref/utils.html#utils.is_valid_mono_font">[docs]</a><span class="k">def</span> <span class="nf">is_valid_mono_font</span><span class="p">(</span><span class="n">fontfile</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Filter valid monotype fonts&quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">freetype</span> <span class="k">as</span> <span class="n">ft</span>
-    <span class="n">face</span> <span class="o">=</span> <span class="n">ft</span><span class="o">.</span><span class="n">Face</span><span class="p">(</span><span class="n">fontfile</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">face</span><span class="o">.</span><span class="n">is_fixed_width</span></div>
+    <span class="k">return</span> <span class="n">fontfile</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.ttf&#39;</span><span class="p">)</span> <span class="ow">and</span> \
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">fontfile</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;fonts/ignore&#39;</span><span class="p">]</span> <span class="ow">and</span> \
+        <span class="n">ft</span><span class="o">.</span><span class="n">Face</span><span class="p">(</span><span class="n">fontfile</span><span class="p">)</span><span class="o">.</span><span class="n">is_fixed_width</span></div>
 
 
 <div class="viewcode-block" id="listMonoFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listMonoFonts">[docs]</a><span class="k">def</span> <span class="nf">listMonoFonts</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;List all monospace fonts files found on the system.&quot;&quot;&quot;</span>
-    <span class="n">fonts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">listAllFonts</span><span class="p">()</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.ttf&#39;</span><span class="p">)</span> <span class="p">]</span>
-    <span class="n">fonts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fonts</span> <span class="k">if</span> <span class="n">is_mono_font</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">]</span>
+    <span class="sd">&quot;&quot;&quot;List all monospace font files found on the system.&quot;&quot;&quot;</span>
+    <span class="n">fonts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">listAllFonts</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_valid_mono_font</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">]</span>
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fonts</span><span class="p">)</span></div>
 
 
@@ -2430,7 +2430,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

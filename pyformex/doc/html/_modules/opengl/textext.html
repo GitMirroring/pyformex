@@ -94,7 +94,7 @@
           <div class="body" role="main">
             
   <h1>Source code for opengl.textext</h1><div class="highlight"><pre>
-<span></span><span class="c1"># $Id$</span>
+<span></span><span class="c1">#</span>
 <span class="c1">##</span>
 <span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
@@ -160,7 +160,10 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Creating FontTexture(</span><span class="si">%s</span><span class="s2">) in size </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">size</span><span class="p">),</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">FONT</span><span class="p">)</span>
         <span class="c1"># Load font  and check it is monospace</span>
         <span class="n">face</span> <span class="o">=</span> <span class="n">ft</span><span class="o">.</span><span class="n">Face</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">))</span>
-        <span class="n">face</span><span class="o">.</span><span class="n">set_char_size</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">size</span><span class="o">*</span><span class="mi">64</span><span class="p">))</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">face</span><span class="o">.</span><span class="n">set_char_size</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">size</span><span class="o">*</span><span class="mi">64</span><span class="p">))</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Can not load font &#39;</span><span class="si">%s</span><span class="s2">&#39; at size </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">size</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">face</span><span class="o">.</span><span class="n">is_fixed_width</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Font is not monospace&quot;</span><span class="p">)</span>
 
@@ -442,7 +445,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Feb 01, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

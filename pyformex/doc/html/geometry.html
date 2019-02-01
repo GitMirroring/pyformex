@@ -86,6 +86,9 @@
 <li><a class="reference internal" href="#introduction">Introduction</a></li>
 <li><a class="reference internal" href="#the-formex-model">The <strong>Formex</strong> model</a></li>
 <li><a class="reference internal" href="#the-mesh-model">The <strong>Mesh</strong> model</a></li>
+<li><a class="reference internal" href="#the-trisurface-model">The <strong>TriSurface</strong> model</a></li>
+<li><a class="reference internal" href="#the-curve-model">The <strong>Curve</strong> model</a></li>
+<li><a class="reference internal" href="#subclassing-geometry">Subclassing Geometry</a></li>
 <li><a class="reference internal" href="#analytical-models">Analytical models</a></li>
 </ul>
 </li>
@@ -160,6 +163,39 @@ geometry course. Only concepts needed for or related to modleing with pyFormex.<
 <div class="section" id="the-mesh-model">
 <span id="sec-mesh-model"></span><h2>The <strong>Mesh</strong> model<a class="headerlink" href="#the-mesh-model" title="Permalink to this headline">¶</a></h2>
 </div>
+<div class="section" id="the-trisurface-model">
+<span id="sec-trisurface-model"></span><h2>The <strong>TriSurface</strong> model<a class="headerlink" href="#the-trisurface-model" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="the-curve-model">
+<span id="sec-curve-model"></span><h2>The <strong>Curve</strong> model<a class="headerlink" href="#the-curve-model" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="subclassing-geometry">
+<span id="sec-subclassing-geometry"></span><h2>Subclassing Geometry<a class="headerlink" href="#subclassing-geometry" title="Permalink to this headline">¶</a></h2>
+<p>The __init__ method of the derived class should at least call
+Geometry.__init__(self) and then assign a <a class="reference internal" href="ref/coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>
+to self.coords. Furthermore, the class should override the
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">nelems()</span></code> method. Then a newly created instance of the subclass
+will at least have these attributes:</p>
+<p>Derived classes can (and in most cases should) declare a method
+<cite>_set_coords(coords)</cite> returning an object that is identical to the
+original, except for its coords being replaced by new ones with the
+same array shape.</p>
+<p>The Geometry class provides two possible default implementations:</p>
+<ul class="simple">
+<li><cite>_set_coords_inplace</cite> sets the coords attribute to the provided new
+coords, thus changing the object itself, and returns itself,</li>
+<li><cite>_set_coords_copy</cite> creates a deep copy of the object before setting
+the coords attribute. The original object is unchanged, the returned
+one is the changed copy.</li>
+</ul>
+<p>When using the first method, a statement like <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">=</span> <span class="pre">A.scale(0.5)</span></code>
+will result in both <cite>A</cite> and <cite>B</cite> pointing to the same scaled object,
+while with the second method, <cite>A</cite> would still be the untransformed
+object. Since the latter is in line with the design philosophy of
+pyFormex, it is set as the default <cite>_set_coords</cite> method.
+Many derived classes that are part of pyFormex override this
+default and implement a more efficient copy method.</p>
+</div>
 <div class="section" id="analytical-models">
 <span id="sec-analytical-models"></span><h2>Analytical models<a class="headerlink" href="#analytical-models" title="Permalink to this headline">¶</a></h2>
 </div>
@@ -195,7 +231,7 @@ geometry course. Only concepts needed for or related to modleing with pyFormex.<
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

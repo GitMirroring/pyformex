@@ -225,6 +225,71 @@ the camera distance.</p>
 <li><cite>modelview</cite>: Matrix4: the OpenGL Modelview transformation matrix</li>
 <li><cite>projection</cite>: Matrix4: the OpenGL Projection transformation matrix</li>
 </ul>
+<dl class="attribute">
+<dt id="opengl.camera.Camera.modelview">
+<code class="descname">modelview</code><a class="headerlink" href="#opengl.camera.Camera.modelview" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the current modelview matrix.</p>
+<p>This will recompute the modelview matrix if any camera position
+parameters have changed.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.projection">
+<code class="descname">projection</code><a class="headerlink" href="#opengl.camera.Camera.projection" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the current projection matrix.</p>
+<p>This will recompute the projection matrix if any camera lens
+parameters have changed.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.viewport">
+<code class="descname">viewport</code><a class="headerlink" href="#opengl.camera.Camera.viewport" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the camera viewport.</p>
+<p>This property can not be changed directly.
+It should be changed by resizing the parent canvas.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.focus">
+<code class="descname">focus</code><a class="headerlink" href="#opengl.camera.Camera.focus" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the camera reference point (the focus point).</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.dist">
+<code class="descname">dist</code><a class="headerlink" href="#opengl.camera.Camera.dist" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the camera distance.</p>
+<p>The camera distance is the distance between the camera eye and
+the camera focus point.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.perspective">
+<code class="descname">perspective</code><a class="headerlink" href="#opengl.camera.Camera.perspective" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the perspecive flag.</p>
+<p>If the perspective flag is True, the camera uses a perspective
+projection. If it is False, the camera uses orthogonal projection.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.rot">
+<code class="descname">rot</code><a class="headerlink" href="#opengl.camera.Camera.rot" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the camera rotation matrix.</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.upvector">
+<code class="descname">upvector</code><a class="headerlink" href="#opengl.camera.Camera.upvector" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the camera up vector</p>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.axis">
+<code class="descname">axis</code><a class="headerlink" href="#opengl.camera.Camera.axis" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a unit vector along the camera axis.</p>
+<p>The camera axis points from the focus towards the camera.</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="opengl.camera.Camera.setAngles">
 <code class="descname">setAngles</code><span class="sig-paren">(</span><em>angles</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setAngles" title="Permalink to this definition">¶</a></dt>
@@ -235,6 +300,12 @@ the camera distance.</p>
 <li>a named view corresponding to angles in view_angles</li>
 <li>None</li>
 </ul>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="opengl.camera.Camera.eye">
+<code class="descname">eye</code><a class="headerlink" href="#opengl.camera.Camera.eye" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the position of the camera.</p>
 </dd></dl>
 
 <dl class="method">
@@ -684,7 +755,7 @@ values.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 25, 2019.
+      Last updated on Jan 31, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
