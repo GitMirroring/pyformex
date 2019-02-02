@@ -743,42 +743,51 @@ class Formex(Geometry):
     #
     #################
 
-    def fuse(self,repeat=True,ppb=1,rtol=1.e-5,atol=None):
-        """Return a tuple of nodal coordinates and element connectivity.
-
-        A tuple of two arrays is returned. The first is float array with
-        the coordinates of the unique nodes of the Formex. The second is
-        an integer array with the node numbers connected by each element.
-        The elements come in the same order as they are in the Formex, but
-        the order of the nodes is unspecified.
-        By the way, the reverse operation of ``coords,elems=fuse(F)``
-        is accomplished by ``F=Formex(coords[elems])``
-
-        There is a (very small) probability that two very close nodes are
-        not equivalenced  by this procedure. Use it multiple times with
-        different parameters to check.
-        You can also set the rtol/atol parameters to influence the
-        equivalence checking of two points.
-        The default settting for atol is rtol * self.dsize()
-        """
-        if atol is None:
-            atol = rtol * self.dsize()
-        coords = reshape(self.coords, (self.nnodes(), 3))
-        coords, index = coords.fuse(ppb, 0.5, rtol=rtol, atol=atol, repeat=repeat)
-        index = index.reshape(self.coords.shape[:2])
-        return coords, index
+    # deprecated, silently kept for compatibility?
+    def fuse(self,**kargs):
+        return self.coords.fuse(**kargs)
 
 
-    def toMesh(self,*args,**kargs):
+    def toMesh(self,**kargs):
         """Convert a Formex to a Mesh.
 
         Converts a geometry in Formex model to the equivalent Mesh model.
         In the Mesh model, all points with nearly identical coordinates
-        are fused into a single point, and elements are defined by a
-        connectivity table with integers pointing to the corresponding vertex.
+        are fused into a single point (using :meth:`~coords.Coords.fuse`),
+        and elements are defined by a connectivity table with integers
+        pointing to the corresponding vertex.
+
+        Parameters
+        ----------
+        kargs
+            Keyword parameters to be passed to :meth:`~coords.Coords.fuse`.
+
+        Returns
+        -------
+        Mesh
+            A Mesh representing the same geometrical model as the input
+            Formex. Property numbers :attr:`prop` and element type
+            :attr:`eltype` are also set to the same values as in the Formex.
+
+        Examples
+        --------
+        >>> F = Formex('l:12')
+        >>> F
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 1.,  0.,  0.],
+                 [ 1.,  1.,  0.]]])
+        >>> M = F.toMesh()
+        >>> print(M)
+        <BLANKLINE>
+        Mesh: 3 nodes, 2 elems, plexitude 2, ndim 1, eltype: line2
+        BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+        Size: [ 1.  1.  0.]
+        <BLANKLINE>
         """
         from pyformex.mesh import Mesh
-        x, e = self.fuse(*args,**kargs)
+        x, e = self.coords.fuse(**kargs)
         return Mesh(x, e, prop=self.prop, eltype=self.eltype)
 
 
@@ -789,19 +798,68 @@ class Formex(Geometry):
         First the Formex is converted to a Mesh, and then the resulting Mesh
         is converted to a TriSurface.
 
+        Returns
+        -------
+        TriSurface
+            A TriSurface if the conversion is succesful, else an error is raised.
+
+        Notes
+        -----
         The conversion will only work if the Formex represents a surface and
         its elements are triangles or quadrilaterals.
+        If the plexitude of the Formex is 3, the element type is 'tri3' or
+        None, the returned TriSurface is equivalent with the Formex.
+        If the Formex contains higher order triangles or quadrilaterals,
+        The new geometry will be an approximation of the input.
+        Any other input geometry will fail to convert.
 
-        Returns a TriSurface if the conversion succeeds, else an error is
-        raised.
-        If the plexitude of the Formex is 3, the returned TriSurface is
-        equivalent with the Formex.
+        Examples
+        --------
+        >>> F = Formex('3:.12.34')
+        >>> F
+        Formex([[[ 0.,  0.,  0.],
+             [ 1.,  0.,  0.],
+             [ 1.,  1.,  0.]],
+        <BLANKLINE>
+            [[ 1.,  1.,  0.],
+             [ 0.,  1.,  0.],
+             [ 0.,  0.,  0.]]])
+        >>> print(F.toSurface())
+        <BLANKLINE>
+        Mesh: 4 nodes, 2 elems, plexitude 3, ndim 2, eltype: tri3
+        BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+        Size: [ 1.  1.  0.]
+        <BLANKLINE>
         """
         return self.toMesh().toSurface()
 
 
+    #######################################################################
+    #
+    #  String representations of a Formex
+    #
+    #################
+
+
     def info(self):
-        """Return formatted information about a Formex."""
+        """Return information about a Formex.
+
+        Returns
+        -------
+        A multiline string with some basic information about the Formex:
+        its shape, bounding box, center and maxprop.
+
+        Examples
+        --------
+        >>> print(Formex('3:.12.34').info())
+        shape    = (2, 3, 3)
+        bbox[lo] = [ 0.  0.  0.]
+        bbox[hi] = [ 1.  1.  0.]
+        center   = [ 0.5  0.5  0. ]
+        maxprop  = -1
+        <BLANKLINE>
+
+        """
         bb = self.bbox()
         return """shape    = %s
 bbox[lo] = %s
@@ -810,12 +868,6 @@ center   = %s
 maxprop  = %s
 """ % (self.shape, bb[0], bb[1], self.center(), self.maxProp())
 
-
-    #######################################################################
-    #
-    #  String representations of a Formex
-    #
-    #################
 
     @classmethod
     def point2str(clas, point):
@@ -839,6 +891,7 @@ maxprop  = %s
                     s += "; " + clas.point2str(i)
         return s+"]"
 
+
     def asFormex(self):
         """Return string representation of a Formex as in Formian.
 
@@ -858,6 +911,7 @@ maxprop  = %s
                     s += ", " + self.element2str(i)
         return s+"}"
 
+
     def asFormexWithProp(self):
         """Return string representation as Formex with properties.
 
@@ -871,9 +925,11 @@ maxprop  = %s
             s += " no prop "
         return s
 
+
     def asCoords(self):
         """Return string representation as a Coords."""
         return self.coords.__repr__().replace('Coords','Formex')
+
 
     def asArray(self):
         """Return string representation as a numpy array."""
@@ -882,6 +938,7 @@ maxprop  = %s
     #default string representations
     __repr__ = asCoords
     __str__ = asFormex
+
 
     @classmethod
     def setPrintFunction (clas, func):

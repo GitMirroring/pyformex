@@ -700,7 +700,7 @@ class Geometry(abstractbaseclass):
         called from :meth:`setProp`.
 
         """
-        prop = at.checkArray1D(prop,kind='i')
+        prop = at.checkArray1D(prop,kind='i',allow='u')
         return np.resize(prop, (self.nelems(),)).astype(at.Int)
 
 
@@ -759,7 +759,7 @@ class Geometry(abstractbaseclass):
         selectProp: Return a Geometry object with only the matching elements
 
         """
-        if self.prop:
+        if self.prop is not None:
             prop = np.unique(prop)
             if prop.size > 0:
                 return np.concatenate([np.where(self.prop==v)[0] for v in prop])

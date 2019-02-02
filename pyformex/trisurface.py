@@ -392,10 +392,11 @@ class TriSurface(Mesh):
                     except:
                         raise ValueError("Can not convert objects of type %s to TriSurface!" % type(a))
 
+                # now a is a Formex
                 if a.nplex() != 3:
                     raise ValueError("Expected an object with plexitude 3!")
 
-                coords, elems = a.fuse()
+                coords, elems = a.coords.fuse()
                 Mesh.__init__(self, coords, elems, a.prop, 'tri3')
 
         else:

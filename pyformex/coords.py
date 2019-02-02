@@ -3511,16 +3511,16 @@ class Coords(ndarray):
         return ox, dx, nx
 
 
-    def fuse(self,ppb=1,shift=0.5,rtol=1.e-5,atol=1.e-5,repeat=True):
+    def fuse(self,ppb=1,shift=0.5,rtol=1.e-5,atol=1.e-8,repeat=True):
         """Find (almost) coinciding points and return a compressed set.
 
         This method finds the points that are very close to each other
         and replaces them with a single point. See Notes below for
         explanation about the method being used and the parameters being
         used. In most cases, `atol` and `rtol` are probably the only
-        ones you want to change from the defaults. Two points will be
+        ones you want to change from the defaults. Two points are
         considered the same if all their coordinates differ less than
-        `rtol` relatively, and less than `atol` absolutely.
+        the maximum of `atol` and `rtol * self.maxsize()`.
 
         Parameters
         ----------
@@ -3549,6 +3549,12 @@ class Coords(ndarray):
             the point shape of the input Coords (``self.pshape()``). All
             the values are in the range 0..npts.
 
+
+        Note
+        ----
+        From the return values ``coords[index]`` will restore the original
+        Coords (with accuracy equal to the tolerance used in the fuse
+        operation)
 
         Notes
         -----
@@ -3589,6 +3595,8 @@ class Coords(ndarray):
          [ 1.1 1.  0. ]]
         >>> print(e)
         [0 0 1]
+        >>> allclose(X,x[e],atol=0.01)
+        True
 
         """
         from pyformex.lib import misc

@@ -1533,7 +1533,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         return M
 
 
-    def convert(self,totype,fuse=False):
+    def convert(self,totype,fuse=False,verbose=False):
         """Convert a Mesh to another element type.
 
         Converting a Mesh from one element type to another can only be
@@ -1561,7 +1561,8 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         #
         # totype is a string !
         #
-        print("Convert Mesh from %s to %s" % (self.elName(),totype))
+        if verbose:
+            print("Convert Mesh from %s to %s" % (self.elName(),totype))
 
 
         if totype == self.elName():
