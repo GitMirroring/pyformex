@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -91,6 +91,8 @@ class Model(Geometry):
         print("Number of elements per group: %s" % nelems)
         print("Plexitude of each group: %s" % nplex)
 
+    def _select(self,sel,compact=False):
+        return self
 
     def meshes(self):
         """Return the parts as a list of meshes"""
@@ -256,6 +258,14 @@ class FEModel(Geometry):
         #print("Number of nodes per group: %s" % nnodes)
         print("Number of elements per group: %s" % nelems)
         print("Plexitude of each group: %s" % nplex)
+
+    # implement abstractmethods
+
+    def nelems(self):
+        """Return the number of elements in the model."""
+        return self.celems[-1]
+    def _select(self,sel,compact=False):
+        return self
 
 
 def mergedModel(meshes,**kargs):

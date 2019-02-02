@@ -30,7 +30,8 @@ higher order curves and collections thereof. In general, the curves are 3D,
 but special cases may be created for handling plane curves.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
+
+import math
 
 import pyformex as pf
 from pyformex.coords import *
@@ -42,8 +43,6 @@ from pyformex import geomtools as gt
 from pyformex import arraytools
 from pyformex import utils
 from pyformex.varray import Varray
-
-import math
 
 ##############################################################################
 
@@ -82,6 +81,14 @@ class Curve(Geometry):
         Geometry.__init__(self)
         self.prop = None
 
+    # Required implementation of abstract methods
+    def nelems(self):
+        return 1
+
+    def _select(self,sel,compact=False):
+        return self
+
+    # Other methods
     def pointsOn(self):
         return self.coords
 

@@ -29,6 +29,7 @@ NURBS curves and surface in pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
 from pyformex import arraytools as at
 from pyformex import geomtools as gt
@@ -37,8 +38,6 @@ from pyformex.attributes import Attributes
 from pyformex.lib import nurbs
 from pyformex.plugins import curve
 from pyformex import utils
-
-import numpy as np
 
 
 ###########################################################################

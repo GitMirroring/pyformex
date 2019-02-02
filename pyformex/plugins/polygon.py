@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -69,6 +69,8 @@ def projected(X, N):
 ##     from voronoi import voronoi
 ##     return TriSurface(X, voronoi(X[:, :2]).triangles)
 
+# TODO: Use PolyLine to represent coords?
+# TODO: Subclass from PolyLine? : and block opening the curve
 
 class Polygon(Geometry):
     """A Polygon is a flat surface bounded by a closed PolyLine.
@@ -83,6 +85,12 @@ class Polygon(Geometry):
         Geometry.__init__(self)
         self.prop = None
         self.coords = border.reshape(-1, 3)
+
+    # implement abstractmethods
+    def nelems(self):
+        return 1
+    def _select(self,sel,compact=False):
+        return self
 
 
     def npoints(self):

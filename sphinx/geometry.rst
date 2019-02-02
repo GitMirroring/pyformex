@@ -32,7 +32,7 @@
 Modeling Geometry with pyFormex
 *******************************
 
-.. warning:: This document still needs to be written!
+.. warning:: This document is under construction!
 
 .. topic:: Abstract
 
@@ -115,6 +115,17 @@ object. Since the latter is in line with the design philosophy of
 pyFormex, it is set as the default `_set_coords` method.
 Many derived classes that are part of pyFormex override this
 default and implement a more efficient copy method.
+
+Derviced classes should immplement the _select method
+
+ def _select(self,selected,**kargs):
+        """Return a Formex only holding the selected elements.
+
+The kargs can hold optional arguments:
+compact = True/False
+
+if the Coords modell can hold unused points that can be removed by
+compacyion (the case with Mesh)
 
 
 .. _sec:analytical_models:

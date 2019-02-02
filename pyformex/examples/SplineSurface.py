@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -115,7 +115,7 @@ def alignCurvePoints(curve,axis=1,max=True):
     rollCurvePoints(curve, ind)
 
 
-class SplineSurface(Geometry):
+class SplineSurface(object):
     """A surface created by a sequence of splines.
 
     The surface consists of a list of curves. The parametric value of
@@ -126,7 +126,6 @@ class SplineSurface(Geometry):
     """
 
     def __init__(self,curves=None,nu=0,coords=None):
-        Geometry.__init__(self)
         self.curves = curves
         self.grid = None
         self.ccurves = None

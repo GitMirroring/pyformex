@@ -344,7 +344,7 @@ def fmtWatermark():
     This should always be the first line of the output file.
 
     >>> print(fmtWatermark())
-    ** Abaqus input file created by pyFormex 1.0.5-a1 (http://pyformex.org)
+    ** Abaqus input file created by pyFormex 1.0.5-a3 (http://pyformex.org)
     **
     <BLANKLINE>
 

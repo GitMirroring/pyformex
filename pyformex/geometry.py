@@ -31,7 +31,15 @@ from __future__ import absolute_import, division, print_function
 
 import numpy as np
 
-from pyformex import zip
+import pyformex as pf
+
+from abc import ABCMeta, abstractmethod
+if pf.PY3:
+     from abc import ABC
+     abstractbaseclass = ABC
+else:
+     abstractbaseclass = object
+
 from pyformex import utils
 from pyformex.coords import Coords, Int
 from pyformex.attributes import Attributes
@@ -40,7 +48,7 @@ from pyformex.olist import List
 import pyformex.arraytools as at
 
 
-class Geometry(object):
+class Geometry(abstractbaseclass):
     """A generic geometry class allowing manipulation of large coordinate sets.
 
     The Geometry class is a generic parent class for all geometry classes.
@@ -210,6 +218,9 @@ class Geometry(object):
     #
     ##########################################################################
 
+    if not pf.PY3:
+         __metaclass__ = ABCMeta
+
 
     def _set_coords_inplace(self, coords):
         """Replace the current coords with new ones.
@@ -302,15 +313,15 @@ class Geometry(object):
     ##########################################################################
 
 
+    @abstractmethod
     def nelems(self):
         """Return the number of elements in the Geometry.
 
         Returns
         -------
         int
-            The number of elements in the Geometry. This should be
-            implemented by the derived class. The Geometry base class
-            always returns 0.
+            The number of elements in the Geometry. This is an abstract
+            method that should be reimplemented by the derived class.
         """
         return 0
 
@@ -780,6 +791,16 @@ class Geometry(object):
         """
         from copy import deepcopy
         return deepcopy(self)
+
+
+    @abstractmethod
+    def _select(self,sel,compact=False):
+        """Low level selection
+
+        This is an abstract method and has to be reimplemented by the
+        derived classes.
+        """
+        pass
 
 
     @utils.warning("warn_select_changed")

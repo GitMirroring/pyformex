@@ -302,8 +302,8 @@ class DebugLevels(object):
     INFO, WARNING, OPTION, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW, \
           CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, \
           PROJECT, WEBGL, MULTI, LEGACY, OPENGL2, PLUGIN, UNICODE, FONT, \
-          VTK = \
-          [ 2 ** i for i in range(28) ]
+          VTK, DOCTEST = \
+          [ 2 ** i for i in range(29) ]
 
 try:
     # Python2 stores the local variable 'i'

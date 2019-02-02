@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -44,20 +44,19 @@ from pyformex.plugins.curve import Contour
 from pyformex import freetype as ft
 
 
-class FontOutline(Geometry):
+class FontOutline(object):
     """A class for font outlines.
 
     """
     def __init__(self,filename,size):
         """Initialize a FontTexture"""
-        Geometry.__init__(self)
+        #Geometry.__init__(self)
         print("Creating FontTexture(%s) in size %s" % (filename,size))
         face = ft.Face(str(filename))
         face.set_char_size(int(size*64))
         if not face.is_fixed_width:
             raise RuntimeError("Font is not monospace")
         self.face = face
-
 
     def outline(self,c):
         """Return the outlines for glyph i"""

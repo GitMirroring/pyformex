@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -73,8 +73,6 @@ def run():
     # compute number of nodes closer that 2.2 to line
     close = (d < 2.2).sum(-1)
 
-
-
     sel = [ F.test(nodes=0, dir=0, min=1.5, max=3.5),
             F.test(nodes=[0, 1], dir=0, min=1.5, max=3.5),
             F.test(nodes=[0, 1, 2], dir=0, min=1.5, max=3.5),
@@ -95,15 +93,13 @@ def run():
             '3 nodes close to line through [0.0,0.0,0.0] and [1.0,1.0,1.0]',
             ]
 
-
-
     draw(F)
 
     color = getcfg('canvas/colormap')[1:] # omit the black
     while len(color) < len(sel):
         color.extend(color)
     color[0:0] = ['black'] # restore the black
-    prop = zeros(F.nelems())
+    prop = zeros(F.nelems(),dtype=Int)
     i = 1
     for s, t in zip(sel, txt):
         prop[s] = i

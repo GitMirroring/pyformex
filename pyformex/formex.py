@@ -1019,8 +1019,6 @@ maxprop  = %s
         return Formex(f, prop, Flist[0].eltype)
 
 
-    # TODO: This requirement should be documented in the
-    # how to subclass Geometry section
     def _select(self,selected,**kargs):
         """Return a Formex only holding the selected elements.
 

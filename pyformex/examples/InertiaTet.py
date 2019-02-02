@@ -61,7 +61,11 @@ def run():
     print("======================")
     print("A sphere with radius = 1.0")
     # Increase the quality to better approximate the sphere
-    quality=4
+    quality = 4
+    if not utils.hasExternal('tetgen'):
+        warning("Skipping the remainder because 'tetgen' is missing")
+        return
+
     F = sphere(quality).tetgen().toFormex()
     clear()
     draw(F.toMesh().getBorderMesh())

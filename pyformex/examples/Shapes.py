@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -59,9 +59,8 @@ def square():
     return Formex([[[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.]]])
 
 
-class Shape(Geometry):
+class Shape(object):
     def __init__(self, shape, size, position, color):
-        Geometry.__init__(self)
         self.shape = shape
         self.size = resize(size, (3))
         self.position = position

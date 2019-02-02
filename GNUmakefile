@@ -193,11 +193,14 @@ bumprelease:
 revision:
 	sed -i "s|__revision__ = .*|__revision__ = '$$(git describe --always)'|" ${PYFORMEXDIR}/__init__.py
 
-version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE}
+version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE} ${PYFORMEXDIR}/plugins/fe_abq.py
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
 	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
 	sed -i "/^Copyright/s|2004-....|2004-$$(date +%Y)|" $@
+
+setup.py: RELEASE
+	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@
 
 ${SPHINXDIR}/conf.py: RELEASE
 	sed -i "s|^version =.*|version = '${VERSION}'|;s|^release =.*|release = '${RELEASE}'|" $@
@@ -206,11 +209,11 @@ ${SPHINXDIR}/conf.py: RELEASE
 ${SPHINXDIR}/defines.inc: RELEASE
 	sed -i "/|latest|/s|:: .*|:: ${VERSION}|;/|year|/s|:: .*|:: $$(date +%Y)|" sphinx/defines.inc
 
-setup.py: RELEASE
-	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@
-
 ${LIBDIR}/%.c: RELEASE
 	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
+
+${PYFORMEXDIR}/plugins/fe_abq.py: RELEASE
+	sed -i "/.*Abaqus input file created by/s/x .* (/x ${RELEASE} (/" $@
 
 # Stamp files with the version/release date
 
