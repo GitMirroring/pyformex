@@ -369,27 +369,42 @@ class Varray(object):
     def __getitem__(self, i):
         """Return the data for the row or rows i.
 
-        Parameters:
+        Parameters
+        ----------
+        i: int ot list of ints
+            The index of the row(s) to return.
 
-        - `i`: the index of the requested row(s).
-
-        Returns:
-
+        Returns
+        -------
+        1-dim array or Varray
+            If ``i`` is a single int, the return value is a 1-dim array
+            with the contents of row ``i``.
+            If ``i`` is a list of ints,
         - if `i` is a single integer: a 1D integer array with the values of
           row i,
         - if `i` is an iterable of integers: a Varray only containing the rows
           whose index occurs in `i`.
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> print(Va[1])
+        [1 2]
+        >>> print(Va[[1,3]])
+        Varray (2,2)
+          [1 2]
+          [0 2]
+        <BLANKLINE>
+
         """
         if at.isInt(i):
             return self.row(i)
+        elif isinstance(i,tuple):
+            raise ValueError("Varray does not accept tuples as index (yet).")
         else:
-            return Varray([self.row(j) for j in i])
-        # Shall we also add a tuple as index?
-        # to allow self[i,j] instead of i[i][j]
+            return self.select(i)
 
 
-    # BV: Shall we add this to __getitem__ ?
-    #     Or remove multiple values from __getitem__ ?
     def select(self, sel):
         """Select some rows from the Varray.
 
