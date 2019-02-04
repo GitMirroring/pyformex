@@ -3082,7 +3082,87 @@ def sortByColumns(a):
     return lexsort(keys)
 
 
-def uniqueRows(a,permutations=False):
+def minroll(a):
+    """Roll a 1-D array to get the lowest values in front
+
+    If the lowest value occurs more than once, the one with the
+    lowest next value is choosen, etcetera.
+
+    Parameters
+    ----------
+    a: array, 1-dim
+        The array to roll
+
+    Returns
+    -------
+    m: int
+        The index of the element that should be put in front. This
+        means that the ``roll(a,-m)`` gives the rolled array with
+        the lowest elements in front.
+
+    Examples
+    --------
+    >>> minroll([1,3,5,1,2,6])
+    3
+    >>> minroll([0,0,2,0,0,1])
+    3
+    >>> minroll([0,0,0,0,0,0])
+    0
+    """
+    a = checkArray(a,ndim=1)
+    m = argmin(a)
+    w = where(a==a[m])[0]
+    m = w[0]
+    for k in w[1:]:
+        d = roll(a,-m) - roll(a,-k)
+        u = where(d!=0)[0]
+        if len(u) > 0 and d[u[0]] > 0:
+            m = k
+    return m
+
+
+def isroll(a,b):
+    """Check that two 1-dim arrays can be rolled into eachother
+
+    Parameters
+    ----------
+    a: array, 1-dim
+        The first array
+    b: array, 1-dim
+        The second array, same length and dtype as a to be non-trivial.
+
+    Returns
+    -------
+    m: int
+        The number of positions (non-negative) that b has to be rolled
+        to be equal to a, or -2 if the two arrays have a different length,
+        or -1 if their elements are not the same or not in the same order.
+
+    Examples
+    --------
+    >>> isroll(array([1,2,3,4]),array([2,3,4,1]))
+    1
+    >>> isroll(array([1,2,3,4]),array([2,3,1,4]))
+    -1
+    >>> isroll(array([1,2,3,4]),array([3,2,1,4]))
+    -1
+    >>> isroll(array([1,2,3,4]),array([1,2,3]))
+    -2
+
+    """
+    a = asarray(a)
+    b = asarray(b)
+    if a.size != b.size:
+        return -2
+
+    for i in range(len(b)):
+        if (a==roll(b,i)).all():
+            return i
+
+    return -1
+
+
+def uniqueRows(a,permutations=False,roll=False):
     """Find the unique rows of a 2-D array.
 
     Parameters
@@ -3090,8 +3170,11 @@ def uniqueRows(a,permutations=False):
     a: array-like, 2-dim
         Array from which to find the unique rows.
     permutations: bool
-      If True, rows which are permutations of the same data are considered
-      equal. The default is to consider permutations as different.
+        If True, rows which are permutations of the same data are considered
+        equal. The default is to consider permutations as different.
+    roll: bool
+        If True, rows which can be rolled into the same contents are
+        considered equal.
 
     Returns
     -------
@@ -3100,7 +3183,8 @@ def uniqueRows(a,permutations=False):
         The order of the elements in `uniq` is determined by the sorting
         procedure: in the current implementation this is :func:`sortByColumns`.
         If `permutations==True`, `a` is sorted along its last axis -1 before
-        calling this sorting function.
+        calling this sorting function. If `roll=True`, the rows of ``a``
+        are rolled to put the lowest values at the front.
     uniqid: 1-dim int array
         For each row of `a`, holds the index in `uniq` where a row with
         the same data is found.
@@ -3111,18 +3195,27 @@ def uniqueRows(a,permutations=False):
     (array([0, 3, 1, 2]), array([0, 2, 3, 1, 2]))
     >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=True)
     (array([0, 3, 1]), array([0, 2, 2, 1, 2]))
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])
+    (array([0, 2, 1]), array([0, 2, 1, 0]))
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=True)
+    (array([0]), array([0, 0, 0, 0]))
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],roll=True)
+    (array([0, 1]), array([0, 1, 0, 0]))
 
     """
     a = checkArray(a,ndim=2)
     if permutations:
-        # create a sorted copy; do not use a.sort!
+        # Sort the rows (create a sorted copy; do not use a.sort!)
         a = np.sort(a,axis=-1)
+    elif roll:
+        # Roll the rows until smallest is in front
+        a = np.stack([np.roll(ai,-minroll(ai)) for ai in a])
     srt = sortByColumns(a)
     a = a.take(srt, axis=0)
-    ok = (a != roll(a, 1, axis=0)).any(axis=1)
+    ok = (a != np.roll(a, 1, axis=0)).any(axis=1)
     if not ok[0]: # all doubles -> should result in one unique element
         ok[0] = True
-    w = where(ok)[0]
+    w = np.where(ok)[0]
     inv = inverseUniqueIndex(srt)
     uniqid = w.searchsorted(inv, side='right')-1
     uniq = srt[ok]
