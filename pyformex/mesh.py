@@ -1805,7 +1805,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         return self.select(~deg, compact=False)
 
 
-    def removeDuplicate(self,permutations=True):
+    def removeDuplicate(self,permutations='all'):
         """Remove the duplicate elements from a Mesh.
 
         Duplicate elements are elements that consist of the same nodes,
@@ -1815,8 +1815,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
         Returns a Mesh with all duplicate elements removed.
         """
-        ind, ok = self.elems.testDuplicate(permutations)
-        return self.select(ind[ok])
+        return self.select(at.uniqueRows(self.elems,permutations))
 
 
     def renumber(self,order='elems'):

@@ -1023,7 +1023,7 @@ to skip the element reversal.</li>
 
 <dl class="method">
 <dt id="mesh.Mesh.convert">
-<code class="descname">convert</code><span class="sig-paren">(</span><em>totype</em>, <em>fuse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.convert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.convert" title="Permalink to this definition">¶</a></dt>
+<code class="descname">convert</code><span class="sig-paren">(</span><em>totype</em>, <em>fuse=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.convert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.convert" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Mesh to another element type.</p>
 <p>Converting a Mesh from one element type to another can only be
 done if both element types are of the same dimensionality.
@@ -1131,7 +1131,7 @@ degenerate elements.</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.removeDuplicate">
-<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.removeDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the duplicate elements from a Mesh.</p>
 <p>Duplicate elements are elements that consist of the same nodes,
 by default in no particular order. Setting permutations=False will
@@ -1939,7 +1939,7 @@ border mesh).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 31, 2019.
+      Last updated on Feb 06, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

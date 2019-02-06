@@ -553,7 +553,7 @@ of columns and the indices in the original Varray.</p>
 
 <dl class="method">
 <dt id="varray.Varray.inverse">
-<code class="descname">inverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.inverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.inverse" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inverse</code><span class="sig-paren">(</span><em>expand=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.inverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.inverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the inverse of a Varray.</p>
 <p>The inverse of a Varray is again a Varray. Values k on a row i will
 become values i on row k. The number of data in both Varrays is thus
@@ -603,7 +603,7 @@ While in most cases all values in a row are unique, this is not a
 requirement. Degenerate elements may have the same node number
 appearing multiple times in the same row.</li>
 <li><cite>sort</cite>: bool. If True, rows are sorted.</li>
-<li><cite>expand</cite>: bool. If True, an <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is returned.</li>
+<li><cite>expand</cite>: bool. If True, an <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is returned.</li>
 </ul>
 <p>Returns the inverse index, as a Varray (default) or as an ndarray (if
 expand is True). If sort is True, rows are sorted.</p>
@@ -652,7 +652,7 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 31, 2019.
+      Last updated on Feb 06, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

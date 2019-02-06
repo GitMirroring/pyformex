@@ -33,11 +33,13 @@ adjacency of elements can easily be detected from common node numbers.
 """
 from __future__ import absolute_import, division, print_function
 
-from pyformex import zip
+import numpy as np
 
-from pyformex.arraytools import *
+from pyformex import arraytools as at
 from pyformex.adjacency import Adjacency, reduceAdjacency, sortAdjacency
 
+# TODO remove this
+from pyformex.arraytools import *
 
 # BV: Should we make an InverseConnectivity class?
 
@@ -49,7 +51,7 @@ from pyformex.adjacency import Adjacency, reduceAdjacency, sortAdjacency
 #########################
 #
 
-class Connectivity(ndarray):
+class Connectivity(np.ndarray):
     """A class for handling element/node connectivity.
 
     A connectivity object is a 2-dimensional integer array with all
@@ -386,106 +388,95 @@ class Connectivity(ndarray):
         return ML
 
 
-    def testDuplicate(self,permutations=True,return_multiplicity=False):
-        """Test the Connectivity list for duplicates.
+    def findDuplicate(self,permutations='all'):
+        """Find duplicate rows in the Connectivity.
 
-        By default, duplicates are elements that consist of the same set of
-        nodes, in any particular order. Setting permutations to False
-        will only find the duplicate rows that have matching values at
-        every position.
+        Parameters
+        ----------
+        permutations: str
+            Defines which permutations of the row data are allowed while still
+            considering the rows equal. Possible values are:
 
-        Returns a tuple of two arrays and optionally a dictionary:
+            - 'none': no permutations are allowed: rows must match the same date
+              at the same positions.
+            - 'roll': rolling is allowed. Rows that can be transformed into
+              each other by rolling are considered equal;
+            - 'all': any permutation of the same data will be considered an
+              equal row. This is the default.
 
-        - an index used to sort the elements
-        - a flags array with the value True for indices of the unique elements
-          and False for those of the duplicates.
-        - if return_multiplicity is True, returns also an extra dict with
-          multiplicities as keys and a list of elements as value.
-
-        Example:
-
-          >>> conn = Connectivity([[0,1,3],[2,3,0],[0,2,3],[0,1,2],[0,2,1],[0,3,2]])
-          >>> print(conn)
-          [[0 1 3]
-           [2 3 0]
-           [0 2 3]
-           [0 1 2]
-           [0 2 1]
-           [0 3 2]]
-          >>> ind,ok,D = conn.testDuplicate(return_multiplicity=True)
-          >>> print(ind,ok)
-          [3 4 0 1 2 5] [ True False  True  True False False]
-          >>> print(ok.cumsum())
-          [1 1 2 3 3 3]
-          >>> print(D)
-          {1: array([0]), 2: array([3, 4]), 3: array([1, 2, 5])}
+        Returns
+        -------
+        V: :class:`varray.Varray`
+            A Varray where each row contains a list of the row numbers
+            from a that are considered equal. The entries in each row are
+            sorted and the rows are sorted according to their first element.
 
         """
-        if permutations:
-            C = self.copy()
-            C.sort(axis=1)
-        else:
-            C = self
-        ind = sortByColumns(C)
-        C = C.take(ind, axis=0)
-        ok = (C != roll(C, 1, axis=0)).any(axis=1)
-        if not ok[0]: # all duplicates -> should result in one unique element
-            ok[0] = True
-        if return_multiplicity:
-            cs = ok.cumsum()-1
-            mult, uniq = multiplicity(cs)
-            D={}
-            for m in unique(mult):
-                sel = where(mult==m)[0]
-                D[m] = ind[in1d(cs, sel)]
-            return ind, ok, D
-        return ind, ok
+        return at.equalRows(self,permutations=permutations)
 
 
-    def listUnique(self,permutations=True):
+    def listUnique(self,permutations='all'):
         """Return a list with the numbers of the unique elements.
 
-        Example:
+        Returns
+        -------
+        1-dim int array
+            The indices of the unique rows in the Connectivity array.
 
-          >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).listUnique()
-          array([0, 2])
+        See Also
+        --------
+        findDuplicate
+        listDuplicate
+        removeDuplicate
+
+        Examples
+        --------
+        >>> C = Connectivity([[0,1,3],[2,3,0],[0,2,3],[0,1,2],[0,2,1],[0,3,2]])
+        >>> C.listUnique()
+        array([0, 1, 3])
 
         """
-        ind, ok = self.testDuplicate(permutations)
-        return ind[ok]
+        return at.uniqueRows(self,permutations=permutations)
 
 
-    def listDuplicate(self,permutations=True):
+    def listDuplicate(self,permutations='all'):
         """Return a list with the numbers of the duplicate elements.
 
-        Example:
+        Returns
+        -------
+        1-dim int array
+            The indices of the unique rows in the Connectivity array.
 
-          >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).listDuplicate()
-          array([1])
+        Examples
+        --------
+        >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).listDuplicate()
+        array([1])
 
         """
-        ind, ok = self.testDuplicate(permutations)
-        return ind[~ok]
+        ind, ok = at.findEqualRows(self,permutations=permutations)
+        return np.sort(ind[~ok])
 
 
-    def removeDuplicate(self,permutations=True):
+    def removeDuplicate(self,permutations='all'):
         """Remove duplicate elements from a Connectivity list.
 
         By default, duplicates are elements that consist of the same set of
-        nodes, in any particular order. Setting permutations to False
+        nodes, in any particular order. Setting permutations to 'none'
         will only remove the duplicate rows that have matching values at
         matching positions.
 
-        Returns a new Connectivity with the duplicate elements removed.
+        Returns
+        -------
+        Connectivity
+            A new Connectivity with the duplicate elements removed.
 
-        Example:
-
-          >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).removeDuplicate()
-          Connectivity([[0, 1, 2],
-                        [0, 3, 2]])
+        Examples
+        --------
+        >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).removeDuplicate()
+        Connectivity([[0, 1, 2],
+                      [0, 3, 2]])
         """
-        ind, ok = self.testDuplicate(permutations)
-        return self[ind[ok]]
+        return self[self.listUnique(permutations)]
 
 
     def reorder(self,order='nodes'):
@@ -951,9 +942,9 @@ class Connectivity(ndarray):
 
 
     # BV: should we add a 'unique=False' option to create tables of
-    # all intermediate entities without uniqifying?
+    # all intermediate entities without uniquifying?
     #
-    def insertLevel(self,selector,permutations=True):
+    def insertLevel(self,selector,permutations='all'):
         """Insert an extra hierarchical level in a Connectivity table.
 
         A Connectivity table identifies higher hierarchical entities in
@@ -1007,22 +998,22 @@ class Connectivity(ndarray):
         for the general case, if the selector is complete.
         The resulting rows may however be permutations of the original.
 
-        Example:
-
-          >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).\
-          insertLevel([[0,1],[1,2],[2,0]])
-          (Connectivity([[0, 3, 1],
-                        [1, 3, 0],
-                        [2, 4, 1]]), Connectivity([[0, 1],
-                        [2, 0],
-                        [0, 3],
-                        [1, 2],
-                        [3, 2]]))
-           >>> Connectivity([[0,1,2,3]]).\
-           insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
-           (Connectivity([[1, 2, 0, 0, 0]]), Connectivity([[0, 1, 1],
-                         [0, 1, 2],
-                         [1, 2, 3]]))
+        Examples
+        --------
+        >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).\
+        insertLevel([[0,1],[1,2],[2,0]])
+        (Connectivity([[0, 1, 2],
+                      [2, 1, 0],
+                      [3, 4, 2]], dtype=int32), Connectivity([[0, 1],
+                      [1, 2],
+                      [2, 0],
+                      [0, 3],
+                      [3, 2]]))
+        >>> Connectivity([[0,1,2,3]]).\
+        insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+        (Connectivity([[0, 1, 2, 2, 2]], dtype=int32), Connectivity([[0, 1, 2],
+                      [1, 2, 3],
+                      [0, 1, 1]]))
         """
         from pyformex.elements import elementType
 
@@ -1041,7 +1032,7 @@ class Connectivity(ndarray):
                 LO[where(LO[:, :-1] == LO[:, 1:])] = -1
             else:
                 LO = lo
-            uniq, uniqid = uniqueRows(LO, permutations=permutations)
+            uniq, uniqid = uniqueRowsIndex(LO, permutations=permutations)
             hi = Connectivity(uniqid.reshape(-1, sel.nelems()))
             lo = lo[uniq]
         else:

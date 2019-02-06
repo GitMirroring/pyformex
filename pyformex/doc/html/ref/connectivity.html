@@ -306,57 +306,70 @@ the property numbers into the resulting Meshes.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="connectivity.Connectivity.testDuplicate">
-<code class="descname">testDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em>, <em>return_multiplicity=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.testDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.testDuplicate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Test the Connectivity list for duplicates.</p>
-<p>By default, duplicates are elements that consist of the same set of
-nodes, in any particular order. Setting permutations to False
-will only find the duplicate rows that have matching values at
-every position.</p>
-<p>Returns a tuple of two arrays and optionally a dictionary:</p>
+<dt id="connectivity.Connectivity.findDuplicate">
+<code class="descname">findDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.findDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.findDuplicate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find duplicate rows in the Connectivity.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>permutations</strong> (<em>str</em>) – <p>Defines which permutations of the row data are allowed while still
+considering the rows equal. Possible values are:</p>
 <ul class="simple">
-<li>an index used to sort the elements</li>
-<li>a flags array with the value True for indices of the unique elements
-and False for those of the duplicates.</li>
-<li>if return_multiplicity is True, returns also an extra dict with
-multiplicities as keys and a list of elements as value.</li>
+<li>’none’: no permutations are allowed: rows must match the same date
+at the same positions.</li>
+<li>’roll’: rolling is allowed. Rows that can be transformed into
+each other by rolling are considered equal;</li>
+<li>’all’: any permutation of the same data will be considered an
+equal row. This is the default.</li>
 </ul>
-<p class="rubric">Example</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">conn</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span>
-<span class="go">[[0 1 3]</span>
-<span class="go"> [2 3 0]</span>
-<span class="go"> [0 2 3]</span>
-<span class="go"> [0 1 2]</span>
-<span class="go"> [0 2 1]</span>
-<span class="go"> [0 3 2]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ind</span><span class="p">,</span><span class="n">ok</span><span class="p">,</span><span class="n">D</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">testDuplicate</span><span class="p">(</span><span class="n">return_multiplicity</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ind</span><span class="p">,</span><span class="n">ok</span><span class="p">)</span>
-<span class="go">[3 4 0 1 2 5] [ True False  True  True False False]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ok</span><span class="o">.</span><span class="n">cumsum</span><span class="p">())</span>
-<span class="go">[1 1 2 3 3 3]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>
-<span class="go">{1: array([0]), 2: array([3, 4]), 3: array([1, 2, 5])}</span>
-</pre></div>
-</div>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><strong>V</strong> (<a class="reference internal" href="varray.html#varray.Varray" title="varray.Varray"><code class="xref py py-class docutils literal notranslate"><span class="pre">varray.Varray</span></code></a>) – A Varray where each row contains a list of the row numbers
+from a that are considered equal. The entries in each row are
+sorted and the rows are sorted according to their first element.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.listUnique">
-<code class="descname">listUnique</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listUnique"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listUnique" title="Permalink to this definition">¶</a></dt>
+<code class="descname">listUnique</code><span class="sig-paren">(</span><em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listUnique"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listUnique" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with the numbers of the unique elements.</p>
-<p class="rubric">Example</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">listUnique</span><span class="p">()</span>
-<span class="go">array([0, 2])</span>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>1-dim int array</em> – The indices of the unique rows in the Connectivity array.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#connectivity.Connectivity.findDuplicate" title="connectivity.Connectivity.findDuplicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">findDuplicate()</span></code></a>, <a class="reference internal" href="#connectivity.Connectivity.listDuplicate" title="connectivity.Connectivity.listDuplicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">listDuplicate()</span></code></a>, <a class="reference internal" href="#connectivity.Connectivity.removeDuplicate" title="connectivity.Connectivity.removeDuplicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeDuplicate()</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">listUnique</span><span class="p">()</span>
+<span class="go">array([0, 1, 3])</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.listDuplicate">
-<code class="descname">listDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">listDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.listDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.listDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list with the numbers of the duplicate elements.</p>
-<p class="rubric">Example</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>1-dim int array</em> – The indices of the unique rows in the Connectivity array.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">listDuplicate</span><span class="p">()</span>
 <span class="go">array([1])</span>
 </pre></div>
@@ -365,14 +378,21 @@ multiplicities as keys and a list of elements as value.</li>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.removeDuplicate">
-<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.removeDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove duplicate elements from a Connectivity list.</p>
 <p>By default, duplicates are elements that consist of the same set of
-nodes, in any particular order. Setting permutations to False
+nodes, in any particular order. Setting permutations to ‘none’
 will only remove the duplicate rows that have matching values at
 matching positions.</p>
-<p>Returns a new Connectivity with the duplicate elements removed.</p>
-<p class="rubric">Example</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Connectivity</em> – A new Connectivity with the duplicate elements removed.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">removeDuplicate</span><span class="p">()</span>
 <span class="go">Connectivity([[0, 1, 2],</span>
 <span class="go">              [0, 3, 2]])</span>
@@ -730,7 +750,7 @@ of the result is equal to that of the selector, possibly None.</td>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.insertLevel">
-<code class="descname">insertLevel</code><span class="sig-paren">(</span><em>selector</em>, <em>permutations=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.insertLevel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.insertLevel" title="Permalink to this definition">¶</a></dt>
+<code class="descname">insertLevel</code><span class="sig-paren">(</span><em>selector</em>, <em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.insertLevel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.insertLevel" title="Permalink to this definition">¶</a></dt>
 <dd><p>Insert an extra hierarchical level in a Connectivity table.</p>
 <p>A Connectivity table identifies higher hierarchical entities in
 function of lower ones. This method inserts an extra level in the
@@ -780,19 +800,19 @@ unique rows.
 See also <code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.combine()</span></code>, which is an almost inverse operation
 for the general case, if the selector is complete.
 The resulting rows may however be permutations of the original.</p>
-<p class="rubric">Example</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span>          <span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
-<span class="go">(Connectivity([[0, 3, 1],</span>
-<span class="go">              [1, 3, 0],</span>
-<span class="go">              [2, 4, 1]]), Connectivity([[0, 1],</span>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span>        <span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="go">(Connectivity([[0, 1, 2],</span>
+<span class="go">              [2, 1, 0],</span>
+<span class="go">              [3, 4, 2]], dtype=int32), Connectivity([[0, 1],</span>
+<span class="go">              [1, 2],</span>
 <span class="go">              [2, 0],</span>
 <span class="go">              [0, 3],</span>
-<span class="go">              [1, 2],</span>
 <span class="go">              [3, 2]]))</span>
-<span class="go"> &gt;&gt;&gt; Connectivity([[0,1,2,3]]).           insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])</span>
-<span class="go"> (Connectivity([[1, 2, 0, 0, 0]]), Connectivity([[0, 1, 1],</span>
-<span class="go">               [0, 1, 2],</span>
-<span class="go">               [1, 2, 3]]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span><span class="o">.</span>        <span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="go">(Connectivity([[0, 1, 2, 2, 2]], dtype=int32), Connectivity([[0, 1, 2],</span>
+<span class="go">              [1, 2, 3],</span>
+<span class="go">              [0, 1, 1]]))</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1245,7 +1265,7 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 31, 2019.
+      Last updated on Feb 06, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

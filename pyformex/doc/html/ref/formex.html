@@ -706,32 +706,42 @@ centroids of all the elements in the Formex.</td>
 </dd></dl>
 
 <dl class="method">
-<dt id="formex.Formex.fuse">
-<code class="descname">fuse</code><span class="sig-paren">(</span><em>repeat=True</em>, <em>ppb=1</em>, <em>rtol=1e-05</em>, <em>atol=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fuse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fuse" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a tuple of nodal coordinates and element connectivity.</p>
-<p>A tuple of two arrays is returned. The first is float array with
-the coordinates of the unique nodes of the Formex. The second is
-an integer array with the node numbers connected by each element.
-The elements come in the same order as they are in the Formex, but
-the order of the nodes is unspecified.
-By the way, the reverse operation of <code class="docutils literal notranslate"><span class="pre">coords,elems=fuse(F)</span></code>
-is accomplished by <code class="docutils literal notranslate"><span class="pre">F=Formex(coords[elems])</span></code></p>
-<p>There is a (very small) probability that two very close nodes are
-not equivalenced  by this procedure. Use it multiple times with
-different parameters to check.
-You can also set the rtol/atol parameters to influence the
-equivalence checking of two points.
-The default settting for atol is rtol * self.dsize()</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="formex.Formex.toMesh">
-<code class="descname">toMesh</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.toMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toMesh</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.toMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Formex to a Mesh.</p>
 <p>Converts a geometry in Formex model to the equivalent Mesh model.
 In the Mesh model, all points with nearly identical coordinates
-are fused into a single point, and elements are defined by a
-connectivity table with integers pointing to the corresponding vertex.</p>
+are fused into a single point (using <a class="reference internal" href="coords.html#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>),
+and elements are defined by a connectivity table with integers
+pointing to the corresponding vertex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>kargs</strong> – Keyword parameters to be passed to <a class="reference internal" href="coords.html#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A Mesh representing the same geometrical model as the input
+Formex. Property numbers <code class="xref py py-attr docutils literal notranslate"><span class="pre">prop</span></code> and element type
+<a class="reference internal" href="#formex.Formex.eltype" title="formex.Formex.eltype"><code class="xref py py-attr docutils literal notranslate"><span class="pre">eltype</span></code></a> are also set to the same values as in the Formex.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:12&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
+
+<span class="go">        [[ 1.,  0.,  0.],</span>
+<span class="go">         [ 1.,  1.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+
+<span class="go">Mesh: 3 nodes, 2 elems, plexitude 2, ndim 1, eltype: line2</span>
+<span class="go">BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
+<span class="go">Size: [ 1.  1.  0.]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -741,42 +751,129 @@ connectivity table with integers pointing to the corresponding vertex.</p>
 <p>Tries to convert the Formex to a TriSurface.
 First the Formex is converted to a Mesh, and then the resulting Mesh
 is converted to a TriSurface.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>TriSurface</em> – A TriSurface if the conversion is succesful, else an error is raised.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>The conversion will only work if the Formex represents a surface and
-its elements are triangles or quadrilaterals.</p>
-<p>Returns a TriSurface if the conversion succeeds, else an error is
-raised.
-If the plexitude of the Formex is 3, the returned TriSurface is
-equivalent with the Formex.</p>
+its elements are triangles or quadrilaterals.
+If the plexitude of the Formex is 3, the element type is ‘tri3’ or
+None, the returned TriSurface is equivalent with the Formex.
+If the Formex contains higher order triangles or quadrilaterals,
+The new geometry will be an approximation of the input.
+Any other input geometry will fail to convert.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">     [ 1.,  0.,  0.],</span>
+<span class="go">     [ 1.,  1.,  0.]],</span>
+
+<span class="go">    [[ 1.,  1.,  0.],</span>
+<span class="go">     [ 0.,  1.,  0.],</span>
+<span class="go">     [ 0.,  0.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">toSurface</span><span class="p">())</span>
+
+<span class="go">Mesh: 4 nodes, 2 elems, plexitude 3, ndim 2, eltype: tri3</span>
+<span class="go">BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
+<span class="go">Size: [ 1.  1.  0.]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.info">
 <code class="descname">info</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.info"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.info" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return formatted information about a Formex.</p>
+<dd><p>Return information about a Formex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><em>A multiline string with some basic information about the Formex</em></li>
+<li><em>its shape, bounding box, center and maxprop.</em></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">info</span><span class="p">())</span>
+<span class="go">shape    = (2, 3, 3)</span>
+<span class="go">bbox[lo] = [ 0.  0.  0.]</span>
+<span class="go">bbox[hi] = [ 1.  1.  0.]</span>
+<span class="go">center   = [ 0.5  0.5  0. ]</span>
+<span class="go">maxprop  = -1</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.point2str">
 <em class="property">classmethod </em><code class="descname">point2str</code><span class="sig-paren">(</span><em>point</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.point2str"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.point2str" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a string representation of a point</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elem</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The coordinates of athe point to return as a string.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A string with the representation of a single point.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="o">.</span><span class="n">point2str</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">3.</span><span class="p">])</span>
+<span class="go">&#39;1.0,2.0,3.0&#39;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.element2str">
 <em class="property">classmethod </em><code class="descname">element2str</code><span class="sig-paren">(</span><em>elem</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.element2str"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.element2str" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a string representation of an element</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elem</strong> (<em>float array-like</em><em> (</em><em>nplex</em><em>,</em><em>3</em><em>)</em>) – The element to return as a string.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A string with the representation of a single element.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="o">.</span><span class="n">element2str</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">3.</span><span class="p">],[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">5.</span><span class="p">,</span><span class="mf">6.</span><span class="p">]])</span>
+<span class="go">&#39;[1.0,2.0,3.0; 4.0,5.0,6.0]&#39;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.asFormex">
 <code class="descname">asFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asFormex" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return string representation of a Formex as in Formian.</p>
-<p>Coordinates are separated by commas, points are separated
+<dd><p>Return string representation of all the coordinates in a Formex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A single string with all the coordinates of the Formex.
+Coordinates are separated by commas, points are separated
 by semicolons and grouped between brackets, elements are
-separated by commas and grouped between braces:</p>
+separated by commas and grouped between braces.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
-<span class="go">{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">asFormex</span><span class="p">()</span>
+<span class="go">&#39;{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]}&#39;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -785,20 +882,71 @@ separated by commas and grouped between braces:</p>
 <dt id="formex.Formex.asFormexWithProp">
 <code class="descname">asFormexWithProp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asFormexWithProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asFormexWithProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation as Formex with properties.</p>
-<p>The string representation as done by asFormex() is followed by
-the words “with prop” and a list of the properties.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – The string representation as done by <a class="reference internal" href="#formex.Formex.asFormex" title="formex.Formex.asFormex"><code class="xref py py-meth docutils literal notranslate"><span class="pre">asFormex()</span></code></a>,
+followed by the words “with prop” and a list of the properties.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span><span class="o">.</span><span class="n">setProp</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">asFormexWithProp</span><span class="p">()</span>
+<span class="go">&#39;{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]} with prop [1 2]&#39;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.asCoords">
 <code class="descname">asCoords</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asCoords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asCoords" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation as a Coords.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A multiline string with the coordinates of the Formex as
+formatted by the meth:<cite>coords.Coords.__repr__</cite> method.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">asCoords</span><span class="p">())</span>
+<span class="go">Formex([[[ 1.,  0.,  0.],</span>
+<span class="go">        [ 0.,  1.,  0.]],</span>
+
+<span class="go">       [[ 0.,  1.,  0.],</span>
+<span class="go">        [ 1.,  2.,  0.]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.asArray">
 <code class="descname">asArray</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return string representation as a numpy array.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A multiline string with the coordinates of the Formex as
+formatted by the meth:<cite>coords.Coords.__str__</cite> method.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">asArray</span><span class="p">())</span>
+<span class="go"> [[[ 1.  0.  0.]</span>
+<span class="go">  [ 0.  1.  0.]]</span>
+
+<span class="go"> [[ 0.  1.  0.]</span>
+<span class="go">  [ 1.  2.  0.]]]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="classmethod">
@@ -807,7 +955,7 @@ the words “with prop” and a list of the properties.</p>
 <dd><p>Choose the default formatting for printing formices.</p>
 <p>This sets how formices will be formatted by a print statement.
 Currently there are two available functions: asFormex, asArray.
-The user may create its own formatting method.
+The user may create his own formatting method.
 This is a class method. It should be used asfollows:
 Formex.setPrintFunction(Formex.asArray).</p>
 </dd></dl>
@@ -815,13 +963,41 @@ Formex.setPrintFunction(Formex.asArray).</p>
 <dl class="method">
 <dt id="formex.Formex.append">
 <code class="descname">append</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.append"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.append" title="Permalink to this definition">¶</a></dt>
-<dd><p>Append the members of Formex F to this one.</p>
-<p>This function changes (and returns) the original object!
-Use __add__ if what you want is a copy with the sum.</p>
+<dd><p>Append the elements of Formex F to self.</p>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">This function changes the calling object and its use is
+discouraged. It is better to use the <a class="reference internal" href="#formex.Formex.concatenate" title="formex.Formex.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">concatenate()</span></code></a> method
+or the addition operator, wich just return the concatenation
+without changing the object itself</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>F</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with the same plexitude as self</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – The original Formex which has been changed by appending
+the elements of F to it.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.concatenate" title="formex.Formex.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">concatenate()</span></code></a></dt>
+<dd>concatenate a list of Formices</dd>
+<dt><a class="reference internal" href="#formex.Formex.__add__" title="formex.Formex.__add__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__add__()</span></code></a></dt>
+<dd>concatenate two Formices</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 <span class="go">{[1.0,1.0,1.0], [1.0,1.0,1.0]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="ow">is</span> <span class="n">F</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -829,7 +1005,7 @@ Use __add__ if what you want is a copy with the sum.</p>
 <dl class="classmethod">
 <dt id="formex.Formex.concatenate">
 <em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>Flist</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.concatenate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.concatenate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Concatenate all Formices in Flist.</p>
+<dd><p>Concatenate a list of Formices.</p>
 <p>All the Formices in the list should have the same plexitude,
 If any of the Formices has property numbers, the resulting Formex will
 inherit the properties. In that case, any Formices without properties
@@ -837,58 +1013,177 @@ will be assigned property 0.
 If all Formices are without properties, so will be the result.
 The eltype of the resulting Formex will be that of the first Formex in
 the list.</p>
-<p>This is a class method, not an instance method!</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]],</span><span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">]))</span>
-<span class="go">{[1.0,2.0,3.0], [1.0,2.0,3.0], [1.0,2.0,3.0]}</span>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>Flist</strong> (<em>list of Formex objects</em>) – A list of Formices all having the same plexitude.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – The concatenation of all the Formices in the list. The number of
+elements in the Formex is the sum of the number of elements in
+all the Formices.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a class method, not an instance method. It is commonly
+invoked as <code class="docutils literal notranslate"><span class="pre">Formex.concatenate</span></code>.</p>
+</div>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.__add__" title="formex.Formex.__add__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__add__()</span></code></a></dt>
+<dd>implements concatenation as simple addition (F+G)</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">H</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">])</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="n">Formex</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">H</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">asFormexWithProp</span><span class="p">())</span>
+<span class="go">{[1.0,1.0,1.0], [2.0,2.0,2.0], [3.0,3.0,3.0]} with prop [1 0 3]</span>
 </pre></div>
 </div>
-<p>Formex.concatenate([F,G,H]) is functionally equivalent with F+G+H.
-The latter is simpler to write for a list with a few elements.
-If the list becomes large, or the number of items in the list
-is not fixed, the concatenate method is easier (and faster).
-We made it a class method and not a global function, because that
-would interfere with NumPy’s own concatenate function.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.__add__">
+<code class="descname">__add__</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.__add__"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.__add__" title="Permalink to this definition">¶</a></dt>
+<dd><p>Concatenate two formices.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>F</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with the same plexitude as self.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – The concatenation of the Formices self and F.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This method implements the addition operation and allows to write
+simple expressions as F+G to concatenate the Formices F and G. When
+concatenating many Formices, <a class="reference internal" href="#formex.Formex.concatenate" title="formex.Formex.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">concatenate()</span></code></a> is more efficient
+however, because all the Formices in the list are concatenated in
+one operation.</p>
+</div>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.concatenate" title="formex.Formex.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">concatenate()</span></code></a></dt>
+<dd>concatenate a list of Formices</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">H</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">3.</span><span class="p">])</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="n">F</span><span class="o">+</span><span class="n">G</span><span class="o">+</span><span class="n">H</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">asFormexWithProp</span><span class="p">())</span>
+<span class="go">{[1.0,1.0,1.0], [2.0,2.0,2.0], [3.0,3.0,3.0]} with prop [1 0 3]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.selectNodes">
 <code class="descname">selectNodes</code><span class="sig-paren">(</span><em>idx</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.selectNodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Formex which holds only some nodes of the parent.</p>
-<p>idx is a list of node numbers to select.
-Thus, if F is a plex 3 Formex representing triangles, the sides of
-the triangles are given by
-F.selectNodes([0,1]) + F.selectNodes([1,2]) + F.selectNodes([2,0])
-The returned Formex inherits the property of its parent.</p>
+<dd><p>Extract a Formex holding only some points of the parent.</p>
+<p>This creates subentities of all elements in the Formex.
+The returned Formex inherits the properties of the parent.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>idx</strong> (<em>list of ints</em>) – Indices of the points to retain in the new Formex.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>For example, if F is a plex-3 Formex representing triangles, the
+sides of the triangles are given by
+F.selectNodes([0,1]) + F.selectNodes([1,2]) + F.selectNodes([2,0])</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></dt>
+<dd>Select elements from a Formex</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)))</span>
+<span class="go">{[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.asPoints">
 <code class="descname">asPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.asPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.asPoints" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Formex containing only the points.</p>
-<p>This is obviously a Formex with plexitude 1. It holds the same data
-as the original Formex, but in another shape: the number of points
-per element is 1, and the number of elements is equal to the total
-number of points.
-The properties are not copied over, since they will usually not make
-any sense.</p>
-<p>The points() method returns the same data, but as a Coords object
-with a simple list of points.</p>
+<dd><p>Reduce the Formex to a simple set of points.</p>
+<p>This removes the element structure of the Formex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – A Formex with plexitude 1 and number of elements (points) equal
+to <code class="docutils literal notranslate"><span class="pre">self.nelems()</span> <span class="pre">*</span> <span class="pre">self.nplex()</span></code>. The Formex shares the
+coordinate data with the parent. If the parent has properties,
+they are multiplexed so that each point has the property of its
+parent element. The eltype of the returned Formex is None.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">points()</span></code></dt>
+<dd>returns the list of points as a Coords object</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">,</span><span class="n">prop</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">asPoints</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">asFormexWithProp</span><span class="p">())</span>
+<span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [1.0,1.0,0.0], [1.0,1.0,0.0],         [0.0,1.0,0.0], [0.0,0.0,0.0]} with prop [1 1 1 2 2 2]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.remove">
-<code class="descname">remove</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.remove"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.remove" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Formex where the elements in F have been removed.</p>
-<p>This is also the subtraction of the current Formex with F.
-Elements are only removed if they have the same nodes in the same
-order. This is a slow operation: for large structures, you should
-avoid it where possible.</p>
+<code class="descname">remove</code><span class="sig-paren">(</span><em>F</em>, <em>permutations='roll'</em>, <em>rtol=1e-05</em>, <em>atol=1e-05</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.remove"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.remove" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove elements that also occur in another Formex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>F</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – Another Formex with the same plexitude as self.</li>
+<li><strong>permutations</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, elements consisting of the</li>
+<li><strong>is also the subtraction of the current Formex with F.</strong> (<em>This</em>) – </li>
+<li><strong>are only removed if they have the same nodes in the same</strong> (<em>Elements</em>) – </li>
+<li><strong>order.</strong> – </li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:111&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">G</span><span class="p">))</span>
+<span class="go">{[1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.removeDuplicate">
-<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations=True</em>, <em>rtol=0.0001</em>, <em>atol=1e-06</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.removeDuplicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em>, <em>rtol=1e-05</em>, <em>atol=1e-08</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which holds only the unique elements.</p>
 <p>Two elements are considered equal when all its points are (nearly)
 coincident. By default any permutation of point order is also allowed.</p>
@@ -897,6 +1192,12 @@ compared to atol or if their difference divided by the second value
 is small compared to rtol.</p>
 <p>If permutations is set False, two elements are not considered equal
 if one’s points are a permutation of the other’s.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:111&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">removeDuplicate</span><span class="p">())</span>
+<span class="go">{[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1410,7 +1711,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 06, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

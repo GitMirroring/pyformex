@@ -129,10 +129,12 @@ def ship_functions(members=[]):
     if members:
         ship("""   :members: %s""" % (','.join(members)))
 
-def ship_class(name,members=[],exclude=[]):
+def ship_class(name,members=[],special=[],exclude=[]):
     ship("""
    .. autoclass:: %s
       :members: %s""" % (name,','.join(members)))
+    if special:
+        ship("      :special-members: %s" % ','.join(special))
     if exclude:
         ship("      :exclude-members: %s" % ','.join(exclude))
 
@@ -197,11 +199,15 @@ def do_class(name,obj):
     except:
         members = []
     try:
+        special = getattr(obj,'_special_members_')
+    except:
+        special = []
+    try:
         exclude = getattr(obj,'_exclude_members_')
     except:
         exclude = []
 
-    ship_class(name,members=members,exclude=exclude)
+    ship_class(name,members=members,special=special,exclude=exclude)
     return
 
     # # get class attributes

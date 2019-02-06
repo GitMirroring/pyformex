@@ -318,30 +318,30 @@ def test_splitrange():
     assert (splitrange(60,4) == [0,15,30,45,60]).all()
 
 def test_splitar():
-    X = matrix([[1.,0.,0.],
-                [2.,0.,0.],
-                [3.,0.,0.],
-                [4.,0.,0.],
+    X = array([[1.,0.,0.],
+               [2.,0.,0.],
+               [3.,0.,0.],
+               [4.,0.,0.],
     ])
     XL = splitar(X,2)
-    assert eq(XL[0], matrix([[1.,0.,0.],
-                             [2.,0.,0.],
-    ])) and eq(XL[1], matrix([[3.,0.,0.],
-                              [4.,0.,0.],
+    assert eq(XL[0], array([[1.,0.,0.],
+                            [2.,0.,0.],
+    ])) and eq(XL[1], array([[3.,0.,0.],
+                             [4.,0.,0.],
     ]))
     XL = splitar(X,2,close=True)
-    assert eq(XL[0], matrix([[1.,0.,0.],
-                             [2.,0.,0.],
-                             [3.,0.,0.],
-    ])) and eq(XL[1], matrix([[3.,0.,0.],
-                              [4.,0.,0.],
+    assert eq(XL[0], array([[1.,0.,0.],
+                            [2.,0.,0.],
+                            [3.,0.,0.],
+    ])) and eq(XL[1], array([[3.,0.,0.],
+                             [4.,0.,0.],
     ]))
     XL = splitar(X,2,axis=-1)
-    assert eq(XL[0], matrix([[1.,0.],
-                             [2.,0.],
-                             [3.,0.],
-                             [4.,0.],
-    ])) and eq(XL[1], matrix([[0.],[0.],[0.],[0.],
+    assert eq(XL[0], array([[1.,0.],
+                            [2.,0.],
+                            [3.,0.],
+                            [4.,0.],
+    ])) and eq(XL[1], array([[0.],[0.],[0.],[0.],
     ]))
 
 def test_checkInt():

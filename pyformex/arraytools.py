@@ -3162,15 +3162,168 @@ def isroll(a,b):
     return -1
 
 
-def uniqueRows(a,permutations=False,roll=False):
+def findEqualRows(a,permutations='none'):
+    """Find equal rows in a 2-dim array.
+
+    Parameters
+    ----------
+    a: array-like, 2-dim
+        The array in which to find the equal rows.
+    permutations: str
+        Defines which permutations of the row data are allowed while still
+        considering the rows equal. Possible values are:
+
+        - 'none': no permutations are allowed: rows must match the same date
+          at the same positions. This is the default;
+        - 'roll': rolling is allowed. Rows that can be transformed into
+          each other by rolling are considered equal;
+        - 'all': any permutation of the same data will be considered an
+          equal row.
+
+    Returns
+    -------
+    ind: 1-dim int array
+        A row index sorting the rows in such order that equal rows are grouped
+        together.
+    ok: 1-dim bool array
+        An array flagging the rows in the order of ``index`` with True if
+        it is the first row of a group of equal rows, or with False if the
+        row is equal to the previous.
+
+    Notes
+    -----
+    This function provides the functionality for detecting equal rows,
+    but is seldomly used directly. There are wrapper functions providing more
+    paractical return values. See below.
+
+    See Also
+    --------
+    equalRows: return the indices of the grouped equal rows
+    uniqueRows: return the indices of the unique rows
+    uniqueRowsIndex: like uniqueRows, but also returns index for all rows
+
+    Examples
+    --------
+    >>> print(*findEqualRows([[1,2],[2,3],[3,2],[1,3],[2,3]]))
+    [0 3 1 4 2] [ True  True  True False  True]
+    >>> print(*findEqualRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations='all'))
+    [0 3 1 2 4] [ True  True  True False False]
+    >>> print(*findEqualRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))
+    [0 3 2 1] [ True False  True  True]
+    >>> print(*findEqualRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='all'))
+    [0 1 2 3] [ True False False False]
+    >>> print(*findEqualRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll'))
+    [0 2 3 1] [ True False False  True]
+    """
+    a = checkArray(a,ndim=2)
+    if permutations == 'all':
+        # Sort the rows
+        a = a.copy()
+        a.sort(axis=1)
+    elif permutations == 'roll':
+        # Roll the rows until smallest is in front
+        a = np.stack([np.roll(ai,-minroll(ai)) for ai in a])
+    ind = sortByColumns(a)  # groups the equal rows together
+    a = a.take(ind, axis=0)
+    ok = (a != np.roll(a, 1, axis=0)).any(axis=1)
+    ok[0] = True
+    return ind,ok
+
+
+def equalRows(a,permutations='none'):
+    """Return equal rows in a 2-dim array.
+
+    Parameters: see :meth:`findEqualRows`
+
+    Returns
+    -------
+    V: :class:`varray.Varray`
+        A Varray where each row contains a list of the row numbers
+        from a that are considered equal. The entries in each row are
+        sorted and the rows are sorted according to their first element.
+
+    Notes
+    -----
+    The return Varray holds a lot of information:
+
+    - ``V.col(0)`` gives the indices of the unique rows.
+    - ``complement(V.col(0),len(a))`` gives the indices of duplicate rows.
+    - ``V.col(0)[V.lengths==1]`` gives the indices of rows without duplicate.
+    - ``Va.inverse(expand=True).reshape(-1)`` returns an index into the unique
+      rows for each of the rows of ``a``.
+
+    See Also
+    --------
+    findEqualRows: sorts and detects equal rows
+    uniqueRows: return the indices of the unique rows
+    uniqueRowsIndex: like uniqueRows, but also returns index for all rows
+
+    Examples
+    --------
+    >>> equalRows([[1,2],[2,3],[3,2],[1,3],[2,3]])
+    Varray([[0], [1, 4], [2], [3]])
+    >>> equalRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations='all')
+    Varray([[0], [1, 2, 4], [3]])
+    >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])
+    Varray([[0, 3], [1], [2]])
+    >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='all')
+    Varray([[0, 1, 2, 3]])
+    >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll')
+    Varray([[0, 2, 3], [1]])
+    """
+    from pyformex import varray
+    ind, ok = findEqualRows(a,permutations=permutations)
+    w = np.where(ok)[0]
+    w = np.concatenate([w,[len(ind)]])
+    v = [ind[np.arange(i,j)] for i,j in zip (w[:-1],w[1:])]
+    v = sorted(v,key=lambda a: a.min())
+    return varray.Varray(v)
+
+
+def uniqueRows(a,permutations='none'):
     """Find the unique rows of a 2-D array.
+
+    Parameters: see :meth:`findEqualRows`
+
+    Returns
+    -------
+    uniq: 1-dim int array
+        Contains the indices of the unique rows in `a`.
+
+    See Also
+    --------
+    equalRows: return the indices of the grouped equal rows
+    uniqueRowsIndex: like uniqueRows, but also returns index for all rows
+
+    Examples
+    --------
+    >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]])
+    array([0, 1, 2, 3])
+    >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations='all')
+    array([0, 1, 3])
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])
+    array([0, 1, 2])
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='all')
+    array([0])
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll')
+    array([0, 1])
+    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])
+    array([0, 1, 2])
+
+    """
+    ind, ok = findEqualRows(a,permutations=permutations)
+    return np.sort(ind[ok])
+
+
+def uniqueRowsIndex(a,permutations='none'):
+    """Return the unique rows of a 2-D array and an index for all rows.
 
     Parameters
     ----------
     a: array-like, 2-dim
         Array from which to find the unique rows.
     permutations: bool
-        If True, rows which are permutations of the same data are considered
+         If True, rows which are permutations of the same data are considered
         equal. The default is to consider permutations as different.
     roll: bool
         If True, rows which can be rolled into the same contents are
@@ -3185,41 +3338,33 @@ def uniqueRows(a,permutations=False,roll=False):
         If `permutations==True`, `a` is sorted along its last axis -1 before
         calling this sorting function. If `roll=True`, the rows of ``a``
         are rolled to put the lowest values at the front.
-    uniqid: 1-dim int array
-        For each row of `a`, holds the index in `uniq` where a row with
+    ind: 1-dim int array
+        For each row of `a`, holds the index in `uniq` where the row with
         the same data is found.
+
+    See Also
+    --------
+    equalRows: return the indices of the grouped equal rows
+    uniqueRows: return the indices of the unique rows
 
     Examples
     --------
-    >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]])
-    (array([0, 3, 1, 2]), array([0, 2, 3, 1, 2]))
-    >>> uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=True)
-    (array([0, 3, 1]), array([0, 2, 2, 1, 2]))
-    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])
-    (array([0, 2, 1]), array([0, 2, 1, 0]))
-    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=True)
-    (array([0]), array([0, 0, 0, 0]))
-    >>> uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],roll=True)
-    (array([0, 1]), array([0, 1, 0, 0]))
+    >>> print(*uniqueRowsIndex([[1,2],[2,3],[3,2],[1,3],[2,3]]))
+    [0 1 2 3] [0 1 2 3 1]
+    >>> print(*uniqueRowsIndex([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations='all'))
+    [0 1 3] [0 1 1 2 1]
+    >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))
+    [0 1 2] [0 1 2 0]
+    >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='all'))
+    [0] [0 0 0 0]
+    >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll'))
+    [0 1] [0 1 0 0]
+    >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))
+    [0 1 2] [0 1 2 0]
 
     """
-    a = checkArray(a,ndim=2)
-    if permutations:
-        # Sort the rows (create a sorted copy; do not use a.sort!)
-        a = np.sort(a,axis=-1)
-    elif roll:
-        # Roll the rows until smallest is in front
-        a = np.stack([np.roll(ai,-minroll(ai)) for ai in a])
-    srt = sortByColumns(a)
-    a = a.take(srt, axis=0)
-    ok = (a != np.roll(a, 1, axis=0)).any(axis=1)
-    if not ok[0]: # all doubles -> should result in one unique element
-        ok[0] = True
-    w = np.where(ok)[0]
-    inv = inverseUniqueIndex(srt)
-    uniqid = w.searchsorted(inv, side='right')-1
-    uniq = srt[ok]
-    return uniq, uniqid
+    Va = equalRows(a,permutations=permutations)
+    return Va.col(0), Va.inverse(expand=True).reshape(-1)
 
 
 def argNearestValue(values, target):

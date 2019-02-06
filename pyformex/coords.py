@@ -3197,7 +3197,7 @@ class Coords(ndarray):
         Examples
         --------
         >>> from pyformex import simple
-        >>> S = simple.sphere().scale(2)
+        >>> S = simple.sphere().scale(2).trl([0.,0.,0.2])
         >>> x = pattern('0123')
         >>> print(x)
         [[ 0. 0. 0.]
@@ -3206,10 +3206,10 @@ class Coords(ndarray):
          [ 0. 1. 0.]]
         >>> xp = x.projectOnSurface(S,[0.,0.,1.])
         >>> print(xp)
-        [[ 0.    0.    2.  ]
-         [ 1.    0.   -1.72]
-         [ 1.    1.   -1.4 ]
-         [ 0.    1.    1.73]]
+        [[ 0.    0.   -1.8 ]
+         [ 1.    0.   -1.52]
+         [ 1.    1.   -1.2 ]
+         [ 0.    1.   -1.53]]
         """
         from pyformex import olist
         from pyformex.geomtools import anyPerpendicularVector

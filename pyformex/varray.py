@@ -603,7 +603,7 @@ class Varray(object):
         return [r.tolist() for r in self]
 
 
-    def inverse(self):
+    def inverse(self,expand=False):
         """Return the inverse of a Varray.
 
         The inverse of a Varray is again a Varray. Values k on a row i will
@@ -638,7 +638,7 @@ class Varray(object):
           [4]
         <BLANKLINE>
         """
-        return inverseIndex(self)
+        return inverseIndex(self,expand=expand)
 
 
     def __repr__(self):

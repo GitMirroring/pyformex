@@ -33,6 +33,7 @@ from __future__ import absolute_import, division, print_function
 
 import re
 
+from pyformex import arraytools as at
 from pyformex.coords import *
 from pyformex.geometry import Geometry
 
@@ -288,6 +289,9 @@ class Formex(Geometry):
     eltype: None or :class:`~elements.ElementType`
 
     """
+
+    _special_members_ = [ '__add__' ]
+
     _re_str_data = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))")
 
 
@@ -871,68 +875,134 @@ maxprop  = %s
 
     @classmethod
     def point2str(clas, point):
-        """Return a string representation of a point"""
-        s = ""
-        if len(point)>0:
-            s += str(point[0])
-            if len(point) > 1:
-                for i in point[1:]:
-                    s += "," + str(i)
-        return s
+        """Return a string representation of a point
+
+        Parameters
+        ----------
+        elem: float array-like (3,)
+            The coordinates of athe point to return as a string.
+
+        Returns
+        -------
+        str
+            A string with the representation of a single point.
+
+        Examples
+        --------
+        >>> Formex.point2str([1.,2.,3.])
+        '1.0,2.0,3.0'
+        """
+        return ",".join([str(c) for c in point])
+
 
     @classmethod
     def element2str(clas, elem):
-        """Return a string representation of an element"""
-        s = "["
-        if len(elem) > 0:
-            s += clas.point2str(elem[0])
-            if len(elem) > 1:
-                for i in elem[1:]:
-                    s += "; " + clas.point2str(i)
-        return s+"]"
+        """Return a string representation of an element
+
+        Parameters
+        ----------
+        elem: float array-like (nplex,3)
+            The element to return as a string.
+
+        Returns
+        -------
+        str
+            A string with the representation of a single element.
+
+        Examples
+        --------
+        >>> Formex.element2str([[1.,2.,3.],[4.,5.,6.]])
+        '[1.0,2.0,3.0; 4.0,5.0,6.0]'
+        """
+        return '[' + '; '.join([clas.point2str(p) for p in elem]) + ']'
 
 
     def asFormex(self):
-        """Return string representation of a Formex as in Formian.
+        """Return string representation of all the coordinates in a Formex.
 
-        Coordinates are separated by commas, points are separated
-        by semicolons and grouped between brackets, elements are
-        separated by commas and grouped between braces::
+        Returns
+        -------
+        str
+           A single string with all the coordinates of the Formex.
+           Coordinates are separated by commas, points are separated
+           by semicolons and grouped between brackets, elements are
+           separated by commas and grouped between braces.
 
-           >>> F = Formex([[[1,0],[0,1]],[[0,1],[1,2]]])
-           >>> print(F)
-           {[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]}
+        Examples
+        --------
+        >>> F = Formex([[[1,0],[0,1]],[[0,1],[1,2]]])
+        >>> F.asFormex()
+        '{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]}'
         """
-        s = "{"
-        if len(self.coords) > 0:
-            s += self.element2str(self.coords[0])
-            if len(self.coords) > 1:
-                for i in self.coords[1:]:
-                    s += ", " + self.element2str(i)
-        return s+"}"
+        return '{' + ', '.join([self.element2str(e) for e in self.coords]) + '}'
 
 
     def asFormexWithProp(self):
         """Return string representation as Formex with properties.
 
-        The string representation as done by asFormex() is followed by
-        the words "with prop" and a list of the properties.
-        """
+        Returns
+        -------
+        str
+            The string representation as done by :meth:`asFormex`,
+            followed by the words "with prop" and a list of the properties.
+
+        Examples
+        --------
+        >>> F = Formex([[[1,0],[0,1]],[[0,1],[1,2]]]).setProp([1,2])
+        >>> F.asFormexWithProp()
+        '{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]} with prop [1 2]'
+       """
         s = self.asFormex()
-        if isinstance(self.prop, ndarray):
-            s += " with prop " + self.prop.__str__()
+        if self.prop is None:
+            s += " no prop"
         else:
-            s += " no prop "
+            s += " with prop " + self.prop.__str__()
         return s
 
 
     def asCoords(self):
-        """Return string representation as a Coords."""
+        """Return string representation as a Coords.
+
+        Returns
+        -------
+        str
+            A multiline string with the coordinates of the Formex as
+            formatted by the meth:`coords.Coords.__repr__` method.
+
+        Examples
+        --------
+        >>> F = Formex([[[1,0],[0,1]],[[0,1],[1,2]]])
+        >>> print(F.asCoords())
+        Formex([[[ 1.,  0.,  0.],
+                [ 0.,  1.,  0.]],
+        <BLANKLINE>
+               [[ 0.,  1.,  0.],
+                [ 1.,  2.,  0.]]])
+
+        """
         return self.coords.__repr__().replace('Coords','Formex')
 
 
     def asArray(self):
-        """Return string representation as a numpy array."""
+        """Return string representation as a numpy array.
+
+        Returns
+        -------
+        str
+            A multiline string with the coordinates of the Formex as
+            formatted by the meth:`coords.Coords.__str__` method.
+
+        Examples
+        --------
+        >>> F = Formex([[[1,0],[0,1]],[[0,1],[1,2]]])
+        >>> print(F.asArray())
+         [[[ 1.  0.  0.]
+          [ 0.  1.  0.]]
+        <BLANKLINE>
+         [[ 0.  1.  0.]
+          [ 1.  2.  0.]]]
+
+        """
         return self.coords.__str__()
 
     #default string representations
@@ -946,7 +1016,7 @@ maxprop  = %s
 
         This sets how formices will be formatted by a print statement.
         Currently there are two available functions: asFormex, asArray.
-        The user may create its own formatting method.
+        The user may create his own formatting method.
         This is a class method. It should be used asfollows:
         Formex.setPrintFunction(Formex.asArray).
         """
@@ -964,16 +1034,42 @@ maxprop  = %s
     #################
 
 
+    #TODO: deprecate ?
     def append(self, F):
-        """Append the members of Formex F to this one.
+        """Append the elements of Formex F to self.
 
-        This function changes (and returns) the original object!
-        Use __add__ if what you want is a copy with the sum.
+        Warning
+        -------
+        This function changes the calling object and its use is
+        discouraged. It is better to use the :meth:`concatenate` method
+        or the addition operator, wich just return the concatenation
+        without changing the object itself
 
+        Parameters
+        ----------
+        F: Formex
+            A Formex with the same plexitude as self
+
+        Returns
+        -------
+        Formex
+            The original Formex which has been changed by appending
+            the elements of F to it.
+
+        See Also
+        --------
+        concatenate: concatenate a list of Formices
+        __add__: concatenate two Formices
+
+        Examples
+        --------
         >>> F = Formex([[[1.0,1.0,1.0]]])
         >>> G = F.append(F)
         >>> print(F)
         {[1.0,1.0,1.0], [1.0,1.0,1.0]}
+        >>> G is F
+        True
+
         """
         if F.coords.size == 0:
             return self
@@ -1020,20 +1116,9 @@ maxprop  = %s
     #################
 
 
-    def __add__(self, other):
-        """Return the sum of two formices.
-
-        This returns a Formex with all elements of self and other.
-        It allows us to write simple expressions as F+G to concatenate
-        the Formices F and G.
-        """
-        return self.copy().append(other)
-    # BV: would Formex.concatenate([self,other]) be better?
-    #
-
     @classmethod
-    def concatenate(clas, Flist):
-        """Concatenate all Formices in Flist.
+    def concatenate(clas,Flist):
+        """Concatenate a list of Formices.
 
         All the Formices in the list should have the same plexitude,
         If any of the Formices has property numbers, the resulting Formex will
@@ -1043,18 +1128,36 @@ maxprop  = %s
         The eltype of the resulting Formex will be that of the first Formex in
         the list.
 
-        This is a class method, not an instance method!
+        Parameters
+        ----------
+        Flist: list of Formex objects
+            A list of Formices all having the same plexitude.
 
-        >>> F = Formex([[[1,2,3]]],1)
-        >>> print(Formex.concatenate([F,F,F]))
-        {[1.0,2.0,3.0], [1.0,2.0,3.0], [1.0,2.0,3.0]}
+        Returns
+        -------
+        Formex
+            The concatenation of all the Formices in the list. The number of
+            elements in the Formex is the sum of the number of elements in
+            all the Formices.
 
-        Formex.concatenate([F,G,H]) is functionally equivalent with F+G+H.
-        The latter is simpler to write for a list with a few elements.
-        If the list becomes large, or the number of items in the list
-        is not fixed, the concatenate method is easier (and faster).
-        We made it a class method and not a global function, because that
-        would interfere with NumPy's own concatenate function.
+        Note
+        ----
+        This is a class method, not an instance method. It is commonly
+        invoked as ``Formex.concatenate``.
+
+        See Also
+        --------
+        __add__: implements concatenation as simple addition (F+G)
+
+        Examples
+        --------
+        >>> F = Formex([1.,1.,1.]).setProp(1)
+        >>> G = Formex([2.,2.,2.])
+        >>> H = Formex([3.,3.,3.]).setProp(3)
+        >>> K = Formex.concatenate([F,G,H])
+        >>> print(K.asFormexWithProp())
+        {[1.0,1.0,1.0], [2.0,2.0,2.0], [3.0,3.0,3.0]} with prop [1 0 3]
+
         """
         def _force_prop(m):
             if m.prop is None:
@@ -1076,6 +1179,44 @@ maxprop  = %s
         return Formex(f, prop, Flist[0].eltype)
 
 
+    def __add__(self, F):
+        """Concatenate two formices.
+
+        Parameters
+        ----------
+        F: Formex
+            A Formex with the same plexitude as self.
+
+        Returns
+        -------
+        Formex
+            The concatenation of the Formices self and F.
+
+        Note
+        ----
+        This method implements the addition operation and allows to write
+        simple expressions as F+G to concatenate the Formices F and G. When
+        concatenating many Formices, :meth:`concatenate` is more efficient
+        however, because all the Formices in the list are concatenated in
+        one operation.
+
+        See Also
+        --------
+        concatenate: concatenate a list of Formices
+
+        Examples
+        --------
+        >>> F = Formex([1.,1.,1.]).setProp(1)
+        >>> G = Formex([2.,2.,2.])
+        >>> H = Formex([3.,3.,3.]).setProp(3)
+        >>> K = F+G+H
+        >>> print(K.asFormexWithProp())
+        {[1.0,1.0,1.0], [2.0,2.0,2.0], [3.0,3.0,3.0]} with prop [1 0 3]
+
+        """
+        return Formex.concatenate([self,F])
+
+
     def _select(self,selected,**kargs):
         """Return a Formex only holding the selected elements.
 
@@ -1090,56 +1231,102 @@ maxprop  = %s
 
 
     def selectNodes(self, idx):
-        """Return a Formex which holds only some nodes of the parent.
+        """Extract a Formex holding only some points of the parent.
 
-        idx is a list of node numbers to select.
-        Thus, if F is a plex 3 Formex representing triangles, the sides of
-        the triangles are given by
+        This creates subentities of all elements in the Formex.
+        The returned Formex inherits the properties of the parent.
+
+        Parameters
+        ----------
+        idx: list of ints
+            Indices of the points to retain in the new Formex.
+
+        Notes
+        -----
+        For example, if F is a plex-3 Formex representing triangles, the
+        sides of the triangles are given by
         F.selectNodes([0,1]) + F.selectNodes([1,2]) + F.selectNodes([2,0])
-        The returned Formex inherits the property of its parent.
+
+        See Also
+        --------
+        select: Select elements from a Formex
+
+        Examples
+        --------
+        >>> F = Formex('3:.12.34')
+        >>> print(F.selectNodes((0,1)))
+        {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}
+
         """
         return Formex(self.coords[:, idx,:], self.prop, self.eltype)
 
 
     def asPoints(self):
-        """Return a Formex containing only the points.
+        """Reduce the Formex to a simple set of points.
 
-        This is obviously a Formex with plexitude 1. It holds the same data
-        as the original Formex, but in another shape: the number of points
-        per element is 1, and the number of elements is equal to the total
-        number of points.
-        The properties are not copied over, since they will usually not make
-        any sense.
+        This removes the element structure of the Formex.
 
-        The points() method returns the same data, but as a Coords object
-        with a simple list of points.
+        Returns
+        -------
+        Formex
+            A Formex with plexitude 1 and number of elements (points) equal
+            to ``self.nelems() * self.nplex()``. The Formex shares the
+            coordinate data with the parent. If the parent has properties,
+            they are multiplexed so that each point has the property of its
+            parent element. The eltype of the returned Formex is None.
+
+        See Also
+        --------
+        points: returns the list of points as a Coords object
+
+        Examples
+        --------
+        >>> F = Formex('3:.12.34',prop=[1,2]).asPoints()
+        >>> print(F.asFormexWithProp())
+        {[0.0,0.0,0.0], [1.0,0.0,0.0], [1.0,1.0,0.0], [1.0,1.0,0.0], \
+        [0.0,1.0,0.0], [0.0,0.0,0.0]} with prop [1 1 1 2 2 2]
         """
-        return Formex(self.coords.reshape((-1, 1, 3)))
+        if self.prop is not None:
+            prop = at.repeatValues(self.prop,self.nplex())
+        else:
+            prop = None
+        return Formex(self.coords.reshape((-1, 1, 3)),prop=prop)
 
 
-    def remove(self, F):
-        """Return a Formex where the elements in F have been removed.
+    # TODO: it would be better to create a method match()
+    # then the user can do with them what he wants
+    def remove(self, F, permutations='roll', rtol=1.e-5, atol=1.e-5):
+        """Remove elements that also occur in another Formex.
+
+        Parameters
+        ----------
+        F: Formex
+            Another Formex with the same plexitude as self.
+        permutations: bool, optional
+            If True, elements consisting of the
 
         This is also the subtraction of the current Formex with F.
         Elements are only removed if they have the same nodes in the same
-        order. This is a slow operation: for large structures, you should
-        avoid it where possible.
+        order.
+
+        Examples
+        --------
+        >>> F = Formex('l:111')
+        >>> G = Formex('l:1')
+        >>> print(F.remove(G))
+        {[1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}
         """
-        flag = ones((self.coords.shape[0],))
-        for i in range(self.coords.shape[0]):
-            for j in range(F.coords.shape[0]):
-                if allclose(self.coords[i], F.coords[j]):
-                    # element i is same as element j of F
-                    flag[i] = 0
-                    break
-        if self.prop is None:
-            p = None
-        else:
-            p = self.prop[flag>0]
-        return Formex(self.coords[flag>0], p, self.eltype)
+        M = (self+F).toMesh(rtol=rtol, atol=atol)
+        VA = at.equalRows(M.elems)
+        remove = []
+        for row in VA:
+            if row.min() < self.nelems() and row.max() >= self.nelems():
+                # equal rows in self and F: remove from self
+                remove.append(row[row<self.nelems()])
+        return self.cselect(remove)
 
 
-    def removeDuplicate(self,permutations=True,rtol=1.e-4,atol=1.e-6):
+    def removeDuplicate(self,permutations='all',rtol=1.e-5,atol=1.e-8):
         """Return a Formex which holds only the unique elements.
 
         Two elements are considered equal when all its points are (nearly)
@@ -1151,10 +1338,15 @@ maxprop  = %s
 
         If permutations is set False, two elements are not considered equal
         if one's points are a permutation of the other's.
-        """
+
+        Examples
+        --------
+        >>> F = Formex('l:111') + Formex('l:1')
+        >>> print(F.removeDuplicate())
+        {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}
+       """
         M = self.toMesh(rtol=rtol, atol=atol)
-        ind, ok = M.elems.testDuplicate()
-        return self.select(ind[ok])
+        return self.select(at.uniqueRows(M.elems,permutations))
 
     # REMOVED IN 1.0.0
     ## unique = removeDuplicate

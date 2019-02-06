@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -23,7 +23,7 @@
 ##
 """PixelCount
 
-Count the pixels from a snapshot of the piformex canvas
+Count the pixels from a snapshot of the pyFormex canvas
 """
 from __future__ import absolute_import, division, print_function
 
@@ -34,9 +34,8 @@ _topics = ['camera','image','vtk']
 _techniques = ['image','vtk']
 
 from pyformex.gui.draw import *
+from pyformex.connectivity import Connectivity
 from pyformex.simple import cylinder
-from pyformex.connectivity import connectedLineElems
-from pyformex.trisurface import fillBorder
 from pyformex import utils
 from pyformex.gui.image import saveImage
 from pyformex.plugins.vtk_itf import vtkClip
@@ -81,12 +80,10 @@ def run():
     imar = qimage2numpy(im, resize=(0, 0) ,order='RGB',flip=True,indexed=None,expand=None)[0]
 
     #~ Counting the number of pixels per color
-    from pyformex.connectivity import Connectivity
     colorTable = Connectivity(imar.reshape(-1, 3)) # table of no. of pixels x RGB
-    colordict = colorTable.testDuplicate(permutations=False,return_multiplicity=True)[2] # dictionary {'number of pixels': index of the pixels with the unique color}
-    for nopx in colordict.keys():
-        ind = colordict[nopx] # index of the pixels with the unique color
-        uniqcolor = colorTable[ind[0]]
+    for row in at.equalRows(colorTable):
+        uniqcolor = colorTable[row[0]]
+        nopx = len(row)
         print ('the image includes color RGB %s in %d pixels'%(uniqcolor, nopx))
 
     os.remove(tmpimg)
