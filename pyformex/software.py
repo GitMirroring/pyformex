@@ -92,7 +92,7 @@ known_externals = {
     'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
     'tetgen': ("bash -c 'type -p tetgen'", r'(\S+)'),
     'units': ('units --version', r'GNU Units version (\S+)'),
-    'vmtk': ('vmtk --help', r'Usage(:)\s+vmtk.*'),
+    'vmtk': ("bash -c 'type -p vmtk'", r'(\S+)'),
     }
 
 
@@ -101,7 +101,7 @@ if pf.PY3:
     del known_externals['calculix']
     del known_externals['postabq']
     del known_externals['recordmydesktop']
-    del known_externals['vmtk']
+
 
 # versions of detected modules
 the_version = {
@@ -308,7 +308,7 @@ def requireExternal(name):
         if name in known_externals:
             # Get the correct name, if different from our alias
             try:
-                realname = known_modules[name][0]
+                realname = known_externals[name][0]
                 if realname:
                     name = realname
             except:
