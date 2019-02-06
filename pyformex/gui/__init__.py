@@ -105,23 +105,28 @@ def loadX11Colors(filename):
     return x11colors
 
 
-if bindings=='pyside2':
-    utils.warn("warn_pyside2")
-    from PySide2.QtX11Extras import QX11Info as x11
-    pf.X11 = x11.isPlatformX11() # DOES NOT WORK!!!
-    pf.X11 = True
-    pf.X11colors = loadX11Colors("/etc/X11/rgb.txt")
 
-else:
+pf.X11colors = loadX11Colors("/etc/X11/rgb.txt")
+pf.X11 = len(pf.X11colors) > 0
 
-    try:
-        QtGui.QColor.setAllowX11ColorNames(True)
-        pf.X11 = True
-        pf.X11colors = {}
-    except:
-        print("WARNING: THIS IS NOT AN X11 WINDOW SYSTEM!")
-        print("SOME THINGS MAY NOT WORK PROPERLY!")
-        pf.X11 = False
-        pf.X11colors = {}
+
+# if bindings=='pyside2':
+#     utils.warn("warn_pyside2")
+#     from PySide2.QtX11Extras import QX11Info as x11
+#     pf.X11 = x11.isPlatformX11() # DOES NOT WORK!!!
+#     pf.X11 = True
+#     pf.X11colors = loadX11Colors("/etc/X11/rgb.txt")
+
+# else:
+
+#     try:
+#         QtGui.QColor.setAllowX11ColorNames(True)
+#         pf.X11 = True
+#         pf.X11colors = {}
+#     except:
+#         print("WARNING: THIS IS NOT AN X11 WINDOW SYSTEM!")
+#         print("SOME THINGS MAY NOT WORK PROPERLY!")
+#         pf.X11 = False
+#         pf.X11colors = {}
 
 # End
