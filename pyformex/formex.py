@@ -1352,36 +1352,103 @@ maxprop  = %s
     ## unique = removeDuplicate
 
 
-#############################
-# Test and clipping functions
+    #######################################################################
+    #
+    #  Test and clipping functions
+    #
+    #################
 
     def test(self,nodes='all',dir=0,min=None,max=None,atol=0.):
-        """Flag elements having nodal coordinates between min and max.
+        """Flag elements having coordinates between min and max.
 
-        This function is very convenient in clipping a Formex in a specified
-        direction. It returns a 1D integer array flagging (with a value 1 or
-        True) the elements having nodal coordinates in the required range.
-        Use where(result) to get a list of element numbers passing the test.
-        Or directly use clip() or cclip() to create the clipped Formex.
+        This is comparable with :meth:`coords.Coords.test` but operates
+        at the Formex element level. It tests the position of one or more
+        points of the elements of the :class:`Formex` with respect to
+        one or two parallel planes. This is very useful in clipping
+        a Formex in a specified direction. In most cases the clipping
+        direction is one of the global coordinate axes, but a general
+        direction may be used as well.
 
-        The test plane can be defined in two ways, depending on the value of dir.
-        If dir==0, 1 or 2, it specifies a global axis and min and max are
-        the minimum and maximum values for the coordinates along that axis.
-        Default is the 0 (or x) direction.
+        Testing along global axis directions is highly efficient. It tests
+        whether the corresponding coordinate is above or equal to the `min`
+        value and/or below or equal to the `max` value. Testing in a general
+        direction tests whether the distance to the `min` plane is positive
+        or zero and/or the distance to the `max` plane is negative or zero.
 
-        Else, dir should be compaitble with a (3,) shaped array and specifies
-        the direction of the normal on the planes. In this case, min and max
-        are points and should also evaluate to (3,) shaped arrays.
+        Parameters
+        ----------
+        nodes: int, list of ints or string
+            Specifies which points of the elements are taken into account
+            in the tests. It should be one of the following:
 
-        nodes specifies which nodes are taken into account in the comparisons.
-        It should be one of the following:
-        - a single (integer) point number (< the number of points in the Formex)
-        - a list of point numbers
-        - one of the special strings: 'all', 'any', 'none'
-        The default ('all') will flag all the elements that have all their
-        nodes between the planes x=min and x=max, i.e. the elements that
-        fall completely between these planes. One of the two clipping planes
-        may be left unspecified.
+            - a single point index (smaller than self.nplex()),
+            - a list of point numbers ( all smaller than < self.nplex()),
+            - one of the special strings: 'all', 'any', 'none'.
+
+            The default ('all') will flag the elements that have all their
+            nodes between the planes x=min and x=max, i.e. the elements that
+            fall completely between these planes.
+        dir: a single int or a float array-like (3,)
+            The direction in which to measure distances. If an int, it is
+            one of the global axes (0,1,2). Else it is a vector with 3
+            components. The default direction is the global x-axis.
+        min: float or point-like, optional
+            Position of the minimal clipping plane.
+            If `dir` is an int, this is a single float giving the coordinate
+            along the specified global axis. If `dir` is a vector, this must
+            be a point and the minimal clipping plane is defined by this point
+            and the normal vector `dir`. If not provided, there is no clipping
+            at the minimal side.
+        max: float or point-like.
+            Position of the maximal clipping plane.
+            If `dir` is an int, this is a single float giving the coordinate
+            along the specified global axis. If `dir` is a vector, this must
+            be a point and the maximal clipping plane is defined by this point
+            and the normal vector `dir`. If not provided, there is no clipping
+            at the maximal side.
+        atol: float
+            Tolerance value added to the tests to account for accuracy
+            and rounding errors.
+            A `min` test will be ok if the point's distance from the
+            `min` clipping plane is `> -atol` and/or the distance from the
+            `max` clipping plane is `< atol`. Thus a positive atol widens the
+            clipping planes.
+
+        Returns
+        -------
+        : 1-dim bool array
+            Array with length ``self.nelems()`` flagging the elements that
+            pass the test(s). The return value can directly be used as an
+            index in :meth:`select` or `cselect` to obtain a :class:`Formex`
+            with the elements satisfying the test or not. Or you can use
+            ``where(result)[0]`` to get the indices of the elements passing
+            the test.
+
+        Raises
+        ------
+        ValueError: At least one of min or max have to be specified
+            If neither `min` nor `max` are provided.
+
+        See Also
+        --------
+        select: return only the selected elements
+        cselect: return all but the selected elements
+
+        Examples
+        --------
+        >>> F = Formex('l:1122')
+        >>> print(F)
+        {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], \
+        [2.0,0.0,0.0; 2.0,1.0,0.0], [2.0,1.0,0.0; 2.0,2.0,0.0]}
+        >>> F.test(min=0.0,max=1.0)
+        array([ True, False, False, False], dtype=bool)
+        >>> F.test(nodes=[0],min=0.0,max=1.0)
+        array([ True,  True, False, False], dtype=bool)
+        >>> F.test(dir=[1.,-1.,0.],min=[1.,1.,0.])
+        array([False,  True,  True, False], dtype=bool)
+        >>> F.test(nodes='any',dir=[1.,-1.,0.],min=[1.,1.,0.])
+        array([ True,  True,  True,  True], dtype=bool)
+
         """
         if min is None and max is None:
             raise ValueError("At least one of min or max have to be specified.")
@@ -1407,10 +1474,25 @@ maxprop  = %s
         return asarray(T)
 
 
-##############################################################################
-#
-#   Transformations that preserve the topology (but change coordinates)
-#
+    #######################################################################
+    #
+    #  Transformations that preserve the topology (but change coordinates)
+    #
+    #################
+
+
+    def shrink(self, factor):
+        """Shrink each element with respect to its own center.
+
+        Each element is scaled with the given factor in a local coordinate
+        system with origin at the element center. The element center is the
+        mean of all its nodes.
+        The shrink operation is typically used (with a factor around 0.9) in
+        wireframe draw mode to show all elements disconnected. A factor above
+        1.0 will grow the elements.
+        """
+        c = self.coords.mean(1).reshape((self.coords.shape[0], 1, self.coords.shape[2]))
+        return Formex(factor*(self.coords-c)+c, self.prop, self.eltype)
 
 
     def circulize(self, angle):
@@ -1444,42 +1526,87 @@ maxprop  = %s
         return res
 
 
-    def shrink(self, factor):
-        """Shrinks each element with respect to its own center.
+    #######################################################################
+    #
+    #  Transformations that change the topology
+    #
+    #################
 
-        Each element is scaled with the given factor in a local coordinate
-        system with origin at the element center. The element center is the
-        mean of all its nodes.
-        The shrink operation is typically used (with a factor around 0.9) in
-        wireframe draw mode to show all elements disconnected. A factor above
-        1.0 will grow the elements.
-        """
-        c = self.coords.mean(1).reshape((self.coords.shape[0], 1, self.coords.shape[2]))
-        return Formex(factor*(self.coords-c)+c, self.prop, self.eltype)
-
-
-##############################################################################
-#
-#   Transformations that change the topology
-#
 
     def reverse(self):
         """Return a Formex where all elements have been reversed.
 
         Reversing an element means reversing the order of its points.
-        This is equivalent to::
 
-          self.selectNodes(arange(self.nplex()-1,-1,-1))
+        Returns
+        -------
+        Formex
+            A Formex with same shape, where the points of all elements
+            are in reverse order.
+
+        Notes
+        -----
+        This is equivalent to ``self.selectNodes(arange(self.nplex()-1,-1,-1))``.
+
+        Examples
+        --------
+        >>> F = Formex('l:11')
+        >>> F.reverse()
+        Formex([[[ 1.,  0.,  0.],
+                 [ 0.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 2.,  0.,  0.],
+                 [ 1.,  0.,  0.]]])
+
         """
         return Formex(self.coords[:, ::-1], self.prop, self.eltype)
 
 
-    def mirror(self,dir=2,pos=0,keep_orig=True):
-        """Reflect a Formex in one of the coordinate directions
+    def mirror(self,dir=0,pos=0.,keep_orig=True):
+        """Add a reflection in one of the coordinate directions.
 
-        This method behaves like reflect(), but adds the reflected
-        part to the original. Setting keep_orig=False makes it behave just
-        like reflect().
+        This method is like :method:`~geometry.Geometry.reflect`,
+        but by default adds the reflected part to the original.
+
+        Parameters
+        ----------
+        dir: int (0,1,2)
+            Global axis direction of the reflection (default 0 or x-axis).
+        pos: float
+            Offset of the mirror plane from origin (default 0.0)
+        keep_orig: bool, optional
+            If True (default) the original plus the mirrored geometry is
+            returned. Setting it to False will only return the mirror, and
+            thus behaves just like :method:`~geometry.Geometry.reflect`.
+
+        Returns
+        -------
+        Formex
+            A Formex with the original and the mirrored elements, or
+            only the mirrored elements if ``keep_orig`` is False.
+
+        Examples
+        --------
+        >>> F = Formex('l:11')
+        >>> F.mirror()
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 1.,  0.,  0.],
+                 [ 2.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  0.,  0.],
+                 [-1.,  0.,  0.]],
+        <BLANKLINE>
+                [[-1.,  0.,  0.],
+                 [-2.,  0.,  0.]]])
+        >>> F.mirror(keep_orig=False)
+        Formex([[[ 0.,  0.,  0.],
+             [-1.,  0.,  0.]],
+        <BLANKLINE>
+            [[-1.,  0.,  0.],
+             [-2.,  0.,  0.]]])
+
         """
         if keep_orig:
             return self+self.reflect(dir, pos)
@@ -1487,13 +1614,89 @@ maxprop  = %s
             return self.reflect(dir, pos)
 
 
-    def replicate(self,n,dir=0,step=1.0):
-        """Replicate a Formex n times with fixed step in any direction.
+    def translatem(self,*args):
+        """Multiple subsequent translations in axis directions.
 
-        Returns a Formex which is the concatenation of n copies, where each
-        copy is equal to the previous one translated over `(dir,step)`, where
-        `dir` and `step` are interpreted just like in the :meth:`translate`
-        method. The first of the copies is equal to the original.
+        Parameters
+        ----------
+        *args: one or more tuples (axis, step).
+            Each argument is a tuple (axis, step) which will do
+            a translation over a length ``step`` in the direction
+            of the global axis ``axis``.
+
+        Returns
+        -------
+        Formex
+            The input Formex translated over the combined translation
+            vector of the arguments.
+
+        Notes
+        -----
+        This function is especially convenient to translate over computed
+        steps.
+
+        See Also
+        --------
+        translate: translate a Formex
+
+        Examples
+        --------
+        >>> F = Formex('l:11')
+        >>> d = random.random(3)
+        >>> allclose(F.translatem((0,d[0]),(2,d[2]),(1,d[1])).coords, \
+            F.translate(d).coords)
+        True
+
+        """
+        tr = [0., 0., 0.]
+        for d, t in args:
+            tr[d] += t
+        return self.translate(tr)
+
+
+    def replicate(self,n,dir=0,step=1.0):
+        """Create copies at regular distances along a straight line.
+
+        Parameters
+        ----------
+        n: int
+            Number of copies to create
+        dir: int (0,1,2) or float array-like (3,)
+            The translation vector. If an int, it specifies a global axis
+            and the translation is in the direction of that axis.
+        step: float
+            If ``dir`` is an int, this is the length of the translation.
+            Else, it is a multiplying factor applied to the translation
+            vector.
+
+        Returns
+        -------
+        Formex
+            A Formex with the concatenation of n copies of the original. Each
+            copy is equal to the previous one translated over a distance
+            ``step * length(dir)`` in the direction ``dir``. The first of
+            the copies is equal to the original.
+
+        See Also
+        --------
+        repm: replicate in multiple directions
+        replic2: replicate in two directions with bias and taper
+
+        Examples
+        --------
+        >>> Formex('l:1').replicate(4,1)
+         Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  1.,  0.],
+                 [ 1.,  1.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  2.,  0.],
+                 [ 1.,  2.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  3.,  0.],
+                 [ 1.,  3.,  0.]]])
+
         """
         f = self.coords.replicate(n, dir, step=step)
         f.shape = (f.shape[0]*f.shape[1], f.shape[2], f.shape[3])
@@ -1501,11 +1704,56 @@ maxprop  = %s
         return Formex(f, self.prop, self.eltype)
 
 
-    def rep(self,n,dir=None,step=None):
-        """Like replicate, but allow repeated replication
+    def repm(self,n,dir=(0,1,2),step=(1.,1.,1.)):
+        """Repeatedly replication in different directions
 
-        n, dir and step are lists. Default values for dir are [0,1,2]
-        and [1.0,1.0,1.0], cutoff at the length of the specified n.
+        This repeatedly applies :meth:`replicate` a number of times.
+        The parameters are lists of values like those for replicate.
+
+        Parameters
+        ----------
+        n: list of int
+            Number of copies to create in the subsequent replications.
+        dir: list of int (0,1,2) or list of float array-like (3,)
+            Subsequent translation vectors. See :meth:`replicate`.
+        step: list of floats
+            The step for the subsequent replications.
+
+        Returns
+        -------
+        Formex
+            A Formex with the concatenation of prod(n) copies of the original,
+            translated as specified by the dir and step parameters.
+            The first of the copies is equal to the original.
+
+        Note
+        ----
+        If the parameter lists ``n``, ``dir``, ``step`` have different
+        lengths, the operation is executed only for the shortest of the
+        three.
+
+        See Also
+        --------
+        replicate: replicate in a single direction
+        replic2: replicate in two directions with bias and taper
+
+        Examples
+        --------
+        >>> Formex('l:1').repm((2,2),(1,2))
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  1.,  0.],
+                 [ 1.,  1.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  0.,  1.],
+                 [ 1.,  0.,  1.]],
+        <BLANKLINE>
+                [[ 0.,  1.,  1.],
+                 [ 1.,  1.,  1.]]])
+
+        >>> print(Formex([origin()]).repm((2,2)))
+        {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}
         """
         F = self
         if dir is None:
@@ -1517,26 +1765,63 @@ maxprop  = %s
         return F
 
 
+    # TODO:  deprecate replic, but beware: it is used a lot!!!!
+    # so maybe keep for compatibility reasons.
+    #@utils.deprecated_by('Formex.replic','Formex.replicate')
     def replic(self,n,step=1.0,dir=0):
         """Return a Formex with n replications in direction dir with step.
 
-        The original Formex is the first of the n replicas.
+        Note
+        ----
+        This works exactly like :meth:`replicate` but has another order
+        of the parameters. It is kept for historical reasons, but should
+        not be used in new code.
         """
-        n = int(n)
-        f = array( [ self.coords for i in range(n) ] )
-        for i in range(1, n):
-            f[i,:,:, dir] += i*step
-        f.shape = (f.shape[0]*f.shape[1], f.shape[2], f.shape[3])
-        ## the replication of the properties is automatic!
-        return Formex(f, self.prop, self.eltype)
+        return self.replicate(n,dir=dir,step=step)
 
 
     def replic2(self,n1,n2,t1=1.0,t2=1.0,d1=0,d2=1,bias=0,taper=0):
-        """Replicate in two directions.
+        """Replicate in two directions with bias and taper.
 
-        n1,n2 number of replications with steps t1,t2 in directions d1,d2
-        bias, taper : extra step and extra number of generations in direction
-        d1 for each generation in direction d2
+        Parameters
+        ----------
+        n1: int
+            Number of replications in first direction
+        n2: int
+            Number of replications in second direction
+        t1: float
+            Step length in the first direction
+        t2: float
+            Step length in the second direction
+        d1: int
+            Global axis of the first direction
+        d2: int
+            Global axis of the second direction
+        bias: float
+            Extra translation in direction d1 for each step in direction d2
+        taper: int
+            Extra number of copies generated in direction d1 for each step
+            in direction d2
+
+        Note
+        ----
+        If no bias nor taper is needed, the use of :meth:`repm` is
+        recommended.
+
+        See Also
+        --------
+        replicate: replicate in a single direction
+        repm: replicate in multiple directions
+
+        Examples
+        --------
+        >>> print(Formex([origin()]).replic2(2,2))
+        {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}
+        >>> print(Formex([origin()]).replic2(2,2,bias=0.2))
+        {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.2,1.0,0.0], [1.2,1.0,0.0]}
+        >>> print(Formex([origin()]).replic2(2,2,taper=-1))
+        {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0]}
+
         """
         P = [ self.translatem((d1, i*bias), (d2, i*t2)).replic(n1+i*taper, t1, d1)
               for i in range(n2) ]
@@ -1546,60 +1831,80 @@ maxprop  = %s
         return Formex.concatenate(P)
 
 
-    def replicm(self,n,t=(1.0,1.0,1.0),d=(0,1,2)):
+    # TODO:  deprecate replic, but beware: it is used a lot!!!!
+    # so maybe keep for compatibility reasons.
+    #@utils.deprecated_by('Formex.replicm','Formex.repm')
+    def replicm(self,n,step=(1.0,1.0,1.0),dir=(0,1,2)):
         """Replicate in multiple global axis directions.
 
-        Parameters:
-
-        - `n`: tuple/list of ints: the number of replications in subsequent
-          directions
-        - `t`: tuple/list of floats: the step sizes in subsequent directions
-        - `d`: tuple/list of ints (0..2): subsequent axis directions
-
-        Note that while normally the tuples should have the same length, the
-        operation will also work if they are of unequal length, but only the
-        shortest length will be observed. This makes it easy to use the default
-        values of length 3 even with a replication in only two directions.
-
-        >>> print(Formex([origin()]).replicm((2,2)))
-        {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}
+        Note
+        ----
+        This works exactly like :meth:`repm` but has another order
+        of the parameters. It is kept for historical reasons, but should
+        not be used in new code.
 
         """
-        P = self
-        for ni,ti,di in zip(n,t,d):
-            P = P.replic(ni,ti,di)
-        return P
+        return self.repm(n,dir=dir,step=step)
 
 
-    def rosette(self,n,angle,axis=2,point=[0., 0., 0.]):
-        """Return a Formex with n rotational replications with angular
-        step angle around an axis parallel with one of the coordinate axes
-        going through the given point. axis is the number of the axis (0,1,2).
-        point must be given as a list (or array) of three coordinates.
-        The original Formex is the first of the n replicas.
+    def rosette(self,n,angle,axis=2,around=(0.,0.,0.),angle_spec=DEG):
+        """Create rotational replications of a Formex.
+
+        Parameters
+        ----------
+        n: int
+            Number of copies to create
+        angle: float
+            Angle between successive copies.
+        axis: int or (3,) float array-like
+            The rotation axis. If an int
+            one of 0,1,2, specifying a global axis, or a vector with 3 components
+            specifying an axis through the origin. The returned matrix is 3D.
+        around: float array-like (3,)
+            If provided, it species a point on the rotation axis. If not,
+            the rotation axis goes through the origin of the global axes.
+        angle_spec: float, DEG or RAD, optional
+            The default (DEG) interpretes the angle in degrees. Use RAD to
+            specify the angle in radians.
+
+        Returns
+        -------
+        Formex
+            A Formex with n rotational replications with given angular step.
+            The original Formex is the first of the n replicas.
+
+        Examples
+        --------
+        >>> Formex('l:1').rosette(4,90.)
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  0.,  0.],
+                 [ 0.,  1.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  0.,  0.],
+                 [-1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  0.,  0.],
+                 [-0., -1.,  0.]]])
+        >>> Formex('l:1').rosette(3,90.,around=(0.,1.,0.))
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 1.,  1.,  0.],
+                 [ 1.,  2.,  0.]],
+        <BLANKLINE>
+                [[ 0.,  2.,  0.],
+                 [-1.,  2.,  0.]]])
+
         """
-        f = self.coords - point
-        f = array( [ f for i in range(n) ] )
+        f = self.coords - around
+        f = array([f for i in range(n)])
         for i in range(1, n):
-            m = array(rotationMatrix(i*angle, axis))
+            m = array(rotationMatrix(i*angle, axis, angle_spec))
             f[i] = dot(f[i], m)
         f.shape = (f.shape[0]*f.shape[1], f.shape[2], f.shape[3])
-        return Formex(f + point, self.prop, self.eltype)
-
-    ros = rosette
-
-    def translatem(self,*args,**kargs):
-        """Multiple subsequent translations in axis directions.
-
-        The argument list is a sequence of tuples (axis, step).
-        Thus translatem((0,x),(2,z),(1,y)) is equivalent to
-        translate([x,y,z]). This function is especially conveniant
-        to translate in calculated directions.
-        """
-        tr = [0., 0., 0.]
-        for d, t in args:
-            tr[d] += t
-        return self.translate(tr)
+        return Formex(f + around, self.prop, self.eltype)
 
 
 ##############################################################################

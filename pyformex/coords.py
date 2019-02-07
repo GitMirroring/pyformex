@@ -1332,7 +1332,7 @@ class Coords(ndarray):
         one or two parallel planes. This method is very convenient in clipping
         a Coords in a specified direction. In most cases the clipping
         direction is one of the global coordinate axes, but a general
-        direction may be used as well. The default (0) uses the global x-axis.
+        direction may be used as well.
 
         Testing along global axis directions is highly efficient. It tests
         whether the corresponding coordinate is above or equal to the `min`
@@ -1345,7 +1345,7 @@ class Coords(ndarray):
         dir: a single int or a float array-like (3,)
             The direction in which to measure distances. If an int, it is
             one of the global axes (0,1,2). Else it is a vector with 3
-            components.
+            components. The default direction is the global x-axis.
         min: float or point-like, optional
             Position of the minimal clipping plane.
             If `dir` is an int, this is a single float giving the coordinate
@@ -1401,9 +1401,9 @@ class Coords(ndarray):
 
         if array(dir).size == 1:
             if min is not None:
-                T1 = self[..., dir] > (min - atol)
+                T1 = self[..., dir] >= (min - atol)
             if max is not None:
-                T2 = self[..., dir] < (max + atol)
+                T2 = self[..., dir] <= (max + atol)
         else:
             if min is not None:
                 T1 = self.distanceFromPlane(min, dir) > - atol
@@ -1532,7 +1532,7 @@ class Coords(ndarray):
         return out
 
 
-    def translate(self,dir,step=None,inplace=False):
+    def translate(self,dir,step=1.0,inplace=False):
         """Return a translated copy of the :class:`Coords` object.
 
         Translate the Coords in the direction `dir` over a distance
@@ -1541,16 +1541,16 @@ class Coords(ndarray):
         Parameters
         ----------
         dir: int (0,1,2) or float array-like (...,3)
-            The translation vector. If an int, a unit length translation
-            vector along that axis is constructed. If an array-like, it
-            specifies one or more translation vectors. If more than one,
-            the array should be broadcastable to the Coords shape: this
-            allows to translate different parts of the Coords over
+            The translation vector. If an int, it specifies a global axis
+            and the translation is in the direction of that axis.
+            If an array-like, it specifies one or more translation vectors.
+            If more than one, the array should be broadcastable to the Coords
+            shape: this allows to translate different parts of the Coords over
             different vectors, all in one operation.
-        step: float, optional
-            If provided, the translation vector(s) is(are) multiplied with
-            this factor prior to being applied. It is commonly used with
-            unit `dir` vectors to set the translation distance.
+        step: float
+            If ``dir`` is an int, this is the length of the translation.
+            Else, it is a multiplying factor applied to ``dir`` prior to
+            applying the translation.
 
         Returns
         -------
@@ -1596,12 +1596,13 @@ class Coords(ndarray):
             out = self
         else:
             out = self.copy()
-        if isinstance(dir, int):
-            dir = unitVector(dir)
-        dir = Coords(dir, copy=True)
-        if step is not None:
-            dir *= step
-        out += dir
+        if isInt(dir):
+            out[...,dir] += step
+        else:
+            dir = Coords(dir, copy=True)
+            if step != 1.:
+                dir *= step
+            out += dir
         return out
 
 
@@ -3313,7 +3314,7 @@ class Coords(ndarray):
     #
 
 
-    def replicate(self,n,dir=0,step=None):
+    def replicate(self,n,dir=0,step=1.):
         """Replicate a Coords n times with a fixed translation step.
 
         Parameters
@@ -3321,12 +3322,12 @@ class Coords(ndarray):
         n: int
             Number of times to replicate the Coords.
         dir: int (0,1,2) or float array-like (3,)
-            The translation vector. If an int, a unit length translation
-            vector along a global axis is used.
-        step: float, optional
-            If provided, the translation vector is multiplied with
-            this factor prior to being applied. It is commonly used with
-            unit `dir` vectors to set the translation distance.
+            The translation vector. If an int, it specifies a global axis
+            and the translation is in the direction of that axis.
+        step: float
+            If ``dir`` is an int, this is the length of the translation.
+            Else, it is a multiplying factor applied to the translation
+            vector.
 
         Returns
         -------
@@ -3360,14 +3361,16 @@ class Coords(ndarray):
 
         """
         n = int(n)
-        if isInt(dir):
-            dir = unitVector(dir)
-        dir = Coords(dir, copy=True)
-        if step is not None:
-            dir *= step
         f = np.resize(self, (n,)+self.shape)
-        for i in range(1, n):
-            f[i] += i*dir
+        if isInt(dir):
+            for i in range(1, n):
+                f[i,...,dir] += i*step
+        else:
+            dir = Coords(dir, copy=True)
+            if step != 1.:
+                dir *= step
+            for i in range(1, n):
+                f[i] += i*dir
         return Coords(f)
 
 

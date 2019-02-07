@@ -23,7 +23,7 @@
 ##
 """Spirals
 
-This exampoe shows how to create a spiral curve and how to spread points
+This example shows how to create a spiral curve and how to spread points
 evenly along a curve.
 
 See also the Sweep example for a more sophisticated application of spirals.
@@ -43,7 +43,7 @@ m = 100 # number of cells along spiral
 a = 1. # number of 360 degree turns
 
 F = Formex(origin()) # base pattern, here a point
-F = F.replic(m, 1., 0)#.reflect(0)
+F = F.replicate(m)
 s = a*2*pi/(m-1)
 F = F.scale(s)
 

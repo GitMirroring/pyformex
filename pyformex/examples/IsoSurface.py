@@ -130,7 +130,7 @@ def run():
             nx, ny, nz = 100, 150, 200 # for time testing
         else:
             nx, ny, nz = 6, 8, 10
-        F = elements.Hex8.toFormex().rep([nz, ny, nx]).setProp(1)
+        F = elements.Hex8.toFormex().repm([nz, ny, nx]).setProp(1)
         #draw(F,mode='wireframe')
 
         # function to generate data: the distance from the origin
