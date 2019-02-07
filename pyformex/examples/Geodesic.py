@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -60,7 +60,7 @@ def run():
     draw(d+dd)
     sleep(1)
 
-    e = (d+dd).rosette(6, 60, point=[m*0.5, m*v, 0])
+    e = (d+dd).rosette(6, 60, around=[m*0.5, m*v, 0])
     draw(e)
     sleep(1)
 

@@ -3998,7 +3998,7 @@ class Coords(ndarray):
 
 
     def interpolate(self, X, div):
-        """Create linear interpolations between two :class:`Coords`.
+        """Create linear interpolations between two Coords.
 
         A linear interpolation of two equally shaped Coords X and Y at
         parameter value t is a Coords with the same shape as X and Y

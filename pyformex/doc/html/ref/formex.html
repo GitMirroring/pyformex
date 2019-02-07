@@ -960,48 +960,6 @@ This is a class method. It should be used asfollows:
 Formex.setPrintFunction(Formex.asArray).</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="formex.Formex.append">
-<code class="descname">append</code><span class="sig-paren">(</span><em>F</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.append"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.append" title="Permalink to this definition">¶</a></dt>
-<dd><p>Append the elements of Formex F to self.</p>
-<div class="admonition warning">
-<p class="first admonition-title">Warning</p>
-<p class="last">This function changes the calling object and its use is
-discouraged. It is better to use the <a class="reference internal" href="#formex.Formex.concatenate" title="formex.Formex.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">concatenate()</span></code></a> method
-or the addition operator, wich just return the concatenation
-without changing the object itself</p>
-</div>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>F</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with the same plexitude as self</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – The original Formex which has been changed by appending
-the elements of F to it.</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition seealso">
-<p class="first admonition-title">See also</p>
-<dl class="last docutils">
-<dt><a class="reference internal" href="#formex.Formex.concatenate" title="formex.Formex.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">concatenate()</span></code></a></dt>
-<dd>concatenate a list of Formices</dd>
-<dt><a class="reference internal" href="#formex.Formex.__add__" title="formex.Formex.__add__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__add__()</span></code></a></dt>
-<dd>concatenate two Formices</dd>
-</dl>
-</div>
-<p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
-<span class="go">{[1.0,1.0,1.0], [1.0,1.0,1.0]}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="ow">is</span> <span class="n">F</span>
-<span class="go">True</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <dl class="classmethod">
 <dt id="formex.Formex.concatenate">
 <em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>Flist</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.concatenate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.concatenate" title="Permalink to this definition">¶</a></dt>
@@ -1203,28 +1161,107 @@ if one’s points are a permutation of the other’s.</p>
 <dl class="method">
 <dt id="formex.Formex.test">
 <code class="descname">test</code><span class="sig-paren">(</span><em>nodes='all'</em>, <em>dir=0</em>, <em>min=None</em>, <em>max=None</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.test"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.test" title="Permalink to this definition">¶</a></dt>
-<dd><p>Flag elements having nodal coordinates between min and max.</p>
-<p>This function is very convenient in clipping a Formex in a specified
-direction. It returns a 1D integer array flagging (with a value 1 or
-True) the elements having nodal coordinates in the required range.
-Use where(result) to get a list of element numbers passing the test.
-Or directly use clip() or cclip() to create the clipped Formex.</p>
-<p>The test plane can be defined in two ways, depending on the value of dir.
-If dir==0, 1 or 2, it specifies a global axis and min and max are
-the minimum and maximum values for the coordinates along that axis.
-Default is the 0 (or x) direction.</p>
-<p>Else, dir should be compaitble with a (3,) shaped array and specifies
-the direction of the normal on the planes. In this case, min and max
-are points and should also evaluate to (3,) shaped arrays.</p>
-<p>nodes specifies which nodes are taken into account in the comparisons.
-It should be one of the following:
-- a single (integer) point number (&lt; the number of points in the Formex)
-- a list of point numbers
-- one of the special strings: ‘all’, ‘any’, ‘none’
-The default (‘all’) will flag all the elements that have all their
+<dd><p>Flag elements having coordinates between min and max.</p>
+<p>This is comparable with <a class="reference internal" href="coords.html#coords.Coords.test" title="coords.Coords.test"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.test()</span></code></a> but operates
+at the Formex element level. It tests the position of one or more
+points of the elements of the <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> with respect to
+one or two parallel planes. This is very useful in clipping
+a Formex in a specified direction. In most cases the clipping
+direction is one of the global coordinate axes, but a general
+direction may be used as well.</p>
+<p>Testing along global axis directions is highly efficient. It tests
+whether the corresponding coordinate is above or equal to the <cite>min</cite>
+value and/or below or equal to the <cite>max</cite> value. Testing in a general
+direction tests whether the distance to the <cite>min</cite> plane is positive
+or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>nodes</strong> (<em>int</em><em>, </em><em>list of ints</em><em> or </em><em>string</em>) – <p>Specifies which points of the elements are taken into account
+in the tests. It should be one of the following:</p>
+<ul>
+<li>a single point index (smaller than self.nplex()),</li>
+<li>a list of point numbers ( all smaller than &lt; self.nplex()),</li>
+<li>one of the special strings: ‘all’, ‘any’, ‘none’.</li>
+</ul>
+<p>The default (‘all’) will flag the elements that have all their
 nodes between the planes x=min and x=max, i.e. the elements that
-fall completely between these planes. One of the two clipping planes
-may be left unspecified.</p>
+fall completely between these planes.</p>
+</li>
+<li><strong>dir</strong> (<em>a single int</em><em> or </em><em>a float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction in which to measure distances. If an int, it is
+one of the global axes (0,1,2). Else it is a vector with 3
+components. The default direction is the global x-axis.</li>
+<li><strong>min</strong> (<em>float</em><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
+If <cite>dir</cite> is an int, this is a single float giving the coordinate
+along the specified global axis. If <cite>dir</cite> is a vector, this must
+be a point and the minimal clipping plane is defined by this point
+and the normal vector <cite>dir</cite>. If not provided, there is no clipping
+at the minimal side.</li>
+<li><strong>max</strong> (<em>float</em><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
+If <cite>dir</cite> is an int, this is a single float giving the coordinate
+along the specified global axis. If <cite>dir</cite> is a vector, this must
+be a point and the maximal clipping plane is defined by this point
+and the normal vector <cite>dir</cite>. If not provided, there is no clipping
+at the maximal side.</li>
+<li><strong>atol</strong> (<em>float</em>) – Tolerance value added to the tests to account for accuracy
+and rounding errors.
+A <cite>min</cite> test will be ok if the point’s distance from the
+<cite>min</cite> clipping plane is <cite>&gt; -atol</cite> and/or the distance from the
+<cite>max</cite> clipping plane is <cite>&lt; atol</cite>. Thus a positive atol widens the
+clipping planes.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>1-dim bool array</em> – Array with length <code class="docutils literal notranslate"><span class="pre">self.nelems()</span></code> flagging the elements that
+pass the test(s). The return value can directly be used as an
+index in <code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code> or <cite>cselect</cite> to obtain a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a>
+with the elements satisfying the test or not. Or you can use
+<code class="docutils literal notranslate"><span class="pre">where(result)[0]</span></code> to get the indices of the elements passing
+the test.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><em>ValueError: At least one of min or max have to be specified</em> – If neither <cite>min</cite> nor <cite>max</cite> are provided.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></dt>
+<dd>return only the selected elements</dd>
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></dt>
+<dd>return all but the selected elements</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1122&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+<span class="go">{[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0],         [2.0,0.0,0.0; 2.0,1.0,0.0], [2.0,1.0,0.0; 2.0,2.0,0.0]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="go">array([ True, False, False, False], dtype=bool)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="go">array([ True,  True, False, False], dtype=bool)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<span class="go">array([False,  True,  True, False], dtype=bool)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="s1">&#39;any&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<span class="go">array([ True,  True,  True,  True], dtype=bool)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.shrink">
+<code class="descname">shrink</code><span class="sig-paren">(</span><em>factor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.shrink" title="Permalink to this definition">¶</a></dt>
+<dd><p>Shrink each element with respect to its own center.</p>
+<p>Each element is scaled with the given factor in a local coordinate
+system with origin at the element center. The element center is the
+mean of all its nodes.
+The shrink operation is typically used (with a factor around 0.9) in
+wireframe draw mode to show all elements disconnected. A factor above
+1.0 will grow the elements.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1251,147 +1288,503 @@ all bars have nearly same length. See the Diamatic example.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="formex.Formex.shrink">
-<code class="descname">shrink</code><span class="sig-paren">(</span><em>factor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.shrink" title="Permalink to this definition">¶</a></dt>
-<dd><p>Shrinks each element with respect to its own center.</p>
-<p>Each element is scaled with the given factor in a local coordinate
-system with origin at the element center. The element center is the
-mean of all its nodes.
-The shrink operation is typically used (with a factor around 0.9) in
-wireframe draw mode to show all elements disconnected. A factor above
-1.0 will grow the elements.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="formex.Formex.reverse">
 <code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex where all elements have been reversed.</p>
-<p>Reversing an element means reversing the order of its points.
-This is equivalent to:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<p>Reversing an element means reversing the order of its points.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – A Formex with same shape, where the points of all elements
+are in reverse order.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This is equivalent to <code class="docutils literal notranslate"><span class="pre">self.selectNodes(arange(self.nplex()-1,-1,-1))</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:11&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<span class="go">Formex([[[ 1.,  0.,  0.],</span>
+<span class="go">         [ 0.,  0.,  0.]],</span>
+
+<span class="go">        [[ 2.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]]])</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.mirror">
-<code class="descname">mirror</code><span class="sig-paren">(</span><em>dir=2</em>, <em>pos=0</em>, <em>keep_orig=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.mirror"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.mirror" title="Permalink to this definition">¶</a></dt>
-<dd><p>Reflect a Formex in one of the coordinate directions</p>
-<p>This method behaves like reflect(), but adds the reflected
-part to the original. Setting keep_orig=False makes it behave just
-like reflect().</p>
+<code class="descname">mirror</code><span class="sig-paren">(</span><em>dir=0</em>, <em>pos=0.0</em>, <em>keep_orig=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.mirror"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.mirror" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a reflection in one of the coordinate directions.</p>
+<p>This method is like <a class="reference internal" href="geometry.html#geometry.Geometry.reflect" title="geometry.Geometry.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reflect()</span></code></a>,
+but by default adds the reflected part to the original.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
+<li><strong>pos</strong> (<em>float</em>) – Offset of the mirror plane from origin (default 0.0)</li>
+<li><strong>keep_orig</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True (default) the original plus the mirrored geometry is
+returned. Setting it to False will only return the mirror, and
+thus behaves just like <a class="reference internal" href="geometry.html#geometry.Geometry.reflect" title="geometry.Geometry.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reflect()</span></code></a>.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with the original and the mirrored elements, or
+only the mirrored elements if <code class="docutils literal notranslate"><span class="pre">keep_orig</span></code> is False.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:11&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">mirror</span><span class="p">()</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
+
+<span class="go">        [[ 1.,  0.,  0.],</span>
+<span class="go">         [ 2.,  0.,  0.]],</span>
+
+<span class="go">        [[ 0.,  0.,  0.],</span>
+<span class="go">         [-1.,  0.,  0.]],</span>
+
+<span class="go">        [[-1.,  0.,  0.],</span>
+<span class="go">         [-2.,  0.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="n">keep_orig</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">     [-1.,  0.,  0.]],</span>
+
+<span class="go">    [[-1.,  0.,  0.],</span>
+<span class="go">     [-2.,  0.,  0.]]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.translatem">
+<code class="descname">translatem</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.translatem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.translatem" title="Permalink to this definition">¶</a></dt>
+<dd><p>Multiple subsequent translations in axis directions.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>*args</strong> (<em>one</em><em> or </em><em>more tuples</em><em> (</em><em>axis</em><em>, </em><em>step</em><em>)</em><em></em>) – Each argument is a tuple (axis, step) which will do
+a translation over a length <code class="docutils literal notranslate"><span class="pre">step</span></code> in the direction
+of the global axis <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – The input Formex translated over the combined translation
+vector of the arguments.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This function is especially convenient to translate over computed
+steps.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">translate()</span></code></dt>
+<dd>translate a Formex</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:11&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">allclose</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">translatem</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]),(</span><span class="mi">2</span><span class="p">,</span><span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">]),(</span><span class="mi">1</span><span class="p">,</span><span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span>             <span class="n">F</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.replicate">
 <code class="descname">replicate</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replicate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replicate a Formex n times with fixed step in any direction.</p>
-<p>Returns a Formex which is the concatenation of n copies, where each
-copy is equal to the previous one translated over <cite>(dir,step)</cite>, where
-<cite>dir</cite> and <cite>step</cite> are interpreted just like in the <code class="xref py py-meth docutils literal notranslate"><span class="pre">translate()</span></code>
-method. The first of the copies is equal to the original.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.rep">
-<code class="descname">rep</code><span class="sig-paren">(</span><em>n</em>, <em>dir=None</em>, <em>step=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.rep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.rep" title="Permalink to this definition">¶</a></dt>
-<dd><p>Like replicate, but allow repeated replication</p>
-<p>n, dir and step are lists. Default values for dir are [0,1,2]
-and [1.0,1.0,1.0], cutoff at the length of the specified n.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.replic">
-<code class="descname">replic</code><span class="sig-paren">(</span><em>n</em>, <em>step=1.0</em>, <em>dir=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replic"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replic" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Formex with n replications in direction dir with step.</p>
-<p>The original Formex is the first of the n replicas.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.replic2">
-<code class="descname">replic2</code><span class="sig-paren">(</span><em>n1</em>, <em>n2</em>, <em>t1=1.0</em>, <em>t2=1.0</em>, <em>d1=0</em>, <em>d2=1</em>, <em>bias=0</em>, <em>taper=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replic2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replic2" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replicate in two directions.</p>
-<p>n1,n2 number of replications with steps t1,t2 in directions d1,d2
-bias, taper : extra step and extra number of generations in direction
-d1 for each generation in direction d2</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.replicm">
-<code class="descname">replicm</code><span class="sig-paren">(</span><em>n</em>, <em>t=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>d=(0</em>, <em>1</em>, <em>2)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replicm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replicm" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replicate in multiple global axis directions.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>n</cite>: tuple/list of ints: the number of replications in subsequent
-directions</li>
-<li><cite>t</cite>: tuple/list of floats: the step sizes in subsequent directions</li>
-<li><cite>d</cite>: tuple/list of ints (0..2): subsequent axis directions</li>
+<dd><p>Create copies at regular distances along a straight line.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<em>int</em>) – Number of copies to create</li>
+<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+and the translation is in the direction of that axis.</li>
+<li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+Else, it is a multiplying factor applied to the translation
+vector.</li>
 </ul>
-<p>Note that while normally the tuples should have the same length, the
-operation will also work if they are of unequal length, but only the
-shortest length will be observed. This makes it easy to use the default
-values of length 3 even with a replication in only two directions.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">replicm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with the concatenation of n copies of the original. Each
+copy is equal to the previous one translated over a distance
+<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">*</span> <span class="pre">length(dir)</span></code> in the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>. The first of
+the copies is equal to the original.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.repm" title="formex.Formex.repm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repm()</span></code></a></dt>
+<dd>replicate in multiple directions</dd>
+<dt><a class="reference internal" href="#formex.Formex.replic2" title="formex.Formex.replic2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replic2()</span></code></a></dt>
+<dd>replicate in two directions with bias and taper</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replicate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="go"> Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
+
+<span class="go">        [[ 0.,  1.,  0.],</span>
+<span class="go">         [ 1.,  1.,  0.]],</span>
+
+<span class="go">        [[ 0.,  2.,  0.],</span>
+<span class="go">         [ 1.,  2.,  0.]],</span>
+
+<span class="go">        [[ 0.,  3.,  0.],</span>
+<span class="go">         [ 1.,  3.,  0.]]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.repm">
+<code class="descname">repm</code><span class="sig-paren">(</span><em>n</em>, <em>dir=(0</em>, <em>1</em>, <em>2)</em>, <em>step=(1.0</em>, <em>1.0</em>, <em>1.0)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.repm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.repm" title="Permalink to this definition">¶</a></dt>
+<dd><p>Repeatedly replication in different directions</p>
+<p>This repeatedly applies <a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a> a number of times.
+The parameters are lists of values like those for replicate.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<em>list of int</em>) – Number of copies to create in the subsequent replications.</li>
+<li><strong>dir</strong> (<em>list of int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>list of float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Subsequent translation vectors. See <a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a>.</li>
+<li><strong>step</strong> (<em>list of floats</em>) – The step for the subsequent replications.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with the concatenation of prod(n) copies of the original,
+translated as specified by the dir and step parameters.
+The first of the copies is equal to the original.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">If the parameter lists <code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">dir</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code> have different
+lengths, the operation is executed only for the shortest of the
+three.</p>
+</div>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a></dt>
+<dd>replicate in a single direction</dd>
+<dt><a class="reference internal" href="#formex.Formex.replic2" title="formex.Formex.replic2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replic2()</span></code></a></dt>
+<dd>replicate in two directions with bias and taper</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">repm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
+
+<span class="go">        [[ 0.,  1.,  0.],</span>
+<span class="go">         [ 1.,  1.,  0.]],</span>
+
+<span class="go">        [[ 0.,  0.,  1.],</span>
+<span class="go">         [ 1.,  0.,  1.]],</span>
+
+<span class="go">        [[ 0.,  1.,  1.],</span>
+<span class="go">         [ 1.,  1.,  1.]]])</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">repm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
 <span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="method">
+<dt id="formex.Formex.replic">
+<code class="descname">replic</code><span class="sig-paren">(</span><em>n</em>, <em>step=1.0</em>, <em>dir=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replic"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replic" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a Formex with n replications in direction dir with step.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This works exactly like <a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a> but has another order
+of the parameters. It is kept for historical reasons, but should
+not be used in new code.</p>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.replic2">
+<code class="descname">replic2</code><span class="sig-paren">(</span><em>n1</em>, <em>n2</em>, <em>t1=1.0</em>, <em>t2=1.0</em>, <em>d1=0</em>, <em>d2=1</em>, <em>bias=0</em>, <em>taper=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replic2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replic2" title="Permalink to this definition">¶</a></dt>
+<dd><p>Replicate in two directions with bias and taper.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>n1</strong> (<em>int</em>) – Number of replications in first direction</li>
+<li><strong>n2</strong> (<em>int</em>) – Number of replications in second direction</li>
+<li><strong>t1</strong> (<em>float</em>) – Step length in the first direction</li>
+<li><strong>t2</strong> (<em>float</em>) – Step length in the second direction</li>
+<li><strong>d1</strong> (<em>int</em>) – Global axis of the first direction</li>
+<li><strong>d2</strong> (<em>int</em>) – Global axis of the second direction</li>
+<li><strong>bias</strong> (<em>float</em>) – Extra translation in direction d1 for each step in direction d2</li>
+<li><strong>taper</strong> (<em>int</em>) – Extra number of copies generated in direction d1 for each step
+in direction d2</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">If no bias nor taper is needed, the use of <a class="reference internal" href="#formex.Formex.repm" title="formex.Formex.repm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repm()</span></code></a> is
+recommended.</p>
+</div>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a></dt>
+<dd>replicate in a single direction</dd>
+<dt><a class="reference internal" href="#formex.Formex.repm" title="formex.Formex.repm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repm()</span></code></a></dt>
+<dd>replicate in multiple directions</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">replic2</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">replic2</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="n">bias</span><span class="o">=</span><span class="mf">0.2</span><span class="p">))</span>
+<span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [0.2,1.0,0.0], [1.2,1.0,0.0]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="n">origin</span><span class="p">()])</span><span class="o">.</span><span class="n">replic2</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="n">taper</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">{[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0]}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.replicm">
+<code class="descname">replicm</code><span class="sig-paren">(</span><em>n</em>, <em>step=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>dir=(0</em>, <em>1</em>, <em>2)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.replicm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.replicm" title="Permalink to this definition">¶</a></dt>
+<dd><p>Replicate in multiple global axis directions.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This works exactly like <a class="reference internal" href="#formex.Formex.repm" title="formex.Formex.repm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repm()</span></code></a> but has another order
+of the parameters. It is kept for historical reasons, but should
+not be used in new code.</p>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="formex.Formex.rosette">
-<code class="descname">rosette</code><span class="sig-paren">(</span><em>n, angle, axis=2, point=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.rosette"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.rosette" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Formex with n rotational replications with angular
-step angle around an axis parallel with one of the coordinate axes
-going through the given point. axis is the number of the axis (0,1,2).
-point must be given as a list (or array) of three coordinates.
+<code class="descname">rosette</code><span class="sig-paren">(</span><em>n</em>, <em>angle</em>, <em>axis=2</em>, <em>around=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>angle_spec=0.017453292519943295</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.rosette"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.rosette" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create rotational replications of a Formex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<em>int</em>) – Number of copies to create</li>
+<li><strong>angle</strong> (<em>float</em>) – Angle between successive copies.</li>
+<li><strong>axis</strong> (<em>int</em><em> or </em><em>(</em><em>3</em><em>,</em><em>) </em><em>float array-like</em>) – The rotation axis. If an int
+one of 0,1,2, specifying a global axis, or a vector with 3 components
+specifying an axis through the origin. The returned matrix is 3D.</li>
+<li><strong>around</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – If provided, it species a point on the rotation axis. If not,
+the rotation axis goes through the origin of the global axes.</li>
+<li><strong>angle_spec</strong> (<em>float</em><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angle in degrees. Use RAD to
+specify the angle in radians.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with n rotational replications with given angular step.
 The original Formex is the first of the n replicas.</p>
-</dd></dl>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mf">90.</span><span class="p">)</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
 
-<dl class="method">
-<dt id="formex.Formex.ros">
-<code class="descname">ros</code><span class="sig-paren">(</span><em>n, angle, axis=2, point=[0.0, 0.0, 0.0]</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.ros" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Formex with n rotational replications with angular
-step angle around an axis parallel with one of the coordinate axes
-going through the given point. axis is the number of the axis (0,1,2).
-point must be given as a list (or array) of three coordinates.
-The original Formex is the first of the n replicas.</p>
-</dd></dl>
+<span class="go">        [[ 0.,  0.,  0.],</span>
+<span class="go">         [ 0.,  1.,  0.]],</span>
 
-<dl class="method">
-<dt id="formex.Formex.translatem">
-<code class="descname">translatem</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.translatem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.translatem" title="Permalink to this definition">¶</a></dt>
-<dd><p>Multiple subsequent translations in axis directions.</p>
-<p>The argument list is a sequence of tuples (axis, step).
-Thus translatem((0,x),(2,z),(1,y)) is equivalent to
-translate([x,y,z]). This function is especially conveniant
-to translate in calculated directions.</p>
+<span class="go">        [[ 0.,  0.,  0.],</span>
+<span class="go">         [-1.,  0.,  0.]],</span>
+
+<span class="go">        [[ 0.,  0.,  0.],</span>
+<span class="go">         [-0., -1.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mf">90.</span><span class="p">,</span><span class="n">around</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">))</span>
+<span class="go">Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
+
+<span class="go">        [[ 1.,  1.,  0.],</span>
+<span class="go">         [ 1.,  2.,  0.]],</span>
+
+<span class="go">        [[ 0.,  2.,  0.],</span>
+<span class="go">         [-1.,  2.,  0.]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.extrude">
-<code class="descname">extrude</code><span class="sig-paren">(</span><em>div</em>, <em>dir=0</em>, <em>length=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.extrude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.extrude" title="Permalink to this definition">¶</a></dt>
+<code class="descname">extrude</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.extrude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.extrude" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extrude a Formex along a straight line.</p>
-<p>The Formex is extruded over a given length in the given direction.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>div</cite>: a value accepted as input by the <a class="reference internal" href="mesh.html#mesh.smartSeed" title="mesh.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">mesh.smartSeed()</span></code></a>
-function.
-It specifies how the extruded direction will be subdivided in
-elements.</li>
-<li><cite>dir</cite>: the direction of the extrusion: either a global axis
-number or a direction vector.</li>
-<li><cite>length</cite>: the length of the extrusion, measured along the direction
-<cite>dir</cite>.</li>
+<p>The Formex is extruded over a given length in the given direction.
+This operates by converting the Formex to a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>,
+extruding the Mesh with the given parameters, and converting the
+result back to a Formex.</p>
+<p>Parameters: see <a class="reference internal" href="mesh.html#mesh.Mesh.extrude" title="mesh.Mesh.extrude"><code class="xref py py-meth docutils literal notranslate"><span class="pre">extrude()</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><em>Formex</em> – The Formex obtained by extruding the input Formex over the
+given <cite>length</cite> in direction <cite>dir</cite>, subdividing this length according</li>
+<li>to the seeds specified by <cite>dir</cite>. The plexitude of the result will be</li>
+<li><em>double that of the input.</em></li>
+<li>This method works by converting the Formex to a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>,</li>
+<li>using the <code class="xref py py-func docutils literal notranslate"><span class="pre">Mesh.extrude()</span></code> and then converting the result</li>
+<li><em>back to a Formex.</em></li>
 </ul>
-<p>Returns the Formex obtained by extruding the input Formex over the
-given <cite>length</cite> in direction <cite>dir</cite>, subdividing this length according
-to the seeds specified by <cite>dir</cite>. The plexitude of the result will be
-double that of the input.</p>
-<p>This method works by converting the Formex to a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>,
-using the <code class="xref py py-func docutils literal notranslate"><span class="pre">Mesh.extrude()</span></code> and then converting the result
-back to a Formex.</p>
-<p>See the <a class="reference internal" href="#formex.connect" title="formex.connect"><code class="xref py py-func docutils literal notranslate"><span class="pre">connect()</span></code></a> function for a more general tool to create
-new Formices out of existing ones.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.connect" title="formex.connect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code></a></dt>
+<dd>create a higher plexitude Formex by connecting Formices</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="n">origin</span><span class="p">())</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">length</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Formex([[[ 0.  ,  0.  ,  0.  ],</span>
+<span class="go">         [ 0.75,  0.  ,  0.  ]],</span>
+
+<span class="go">        [[ 0.75,  0.  ,  0.  ],</span>
+<span class="go">         [ 1.5 ,  0.  ,  0.  ]],</span>
+
+<span class="go">        [[ 1.5 ,  0.  ,  0.  ],</span>
+<span class="go">         [ 2.25,  0.  ,  0.  ]],</span>
+
+<span class="go">        [[ 2.25,  0.  ,  0.  ],</span>
+<span class="go">         [ 3.  ,  0.  ,  0.  ]]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="formex.Formex.interpolate">
+<code class="descname">interpolate</code><span class="sig-paren">(</span><em>G</em>, <em>div</em>, <em>swap=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.interpolate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.interpolate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create linear interpolations between two Formices.</p>
+<p>A linear interpolation of two equally shaped Formices F and G at
+parameter value t is an equally shaped Formex H where each coordinate
+is obtained from:  Hijk = Fijk + t * (Gijk-Fijk).
+Thus, a <code class="docutils literal notranslate"><span class="pre">F.interpolate(G,[0.,0.5,1.0])</span></code> will contain all elements
+of F and G and all elements with mean coordinates between those of
+F and G.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>G</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with same shape as <cite>self</cite>.</li>
+<li><strong>div</strong> (<em>int</em><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
+interpolation. Usually, they are in the range 0.0 (self)
+to 1.0 (X). Values outside the range can be used however
+and result in linear extrapolations.</p>
+<p>If an int is provided, a list with <code class="docutils literal notranslate"><span class="pre">(div+1)</span></code> parameter
+values is used, obtained by dividing the interval [0..1] into
+<cite>div</cite> equal segments. Then, specifying <code class="docutils literal notranslate"><span class="pre">div=n</span></code> is equivalent
+to specifying <code class="docutils literal notranslate"><span class="pre">div=arange(n+1)/float(n))</span></code>.</p>
+</li>
+<li><strong>swap</strong> (<em>bool</em><em>, </em><em>optional</em>) – If swap=True, the returned Formex will have the elements of
+the interpolation Formices interleaved. The default is to
+return a simple concatenation.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with the concatenation of all generated interpolations,
+if swap is False (default). With swap=True, the elements of the
+interpolations are interleaved: first all the first elements
+from all the interpolations, then all the second elements, etc.
+The elements inherit the property numbers from self, if any.
+The Formex has the same eltype as self, if it is set.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="coords.html#coords.Coords.interpolate" title="coords.Coords.interpolate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.interpolate()</span></code></a></p>
+</div>
+<p class="rubric">Notes</p>
+<p>See also example Interpolate.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">],[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">0.0</span><span class="p">],[</span><span class="mf">4.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Formex([[[ 0. ,  0. ,  0. ],</span>
+<span class="go">         [ 1. ,  0. ,  0. ]],</span>
+
+<span class="go">        [[ 0.5,  0.5,  0. ],</span>
+<span class="go">         [ 2. ,  1. ,  0. ]],</span>
+
+<span class="go">        [[ 1. ,  1. ,  0. ],</span>
+<span class="go">         [ 3. ,  2. ,  0. ]],</span>
+
+<span class="go">        [[ 1.5,  1.5,  0. ],</span>
+<span class="go">         [ 4. ,  3. ,  0. ]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]],[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]],[[</span><span class="mf">4.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Formex([[[ 0. ,  0. ,  0. ]],</span>
+
+<span class="go">        [[ 1. ,  0. ,  0. ]],</span>
+
+<span class="go">        [[ 0.5,  0.5,  0. ]],</span>
+
+<span class="go">        [[ 2. ,  1. ,  0. ]],</span>
+
+<span class="go">        [[ 1. ,  1. ,  0. ]],</span>
+
+<span class="go">        [[ 3. ,  2. ,  0. ]],</span>
+
+<span class="go">        [[ 1.5,  1.5,  0. ]],</span>
+
+<span class="go">        [[ 4. ,  3. ,  0. ]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">swap</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">Formex([[[ 0. ,  0. ,  0. ]],</span>
+
+<span class="go">        [[ 0.5,  0.5,  0. ]],</span>
+
+<span class="go">        [[ 1. ,  1. ,  0. ]],</span>
+
+<span class="go">        [[ 1.5,  1.5,  0. ]],</span>
+
+<span class="go">        [[ 1. ,  0. ,  0. ]],</span>
+
+<span class="go">        [[ 2. ,  1. ,  0. ]],</span>
+
+<span class="go">        [[ 3. ,  2. ,  0. ]],</span>
+
+<span class="go">        [[ 4. ,  3. ,  0. ]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1516,26 +1909,9 @@ does not contain the expected number of values.</li>
 </dd></dl>
 
 <dl class="method">
-<dt id="formex.Formex.nnodes">
-<code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.nnodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the number of points in the Formex.</p>
-<p>This is the product of the number of elements in the Formex
-with the plexitude of the elements.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The total number of points in the Formex</td>
-</tr>
-</tbody>
-</table>
-<p class="rubric">Notes</p>
-<p><code class="docutils literal notranslate"><span class="pre">ncoords</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">npoints</span></code></p>
-<p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1234&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span>
-<span class="go">8</span>
-</pre></div>
-</div>
+<dt id="formex.Formex.actor">
+<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.actor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.actor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a drawable representation of the Formex</p>
 </dd></dl>
 
 </dd></dl>
@@ -1560,39 +1936,6 @@ If loop==False, the order of the Formex will be the minimum order of
 the formices in Flist, each minus its respective bias. By setting
 loop=True however, each Formex will loop around if its end is
 encountered, and the order of the result is the maximum order in Flist.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="formex.interpolate">
-<code class="descclassname">formex.</code><code class="descname">interpolate</code><span class="sig-paren">(</span><em>F</em>, <em>G</em>, <em>div</em>, <em>swap=False</em>, <em>concat=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#interpolate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.interpolate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create interpolations between two formices.</p>
-<p>F and G are two Formices with the same shape.
-div is a list of floating point values.
-The result is the concatenation of the interpolations of F and G at all
-the values in div.
-An interpolation of F and G at value v is a Formex H where each coordinate
-Hijk is obtained from:  Hijk = Fijk + v * (Gijk-Fijk).
-Thus, a Formex interpolate(F,G,[0.,0.5,1.0]) will contain all elements
-of F and G and all elements with mean coordinates between those of F and G.</p>
-<p>As a convenience, if an integer is specified for div, it is taken as a
-number of divisions for the interval [0..1].
-Thus, interpolate(F,G,n) is equivalent with
-interpolate(F,G,arange(0,n+1)/float(n))</p>
-<p>The swap argument sets the order of the elements in the resulting Formex.
-By default, if n interpolations are created of an m-element Formex, the
-element order is in-Formex first (n sequences of m elements).
-If swap==True, the order is swapped and you get m sequences of n
-interpolations.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="formex.pointsAt">
-<code class="descclassname">formex.</code><code class="descname">pointsAt</code><span class="sig-paren">(</span><em>F</em>, <em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#pointsAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.pointsAt" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the points of a plex-2 Formex at times t.</p>
-<p>F is a plex 2 Formex and t is an array with F.nelems() float values which
-are interpreted as local parameters along the edges of the Formex, such
-that the first node has value 0.0 and the last has value 1.0.
-The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> array with the points at values t.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1711,7 +2054,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 06, 2019.
+      Last updated on Feb 07, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

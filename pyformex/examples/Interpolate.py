@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -36,34 +36,32 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
-_techniques = ['color', 'interpolate']
+_techniques = ['color', 'interpolate', 'subdivide']
 
 from pyformex.gui.draw import *
 
 def run():
     clear()
-    wireframe()
+    flat()
 
-    a = Formex([[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [2, 0, 0]]])
-    b = Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]])
+    a = Formex([[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [2, 0, 0]]]).setProp([1,2])
+    b = Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]]).setProp([3,4])
     print("Two lines")
-    draw(a+b)
-    drawNumbers(a+b)
+    draw([a,b])
+    drawNumbers(a)
+    drawNumbers(b)
 
-    n = 10
-    v = 1./n * arange(n+1)
-    p = arange(n)
+    n = 5
 
     pause()
-    c = interpolate(a, b, v)
-    c.setProp(p)
+    c = a.interpolate(b, n)
     print("Interpolate between the two")
+    clear()
     draw(c)
     drawNumbers(c)
 
     pause()
-    d = interpolate(a, b, v, swap=True)
-    d.setProp(p)
+    d = interpolate(a,b, n, swap=True)
     clear()
     print("Interpolate again with swapped order")
     draw(d)
@@ -71,8 +69,8 @@ def run():
     #return
 
     pause()
-    f = c.divide(v)
-    f.setProp((1, 2))
+    f = c.divide(n)
+    f.setProp((1,3))
     clear()
     print("Divide the set of lines")
     draw(f)

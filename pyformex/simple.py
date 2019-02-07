@@ -267,9 +267,9 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2'):
     ns = round(a3/a2)
     a1 *= pi/180.
     if eltype=='line2':
-        F = Formex([[[1., 0., 0.], [cos(a1), sin(a1), 0.]]]).rosette(ns, a2, axis=2, point=[0., 0., 0.])
+        F = Formex([[[1., 0., 0.], [cos(a1), sin(a1), 0.]]]).rosette(ns, a2, axis=2, around=[0., 0., 0.])
     elif eltype=='line3':
-        F = Formex([[[1., 0., 0.], [cos(a1/2.), sin(a1/2.), 0.], [cos(a1), sin(a1), 0.]]], eltype=eltype).rosette(ns, a2, axis=2, point=[0., 0., 0.])
+        F = Formex([[[1., 0., 0.], [cos(a1/2.), sin(a1/2.), 0.], [cos(a1), sin(a1), 0.]]], eltype=eltype).rosette(ns, a2, axis=2, around=[0., 0., 0.])
     if r is not None:
         F = F.scale(r)
     if n is not None:
@@ -409,7 +409,7 @@ def connectCurves(curve1, curve2, n):
     if curve1.nelems() != curve2.nelems():
         raise ValueError("Both curves should have same number of elements")
     # Create the interpolations
-    curves = interpolate(curve1, curve2, n).split(curve1.nelems())
+    curves = curve1.interpolate(curve2,n).split(curve1.nelems())
     quads = [connect([c1, c1, c2, c2], nodid=[0, 1, 1, 0])
              for c1, c2 in zip(curves[:-1], curves[1:])]
     return Formex.concatenate(quads)

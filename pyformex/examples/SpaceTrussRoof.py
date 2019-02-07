@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -104,7 +104,7 @@ def run():
         draw(B, color='slategrey')
         # Fly at reasonable height
         bb[0, 1] = bb[1, 1] = 170.
-        ends = interpolate(Formex([[bb[0]]]), Formex([[bb[1]]]), [-0.5, 0.6])
+        ends = Formex([[bb[0]]]).interpolate(Formex([[bb[1]]]), [-0.5, 0.6])
         path = Formex(ends.coords.reshape(-1, 2, 3)).divide(nsteps)
         linewidth(2)
         draw(path)

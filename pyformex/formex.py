@@ -291,6 +291,7 @@ class Formex(Geometry):
     """
 
     _special_members_ = [ '__add__' ]
+    _exclude_members_ = [ 'nnodes', 'append' ]
 
     _re_str_data = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))")
 
@@ -1565,7 +1566,7 @@ maxprop  = %s
     def mirror(self,dir=0,pos=0.,keep_orig=True):
         """Add a reflection in one of the coordinate directions.
 
-        This method is like :method:`~geometry.Geometry.reflect`,
+        This method is like :meth:`~geometry.Geometry.reflect`,
         but by default adds the reflected part to the original.
 
         Parameters
@@ -1577,7 +1578,7 @@ maxprop  = %s
         keep_orig: bool, optional
             If True (default) the original plus the mirrored geometry is
             returned. Setting it to False will only return the mirror, and
-            thus behaves just like :method:`~geometry.Geometry.reflect`.
+            thus behaves just like :meth:`~geometry.Geometry.reflect`.
 
         Returns
         -------
@@ -1847,7 +1848,7 @@ maxprop  = %s
         return self.repm(n,dir=dir,step=step)
 
 
-    def rosette(self,n,angle,axis=2,around=(0.,0.,0.),angle_spec=DEG):
+    def rosette(self,n,angle,axis=2,around=(0.,0.,0.),angle_spec=DEG,**kargs):
         """Create rotational replications of a Formex.
 
         Parameters
@@ -1898,6 +1899,9 @@ maxprop  = %s
                  [-1.,  2.,  0.]]])
 
         """
+        if 'point' in kargs:
+            utils.warn('warn_formex_rosette')
+            around = point
         f = self.coords - around
         f = array([f for i in range(n)])
         for i in range(1, n):
@@ -1912,24 +1916,21 @@ maxprop  = %s
 #   Transformations that change the plexitude
 #
 
-    def extrude(self,div,dir=0,length=1.):
+    def extrude(self, *args, **kargs):
         """Extrude a Formex along a straight line.
 
         The Formex is extruded over a given length in the given direction.
+        This operates by converting the Formex to a :class:`~mesh.Mesh`,
+        extruding the Mesh with the given parameters, and converting the
+        result back to a Formex.
 
-        Parameters:
+        Parameters: see :meth:`~mesh.Mesh.extrude`.
 
-        - `div`: a value accepted as input by the :func:`mesh.smartSeed`
-          function.
-          It specifies how the extruded direction will be subdivided in
-          elements.
-        - `dir`: the direction of the extrusion: either a global axis
-          number or a direction vector.
-        - `length`: the length of the extrusion, measured along the direction
-          `dir`.
-
-        Returns the Formex obtained by extruding the input Formex over the
-        given `length` in direction `dir`, subdividing this length according
+        Returns
+        -------
+        Formex
+            The Formex obtained by extruding the input Formex over the
+            given `length` in direction `dir`, subdividing this length according
         to the seeds specified by `dir`. The plexitude of the result will be
         double that of the input.
 
@@ -1937,10 +1938,140 @@ maxprop  = %s
         using the :func:`Mesh.extrude` and then converting the result
         back to a Formex.
 
-        See the :func:`connect` function for a more general tool to create
-        new Formices out of existing ones.
+        See Also
+        --------
+        connect: create a higher plexitude Formex by connecting Formices
+
+        Examples
+        --------
+        >>> Formex(origin()).extrude(4,dir=0,length=3)
+        Formex([[[ 0.  ,  0.  ,  0.  ],
+                 [ 0.75,  0.  ,  0.  ]],
+        <BLANKLINE>
+                [[ 0.75,  0.  ,  0.  ],
+                 [ 1.5 ,  0.  ,  0.  ]],
+        <BLANKLINE>
+                [[ 1.5 ,  0.  ,  0.  ],
+                 [ 2.25,  0.  ,  0.  ]],
+        <BLANKLINE>
+                [[ 2.25,  0.  ,  0.  ],
+                 [ 3.  ,  0.  ,  0.  ]]])
+
+
         """
-        return self.toMesh().extrude(div, dir, length).toFormex()
+        return self.toMesh().extrude(*args,**kargs).toFormex()
+
+
+    def interpolate(self,G,div,swap=False):
+        """Create linear interpolations between two Formices.
+
+        A linear interpolation of two equally shaped Formices F and G at
+        parameter value t is an equally shaped Formex H where each coordinate
+        is obtained from:  Hijk = Fijk + t * (Gijk-Fijk).
+        Thus, a ``F.interpolate(G,[0.,0.5,1.0])`` will contain all elements
+        of F and G and all elements with mean coordinates between those of
+        F and G.
+
+
+        Parameters
+        ----------
+        G: Formex
+            A Formex with same shape as `self`.
+        div: int or list of floats
+            The list of parameter values for which to compute the
+            interpolation. Usually, they are in the range 0.0 (self)
+            to 1.0 (X). Values outside the range can be used however
+            and result in linear extrapolations.
+
+            If an int is provided, a list with ``(div+1)`` parameter
+            values is used, obtained by dividing the interval [0..1] into
+            `div` equal segments. Then, specifying ``div=n`` is equivalent
+            to specifying ``div=arange(n+1)/float(n))``.
+        swap: bool, optional
+            If swap=True, the returned Formex will have the elements of
+            the interpolation Formices interleaved. The default is to
+            return a simple concatenation.
+
+        Returns
+        -------
+        Formex
+            A Formex with the concatenation of all generated interpolations,
+            if swap is False (default). With swap=True, the elements of the
+            interpolations are interleaved: first all the first elements
+            from all the interpolations, then all the second elements, etc.
+            The elements inherit the property numbers from self, if any.
+            The Formex has the same eltype as self, if it is set.
+
+        See Also
+        --------
+        coords.Coords.interpolate
+
+        Notes
+        -----
+        See also example Interpolate.
+
+        Examples
+        --------
+        >>> F = Formex([[[0.0,0.0,0.0],[1.0,0.0,0.0]]])
+        >>> G = Formex([[[1.5,1.5,0.0],[4.0,3.0,0.0]]])
+        >>> F.interpolate(G,div=3)
+        Formex([[[ 0. ,  0. ,  0. ],
+                 [ 1. ,  0. ,  0. ]],
+        <BLANKLINE>
+                [[ 0.5,  0.5,  0. ],
+                 [ 2. ,  1. ,  0. ]],
+        <BLANKLINE>
+                [[ 1. ,  1. ,  0. ],
+                 [ 3. ,  2. ,  0. ]],
+        <BLANKLINE>
+                [[ 1.5,  1.5,  0. ],
+                 [ 4. ,  3. ,  0. ]]])
+        >>> F = Formex([[[0.0,0.0,0.0]],[[1.0,0.0,0.0]]])
+        >>> G = Formex([[[1.5,1.5,0.0]],[[4.0,3.0,0.0]]])
+        >>> F.interpolate(G,div=3)
+        Formex([[[ 0. ,  0. ,  0. ]],
+        <BLANKLINE>
+                [[ 1. ,  0. ,  0. ]],
+        <BLANKLINE>
+                [[ 0.5,  0.5,  0. ]],
+        <BLANKLINE>
+                [[ 2. ,  1. ,  0. ]],
+        <BLANKLINE>
+                [[ 1. ,  1. ,  0. ]],
+        <BLANKLINE>
+                [[ 3. ,  2. ,  0. ]],
+        <BLANKLINE>
+                [[ 1.5,  1.5,  0. ]],
+        <BLANKLINE>
+                [[ 4. ,  3. ,  0. ]]])
+        >>> F.interpolate(G,div=3,swap=True)
+        Formex([[[ 0. ,  0. ,  0. ]],
+        <BLANKLINE>
+                [[ 0.5,  0.5,  0. ]],
+        <BLANKLINE>
+                [[ 1. ,  1. ,  0. ]],
+        <BLANKLINE>
+                [[ 1.5,  1.5,  0. ]],
+        <BLANKLINE>
+                [[ 1. ,  0. ,  0. ]],
+        <BLANKLINE>
+                [[ 2. ,  1. ,  0. ]],
+        <BLANKLINE>
+                [[ 3. ,  2. ,  0. ]],
+        <BLANKLINE>
+                [[ 4. ,  3. ,  0. ]]])
+
+        """
+        r = self.coords.interpolate(G.coords, div)  # r is a 4-dim array
+        n = r.shape[0]
+        prop = self.prop
+        if swap:
+            if prop is not None:
+                prop = at.repeatValues(prop,n)
+            r = r.swapaxes(0, 1)
+        # Remove the first axis
+        r = r.reshape((-1,) + r.shape[-2:])
+        return Formex(r,prop=prop,eltype=self.eltype)
 
 
 ##############################################################################
@@ -1965,12 +2096,13 @@ maxprop  = %s
         if self.nplex() != 2:
             raise RuntimeError("Can only divide plex-2 Formices")
         div = unitDivisor(div)
-        A = interpolate(self.selectNodes([0]), self.selectNodes([1]), div[:-1], swap=True)
-        B = interpolate(self.selectNodes([0]), self.selectNodes([1]), div[1:], swap=True)
+        A = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[:-1], swap=True)
+        B = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[1:], swap=True)
         return connect([A, B])
 
 
     # TODO: returned Formex could inherit properties of parent
+    # TODO: remove this and leave it to Mesh subclasses?? TriSurface, WireFrame
     def intersectionWithPlane(self,p,n,atol=0):
         """Return the intersection of a Formex with the plane (p,n) within tolerance atol.
 
@@ -1990,7 +2122,6 @@ maxprop  = %s
                 return m.toFormex()
             else:
                 return Formex(array([], dtype=Float).reshape(0, 2, 3))
-            #return Formex(intersectionLinesWithPlane(self,p,n))
         else:
             # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
             raise ValueError("Formex should be plex-2 or plex-3")
@@ -2137,6 +2268,7 @@ maxprop  = %s
 
 
     def actor(self,**kargs):
+        """Create a drawable representation of the Formex"""
         from pyformex.opengl.drawable import GeomActor
 
         if self.nelems() == 0:
@@ -2216,149 +2348,8 @@ def connect(Flist,nodid=None,bias=None,loop=False,eltype=None):
     return Formex(f,eltype=eltype)
 
 
-def interpolate(F,G,div,swap=False,concat=True):
-    """Create interpolations between two formices.
-
-    F and G are two Formices with the same shape.
-    div is a list of floating point values.
-    The result is the concatenation of the interpolations of F and G at all
-    the values in div.
-    An interpolation of F and G at value v is a Formex H where each coordinate
-    Hijk is obtained from:  Hijk = Fijk + v * (Gijk-Fijk).
-    Thus, a Formex interpolate(F,G,[0.,0.5,1.0]) will contain all elements
-    of F and G and all elements with mean coordinates between those of F and G.
-
-    As a convenience, if an integer is specified for div, it is taken as a
-    number of divisions for the interval [0..1].
-    Thus, interpolate(F,G,n) is equivalent with
-    interpolate(F,G,arange(0,n+1)/float(n))
-
-    The swap argument sets the order of the elements in the resulting Formex.
-    By default, if n interpolations are created of an m-element Formex, the
-    element order is in-Formex first (n sequences of m elements).
-    If swap==True, the order is swapped and you get m sequences of n
-    interpolations.
-    """
-    r = F.coords.interpolate(G.coords, div)
-    # r is a 4-dim array
-    if swap:
-        r = r.swapaxes(0, 1)
-    return Formex(r.reshape((-1,) + r.shape[-2:]))
-
-
-def pointsAt(F, t):
-    """Return the points of a plex-2 Formex at times t.
-
-    F is a plex 2 Formex and t is an array with F.nelems() float values which
-    are interpreted as local parameters along the edges of the Formex, such
-    that the first node has value 0.0 and the last has value 1.0.
-    The return value is a :class:`~coords.Coords` array with the points at values t.
-    """
-    f = F.coords
-    t = t[:, newaxis]
-    return Coords((1.-t) * f[:, 0,:] + t * f[:, 1,:])
-
-
-def intersectionLinesWithPlane(F,p,n,atol=1.e-4):
-    """Return the intersection lines of a plex-3 Formex with plane (p,n).
-
-    F is a Formex of plexitude 3.
-    p is a point specified by 3 coordinates.
-    n is the normal vector to a plane, specified by 3 components.
-    atol is a tolerance factor defining whether an edge is intersected by the plane.
-    """
-    n = asarray(n)
-    p = asarray(p)
-    F = F.cclip(F.test('all', n, p)) # remove elements at the negative side
-    if F.nelems() == 0:
-        return Formex(empty((0, 2, 3,), dtype=float))
-    F = F.cclip(F.test('all', -n, p)) # select elements that will be cut by plane
-    if F.nelems() == 0:
-        return Formex(empty((0, 2, 3,), dtype=float))
-    F1 = F21 = F22 = F31 = F32 = F41 = F42= F43 = Formex(empty((0, 2, 3,), dtype=float))
-    # Create a Formex with the edges
-    C = Formex.concatenate([ F.selectNodes(e) for e in [[0, 1], [1, 2], [2, 0]] ])
-    t = C.intersectionWithPlane(p, n)
-    P = pointsAt(C, t)
-    t = t.reshape(3, -1).transpose()
-    Pb = P.reshape(3, -1, 3).swapaxes(0, 1)
-    Pf = F.coords
-    Ps = roll(F.coords, -1, axis=1)
-    t1 = t >= 0.+atol
-    t2 = t <= 1.-atol
-    t3 = t >= 0.-atol
-    t4 = t <= 1.+atol
-    Tb = t1 * t2
-    Tf = (1-t1).astype(bool)*t3
-    Ts = (1-t2).astype(bool)*t4
-    Nb = Tb.sum(axis=-1)
-    Nf = Tf.sum(axis=-1)
-    Ns = Ts.sum(axis=-1)
-    # Get the triangles with 2 edge intersections
-    w1 = where(Nb==2)[0]
-    if w1.size > 0:
-        P = Pb[w1][Tb[w1]].reshape(-1, 2, 3)
-        F1 = Formex(P)
-    # Get the triangles with 1 edge intersection and 1 vertex intersection
-    w21 = where( (Nb==1) * (Nf==1) * (Ns==0) )[0]
-    if w21.size > 0:
-        P1 = Pb[w21][Tb[w21]].reshape(-1, 1, 3)
-        P2 = Pf[w21][Tf[w21]].reshape(-1, 1, 3)
-        P = column_stack([P1, P2])
-        F21 = Formex(P)
-    w22 = where( (Nb==1) * (Nf==0) * (Ns==1) )[0]
-    if w22.size > 0:
-        P1 = Pb[w22][Tb[w22]].reshape(-1, 1, 3)
-        P2 = Ps[w22][Ts[w22]].reshape(-1, 1, 3)
-        P = column_stack([P1, P2])
-        F22 = Formex(P)
-    # Get the triangles with 1 edge intersection and 2 vertex intersections
-    w3 = where( (Nb==1) * (Nf==1) * (Ns==1) )[0]
-    if w3.size > 0:
-        Tb3 = Tb[w3]
-        Tf3 = Tf[w3]
-        Ts3 = Ts[w3]
-        Pb3 = Pb[w3]
-        Pf3 = Pf[w3]
-        Ps3 = Ps[w3]
-        i = where(Ts3)[1] - where(Tf3)[1]
-        w31 = where((i == 1)+(i==-2))[0] # different vertices
-        if w31.size > 0:
-            P1 = Pf3[w31][Tf3[w31]].reshape(-1, 1, 3)
-            P2 = Ps3[w31][Ts3[w31]].reshape(-1, 1, 3)
-            P = column_stack([P1, P2])
-            F32 = Formex(P)
-        w32 = where((i == -1)+(i==2))[0] # equal vertices
-        if w32.size > 0:
-            P1 = Pb3[w32][Tb3[w32]].reshape(-1, 1, 3)
-            P2 = Pf3[w32][Tf3[w32]].reshape(-1, 1, 3)
-            P = column_stack([P1, P2])
-            F31 = Formex(P)
-    # Get the triangles with 0 edge intersections and 2 or 3 vertex intersections
-    w41 = where( (Nb==0) * (Nf==2) )[0]
-    if w41.size > 0:
-        P = Pf[w41][Tf[w41]].reshape(-1, 2, 3)
-        F41 = Formex(P)
-    w42 = where( (Nb==0) * (Ns==2) )[0]
-    if w42.size > 0:
-        P = Ps[w42][Ts[w42]].reshape(-1, 2, 3)
-        F42 = Formex(P)
-    w43 = where( (Nb==0) * (Nf==1) * (Ns==1) )[0]
-    if w43.size > 0:
-        Tf43 = Tf[w43]
-        Ts43= Ts[w43]
-        Pf43 = Pf[w43]
-        Ps43 = Ps[w43]
-        i = where(Ts43)[1] - where(Tf43)[1]
-        w43 = where((i == 1)+(i==-2))[0] # different vertices
-        if w43.size > 0:
-            P1 = Pf43[w43][Tf43[w43]].reshape(-1, 1, 3)
-            P2 = Ps43[w43][Ts43[w43]].reshape(-1, 1, 3)
-            P = column_stack([P1, P2])
-            F43 = Formex(P)
-    # join all the pieces
-    Ft = F1 + F21 + F22 + F31 + F32 + F41 + F42+ F43
-    return Ft
+# TODO: deprecate after some time
+interpolate = Formex.interpolate
 
 
 def _sane_side(side):
