@@ -69,10 +69,10 @@ def run():
     #return
 
     pause()
-    f = c.divide(n)
+    f = c.subdivide(n)
     f.setProp((1,3))
     clear()
-    print("Divide the set of lines")
+    print("Subdivide the set of lines")
     draw(f)
     drawNumbers(f)
 

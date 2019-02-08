@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -60,7 +60,7 @@ def run():
 
     drawAxis(30, 0, 'axis 2: coordinates (x,y,z): length = 3')
     drawAxis(30, -90, 'axis 1: points: length = self.nplex()')
-    F = drawAxis(50, 30, 'axis 0: elements: length = self.nelems()').divide(8)
+    F = drawAxis(50, 30, 'axis 0: elements: length = self.nelems()').subdivide(8)
 
     for i in range(1, 5, 2):
         drawFrame(F[i][1])

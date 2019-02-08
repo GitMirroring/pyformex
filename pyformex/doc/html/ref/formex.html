@@ -1788,15 +1788,50 @@ The Formex has the same eltype as self, if it is set.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="formex.Formex.divide">
-<code class="descname">divide</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.divide"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.divide" title="Permalink to this definition">¶</a></dt>
-<dd><p>Divide a plex-2 Formex at the values in div.</p>
-<p>Replaces each member of the Formex by a sequence of members obtained
-by dividing the Formex at the relative values specified in div.
-The values should normally range from 0.0 to 1.0.</p>
-<p>As a convenience, if an integer is specified for div, it is taken as a
-number of divisions for the interval [0..1].</p>
-<p>This function only works on plex-2 Formices (line segments).</p>
+<dt id="formex.Formex.subdivide">
+<code class="descname">subdivide</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.subdivide"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.subdivide" title="Permalink to this definition">¶</a></dt>
+<dd><p>Subdivide a plex-2 Formex at the parameter values in div.</p>
+<p>Replaces each element of the plex-2 Formex (line segments) by
+a sequence of elementsobtained by subdividing the Formex
+at the specified parameter values.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>div</strong> (<em>int</em><em> or </em><em>list of floats</em>) – <p>The list of parameter values at which to subdivide the elements.
+Usually, they are in the range 0.0 to 1.0.</p>
+<p>If an int is provided, a list with <code class="docutils literal notranslate"><span class="pre">(div+1)</span></code> parameter
+values is used, obtained by dividing the interval [0..1] into
+<cite>div</cite> equal segments. Thus, specifying <code class="docutils literal notranslate"><span class="pre">div=n</span></code> is equivalent
+to specifying <code class="docutils literal notranslate"><span class="pre">div=arange(n+1)/float(n))</span></code>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">Formex([[[ 0.  ,  0.  ,  0.  ],</span>
+<span class="go">         [ 0.25,  0.  ,  0.  ]],</span>
+
+<span class="go">        [[ 0.25,  0.  ,  0.  ],</span>
+<span class="go">         [ 0.5 ,  0.  ,  0.  ]],</span>
+
+<span class="go">        [[ 0.5 ,  0.  ,  0.  ],</span>
+<span class="go">         [ 0.75,  0.  ,  0.  ]],</span>
+
+<span class="go">        [[ 0.75,  0.  ,  0.  ],</span>
+<span class="go">         [ 1.  ,  0.  ,  0.  ]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">([</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">1.1</span><span class="p">])</span>
+<span class="go">Formex([[[-0.1,  0. ,  0. ],</span>
+<span class="go">     [ 0.3,  0. ,  0. ]],</span>
+
+<span class="go">    [[ 0.3,  0. ,  0. ],</span>
+<span class="go">     [ 0.7,  0. ,  0. ]],</span>
+
+<span class="go">    [[ 0.7,  0. ,  0. ],</span>
+<span class="go">     [ 1.1,  0. ,  0. ]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1939,16 +1974,6 @@ encountered, and the order of the result is the maximum order in Flist.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="formex.intersectionLinesWithPlane">
-<code class="descclassname">formex.</code><code class="descname">intersectionLinesWithPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>atol=0.0001</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#intersectionLinesWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.intersectionLinesWithPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the intersection lines of a plex-3 Formex with plane (p,n).</p>
-<p>F is a Formex of plexitude 3.
-p is a point specified by 3 coordinates.
-n is the normal vector to a plane, specified by 3 components.
-atol is a tolerance factor defining whether an edge is intersected by the plane.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="formex.cut2AtPlane">
 <code class="descclassname">formex.</code><code class="descname">cut2AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cut2AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cut2AtPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns all elements of the Formex cut at plane.</p>
@@ -2054,7 +2079,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 07, 2019.
+      Last updated on Feb 08, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

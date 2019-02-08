@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -97,7 +97,7 @@ def createSegments(F,ns=None,th=None):
         xgem, ygem, zgem = F.center()
         A = [ xmin, ygem, zgem ]
         B = [ xmax, ygem, zgem ]
-        segments = Formex([[A, B]]).divide(ns)
+        segments = Formex([[A, B]]).subdivide(ns)
         print("Segments: %s" % segments)
         return ns, th, segments
     return 0, 0, []

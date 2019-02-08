@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -46,12 +46,12 @@ class AnalogClock(object):
         self.linewidth = lw
         self.circle = simple.circle()
         radius = Formex('l:2')
-        self.mainmark = radius.divide([mm, 1.0])
-        self.hourmark = radius.divide([hm, 1.0])
-        self.mainhand = radius.divide([0.0, mh])
-        self.hourhand = radius.divide([0.0, hh])
+        self.mainmark = radius.subdivide([mm, 1.0])
+        self.hourmark = radius.subdivide([hm, 1.0])
+        self.mainhand = radius.subdivide([0.0, mh])
+        self.hourhand = radius.subdivide([0.0, hh])
         if sh > 0.0:
-            self.secshand = radius.divide([0.0, sh])
+            self.secshand = radius.subdivide([0.0, sh])
         else:
             self.secshand = None
         self.hands = []

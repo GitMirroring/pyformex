@@ -83,7 +83,7 @@ def regularGrid(x0, x1, nx, swapaxes=None):
     - `x0`: n-dimensional float (usually 1D, 2D or 3D).
     - `x1`: n-dimensional float with same dimension as `x0`.
     - `nx`: n-dimensional int   with same dimension as `x0` and `x1`.
-      The space between `x0` and `x1` is divided in `nx[i]` equal parts
+      The space between `x0` and `x1` is subdivided in `nx[i]` equal parts
       along the axis i.
     - `swapaxes`: bool. If False(default), the points are number first in
       the direction of the 0 axis, then the next axis,...
@@ -164,7 +164,7 @@ def line(p1=[0., 0., 0.], p2=[1., 0., 0.], n=1):
     p1: first point, p2: second point
     The line is split up in n segments.
     """
-    return Formex([[p1, p2]]).divide(n)
+    return Formex([[p1, p2]]).subdivide(n)
 
 
 def rect(p1=[0., 0., 0.], p2=[1., 0., 0.], nx=1, ny=1):

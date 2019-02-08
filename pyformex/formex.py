@@ -2081,20 +2081,51 @@ maxprop  = %s
 # !! It is not clear if they really belong here, or should go to a subclass
 
 
-    def divide(self, div):
-        """Divide a plex-2 Formex at the values in div.
+    def subdivide(self, div):
+        """Subdivide a plex-2 Formex at the parameter values in div.
 
-        Replaces each member of the Formex by a sequence of members obtained
-        by dividing the Formex at the relative values specified in div.
-        The values should normally range from 0.0 to 1.0.
+        Replaces each element of the plex-2 Formex (line segments) by
+        a sequence of elementsobtained by subdividing the Formex
+        at the specified parameter values.
 
-        As a convenience, if an integer is specified for div, it is taken as a
-        number of divisions for the interval [0..1].
+        Parameters
+        ----------
+        div: int or list of floats
+            The list of parameter values at which to subdivide the elements.
+            Usually, they are in the range 0.0 to 1.0.
 
-        This function only works on plex-2 Formices (line segments).
+            If an int is provided, a list with ``(div+1)`` parameter
+            values is used, obtained by dividing the interval [0..1] into
+            `div` equal segments. Thus, specifying ``div=n`` is equivalent
+            to specifying ``div=arange(n+1)/float(n))``.
+
+        Examples
+        --------
+        >>> Formex('l:1').subdivide(4)
+        Formex([[[ 0.  ,  0.  ,  0.  ],
+                 [ 0.25,  0.  ,  0.  ]],
+        <BLANKLINE>
+                [[ 0.25,  0.  ,  0.  ],
+                 [ 0.5 ,  0.  ,  0.  ]],
+        <BLANKLINE>
+                [[ 0.5 ,  0.  ,  0.  ],
+                 [ 0.75,  0.  ,  0.  ]],
+        <BLANKLINE>
+                [[ 0.75,  0.  ,  0.  ],
+                 [ 1.  ,  0.  ,  0.  ]]])
+        >>> Formex('l:1').subdivide([-0.1,0.3,0.7,1.1])
+        Formex([[[-0.1,  0. ,  0. ],
+             [ 0.3,  0. ,  0. ]],
+        <BLANKLINE>
+            [[ 0.3,  0. ,  0. ],
+             [ 0.7,  0. ,  0. ]],
+        <BLANKLINE>
+            [[ 0.7,  0. ,  0. ],
+             [ 1.1,  0. ,  0. ]]])
+
         """
         if self.nplex() != 2:
-            raise RuntimeError("Can only divide plex-2 Formices")
+            raise ValueError("Can only subdivide plex-2 Formices")
         div = unitDivisor(div)
         A = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[:-1], swap=True)
         B = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[1:], swap=True)
@@ -2283,6 +2314,10 @@ maxprop  = %s
     #
 
     nnodes = npoints
+
+    @utils.deprecated_by('Formex.divide','Formex.subdivide')
+    def divide(self,div):
+        return self.subdivide(div)
 
 
     @utils.deprecated_by('Formex.withProp','Formex.selectProp')
