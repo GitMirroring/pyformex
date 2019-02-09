@@ -940,7 +940,7 @@ class Geometry(abstractbaseclass):
             return self._select(self.whereProp(prop), compact=compact)
 
 
-    def cselectProp(self, val, compact=False):
+    def cselectProp(self, prop, compact=False):
         """Return an object without the elements with property `val`.
 
         Parameters
