@@ -1483,33 +1483,38 @@ maxprop  = %s
 
 
     def shrink(self, factor):
-        """Shrink each element with respect to its own center.
+        """Scale all elements with respect to their own center.
 
-        Each element is scaled with the given factor in a local coordinate
-        system with origin at the element center. The element center is the
-        mean of all its nodes.
-        The shrink operation is typically used (with a factor around 0.9) in
-        wireframe draw mode to show all elements disconnected. A factor above
-        1.0 will grow the elements.
+        Parameters
+        ----------
+        factor: float
+            Scaling factor for the elements. A value < 1.0 will shrink the
+            elements, while a facter > 1.0 will enlarge them.
+
+        Returns
+        -------
+        Formex
+            A Formex where each element has been scaled with the specified
+            factor in local axes with origin at the element's center.
+
+        Notes
+        -----
+        This operation is called 'shrink' because it is commonly used
+        with a factor smaller that 1 (often around 0.9) to draw an exploded
+        view where touching elements are disconnected.
+
+        Examples
+        --------
+        >>> Formex('l:12').shrink(0.8)
+        Formex([[[ 0.1,  0. ,  0. ],
+                 [ 0.9,  0. ,  0. ]],
+        <BLANKLINE>
+                [[ 1. ,  0.1,  0. ],
+                 [ 1. ,  0.9,  0. ]]])
+
         """
         c = self.coords.mean(1).reshape((self.coords.shape[0], 1, self.coords.shape[2]))
         return Formex(factor*(self.coords-c)+c, self.prop, self.eltype)
-
-
-    def circulize(self, angle):
-        """Transform a linear sector into a circular one.
-
-        A sector of the (0,1) plane with given angle, starting from the 0 axis,
-        is transformed as follows: points on the sector borders remain in
-        place. Points inside the sector are projected from the center on the
-        circle through the intersection points of the sector border axes and
-        the line through the point and perpendicular to the bisector of the
-        angle. See Diamatic example."""
-        e = tand(0.5*angle)
-        errh = seterr(divide='ignore', invalid='ignore') # ignore division errors
-        res = self.map(lambda x, y, z:[where(y==0, x, (x*x+x*y*e)/sqrt(x*x+y*y)), where(x==0, y, (x*y+y*y*e)/sqrt(x*x+y*y)), 0])
-        seterr(**errh) # reactivate division errors
-        return res
 
 
     def circulize1(self):
@@ -2124,12 +2129,13 @@ maxprop  = %s
              [ 1.1,  0. ,  0. ]]])
 
         """
-        if self.nplex() != 2:
-            raise ValueError("Can only subdivide plex-2 Formices")
-        div = unitDivisor(div)
-        A = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[:-1], swap=True)
-        B = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[1:], swap=True)
-        return connect([A, B])
+        if self.nplex() == 2:
+            div = unitDivisor(div)
+            A = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[:-1], swap=True)
+            B = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[1:], swap=True)
+            return connect([A, B])
+        else:
+            raise ValueError("Can only subdivide Formex with plexitude 2")
 
 
     # TODO: returned Formex could inherit properties of parent

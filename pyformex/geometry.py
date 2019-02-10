@@ -122,6 +122,7 @@ class Geometry(abstractbaseclass):
     :meth:`spherical`,
     :meth:`superSpherical`,
     :meth:`toSpherical`,
+    :meth:`circulize`,
     :meth:`bump`,
     :meth:`flare`,
     :meth:`map`,
@@ -561,6 +562,9 @@ class Geometry(abstractbaseclass):
         pass
     @_coords_transform
     def toSpherical(self,*args,**kargs):
+        pass
+    @_coords_transform
+    def circulize(self,*args,**kargs):
         pass
     @_coords_transform
     def bump(self,*args,**kargs):

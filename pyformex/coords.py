@@ -2501,6 +2501,54 @@ class Coords(ndarray):
         return Coords(f.reshape(self.shape))
 
 
+    def circulize(self,n):
+        """Transform sectors of a regular polygon into circular sectors.
+
+        Parameters
+        ----------
+        n: int
+            Number of edges of the regular polygon.
+
+        Returns
+        -------
+        Coords
+            A Coords where the points inside each sector of a n-sided
+            regular polygon around the origin are reposition to fill
+            a circular sector. The polygon is in the x-y-plane and has a
+            vertex on the x-axis.
+
+        Notes
+        -----
+        Points on the x-axis and on radii at i * 360 / n degrees are not moved.
+        Points on the bisector lines between these radii are move maximally
+        outward. Points on a regular polygon will become points on a circle
+        if circulized with parameter n equal to the number of sides of the
+        polygon.
+
+        Examples
+        --------
+        >>> Coords([[1.,0.],[0.5,0.5],[0.,1.]]).circulize(4)
+        Coords([[ 1.  ,  0.  ,  0.  ],
+               [ 0.71,  0.71,  0.  ],
+               [-0.  ,  1.  ,  0.  ]])
+
+        """
+        if n < 3:
+            raise ValueError("n should be at least 3")
+        angle = 360./n
+        X = self.toCylindrical()
+        t = X.y / angle  # ranges from 0 to 1 for sector 0..angle degrees
+        # Reduce values to a single sector
+        while t.min() < 0.0:
+            t[t<0.0] += 1.0
+        while t.max() > 1.0:
+            t[t>1.0] -= 1.0
+        u = abs(0.5-t) * angle
+        c = cosd(u) / cosd(angle/2)
+        X.x *= c
+        return X.cylindrical()
+
+
     def bump(self,dir,a,func=None,dist=None,xb=1.):
         """Create a 1-, 2-, or 3-dimensional bump in a Coords.
 

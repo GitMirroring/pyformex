@@ -291,6 +291,16 @@ def polygon(n):
     return circle(360. / n)
 
 
+def polygonSector(n):
+    """Create one sector of a regular polygon with n sides"""
+    if n < 3:
+        raise ValueError("n should be at least 3")
+    P0 = Coords([0.,0.,0.])
+    P1 = Coords([1.,0.,0.])
+    P2 = P1.rotate(360./n)
+    return Formex([[P0,P1,P2]])
+
+
 def triangle():
     """An equilateral triangle with base [0,1] on axis 0.
 

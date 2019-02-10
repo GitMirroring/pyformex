@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -30,9 +30,10 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'beginner'
 _topics = ['structure', 'domes']
-_techniques = ['color']
+_techniques = ['color', 'circulize']
 
 from pyformex.gui.draw import *
+
 
 def run():
     wireframe()
@@ -49,7 +50,7 @@ def run():
     m = 4
     angle = 360./m
     # circulize sector
-    D = T.scale(u).circulize(angle)
+    D = T.scale(u).circulize(m)
     D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome1=D.rosette(m, angle)
     clear()
@@ -61,7 +62,7 @@ def run():
     a = sqrt(3.)/2
     D = T.shear(0, 1, 0.5).scale([1, a, 1])
     #D = T.replic2(n,n,1,a,0,1,0.5,-1)
-    D = D.scale(u).circulize(angle)
+    D = D.scale(u).circulize(m)
     D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome2=D.rosette(m, angle)
 
@@ -75,7 +76,7 @@ def run():
     T = Formex([[[0, 0], [1, 0]], [[1, 0], [a, a]], [[a, a], [0, 0]]], 3)
     D = T.replic2(n, n, 1, a, 0, 1, a, -1)
     # circulize sector
-    D = D.scale(u).circulize(angle)
+    D = D.scale(u).circulize(m)
     D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome3=D.rosette(m, angle)
 
@@ -100,7 +101,7 @@ def run():
 
     clear()
     d=1.1*r
-    draw(dome1+dome2.translate([d, 0, 0])+dome3.translate([0, d, 0])+dome4.translate([d, d, 0]))
+    draw(dome1+dome2.translate([d, 0, 0])+dome3.translate([0, -d, 0])+dome4.translate([d, -d, 0]))
 
 if __name__ == '__draw__':
     run()
