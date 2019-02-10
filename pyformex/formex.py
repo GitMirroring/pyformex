@@ -1166,7 +1166,7 @@ maxprop  = %s
             else:
                 return m.prop
 
-        f = concatenate([ F.coords for F in Flist ])
+        f = Coords.concatenate([ F.coords for F in Flist ])
 
         # Keep the available props
         prop = [F.prop for F in Flist if F.prop is not None]
@@ -1215,7 +1215,12 @@ maxprop  = %s
         {[1.0,1.0,1.0], [2.0,2.0,2.0], [3.0,3.0,3.0]} with prop [1 0 3]
 
         """
-        return Formex.concatenate([self,F])
+        if len(F) == 0:
+            return self
+        elif len(self) == 0:
+            return Formex(F.coords,F.prop,self.eltype)
+        else:
+            return Formex.concatenate([self,F])
 
 
     def _select(self,selected,**kargs):
