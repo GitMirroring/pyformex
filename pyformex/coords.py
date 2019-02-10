@@ -4019,7 +4019,7 @@ class Coords(ndarray):
         Parameters
         ----------
         fil: str or file
-            If str, ir is a file name. An open file object can also be passed
+            If str, it is a file name. An open file object can also be passed
         **kargs:
             Arguments to be passed to :func:`numpy.fromfile`.
 

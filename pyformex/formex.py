@@ -1223,6 +1223,39 @@ maxprop  = %s
             return Formex.concatenate([self,F])
 
 
+    def split(self,n=1):
+        """Split a Formex in Formices containing n elements.
+
+        Parameters
+        ----------
+        n: int
+            Number of elements per Formex
+
+        Returns
+        -------
+        list of Formices
+            A list of Formices all containing n elements, except for the last,
+            which may contain less.
+
+        Examples
+        --------
+        >>> Formex('l:111').split(2)
+        [Formex([[[ 0.,  0.,  0.],
+                [ 1.,  0.,  0.]],
+        <BLANKLINE>
+               [[ 1.,  0.,  0.],
+                [ 2.,  0.,  0.]]]), Formex([[[ 2.,  0.,  0.],
+                [ 3.,  0.,  0.]]])]
+
+        """
+        m = (self.nelems()+n-1) // n
+        if self.prop is None:
+            return [ Formex(self.coords[n*i:n*(i+1)], self.eltype) for i in range(m) ]
+        else:
+            return [ Formex(self.coords[n*i:n*(i+1)], self.prop[n*i:n*(i+1)], self.eltype) for i in range(m) ]
+
+
+
     def _select(self,selected,**kargs):
         """Return a Formex only holding the selected elements.
 
@@ -2145,15 +2178,53 @@ maxprop  = %s
 
     # TODO: returned Formex could inherit properties of parent
     # TODO: remove this and leave it to Mesh subclasses?? TriSurface, WireFrame
-    def intersectionWithPlane(self,p,n,atol=0):
-        """Return the intersection of a Formex with the plane (p,n) within tolerance atol.
+    def intersectionWithPlane(self,p,n,atol=0.):
+        """Compute the intersection of a Formex with a plane.
 
-        Currently this only works for plex-2 and plex-3 Formices.
+        Note
+        ----
+        This is currently only available for plexitude 2 (lines) and
+        3 (triangles).
 
-        The intersection of the Formex with a plane specified by a point p
-        and normal n is returned. For a plex-2 Formex (lines), the returned
-        Formex will be of plexitude 1 (points). For a plex-3 Formex
-        (triangles) the returned Formex has plexitude 2 (lines).
+        Parameters
+        ----------
+        p: array-like (3,)
+            A point in the plane
+        n: array-like (3,)
+            The normal vector on the plane.
+        atol: float
+            A tolerance value: points whose distance from the plane is less
+            than ``atol`` are considered to be lying in the plane.
+
+        Returns
+        -------
+        Formex
+            A Formex of plexitude self.nplex()-1 holding the intersection
+            with the plane (p,n). For a plex-2 Formex (lines), the returned
+            Formex has plexitude 1 (points). For a plex-3 Formex
+            (triangles) the returned Formex has plexitude 2 (lines).
+
+        See Also
+        --------
+        cutWithPlane: return parts of Formex after cutting with a plane
+
+        Examples
+        --------
+        >>> Formex('l:1212').intersectionWithPlane([0.5,0.,0.],[-1.,1.,0.])
+        Formex([[[ 0.5,  0. ,  0. ]],
+        <BLANKLINE>
+               [[ 1. ,  0.5,  0. ]],
+        <BLANKLINE>
+               [[ 1.5,  1. ,  0. ]],
+        <BLANKLINE>
+               [[ 2. ,  1.5,  0. ]]])
+        >>> Formex('3:.12.34').intersectionWithPlane([0.5,0.,0.],[1.,0.,0.])
+        Formex([[[ 0.5,  0. ,  0. ],
+                [ 0.5,  0.5,  0. ]],
+        <BLANKLINE>
+               [[ 0.5,  0.5,  0. ],
+                [ 0.5,  1. ,  0. ]]])
+
         """
         if self.nplex() == 2:
             from pyformex.geomtools import intersectionSWP
@@ -2169,36 +2240,53 @@ maxprop  = %s
             raise ValueError("Formex should be plex-2 or plex-3")
 
 
+    # TODO: The plexitude=3 case allows for multiple cutting planes.
+    # However, it is not fully correct in cases where you want to
+    # return a concave part. And in case of a convex cutting, one
+    # can just as well do the cutting one by one. Therefore, we should
+    # probably remove this possibility, because the concave case is
+    # difficult to fix. The best option is to do sequential cutting
+    # and then past the parts together again with gts.
+    # Anyhow, the docstring does not mention the multiple plane case.
+
     def cutWithPlane(self,p,n,side='',atol=None,newprops=None):
-        """Cut a Formex with the plane(s) (p,n).
+        """Cut a Formex with the plane (p,n).
 
-        .. warning:: This method currently only works for plexitude 2 or 3!
+        Note
+        ----
+        This is currently only available for plexitude 2 (lines) and
+        3 (triangles).
 
-        Parameters:
+        Parameters
+        ----------
+        p: array-like (3,)
+            A point in the cutting plane.
+        n: array-like (3,)
+            The normal vector to the cutting plane.
+        side: str, one of '', '+' or '-'
+            Specifies which side of the plane should be returned.
+            If an empty string (default), both sides are returned.
+            If '+' or '-', only the part at the positive, resp. negative
+            side of the plane (as defined by its normal) is returned.
 
-        - `p`, `n`: a point and normal vector defining the cutting plane.
-          In case of a Formex of plexitude 2, both `p` and `n` have shape (3,).
-          In case of plexitude 3, `p` and/or `n` can be sequences of
-          points, resp. vectors, allowing cutting with multiple planes.
-          Both `p` and `n` can have shape (3) or (nplanes,3).
-        - `side`: either an empty string, or one of '+' or '-'. In the latter
-          cases, only the part at the positive, resp. negative side of the
-          plane (as defined by its normal) is returned. The (default) empty
-          string makes both parts being returned as a tuple (pos,neg).
+        Returns
+        -------
+        Fpos: Formex
+            Formex with the part of the Formex at the positive side of the plane.
+            This part is not returned is side=='-'.
+        Fneg: Formex
+            Formex with the part of the Formex at the negative side of the plane.
+            This part is not returned is side=='+'.
 
+        Notes
+        -----
+        Elements of the input Formex that are lying completely on one side
+        of the plane will return unaltered. Elements that are cut by the
+        plane are split up into multiple parts.
 
-        Returns:
-
-          The default return value is a tuple of two Formices of the same
-          plexitude as the input: (Fpos,Fneg), where Fpos is the part of the
-          Formex at the positive side of the plane (as defined by the normal
-          vector), and Fneg is the part at the negative side.
-          Elements of the input Formex that are lying completely on one side
-          of the plane will return unaltered. Elements that are crossing the
-          plane will be cut and split up into multiple parts.
-
-          When side = '+' or '-' (or 'positive'or 'negative'), only one
-          of the sides is returned.
+        See Also
+        --------
+        intersectionWithPlane: return intersection of Formex and plane
 
         """
         if atol is None:
@@ -2214,25 +2302,26 @@ maxprop  = %s
 
 #################### Misc Operations #########################################
 
-    def split(self,n=1):
-        """Split a Formex in subFormices containing n elements.
-
-        The number of elements in the Formex should be a multiple of n.
-        Returns a list of Formices each comprising n elements.
-        """
-        if self.nelems() % n != 0:
-            raise RuntimeError("Number of elements should be integer multiple of n")
-        m = self.nelems()//n
-        if self.prop is None:
-            return [ Formex(self.coords[n*i:n*(i+1)], self.eltype) for i in range(m) ]
-        else:
-            return [ Formex(self.coords[n*i:n*(i+1)], self.prop[n*i:n*(i+1)], self.eltype) for i in range(m) ]
-
-
     def lengths(self):
         """Compute the length of all elements of a 2-plex Formex.
 
         The length of an element is the distance between its two points.
+
+        Returns
+        -------
+        float array (self.nelem(),)
+            An array with the length of each element.
+
+        Raises
+        ------
+        ValueError
+            If the Formex is not of plexitude 2.
+
+        Examples
+        --------
+        >>> Formex('l:127').lengths()
+        array([ 1.  ,  1.  ,  1.41], dtype=float32)
+
         """
         if self.nplex() != 2:
             raise ValueError("Expected a 2-plex Formex, got %s" % self.nplex())
@@ -2243,8 +2332,24 @@ maxprop  = %s
     def areas(self):
         """Compute the areas of all elements of a 3-plex Formex.
 
-        The area of an element is the aread of the triangle formed by its
+        The area of an element is the area of the triangle formed by its
         three points.
+
+        Returns
+        -------
+        float array (self.nelem(),)
+            An array with the area of each element.
+
+        Raises
+        ------
+        ValueError
+            If the Formex is not of plexitude 3.
+
+        Examples
+        --------
+        >>> Formex('3:.12.34').areas()
+        array([ 0.5,  0.5], dtype=float32)
+
         """
         if self.nplex() != 3:
             raise ValueError("Expected a 3-plex Formex, got %s" % self.nplex())
@@ -2256,7 +2361,23 @@ maxprop  = %s
         """Compute the volume of all elements of a 4-plex Formex.
 
         The volume of an element is the volume of the tetraeder formed
-        by its points.
+        by its 4 points.
+
+        Returns
+        -------
+        float array (self.nelem(),)
+            An array with the volume of each element.
+
+        Raises
+        ------
+        ValueError
+            If the Formex is not of plexitude 4.
+
+        Examples
+        --------
+        >>> Formex('4:164I').volumes()
+        array([ 0.17], dtype=float32)
+
         """
         if self.nplex() != 4:
             raise ValueError("Expected a 4-plex Formex, got %s" % self.nplex())
@@ -2270,39 +2391,96 @@ maxprop  = %s
     # See also Geometry.read and Geometry.write
     #
 
-
     @classmethod
-    def fromstring(clas,fil,sep=' ',nplex=1,ndim=3,count=-1):
-        """Create a :class:`Formex` from coodinates in a string.
+    def fromstring(clas,s,sep=' ',nplex=1,ndim=3,count=-1):
+        """Create a :class:`Formex` reading coordinates from a string.
 
         This uses the :meth:`Coords.fromstring` method to read coordinates
         from a string and restructures them into a Formex of the specified
         plexitude.
 
-        Parameters:
+        Parameters
+        ----------
+        s: str
+            A string containing a single sequence of float numbers separated
+            by whitespace and a possible separator string.
+        sep: str, optional
+            The separator used between the coordinates. If not a space,
+            all extra whitespace is ignored.
+        nplex: int, optional
+            Plexitude of the elements to be read.
+        ndim: int, optional
+            Number of coordinates per point. Should be 1, 2 or 3 (default).
+            If 1, resp. 2, the coordinate string only holds x, resp. x,y
+            values.
+        count: int, optional
+            Total number of coordinates to read. This should be a multiple
+            of `ndim`. The default is to read all the coordinates in the
+            string.
 
-        - `fil`: a string containing a single sequence of float numbers separated
-          by whitespace and a possible separator string.
-        - `sep`: the separator used between the coordinates. If not a space,
-          all extra whitespace is ignored.
-        - `ndim`: number of coordinates per point. Should be 1, 2 or 3 (default).
-          If 1, resp. 2, the coordinate string only holds x, resp. x,y values.
-        - `count`: total number of coordinates to read. This should be a multiple
-          of 3. The default is to read all the coordinates in the string.
-          ``count`` can be used to force an error condition if the string
-          does not contain the expected number of values.
+        Returns
+        -------
+        Formex
+            A Formex object of the given plexitude, with the coordinates
+            read from the string.
 
-        The return value is a :class:`~coords.Coords` object.
+        Raises
+        ------
+        ValueError
+            If count was provided and the string does not contain that exact
+            number of coordinates.
+            If the number of points read is not a multiple of nplex.
+
+        Examples
+        --------
+        >>> Formex.fromstring('4 0 0 3 1 2 6 5 7',nplex=3)
+        Formex([[[ 4.,  0.,  0.],
+                [ 3.,  1.,  2.],
+                [ 6.,  5.,  7.]]])
+
         """
-        x = Coords.fromstring(fil, sep=sep, ndim=ndim, count=count)
+        x = Coords.fromstring(s, sep=sep, ndim=ndim, count=count)
         if x.shape[0] % nplex != 0:
             raise RuntimeError("Number of points read: %s, expected a multiple of %s!" % (x.shape[0], nplex))
         return Formex(x.reshape(-1, nplex, 3))
 
 
     @classmethod
-    def fromfile(clas,fil,sep=' ',nplex=1):
-        """Read the coordinates of a Formex from a file"""
+    def fromfile(clas,fil,nplex=1,**kargs):
+        """Read the coordinates of a Formex from a file
+
+        This uses :meth:`Coords.fromfile` to read coordinates from a file
+        and create a Formex of the specified plexitude.
+        Coordinates X, Y and Z for subsequent points
+        are read from the file. The total number of coordinates on the file
+        should be a multiple of 3.
+
+        Parameters
+        ----------
+        fil: str or file
+            If str, it is a file name. An open file object can also be passed
+        nplex: int, optional
+            Plexitude of the elements to be read.
+        **kargs:
+            Arguments to be passed to :func:`numpy.fromfile`.
+
+        Returns
+        -------
+        Formex
+            A Formex object of the given plexitude, with the coordinates
+            read from the specified file.
+
+        Raises
+        ------
+        ValueError
+            If the number of coordinates read is not a multiple of 3 * nplex.
+
+        See Also
+        --------
+        Coords.fromfile: read a Coords object from file
+        numpy.fromfile: read an array to file
+
+        """
         x = Coords.fromfile(fil, sep=sep)
         if x.shape[0] % nplex != 0:
             raise RuntimeError("Number of points read: %s, should be multiple of %s!" % (x.shape[0], nplex))
@@ -2454,9 +2632,6 @@ def cut2AtPlane(F,p,n,side='',atol=None,newprops=None):
     if newprops:
        A.setProp(newprops[0])
        B.setProp(newprops[1])
-    ## print("Elements in F: %s" % F.nelems())
-    ## print("Elements in A: %s" % A.nelems())
-    ## print("Elements in B: %s" % B.nelems())
 
     if cutting.any():
         G = F.clip(cutting)
@@ -2474,9 +2649,6 @@ def cut2AtPlane(F,p,n,side='',atol=None,newprops=None):
         A += G
         B += H
 
-        ## print("Elements in G: %s" % G.nelems())
-        ## print("Elements in A: %s" % A.nelems())
-        ## print("Elements in B: %s" % B.nelems())
     return _select_side(side, [ A, B ])
 
 
@@ -2549,11 +2721,11 @@ def cut3AtPlane(F,p,n,side='',atol=None,newprops=None):
         if F_cut.nelems() != 0:
             if nplanes == 1:
                 if side == '+':
-                    F_pos += cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
+                    F_pos += _cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
                 elif side == '-':
-                    F_neg += cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
+                    F_neg += _cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
                 elif side == '':
-                    cut_pos, cut_neg = cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
+                    cut_pos, cut_neg = _cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
                     F_pos += cut_pos
                     F_neg += cut_neg
             elif nplanes > 1:
@@ -2569,9 +2741,9 @@ def cut3AtPlane(F,p,n,side='',atol=None,newprops=None):
                     R = S.clip(t) # save elements completely at positive side of plane i
                     S = S.cclip(t) # save elements that will be cut by plane i
                     if side == '+':
-                        cut_pos = cutElements3AtPlane(S, p[i], n[i], newprops, '+', atol)
+                        cut_pos = _cutElements3AtPlane(S, p[i], n[i], newprops, '+', atol)
                     elif side in '-':
-                        cut_pos, cut_neg = cutElements3AtPlane(S, p[i], n[i], newprops, '', atol)
+                        cut_pos, cut_neg = _cutElements3AtPlane(S, p[i], n[i], newprops, '', atol)
                         F_neg += cut_neg
                     S = R + cut_pos
                 F_pos += S
@@ -2579,7 +2751,7 @@ def cut3AtPlane(F,p,n,side='',atol=None,newprops=None):
     return _select_side(side, [ F_pos, F_neg ])
 
 
-def cutElements3AtPlane(F,p,n,newprops=None,side='',atol=0.):
+def _cutElements3AtPlane(F,p,n,newprops=None,side='',atol=0.):
     """This function needs documentation.
 
     Should it be called by the user? or only via cut3AtPlane?

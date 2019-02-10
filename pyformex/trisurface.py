@@ -1409,6 +1409,8 @@ Quality: %s .. %s
         # Remember triangles with all vertices at same side
         # Elements completely in the plane end up in both parts.
         # BV: SHOULD WE CHANGE THIS???
+        # TODO: put them only in negative?, as the volume is at the
+        # negative side of the elements.
         all_p = p_posin[self.elems].all(axis=-1)
         all_n = p_negin[self.elems].all(axis=-1)
         S = self.cclip(all_p+all_n, compact=False)  # DOES THIS COMPACT? NO
