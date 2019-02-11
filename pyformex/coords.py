@@ -3653,7 +3653,7 @@ class Coords(ndarray):
         from pyformex.lib import misc
         if self.size == 0:
             # allow empty coords sets
-            return self, array([], dtype=Int).reshape(self.pshape())
+            return Coords(), array([], dtype=Int).reshape(self.pshape())
 
         if repeat:
             # Apply twice with different shift value
