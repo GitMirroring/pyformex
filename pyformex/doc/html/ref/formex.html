@@ -1047,6 +1047,33 @@ one operation.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="formex.Formex.split">
+<code class="descname">split</code><span class="sig-paren">(</span><em>n=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.split" title="Permalink to this definition">¶</a></dt>
+<dd><p>Split a Formex in Formices containing n elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<em>int</em>) – Number of elements per Formex</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list of Formices</em> – A list of Formices all containing n elements, except for the last,
+which may contain less.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:111&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">[Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">        [ 1.,  0.,  0.]],</span>
+
+<span class="go">       [[ 1.,  0.,  0.],</span>
+<span class="go">        [ 2.,  0.,  0.]]]), Formex([[[ 2.,  0.,  0.],</span>
+<span class="go">        [ 3.,  0.,  0.]]])]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="formex.Formex.selectNodes">
 <code class="descname">selectNodes</code><span class="sig-paren">(</span><em>idx</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.selectNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extract a Formex holding only some points of the parent.</p>
@@ -1143,13 +1170,33 @@ parent element. The eltype of the returned Formex is None.</td>
 <dt id="formex.Formex.removeDuplicate">
 <code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em>, <em>rtol=1e-05</em>, <em>atol=1e-08</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which holds only the unique elements.</p>
-<p>Two elements are considered equal when all its points are (nearly)
-coincident. By default any permutation of point order is also allowed.</p>
-<p>Two coordinate value are considered equal if they are both small
-compared to atol or if their difference divided by the second value
-is small compared to rtol.</p>
-<p>If permutations is set False, two elements are not considered equal
-if one’s points are a permutation of the other’s.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>permutations</strong> (<em>str</em>) – <p>Defines which permutations of the element points are allowed
+while still considering the elements equal. Possible values are:</p>
+<ul>
+<li>’none’: no permutations are allowed: elements must have
+matching points at all locations. This is the default;</li>
+<li>’roll’: rolling is allowed. Elements that can be transformed into
+each other by rolling their points are considered equal;</li>
+<li>’all’: any permutation of the same points will be considered an
+equal element.</li>
+</ul>
+</li>
+<li><strong>rtol</strong> (<em>float</em><em>, </em><em>optional</em>) – Relative tolerance used when considering two points being equal.</li>
+<li><strong>atol</strong> (<em>float</em><em>, </em><em>optional</em>) – Absolute tolerance used when considering two points being equal.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">rtol</span></code> and <code class="docutils literal notranslate"><span class="pre">atol</span></code> are passed to <a class="reference internal" href="coords.html#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fuse()</span></code></a> to find
+equal points. <code class="docutils literal notranslate"><span class="pre">permutation</span></code> is passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.unique()</span></code>
+to remove the duplicates.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:111&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">removeDuplicate</span><span class="p">())</span>
@@ -1255,25 +1302,32 @@ the test.</p>
 <dl class="method">
 <dt id="formex.Formex.shrink">
 <code class="descname">shrink</code><span class="sig-paren">(</span><em>factor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.shrink" title="Permalink to this definition">¶</a></dt>
-<dd><p>Shrink each element with respect to its own center.</p>
-<p>Each element is scaled with the given factor in a local coordinate
-system with origin at the element center. The element center is the
-mean of all its nodes.
-The shrink operation is typically used (with a factor around 0.9) in
-wireframe draw mode to show all elements disconnected. A factor above
-1.0 will grow the elements.</p>
-</dd></dl>
+<dd><p>Scale all elements with respect to their own center.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>factor</strong> (<em>float</em>) – Scaling factor for the elements. A value &lt; 1.0 will shrink the
+elements, while a facter &gt; 1.0 will enlarge them.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – A Formex where each element has been scaled with the specified
+factor in local axes with origin at the element’s center.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This operation is called ‘shrink’ because it is commonly used
+with a factor smaller that 1 (often around 0.9) to draw an exploded
+view where touching elements are disconnected.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:12&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">shrink</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="go">Formex([[[ 0.1,  0. ,  0. ],</span>
+<span class="go">         [ 0.9,  0. ,  0. ]],</span>
 
-<dl class="method">
-<dt id="formex.Formex.circulize">
-<code class="descname">circulize</code><span class="sig-paren">(</span><em>angle</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.circulize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.circulize" title="Permalink to this definition">¶</a></dt>
-<dd><p>Transform a linear sector into a circular one.</p>
-<p>A sector of the (0,1) plane with given angle, starting from the 0 axis,
-is transformed as follows: points on the sector borders remain in
-place. Points inside the sector are projected from the center on the
-circle through the intersection points of the sector border axes and
-the line through the point and perpendicular to the bisector of the
-angle. See Diamatic example.</p>
+<span class="go">        [[ 1. ,  0.1,  0. ],</span>
+<span class="go">         [ 1. ,  0.9,  0. ]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1836,59 +1890,104 @@ to specifying <code class="docutils literal notranslate"><span class="pre">div=a
 
 <dl class="method">
 <dt id="formex.Formex.intersectionWithPlane">
-<code class="descname">intersectionWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>atol=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.intersectionWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.intersectionWithPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the intersection of a Formex with the plane (p,n) within tolerance atol.</p>
-<p>Currently this only works for plex-2 and plex-3 Formices.</p>
-<p>The intersection of the Formex with a plane specified by a point p
-and normal n is returned. For a plex-2 Formex (lines), the returned
-Formex will be of plexitude 1 (points). For a plex-3 Formex
+<code class="descname">intersectionWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.intersectionWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.intersectionWithPlane" title="Permalink to this definition">¶</a></dt>
+<dd><p>Compute the intersection of a Formex with a plane.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is currently only available for plexitude 2 (lines) and
+3 (triangles).</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>p</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – A point in the plane</li>
+<li><strong>n</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The normal vector on the plane.</li>
+<li><strong>atol</strong> (<em>float</em>) – A tolerance value: points whose distance from the plane is less
+than <code class="docutils literal notranslate"><span class="pre">atol</span></code> are considered to be lying in the plane.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex of plexitude self.nplex()-1 holding the intersection
+with the plane (p,n). For a plex-2 Formex (lines), the returned
+Formex has plexitude 1 (points). For a plex-3 Formex
 (triangles) the returned Formex has plexitude 2 (lines).</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.cutWithPlane" title="formex.Formex.cutWithPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cutWithPlane()</span></code></a></dt>
+<dd>return parts of Formex after cutting with a plane</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1212&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<span class="go">Formex([[[ 0.5,  0. ,  0. ]],</span>
+
+<span class="go">       [[ 1. ,  0.5,  0. ]],</span>
+
+<span class="go">       [[ 1.5,  1. ,  0. ]],</span>
+
+<span class="go">       [[ 2. ,  1.5,  0. ]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<span class="go">Formex([[[ 0.5,  0. ,  0. ],</span>
+<span class="go">        [ 0.5,  0.5,  0. ]],</span>
+
+<span class="go">       [[ 0.5,  0.5,  0. ],</span>
+<span class="go">        [ 0.5,  1. ,  0. ]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.cutWithPlane">
 <code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.cutWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.cutWithPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cut a Formex with the plane(s) (p,n).</p>
-<div class="admonition warning">
-<p class="first admonition-title">Warning</p>
-<p class="last">This method currently only works for plexitude 2 or 3!</p>
+<dd><p>Cut a Formex with the plane (p,n).</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is currently only available for plexitude 2 (lines) and
+3 (triangles).</p>
 </div>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>p</cite>, <cite>n</cite>: a point and normal vector defining the cutting plane.
-In case of a Formex of plexitude 2, both <cite>p</cite> and <cite>n</cite> have shape (3,).
-In case of plexitude 3, <cite>p</cite> and/or <cite>n</cite> can be sequences of
-points, resp. vectors, allowing cutting with multiple planes.
-Both <cite>p</cite> and <cite>n</cite> can have shape (3) or (nplanes,3).</li>
-<li><cite>side</cite>: either an empty string, or one of ‘+’ or ‘-‘. In the latter
-cases, only the part at the positive, resp. negative side of the
-plane (as defined by its normal) is returned. The (default) empty
-string makes both parts being returned as a tuple (pos,neg).</li>
-</ul>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body">The default return value is a tuple of two Formices of the same
-plexitude as the input: (Fpos,Fneg), where Fpos is the part of the
-Formex at the positive side of the plane (as defined by the normal
-vector), and Fneg is the part at the negative side.
-Elements of the input Formex that are lying completely on one side
-of the plane will return unaltered. Elements that are crossing the
-plane will be cut and split up into multiple parts.<p>When side = ‘+’ or ‘-‘ (or ‘positive’or ‘negative’), only one
-of the sides is returned.</p>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>p</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – A point in the cutting plane.</li>
+<li><strong>n</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The normal vector to the cutting plane.</li>
+<li><strong>side</strong> (<em>str</em><em>, </em><em>one of ''</em><em>, </em><em>'+'</em><em> or </em><em>'-'</em>) – Specifies which side of the plane should be returned.
+If an empty string (default), both sides are returned.
+If ‘+’ or ‘-‘, only the part at the positive, resp. negative
+side of the plane (as defined by its normal) is returned.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>Fpos</strong> (<em>Formex</em>) – Formex with the part of the Formex at the positive side of the plane.
+This part is not returned is side==’-‘.</li>
+<li><strong>Fneg</strong> (<em>Formex</em>) – Formex with the part of the Formex at the negative side of the plane.
+This part is not returned is side==’+’.</li>
+</ul>
+</p>
 </td>
 </tr>
 </tbody>
 </table>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.split">
-<code class="descname">split</code><span class="sig-paren">(</span><em>n=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.split" title="Permalink to this definition">¶</a></dt>
-<dd><p>Split a Formex in subFormices containing n elements.</p>
-<p>The number of elements in the Formex should be a multiple of n.
-Returns a list of Formices each comprising n elements.</p>
+<p class="rubric">Notes</p>
+<p>Elements of the input Formex that are lying completely on one side
+of the plane will return unaltered. Elements that are cut by the
+plane are split up into multiple parts.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.intersectionWithPlane" title="formex.Formex.intersectionWithPlane"><code class="xref py py-meth docutils literal notranslate"><span class="pre">intersectionWithPlane()</span></code></a></dt>
+<dd>return intersection of Formex and plane</dd>
+</dl>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1896,14 +1995,44 @@ Returns a list of Formices each comprising n elements.</p>
 <code class="descname">lengths</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.lengths"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.lengths" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the length of all elements of a 2-plex Formex.</p>
 <p>The length of an element is the distance between its two points.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>float array (self.nelem(),)</em> – An array with the length of each element.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If the Formex is not of plexitude 2.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:127&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span><span class="p">()</span>
+<span class="go">array([ 1.  ,  1.  ,  1.41], dtype=float32)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="formex.Formex.areas">
 <code class="descname">areas</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.areas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.areas" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the areas of all elements of a 3-plex Formex.</p>
-<p>The area of an element is the aread of the triangle formed by its
+<p>The area of an element is the area of the triangle formed by its
 three points.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>float array (self.nelem(),)</em> – An array with the area of each element.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If the Formex is not of plexitude 3.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">areas</span><span class="p">()</span>
+<span class="go">array([ 0.5,  0.5], dtype=float32)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1911,42 +2040,108 @@ three points.</p>
 <code class="descname">volumes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.volumes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.volumes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the volume of all elements of a 4-plex Formex.</p>
 <p>The volume of an element is the volume of the tetraeder formed
-by its points.</p>
+by its 4 points.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>float array (self.nelem(),)</em> – An array with the volume of each element.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If the Formex is not of plexitude 4.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:164I&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volumes</span><span class="p">()</span>
+<span class="go">array([ 0.17], dtype=float32)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.fromstring">
-<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fromstring"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fromstring" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> from coodinates in a string.</p>
+<em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>s</em>, <em>sep=' '</em>, <em>nplex=1</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fromstring"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fromstring" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a> reading coordinates from a string.</p>
 <p>This uses the <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.fromstring()</span></code> method to read coordinates
 from a string and restructures them into a Formex of the specified
 plexitude.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fil</cite>: a string containing a single sequence of float numbers separated
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>s</strong> (<em>str</em>) – A string containing a single sequence of float numbers separated
 by whitespace and a possible separator string.</li>
-<li><cite>sep</cite>: the separator used between the coordinates. If not a space,
+<li><strong>sep</strong> (<em>str</em><em>, </em><em>optional</em>) – The separator used between the coordinates. If not a space,
 all extra whitespace is ignored.</li>
-<li><cite>ndim</cite>: number of coordinates per point. Should be 1, 2 or 3 (default).
-If 1, resp. 2, the coordinate string only holds x, resp. x,y values.</li>
-<li><cite>count</cite>: total number of coordinates to read. This should be a multiple
-of 3. The default is to read all the coordinates in the string.
-<code class="docutils literal notranslate"><span class="pre">count</span></code> can be used to force an error condition if the string
-does not contain the expected number of values.</li>
+<li><strong>nplex</strong> (<em>int</em><em>, </em><em>optional</em>) – Plexitude of the elements to be read.</li>
+<li><strong>ndim</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of coordinates per point. Should be 1, 2 or 3 (default).
+If 1, resp. 2, the coordinate string only holds x, resp. x,y
+values.</li>
+<li><strong>count</strong> (<em>int</em><em>, </em><em>optional</em>) – Total number of coordinates to read. This should be a multiple
+of <cite>ndim</cite>. The default is to read all the coordinates in the
+string.</li>
 </ul>
-<p>The return value is a <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>Formex</em> – A Formex object of the given plexitude, with the coordinates
+read from the string.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If count was provided and the string does not contain that exact
+number of coordinates.
+If the number of points read is not a multiple of nplex.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="s1">&#39;4 0 0 3 1 2 6 5 7&#39;</span><span class="p">,</span><span class="n">nplex</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Formex([[[ 4.,  0.,  0.],</span>
+<span class="go">        [ 3.,  1.,  2.],</span>
+<span class="go">        [ 6.,  5.,  7.]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="formex.Formex.fromfile">
-<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>sep=' '</em>, <em>nplex=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fromfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fromfile" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>nplex=1</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.fromfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.fromfile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the coordinates of a Formex from a file</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="formex.Formex.actor">
-<code class="descname">actor</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.actor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.actor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a drawable representation of the Formex</p>
+<p>This uses <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.fromfile()</span></code> to read coordinates from a file
+and create a Formex of the specified plexitude.
+Coordinates X, Y and Z for subsequent points
+are read from the file. The total number of coordinates on the file
+should be a multiple of 3.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>fil</strong> (<em>str</em><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
+<li><strong>nplex</strong> (<em>int</em><em>, </em><em>optional</em>) – Plexitude of the elements to be read.</li>
+<li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>Formex</em> – A Formex object of the given plexitude, with the coordinates
+read from the specified file.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If the number of coordinates read is not a multiple of 3 * nplex.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.fromfile()</span></code></dt>
+<dd>read a Coords object from file</dd>
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></dt>
+<dd>read an array to file</dd>
+</dl>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -1957,93 +2152,93 @@ does not contain the expected number of values.</li>
 <dt id="formex.connect">
 <code class="descclassname">formex.</code><code class="descname">connect</code><span class="sig-paren">(</span><em>Flist</em>, <em>nodid=None</em>, <em>bias=None</em>, <em>loop=False</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#connect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.connect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex which connects the Formices in list.</p>
-<p>Flist is a list of formices, nodid is an optional list of nod ids and
-bias is an optional list of element bias values. All lists should have
-the same length.
-The returned Formex has a plexitude equal to the number of
-formices in list. Each element of the Formex consist of a node from
-the corresponding element of each of the formices in list. By default
-this will be the first node of that element, but a nodid list may be
-given to specify the node id to be used for each of the formices.
-Finally, a list of bias values may be given to specify an offset in
-element number for the subsequent formices.
-If loop==False, the order of the Formex will be the minimum order of
-the formices in Flist, each minus its respective bias. By setting
-loop=True however, each Formex will loop around if its end is
-encountered, and the order of the result is the maximum order in Flist.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="formex.cut2AtPlane">
-<code class="descclassname">formex.</code><code class="descname">cut2AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cut2AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cut2AtPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns all elements of the Formex cut at plane.</p>
-<p>F is a Formex of plexitude 2.
-p is a point specified by 3 coordinates.
-n is the normal vector to a plane, specified by 3 components.</p>
-<p>The return value is:</p>
-<ul class="simple">
-<li>with side = ‘+’ or ‘-‘ or ‘positive’or ‘negative’ :
-a Formex of the same plexitude with all elements
-located completely at the positive/negative side of the plane(s) (p,n)
-retained, all elements lying completely at the negative/positive side
-removed and the elements intersecting the plane(s) replaced by new
-elements filling up the parts at the positive/negative side.</li>
-<li>with side = ‘’: two Formices of the same plexitude, one representing
-the positive side and one representing the negative side.</li>
+<p>Creates a Formex of any plexitude by combining corresponding
+points from a number of Formices.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>Flist</strong> (<em>list of Formices</em>) – The Formices to connect. The number of Formices in the list will
+be the plexitude of the newly created Formex. One point of an element
+in each Formex is taken to create a new element in the output Formex.</li>
+<li><strong>nodid</strong> (<em>list of int</em><em>, </em><em>optional</em>) – List of point indices to be used from each of the input Formices.
+If provided, the list should have the same length as <code class="docutils literal notranslate"><span class="pre">Flist</span></code>.
+The default is to use the first point of each element.</li>
+<li><strong>bias</strong> (<em>list of int</em><em>, </em><em>optional</em>) – List of element bias values for each of the input Formices. Element
+iteration in the Formices will start at this number.
+If provided,, the list should have the same length as <code class="docutils literal notranslate"><span class="pre">Flist</span></code>.
+The default is to start at element 0.</li>
+<li><strong>loop</strong> (<em>bool</em>) – If False (default), element generation will stop when the first
+input Formex runs out of elements. If True, element iteration in the
+shorted Formices will wrap around until all elements in all
+Formices have been used.</li>
 </ul>
-<p>To avoid roundoff errors and creation of very small elements,
-a tolerance can be specified. Points lying within the tolerance
-distance will be considered lying in the plane, and no cutting near
-these points.</p>
-</dd></dl>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><p><em>Formex</em> – A Formex with plexitude equal to <code class="docutils literal notranslate"><span class="pre">len(Flist)</span></code>.
+Each element of the Formex consists of a point from the corresponding
+element of each of the Formices in list. By default
+this is the first point of that element, but a <code class="docutils literal notranslate"><span class="pre">nodid</span></code> list may
+specify another point index.
+Corresponding elements in the Formices are by default those with the
+same element index; the <code class="docutils literal notranslate"><span class="pre">bias</span></code> argument may specify another value
+to start the element indexing for each of the input Formices.</p>
+<p>If loop is False (default), the number of elements is the minimum
+over all Formices of the number of elements minus the corresponding
+bias. If loop is True, the number of elements is the maximum of the
+number of elements of all input Formices.</p>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>See also example Connect.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;1:1111&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:222&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">G</span><span class="p">])</span>
+<span class="go">Formex([[[ 1.,  0.,  0.],</span>
+<span class="go">         [ 0.,  0.,  0.]],</span>
 
-<dl class="function">
-<dt id="formex.cut3AtPlane">
-<code class="descclassname">formex.</code><code class="descname">cut3AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>side=''</em>, <em>atol=None</em>, <em>newprops=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cut3AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cut3AtPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns all elements of the Formex cut at plane(s).</p>
-<p>F is a Formex of plexitude 3.
-p is a point or a list of points.
-n is the normal vector to a plane or a list of normal vectors.
-Both p and n have shape (3) or (npoints,3).</p>
-<p>The return value is:</p>
-<ul class="simple">
-<li>with side=’+’ or ‘-‘ or ‘positive’or ‘negative’ :
-a Formex of the same plexitude with all elements
-located completely at the positive/negative side of the plane(s) (p,n)
-retained, all elements lying completely at the negative/positive side
-removed and the elements intersecting the plane(s) replaced by new
-elements filling up the parts at the positive/negative side.</li>
-<li>with side=’‘: two Formices of the same plexitude, one representing
-the positive side and one representing the negative side.</li>
-</ul>
-<p>Let <img class="math" src="../_images/math/7e7c6d34b58912d8410cce5e17858ea112f514e4.png" alt="dist"/> be the signed distance of the vertices to a plane.
-The elements located completely at the positive or negative side of
-a plane have three vertices for which <img class="math" src="../_images/math/a1e580ac3d17d32f0cf447bc08d3696afbc8b653.png" alt="|dist|&gt;atol"/>.
-The elements intersecting a plane can have one or more vertices for which
-<img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>.
-These vertices are projected on the plane so that their distance is zero.</p>
-<p>If the Formex has a property set, the new elements will get the property
-numbers defined in newprops. This is a list of 7 property numbers flagging
-elements with following properties:</p>
-<ol class="arabic simple" start="0">
-<li>no vertices with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>, triangle after cut</li>
-<li>no vertices with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>, triangle 1 from quad after cut</li>
-<li>no vertices with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>, triangle 2 from quad after cut</li>
-<li>one vertex with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>, two vertices at pos. or neg. side</li>
-<li>one vertex with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>, one vertex at pos. side, one at neg.</li>
-<li>two vertices with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/>, one vertex at pos. or neg. side</li>
-<li>three vertices with <img class="math" src="../_images/math/97d06359ecd392ca10d21fe2896790f0fa5e4023.png" alt="|dist|&lt;atol"/></li>
-</ol>
-</dd></dl>
+<span class="go">        [[ 2.,  0.,  0.],</span>
+<span class="go">         [ 0.,  1.,  0.]],</span>
 
-<dl class="function">
-<dt id="formex.cutElements3AtPlane">
-<code class="descclassname">formex.</code><code class="descname">cutElements3AtPlane</code><span class="sig-paren">(</span><em>F</em>, <em>p</em>, <em>n</em>, <em>newprops=None</em>, <em>side=''</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#cutElements3AtPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.cutElements3AtPlane" title="Permalink to this definition">¶</a></dt>
-<dd><p>This function needs documentation.</p>
-<p>Should it be called by the user? or only via cut3AtPlane?
-For now, lets suppose the last, so no need to check arguments here.</p>
-<p>newprops should be a list of 7 values: each an integer or None
-side is either ‘+’, ‘-‘ or ‘’</p>
+<span class="go">        [[ 3.,  0.,  0.],</span>
+<span class="go">         [ 0.,  2.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">G</span><span class="p">],</span><span class="n">nodid</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">Formex([[[ 1.,  0.,  0.],</span>
+<span class="go">         [ 0.,  1.,  0.]],</span>
+
+<span class="go">        [[ 2.,  0.,  0.],</span>
+<span class="go">         [ 0.,  2.,  0.]],</span>
+
+<span class="go">        [[ 3.,  0.,  0.],</span>
+<span class="go">         [ 0.,  3.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">],</span><span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">Formex([[[ 1.,  0.,  0.],</span>
+<span class="go">         [ 2.,  0.,  0.]],</span>
+
+<span class="go">        [[ 2.,  0.,  0.],</span>
+<span class="go">         [ 3.,  0.,  0.]],</span>
+
+<span class="go">        [[ 3.,  0.,  0.],</span>
+<span class="go">         [ 4.,  0.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">],</span><span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">Formex([[[ 1.,  0.,  0.],</span>
+<span class="go">         [ 2.,  0.,  0.]],</span>
+
+<span class="go">        [[ 2.,  0.,  0.],</span>
+<span class="go">         [ 3.,  0.,  0.]],</span>
+
+<span class="go">        [[ 3.,  0.,  0.],</span>
+<span class="go">         [ 4.,  0.,  0.]],</span>
+
+<span class="go">        [[ 4.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </div>
@@ -2079,7 +2274,7 @@ side is either ‘+’, ‘-‘ or ‘’</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 08, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

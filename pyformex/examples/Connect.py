@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -36,7 +36,7 @@ _techniques = ['connect', 'color']
 from pyformex.gui.draw import *
 from pyformex import simple
 
-def run():
+def main():
     clear()
     linewidth(2)
     flatwire()
@@ -144,6 +144,14 @@ def run():
     export({'surface-1':S})
     setDrawOptions({'bbox':'auto'})
 
+
+def run():
+    save_delay = delay(2)
+    main()
+    delay(save_delay)
+
+
 if __name__ == '__draw__':
     run()
+
 # End

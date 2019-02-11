@@ -1428,7 +1428,7 @@
 <span class="sd">        one or two parallel planes. This method is very convenient in clipping</span>
 <span class="sd">        a Coords in a specified direction. In most cases the clipping</span>
 <span class="sd">        direction is one of the global coordinate axes, but a general</span>
-<span class="sd">        direction may be used as well. The default (0) uses the global x-axis.</span>
+<span class="sd">        direction may be used as well.</span>
 
 <span class="sd">        Testing along global axis directions is highly efficient. It tests</span>
 <span class="sd">        whether the corresponding coordinate is above or equal to the `min`</span>
@@ -1441,7 +1441,7 @@
 <span class="sd">        dir: a single int or a float array-like (3,)</span>
 <span class="sd">            The direction in which to measure distances. If an int, it is</span>
 <span class="sd">            one of the global axes (0,1,2). Else it is a vector with 3</span>
-<span class="sd">            components.</span>
+<span class="sd">            components. The default direction is the global x-axis.</span>
 <span class="sd">        min: float or point-like, optional</span>
 <span class="sd">            Position of the minimal clipping plane.</span>
 <span class="sd">            If `dir` is an int, this is a single float giving the coordinate</span>
@@ -1497,9 +1497,9 @@
 
         <span class="k">if</span> <span class="n">array</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">T1</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">&gt;</span> <span class="p">(</span><span class="nb">min</span> <span class="o">-</span> <span class="n">atol</span><span class="p">)</span>
+                <span class="n">T1</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="nb">min</span> <span class="o">-</span> <span class="n">atol</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">T2</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">&lt;</span> <span class="p">(</span><span class="nb">max</span> <span class="o">+</span> <span class="n">atol</span><span class="p">)</span>
+                <span class="n">T2</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="nb">max</span> <span class="o">+</span> <span class="n">atol</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">T1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distanceFromPlane</span><span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span> <span class="o">&gt;</span> <span class="o">-</span> <span class="n">atol</span>
@@ -1628,7 +1628,7 @@
         <span class="k">return</span> <span class="n">out</span></div>
 
 
-<div class="viewcode-block" id="Coords.translate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.translate">[docs]</a>    <span class="k">def</span> <span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.translate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.translate">[docs]</a>    <span class="k">def</span> <span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a translated copy of the :class:`Coords` object.</span>
 
 <span class="sd">        Translate the Coords in the direction `dir` over a distance</span>
@@ -1637,16 +1637,16 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        dir: int (0,1,2) or float array-like (...,3)</span>
-<span class="sd">            The translation vector. If an int, a unit length translation</span>
-<span class="sd">            vector along that axis is constructed. If an array-like, it</span>
-<span class="sd">            specifies one or more translation vectors. If more than one,</span>
-<span class="sd">            the array should be broadcastable to the Coords shape: this</span>
-<span class="sd">            allows to translate different parts of the Coords over</span>
+<span class="sd">            The translation vector. If an int, it specifies a global axis</span>
+<span class="sd">            and the translation is in the direction of that axis.</span>
+<span class="sd">            If an array-like, it specifies one or more translation vectors.</span>
+<span class="sd">            If more than one, the array should be broadcastable to the Coords</span>
+<span class="sd">            shape: this allows to translate different parts of the Coords over</span>
 <span class="sd">            different vectors, all in one operation.</span>
-<span class="sd">        step: float, optional</span>
-<span class="sd">            If provided, the translation vector(s) is(are) multiplied with</span>
-<span class="sd">            this factor prior to being applied. It is commonly used with</span>
-<span class="sd">            unit `dir` vectors to set the translation distance.</span>
+<span class="sd">        step: float</span>
+<span class="sd">            If ``dir`` is an int, this is the length of the translation.</span>
+<span class="sd">            Else, it is a multiplying factor applied to ``dir`` prior to</span>
+<span class="sd">            applying the translation.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1692,12 +1692,13 @@
             <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="nb">dir</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
-        <span class="nb">dir</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="nb">dir</span> <span class="o">*=</span> <span class="n">step</span>
-        <span class="n">out</span> <span class="o">+=</span> <span class="nb">dir</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
+            <span class="n">out</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="nb">dir</span><span class="p">]</span> <span class="o">+=</span> <span class="n">step</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">dir</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">step</span> <span class="o">!=</span> <span class="mf">1.</span><span class="p">:</span>
+                <span class="nb">dir</span> <span class="o">*=</span> <span class="n">step</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="nb">dir</span>
         <span class="k">return</span> <span class="n">out</span></div>
 
 
@@ -2596,6 +2597,54 @@
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span></div>
 
 
+<div class="viewcode-block" id="Coords.circulize"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.circulize">[docs]</a>    <span class="k">def</span> <span class="nf">circulize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Transform sectors of a regular polygon into circular sectors.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        n: int</span>
+<span class="sd">            Number of edges of the regular polygon.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Coords</span>
+<span class="sd">            A Coords where the points inside each sector of a n-sided</span>
+<span class="sd">            regular polygon around the origin are reposition to fill</span>
+<span class="sd">            a circular sector. The polygon is in the x-y-plane and has a</span>
+<span class="sd">            vertex on the x-axis.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Points on the x-axis and on radii at i * 360 / n degrees are not moved.</span>
+<span class="sd">        Points on the bisector lines between these radii are move maximally</span>
+<span class="sd">        outward. Points on a regular polygon will become points on a circle</span>
+<span class="sd">        if circulized with parameter n equal to the number of sides of the</span>
+<span class="sd">        polygon.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Coords([[1.,0.],[0.5,0.5],[0.,1.]]).circulize(4)</span>
+<span class="sd">        Coords([[ 1.  ,  0.  ,  0.  ],</span>
+<span class="sd">               [ 0.71,  0.71,  0.  ],</span>
+<span class="sd">               [-0.  ,  1.  ,  0.  ]])</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;n should be at least 3&quot;</span><span class="p">)</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="mf">360.</span><span class="o">/</span><span class="n">n</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toCylindrical</span><span class="p">()</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">y</span> <span class="o">/</span> <span class="n">angle</span>  <span class="c1"># ranges from 0 to 1 for sector 0..angle degrees</span>
+        <span class="c1"># Reduce values to a single sector</span>
+        <span class="k">while</span> <span class="n">t</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">t</span><span class="p">[</span><span class="n">t</span><span class="o">&lt;</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.0</span>
+        <span class="k">while</span> <span class="n">t</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="n">t</span><span class="p">[</span><span class="n">t</span><span class="o">&gt;</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">-=</span> <span class="mf">1.0</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="mf">0.5</span><span class="o">-</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">angle</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">cosd</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="n">cosd</span><span class="p">(</span><span class="n">angle</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">X</span><span class="o">.</span><span class="n">x</span> <span class="o">*=</span> <span class="n">c</span>
+        <span class="k">return</span> <span class="n">X</span><span class="o">.</span><span class="n">cylindrical</span><span class="p">()</span></div>
+
+
 <div class="viewcode-block" id="Coords.bump"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.bump">[docs]</a>    <span class="k">def</span> <span class="nf">bump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">dist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">xb</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a 1-, 2-, or 3-dimensional bump in a Coords.</span>
 
@@ -3293,7 +3342,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from pyformex import simple</span>
-<span class="sd">        &gt;&gt;&gt; S = simple.sphere().scale(2)</span>
+<span class="sd">        &gt;&gt;&gt; S = simple.sphere().scale(2).trl([0.,0.,0.2])</span>
 <span class="sd">        &gt;&gt;&gt; x = pattern(&#39;0123&#39;)</span>
 <span class="sd">        &gt;&gt;&gt; print(x)</span>
 <span class="sd">        [[ 0. 0. 0.]</span>
@@ -3302,10 +3351,10 @@
 <span class="sd">         [ 0. 1. 0.]]</span>
 <span class="sd">        &gt;&gt;&gt; xp = x.projectOnSurface(S,[0.,0.,1.])</span>
 <span class="sd">        &gt;&gt;&gt; print(xp)</span>
-<span class="sd">        [[ 0.    0.    2.  ]</span>
-<span class="sd">         [ 1.    0.   -1.72]</span>
-<span class="sd">         [ 1.    1.   -1.4 ]</span>
-<span class="sd">         [ 0.    1.    1.73]]</span>
+<span class="sd">        [[ 0.    0.   -1.8 ]</span>
+<span class="sd">         [ 1.    0.   -1.52]</span>
+<span class="sd">         [ 1.    1.   -1.2 ]</span>
+<span class="sd">         [ 0.    1.   -1.53]]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">olist</span>
         <span class="kn">from</span> <span class="nn">pyformex.geomtools</span> <span class="k">import</span> <span class="n">anyPerpendicularVector</span>
@@ -3409,7 +3458,7 @@
     <span class="c1">#</span>
 
 
-<div class="viewcode-block" id="Coords.replicate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.replicate">[docs]</a>    <span class="k">def</span> <span class="nf">replicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.replicate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.replicate">[docs]</a>    <span class="k">def</span> <span class="nf">replicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Replicate a Coords n times with a fixed translation step.</span>
 
 <span class="sd">        Parameters</span>
@@ -3417,12 +3466,12 @@
 <span class="sd">        n: int</span>
 <span class="sd">            Number of times to replicate the Coords.</span>
 <span class="sd">        dir: int (0,1,2) or float array-like (3,)</span>
-<span class="sd">            The translation vector. If an int, a unit length translation</span>
-<span class="sd">            vector along a global axis is used.</span>
-<span class="sd">        step: float, optional</span>
-<span class="sd">            If provided, the translation vector is multiplied with</span>
-<span class="sd">            this factor prior to being applied. It is commonly used with</span>
-<span class="sd">            unit `dir` vectors to set the translation distance.</span>
+<span class="sd">            The translation vector. If an int, it specifies a global axis</span>
+<span class="sd">            and the translation is in the direction of that axis.</span>
+<span class="sd">        step: float</span>
+<span class="sd">            If ``dir`` is an int, this is the length of the translation.</span>
+<span class="sd">            Else, it is a multiplying factor applied to the translation</span>
+<span class="sd">            vector.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -3456,14 +3505,16 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
-            <span class="nb">dir</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
-        <span class="nb">dir</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="nb">dir</span> <span class="o">*=</span> <span class="n">step</span>
         <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,)</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-            <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">i</span><span class="o">*</span><span class="nb">dir</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+                <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="o">...</span><span class="p">,</span><span class="nb">dir</span><span class="p">]</span> <span class="o">+=</span> <span class="n">i</span><span class="o">*</span><span class="n">step</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">dir</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">step</span> <span class="o">!=</span> <span class="mf">1.</span><span class="p">:</span>
+                <span class="nb">dir</span> <span class="o">*=</span> <span class="n">step</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+                <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">i</span><span class="o">*</span><span class="nb">dir</span>
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
@@ -3607,16 +3658,16 @@
         <span class="k">return</span> <span class="n">ox</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">nx</span></div>
 
 
-<div class="viewcode-block" id="Coords.fuse"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fuse">[docs]</a>    <span class="k">def</span> <span class="nf">fuse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span><span class="n">repeat</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.fuse"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fuse">[docs]</a>    <span class="k">def</span> <span class="nf">fuse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-8</span><span class="p">,</span><span class="n">repeat</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find (almost) coinciding points and return a compressed set.</span>
 
 <span class="sd">        This method finds the points that are very close to each other</span>
 <span class="sd">        and replaces them with a single point. See Notes below for</span>
 <span class="sd">        explanation about the method being used and the parameters being</span>
 <span class="sd">        used. In most cases, `atol` and `rtol` are probably the only</span>
-<span class="sd">        ones you want to change from the defaults. Two points will be</span>
+<span class="sd">        ones you want to change from the defaults. Two points are</span>
 <span class="sd">        considered the same if all their coordinates differ less than</span>
-<span class="sd">        `rtol` relatively, and less than `atol` absolutely.</span>
+<span class="sd">        the maximum of `atol` and `rtol * self.maxsize()`.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -3645,6 +3696,12 @@
 <span class="sd">            the point shape of the input Coords (``self.pshape()``). All</span>
 <span class="sd">            the values are in the range 0..npts.</span>
 
+
+<span class="sd">        Note</span>
+<span class="sd">        ----</span>
+<span class="sd">        From the return values ``coords[index]`` will restore the original</span>
+<span class="sd">        Coords (with accuracy equal to the tolerance used in the fuse</span>
+<span class="sd">        operation)</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -3685,12 +3742,14 @@
 <span class="sd">         [ 1.1 1.  0. ]]</span>
 <span class="sd">        &gt;&gt;&gt; print(e)</span>
 <span class="sd">        [0 0 1]</span>
+<span class="sd">        &gt;&gt;&gt; allclose(X,x[e],atol=0.01)</span>
+<span class="sd">        True</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.lib</span> <span class="k">import</span> <span class="n">misc</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># allow empty coords sets</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="p">,</span> <span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pshape</span><span class="p">())</span>
+            <span class="k">return</span> <span class="n">Coords</span><span class="p">(),</span> <span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pshape</span><span class="p">())</span>
 
         <span class="k">if</span> <span class="n">repeat</span><span class="p">:</span>
             <span class="c1"># Apply twice with different shift value</span>
@@ -4056,7 +4115,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        fil: str or file</span>
-<span class="sd">            If str, ir is a file name. An open file object can also be passed</span>
+<span class="sd">            If str, it is a file name. An open file object can also be passed</span>
 <span class="sd">        **kargs:</span>
 <span class="sd">            Arguments to be passed to :func:`numpy.fromfile`.</span>
 
@@ -4083,7 +4142,7 @@
 
 
 <div class="viewcode-block" id="Coords.interpolate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.interpolate">[docs]</a>    <span class="k">def</span> <span class="nf">interpolate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">div</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create linear interpolations between two :class:`Coords`.</span>
+        <span class="sd">&quot;&quot;&quot;Create linear interpolations between two Coords.</span>
 
 <span class="sd">        A linear interpolation of two equally shaped Coords X and Y at</span>
 <span class="sd">        parameter value t is a Coords with the same shape as X and Y</span>
@@ -4621,7 +4680,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

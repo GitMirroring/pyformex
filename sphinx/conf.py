@@ -42,16 +42,18 @@ needs_sphinx = '1.4'
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
-sys.path.insert(0,os.path.abspath('../pyformex/examples'))
-sys.path.insert(0,os.path.abspath('../pyformex/gui'))
-sys.path.insert(0,os.path.abspath('../pyformex/opengl'))
-sys.path.insert(0,os.path.abspath('../pyformex/plugins'))
+#sys.path.insert(0,os.path.abspath('../pyformex/examples'))
+#sys.path.insert(0,os.path.abspath('../pyformex/gui'))
+#sys.path.insert(0,os.path.abspath('../pyformex/opengl'))
+#sys.path.insert(0,os.path.abspath('../pyformex/plugins'))
 sys.path.insert(0,os.path.abspath('../pyformex'))
 sys.path.insert(0,os.path.abspath('..'))
 #sys.path.insert(0,os.path.abspath('.'))  # for our patched numpydoc
 
 parentdir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 print("Parent dir: %s" % parentdir)
+
+print("SYSPATH: %s" % sys.path)
 
 import sphinx
 from sphinx.directives.other import *

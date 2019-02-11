@@ -94,7 +94,7 @@
           <div class="body" role="main">
             
   <h1>Source code for plugins.fe</h1><div class="highlight"><pre>
-<span></span><span class="c1"># $Id$</span>
+<span></span><span class="c1">#</span>
 <span class="c1">##</span>
 <span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
@@ -187,6 +187,8 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements per group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nelems</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plexitude of each group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span>
 
+    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>
 
 <div class="viewcode-block" id="Model.meshes"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.meshes">[docs]</a>    <span class="k">def</span> <span class="nf">meshes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the parts as a list of meshes&quot;&quot;&quot;</span>
@@ -351,7 +353,15 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of element groups: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">nelems</span><span class="p">))</span>
         <span class="c1">#print(&quot;Number of nodes per group: %s&quot; % nnodes)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements per group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nelems</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plexitude of each group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plexitude of each group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span>
+
+    <span class="c1"># implement abstractmethods</span>
+
+<div class="viewcode-block" id="FEModel.nelems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the number of elements in the model.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
+    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
 
 
 <div class="viewcode-block" id="mergedModel"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.mergedModel">[docs]</a><span class="k">def</span> <span class="nf">mergedModel</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -412,7 +422,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

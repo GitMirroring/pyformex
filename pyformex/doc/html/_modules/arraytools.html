@@ -3178,16 +3178,252 @@
     <span class="k">return</span> <span class="n">lexsort</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="uniqueRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.uniqueRows">[docs]</a><span class="k">def</span> <span class="nf">uniqueRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="minroll"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.minroll">[docs]</a><span class="k">def</span> <span class="nf">minroll</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Roll a 1-D array to get the lowest values in front</span>
+
+<span class="sd">    If the lowest value occurs more than once, the one with the</span>
+<span class="sd">    lowest next value is choosen, etcetera.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a: array, 1-dim</span>
+<span class="sd">        The array to roll</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    m: int</span>
+<span class="sd">        The index of the element that should be put in front. This</span>
+<span class="sd">        means that the ``roll(a,-m)`` gives the rolled array with</span>
+<span class="sd">        the lowest elements in front.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; minroll([1,3,5,1,2,6])</span>
+<span class="sd">    3</span>
+<span class="sd">    &gt;&gt;&gt; minroll([0,0,2,0,0,1])</span>
+<span class="sd">    3</span>
+<span class="sd">    &gt;&gt;&gt; minroll([0,0,0,0,0,0])</span>
+<span class="sd">    0</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">argmin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="o">-</span><span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="o">-</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">!=</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">k</span>
+    <span class="k">return</span> <span class="n">m</span></div>
+
+
+<div class="viewcode-block" id="isroll"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.isroll">[docs]</a><span class="k">def</span> <span class="nf">isroll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Check that two 1-dim arrays can be rolled into eachother</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a: array, 1-dim</span>
+<span class="sd">        The first array</span>
+<span class="sd">    b: array, 1-dim</span>
+<span class="sd">        The second array, same length and dtype as a to be non-trivial.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    m: int</span>
+<span class="sd">        The number of positions (non-negative) that b has to be rolled</span>
+<span class="sd">        to be equal to a, or -2 if the two arrays have a different length,</span>
+<span class="sd">        or -1 if their elements are not the same or not in the same order.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([2,3,4,1]))</span>
+<span class="sd">    1</span>
+<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([2,3,1,4]))</span>
+<span class="sd">    -1</span>
+<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([3,2,1,4]))</span>
+<span class="sd">    -1</span>
+<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([1,2,3]))</span>
+<span class="sd">    -2</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">b</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">return</span> <span class="o">-</span><span class="mi">2</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">roll</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">i</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">i</span>
+
+    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="findEqualRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.findEqualRows">[docs]</a><span class="k">def</span> <span class="nf">findEqualRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Find equal rows in a 2-dim array.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a: array-like, 2-dim</span>
+<span class="sd">        The array in which to find the equal rows.</span>
+<span class="sd">    permutations: str</span>
+<span class="sd">        Defines which permutations of the row data are allowed while still</span>
+<span class="sd">        considering the rows equal. Possible values are:</span>
+
+<span class="sd">        - &#39;none&#39;: no permutations are allowed: rows must match the same date</span>
+<span class="sd">          at the same positions. This is the default;</span>
+<span class="sd">        - &#39;roll&#39;: rolling is allowed. Rows that can be transformed into</span>
+<span class="sd">          each other by rolling are considered equal;</span>
+<span class="sd">        - &#39;all&#39;: any permutation of the same data will be considered an</span>
+<span class="sd">          equal row.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ind: 1-dim int array</span>
+<span class="sd">        A row index sorting the rows in such order that equal rows are grouped</span>
+<span class="sd">        together.</span>
+<span class="sd">    ok: 1-dim bool array</span>
+<span class="sd">        An array flagging the rows in the order of ``index`` with True if</span>
+<span class="sd">        it is the first row of a group of equal rows, or with False if the</span>
+<span class="sd">        row is equal to the previous.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    This function provides the functionality for detecting equal rows,</span>
+<span class="sd">    but is seldomly used directly. There are wrapper functions providing more</span>
+<span class="sd">    paractical return values. See below.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    equalRows: return the indices of the grouped equal rows</span>
+<span class="sd">    uniqueRows: return the indices of the unique rows</span>
+<span class="sd">    uniqueRowsIndex: like uniqueRows, but also returns index for all rows</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; print(*findEqualRows([[1,2],[2,3],[3,2],[1,3],[2,3]]))</span>
+<span class="sd">    [0 3 1 4 2] [ True  True  True False  True]</span>
+<span class="sd">    &gt;&gt;&gt; print(*findEqualRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=&#39;all&#39;))</span>
+<span class="sd">    [0 3 1 2 4] [ True  True  True False False]</span>
+<span class="sd">    &gt;&gt;&gt; print(*findEqualRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))</span>
+<span class="sd">    [0 3 2 1] [ True False  True  True]</span>
+<span class="sd">    &gt;&gt;&gt; print(*findEqualRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;all&#39;))</span>
+<span class="sd">    [0 1 2 3] [ True False False False]</span>
+<span class="sd">    &gt;&gt;&gt; print(*findEqualRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;roll&#39;))</span>
+<span class="sd">    [0 2 3 1] [ True False False  True]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">permutations</span> <span class="o">==</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span>
+        <span class="c1"># Sort the rows</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">permutations</span> <span class="o">==</span> <span class="s1">&#39;roll&#39;</span><span class="p">:</span>
+        <span class="c1"># Roll the rows until smallest is in front</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span><span class="o">-</span><span class="n">minroll</span><span class="p">(</span><span class="n">ai</span><span class="p">))</span> <span class="k">for</span> <span class="n">ai</span> <span class="ow">in</span> <span class="n">a</span><span class="p">])</span>
+    <span class="n">ind</span> <span class="o">=</span> <span class="n">sortByColumns</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>  <span class="c1"># groups the equal rows together</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">ind</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ok</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">ind</span><span class="p">,</span><span class="n">ok</span></div>
+
+
+<div class="viewcode-block" id="equalRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.equalRows">[docs]</a><span class="k">def</span> <span class="nf">equalRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return equal rows in a 2-dim array.</span>
+
+<span class="sd">    Parameters: see :meth:`findEqualRows`</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    V: :class:`varray.Varray`</span>
+<span class="sd">        A Varray where each row contains a list of the row numbers</span>
+<span class="sd">        from a that are considered equal. The entries in each row are</span>
+<span class="sd">        sorted and the rows are sorted according to their first element.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The return Varray holds a lot of information:</span>
+
+<span class="sd">    - ``V.col(0)`` gives the indices of the unique rows.</span>
+<span class="sd">    - ``complement(V.col(0),len(a))`` gives the indices of duplicate rows.</span>
+<span class="sd">    - ``V.col(0)[V.lengths==1]`` gives the indices of rows without duplicate.</span>
+<span class="sd">    - ``Va.inverse(expand=True).reshape(-1)`` returns an index into the unique</span>
+<span class="sd">      rows for each of the rows of ``a``.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    findEqualRows: sorts and detects equal rows</span>
+<span class="sd">    uniqueRows: return the indices of the unique rows</span>
+<span class="sd">    uniqueRowsIndex: like uniqueRows, but also returns index for all rows</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; equalRows([[1,2],[2,3],[3,2],[1,3],[2,3]])</span>
+<span class="sd">    Varray([[0], [1, 4], [2], [3]])</span>
+<span class="sd">    &gt;&gt;&gt; equalRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=&#39;all&#39;)</span>
+<span class="sd">    Varray([[0], [1, 2, 4], [3]])</span>
+<span class="sd">    &gt;&gt;&gt; equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])</span>
+<span class="sd">    Varray([[0, 3], [1], [2]])</span>
+<span class="sd">    &gt;&gt;&gt; equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;all&#39;)</span>
+<span class="sd">    Varray([[0, 1, 2, 3]])</span>
+<span class="sd">    &gt;&gt;&gt; equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;roll&#39;)</span>
+<span class="sd">    Varray([[0, 2, 3], [1]])</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">varray</span>
+    <span class="n">ind</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="n">findEqualRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="n">permutations</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ok</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">w</span><span class="p">,[</span><span class="nb">len</span><span class="p">(</span><span class="n">ind</span><span class="p">)]])</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="p">[</span><span class="n">ind</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span> <span class="p">(</span><span class="n">w</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:])]</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">varray</span><span class="o">.</span><span class="n">Varray</span><span class="p">(</span><span class="n">v</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="uniqueRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.uniqueRows">[docs]</a><span class="k">def</span> <span class="nf">uniqueRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find the unique rows of a 2-D array.</span>
+
+<span class="sd">    Parameters: see :meth:`findEqualRows`</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    uniq: 1-dim int array</span>
+<span class="sd">        Contains the indices of the unique rows in `a`.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    equalRows: return the indices of the grouped equal rows</span>
+<span class="sd">    uniqueRowsIndex: like uniqueRows, but also returns index for all rows</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]])</span>
+<span class="sd">    array([0, 1, 2, 3])</span>
+<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=&#39;all&#39;)</span>
+<span class="sd">    array([0, 1, 3])</span>
+<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])</span>
+<span class="sd">    array([0, 1, 2])</span>
+<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;all&#39;)</span>
+<span class="sd">    array([0])</span>
+<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;roll&#39;)</span>
+<span class="sd">    array([0, 1])</span>
+<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])</span>
+<span class="sd">    array([0, 1, 2])</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ind</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="n">findEqualRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="n">permutations</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">ind</span><span class="p">[</span><span class="n">ok</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="uniqueRowsIndex"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.uniqueRowsIndex">[docs]</a><span class="k">def</span> <span class="nf">uniqueRowsIndex</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return the unique rows of a 2-D array and an index for all rows.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    a: array-like, 2-dim</span>
 <span class="sd">        Array from which to find the unique rows.</span>
 <span class="sd">    permutations: bool</span>
-<span class="sd">      If True, rows which are permutations of the same data are considered</span>
-<span class="sd">      equal. The default is to consider permutations as different.</span>
+<span class="sd">         If True, rows which are permutations of the same data are considered</span>
+<span class="sd">        equal. The default is to consider permutations as different.</span>
+<span class="sd">    roll: bool</span>
+<span class="sd">        If True, rows which can be rolled into the same contents are</span>
+<span class="sd">        considered equal.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -3196,33 +3432,35 @@
 <span class="sd">        The order of the elements in `uniq` is determined by the sorting</span>
 <span class="sd">        procedure: in the current implementation this is :func:`sortByColumns`.</span>
 <span class="sd">        If `permutations==True`, `a` is sorted along its last axis -1 before</span>
-<span class="sd">        calling this sorting function.</span>
-<span class="sd">    uniqid: 1-dim int array</span>
-<span class="sd">        For each row of `a`, holds the index in `uniq` where a row with</span>
+<span class="sd">        calling this sorting function. If `roll=True`, the rows of ``a``</span>
+<span class="sd">        are rolled to put the lowest values at the front.</span>
+<span class="sd">    ind: 1-dim int array</span>
+<span class="sd">        For each row of `a`, holds the index in `uniq` where the row with</span>
 <span class="sd">        the same data is found.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    equalRows: return the indices of the grouped equal rows</span>
+<span class="sd">    uniqueRows: return the indices of the unique rows</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]])</span>
-<span class="sd">    (array([0, 3, 1, 2]), array([0, 2, 3, 1, 2]))</span>
-<span class="sd">    &gt;&gt;&gt; uniqueRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=True)</span>
-<span class="sd">    (array([0, 3, 1]), array([0, 2, 2, 1, 2]))</span>
+<span class="sd">    &gt;&gt;&gt; print(*uniqueRowsIndex([[1,2],[2,3],[3,2],[1,3],[2,3]]))</span>
+<span class="sd">    [0 1 2 3] [0 1 2 3 1]</span>
+<span class="sd">    &gt;&gt;&gt; print(*uniqueRowsIndex([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations=&#39;all&#39;))</span>
+<span class="sd">    [0 1 3] [0 1 1 2 1]</span>
+<span class="sd">    &gt;&gt;&gt; print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))</span>
+<span class="sd">    [0 1 2] [0 1 2 0]</span>
+<span class="sd">    &gt;&gt;&gt; print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;all&#39;))</span>
+<span class="sd">    [0] [0 0 0 0]</span>
+<span class="sd">    &gt;&gt;&gt; print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations=&#39;roll&#39;))</span>
+<span class="sd">    [0 1] [0 1 0 0]</span>
+<span class="sd">    &gt;&gt;&gt; print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))</span>
+<span class="sd">    [0 1 2] [0 1 2 0]</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">permutations</span><span class="p">:</span>
-        <span class="c1"># create a sorted copy; do not use a.sort!</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">srt</span> <span class="o">=</span> <span class="n">sortByColumns</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">srt</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">!=</span> <span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="c1"># all doubles -&gt; should result in one unique element</span>
-        <span class="n">ok</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">ok</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">inv</span> <span class="o">=</span> <span class="n">inverseUniqueIndex</span><span class="p">(</span><span class="n">srt</span><span class="p">)</span>
-    <span class="n">uniqid</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">inv</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">&#39;right&#39;</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
-    <span class="n">uniq</span> <span class="o">=</span> <span class="n">srt</span><span class="p">[</span><span class="n">ok</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">uniq</span><span class="p">,</span> <span class="n">uniqid</span></div>
+    <span class="n">Va</span> <span class="o">=</span> <span class="n">equalRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="n">permutations</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Va</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Va</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="argNearestValue"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.argNearestValue">[docs]</a><span class="k">def</span> <span class="nf">argNearestValue</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
@@ -4336,7 +4574,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

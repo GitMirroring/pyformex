@@ -127,7 +127,15 @@
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span>
+<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+
+<span class="kn">from</span> <span class="nn">abc</span> <span class="k">import</span> <span class="n">ABCMeta</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
+     <span class="kn">from</span> <span class="nn">abc</span> <span class="k">import</span> <span class="n">ABC</span>
+     <span class="n">abstractbaseclass</span> <span class="o">=</span> <span class="n">ABC</span>
+<span class="k">else</span><span class="p">:</span>
+     <span class="n">abstractbaseclass</span> <span class="o">=</span> <span class="nb">object</span>
+
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span><span class="p">,</span> <span class="n">Int</span>
 <span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
@@ -136,7 +144,7 @@
 <span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
 
 
-<div class="viewcode-block" id="Geometry"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry">[docs]</a><span class="k">class</span> <span class="nc">Geometry</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry">[docs]</a><span class="k">class</span> <span class="nc">Geometry</span><span class="p">(</span><span class="n">abstractbaseclass</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A generic geometry class allowing manipulation of large coordinate sets.</span>
 
 <span class="sd">    The Geometry class is a generic parent class for all geometry classes.</span>
@@ -210,6 +218,7 @@
 <span class="sd">    :meth:`spherical`,</span>
 <span class="sd">    :meth:`superSpherical`,</span>
 <span class="sd">    :meth:`toSpherical`,</span>
+<span class="sd">    :meth:`circulize`,</span>
 <span class="sd">    :meth:`bump`,</span>
 <span class="sd">    :meth:`flare`,</span>
 <span class="sd">    :meth:`map`,</span>
@@ -306,6 +315,9 @@
     <span class="c1">#</span>
     <span class="c1">##########################################################################</span>
 
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
+         <span class="n">__metaclass__</span> <span class="o">=</span> <span class="n">ABCMeta</span>
+
 
     <span class="k">def</span> <span class="nf">_set_coords_inplace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Replace the current coords with new ones.</span>
@@ -398,15 +410,15 @@
     <span class="c1">##########################################################################</span>
 
 
-<div class="viewcode-block" id="Geometry.nelems"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry.nelems"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.nelems">[docs]</a>    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the number of elements in the Geometry.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        int</span>
-<span class="sd">            The number of elements in the Geometry. This should be</span>
-<span class="sd">            implemented by the derived class. The Geometry base class</span>
-<span class="sd">            always returns 0.</span>
+<span class="sd">            The number of elements in the Geometry. This is an abstract</span>
+<span class="sd">            method that should be reimplemented by the derived class.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="mi">0</span></div>
 
@@ -647,6 +659,9 @@
 <div class="viewcode-block" id="Geometry.toSpherical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.toSpherical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">toSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+<div class="viewcode-block" id="Geometry.circulize"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.circulize">[docs]</a>    <span class="nd">@_coords_transform</span>
+    <span class="k">def</span> <span class="nf">circulize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="k">pass</span></div>
 <div class="viewcode-block" id="Geometry.bump"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.bump">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">bump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
@@ -689,6 +704,8 @@
 
     <span class="n">rot</span> <span class="o">=</span> <span class="n">rotate</span>
     <span class="n">trl</span> <span class="o">=</span> <span class="n">translate</span>
+    <span class="c1"># TODO: activate late? since we have renamed Formex.rep to repm</span>
+    <span class="c1">#rep = replicate</span>
 
 
     <span class="c1">##########################################################################</span>
@@ -785,7 +802,7 @@
 <span class="sd">        called from :meth:`setProp`.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">prop</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray1D</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+        <span class="n">prop</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray1D</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;u&#39;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span></div>
 
 
@@ -844,7 +861,7 @@
 <span class="sd">        selectProp: Return a Geometry object with only the matching elements</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="o">==</span><span class="n">v</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">prop</span><span class="p">])</span>
@@ -876,6 +893,16 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">copy</span> <span class="k">import</span> <span class="n">deepcopy</span>
         <span class="k">return</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Low level selection</span>
+
+<span class="sd">        This is an abstract method and has to be reimplemented by the</span>
+<span class="sd">        derived classes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="Geometry.select"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.select">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_select_changed&quot;</span><span class="p">)</span>
@@ -1013,7 +1040,7 @@
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_select</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">whereProp</span><span class="p">(</span><span class="n">prop</span><span class="p">),</span> <span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Geometry.cselectProp"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cselectProp">[docs]</a>    <span class="k">def</span> <span class="nf">cselectProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry.cselectProp"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cselectProp">[docs]</a>    <span class="k">def</span> <span class="nf">cselectProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return an object without the elements with property `val`.</span>
 
 <span class="sd">        Parameters</span>
@@ -1297,7 +1324,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

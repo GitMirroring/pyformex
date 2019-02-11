@@ -37,7 +37,6 @@ from pyformex import arraytools as at
 from pyformex.coords import *
 from pyformex.geometry import Geometry
 
-
 ###########################################################################
 ##
 ##   Formex class
@@ -291,7 +290,7 @@ class Formex(Geometry):
     """
 
     _special_members_ = [ '__add__' ]
-    _exclude_members_ = [ 'nnodes', 'append' ]
+    _exclude_members_ = [ 'nnodes', 'append', 'actor' ]
 
     _re_str_data = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))")
 
@@ -1368,15 +1367,28 @@ maxprop  = %s
     def removeDuplicate(self,permutations='all',rtol=1.e-5,atol=1.e-8):
         """Return a Formex which holds only the unique elements.
 
-        Two elements are considered equal when all its points are (nearly)
-        coincident. By default any permutation of point order is also allowed.
+        Parameters
+        ----------
+        permutations: str
+            Defines which permutations of the element points are allowed
+            while still considering the elements equal. Possible values are:
 
-        Two coordinate value are considered equal if they are both small
-        compared to atol or if their difference divided by the second value
-        is small compared to rtol.
+            - 'none': no permutations are allowed: elements must have
+              matching points at all locations. This is the default;
+            - 'roll': rolling is allowed. Elements that can be transformed into
+              each other by rolling their points are considered equal;
+            - 'all': any permutation of the same points will be considered an
+              equal element.
+        rtol: float, optional
+            Relative tolerance used when considering two points being equal.
+        atol: float, optional
+            Absolute tolerance used when considering two points being equal.
 
-        If permutations is set False, two elements are not considered equal
-        if one's points are a permutation of the other's.
+        Notes
+        -----
+        ``rtol`` and ``atol`` are passed to :meth:`coords.Coords.fuse` to find
+        equal points. ``permutation`` is passed to :func:`arraytools.unique`
+        to remove the duplicates.
 
         Examples
         --------
@@ -1384,8 +1396,8 @@ maxprop  = %s
         >>> print(F.removeDuplicate())
         {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}
        """
-        M = self.toMesh(rtol=rtol, atol=atol)
-        return self.select(at.uniqueRows(M.elems,permutations))
+        x,e = self.coords.fuse(rtol=rtol, atol=atol)
+        return self.select(at.uniqueRows(e,permutations))
 
     # REMOVED IN 1.0.0
     ## unique = removeDuplicate
@@ -2528,20 +2540,95 @@ maxprop  = %s
 def connect(Flist,nodid=None,bias=None,loop=False,eltype=None):
     """Return a Formex which connects the Formices in list.
 
-    Flist is a list of formices, nodid is an optional list of nod ids and
-    bias is an optional list of element bias values. All lists should have
-    the same length.
-    The returned Formex has a plexitude equal to the number of
-    formices in list. Each element of the Formex consist of a node from
-    the corresponding element of each of the formices in list. By default
-    this will be the first node of that element, but a nodid list may be
-    given to specify the node id to be used for each of the formices.
-    Finally, a list of bias values may be given to specify an offset in
-    element number for the subsequent formices.
-    If loop==False, the order of the Formex will be the minimum order of
-    the formices in Flist, each minus its respective bias. By setting
-    loop=True however, each Formex will loop around if its end is
-    encountered, and the order of the result is the maximum order in Flist.
+    Creates a Formex of any plexitude by combining corresponding
+    points from a number of Formices.
+
+    Parameters
+    ----------
+    Flist: list of Formices
+        The Formices to connect. The number of Formices in the list will
+        be the plexitude of the newly created Formex. One point of an element
+        in each Formex is taken to create a new element in the output Formex.
+    nodid: list of int, optional
+        List of point indices to be used from each of the input Formices.
+        If provided, the list should have the same length as ``Flist``.
+        The default is to use the first point of each element.
+    bias: list of int, optional
+        List of element bias values for each of the input Formices. Element
+        iteration in the Formices will start at this number.
+        If provided,, the list should have the same length as ``Flist``.
+        The default is to start at element 0.
+    loop: bool
+        If False (default), element generation will stop when the first
+        input Formex runs out of elements. If True, element iteration in the
+        shorted Formices will wrap around until all elements in all
+        Formices have been used.
+
+    Returns
+    -------
+    Formex
+        A Formex with plexitude equal to ``len(Flist)``.
+        Each element of the Formex consists of a point from the corresponding
+        element of each of the Formices in list. By default
+        this is the first point of that element, but a ``nodid`` list may
+        specify another point index.
+        Corresponding elements in the Formices are by default those with the
+        same element index; the ``bias`` argument may specify another value
+        to start the element indexing for each of the input Formices.
+
+        If loop is False (default), the number of elements is the minimum
+        over all Formices of the number of elements minus the corresponding
+        bias. If loop is True, the number of elements is the maximum of the
+        number of elements of all input Formices.
+
+    Notes
+    -----
+    See also example Connect.
+
+    Examples
+    --------
+    >>> F = Formex('1:1111')
+    >>> G = Formex('l:222')
+    >>> connect([F,G])
+    Formex([[[ 1.,  0.,  0.],
+             [ 0.,  0.,  0.]],
+    <BLANKLINE>
+            [[ 2.,  0.,  0.],
+             [ 0.,  1.,  0.]],
+    <BLANKLINE>
+            [[ 3.,  0.,  0.],
+             [ 0.,  2.,  0.]]])
+    >>> connect([F,G],nodid=[0,1])
+    Formex([[[ 1.,  0.,  0.],
+             [ 0.,  1.,  0.]],
+    <BLANKLINE>
+            [[ 2.,  0.,  0.],
+             [ 0.,  2.,  0.]],
+    <BLANKLINE>
+            [[ 3.,  0.,  0.],
+             [ 0.,  3.,  0.]]])
+    >>> connect([F,F],bias=[0,1])
+    Formex([[[ 1.,  0.,  0.],
+             [ 2.,  0.,  0.]],
+    <BLANKLINE>
+            [[ 2.,  0.,  0.],
+             [ 3.,  0.,  0.]],
+    <BLANKLINE>
+            [[ 3.,  0.,  0.],
+             [ 4.,  0.,  0.]]])
+    >>> connect([F,F],bias=[0,1],loop=True)
+    Formex([[[ 1.,  0.,  0.],
+             [ 2.,  0.,  0.]],
+    <BLANKLINE>
+            [[ 2.,  0.,  0.],
+             [ 3.,  0.,  0.]],
+    <BLANKLINE>
+            [[ 3.,  0.,  0.],
+             [ 4.,  0.,  0.]],
+    <BLANKLINE>
+            [[ 4.,  0.,  0.],
+             [ 1.,  0.,  0.]]])
+
     """
     try:
         m = len(Flist)
@@ -2598,7 +2685,7 @@ def _select_side(side, alist):
 
 
 def cut2AtPlane(F,p,n,side='',atol=None,newprops=None):
-    """Returns all elements of the Formex cut at plane.
+    """_Returns all elements of the Formex cut at plane.
 
     F is a Formex of plexitude 2.
     p is a point specified by 3 coordinates.
@@ -2653,7 +2740,7 @@ def cut2AtPlane(F,p,n,side='',atol=None,newprops=None):
 
 
 def cut3AtPlane(F,p,n,side='',atol=None,newprops=None):
-    """Returns all elements of the Formex cut at plane(s).
+    """_Returns all elements of the Formex cut at plane(s).
 
     F is a Formex of plexitude 3.
     p is a point or a list of points.
@@ -2752,7 +2839,7 @@ def cut3AtPlane(F,p,n,side='',atol=None,newprops=None):
 
 
 def _cutElements3AtPlane(F,p,n,newprops=None,side='',atol=0.):
-    """This function needs documentation.
+    """_This function needs documentation.
 
     Should it be called by the user? or only via cut3AtPlane?
     For now, lets suppose the last, so no need to check arguments here.

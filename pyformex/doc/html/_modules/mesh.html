@@ -1629,7 +1629,7 @@
         <span class="k">return</span> <span class="n">M</span></div>
 
 
-<div class="viewcode-block" id="Mesh.convert"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.convert">[docs]</a>    <span class="k">def</span> <span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">totype</span><span class="p">,</span><span class="n">fuse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Mesh.convert"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.convert">[docs]</a>    <span class="k">def</span> <span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">totype</span><span class="p">,</span><span class="n">fuse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Convert a Mesh to another element type.</span>
 
 <span class="sd">        Converting a Mesh from one element type to another can only be</span>
@@ -1657,7 +1657,8 @@
         <span class="c1">#</span>
         <span class="c1"># totype is a string !</span>
         <span class="c1">#</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Convert Mesh from </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">(),</span><span class="n">totype</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Convert Mesh from </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">(),</span><span class="n">totype</span><span class="p">))</span>
 
 
         <span class="k">if</span> <span class="n">totype</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">():</span>
@@ -1900,7 +1901,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">~</span><span class="n">deg</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Mesh.removeDuplicate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.removeDuplicate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDuplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="Mesh.removeDuplicate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.removeDuplicate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDuplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remove the duplicate elements from a Mesh.</span>
 
 <span class="sd">        Duplicate elements are elements that consist of the same nodes,</span>
@@ -1910,8 +1911,7 @@
 
 <span class="sd">        Returns a Mesh with all duplicate elements removed.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">ind</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">testDuplicate</span><span class="p">(</span><span class="n">permutations</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">ind</span><span class="p">[</span><span class="n">ok</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">uniqueRows</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span><span class="n">permutations</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Mesh.renumber"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.renumber">[docs]</a>    <span class="k">def</span> <span class="nf">renumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">order</span><span class="o">=</span><span class="s1">&#39;elems&#39;</span><span class="p">):</span>
@@ -2154,33 +2154,43 @@
 
 <span class="sd">        The Mesh is extruded over a given length in the given direction.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        div: smartseed</span>
+<span class="sd">            Specifies how the extruded direction will be subdivided in</span>
+<span class="sd">            elements. It can be anything that is acceptable as input for</span>
+<span class="sd">            the :func:`smartSeed` function.</span>
+<span class="sd">        dir: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">            The direction of the extrusion: either a global axis</span>
+<span class="sd">            number or a direction vector.</span>
+<span class="sd">        length: float</span>
+<span class="sd">            The length of the extrusion, measured along the direction ``dir``.</span>
 
-<span class="sd">        - `div`: a value accepted as input by the :func:`smartSeed` function.</span>
-<span class="sd">          It specifies how the extruded direction will be subdivided in</span>
-<span class="sd">          elements.</span>
-<span class="sd">        - `dir`: the direction of the extrusion: either a global axis</span>
-<span class="sd">          number or a direction vector.</span>
-<span class="sd">        - `length`: the length of the extrusion, measured along the direction</span>
-<span class="sd">          `dir`.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A Mesh obtained by extruding the input Mesh over the</span>
+<span class="sd">            given ``length`` in direction ``dir``, subdividing this</span>
+<span class="sd">            length according to the seeds generated by ``smartSeed(div)``.</span>
 
-<span class="sd">        Returns the Mesh obtained by extruding the input Mesh over the</span>
-<span class="sd">        given `length` in direction `dir`, subdividing this length according</span>
-<span class="sd">        to the seeds specified by `dir`.</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; M = Mesh(Formex(origin())).extrude(3,0,3)</span>
+<span class="sd">        &gt;&gt;&gt; print(M)</span>
+<span class="sd">        &lt;BLANKLINE&gt;</span>
+<span class="sd">        Mesh: 4 nodes, 3 elems, plexitude 2, ndim 1, eltype: line2</span>
+<span class="sd">        BBox: [ 0.  0.  0.], [ 3.  0.  0.]</span>
+<span class="sd">        Size: [ 3.  0.  0.]</span>
+<span class="sd">        &lt;BLANKLINE&gt;</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_mesh_extrude&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;Extrusion in direction </span><span class="si">%s</span><span class="s2"> over length </span><span class="si">%s</span><span class="s2"></span>
-
-<span class="s2">Remember: the arguments of extrude have changed!</span>
-<span class="s2">The signature is now  extrude(div,dir,length).</span>
-<span class="s2">The dir,length are in the same order as in the translate method.&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">length</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">isFloat</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
+            <span class="c1"># Probably old style extrude parameters?</span>
+            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_mesh_extrude&quot;</span><span class="p">)</span>
         <span class="n">t</span> <span class="o">=</span> <span class="n">smartSeed</span><span class="p">(</span><span class="n">div</span><span class="p">)</span>
-        <span class="c1">#print(&quot;SEED %s&quot; % t)</span>
         <span class="k">if</span> <span class="n">degree</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">t2</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
             <span class="n">t</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">t</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">t2</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()])</span>
-            <span class="c1">#print(&quot;Quadratic SEED %s&quot; % t)</span>
         <span class="n">x0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span>
         <span class="n">x1</span> <span class="o">=</span> <span class="n">x0</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span>
         <span class="n">dx</span> <span class="o">=</span> <span class="n">x1</span><span class="o">-</span><span class="n">x0</span>
@@ -2875,23 +2885,6 @@
 <span class="c1"># TODO:   move these to elements.py ??</span>
 <span class="c1">#</span>
 
-<span class="k">def</span> <span class="nf">tri3_wts</span><span class="p">(</span><span class="n">ndiv</span><span class="p">):</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">ndiv</span><span class="o">+</span><span class="mi">1</span>
-    <span class="n">seeds</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="n">pts</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span>
-        <span class="n">column_stack</span><span class="p">([</span><span class="n">seeds</span><span class="p">[:</span><span class="n">n</span><span class="o">-</span><span class="n">i</span><span class="p">],</span> <span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">i</span><span class="p">)])</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
-    <span class="n">pts</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">ndiv</span><span class="o">-</span><span class="n">pts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">pts</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">pts</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">ndiv</span><span class="p">)</span>
-
-<span class="k">def</span> <span class="nf">tri3_els</span><span class="p">(</span><span class="n">ndiv</span><span class="p">):</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">ndiv</span><span class="o">+</span><span class="mi">1</span>
-    <span class="n">els1</span> <span class="o">=</span> <span class="p">[</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">j</span><span class="p">])</span> <span class="o">+</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="o">-</span><span class="n">j</span><span class="p">)</span> <span class="p">])</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="p">)</span> <span class="p">]</span>
-    <span class="n">els2</span> <span class="o">=</span> <span class="p">[</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="o">+</span><span class="n">n</span><span class="o">-</span><span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">j</span><span class="p">])</span> <span class="o">+</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="o">-</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">])</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">]</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">(</span><span class="n">els1</span><span class="o">+</span><span class="n">els2</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">elems</span>
-
 
 <div class="viewcode-block" id="gridpoints"><a class="viewcode-back" href="../ref/mesh.html#mesh.gridpoints">[docs]</a><span class="k">def</span> <span class="nf">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span><span class="n">seed1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">seed2</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create weights for 1D, 2D or 3D element coordinates.</span>
@@ -2905,12 +2898,13 @@
 <span class="sd">      the second parametric direction of the element</span>
 
 <span class="sd">    - &#39;seed2&#39; : int or list of floats . It specifies divisions along</span>
-<span class="sd">      the t parametric direction of the element</span>
+<span class="sd">      the third parametric direction of the element</span>
 
 <span class="sd">    If these parameters are integer values the divisions will be equally</span>
 <span class="sd">    spaced between 0 and 1.</span>
 
-<span class="sd">    Example:</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">seed0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -2957,6 +2951,25 @@
     <span class="c1">#n = nx+1</span>
     <span class="n">els</span> <span class="o">=</span> <span class="p">[</span> <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span> <span class="p">]</span>
     <span class="k">return</span> <span class="n">row_stack</span><span class="p">(</span><span class="n">els</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">tri3_wts</span><span class="p">(</span><span class="n">ndiv</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">ndiv</span><span class="o">+</span><span class="mi">1</span>
+    <span class="n">seeds</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">pts</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span>
+        <span class="n">column_stack</span><span class="p">([</span><span class="n">seeds</span><span class="p">[:</span><span class="n">n</span><span class="o">-</span><span class="n">i</span><span class="p">],</span> <span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">i</span><span class="p">)])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+    <span class="n">pts</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">ndiv</span><span class="o">-</span><span class="n">pts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">pts</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">pts</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">ndiv</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">tri3_els</span><span class="p">(</span><span class="n">ndiv</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">ndiv</span><span class="o">+</span><span class="mi">1</span>
+    <span class="n">els1</span> <span class="o">=</span> <span class="p">[</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">j</span><span class="p">])</span> <span class="o">+</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="o">-</span><span class="n">j</span><span class="p">)</span> <span class="p">])</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="p">)</span> <span class="p">]</span>
+    <span class="n">els2</span> <span class="o">=</span> <span class="p">[</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="o">+</span><span class="n">n</span><span class="o">-</span><span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">j</span><span class="p">])</span> <span class="o">+</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="o">-</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">])</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiv</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">]</span>
+    <span class="n">elems</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">(</span><span class="n">els1</span><span class="o">+</span><span class="n">els2</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">elems</span>
 
 
 <div class="viewcode-block" id="quad4_wts"><a class="viewcode-back" href="../ref/mesh.html#mesh.quad4_wts">[docs]</a><span class="k">def</span> <span class="nf">quad4_wts</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">):</span>
@@ -3088,13 +3101,12 @@
 <span class="sd">    &quot;&quot;&quot;</span>
  <span class="c1">#   L = W</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">elements</span>
-    <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">interpolate</span>
     <span class="k">if</span> <span class="n">nw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">nw</span> <span class="o">=</span> <span class="n">nl</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">elements</span><span class="o">.</span><span class="n">Quad9</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">scale</span><span class="p">([</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mf">1.</span><span class="p">])</span>
     <span class="n">F0</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="n">r</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mf">90.</span><span class="o">/</span><span class="mi">4</span><span class="p">)</span>
     <span class="n">F2</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="n">L</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]],</span> <span class="p">[[</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="o">/</span><span class="mf">2.</span><span class="p">]],</span> <span class="p">[[</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">]],</span> <span class="p">[[</span><span class="n">L</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">W</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span> <span class="n">W</span><span class="p">]]])</span>
-    <span class="n">F1</span> <span class="o">=</span> <span class="n">interpolate</span><span class="p">(</span><span class="n">F0</span><span class="p">,</span> <span class="n">F2</span><span class="p">,</span> <span class="n">div</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">])</span>
+    <span class="n">F1</span> <span class="o">=</span> <span class="n">F0</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">F2</span><span class="p">,</span> <span class="n">div</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">])</span>
     <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span><span class="n">F0</span><span class="p">,</span> <span class="n">F1</span><span class="p">,</span> <span class="n">F2</span><span class="p">]</span>
     <span class="n">X0</span><span class="p">,</span> <span class="n">X1</span><span class="p">,</span> <span class="n">X2</span> <span class="o">=</span> <span class="p">[</span> <span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">F</span> <span class="ow">in</span> <span class="n">FL</span> <span class="p">]</span>
     <span class="n">trf0</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="n">X0</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
@@ -3251,7 +3263,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

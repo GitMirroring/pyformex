@@ -183,6 +183,7 @@ arguments of these methods:
 <a class="reference internal" href="#geometry.Geometry.spherical" title="geometry.Geometry.spherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spherical()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.superSpherical" title="geometry.Geometry.superSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">superSpherical()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.toSpherical" title="geometry.Geometry.toSpherical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">toSpherical()</span></code></a>,
+<a class="reference internal" href="#geometry.Geometry.circulize" title="geometry.Geometry.circulize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">circulize()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.bump" title="geometry.Geometry.bump"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bump()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.flare" title="geometry.Geometry.flare"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flare()</span></code></a>,
 <a class="reference internal" href="#geometry.Geometry.map" title="geometry.Geometry.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">map()</span></code></a>,
@@ -324,9 +325,8 @@ exists when at least one Field has been defined. See <a class="reference interna
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The number of elements in the Geometry. This should be
-implemented by the derived class. The Geometry base class
-always returns 0.</td>
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The number of elements in the Geometry. This is an abstract
+method that should be reimplemented by the derived class.</td>
 </tr>
 </tbody>
 </table>
@@ -677,6 +677,13 @@ the maximum size are not rescaled.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="geometry.Geometry.circulize">
+<code class="descname">circulize</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.circulize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.circulize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Apply the <a class="reference internal" href="coords.html#coords.Coords.circulize" title="coords.Coords.circulize"><code class="xref py py-class docutils literal notranslate"><span class="pre">circulize</span></code></a> transformation to the Geometry object.</p>
+<p>See <a class="reference internal" href="coords.html#coords.Coords.circulize" title="coords.Coords.circulize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.circulize()</span></code></a> for details.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="geometry.Geometry.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.bump"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.bump" title="Permalink to this definition">¶</a></dt>
 <dd><p>Apply the <a class="reference internal" href="coords.html#coords.Coords.bump" title="coords.Coords.bump"><code class="xref py py-class docutils literal notranslate"><span class="pre">bump</span></code></a> transformation to the Geometry object.</p>
@@ -956,7 +963,7 @@ that are independent of those of the caller.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.select"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.select"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select some element(s) from a Geometry.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1002,7 +1009,7 @@ the selected elements.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cselect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cselect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the Geometry with the selected elements removed.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1048,7 +1055,7 @@ all but the selected elements.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.clip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.clip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>This is equivalent with <a class="reference internal" href="#geometry.Geometry.select" title="geometry.Geometry.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> but having <code class="docutils literal notranslate"><span class="pre">compact=True</span></code>
 as default.</p>
@@ -1065,7 +1072,7 @@ as default.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cclip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cclip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>This is equivalent with <a class="reference internal" href="#geometry.Geometry.select" title="geometry.Geometry.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> but having <code class="docutils literal notranslate"><span class="pre">compact=True</span></code>
 as default.</p>
@@ -1113,7 +1120,7 @@ elements is returned.</td>
 
 <dl class="method">
 <dt id="geometry.Geometry.cselectProp">
-<code class="descname">cselectProp</code><span class="sig-paren">(</span><em>val</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cselectProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cselectProp" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselectProp</code><span class="sig-paren">(</span><em>prop</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cselectProp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cselectProp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return an object without the elements with property <cite>val</cite>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1358,7 +1365,7 @@ and returns it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 31, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

@@ -140,20 +140,14 @@ of pyFormex without changes.</p>
 <h2>3.2. Variables defined in module arraytools<a class="headerlink" href="#variables-defined-in-module-arraytools" title="Permalink to this headline">¶</a></h2>
 <dl class="data">
 <dt id="arraytools.Float">
-<code class="descclassname">arraytools.</code><code class="descname">Float</code><em class="property"> = &lt;class 'numpy.float32'&gt;</em><a class="headerlink" href="#arraytools.Float" title="Permalink to this definition">¶</a></dt>
-<dd><p>Single-precision floating-point number type, compatible with C <code class="docutils literal notranslate"><span class="pre">float</span></code>.
-Character code: <code class="docutils literal notranslate"><span class="pre">'f'</span></code>.
-Canonical name: <code class="docutils literal notranslate"><span class="pre">np.single</span></code>.
-Alias <em>on this platform</em>: <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>: 32-bit-precision floating-point number type: sign bit, 8 bits exponent, 23 bits mantissa.</p>
+<code class="descclassname">arraytools.</code><code class="descname">Float</code><em class="property"> = &lt;type 'numpy.float32'&gt;</em><a class="headerlink" href="#arraytools.Float" title="Permalink to this definition">¶</a></dt>
+<dd><p>32-bit floating-point number. Character code ‘f’. C float compatible.</p>
 </dd></dl>
 
 <dl class="data">
 <dt id="arraytools.Int">
-<code class="descclassname">arraytools.</code><code class="descname">Int</code><em class="property"> = &lt;class 'numpy.int32'&gt;</em><a class="headerlink" href="#arraytools.Int" title="Permalink to this definition">¶</a></dt>
-<dd><p>Signed integer type, compatible with C <code class="docutils literal notranslate"><span class="pre">int</span></code>.
-Character code: <code class="docutils literal notranslate"><span class="pre">'i'</span></code>.
-Canonical name: <code class="docutils literal notranslate"><span class="pre">np.intc</span></code>.
-Alias <em>on this platform</em>: <code class="docutils literal notranslate"><span class="pre">np.int32</span></code>: 32-bit signed integer (-2147483648 to 2147483647).</p>
+<code class="descclassname">arraytools.</code><code class="descname">Int</code><em class="property"> = &lt;type 'numpy.int32'&gt;</em><a class="headerlink" href="#arraytools.Int" title="Permalink to this definition">¶</a></dt>
+<dd><p>32-bit integer. Character code ‘i’. C int compatible.</p>
 </dd></dl>
 
 <dl class="data">
@@ -4041,7 +4035,7 @@ appering in elems. The default will set it automatically to
 
 <dl class="function">
 <dt id="arraytools.fmtData1d">
-<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;class 'str'&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#fmtData1d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;type 'str'&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#fmtData1d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format data in lines with maximum npl items.</p>
 <p>Formats a list or array of data items in groups containing
 a maximum number of items. The data items are converted to
@@ -4118,7 +4112,7 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 06, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

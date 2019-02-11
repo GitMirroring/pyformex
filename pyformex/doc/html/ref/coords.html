@@ -886,7 +886,7 @@ along that axis.</td>
 
 <dl class="method">
 <dt id="coords.Coords.inertia">
-<code class="descname">inertia</code><span class="sig-paren">(</span><em>mass=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inertia</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return inertia related quantities of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1279,7 +1279,7 @@ the Coords.</td>
 one or two parallel planes. This method is very convenient in clipping
 a Coords in a specified direction. In most cases the clipping
 direction is one of the global coordinate axes, but a general
-direction may be used as well. The default (0) uses the global x-axis.</p>
+direction may be used as well.</p>
 <p>Testing along global axis directions is highly efficient. It tests
 whether the corresponding coordinate is above or equal to the <cite>min</cite>
 value and/or below or equal to the <cite>max</cite> value. Testing in a general
@@ -1292,7 +1292,7 @@ or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>dir</strong> (<em>a single int</em><em> or </em><em>a float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction in which to measure distances. If an int, it is
 one of the global axes (0,1,2). Else it is a vector with 3
-components.</li>
+components. The default direction is the global x-axis.</li>
 <li><strong>min</strong> (<em>float</em><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
@@ -1417,7 +1417,7 @@ The default is the global origin.</li>
 
 <dl class="method">
 <dt id="coords.Coords.translate">
-<code class="descname">translate</code><span class="sig-paren">(</span><em>dir</em>, <em>step=None</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.translate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.translate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">translate</code><span class="sig-paren">(</span><em>dir</em>, <em>step=1.0</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.translate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.translate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a translated copy of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Translate the Coords in the direction <cite>dir</cite> over a distance
 <cite>step * length(dir)</cite>.</p>
@@ -1426,15 +1426,15 @@ The default is the global origin.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>..</em><em>,</em><em>3</em><em>)</em>) – The translation vector. If an int, a unit length translation
-vector along that axis is constructed. If an array-like, it
-specifies one or more translation vectors. If more than one,
-the array should be broadcastable to the Coords shape: this
-allows to translate different parts of the Coords over
+<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>..</em><em>,</em><em>3</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+and the translation is in the direction of that axis.
+If an array-like, it specifies one or more translation vectors.
+If more than one, the array should be broadcastable to the Coords
+shape: this allows to translate different parts of the Coords over
 different vectors, all in one operation.</li>
-<li><strong>step</strong> (<em>float</em><em>, </em><em>optional</em>) – If provided, the translation vector(s) is(are) multiplied with
-this factor prior to being applied. It is commonly used with
-unit <cite>dir</cite> vectors to set the translation distance.</li>
+<li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+Else, it is a multiplying factor applied to <code class="docutils literal notranslate"><span class="pre">dir</span></code> prior to
+applying the translation.</li>
 </ul>
 </td>
 </tr>
@@ -2316,6 +2316,38 @@ return angles in radians.</li>
 </dd></dl>
 
 <dl class="method">
+<dt id="coords.Coords.circulize">
+<code class="descname">circulize</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.circulize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.circulize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Transform sectors of a regular polygon into circular sectors.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<em>int</em>) – Number of edges of the regular polygon.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords</em> – A Coords where the points inside each sector of a n-sided
+regular polygon around the origin are reposition to fill
+a circular sector. The polygon is in the x-y-plane and has a
+vertex on the x-axis.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>Points on the x-axis and on radii at i * 360 / n degrees are not moved.
+Points on the bisector lines between these radii are move maximally
+outward. Points on a regular polygon will become points on a circle
+if circulized with parameter n equal to the number of sides of the
+polygon.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">]])</span><span class="o">.</span><span class="n">circulize</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">Coords([[ 1.  ,  0.  ,  0.  ],</span>
+<span class="go">       [ 0.71,  0.71,  0.  ],</span>
+<span class="go">       [-0.  ,  1.  ,  0.  ]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="coords.Coords.bump">
 <code class="descname">bump</code><span class="sig-paren">(</span><em>dir</em>, <em>a</em>, <em>func=None</em>, <em>dist=None</em>, <em>xb=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.bump"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.bump" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a 1-, 2-, or 3-dimensional bump in a Coords.</p>
@@ -2978,7 +3010,7 @@ of the input Coords.</li>
 
 <dl class="method">
 <dt id="coords.Coords.replicate">
-<code class="descname">replicate</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.replicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.replicate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">replicate</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.replicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.replicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Replicate a Coords n times with a fixed translation step.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -2986,11 +3018,11 @@ of the input Coords.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>int</em>) – Number of times to replicate the Coords.</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, a unit length translation
-vector along a global axis is used.</li>
-<li><strong>step</strong> (<em>float</em><em>, </em><em>optional</em>) – If provided, the translation vector is multiplied with
-this factor prior to being applied. It is commonly used with
-unit <cite>dir</cite> vectors to set the translation distance.</li>
+<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+and the translation is in the direction of that axis.</li>
+<li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+Else, it is a multiplying factor applied to the translation
+vector.</li>
 </ul>
 </td>
 </tr>
@@ -3500,7 +3532,7 @@ should be a multiple of 3.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fil</strong> (<em>str</em><em> or </em><em>file</em>) – If str, ir is a file name. An open file object can also be passed</li>
+<li><strong>fil</strong> (<em>str</em><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
 <li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
 </ul>
 </td>
@@ -3527,7 +3559,7 @@ should be a multiple of 3.</p>
 <dl class="method">
 <dt id="coords.Coords.interpolate">
 <code class="descname">interpolate</code><span class="sig-paren">(</span><em>X</em>, <em>div</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.interpolate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.interpolate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create linear interpolations between two <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
+<dd><p>Create linear interpolations between two Coords.</p>
 <p>A linear interpolation of two equally shaped Coords X and Y at
 parameter value t is a Coords with the same shape as X and Y
 and with coordinates given by <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">*</span> <span class="pre">(1.0-t)</span> <span class="pre">+</span> <span class="pre">Y</span> <span class="pre">*</span> <span class="pre">t</span></code>.</p>
@@ -3588,11 +3620,11 @@ in <cite>div</cite>.</p>
 hull in the specified viewing direction will be computed.
 The default is to compute the 3D convex hull.</li>
 <li><strong>return_mesh</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, returns the convex hull as a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> object
-instead of a <code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code>.</li>
+instead of a <a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a>.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code> or <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> – The default is to return a Connectivity table containing the
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><p><a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> or <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> – The default is to return a Connectivity table containing the
 indices of the points that constitute the convex hull of the
 Coords. For a 3D hull, the Connectivity has plexitude 3, and
 eltype ‘tri3’; for a 2D hull these are respectively 2 and ‘line2’.
@@ -3694,7 +3726,7 @@ specify the angle in radians.</li>
 
 <dl class="method">
 <dt id="coords.Coords.trl">
-<code class="descname">trl</code><span class="sig-paren">(</span><em>dir</em>, <em>step=None</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.trl" title="Permalink to this definition">¶</a></dt>
+<code class="descname">trl</code><span class="sig-paren">(</span><em>dir</em>, <em>step=1.0</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.trl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a translated copy of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Translate the Coords in the direction <cite>dir</cite> over a distance
 <cite>step * length(dir)</cite>.</p>
@@ -3703,15 +3735,15 @@ specify the angle in radians.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>..</em><em>,</em><em>3</em><em>)</em>) – The translation vector. If an int, a unit length translation
-vector along that axis is constructed. If an array-like, it
-specifies one or more translation vectors. If more than one,
-the array should be broadcastable to the Coords shape: this
-allows to translate different parts of the Coords over
+<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>..</em><em>,</em><em>3</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+and the translation is in the direction of that axis.
+If an array-like, it specifies one or more translation vectors.
+If more than one, the array should be broadcastable to the Coords
+shape: this allows to translate different parts of the Coords over
 different vectors, all in one operation.</li>
-<li><strong>step</strong> (<em>float</em><em>, </em><em>optional</em>) – If provided, the translation vector(s) is(are) multiplied with
-this factor prior to being applied. It is commonly used with
-unit <cite>dir</cite> vectors to set the translation distance.</li>
+<li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+Else, it is a multiplying factor applied to <code class="docutils literal notranslate"><span class="pre">dir</span></code> prior to
+applying the translation.</li>
 </ul>
 </td>
 </tr>
@@ -3762,7 +3794,7 @@ unit <cite>dir</cite> vectors to set the translation distance.</li>
 
 <dl class="method">
 <dt id="coords.Coords.rep">
-<code class="descname">rep</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=None</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.rep" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rep</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.rep" title="Permalink to this definition">¶</a></dt>
 <dd><p>Replicate a Coords n times with a fixed translation step.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -3770,11 +3802,11 @@ unit <cite>dir</cite> vectors to set the translation distance.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>int</em>) – Number of times to replicate the Coords.</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, a unit length translation
-vector along a global axis is used.</li>
-<li><strong>step</strong> (<em>float</em><em>, </em><em>optional</em>) – If provided, the translation vector is multiplied with
-this factor prior to being applied. It is commonly used with
-unit <cite>dir</cite> vectors to set the translation distance.</li>
+<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+and the translation is in the direction of that axis.</li>
+<li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+Else, it is a multiplying factor applied to the translation
+vector.</li>
 </ul>
 </td>
 </tr>
@@ -4143,7 +4175,7 @@ juxtaposing them.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 06, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

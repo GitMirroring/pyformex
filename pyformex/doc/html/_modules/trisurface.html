@@ -488,10 +488,11 @@
                     <span class="k">except</span><span class="p">:</span>
                         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert objects of type </span><span class="si">%s</span><span class="s2"> to TriSurface!&quot;</span> <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
 
+                <span class="c1"># now a is a Formex</span>
                 <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an object with plexitude 3!&quot;</span><span class="p">)</span>
 
-                <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">fuse</span><span class="p">()</span>
+                <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">fuse</span><span class="p">()</span>
                 <span class="n">Mesh</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
@@ -1504,6 +1505,8 @@
         <span class="c1"># Remember triangles with all vertices at same side</span>
         <span class="c1"># Elements completely in the plane end up in both parts.</span>
         <span class="c1"># BV: SHOULD WE CHANGE THIS???</span>
+        <span class="c1"># TODO: put them only in negative?, as the volume is at the</span>
+        <span class="c1"># negative side of the elements.</span>
         <span class="n">all_p</span> <span class="o">=</span> <span class="n">p_posin</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">all_n</span> <span class="o">=</span> <span class="n">p_negin</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cclip</span><span class="p">(</span><span class="n">all_p</span><span class="o">+</span><span class="n">all_n</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># DOES THIS COMPACT? NO</span>
@@ -2655,7 +2658,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

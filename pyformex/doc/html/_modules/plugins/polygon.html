@@ -94,7 +94,7 @@
           <div class="body" role="main">
             
   <h1>Source code for plugins.polygon</h1><div class="highlight"><pre>
-<span></span><span class="c1"># $Id$</span>
+<span></span><span class="c1">#</span>
 <span class="c1">##</span>
 <span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
@@ -165,6 +165,8 @@
 <span class="c1">##     from voronoi import voronoi</span>
 <span class="c1">##     return TriSurface(X, voronoi(X[:, :2]).triangles)</span>
 
+<span class="c1"># TODO: Use PolyLine to represent coords?</span>
+<span class="c1"># TODO: Subclass from PolyLine? : and block opening the curve</span>
 
 <div class="viewcode-block" id="Polygon"><a class="viewcode-back" href="../../ref/plugins.polygon.html#plugins.polygon.Polygon">[docs]</a><span class="k">class</span> <span class="nc">Polygon</span><span class="p">(</span><span class="n">Geometry</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A Polygon is a flat surface bounded by a closed PolyLine.</span>
@@ -179,6 +181,12 @@
         <span class="n">Geometry</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="n">border</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="c1"># implement abstractmethods</span>
+<div class="viewcode-block" id="Polygon.nelems"><a class="viewcode-back" href="../../ref/plugins.polygon.html#plugins.polygon.Polygon.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span></div>
+    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sel</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>
 
 
 <div class="viewcode-block" id="Polygon.npoints"><a class="viewcode-back" href="../../ref/plugins.polygon.html#plugins.polygon.Polygon.npoints">[docs]</a>    <span class="k">def</span> <span class="nf">npoints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -417,7 +425,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

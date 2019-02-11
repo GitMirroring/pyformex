@@ -150,7 +150,7 @@ See the Pattern example.</p>
 <li><cite>x0</cite>: n-dimensional float (usually 1D, 2D or 3D).</li>
 <li><cite>x1</cite>: n-dimensional float with same dimension as <cite>x0</cite>.</li>
 <li><cite>nx</cite>: n-dimensional int   with same dimension as <cite>x0</cite> and <cite>x1</cite>.
-The space between <cite>x0</cite> and <cite>x1</cite> is divided in <cite>nx[i]</cite> equal parts
+The space between <cite>x0</cite> and <cite>x1</cite> is subdivided in <cite>nx[i]</cite> equal parts
 along the axis i.</li>
 <li><cite>swapaxes</cite>: bool. If False(default), the points are number first in
 the direction of the 0 axis, then the next axis,…
@@ -275,6 +275,12 @@ inscribed in a circle with radius 1 and center at the origin.
 The first point lies on the axis 0. All points are in the (0,1) plane.
 The return value is a plex-2 Formex.
 This function is equivalent to circle(360./n).</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="simple.polygonSector">
+<code class="descclassname">simple.</code><code class="descname">polygonSector</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#polygonSector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.polygonSector" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create one sector of a regular polygon with n sides</p>
 </dd></dl>
 
 <dl class="function">
@@ -495,7 +501,7 @@ The default is the global axes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jan 31, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

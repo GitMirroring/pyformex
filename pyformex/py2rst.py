@@ -191,9 +191,14 @@ def class_key(i):
     return key
 
 
-def do_class(name,obj):
+def check_declared_members(obj):
+    """Check if obj has declared members
 
-    # Check if _members_ attribute exists
+    Currently 3 members decalrations are acknowledged:
+    _members_
+    _special_members_
+    _exclude_members_
+    """
     try:
         members = getattr(obj,'_members_')
     except:
@@ -206,7 +211,11 @@ def do_class(name,obj):
         exclude = getattr(obj,'_exclude_members_')
     except:
         exclude = []
+    return members, special, exclude
 
+
+def do_class(name,obj):
+    members, special, exclude = check_declared_members(obj)
     ship_class(name,members=members,special=special,exclude=exclude)
     return
 

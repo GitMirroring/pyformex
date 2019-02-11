@@ -188,7 +188,7 @@
     <span class="s1">&#39;recordmydesktop&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;recordmydesktop --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;recordMyDesktop v(\S+)&#39;</span><span class="p">),</span>
     <span class="s1">&#39;tetgen&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;bash -c &#39;type -p tetgen&#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;(\S+)&#39;</span><span class="p">),</span>
     <span class="s1">&#39;units&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;units --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;GNU Units version (\S+)&#39;</span><span class="p">),</span>
-    <span class="s1">&#39;vmtk&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;vmtk --help&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage(:)\s+vmtk.*&#39;</span><span class="p">),</span>
+    <span class="s1">&#39;vmtk&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;bash -c &#39;type -p vmtk&#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;(\S+)&#39;</span><span class="p">),</span>
     <span class="p">}</span>
 
 
@@ -197,7 +197,7 @@
     <span class="k">del</span> <span class="n">known_externals</span><span class="p">[</span><span class="s1">&#39;calculix&#39;</span><span class="p">]</span>
     <span class="k">del</span> <span class="n">known_externals</span><span class="p">[</span><span class="s1">&#39;postabq&#39;</span><span class="p">]</span>
     <span class="k">del</span> <span class="n">known_externals</span><span class="p">[</span><span class="s1">&#39;recordmydesktop&#39;</span><span class="p">]</span>
-    <span class="k">del</span> <span class="n">known_externals</span><span class="p">[</span><span class="s1">&#39;vmtk&#39;</span><span class="p">]</span>
+
 
 <span class="c1"># versions of detected modules</span>
 <span class="n">the_version</span> <span class="o">=</span> <span class="p">{</span>
@@ -404,7 +404,7 @@
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">known_externals</span><span class="p">:</span>
             <span class="c1"># Get the correct name, if different from our alias</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">realname</span> <span class="o">=</span> <span class="n">known_modules</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">realname</span> <span class="o">=</span> <span class="n">known_externals</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">realname</span><span class="p">:</span>
                     <span class="n">name</span> <span class="o">=</span> <span class="n">realname</span>
             <span class="k">except</span><span class="p">:</span>
@@ -855,7 +855,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 01, 2019.
+      Last updated on Feb 11, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
