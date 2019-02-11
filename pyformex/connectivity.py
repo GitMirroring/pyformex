@@ -140,14 +140,13 @@ class Connectivity(np.ndarray):
 
         # Check values
         if ar.size > 0:
-            maxval = ar.max()
-            if maxval > 2**31-1 or (ar.min() < 0):
+            if ar.max() > 2**31-1 or (ar.min() < 0):
                 raise ValueError("Negative or too large positive value in data")
             if nplex > 0 and ar.shape[1] != nplex:
                 raise ValueError("Expected data of plexitude %s" % nplex)
         else:
-            maxval = -1
-            ar = ar.reshape(0, nplex)
+            if nplex > 0:
+                ar = ar.reshape(0, nplex)
 
         # Transform 'subarr' from an ndarray to our new subclass.
         ar = ar.view(self)
