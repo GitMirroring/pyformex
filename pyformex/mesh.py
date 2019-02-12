@@ -1292,37 +1292,43 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         If return_index is True, also returns an index specifying the
         index of the new nodes in the old node scheme.
 
-        Example:
-
-          >>> x = Coords([[i] for i in arange(5)])
-          >>> M = Mesh(x,[[0,2],[1,4],[4,2]])
-          >>> M,ind = M.compact(True)
-          >>> print(M.coords)
-          [[ 0. 0. 0.]
-           [ 1. 0. 0.]
-           [ 2. 0. 0.]
-           [ 4. 0. 0.]]
-          >>> print(M.elems)
-          [[0 2]
-           [1 3]
-           [3 2]]
-          >>> M = Mesh(x,[[0,2],[1,3],[3,2]])
-          >>> M = M.compact()
-          >>> print(M.coords)
-          [[ 0. 0. 0.]
-           [ 1. 0. 0.]
-           [ 2. 0. 0.]
-           [ 3. 0. 0.]]
-          >>> print(M.elems)
-          [[0 2]
-           [1 3]
-           [3 2]]
-          >>> print(ind)
-          [0 1 2 4]
+        Examples
+        --------
+        >>> x = Coords([[i] for i in arange(5)])
+        >>> M = Mesh(x,[[0,2],[1,4],[4,2]])
+        >>> M,ind = M.compact(True)
+        >>> print(M.coords)
+        [[ 0. 0. 0.]
+         [ 1. 0. 0.]
+         [ 2. 0. 0.]
+         [ 4. 0. 0.]]
+        >>> print(M.elems)
+        [[0 2]
+         [1 3]
+         [3 2]]
+        >>> M = Mesh(x,[[0,2],[1,3],[3,2]])
+        >>> M = M.compact()
+        >>> print(M.coords)
+        [[ 0. 0. 0.]
+         [ 1. 0. 0.]
+         [ 2. 0. 0.]
+         [ 3. 0. 0.]]
+        >>> print(M.elems)
+        [[0 2]
+         [1 3]
+         [3 2]]
+        >>> print(ind)
+        [0 1 2 4]
+        >>> M = M.cselect([0,1,2])
+        >>> M.coords.shape, M.elems.shape
+        ((4, 3), (0, 2))
+        >>> M = M.compact()
+        >>> M.coords.shape, M.elems.shape
+        ((0, 3), (0, 2))
 
         """
         if self.nelems() == 0:
-            ret = self.__class__([], [], eltype=self.elType())
+            ret = self.__class__(Coords(),self.elems)
             nodes = array([],dtype=Int)
         else:
             elems, nodes = self.elems.renumber()
