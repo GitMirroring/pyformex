@@ -546,6 +546,37 @@ class Varray(object):
         return Varray([sorted(row) for row in self])
 
 
+    def removeFlat(self,ind):
+        """Remove the nelement with flat index i
+
+        Parameters
+        ----------
+        ind: int or int array-like
+            Index in the flat data of the element(s) to remove.
+
+        Returns
+        -------
+        Varray
+            A Varray with the element(s) ind removed.
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> Va.removeFlat(3)
+        Varray([[0], [1, 2], [2, 4], [0, 2]])
+        >>> Va.removeFlat([0,2,7])
+        Varray([[], [1], [0, 2, 4], [0]])
+        """
+        srt = np.unique(ind)
+        data = self.data[at.complement(srt,len(self.data))]
+        ind = self.ind.copy()
+        for i in srt[::-1]:
+            ind[ind>i] -= 1
+        return Varray(data,ind)
+
+
+
+
     def sort(self):
         """Sort the Varray inplace.
 
@@ -579,7 +610,7 @@ class Varray(object):
         Returns a tuple of two lists (lengths,rows):
 
         - lengths: the sorted unique row lengths,
-        - rows: the indidces of the rows having the corresponding length.
+        - rows: the indices of the rows having the corresponding length.
         """
         lens = self.lengths
         ulens = np.unique(lens)
