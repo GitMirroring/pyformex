@@ -131,7 +131,7 @@
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">fileread</span><span class="p">,</span> <span class="n">filewrite</span><span class="p">,</span> <span class="n">geomtools</span><span class="p">,</span> <span class="n">inertia</span><span class="p">,</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
-<span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span><span class="p">,</span> <span class="n">connectedLineElems</span><span class="p">,</span> <span class="n">adjacencyArrays</span>
+<span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span><span class="p">,</span> <span class="n">connectedLineElems</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
 <span class="kn">from</span> <span class="nn">pyformex.geometry</span> <span class="k">import</span> <span class="n">Geometry</span>
@@ -144,6 +144,75 @@
 <span class="c1">#</span>
 
 <span class="c1"># Conversion of surface file formats</span>
+
+
+
+<span class="c1">#</span>
+<span class="c1"># BV: the following functions have to be checked for their need</span>
+<span class="c1"># and opportunity, and replaced by more general infrastrucuture</span>
+<span class="c1">#</span>
+<div class="viewcode-block" id="adjacencyArrays"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.adjacencyArrays">[docs]</a><span class="k">def</span> <span class="nf">adjacencyArrays</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span><span class="n">nsteps</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Create adjacency arrays for 2-node elements.</span>
+
+<span class="sd">    elems is a (nr,2) shaped integer array.</span>
+<span class="sd">    The result is a list of adjacency arrays, where row i of adjacency array j</span>
+<span class="sd">    holds a sorted list of the nodes that are connected to node i via a shortest</span>
+<span class="sd">    path of j elements, padded with -1 values to create an equal list length</span>
+<span class="sd">    for all nodes.</span>
+<span class="sd">    This is: [adj0, adj1, ..., adjj, ... , adjn] with n=nsteps.</span>
+
+<span class="sd">    Examples</span>
+
+<span class="sd">    &gt;&gt;&gt; for a in adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):</span>
+<span class="sd">    ...     print(a)</span>
+<span class="sd">    [[0]</span>
+<span class="sd">     [1]</span>
+<span class="sd">     [2]</span>
+<span class="sd">     [3]</span>
+<span class="sd">     [4]]</span>
+<span class="sd">    [[1 4]</span>
+<span class="sd">     [0 2]</span>
+<span class="sd">     [1 3]</span>
+<span class="sd">     [2 4]</span>
+<span class="sd">     [0 3]]</span>
+<span class="sd">    [[2 3]</span>
+<span class="sd">     [3 4]</span>
+<span class="sd">     [0 4]</span>
+<span class="sd">     [0 1]</span>
+<span class="sd">     [1 2]]</span>
+<span class="sd">    []</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1">#utils.warn(&quot;depr_adjacencyArrays&quot;)</span>
+    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">adjacency</span>
+    <span class="n">elems</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">elems</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;Expected a set of 2-node elements.&quot;&quot;&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">nsteps</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;The shortest path should be at least 1.&quot;&quot;&quot;</span><span class="p">)</span>
+    <span class="c1"># Construct table of nodes connected to each node</span>
+    <span class="n">adj1</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="s1">&#39;n&#39;</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">adj1</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">adj1</span> <span class="p">]</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">adj1</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">step</span> <span class="o">&lt;=</span> <span class="n">nsteps</span> <span class="ow">and</span> <span class="n">nodes</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># Determine adjacent nodes</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">nodes</span> <span class="o">&lt;</span> <span class="mi">0</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">adj1</span><span class="p">[</span><span class="n">nodes</span><span class="p">]</span>
+        <span class="n">nodes</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">_reduceAdjacency</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+        <span class="c1"># Remove nodes of lower adjacency</span>
+        <span class="n">ladj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">adj</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="p">[</span> <span class="n">np</span><span class="o">.</span><span class="n">in1d</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">assume_unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">zip</span> <span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">ladj</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">nodes</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">_sortAdjacency</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+        <span class="c1"># Store current nodes</span>
+        <span class="n">adj</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+        <span class="n">step</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">adj</span></div>
 
 
 <span class="c1">#</span>
@@ -2658,7 +2727,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 13, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

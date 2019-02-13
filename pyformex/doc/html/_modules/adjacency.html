@@ -126,13 +126,18 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">pyformex.varray</span> <span class="k">import</span> <span class="n">Varray</span>
 
 <span class="c1">############### Utility functions ##############</span>
 
-<div class="viewcode-block" id="sortAdjacency"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.sortAdjacency">[docs]</a><span class="k">def</span> <span class="nf">sortAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">):</span>
+<span class="c1"># :DEV</span>
+<span class="c1"># THESE FUNCTIONS SHOULD NOT BE USED!! THEY WILL BE REMOVED</span>
+
+
+<span class="k">def</span> <span class="nf">_sortAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Sort an adjacency table.</span>
 
 <span class="sd">    An adjacency table is an integer array where each row lists the numbers</span>
@@ -156,7 +161,7 @@
 <span class="sd">      ...               [-1,  3,  1, -1],</span>
 <span class="sd">      ...               [ 3, -1,  0,  1],</span>
 <span class="sd">      ...               [-1, -1, -1, -1]])</span>
-<span class="sd">      &gt;&gt;&gt; sortAdjacency(a)</span>
+<span class="sd">      &gt;&gt;&gt; _sortAdjacency(a)</span>
 <span class="sd">      array([[ 0,  1,  2],</span>
 <span class="sd">             [-1,  1,  3],</span>
 <span class="sd">             [ 0,  1,  3],</span>
@@ -167,10 +172,10 @@
         <span class="n">adj</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>      <span class="c1"># sort rows</span>
         <span class="n">maxc</span> <span class="o">=</span> <span class="n">adj</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="c1"># find maximum per column</span>
         <span class="n">adj</span> <span class="o">=</span> <span class="n">adj</span><span class="p">[:,</span> <span class="n">maxc</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># retain columns with non-negative maximum</span>
-    <span class="k">return</span> <span class="n">adj</span></div>
+    <span class="k">return</span> <span class="n">adj</span>
 
 
-<div class="viewcode-block" id="reduceAdjacency"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.reduceAdjacency">[docs]</a><span class="k">def</span> <span class="nf">reduceAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">_reduceAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Reduce an adjacency table.</span>
 
 <span class="sd">    An adjacency table is an integer array where each row lists the numbers</span>
@@ -202,7 +207,7 @@
 <span class="sd">      ...               [-1, -1,  1, -1, -1,  3],</span>
 <span class="sd">      ...               [-1, -1, -1, -1, -1, -1],</span>
 <span class="sd">      ...               [-1, -1,  0, -1, -1,  5]])</span>
-<span class="sd">      &gt;&gt;&gt; reduceAdjacency(a)</span>
+<span class="sd">      &gt;&gt;&gt; _reduceAdjacency(a)</span>
 <span class="sd">      array([[ 1,  2,  5],</span>
 <span class="sd">             [-1,  0,  3],</span>
 <span class="sd">             [-1, -1,  0],</span>
@@ -214,10 +219,12 @@
     <span class="n">adj</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">adj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">adj</span><span class="p">[</span><span class="n">adj</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="c1"># remove the item i</span>
-    <span class="n">adj</span> <span class="o">=</span> <span class="n">sortAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">adj</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">adj</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">adj</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">adj</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:])]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="c1">#remove duplicate items</span>
-    <span class="n">adj</span> <span class="o">=</span> <span class="n">sortAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">adj</span></div>
+    <span class="n">adj</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">maxc</span> <span class="o">=</span> <span class="n">adj</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="c1"># find maximum per column</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="n">adj</span><span class="p">[:,</span> <span class="n">maxc</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># retain columns with non-negative maximum</span>
+    <span class="k">return</span> <span class="n">adj</span>
 
 
 <span class="c1">############################################################################</span>
@@ -227,8 +234,27 @@
 <span class="c1">####################</span>
 <span class="c1">#</span>
 
+<span class="c1"># TODO : This could be subclassed from Varray. But our preliminary</span>
+<span class="c1">#        test show that it is slower and uses more memory. Perhaps</span>
+<span class="c1">#        because in practical meshes the number of adjacent elements</span>
+<span class="c1">#        is fairly constant, so using a full array is not much of a loss.</span>
+<span class="c1">#        Might be different in beam type structures?</span>
+<span class="c1">#</span>
+
+<span class="c1"># TODO: WE SHOULD ADD A CONSISTENCY CHECK THAT WE HAVE BIDIRECTIONAL</span>
+<span class="c1">#       CONNECTIONS: if row a has a value b, row b should have a value a</span>
+<span class="c1">#</span>
+
 <div class="viewcode-block" id="Adjacency"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency">[docs]</a><span class="k">class</span> <span class="nc">Adjacency</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A class for storing and handling adjacency tables.</span>
+    <span class="c1">#</span>
+    <span class="c1"># :DEV</span>
+    <span class="c1"># Because we have a __new__ constructor and no __init__,</span>
+    <span class="c1"># we have to put the signature of the object creation explicitely</span>
+    <span class="c1"># in the first line of the docstring.</span>
+    <span class="c1">#</span>
+    <span class="sd">&quot;&quot;&quot; Adjacency(data=[],dtyp=None,copy=False,ncon=0,normalize=True)</span>
+
+<span class="sd">    A class for storing and handling adjacency tables.</span>
 
 <span class="sd">    An adjacency table defines a neighbouring relation between elements of</span>
 <span class="sd">    a single collection. The nature of the relation is not important, but</span>
@@ -257,55 +283,57 @@
 <span class="sd">    Also, since the adjacency is defined within a single collection, no row</span>
 <span class="sd">    should contain a value higher than the maximum row index.</span>
 
-<span class="sd">    A new Adjacency table is created with the following syntax ::</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data: int array-like</span>
+<span class="sd">        Data to initialize the Connectivity. The data should be 2-dim with</span>
+<span class="sd">        shape ``(nelems,ncon)``, where ``nelems`` is the number of elements and</span>
+<span class="sd">        ``ncon`` is the maximum number of connections per element.</span>
+<span class="sd">    dtyp: float datatype, optional</span>
+<span class="sd">        Can be provided to force a specific int data type. If not, the</span>
+<span class="sd">        datatype of ``data`` is used.</span>
+<span class="sd">    copy: bool, optional</span>
+<span class="sd">        If True, the data are copied. The default setting will try to use</span>
+<span class="sd">        the original data if possible, e.g. if ``data`` is a correctly shaped</span>
+<span class="sd">        and typed :class:`numpy.ndarray`.</span>
+<span class="sd">    ncon: int, optional</span>
+<span class="sd">        Row length of the data. Can be specified to force a check on the</span>
+<span class="sd">        row length, or to set the row length for an empty Adjacency.</span>
+<span class="sd">    normalize: bool, optional</span>
+<span class="sd">        If True (default) the Adjacency will be normalized at creation time.</span>
+<span class="sd">    allow_self: bool, optional</span>
+<span class="sd">        If True, connections of elements with itself are allowed. The default</span>
+<span class="sd">        (False) will remove self-connections when the table is normalized.</span>
 
-<span class="sd">      Adjacency(data=[],dtyp=None,copy=False,ncon=0,normalize=True)</span>
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``ncon`` is provided and the specified ``data`` do not match the</span>
+<span class="sd">        specified row length.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Warning</span>
+<span class="sd">    -------</span>
+<span class="sd">    The ``allow_self`` parameter is currently inactive.</span>
 
-<span class="sd">    - `data`: should be compatible with an integer array with shape</span>
-<span class="sd">      `(nelems,ncon)`, where `nelems` is the number of elements and</span>
-<span class="sd">      `ncon` is the maximum number of connections per element.</span>
-<span class="sd">    - `dtyp`: can be specified to force an integer type but is set by</span>
-<span class="sd">      default from the passed `data`.</span>
-<span class="sd">    - `copy`: can be set True to force copying the data. By default, the</span>
-<span class="sd">      specified data will be used without copying, if possible.</span>
-<span class="sd">    - `ncon`: can be specified to force a check on the plexitude of the</span>
-<span class="sd">      data, or to set the plexitude for an empty Connectivity.</span>
-<span class="sd">      An error will be raised if the specified data do not match the</span>
-<span class="sd">      specified plexitude.</span>
-<span class="sd">    - `normalize`: boolean: if True (default) the Adjacency will be normalized</span>
-<span class="sd">      at creation time.</span>
-<span class="sd">    - `allow_self`: boolean: if True, connections of elements with itself are</span>
-<span class="sd">      allowed. The default (False) will remove self-connections when the table</span>
-<span class="sd">      is normalized.</span>
-
-<span class="sd">    .. warning: The `allow_self` parameter is currently inactive.</span>
-
-<span class="sd">    Example:</span>
-
-<span class="sd">    &gt;&gt;&gt; print(Adjacency([[1,2,-1],</span>
-<span class="sd">    ...                  [3,2,0],</span>
-<span class="sd">    ...                  [1,-1,3],</span>
-<span class="sd">    ...                  [1,2,-1],</span>
-<span class="sd">    ...                  [-1,-1,-1]]))</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; A = Adjacency([[1,2,-1],</span>
+<span class="sd">    ...                [3,2,0],</span>
+<span class="sd">    ...                [1,-1,3],</span>
+<span class="sd">    ...                [1,2,-1],</span>
+<span class="sd">    ...                [-1,-1,-1]])</span>
+<span class="sd">    &gt;&gt;&gt; print(A)</span>
 <span class="sd">    [[-1  1  2]</span>
 <span class="sd">     [ 0  2  3]</span>
 <span class="sd">     [-1  1  3]</span>
 <span class="sd">     [-1  1  2]</span>
 <span class="sd">     [-1 -1 -1]]</span>
+<span class="sd">    &gt;&gt;&gt; A.nelems()</span>
+<span class="sd">    5</span>
+<span class="sd">    &gt;&gt;&gt; A.maxcon()</span>
+<span class="sd">    3</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1">#</span>
-    <span class="c1">#  TODO: WE SHOULD ADD A CONSISTENCY CHECK THAT WE HAVE BIDIRECTIONAL</span>
-    <span class="c1">#        CONNECTIONS: if row a has a value b, row b should have a value a</span>
-    <span class="c1">#</span>
-
-    <span class="c1">#</span>
-    <span class="c1"># :DEV</span>
-    <span class="c1"># Because we have a __new__ constructor here and no __init__,</span>
-    <span class="c1"># we have to list the arguments explicitely in the docstring above.</span>
-    <span class="c1">#</span>
-    <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">[],</span><span class="n">dtyp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">ncon</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">allow_self</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">bidirectional</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">[],</span><span class="n">dtyp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">ncon</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">allow_self</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">bidirectional</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">check_max</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new Adjacency table.&quot;&quot;&quot;</span>
 
         <span class="c1"># Turn the data into an array, and copy if requested</span>
@@ -326,7 +354,7 @@
         <span class="c1"># Check values</span>
         <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">maxval</span> <span class="o">=</span> <span class="n">ar</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">maxval</span> <span class="o">&gt;</span> <span class="n">ar</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">check_max</span> <span class="ow">and</span> <span class="n">maxval</span> <span class="o">&gt;</span> <span class="n">ar</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Too large element number (</span><span class="si">%s</span><span class="s2">) for number of rows(</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">maxval</span><span class="p">,</span> <span class="n">ar</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
             <span class="k">if</span> <span class="n">ncon</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">ar</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ncon</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected data with </span><span class="si">%s</span><span class="s2"> columns&quot;</span> <span class="o">%</span> <span class="n">ncon</span><span class="p">)</span>
@@ -338,7 +366,7 @@
         <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">normalize</span><span class="p">:</span>
-            <span class="n">ar</span> <span class="o">=</span> <span class="n">reduceAdjacency</span><span class="p">(</span><span class="n">ar</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
+            <span class="n">ar</span> <span class="o">=</span> <span class="n">_reduceAdjacency</span><span class="p">(</span><span class="n">ar</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">ar</span>
 
@@ -353,12 +381,54 @@
 <div class="viewcode-block" id="Adjacency.maxcon"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency.maxcon">[docs]</a>    <span class="k">def</span> <span class="nf">maxcon</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the maximum number of connections for any element.</span>
 
-<span class="sd">        This returns the row count of the Adjacency.</span>
+<span class="sd">        This returns the row width of the Adjacency.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></div>
 
 
     <span class="c1">### normalize ###</span>
+
+<div class="viewcode-block" id="Adjacency.sortRows"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency.sortRows">[docs]</a>    <span class="k">def</span> <span class="nf">sortRows</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Sort an adjacency table.</span>
+
+<span class="sd">        This sorts the entries in each row of the adjacency table in</span>
+<span class="sd">        ascending order and removes all columns containing only -1 values.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Adjacency</span>
+<span class="sd">            An Adjacency with the same non-negative data but each row</span>
+<span class="sd">            sorted in ascending order, and no column with only negative</span>
+<span class="sd">            values. The number of rows is the same as the input, the number</span>
+<span class="sd">            of columns may be lower.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; a = Adjacency([[ 0,  2,  1, -1],</span>
+<span class="sd">        ...                [-1,  3,  1, -1],</span>
+<span class="sd">        ...                [ 3, -1,  0,  1],</span>
+<span class="sd">        ...                [-1, -1, -1, -1]])</span>
+<span class="sd">        &gt;&gt;&gt; a.sortRows()</span>
+<span class="sd">        Adjacency([[-1,  1,  2],</span>
+<span class="sd">                   [-1, -1,  3],</span>
+<span class="sd">                   [ 0,  1,  3],</span>
+<span class="sd">                   [-1, -1, -1]])</span>
+<span class="sd">        &gt;&gt;&gt; a = Adjacency([[ 0,  2,  1, -1],</span>
+<span class="sd">        ...                [-1,  3,  1, -1],</span>
+<span class="sd">        ...                [ 3, -1,  0,  1],</span>
+<span class="sd">        ...                [-1, -1, -1, -1]],normalize=False)</span>
+<span class="sd">        &gt;&gt;&gt; a.sortRows()</span>
+<span class="sd">        Adjacency([[ 0,  1,  2],</span>
+<span class="sd">                   [-1,  1,  3],</span>
+<span class="sd">                   [ 0,  1,  3],</span>
+<span class="sd">                   [-1, -1, -1]])</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>      <span class="c1"># sort rows</span>
+            <span class="n">maxc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># find maximum per column</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="p">[:,</span> <span class="n">maxc</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># retain columns with non-negative maximum</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span></div>
 
 
 <div class="viewcode-block" id="Adjacency.normalize"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency.normalize">[docs]</a>    <span class="k">def</span> <span class="nf">normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -370,36 +440,40 @@
 <span class="sd">        - does not contain duplicates,</span>
 <span class="sd">        - is sorted in ascending order,</span>
 
-<span class="sd">        and that has at least one row without -1 value.</span>
+<span class="sd">        and that has no columns with all -1 values.</span>
 
-<span class="sd">        By default, an Adjacency is normalized when it is constructed.</span>
+<span class="sd">        By default, an Adjacency gets normalized when it is constructed.</span>
 <span class="sd">        Performing operations on an Adjacency may however leave it in</span>
 <span class="sd">        a non-normalized state. Calling this method will normalize it again.</span>
 <span class="sd">        This can obviously also be obtained by creating a new Adjacency</span>
 <span class="sd">        with self as data.</span>
 
-<span class="sd">        Returns: an integer array with shape (adj.shape[0],maxc), with</span>
-<span class="sd">        ``maxc &lt;= adj.shape[1]``, where row `i` retains the unique non-negative</span>
-<span class="sd">        numbers of the original array except the value `i`, and is possibly</span>
-<span class="sd">        padded with -1 values.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Adjacency</span>
+<span class="sd">            An Adjacency object with shape (self.shape[0],maxc), with</span>
+<span class="sd">            ``maxc &lt;= adj.shape[1]``. A row ``i`` of the Adjacency contains</span>
+<span class="sd">            the unique non-negative numbers except the value ``i`` of the</span>
+<span class="sd">            same row ``i`` in the original, and is possibly padded with -1</span>
+<span class="sd">            values.</span>
 
-<span class="sd">        Example:</span>
-
-<span class="sd">          &gt;&gt;&gt; a = Adjacency([[ 0,  0,  0,  1,  2,  5],</span>
-<span class="sd">          ...                [-1,  0,  1, -1,  1,  3],</span>
-<span class="sd">          ...                [-1, -1,  0, -1, -1,  2],</span>
-<span class="sd">          ...                [-1, -1,  1, -1, -1,  3],</span>
-<span class="sd">          ...                [-1, -1, -1, -1, -1, -1],</span>
-<span class="sd">          ...                [-1, -1,  0, -1, -1,  5]])</span>
-<span class="sd">          &gt;&gt;&gt; a.normalize()</span>
-<span class="sd">          Adjacency([[ 1,  2,  5],</span>
-<span class="sd">                     [-1,  0,  3],</span>
-<span class="sd">                     [-1, -1,  0],</span>
-<span class="sd">                     [-1, -1,  1],</span>
-<span class="sd">                     [-1, -1, -1],</span>
-<span class="sd">                     [-1, -1,  0]])</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; a = Adjacency([[ 0,  0,  0,  1,  2,  5],</span>
+<span class="sd">        ...                [-1,  0,  1, -1,  1,  3],</span>
+<span class="sd">        ...                [-1, -1,  0, -1, -1,  2],</span>
+<span class="sd">        ...                [-1, -1,  1, -1, -1,  3],</span>
+<span class="sd">        ...                [-1, -1, -1, -1, -1, -1],</span>
+<span class="sd">        ...                [-1, -1,  0, -1, -1,  5]],normalize=False)</span>
+<span class="sd">        &gt;&gt;&gt; a.normalize()</span>
+<span class="sd">        Adjacency([[ 1,  2,  5],</span>
+<span class="sd">                   [-1,  0,  3],</span>
+<span class="sd">                   [-1, -1,  0],</span>
+<span class="sd">                   [-1, -1,  1],</span>
+<span class="sd">                   [-1, -1, -1],</span>
+<span class="sd">                   [-1, -1,  0]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">Adjacency</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Adjacency</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">sortRows</span><span class="p">()</span></div>
 
 
     <span class="c1">### operations ###</span>
@@ -407,10 +481,15 @@
 <div class="viewcode-block" id="Adjacency.pairs"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency.pairs">[docs]</a>    <span class="k">def</span> <span class="nf">pairs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return all pairs of adjacent element.</span>
 
-<span class="sd">        Returns an integer array with two columns, where each row contains</span>
-<span class="sd">        a pair of adjacent elements. The element number in the first columne</span>
-<span class="sd">        is always the smaller of the two element numbers.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            An int array with two columns, where each row contains</span>
+<span class="sd">            a pair of adjacent elements. The element number in the first column</span>
+<span class="sd">            is always the smaller of the two element numbers.</span>
 
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; Adjacency([[-1,1],[0,2],[-1,0]]).pairs()</span>
 <span class="sd">        array([[0, 1],</span>
 <span class="sd">               [1, 2]])</span>
@@ -424,23 +503,48 @@
 <div class="viewcode-block" id="Adjacency.symdiff"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency.symdiff">[docs]</a>    <span class="k">def</span> <span class="nf">symdiff</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">adj</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the symmetric difference of two adjacency tables.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        adj: Adjacency</span>
+<span class="sd">            An Adjacency with the same number of rows as ``self``.</span>
 
-<span class="sd">        - `adj`: Adjacency with the same number of rows as `self`.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Adjacency</span>
+<span class="sd">            An adjacency table of the same length, where each row contains</span>
+<span class="sd">            all the (nonnegative) numbers of the corresponding rows of ``self``</span>
+<span class="sd">            and ``adj``, except those that occur in both.</span>
 
-<span class="sd">        Returns an adjacency table of the same length, where each</span>
-<span class="sd">        row contains all the (nonnegative) numbers of the corresponding</span>
-<span class="sd">        rows of self and adj, except those that occur in both.</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; A = Adjacency([[ 1, 2,-1],</span>
+<span class="sd">        ...                [ 3, 2, 0],</span>
+<span class="sd">        ...                [ 1,-1, 3],</span>
+<span class="sd">        ...                [ 1, 2,-1],</span>
+<span class="sd">        ...                [-1,-1,-1]])</span>
+<span class="sd">        &gt;&gt;&gt; B = Adjacency([[ 1, 2, 3],</span>
+<span class="sd">        ...                [ 3, 4, 1],</span>
+<span class="sd">        ...                [ 0,-1, 2],</span>
+<span class="sd">        ...                [ 0, 3, 4],</span>
+<span class="sd">        ...                [-1, 0,-1]])</span>
+<span class="sd">        &gt;&gt;&gt; A.symdiff(B)</span>
+<span class="sd">        Adjacency([[-1, -1, -1,  3],</span>
+<span class="sd">                   [-1,  0,  2,  4],</span>
+<span class="sd">                   [-1,  0,  1,  3],</span>
+<span class="sd">                   [ 0,  1,  2,  4],</span>
+<span class="sd">                   [-1, -1, -1,  0]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">adj</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`adj` should have same number of rows as `self`&quot;</span><span class="p">)</span>
         <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="p">,</span> <span class="n">adj</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">adj</span> <span class="o">=</span> <span class="n">sortAdjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
-        <span class="n">dup</span> <span class="o">=</span> <span class="n">adj</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">adj</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="c1"># duplicate items</span>
-        <span class="n">adj</span><span class="p">[</span><span class="n">dup</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-        <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">adj</span><span class="p">[</span><span class="n">dup</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-        <span class="n">adj</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">adj</span><span class="p">)):</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">adj</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">mult</span><span class="p">,</span><span class="n">uniq</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">multiplicity</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">row</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">uniq</span><span class="p">[</span><span class="n">mult</span><span class="o">==</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">nr</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+            <span class="n">adj</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+            <span class="k">if</span> <span class="n">nr</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">adj</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="o">-</span><span class="n">nr</span><span class="p">:]</span> <span class="o">=</span> <span class="n">r</span>
         <span class="k">return</span> <span class="n">Adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span></div>
 
 
@@ -452,24 +556,27 @@
 <span class="sd">        This is a generator function and is normally not used directly,</span>
 <span class="sd">        but via the :meth:`frontWalk` method.</span>
 
-<span class="sd">        It returns an int array with a value for each element.</span>
-<span class="sd">        On the initial call, all values are -1, except for the elements</span>
-<span class="sd">        in the initial front, which get a value 0. At each call a new front</span>
-<span class="sd">        is created with all the elements that are connected to any of the</span>
-<span class="sd">        current front and which have not yet been visited. The new front</span>
-<span class="sd">        elements get a value equal to the last front&#39;s value plus the</span>
-<span class="sd">        `frontinc`. If the front becomes empty and a new starting front is</span>
-<span class="sd">        created, the front value is extra incremented with `partinc`.</span>
-
 <span class="sd">        Parameters: see :meth:`frontWalk`.</span>
 
-<span class="sd">        Example:</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            Int array with a value for each element. On the initial call,</span>
+<span class="sd">            all values are -1, except for the elements in the initial front,</span>
+<span class="sd">            which get a value 0. At each call a new front is created with</span>
+<span class="sd">            all the elements that are connected to any of the</span>
+<span class="sd">            current front and which have not yet been visited. The new front</span>
+<span class="sd">            elements get a value equal to the last front&#39;s value plus the</span>
+<span class="sd">            ``frontinc``. If the front becomes empty and a new starting front is</span>
+<span class="sd">            created, the front value is extra incremented with ``partinc``.</span>
 
-<span class="sd">        &gt;&gt;&gt; A = Adjacency([[1,2,-1],</span>
-<span class="sd">        ...                  [3,2,0],</span>
-<span class="sd">        ...                  [1,-1,3],</span>
-<span class="sd">        ...                  [1,2,-1],</span>
-<span class="sd">        ...                  [-1,-1,-1]])</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; A = Adjacency([[ 1, 2,-1],</span>
+<span class="sd">        ...                [ 3, 2, 0],</span>
+<span class="sd">        ...                [ 1,-1, 3],</span>
+<span class="sd">        ...                [ 1, 2,-1],</span>
+<span class="sd">        ...                [-1,-1,-1]])</span>
 <span class="sd">        &gt;&gt;&gt; for p in A.frontGenerator(): print(p)</span>
 <span class="sd">        [ 0 -1 -1 -1 -1]</span>
 <span class="sd">        [ 0  1  1 -1 -1]</span>
@@ -513,31 +620,38 @@
 <span class="sd">        over a given number of single pass increments. The step number at</span>
 <span class="sd">        which an element is reached is recorded and returned.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        startat: int or list of ints</span>
+<span class="sd">            Initial element number(s) in the front.</span>
+<span class="sd">        frontinc: int</span>
+<span class="sd">            Increment for the front number on each frontal step.</span>
+<span class="sd">        partinc: int</span>
+<span class="sd">            Increment for the front number when the front gets empty and</span>
+<span class="sd">            a new part is started.</span>
+<span class="sd">        maxval: int</span>
+<span class="sd">            Maximum frontal value. If negative (default) the walk will</span>
+<span class="sd">            continue until all elements have been reached. If non-negative,</span>
+<span class="sd">            walking will stop as soon as the frontal value reaches this</span>
+<span class="sd">            maximum.</span>
 
-<span class="sd">        - `startat`: initial element numbers in the front. It can be a single</span>
-<span class="sd">          element number or a list of numbers.</span>
-<span class="sd">        - `frontinc`: increment for the front number on each frontal step.</span>
-<span class="sd">        - `partinc`: increment for the front number when the front</span>
-<span class="sd">        - `maxval`: maximum frontal value. If negative (default) the walk will</span>
-<span class="sd">          continue until all elements have been reached. If non-negative,</span>
-<span class="sd">          walking will stop as soon as the frontal value reaches this</span>
-<span class="sd">          maximum.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            An array of ints specifying for each element in which step</span>
+<span class="sd">            the element was reached by the walker.</span>
 
-<span class="sd">        Returns: an array of integers specifying for each element in which step</span>
-<span class="sd">        the element was reached by the walker.</span>
-
-<span class="sd">        Example:</span>
-
-<span class="sd">          &gt;&gt;&gt; A = Adjacency([</span>
-<span class="sd">          ...       [-1,  1,  2,  3],</span>
-<span class="sd">          ...       [-1,  0,  2,  3],</span>
-<span class="sd">          ...       [ 0,  1,  4,  5],</span>
-<span class="sd">          ...       [-1, -1,  0,  1],</span>
-<span class="sd">          ...       [-1, -1,  2,  5],</span>
-<span class="sd">          ...       [-1, -1,  2,  4]])</span>
-<span class="sd">          &gt;&gt;&gt; print(A.frontWalk())</span>
-<span class="sd">          [0 1 1 1 2 2]</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; A = Adjacency([</span>
+<span class="sd">        ...       [-1,  1,  2,  3],</span>
+<span class="sd">        ...       [-1,  0,  2,  3],</span>
+<span class="sd">        ...       [ 0,  1,  4,  5],</span>
+<span class="sd">        ...       [-1, -1,  0,  1],</span>
+<span class="sd">        ...       [-1, -1,  2,  5],</span>
+<span class="sd">        ...       [-1, -1,  2,  4]])</span>
+<span class="sd">        &gt;&gt;&gt; print(A.frontWalk())</span>
+<span class="sd">        [0 1 1 1 2 2]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">frontGenerator</span><span class="p">(</span><span class="n">startat</span><span class="o">=</span><span class="n">startat</span><span class="p">,</span> <span class="n">frontinc</span><span class="o">=</span><span class="n">frontinc</span><span class="p">,</span> <span class="n">partinc</span><span class="o">=</span><span class="n">partinc</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">maxval</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
@@ -549,39 +663,46 @@
 <div class="viewcode-block" id="Adjacency.front"><a class="viewcode-back" href="../ref/adjacency.html#adjacency.Adjacency.front">[docs]</a>    <span class="k">def</span> <span class="nf">front</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">startat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">add</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the elements of the first node front.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        startat: int or list od ints</span>
+<span class="sd">            Element number(s) or a list of element numbers. The list of</span>
+<span class="sd">            elements to find the next front for.</span>
+<span class="sd">        add: bool, optional</span>
+<span class="sd">            If True, the `startat` elements wil be included in the</span>
+<span class="sd">            return value. The default (False) will only return the elements</span>
+<span class="sd">            in the next front line.</span>
 
-<span class="sd">        - `startat`: an element number or a list of element numbers.</span>
-<span class="sd">        - `add`: if True, the `startat` elements wil be included in the</span>
-<span class="sd">          return value. The default (false) will only return the elements</span>
-<span class="sd">          in the next front line.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            A list of the elements that are connected to any of the nodes</span>
+<span class="sd">            that are part of the startat elements.</span>
 
-<span class="sd">        Returns a list of the elements that are connected to any of the</span>
-<span class="sd">        startat elements.</span>
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        This is equivalent to the first step of a :func:`frontWalk`</span>
+<span class="sd">        with the same startat elements, and could thus also be obtained from</span>
+<span class="sd">        ``where(self.frontWalk(startat,maxval=1) == 1)[0]``.</span>
 
-<span class="sd">        Note that this is equivalent to the first step of a :func:`frontWalk`</span>
-<span class="sd">        with the same startat elements, and could thus also be obtained from::</span>
+<span class="sd">        Here however another implementation is used, which is more efficient</span>
+<span class="sd">        for very large models: it avoids the creation of the large array as</span>
+<span class="sd">        returned by frontWalk.</span>
 
-<span class="sd">          where(self.frontWalk(startat,maxval=1) == 1)[0]</span>
-
-<span class="sd">        Here another implementation is used, which is more efficient for very</span>
-<span class="sd">        large models: it avoids the creation of the large array as returned</span>
-<span class="sd">        by frontWalk.</span>
-
-<span class="sd">        Example:</span>
-
-<span class="sd">          &gt;&gt;&gt; a = Adjacency([[ 0,  0,  0,  1,  2,  5],</span>
-<span class="sd">          ...                [-1,  0,  1, -1,  1,  3],</span>
-<span class="sd">          ...                [-1, -1,  0, -1, -1,  2],</span>
-<span class="sd">          ...                [-1, -1,  1, -1, -1,  3],</span>
-<span class="sd">          ...                [-1, -1, -1, -1, -1, -1],</span>
-<span class="sd">          ...                [-1, -1,  0, -1, -1,  5]])</span>
-<span class="sd">          &gt;&gt;&gt; print(a.front())</span>
-<span class="sd">          [1 2 5]</span>
-<span class="sd">          &gt;&gt;&gt; print(a.front([0,1]))</span>
-<span class="sd">          [2 3 5]</span>
-
-
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; a = Adjacency([[ 0,  0,  0,  1,  2,  5],</span>
+<span class="sd">        ...                [-1,  0,  1, -1,  1,  3],</span>
+<span class="sd">        ...                [-1, -1,  0, -1, -1,  2],</span>
+<span class="sd">        ...                [-1, -1,  1, -1, -1,  3],</span>
+<span class="sd">        ...                [-1, -1, -1, -1, -1, -1],</span>
+<span class="sd">        ...                [-1, -1,  0, -1, -1,  5]])</span>
+<span class="sd">        &gt;&gt;&gt; print(a.front())</span>
+<span class="sd">        [1 2 5]</span>
+<span class="sd">        &gt;&gt;&gt; print(a.front([0,1]))</span>
+<span class="sd">        [2 3 5]</span>
+<span class="sd">        &gt;&gt;&gt; print(a.front([0,1],add=True))</span>
+<span class="sd">        [0 1 2 3 5]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">startat</span><span class="p">]))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">add</span><span class="p">:</span>
@@ -616,7 +737,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 13, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

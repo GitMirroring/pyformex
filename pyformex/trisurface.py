@@ -35,7 +35,7 @@ import numpy as np
 import pyformex as pf
 from pyformex import fileread, filewrite, geomtools, inertia, utils
 from pyformex.coords import Coords
-from pyformex.connectivity import Connectivity, connectedLineElems, adjacencyArrays
+from pyformex.connectivity import Connectivity, connectedLineElems
 from pyformex.mesh import Mesh
 from pyformex.formex import Formex
 from pyformex.geometry import Geometry
@@ -48,6 +48,75 @@ from pyformex.arraytools import *
 #
 
 # Conversion of surface file formats
+
+
+
+#
+# BV: the following functions have to be checked for their need
+# and opportunity, and replaced by more general infrastrucuture
+#
+def adjacencyArrays(elems,nsteps=1):
+    """Create adjacency arrays for 2-node elements.
+
+    elems is a (nr,2) shaped integer array.
+    The result is a list of adjacency arrays, where row i of adjacency array j
+    holds a sorted list of the nodes that are connected to node i via a shortest
+    path of j elements, padded with -1 values to create an equal list length
+    for all nodes.
+    This is: [adj0, adj1, ..., adjj, ... , adjn] with n=nsteps.
+
+    Examples
+
+    >>> for a in adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):
+    ...     print(a)
+    [[0]
+     [1]
+     [2]
+     [3]
+     [4]]
+    [[1 4]
+     [0 2]
+     [1 3]
+     [2 4]
+     [0 3]]
+    [[2 3]
+     [3 4]
+     [0 4]
+     [0 1]
+     [1 2]]
+    []
+
+    """
+    #utils.warn("depr_adjacencyArrays")
+    from pyformex import adjacency
+    elems = Connectivity(elems)
+    if len(elems.shape) != 2 or elems.shape[1] != 2:
+        raise ValueError("""Expected a set of 2-node elements.""")
+    if nsteps < 1:
+        raise ValueError("""The shortest path should be at least 1.""")
+    # Construct table of nodes connected to each node
+    adj1 = elems.adjacency('n')
+    m = adj1.shape[0]
+    adj = [ np.arange(m).reshape(-1, 1), adj1 ]
+    nodes = adj1
+    step = 2
+    while step <= nsteps and nodes.size > 0:
+        # Determine adjacent nodes
+        t = nodes < 0
+        nodes = adj1[nodes]
+        nodes[t] = -1
+        nodes = nodes.reshape((m, -1))
+        nodes = adjacency._reduceAdjacency(nodes)
+        # Remove nodes of lower adjacency
+        ladj = np.concatenate(adj[-2:], -1)
+        t = [ np.in1d(n, l, assume_unique=True) for n, l in zip (nodes, ladj) ]
+        t = np.asarray(t)
+        nodes[t] = -1
+        nodes = adjacency._sortAdjacency(nodes)
+        # Store current nodes
+        adj.append(nodes)
+        step += 1
+    return adj
 
 
 #

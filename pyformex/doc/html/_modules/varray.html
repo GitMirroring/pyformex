@@ -642,6 +642,37 @@
         <span class="k">return</span> <span class="n">Varray</span><span class="p">([</span><span class="nb">sorted</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">])</span></div>
 
 
+<div class="viewcode-block" id="Varray.removeFlat"><a class="viewcode-back" href="../ref/varray.html#varray.Varray.removeFlat">[docs]</a>    <span class="k">def</span> <span class="nf">removeFlat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ind</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Remove the nelement with flat index i</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ind: int or int array-like</span>
+<span class="sd">            Index in the flat data of the element(s) to remove.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Varray</span>
+<span class="sd">            A Varray with the element(s) ind removed.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Va = Varray([[0],[1,2],[0,2,4],[0,2]])</span>
+<span class="sd">        &gt;&gt;&gt; Va.removeFlat(3)</span>
+<span class="sd">        Varray([[0], [1, 2], [2, 4], [0, 2]])</span>
+<span class="sd">        &gt;&gt;&gt; Va.removeFlat([0,2,7])</span>
+<span class="sd">        Varray([[], [1], [0, 2, 4], [0]])</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">srt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">at</span><span class="o">.</span><span class="n">complement</span><span class="p">(</span><span class="n">srt</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">))]</span>
+        <span class="n">ind</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ind</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">srt</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">ind</span><span class="p">[</span><span class="n">ind</span><span class="o">&gt;</span><span class="n">i</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">Varray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">ind</span><span class="p">)</span></div>
+
+
+
+
 <div class="viewcode-block" id="Varray.sort"><a class="viewcode-back" href="../ref/varray.html#varray.Varray.sort">[docs]</a>    <span class="k">def</span> <span class="nf">sort</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Sort the Varray inplace.</span>
 
@@ -675,7 +706,7 @@
 <span class="sd">        Returns a tuple of two lists (lengths,rows):</span>
 
 <span class="sd">        - lengths: the sorted unique row lengths,</span>
-<span class="sd">        - rows: the indidces of the rows having the corresponding length.</span>
+<span class="sd">        - rows: the indices of the rows having the corresponding length.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">lens</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span>
         <span class="n">ulens</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">lens</span><span class="p">)</span>
@@ -825,7 +856,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 13, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

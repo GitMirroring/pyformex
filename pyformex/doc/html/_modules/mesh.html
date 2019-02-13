@@ -1388,37 +1388,43 @@
 <span class="sd">        If return_index is True, also returns an index specifying the</span>
 <span class="sd">        index of the new nodes in the old node scheme.</span>
 
-<span class="sd">        Example:</span>
-
-<span class="sd">          &gt;&gt;&gt; x = Coords([[i] for i in arange(5)])</span>
-<span class="sd">          &gt;&gt;&gt; M = Mesh(x,[[0,2],[1,4],[4,2]])</span>
-<span class="sd">          &gt;&gt;&gt; M,ind = M.compact(True)</span>
-<span class="sd">          &gt;&gt;&gt; print(M.coords)</span>
-<span class="sd">          [[ 0. 0. 0.]</span>
-<span class="sd">           [ 1. 0. 0.]</span>
-<span class="sd">           [ 2. 0. 0.]</span>
-<span class="sd">           [ 4. 0. 0.]]</span>
-<span class="sd">          &gt;&gt;&gt; print(M.elems)</span>
-<span class="sd">          [[0 2]</span>
-<span class="sd">           [1 3]</span>
-<span class="sd">           [3 2]]</span>
-<span class="sd">          &gt;&gt;&gt; M = Mesh(x,[[0,2],[1,3],[3,2]])</span>
-<span class="sd">          &gt;&gt;&gt; M = M.compact()</span>
-<span class="sd">          &gt;&gt;&gt; print(M.coords)</span>
-<span class="sd">          [[ 0. 0. 0.]</span>
-<span class="sd">           [ 1. 0. 0.]</span>
-<span class="sd">           [ 2. 0. 0.]</span>
-<span class="sd">           [ 3. 0. 0.]]</span>
-<span class="sd">          &gt;&gt;&gt; print(M.elems)</span>
-<span class="sd">          [[0 2]</span>
-<span class="sd">           [1 3]</span>
-<span class="sd">           [3 2]]</span>
-<span class="sd">          &gt;&gt;&gt; print(ind)</span>
-<span class="sd">          [0 1 2 4]</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; x = Coords([[i] for i in arange(5)])</span>
+<span class="sd">        &gt;&gt;&gt; M = Mesh(x,[[0,2],[1,4],[4,2]])</span>
+<span class="sd">        &gt;&gt;&gt; M,ind = M.compact(True)</span>
+<span class="sd">        &gt;&gt;&gt; print(M.coords)</span>
+<span class="sd">        [[ 0. 0. 0.]</span>
+<span class="sd">         [ 1. 0. 0.]</span>
+<span class="sd">         [ 2. 0. 0.]</span>
+<span class="sd">         [ 4. 0. 0.]]</span>
+<span class="sd">        &gt;&gt;&gt; print(M.elems)</span>
+<span class="sd">        [[0 2]</span>
+<span class="sd">         [1 3]</span>
+<span class="sd">         [3 2]]</span>
+<span class="sd">        &gt;&gt;&gt; M = Mesh(x,[[0,2],[1,3],[3,2]])</span>
+<span class="sd">        &gt;&gt;&gt; M = M.compact()</span>
+<span class="sd">        &gt;&gt;&gt; print(M.coords)</span>
+<span class="sd">        [[ 0. 0. 0.]</span>
+<span class="sd">         [ 1. 0. 0.]</span>
+<span class="sd">         [ 2. 0. 0.]</span>
+<span class="sd">         [ 3. 0. 0.]]</span>
+<span class="sd">        &gt;&gt;&gt; print(M.elems)</span>
+<span class="sd">        [[0 2]</span>
+<span class="sd">         [1 3]</span>
+<span class="sd">         [3 2]]</span>
+<span class="sd">        &gt;&gt;&gt; print(ind)</span>
+<span class="sd">        [0 1 2 4]</span>
+<span class="sd">        &gt;&gt;&gt; M = M.cselect([0,1,2])</span>
+<span class="sd">        &gt;&gt;&gt; M.coords.shape, M.elems.shape</span>
+<span class="sd">        ((4, 3), (0, 2))</span>
+<span class="sd">        &gt;&gt;&gt; M = M.compact()</span>
+<span class="sd">        &gt;&gt;&gt; M.coords.shape, M.elems.shape</span>
+<span class="sd">        ((0, 3), (0, 2))</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">ret</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">eltype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">())</span>
+            <span class="n">ret</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">Coords</span><span class="p">(),</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
             <span class="n">nodes</span> <span class="o">=</span> <span class="n">array</span><span class="p">([],</span><span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">elems</span><span class="p">,</span> <span class="n">nodes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">renumber</span><span class="p">()</span>
@@ -3263,7 +3269,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 13, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

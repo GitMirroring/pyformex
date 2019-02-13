@@ -512,6 +512,30 @@ unchanged.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="varray.Varray.removeFlat">
+<code class="descname">removeFlat</code><span class="sig-paren">(</span><em>ind</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.removeFlat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.removeFlat" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove the nelement with flat index i</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>ind</strong> (<em>int</em><em> or </em><em>int array-like</em>) – Index in the flat data of the element(s) to remove.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Varray</em> – A Varray with the element(s) ind removed.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Va</span> <span class="o">=</span> <span class="n">Varray</span><span class="p">([[</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Va</span><span class="o">.</span><span class="n">removeFlat</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Varray([[0], [1, 2], [2, 4], [0, 2]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Va</span><span class="o">.</span><span class="n">removeFlat</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">7</span><span class="p">])</span>
+<span class="go">Varray([[], [1], [0, 2, 4], [0]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="varray.Varray.sort">
 <code class="descname">sort</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.sort"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.sort" title="Permalink to this definition">¶</a></dt>
 <dd><p>Sort the Varray inplace.</p>
@@ -538,7 +562,7 @@ values -1.</p>
 <p>Returns a tuple of two lists (lengths,rows):</p>
 <ul class="simple">
 <li>lengths: the sorted unique row lengths,</li>
-<li>rows: the indidces of the rows having the corresponding length.</li>
+<li>rows: the indices of the rows having the corresponding length.</li>
 </ul>
 </dd></dl>
 
@@ -658,7 +682,7 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 13, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>

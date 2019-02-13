@@ -30,13 +30,18 @@ the adjacent elements.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
 from pyformex import arraytools as at
-import numpy as np
+from pyformex.varray import Varray
 
 ############### Utility functions ##############
 
-def sortAdjacency(adj):
+# :DEV
+# THESE FUNCTIONS SHOULD NOT BE USED!! THEY WILL BE REMOVED
+
+
+def _sortAdjacency(adj):
     """Sort an adjacency table.
 
     An adjacency table is an integer array where each row lists the numbers
@@ -60,7 +65,7 @@ def sortAdjacency(adj):
       ...               [-1,  3,  1, -1],
       ...               [ 3, -1,  0,  1],
       ...               [-1, -1, -1, -1]])
-      >>> sortAdjacency(a)
+      >>> _sortAdjacency(a)
       array([[ 0,  1,  2],
              [-1,  1,  3],
              [ 0,  1,  3],
@@ -74,7 +79,7 @@ def sortAdjacency(adj):
     return adj
 
 
-def reduceAdjacency(adj):
+def _reduceAdjacency(adj):
     """Reduce an adjacency table.
 
     An adjacency table is an integer array where each row lists the numbers
@@ -106,7 +111,7 @@ def reduceAdjacency(adj):
       ...               [-1, -1,  1, -1, -1,  3],
       ...               [-1, -1, -1, -1, -1, -1],
       ...               [-1, -1,  0, -1, -1,  5]])
-      >>> reduceAdjacency(a)
+      >>> _reduceAdjacency(a)
       array([[ 1,  2,  5],
              [-1,  0,  3],
              [-1, -1,  0],
@@ -118,9 +123,11 @@ def reduceAdjacency(adj):
     adj = at.checkArray(adj, ndim=2)
     n = adj.shape[0]
     adj[adj == np.arange(n).reshape(n, -1)] = -1 # remove the item i
-    adj = sortAdjacency(adj)
+    adj.sort(axis=1)
     adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1 #remove duplicate items
-    adj = sortAdjacency(adj)
+    adj.sort(axis=1)
+    maxc = adj.max(axis=0) # find maximum per column
+    adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
     return adj
 
 
@@ -131,8 +138,27 @@ def reduceAdjacency(adj):
 ####################
 #
 
+# TODO : This could be subclassed from Varray. But our preliminary
+#        test show that it is slower and uses more memory. Perhaps
+#        because in practical meshes the number of adjacent elements
+#        is fairly constant, so using a full array is not much of a loss.
+#        Might be different in beam type structures?
+#
+
+# TODO: WE SHOULD ADD A CONSISTENCY CHECK THAT WE HAVE BIDIRECTIONAL
+#       CONNECTIONS: if row a has a value b, row b should have a value a
+#
+
 class Adjacency(np.ndarray):
-    """A class for storing and handling adjacency tables.
+    #
+    # :DEV
+    # Because we have a __new__ constructor and no __init__,
+    # we have to put the signature of the object creation explicitely
+    # in the first line of the docstring.
+    #
+    """ Adjacency(data=[],dtyp=None,copy=False,ncon=0,normalize=True)
+
+    A class for storing and handling adjacency tables.
 
     An adjacency table defines a neighbouring relation between elements of
     a single collection. The nature of the relation is not important, but
@@ -161,55 +187,57 @@ class Adjacency(np.ndarray):
     Also, since the adjacency is defined within a single collection, no row
     should contain a value higher than the maximum row index.
 
-    A new Adjacency table is created with the following syntax ::
+    Parameters
+    ----------
+    data: int array-like
+        Data to initialize the Connectivity. The data should be 2-dim with
+        shape ``(nelems,ncon)``, where ``nelems`` is the number of elements and
+        ``ncon`` is the maximum number of connections per element.
+    dtyp: float datatype, optional
+        Can be provided to force a specific int data type. If not, the
+        datatype of ``data`` is used.
+    copy: bool, optional
+        If True, the data are copied. The default setting will try to use
+        the original data if possible, e.g. if ``data`` is a correctly shaped
+        and typed :class:`numpy.ndarray`.
+    ncon: int, optional
+        Row length of the data. Can be specified to force a check on the
+        row length, or to set the row length for an empty Adjacency.
+    normalize: bool, optional
+        If True (default) the Adjacency will be normalized at creation time.
+    allow_self: bool, optional
+        If True, connections of elements with itself are allowed. The default
+        (False) will remove self-connections when the table is normalized.
 
-      Adjacency(data=[],dtyp=None,copy=False,ncon=0,normalize=True)
+    Raises
+    ------
+    ValueError
+        If ``ncon`` is provided and the specified ``data`` do not match the
+        specified row length.
 
-    Parameters:
+    Warning
+    -------
+    The ``allow_self`` parameter is currently inactive.
 
-    - `data`: should be compatible with an integer array with shape
-      `(nelems,ncon)`, where `nelems` is the number of elements and
-      `ncon` is the maximum number of connections per element.
-    - `dtyp`: can be specified to force an integer type but is set by
-      default from the passed `data`.
-    - `copy`: can be set True to force copying the data. By default, the
-      specified data will be used without copying, if possible.
-    - `ncon`: can be specified to force a check on the plexitude of the
-      data, or to set the plexitude for an empty Connectivity.
-      An error will be raised if the specified data do not match the
-      specified plexitude.
-    - `normalize`: boolean: if True (default) the Adjacency will be normalized
-      at creation time.
-    - `allow_self`: boolean: if True, connections of elements with itself are
-      allowed. The default (False) will remove self-connections when the table
-      is normalized.
-
-    .. warning: The `allow_self` parameter is currently inactive.
-
-    Example:
-
-    >>> print(Adjacency([[1,2,-1],
-    ...                  [3,2,0],
-    ...                  [1,-1,3],
-    ...                  [1,2,-1],
-    ...                  [-1,-1,-1]]))
+    Examples
+    --------
+    >>> A = Adjacency([[1,2,-1],
+    ...                [3,2,0],
+    ...                [1,-1,3],
+    ...                [1,2,-1],
+    ...                [-1,-1,-1]])
+    >>> print(A)
     [[-1  1  2]
      [ 0  2  3]
      [-1  1  3]
      [-1  1  2]
      [-1 -1 -1]]
+    >>> A.nelems()
+    5
+    >>> A.maxcon()
+    3
     """
-    #
-    #  TODO: WE SHOULD ADD A CONSISTENCY CHECK THAT WE HAVE BIDIRECTIONAL
-    #        CONNECTIONS: if row a has a value b, row b should have a value a
-    #
-
-    #
-    # :DEV
-    # Because we have a __new__ constructor here and no __init__,
-    # we have to list the arguments explicitely in the docstring above.
-    #
-    def __new__(clas,data=[],dtyp=None,copy=False,ncon=0,normalize=True,allow_self=False,bidirectional=False):
+    def __new__(clas,data=[],dtyp=None,copy=False,ncon=0,normalize=True,allow_self=False,bidirectional=False,check_max=True):
         """Create a new Adjacency table."""
 
         # Turn the data into an array, and copy if requested
@@ -230,7 +258,7 @@ class Adjacency(np.ndarray):
         # Check values
         if ar.size > 0:
             maxval = ar.max()
-            if maxval > ar.shape[0]-1:
+            if check_max and maxval > ar.shape[0]-1:
                 raise ValueError("Too large element number (%s) for number of rows(%s)" % (maxval, ar.shape[0]))
             if ncon > 0 and ar.shape[1] != ncon:
                 raise ValueError("Expected data with %s columns" % ncon)
@@ -242,7 +270,7 @@ class Adjacency(np.ndarray):
         ar = ar.view(clas)
 
         if normalize:
-            ar = reduceAdjacency(ar).view(clas)
+            ar = _reduceAdjacency(ar).view(clas)
 
         return ar
 
@@ -257,12 +285,54 @@ class Adjacency(np.ndarray):
     def maxcon(self):
         """Return the maximum number of connections for any element.
 
-        This returns the row count of the Adjacency.
+        This returns the row width of the Adjacency.
         """
         return self.shape[1]
 
 
     ### normalize ###
+
+    def sortRows(self):
+        """Sort an adjacency table.
+
+        This sorts the entries in each row of the adjacency table in
+        ascending order and removes all columns containing only -1 values.
+
+        Returns
+        -------
+        Adjacency
+            An Adjacency with the same non-negative data but each row
+            sorted in ascending order, and no column with only negative
+            values. The number of rows is the same as the input, the number
+            of columns may be lower.
+
+        Examples
+        --------
+        >>> a = Adjacency([[ 0,  2,  1, -1],
+        ...                [-1,  3,  1, -1],
+        ...                [ 3, -1,  0,  1],
+        ...                [-1, -1, -1, -1]])
+        >>> a.sortRows()
+        Adjacency([[-1,  1,  2],
+                   [-1, -1,  3],
+                   [ 0,  1,  3],
+                   [-1, -1, -1]])
+        >>> a = Adjacency([[ 0,  2,  1, -1],
+        ...                [-1,  3,  1, -1],
+        ...                [ 3, -1,  0,  1],
+        ...                [-1, -1, -1, -1]],normalize=False)
+        >>> a.sortRows()
+        Adjacency([[ 0,  1,  2],
+                   [-1,  1,  3],
+                   [ 0,  1,  3],
+                   [-1, -1, -1]])
+        """
+        if self.shape[1] > 0:
+            self.sort(axis=-1)      # sort rows
+            maxc = self.max(axis=0)  # find maximum per column
+            return self[:, maxc>=0]   # retain columns with non-negative maximum
+        else:
+            return self
 
 
     def normalize(self):
@@ -274,36 +344,40 @@ class Adjacency(np.ndarray):
         - does not contain duplicates,
         - is sorted in ascending order,
 
-        and that has at least one row without -1 value.
+        and that has no columns with all -1 values.
 
-        By default, an Adjacency is normalized when it is constructed.
+        By default, an Adjacency gets normalized when it is constructed.
         Performing operations on an Adjacency may however leave it in
         a non-normalized state. Calling this method will normalize it again.
         This can obviously also be obtained by creating a new Adjacency
         with self as data.
 
-        Returns: an integer array with shape (adj.shape[0],maxc), with
-        ``maxc <= adj.shape[1]``, where row `i` retains the unique non-negative
-        numbers of the original array except the value `i`, and is possibly
-        padded with -1 values.
+        Returns
+        -------
+        Adjacency
+            An Adjacency object with shape (self.shape[0],maxc), with
+            ``maxc <= adj.shape[1]``. A row ``i`` of the Adjacency contains
+            the unique non-negative numbers except the value ``i`` of the
+            same row ``i`` in the original, and is possibly padded with -1
+            values.
 
-        Example:
-
-          >>> a = Adjacency([[ 0,  0,  0,  1,  2,  5],
-          ...                [-1,  0,  1, -1,  1,  3],
-          ...                [-1, -1,  0, -1, -1,  2],
-          ...                [-1, -1,  1, -1, -1,  3],
-          ...                [-1, -1, -1, -1, -1, -1],
-          ...                [-1, -1,  0, -1, -1,  5]])
-          >>> a.normalize()
-          Adjacency([[ 1,  2,  5],
-                     [-1,  0,  3],
-                     [-1, -1,  0],
-                     [-1, -1,  1],
-                     [-1, -1, -1],
-                     [-1, -1,  0]])
+        Examples
+        --------
+        >>> a = Adjacency([[ 0,  0,  0,  1,  2,  5],
+        ...                [-1,  0,  1, -1,  1,  3],
+        ...                [-1, -1,  0, -1, -1,  2],
+        ...                [-1, -1,  1, -1, -1,  3],
+        ...                [-1, -1, -1, -1, -1, -1],
+        ...                [-1, -1,  0, -1, -1,  5]],normalize=False)
+        >>> a.normalize()
+        Adjacency([[ 1,  2,  5],
+                   [-1,  0,  3],
+                   [-1, -1,  0],
+                   [-1, -1,  1],
+                   [-1, -1, -1],
+                   [-1, -1,  0]])
         """
-        return Adjacency(self)
+        return Adjacency(self).sortRows()
 
 
     ### operations ###
@@ -311,10 +385,15 @@ class Adjacency(np.ndarray):
     def pairs(self):
         """Return all pairs of adjacent element.
 
-        Returns an integer array with two columns, where each row contains
-        a pair of adjacent elements. The element number in the first columne
-        is always the smaller of the two element numbers.
+        Returns
+        -------
+        int array
+            An int array with two columns, where each row contains
+            a pair of adjacent elements. The element number in the first column
+            is always the smaller of the two element numbers.
 
+        Examples
+        --------
         >>> Adjacency([[-1,1],[0,2],[-1,0]]).pairs()
         array([[0, 1],
                [1, 2]])
@@ -328,23 +407,48 @@ class Adjacency(np.ndarray):
     def symdiff(self, adj):
         """Return the symmetric difference of two adjacency tables.
 
-        Parameters:
+        Parameters
+        ----------
+        adj: Adjacency
+            An Adjacency with the same number of rows as ``self``.
 
-        - `adj`: Adjacency with the same number of rows as `self`.
+        Returns
+        -------
+        Adjacency
+            An adjacency table of the same length, where each row contains
+            all the (nonnegative) numbers of the corresponding rows of ``self``
+            and ``adj``, except those that occur in both.
 
-        Returns an adjacency table of the same length, where each
-        row contains all the (nonnegative) numbers of the corresponding
-        rows of self and adj, except those that occur in both.
+        Examples
+        --------
+        >>> A = Adjacency([[ 1, 2,-1],
+        ...                [ 3, 2, 0],
+        ...                [ 1,-1, 3],
+        ...                [ 1, 2,-1],
+        ...                [-1,-1,-1]])
+        >>> B = Adjacency([[ 1, 2, 3],
+        ...                [ 3, 4, 1],
+        ...                [ 0,-1, 2],
+        ...                [ 0, 3, 4],
+        ...                [-1, 0,-1]])
+        >>> A.symdiff(B)
+        Adjacency([[-1, -1, -1,  3],
+                   [-1,  0,  2,  4],
+                   [-1,  0,  1,  3],
+                   [ 0,  1,  2,  4],
+                   [-1, -1, -1,  0]])
         """
         if adj.nelems() != self.nelems():
             raise ValueError("`adj` should have same number of rows as `self`")
         adj = np.concatenate([self, adj], axis=-1)
-        adj = sortAdjacency(adj)
-        dup = adj[:, :-1] == adj[:, 1:] # duplicate items
-        adj[dup] = -1
-        adj = np.roll(adj, -1, axis=-1)
-        adj[dup] = -1
-        adj = roll(adj, 1, axis=-1)
+        for i in range(len(adj)):
+            row = adj[i]
+            mult,uniq = at.multiplicity(row[row>=0])
+            r = uniq[mult==1]
+            nr = len(r)
+            adj[i] = -1
+            if nr > 0:
+                adj[i,-nr:] = r
         return Adjacency(adj)
 
 
@@ -356,24 +460,27 @@ class Adjacency(np.ndarray):
         This is a generator function and is normally not used directly,
         but via the :meth:`frontWalk` method.
 
-        It returns an int array with a value for each element.
-        On the initial call, all values are -1, except for the elements
-        in the initial front, which get a value 0. At each call a new front
-        is created with all the elements that are connected to any of the
-        current front and which have not yet been visited. The new front
-        elements get a value equal to the last front's value plus the
-        `frontinc`. If the front becomes empty and a new starting front is
-        created, the front value is extra incremented with `partinc`.
-
         Parameters: see :meth:`frontWalk`.
 
-        Example:
+        Returns
+        -------
+        int array
+            Int array with a value for each element. On the initial call,
+            all values are -1, except for the elements in the initial front,
+            which get a value 0. At each call a new front is created with
+            all the elements that are connected to any of the
+            current front and which have not yet been visited. The new front
+            elements get a value equal to the last front's value plus the
+            ``frontinc``. If the front becomes empty and a new starting front is
+            created, the front value is extra incremented with ``partinc``.
 
-        >>> A = Adjacency([[1,2,-1],
-        ...                  [3,2,0],
-        ...                  [1,-1,3],
-        ...                  [1,2,-1],
-        ...                  [-1,-1,-1]])
+        Examples
+        --------
+        >>> A = Adjacency([[ 1, 2,-1],
+        ...                [ 3, 2, 0],
+        ...                [ 1,-1, 3],
+        ...                [ 1, 2,-1],
+        ...                [-1,-1,-1]])
         >>> for p in A.frontGenerator(): print(p)
         [ 0 -1 -1 -1 -1]
         [ 0  1  1 -1 -1]
@@ -417,31 +524,38 @@ class Adjacency(np.ndarray):
         over a given number of single pass increments. The step number at
         which an element is reached is recorded and returned.
 
-        Parameters:
+        Parameters
+        ----------
+        startat: int or list of ints
+            Initial element number(s) in the front.
+        frontinc: int
+            Increment for the front number on each frontal step.
+        partinc: int
+            Increment for the front number when the front gets empty and
+            a new part is started.
+        maxval: int
+            Maximum frontal value. If negative (default) the walk will
+            continue until all elements have been reached. If non-negative,
+            walking will stop as soon as the frontal value reaches this
+            maximum.
 
-        - `startat`: initial element numbers in the front. It can be a single
-          element number or a list of numbers.
-        - `frontinc`: increment for the front number on each frontal step.
-        - `partinc`: increment for the front number when the front
-        - `maxval`: maximum frontal value. If negative (default) the walk will
-          continue until all elements have been reached. If non-negative,
-          walking will stop as soon as the frontal value reaches this
-          maximum.
+        Returns
+        -------
+        int array
+            An array of ints specifying for each element in which step
+            the element was reached by the walker.
 
-        Returns: an array of integers specifying for each element in which step
-        the element was reached by the walker.
-
-        Example:
-
-          >>> A = Adjacency([
-          ...       [-1,  1,  2,  3],
-          ...       [-1,  0,  2,  3],
-          ...       [ 0,  1,  4,  5],
-          ...       [-1, -1,  0,  1],
-          ...       [-1, -1,  2,  5],
-          ...       [-1, -1,  2,  4]])
-          >>> print(A.frontWalk())
-          [0 1 1 1 2 2]
+        Examples
+        --------
+        >>> A = Adjacency([
+        ...       [-1,  1,  2,  3],
+        ...       [-1,  0,  2,  3],
+        ...       [ 0,  1,  4,  5],
+        ...       [-1, -1,  0,  1],
+        ...       [-1, -1,  2,  5],
+        ...       [-1, -1,  2,  4]])
+        >>> print(A.frontWalk())
+        [0 1 1 1 2 2]
         """
         for p in self.frontGenerator(startat=startat, frontinc=frontinc, partinc=partinc):
             if maxval >= 0:
@@ -453,39 +567,46 @@ class Adjacency(np.ndarray):
     def front(self,startat=0,add=False):
         """Returns the elements of the first node front.
 
-        Parameters:
+        Parameters
+        ----------
+        startat: int or list od ints
+            Element number(s) or a list of element numbers. The list of
+            elements to find the next front for.
+        add: bool, optional
+            If True, the `startat` elements wil be included in the
+            return value. The default (False) will only return the elements
+            in the next front line.
 
-        - `startat`: an element number or a list of element numbers.
-        - `add`: if True, the `startat` elements wil be included in the
-          return value. The default (false) will only return the elements
-          in the next front line.
+        Returns
+        -------
+        int array
+            A list of the elements that are connected to any of the nodes
+            that are part of the startat elements.
 
-        Returns a list of the elements that are connected to any of the
-        startat elements.
+        Notes
+        -----
+        This is equivalent to the first step of a :func:`frontWalk`
+        with the same startat elements, and could thus also be obtained from
+        ``where(self.frontWalk(startat,maxval=1) == 1)[0]``.
 
-        Note that this is equivalent to the first step of a :func:`frontWalk`
-        with the same startat elements, and could thus also be obtained from::
+        Here however another implementation is used, which is more efficient
+        for very large models: it avoids the creation of the large array as
+        returned by frontWalk.
 
-          where(self.frontWalk(startat,maxval=1) == 1)[0]
-
-        Here another implementation is used, which is more efficient for very
-        large models: it avoids the creation of the large array as returned
-        by frontWalk.
-
-        Example:
-
-          >>> a = Adjacency([[ 0,  0,  0,  1,  2,  5],
-          ...                [-1,  0,  1, -1,  1,  3],
-          ...                [-1, -1,  0, -1, -1,  2],
-          ...                [-1, -1,  1, -1, -1,  3],
-          ...                [-1, -1, -1, -1, -1, -1],
-          ...                [-1, -1,  0, -1, -1,  5]])
-          >>> print(a.front())
-          [1 2 5]
-          >>> print(a.front([0,1]))
-          [2 3 5]
-
-
+        Examples
+        --------
+        >>> a = Adjacency([[ 0,  0,  0,  1,  2,  5],
+        ...                [-1,  0,  1, -1,  1,  3],
+        ...                [-1, -1,  0, -1, -1,  2],
+        ...                [-1, -1,  1, -1, -1,  3],
+        ...                [-1, -1, -1, -1, -1, -1],
+        ...                [-1, -1,  0, -1, -1,  5]])
+        >>> print(a.front())
+        [1 2 5]
+        >>> print(a.front([0,1]))
+        [2 3 5]
+        >>> print(a.front([0,1],add=True))
+        [0 1 2 3 5]
         """
         elems = np.unique(np.asarray(self[startat]))
         if not add:

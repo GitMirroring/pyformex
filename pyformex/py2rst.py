@@ -194,7 +194,7 @@ def class_key(i):
 def check_declared_members(obj):
     """Check if obj has declared members
 
-    Currently 3 members decalrations are acknowledged:
+    Currently 3 members declarations are acknowledged:
     _members_
     _special_members_
     _exclude_members_

@@ -80,14 +80,6 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">16. <code class="docutils literal notranslate"><span class="pre">adjacency</span></code> — A class for storing and handling adjacency tables.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-adjacency">16.1. Functions defined in module adjacency</a></li>
-</ul>
-</li>
-</ul>
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="varray.html"
                         title="previous chapter">15. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a></p>
@@ -122,7 +114,7 @@ of items of a single type. This is e.g. used in mesh models, to store
 the adjacent elements.</p>
 <dl class="class">
 <dt id="adjacency.Adjacency">
-<em class="property">class </em><code class="descclassname">adjacency.</code><code class="descname">Adjacency</code><a class="reference internal" href="../_modules/adjacency.html#Adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">adjacency.</code><code class="descname">Adjacency</code><span class="sig-paren">(</span><em>data=[]</em>, <em>dtyp=None</em>, <em>copy=False</em>, <em>ncon=0</em>, <em>normalize=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing and handling adjacency tables.</p>
 <p>An adjacency table defines a neighbouring relation between elements of
 a single collection. The nature of the relation is not important, but
@@ -147,40 +139,53 @@ nonnegative entries and are sorted in ascending order and where no column
 contains only -1 values.
 Also, since the adjacency is defined within a single collection, no row
 should contain a value higher than the maximum row index.</p>
-<p>A new Adjacency table is created with the following syntax</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Adjacency</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">[],</span><span class="n">dtyp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">ncon</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>data</cite>: should be compatible with an integer array with shape
-<cite>(nelems,ncon)</cite>, where <cite>nelems</cite> is the number of elements and
-<cite>ncon</cite> is the maximum number of connections per element.</li>
-<li><cite>dtyp</cite>: can be specified to force an integer type but is set by
-default from the passed <cite>data</cite>.</li>
-<li><cite>copy</cite>: can be set True to force copying the data. By default, the
-specified data will be used without copying, if possible.</li>
-<li><cite>ncon</cite>: can be specified to force a check on the plexitude of the
-data, or to set the plexitude for an empty Connectivity.
-An error will be raised if the specified data do not match the
-specified plexitude.</li>
-<li><cite>normalize</cite>: boolean: if True (default) the Adjacency will be normalized
-at creation time.</li>
-<li><cite>allow_self</cite>: boolean: if True, connections of elements with itself are
-allowed. The default (False) will remove self-connections when the table
-is normalized.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>data</strong> (<em>int array-like</em>) – Data to initialize the Connectivity. The data should be 2-dim with
+shape <code class="docutils literal notranslate"><span class="pre">(nelems,ncon)</span></code>, where <code class="docutils literal notranslate"><span class="pre">nelems</span></code> is the number of elements and
+<code class="docutils literal notranslate"><span class="pre">ncon</span></code> is the maximum number of connections per element.</li>
+<li><strong>dtyp</strong> (<em>float datatype</em><em>, </em><em>optional</em>) – Can be provided to force a specific int data type. If not, the
+datatype of <code class="docutils literal notranslate"><span class="pre">data</span></code> is used.</li>
+<li><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
+the original data if possible, e.g. if <code class="docutils literal notranslate"><span class="pre">data</span></code> is a correctly shaped
+and typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
+<li><strong>ncon</strong> (<em>int</em><em>, </em><em>optional</em>) – Row length of the data. Can be specified to force a check on the
+row length, or to set the row length for an empty Adjacency.</li>
+<li><strong>normalize</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True (default) the Adjacency will be normalized at creation time.</li>
+<li><strong>allow_self</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, connections of elements with itself are allowed. The default
+(False) will remove self-connections when the table is normalized.</li>
 </ul>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Adjacency</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If <code class="docutils literal notranslate"><span class="pre">ncon</span></code> is provided and the specified <code class="docutils literal notranslate"><span class="pre">data</span></code> do not match the
+specified row length.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">The <code class="docutils literal notranslate"><span class="pre">allow_self</span></code> parameter is currently inactive.</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
 <span class="go">[[-1  1  2]</span>
 <span class="go"> [ 0  2  3]</span>
 <span class="go"> [-1  1  3]</span>
 <span class="go"> [-1  1  2]</span>
 <span class="go"> [-1 -1 -1]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">maxcon</span><span class="p">()</span>
+<span class="go">3</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -193,7 +198,47 @@ is normalized.</li>
 <dt id="adjacency.Adjacency.maxcon">
 <code class="descname">maxcon</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.maxcon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.maxcon" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the maximum number of connections for any element.</p>
-<p>This returns the row count of the Adjacency.</p>
+<p>This returns the row width of the Adjacency.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="adjacency.Adjacency.sortRows">
+<code class="descname">sortRows</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.sortRows"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.sortRows" title="Permalink to this definition">¶</a></dt>
+<dd><p>Sort an adjacency table.</p>
+<p>This sorts the entries in each row of the adjacency table in
+ascending order and removes all columns containing only -1 values.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Adjacency</em> – An Adjacency with the same non-negative data but each row
+sorted in ascending order, and no column with only negative
+values. The number of rows is the same as the input, the number
+of columns may be lower.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">sortRows</span><span class="p">()</span>
+<span class="go">Adjacency([[-1,  1,  2],</span>
+<span class="go">           [-1, -1,  3],</span>
+<span class="go">           [ 0,  1,  3],</span>
+<span class="go">           [-1, -1, -1]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span><span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">sortRows</span><span class="p">()</span>
+<span class="go">Adjacency([[ 0,  1,  2],</span>
+<span class="go">           [-1,  1,  3],</span>
+<span class="go">           [ 0,  1,  3],</span>
+<span class="go">           [-1, -1, -1]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -206,23 +251,31 @@ is normalized.</li>
 <li>does not contain duplicates,</li>
 <li>is sorted in ascending order,</li>
 </ul>
-<p>and that has at least one row without -1 value.</p>
-<p>By default, an Adjacency is normalized when it is constructed.
+<p>and that has no columns with all -1 values.</p>
+<p>By default, an Adjacency gets normalized when it is constructed.
 Performing operations on an Adjacency may however leave it in
 a non-normalized state. Calling this method will normalize it again.
 This can obviously also be obtained by creating a new Adjacency
 with self as data.</p>
-<p>Returns: an integer array with shape (adj.shape[0],maxc), with
-<code class="docutils literal notranslate"><span class="pre">maxc</span> <span class="pre">&lt;=</span> <span class="pre">adj.shape[1]</span></code>, where row <cite>i</cite> retains the unique non-negative
-numbers of the original array except the value <cite>i</cite>, and is possibly
-padded with -1 values.</p>
-<p class="rubric">Example</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Adjacency</em> – An Adjacency object with shape (self.shape[0],maxc), with
+<code class="docutils literal notranslate"><span class="pre">maxc</span> <span class="pre">&lt;=</span> <span class="pre">adj.shape[1]</span></code>. A row <code class="docutils literal notranslate"><span class="pre">i</span></code> of the Adjacency contains
+the unique non-negative numbers except the value <code class="docutils literal notranslate"><span class="pre">i</span></code> of the
+same row <code class="docutils literal notranslate"><span class="pre">i</span></code> in the original, and is possibly padded with -1
+values.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">5</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">5</span><span class="p">]])</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">5</span><span class="p">]],</span><span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
 <span class="go">Adjacency([[ 1,  2,  5],</span>
 <span class="go">           [-1,  0,  3],</span>
@@ -238,9 +291,17 @@ padded with -1 values.</p>
 <dt id="adjacency.Adjacency.pairs">
 <code class="descname">pairs</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.pairs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.pairs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return all pairs of adjacent element.</p>
-<p>Returns an integer array with two columns, where each row contains
-a pair of adjacent elements. The element number in the first columne
-is always the smaller of the two element numbers.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – An int array with two columns, where each row contains
+a pair of adjacent elements. The element number in the first column
+is always the smaller of the two element numbers.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Adjacency</span><span class="p">([[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span><span class="o">.</span><span class="n">pairs</span><span class="p">()</span>
 <span class="go">array([[0, 1],</span>
 <span class="go">       [1, 2]])</span>
@@ -252,13 +313,37 @@ is always the smaller of the two element numbers.</p>
 <dt id="adjacency.Adjacency.symdiff">
 <code class="descname">symdiff</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.symdiff"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.symdiff" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the symmetric difference of two adjacency tables.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>adj</cite>: Adjacency with the same number of rows as <cite>self</cite>.</li>
-</ul>
-<p>Returns an adjacency table of the same length, where each
-row contains all the (nonnegative) numbers of the corresponding
-rows of self and adj, except those that occur in both.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>adj</strong> (<a class="reference internal" href="#adjacency.Adjacency" title="adjacency.Adjacency"><em>Adjacency</em></a>) – An Adjacency with the same number of rows as <code class="docutils literal notranslate"><span class="pre">self</span></code>.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Adjacency</em> – An adjacency table of the same length, where each row contains
+all the (nonnegative) numbers of the corresponding rows of <code class="docutils literal notranslate"><span class="pre">self</span></code>
+and <code class="docutils literal notranslate"><span class="pre">adj</span></code>, except those that occur in both.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">symdiff</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">Adjacency([[-1, -1, -1,  3],</span>
+<span class="go">           [-1,  0,  2,  4],</span>
+<span class="go">           [-1,  0,  1,  3],</span>
+<span class="go">           [ 0,  1,  2,  4],</span>
+<span class="go">           [-1, -1, -1,  0]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -267,21 +352,28 @@ rows of self and adj, except those that occur in both.</p>
 <dd><p>Generator function returning the frontal elements.</p>
 <p>This is a generator function and is normally not used directly,
 but via the <a class="reference internal" href="#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a> method.</p>
-<p>It returns an int array with a value for each element.
-On the initial call, all values are -1, except for the elements
-in the initial front, which get a value 0. At each call a new front
-is created with all the elements that are connected to any of the
+<p>Parameters: see <a class="reference internal" href="#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – Int array with a value for each element. On the initial call,
+all values are -1, except for the elements in the initial front,
+which get a value 0. At each call a new front is created with
+all the elements that are connected to any of the
 current front and which have not yet been visited. The new front
 elements get a value equal to the last front’s value plus the
-<cite>frontinc</cite>. If the front becomes empty and a new starting front is
-created, the front value is extra incremented with <cite>partinc</cite>.</p>
-<p>Parameters: see <a class="reference internal" href="#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>                 <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<code class="docutils literal notranslate"><span class="pre">frontinc</span></code>. If the front becomes empty and a new starting front is
+created, the front value is extra incremented with <code class="docutils literal notranslate"><span class="pre">partinc</span></code>.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">A</span><span class="o">.</span><span class="n">frontGenerator</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="go">[ 0 -1 -1 -1 -1]</span>
 <span class="go">[ 0  1  1 -1 -1]</span>
@@ -299,20 +391,29 @@ created, the front value is extra incremented with <cite>partinc</cite>.</p>
 A number of steps is executed, each step advancing the front
 over a given number of single pass increments. The step number at
 which an element is reached is recorded and returned.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>startat</cite>: initial element numbers in the front. It can be a single
-element number or a list of numbers.</li>
-<li><cite>frontinc</cite>: increment for the front number on each frontal step.</li>
-<li><cite>partinc</cite>: increment for the front number when the front</li>
-<li><cite>maxval</cite>: maximum frontal value. If negative (default) the walk will
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>startat</strong> (<em>int</em><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<em>int</em>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<em>int</em>) – Increment for the front number when the front gets empty and
+a new part is started.</li>
+<li><strong>maxval</strong> (<em>int</em>) – Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
 </ul>
-<p>Returns: an array of integers specifying for each element in which step
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – An array of ints specifying for each element in which step
 the element was reached by the walker.</p>
-<p class="rubric">Example</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([</span>
 <span class="gp">... </span>      <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
 <span class="gp">... </span>      <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
@@ -330,24 +431,33 @@ the element was reached by the walker.</p>
 <dt id="adjacency.Adjacency.front">
 <code class="descname">front</code><span class="sig-paren">(</span><em>startat=0</em>, <em>add=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency.front"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency.front" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the elements of the first node front.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>startat</cite>: an element number or a list of element numbers.</li>
-<li><cite>add</cite>: if True, the <cite>startat</cite> elements wil be included in the
-return value. The default (false) will only return the elements
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>startat</strong> (<em>int</em><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
+elements to find the next front for.</li>
+<li><strong>add</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
+return value. The default (False) will only return the elements
 in the next front line.</li>
 </ul>
-<p>Returns a list of the elements that are connected to any of the
-startat elements.</p>
-<p>Note that this is equivalent to the first step of a <a class="reference internal" href="#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-func docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>
-with the same startat elements, and could thus also be obtained from:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">(</span><span class="n">startat</span><span class="p">,</span><span class="n">maxval</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-</pre></div>
-</div>
-<p>Here another implementation is used, which is more efficient for very
-large models: it avoids the creation of the large array as returned
-by frontWalk.</p>
-<p class="rubric">Example</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – A list of the elements that are connected to any of the nodes
+that are part of the startat elements.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This is equivalent to the first step of a <a class="reference internal" href="#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-func docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>
+with the same startat elements, and could thus also be obtained from
+<code class="docutils literal notranslate"><span class="pre">where(self.frontWalk(startat,maxval=1)</span> <span class="pre">==</span> <span class="pre">1)[0]</span></code>.</p>
+<p>Here however another implementation is used, which is more efficient
+for very large models: it avoids the creation of the large array as
+returned by frontWalk.</p>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">5</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">],</span>
@@ -358,85 +468,14 @@ by frontWalk.</p>
 <span class="go">[1 2 5]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">front</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
 <span class="go">[2 3 5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">front</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">add</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">[0 1 2 3 5]</span>
 </pre></div>
 </div>
 </dd></dl>
 
 </dd></dl>
 
-<div class="section" id="functions-defined-in-module-adjacency">
-<h2>16.1. Functions defined in module adjacency<a class="headerlink" href="#functions-defined-in-module-adjacency" title="Permalink to this headline">¶</a></h2>
-<dl class="function">
-<dt id="adjacency.sortAdjacency">
-<code class="descclassname">adjacency.</code><code class="descname">sortAdjacency</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#sortAdjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.sortAdjacency" title="Permalink to this definition">¶</a></dt>
-<dd><p>Sort an adjacency table.</p>
-<p>An adjacency table is an integer array where each row lists the numbers
-of the items that are connected to the item with number equal to the row
-index. Rows are padded with -1 value to create rows of equal length.</p>
-<p>This function sorts the rows of the adjacency table in ascending order
-and removes all columns containing only -1 values.</p>
-<p>Paramaters:</p>
-<ul class="simple">
-<li><cite>adj</cite>: an 2-D integer array with values &gt;=0 or -1</li>
-</ul>
-<p>Returns: an integer array with shape (adj.shape[0],maxc), with
-maxc &lt;= adj.shape[1], where the rows are sorted in ascending order
-and where columns with only -1 values are removed.</p>
-<p class="rubric">Example</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sortAdjacency</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">array([[ 0,  1,  2],</span>
-<span class="go">       [-1,  1,  3],</span>
-<span class="go">       [ 0,  1,  3],</span>
-<span class="go">       [-1, -1, -1]])</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="adjacency.reduceAdjacency">
-<code class="descclassname">adjacency.</code><code class="descname">reduceAdjacency</code><span class="sig-paren">(</span><em>adj</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#reduceAdjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.reduceAdjacency" title="Permalink to this definition">¶</a></dt>
-<dd><p>Reduce an adjacency table.</p>
-<p>An adjacency table is an integer array where each row lists the numbers
-of the items that are connected to the item with number equal to the row
-index. Rows are padded with -1 values to create rows of equal length.</p>
-<p>A reduced adjacency table is one where each row:</p>
-<ul class="simple">
-<li>does not contain the row index itself,</li>
-<li>does not contain duplicates,</li>
-<li>is sorted in ascending order,</li>
-</ul>
-<p>and that has at least one row without -1 value.</p>
-<p>Paramaters:</p>
-<ul class="simple">
-<li><cite>adj</cite>: an 2-D integer array with value &gt;=0 or -1</li>
-</ul>
-<p>Returns: an integer array with shape (adj.shape[0],maxc), with
-maxc &lt;= adj.shape[1], where row <cite>i</cite> retains the unique non-negative
-numbers of the original array except the value <cite>i</cite>, and is possibly
-padded with -1 values.</p>
-<p class="rubric">Example</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">5</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="gp">... </span>              <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">5</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">reduceAdjacency</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">array([[ 1,  2,  5],</span>
-<span class="go">       [-1,  0,  3],</span>
-<span class="go">       [-1, -1,  0],</span>
-<span class="go">       [-1, -1,  1],</span>
-<span class="go">       [-1, -1, -1],</span>
-<span class="go">       [-1, -1,  0]])</span>
-</pre></div>
-</div>
-</dd></dl>
-
-</div>
 </div>
 
 
@@ -469,7 +508,7 @@ padded with -1 values.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 13, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
     </span>
