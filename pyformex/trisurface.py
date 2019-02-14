@@ -640,6 +640,7 @@ class TriSurface(Mesh):
             try:
                 # first try binary format
                 data, color = fileread.read_stl_bin(fn)
+                # data has 4 items per triangle: normal + 3 vertices
                 S = TriSurface(data[:, 1:])
                 if color:
                     S.attrib(color = color)

@@ -220,8 +220,18 @@ def read_gts(fn):
 def read_stl_bin(fn):
     """Read a binary stl.
 
-    Returns a Coords with shape (ntri,4,3). The first item of each
-    triangle is the normal, the other three are the vertices.
+    Parameters
+    ----------
+    fn: str
+        Name of the file to read, holding binary STL data.
+
+    Returns
+    -------
+    Coords (ntri,4,3)
+        A Coords with ntri triangles. Each triangle consists of 4
+        items: the first one is the normal, the other three are the
+        coordinates of the vertices.
+
     """
     def addTriangle(i):
         x[i] = np.fromfile(file=fil, dtype=at.Float, count=12).reshape(4, 3)

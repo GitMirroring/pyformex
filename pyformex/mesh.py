@@ -1686,120 +1686,96 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         return M
 
 
-    def reduceDegenerate(self,eltype=None,return_indices=False):
-        """Reduce degenerate elements to lower plexitude elements.
+    @utils.warning('mesh_reduce_degenerate')
+    def reduceDegenerate(self,*arg,**kargs):
+        return self.splitDegenerate(*arg,**kargs)
 
-        This will try to reduce the degenerate elements of the mesh to elements
-        of a lower plexitude.
 
-        Parameters:
+    def splitDegenerate(self,reduce=True,return_indices=False):
+        """Split a Mesh in non-degenerate and degenerate elements.
 
-        -`eltype`: string. Element type name. If a target element
-            type is given, only the matching reduce scheme is tried.
-            Else, all the target element types for which a reduce
-            scheme from the Mesh eltype is available, will be tried.
+        Splits a Mesh in non-degenerate elements and degenerate elements,
+        and tries to reduce degenerate elements to lower plexitude elements.
 
-        -`return_indices`: bool. If True a list of indices of element positions
-            in the original Mesh(for every intermediate Mesh) is also returned.
+        Parameters
+        ----------
+        reduce: bool or :class:`~elements.ElementType` name
+            If True, the degenerate elements will be tested against
+            known degeneration patterns, and the matching elements will be
+            transformed to non-degenerate elements of a lower plexitude.
+            If a string, it is an element name and only transforms to this
+            element type will be considered.
+            If False, no reduction of the degenerate elements will be
+            attempted.
+        return_indices: bool, optional
+            If True, also returns the element indices in the original
+            Mesh for all of the elements in the derived Meshes.
 
-        The result is a list of Meshes of which the last one contains the
-        elements that could not be reduced and may be empty.
-        Property numbers propagate to the children. If return_indices
+        Returns
+        -------
+        ML: list of Mesh objects
+            The list of Meshes resulting from the split operation. The first
+            holds the non-degenerate elements of the original Mesh. The last
+            holds the remaining degenerate elements.
+            The intermediate Meshes, if any, hold elements of a lower plexitude
+            than the original.
+
+        Warning
+        -------
+        The Meshes that hold reduced elements may still contain degenerate
+        elements for the new element type
+
+        Examples
+        --------
+        >>> M = Mesh(np.zeros((4,3)),
+        ...     [[0,0,0,0],
+        ...      [0,0,0,1],
+        ...      [0,0,1,2],
+        ...      [0,1,2,3],
+        ...      [1,2,3,3],
+        ...      [2,3,3,3],
+        ...     ],eltype='quad4')
+        >>> M.elems.listDegenerate()
+        array([0, 1, 2, 4, 5])
+        >>> for Mi in M.splitDegenerate(): print(Mi)
+        <BLANKLINE>
+        Mesh: 4 nodes, 1 elems, plexitude 4, ndim 2, eltype: quad4
+          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
+          Size: [ 0.  0.  0.]
+        <BLANKLINE>
+        <BLANKLINE>
+        Mesh: 4 nodes, 5 elems, plexitude 3, ndim 2, eltype: tri3
+          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
+          Size: [ 0.  0.  0.]
+        <BLANKLINE>
+        >>> conn,ind = M.splitDegenerate(return_indices=True)
+        >>> print(ind[0],ind[1])
+        [3] [0 1 2 5 4]
+        >>> print(conn[1].elems)
+        [[0 0 0]
+         [0 0 1]
+         [0 1 2]
+         [2 3 3]
+         [1 2 3]]
         """
-        #
-        # This duplicates a lot of the functionality of
-        # Connectivity.reduceDegenerate
-        # But this is really needed to keep the properties
-        #
+        if reduce is False:
+            deg = self.elems.testDegenerate()
+            ML = [ self.select(~deg, compact=False),
+                   self.select(deg, compact=False) ]
+            if return_indices:
+                ind = [ np.where(~deg)[0], np.where(deg)[0] ]
 
-        if self.nelems() == 0:
-            return [self]
+        else:
+            target = None if reduce is True else reduce
+            conn,ind = self.elems.reduceDegenerate(target,return_indices=True)
+            ML = [ Mesh(self.coords,e) for e in conn ]
+            if self.prop is not None:
+                ML = [ M.setProp(self.prop[i]) for M,i in zip(ML,ind) ]
 
-        try:
-            strategies = self.elType().degenerate
-        except:
-            return [self]
-
-        if eltype is not None:
-            s = strategies.get(eltype, [])
-            if s:
-                strategies = {eltype:s}
-            else:
-                strategies = {}
-        if not strategies:
-            return [self]
-
-        m = self
-        ML = []
-        w_all = resize(False,self.nelems())
-        all_indices = []
-
-        for eltype in strategies:
-
-            indices = asarray([],dtype=int)
-            elems = []
-            prop = []
-
-            for conditions, selector in strategies[eltype]:
-                cond = array(conditions)
-                w = (self.elems[:, cond[:, 0]] == self.elems[:, cond[:, 1]]).all(axis=1)
-                sel = where(w)[0]
-                indices=concatenate([indices,sel])
-                w_all += w
-                if len(sel):
-                    elems.append(self.elems[sel][:, selector])
-                    if self.prop is not None:
-                        prop.append(self.prop[sel])
-                    # remove the reduced elems from m
-                    m = self.select(~(w_all), compact=False)
-                    if m.nelems() == 0:
-                        break
-                else:
-                    m = self.select(~(w_all), compact=False)
-
-            if elems:
-                elems = concatenate(elems)
-                if prop:
-                    prop = concatenate(prop)
-                else:
-                    prop = None
-                ML.append(Mesh(m.coords, elems, prop, eltype))
-                all_indices.append(indices)
-
-            if m.nelems() == 0:
-                all_indices.append(indices)
-                break
-
-        ML.append(m)
-        all_indices.append(where(~w_all))
         if return_indices:
-            return ML, all_indices
+            return ML, ind
         else:
             return ML
-
-    def splitDegenerate(self,autofix=True):
-        """Split a Mesh in degenerate and non-degenerate elements.
-
-        If autofix is True, the degenerate elements will be tested against
-        known degeneration patterns, and the matching elements will be
-        transformed to non-degenerate elements of a lower plexitude.
-
-        The return value is a list of Meshes. The first holds the
-        non-degenerate elements of the original Mesh. The last holds
-        the remaining degenerate elements.
-        The intermediate Meshes, if any, hold elements
-        of a lower plexitude than the original. These may still contain
-        degenerate elements.
-        """
-        deg = self.elems.testDegenerate()
-        M0 = self.select(~deg, compact=False)
-        M1 = self.select(deg, compact=False)
-        if autofix:
-            ML = [M0] + M1.reduceDegenerate()
-        else:
-            ML = [M0, M1]
-
-        return ML
 
 
     def removeDegenerate(self,eltype=None):

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -54,14 +54,14 @@ def run():
 
     # create a 2D xy mesh
     nx, ny = 6, 2
-    G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny))
+    G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(arange(nx))
     M = G.toMesh()
-    draw(M, color='red')
+    draw(M)
 
     # create a 3D axial-symmetric mesh by REVOLVING
     n, a = 8, 45.
     R = M.revolve(n, angle=a, axis=1, around=[1., 0., 0.])
-    draw(R, color='yellow')
+    draw(R)
 
     # reduce the degenerate elements to WEDGE6
     clear()
@@ -71,7 +71,11 @@ def run():
     print("After splitting: %s meshes:" % len(ML))
     for m in ML:
         print("  %s elements of type %s" % (m.nelems(), m.elName()))
+    draw(ML)
+
+    # show wedge elements in other color
     ML = [ Mi.setProp(i+4) for i, Mi in enumerate(ML) ]
+    clear()
     draw(ML)
 
 if __name__ == '__draw__':

@@ -386,7 +386,7 @@ class Connectivity(np.ndarray):
         return self[~self.testDegenerate()]
 
 
-    def reduceDegenerate(self,target=None):
+    def reduceDegenerate(self,target=None,return_indices=False):
         """Reduce degenerate elements to lower plexitude elements.
 
         This will try to reduce the degenerate elements of the Connectivity
@@ -401,10 +401,13 @@ class Connectivity(np.ndarray):
             Target element name. If provided, only reductions to that element
             type are performed. Else, all the target element types for which
             a reduction scheme is available, will be tried.
+        return_indices: bool, optional
+            If True, also returns the indices of the elements in the
+            input Connectivity that are contained in each of the parts.
 
         Returns
         -------
-        list of Connectivity objects
+        conn: list of Connectivity objects
             A list of Connectivities of which the first one contains
             the originally non-degenerate elements, the next one(s) contain
             the reduced elements (per reduced element type) and the last one
@@ -415,11 +418,14 @@ class Connectivity(np.ndarray):
             - the Connectivity does not have an element type;
             - the element type of the Connectivity does not have any reduction
               scheme defined.
+        ind: list of indices, optional
+            Only returned if ``return_indices`` is True: the indices of the
+            elements of ``self`` contained in each item in ``conn``.
 
         Note
         ----
         If the Connectivity is part of a :class:`~mesh.Mesh`, you should
-        use the :meth:`mesh.Mesh.reduceDegenerate` method instead, as that
+        use the :meth:`mesh.Mesh.splitDegenerate` method instead, as that
         will preserve the property numbers in the resulting Meshes.
 
         The resulting reduced Connectivities may still be degenerate for
@@ -427,7 +433,6 @@ class Connectivity(np.ndarray):
 
         See Also
         --------
-        mesh.Mesh.reduceDegenerate: reduce degenerate elements in a Mesh
         mesh.Mesh.splitDegenerate: split mesh in non-degenerate and reduced
 
         Examples
@@ -440,13 +445,20 @@ class Connectivity(np.ndarray):
         [Connectivity([[0, 1, 2],
                       [0, 3, 2]], eltype='line3'), \
         Connectivity([[0, 1]], eltype='line2')]
-        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2],[1,1,1]],eltype='line3')
+        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2],[1,1,1],[0,0,2]],eltype='line3')
         >>> C.reduceDegenerate()
         [Connectivity([[0, 1, 2],
                       [0, 3, 2]], eltype='line3'), \
         Connectivity([[1, 1],
+                      [0, 2],
                       [0, 1]], eltype='line2')]
 
+        >>> C.reduceDegenerate(return_indices=True)
+        ([Connectivity([[0, 1, 2],
+                      [0, 3, 2]], eltype='line3'), Connectivity([[1, 1],
+                      [0, 2],
+                      [0, 1]], eltype='line2')], \
+        [array([0, 2]), array([3, 4, 1])])
         """
         from pyformex.elements import elementType
         if self.eltype is None:
@@ -474,35 +486,48 @@ class Connectivity(np.ndarray):
         if not strategies:
             return [self]
 
+        # non-degenerate: keep
+        conn = [ self[~degen] ]
+        ind = [ np.where(~degen)[0] ]
+
+        # degenerate: reduce
         e = self[degen]
-        ML = [ self[~degen] ]
+        i = np.where(degen)[0]
 
         for totype in strategies:
 
+            ids = np.array([],dtype=at.Int)
             elems = []
+
             for conditions, selector in strategies[totype]:
                 cond = np.array(conditions)
                 w = (e[:, cond[:, 0]] == e[:, cond[:, 1]]).all(axis=1)
                 sel = np.where(w)[0]
                 if len(sel) > 0:
                     elems.append(e[sel][:, selector])
-                    # remove the reduced elems from m
+                    ids = np.concatenate([ids,i[sel]])
+                    # remove the reduced elems from e
                     e = e[~w]
-
+                    i = i[~w]
                     if e.nelems() == 0:
                         break
 
             if elems:
                 elems = np.concatenate(elems)
-                ML.append(Connectivity(elems, eltype=totype))
+                conn.append(Connectivity(elems, eltype=totype))
+                ind.append(ids)
 
             if e.nelems() == 0:
                 break
 
         if e.nelems() > 0:
-            ML.append(e)
+            conn.append(e)
+            ind.append(ids)
 
-        return ML
+        if return_indices:
+            return conn, ind
+        else:
+            return conn
 
 
     def findDuplicate(self,permutations='all'):
