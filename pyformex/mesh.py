@@ -60,45 +60,130 @@ class Mesh(Geometry):
     In the Mesh geometrical data model, the coordinates of all the points
     are gathered in a single twodimensional array with shape (ncoords,3).
     The individual geometrical elements are then described by indices into
-    the coordinates array.
+    this coordinates array.
 
     This model has some advantages over the Formex data model (which stores
     all the points of all the elements by their coordinates):
 
-    - a more compact storage, because coordinates of coinciding
-      points are not repeated,
+    - a more compact storage, because coordinates of coinciding points are
+      not repeated,
     - faster connectivity related algorithms.
 
-    The downside is that geometry generating algorithms are far more complex
-    and possibly slower.
+    The downside is that geometry generating and replicating algorithms are
+    often far more complex and possibly slower.
 
     In pyFormex we therefore mostly use the Formex data model when creating
-    geometry, but when we come to the point of exporting the geometry to
-    file (and to other programs), a Mesh data model may be more adequate.
+    geometry, but when we come to the point of needing connectivity related
+    algorithms or exporting the geometry to file (and to other programs),
+    a Mesh data model may be more adequate.
 
-    The Mesh data model has at least the following attributes:
+    Parameters
+    ----------
+    coords: :class:`~coords.Coords` or other object.
+        Usually, a 2-dim Coords object holding the coordinates of all the
+        nodes used in the Mesh geometry.
+        See details below for different initialization methods.
+    elems: :class:`~connectivity.Connectivity` (nelems,nplex)
+        A Connectivity object, defining the elements of the geometry
+        by indices into the ``coords`` Coords array. All values in elems
+        should be in the range 0 <= value < ncoords.
+    prop: int array-like, optional
+        1-dim int array with non-negative element property numbers.
+        If provided, :meth:`setProp` will be called to assign the
+        specified properties.
+    eltype: str or :class:`~elements.ElementType`, optional
+        The element type of the geometric entities (elements).
+        This is only needed if the element type has not yet been
+        set in the ``elems`` Connectivity. See below.
 
-    - `coords`: (ncoords,3) shaped Coords object, holding the coordinates of
-      all points in the Mesh;
-    - `elems`: (nelems,nplex) shaped Connectivity object, defining the elements
-      by indices into the Coords array. All values in elems should be in the
-      range 0 <= value < ncoords.
-    - `prop`: an array of element property numbers, default None.
-    - `eltype`: an element type (a subclass of :class:`Element`) or the name
-      of an Element type, or None (default).
-      If eltype is None, the eltype of the elems Connectivity table is used,
-      and if that is missing, a default eltype is derived from the plexitude,
-      by a call to :func:`elements.elementType`.
-      In most cases the eltype can be set automatically.
-      The user can override the default value, but an error will occur if
-      the element type does not exist or does not match the plexitude.
 
-    A Mesh can be initialized by its attributes (coords,elems,prop,eltype)
-    or by a single geometric object that provides a toMesh() method.
+    A Mesh object can be initialized in many different ways, depending on
+    the values passed for the ``coords`` and ``elems`` arguments.
 
-    If only an element type is provided, a unit sized single element Mesh
-    of that type is created. Without parameters, an empty Mesh is created.
+    - Coords, Connectivity: This is the most obvious case:
+      ``coords`` is a 2-dim :class:`~coords.Coords` object holding
+      the coordinates of all the nodes in the Mesh,
+      and ``elems`` is a :class:`~connectivity.Connectivity` object
+      describing the geometric elements by indices into the ``coords``.
 
+    - Coords, : If A Coords is passed as first argument, but no ``elems``,
+      the result is a Mesh of points, with plexitude 1. The Connectivity
+      will be constructed automatically.
+
+    - object with ``toMesh``, : As a convenience, if another object is
+      provided that has a ``toMesh`` method and ``elems`` is not provided,
+      the result of the ``toMesh`` method will be used to initialize
+      both ``coords`` and ``elems``.
+
+    - None: If neither ``coords`` nor ``elems`` are specified, but ``eltype``
+      is, a unit sized single element Mesh of the specified ElementType
+      is created.
+
+    - Specifying no parameters at all creates an empty Mesh, without any data.
+
+
+    Setting the element type can also be done in different ways. If ``elems``
+    is a Connectivity, it will normally already have a element type.
+    If not, it can be done by passing it in the ``eltype`` parameter.
+    In case you pass a simple array or list in the ``elems`` parameter,
+    an element type is required.
+    Finally, the user can specify an eltype to override the one in the
+    Connectivity. It should howver match the plexitude of the connectivity
+    data.
+
+    ``eltype`` should be one of the :class:`~elements.ElementType`
+    subclasses or the element name of such a subclass.
+    If required but not provided, the pyFormex default is used, which is
+    based on the plexitude: 1 = point, 2 = line segment,
+    3 = triangle, 4 or more is a polygon.
+
+
+    A properly initialized Mesh has the following attributes:
+
+
+    Attributes
+    ----------
+    coords: :class:`~coords.Coords` (ncoords,3)
+        A 2-dim Coords object holding the coordinates of all the nodes used
+        to describe the Mesh geometry.
+    elems: :class:`~connectivity.Connectivity` (nelems,nplex)
+        A Connectivity object, defining the elements of the geometry
+        by indices into the ``coords`` Coords array. All values in elems
+        should be in the range 0 <= value < ncoords.
+
+        The Connectivity also stores the element type of the Mesh.
+    prop: int array, optional
+        Element property numbers. See :attr:`geometry.Geometry.prop`.
+    attrib: :class:`~attributes.Attributes`
+        An Attributes object. See :attr:`geometry.Geometry.attrib`.
+    fields: OrderedDict
+        The Fields defined on the Mesh. See :attr:`geometry.Geometry.fields`.
+
+    Note
+    ----
+    The `coords`` attribute of a Mesh can hold points that are not used
+    or needed to describe the Geometry. They do not influence the result
+    of Mesh operations, but only use up some memory. If their number becomes
+    large, you may want to free up that memory by calling the
+    :meth:`compact` method. Also, before exporting a Mesh (e.g. to a
+    numerical simulation program), you may want to compact the Mesh first.
+
+    Examples
+    --------
+    Create a Mesh with four points and two triangle elements of type 'tri3'.
+
+    >>> coords = Coords('0123')
+    >>> elems = [[0,1,2], [0,2,3]]
+    >>> M = Mesh(coords,elems,eltype='tri3')
+    >>> print(M.report())
+    Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
+      BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]
+      Coords: [[ 0.  0.  0.]
+               [ 1.  0.  0.]
+               [ 1.  1.  0.]
+               [ 0.  1.  0.]]
+      Elems: [[0 1 2]
+              [0 2 3]]
     """
     ###################################################################
     ## DEVELOPERS: ATTENTION
@@ -114,6 +199,7 @@ class Mesh(Geometry):
     ###################################################################
 
 
+    _special_members_ = [ '__getitem__' ]
     _exclude_members_ = [ 'matchLowerEntitiesMesh', 'matchFaces' ]
 
     fieldtypes = ['node','elemc','elemn']
@@ -169,7 +255,6 @@ class Mesh(Geometry):
         self.setProp(prop)
 
 
-
     def __getattribute__(self, name):
         """This is temporarily here to warn people about the eltype removal"""
         if name == 'eltype':
@@ -196,16 +281,19 @@ class Mesh(Geometry):
     def setType(self,eltype=None):
         """Set the eltype from a character string.
 
-        This function allows the user to change the element type of the Mesh.
+        Parameters
+        ----------
+        eltype: str or :class:`~elements.ElementType`, optional
+            The element type to be set in the ``elems`` Connectivity.
+
+        This allows the user to change the element type of the Mesh.
         The input is a character string with the name of one of the element
         defined in elements.py. The function will only allow to set a type
         matching the plexitude of the Mesh.
 
         This method is seldom needed, because the applications should
-        normally set the element type at creation time.
+        normally set the element type at Mesh/Connectivity creation time.
         """
-        # For compatibility reasons, the eltype is set as an attribute
-        # of both the Mesh and the Mesh.elems attribute
         if eltype is None and hasattr(self.elems, 'eltype'):
             eltype = self.elems.eltype
         self.elems.eltype = elementType(eltype, self.nplex())
@@ -231,6 +319,9 @@ class Mesh(Geometry):
     def setNormals(self,normals=None):
         """Set/Remove the normals of the mesh.
 
+        For rendering purposes, it is possible to store a set of normals
+        inside the Mesh object. If the user has better values than the
+        automatically generated ones, this can be used to override them.
         """
         from pyformex import geomtools as gt
         if normals is None:
@@ -307,7 +398,7 @@ class Mesh(Geometry):
         """
         if prop is None:
             prop = self.prop
-        return self.__class__(self.coords, self.elems, prop=prop, eltype=self.elType())
+        return self.__class__(self.coords, self.elems, prop=prop)
 
 
     def toFormex(self):
@@ -453,14 +544,12 @@ class Mesh(Geometry):
         TODO: We should add an option here to let numpy print the full tables.
         """
         bb = self.bbox()
-        s = """
-Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
-  BBox: %s, %s
-  Size: %s
-""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
+        s = """Mesh: nnodes: %s, nelems: %s, nplex: %s, level: %s, eltype: %s
+  BBox: %s, %s    Size: %s""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
 
         if full:
-            s += "Coords:\n" + self.coords.__str__() +  "\nElems:\n" + self.elems.__str__()
+            s += '\n' + at.stringar("  Coords: ",self.coords) + \
+                 '\n' + at.stringar("  Elems: ",self.elems)
         return s
 
 
@@ -896,7 +985,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
           connections on the upper level.
 
         The remainder of the parameters are like in
-        :meth:`Adjacency.frontWalk`.
+        :meth:`adjacency.Adjacency.frontWalk`.
 
         Returns an array of integers specifying for each element in which step
         the element was reached by the walker.
@@ -929,7 +1018,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
           all nodes are considered connections.
 
         The remainder of the parameters are like in
-        :meth:`Adjacency.frontWalk`.
+        :meth:`adjacency.Adjacency.frontWalk`.
         """
         if self.level() != 1:
             hi, lo = self.elems.insertLevel(1)
@@ -948,14 +1037,14 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         - `sort`: str. Weighted sorting method. It can assume values
           'number' (default), 'length', 'area', 'volume'.
         - `nparts`: is the equivalent of parameter `maxval` in
-          :meth:`Mesh.frontWalk`.
+          :meth:`frontWalk`.
           Maximum frontal value. If negative (default) the walk will
           continue until all elements have been reached. If non-negative,
           walking will stop as soon as the frontal value reaches this
           maximum.
 
         The remainder of the parameters are like in
-        :meth:`Mesh.frontWalk`.
+        :meth:`frontWalk`.
 
         The Mesh is partitioned in parts in which all elements are
         connected. Two elements are connected if it is possible to draw a
@@ -984,9 +1073,9 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         """Split the Mesh into connected parts.
 
         The parameters `level` and `startat` are like in
-        :meth:`Mesh.frontWalk`.
+        :meth:`frontWalk`.
         The parameter `sort` is like in
-        :meth:`Mesh.partitionByConnection`.
+        :meth:`partitionByConnection`.
 
         Returns a list of Meshes that each form a connected part.
         By default the parts are sorted in decreasing order of the number
@@ -1028,7 +1117,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
         The Mesh is partitioned in parts bounded by the sharp edges in the
         surface. The arguments and return value are the same as in
-        :meth:`TriSurface.partitionByAngle`.
+        :meth:`trisurface.TriSurface.partitionByAngle`.
 
         For eltypes other than 'tri3',
         a conversion to 'tri3' is done before computing the partitions.
@@ -1180,7 +1269,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
           only these nodes will be involved in the fuse operation. This
           option can not be used together with the `parts` option.
         - Extra arguments for tuning the fuse operation are passed to the
-          :meth:`Coords:fuse` method.
+          :meth:`coords.Coords:fuse` method.
 
         """
         if parts is None:
@@ -1217,7 +1306,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
            self.coords.match(coords,**kargs)
 
-        See also :meth:`Coords.match`
+        See also :meth:`coords.Coords.match`
         """
         if not(isinstance(coords, Coords)):
             coords=coords.coords
@@ -1523,7 +1612,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
         - `dir`: int: direction of the reflection (default 0)
         - `pos`: float: offset of the mirror plane from origin (default 0.0)
-        - `reverse`: boolean: if True, the :meth:`Mesh.reverse` method is
+        - `reverse`: boolean: if True, the :meth:`reverse` method is
           called after the reflection to undo the element reversal caused
           by the reflection of its coordinates. This will in most cases have
           the desired effect. If not however, the user can set this to False
@@ -1688,7 +1777,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
 
     @utils.warning('mesh_reduce_degenerate')
     def reduceDegenerate(self,*arg,**kargs):
-        return self.splitDegenerate(*arg,**kargs)
+        return self.splitDegenerate(**kargs)
 
 
     def splitDegenerate(self,reduce=True,return_indices=False):
@@ -1738,16 +1827,10 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         >>> M.elems.listDegenerate()
         array([0, 1, 2, 4, 5])
         >>> for Mi in M.splitDegenerate(): print(Mi)
-        <BLANKLINE>
-        Mesh: 4 nodes, 1 elems, plexitude 4, ndim 2, eltype: quad4
-          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
-          Size: [ 0.  0.  0.]
-        <BLANKLINE>
-        <BLANKLINE>
-        Mesh: 4 nodes, 5 elems, plexitude 3, ndim 2, eltype: tri3
-          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
-          Size: [ 0.  0.  0.]
-        <BLANKLINE>
+        Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4
+          BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]
+        Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3
+          BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]
         >>> conn,ind = M.splitDegenerate(return_indices=True)
         >>> print(ind[0],ind[1])
         [3] [0 1 2 5 4]
@@ -2063,11 +2146,8 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         --------
         >>> M = Mesh(Formex(origin())).extrude(3,0,3)
         >>> print(M)
-        <BLANKLINE>
-        Mesh: 4 nodes, 3 elems, plexitude 2, ndim 1, eltype: line2
-        BBox: [ 0.  0.  0.], [ 3.  0.  0.]
-        Size: [ 3.  0.  0.]
-        <BLANKLINE>
+        Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2
+          BBox: [ 0.  0.  0.], [ 3.  0.  0.]    Size: [ 3.  0.  0.]
 
         """
         if isFloat(dir):
@@ -2107,7 +2187,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         - `eltype`: string. Name of the element type on the
           returned Meshes.
         - `**kargs`: keyword arguments that are passed to
-          :meth:`curve.sweep2`, with the same meaning.
+          :meth:`curve.Curve.sweep2`, with the same meaning.
           Usually, you will need to at least set the `normal` parameter.
 
         Returns a Mesh obtained by sweeping the given Mesh over a path.
@@ -2226,7 +2306,7 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         Meshes to be added in.
 
         Merging of the nodes can be tuned by specifying extra arguments
-        that will be passed to :meth:`Coords:fuse`.
+        that will be passed to :meth:`coords.Coords:fuse`.
 
         If any of the meshes has property numbers, the resulting mesh will
         inherit the properties. In that case, any meshes without properties
@@ -2337,8 +2417,8 @@ Mesh: %s nodes, %s elems, plexitude %s, ndim %s, eltype: %s
         """Return the intersections of a level-2 Mesh with lines.
 
         The Mesh is intersected with lines. The arguments and return values are
-        the same as in :meth:`TriSurface.intersectionWithLines`, except for
-        the `approximated`.
+        the same as in :meth:`trisurface.TriSurface.intersectionWithLines`,
+        except for the `approximated`.
 
         For a Mesh with eltype 'tri3', the intersections are exact. For other
         eltypes, if `approximated` is True a conversion to 'tri3' is done before
@@ -2564,7 +2644,7 @@ def mergeNodes(nodes,fuse=True,**kargs):
       numbers refer to the serialized Coords.
 
     The merging operation can be tuned by specifying extra arguments
-    that will be passed to :meth:`Coords.fuse`.
+    that will be passed to :meth:`coords.Coords.fuse`.
     """
     coords = Coords(concatenate([x for x in nodes], axis=0))
     if fuse:
@@ -2587,7 +2667,7 @@ def mergeMeshes(meshes,fuse=True,**kargs):
       but with numbers referring to the new coordinates.
 
     The merging operation can be tuned by specifying extra arguments
-    that will be passed to :meth:`Coords:fuse`.
+    that will be passed to :meth:`coords.Coords:fuse`.
     Setting fuse=False will merely concatenate all the mesh.coords, but
     not fuse them.
     """
