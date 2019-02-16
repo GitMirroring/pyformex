@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-formex">2.1. Functions defined in module formex</a></li>
@@ -334,7 +335,7 @@ for the usage of these methods:</p>
 <span class="go">bbox[hi] = [ 1.  1.  0.]</span>
 <span class="go">center   = [ 0.5  0.5  0. ]</span>
 <span class="go">maxprop  = -1</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span>
 <span class="go">4</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">level</span><span class="p">()</span>
@@ -355,7 +356,14 @@ inherited from Geometry:</p>
 <dl class="attribute">
 <dt id="formex.Formex.eltype">
 <code class="descname">eltype</code><a class="headerlink" href="#formex.Formex.eltype" title="Permalink to this definition">¶</a></dt>
-<dd><p>None or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a></p>
+<dd><table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">None or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a></td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
@@ -731,15 +739,13 @@ Formex. Property numbers <code class="xref py py-attr docutils literal notransla
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.,  0.,  0.],</span>
 <span class="go">         [ 1.,  1.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
-
-<span class="go">Mesh: 3 nodes, 2 elems, plexitude 2, ndim 1, eltype: line2</span>
-<span class="go">BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
-<span class="go">Size: [ 1.  1.  0.]</span>
+<span class="go">Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -773,15 +779,13 @@ Any other input geometry will fail to convert.</p>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">     [ 1.,  0.,  0.],</span>
 <span class="go">     [ 1.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">    [[ 1.,  1.,  0.],</span>
 <span class="go">     [ 0.,  1.,  0.],</span>
 <span class="go">     [ 0.,  0.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">toSurface</span><span class="p">())</span>
-
-<span class="go">Mesh: 4 nodes, 2 elems, plexitude 3, ndim 2, eltype: tri3</span>
-<span class="go">BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
-<span class="go">Size: [ 1.  1.  0.]</span>
+<span class="go">Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -809,6 +813,7 @@ Any other input geometry will fail to convert.</p>
 <span class="go">bbox[hi] = [ 1.  1.  0.]</span>
 <span class="go">center   = [ 0.5  0.5  0. ]</span>
 <span class="go">maxprop  = -1</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -917,7 +922,7 @@ formatted by the meth:<cite>coords.Coords.__repr__</cite> method.</td>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">asCoords</span><span class="p">())</span>
 <span class="go">Formex([[[ 1.,  0.,  0.],</span>
 <span class="go">        [ 0.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[ 0.,  1.,  0.],</span>
 <span class="go">        [ 1.,  2.,  0.]]])</span>
 </pre></div>
@@ -942,7 +947,7 @@ formatted by the meth:<cite>coords.Coords.__str__</cite> method.</td>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">asArray</span><span class="p">())</span>
 <span class="go"> [[[ 1.  0.  0.]</span>
 <span class="go">  [ 0.  1.  0.]]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go"> [[ 0.  1.  0.]</span>
 <span class="go">  [ 1.  2.  0.]]]</span>
 </pre></div>
@@ -1065,7 +1070,7 @@ which may contain less.</td>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:111&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">[Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">        [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[ 1.,  0.,  0.],</span>
 <span class="go">        [ 2.,  0.,  0.]]]), Formex([[[ 2.,  0.,  0.],</span>
 <span class="go">        [ 3.,  0.,  0.]]])]</span>
@@ -1323,7 +1328,7 @@ view where touching elements are disconnected.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:12&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">shrink</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)</span>
 <span class="go">Formex([[[ 0.1,  0. ,  0. ],</span>
 <span class="go">         [ 0.9,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1. ,  0.1,  0. ],</span>
 <span class="go">         [ 1. ,  0.9,  0. ]]])</span>
 </pre></div>
@@ -1362,7 +1367,7 @@ are in reverse order.</td>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
 <span class="go">Formex([[[ 1.,  0.,  0.],</span>
 <span class="go">         [ 0.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]]])</span>
 </pre></div>
@@ -1399,19 +1404,19 @@ only the mirrored elements if <code class="docutils literal notranslate"><span c
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">mirror</span><span class="p">()</span>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.,  0.,  0.],</span>
 <span class="go">         [ 2.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  0.,  0.],</span>
 <span class="go">         [-1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[-1.,  0.,  0.],</span>
 <span class="go">         [-2.,  0.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="n">keep_orig</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">     [-1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">    [[-1.,  0.,  0.],</span>
 <span class="go">     [-2.,  0.,  0.]]])</span>
 </pre></div>
@@ -1493,13 +1498,13 @@ the copies is equal to the original.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replicate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 <span class="go"> Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  1.,  0.],</span>
 <span class="go">         [ 1.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  2.,  0.],</span>
 <span class="go">         [ 1.,  2.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  3.,  0.],</span>
 <span class="go">         [ 1.,  3.,  0.]]])</span>
 </pre></div>
@@ -1549,13 +1554,13 @@ three.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">repm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  1.,  0.],</span>
 <span class="go">         [ 1.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  0.,  1.],</span>
 <span class="go">         [ 1.,  0.,  1.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  1.,  1.],</span>
 <span class="go">         [ 1.,  1.,  1.]]])</span>
 </pre></div>
@@ -1669,22 +1674,22 @@ The original Formex is the first of the n replicas.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mf">90.</span><span class="p">)</span>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  0.,  0.],</span>
 <span class="go">         [ 0.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  0.,  0.],</span>
 <span class="go">         [-1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  0.,  0.],</span>
 <span class="go">         [-0., -1.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mf">90.</span><span class="p">,</span><span class="n">around</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">))</span>
 <span class="go">Formex([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.,  1.,  0.],</span>
 <span class="go">         [ 1.,  2.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.,  2.,  0.],</span>
 <span class="go">         [-1.,  2.,  0.]]])</span>
 </pre></div>
@@ -1728,13 +1733,13 @@ given <cite>length</cite> in direction <cite>dir</cite>, subdividing this length
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="n">origin</span><span class="p">())</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">length</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="go">Formex([[[ 0.  ,  0.  ,  0.  ],</span>
 <span class="go">         [ 0.75,  0.  ,  0.  ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.75,  0.  ,  0.  ],</span>
 <span class="go">         [ 1.5 ,  0.  ,  0.  ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.5 ,  0.  ,  0.  ],</span>
 <span class="go">         [ 2.25,  0.  ,  0.  ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2.25,  0.  ,  0.  ],</span>
 <span class="go">         [ 3.  ,  0.  ,  0.  ]]])</span>
 </pre></div>
@@ -1794,48 +1799,48 @@ The Formex has the same eltype as self, if it is set.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="go">Formex([[[ 0. ,  0. ,  0. ],</span>
 <span class="go">         [ 1. ,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.5,  0.5,  0. ],</span>
 <span class="go">         [ 2. ,  1. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1. ,  1. ,  0. ],</span>
 <span class="go">         [ 3. ,  2. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.5,  1.5,  0. ],</span>
 <span class="go">         [ 4. ,  3. ,  0. ]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]],[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]],[[</span><span class="mf">4.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="go">Formex([[[ 0. ,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1. ,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.5,  0.5,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2. ,  1. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1. ,  1. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 3. ,  2. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.5,  1.5,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 4. ,  3. ,  0. ]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">swap</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">Formex([[[ 0. ,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.5,  0.5,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1. ,  1. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1.5,  1.5,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 1. ,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2. ,  1. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 3. ,  2. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 4. ,  3. ,  0. ]]])</span>
 </pre></div>
 </div>
@@ -1866,22 +1871,22 @@ to specifying <code class="docutils literal notranslate"><span class="pre">div=a
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="go">Formex([[[ 0.  ,  0.  ,  0.  ],</span>
 <span class="go">         [ 0.25,  0.  ,  0.  ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.25,  0.  ,  0.  ],</span>
 <span class="go">         [ 0.5 ,  0.  ,  0.  ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.5 ,  0.  ,  0.  ],</span>
 <span class="go">         [ 0.75,  0.  ,  0.  ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 0.75,  0.  ,  0.  ],</span>
 <span class="go">         [ 1.  ,  0.  ,  0.  ]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">([</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">1.1</span><span class="p">])</span>
 <span class="go">Formex([[[-0.1,  0. ,  0. ],</span>
 <span class="go">     [ 0.3,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">    [[ 0.3,  0. ,  0. ],</span>
 <span class="go">     [ 0.7,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">    [[ 0.7,  0. ,  0. ],</span>
 <span class="go">     [ 1.1,  0. ,  0. ]]])</span>
 </pre></div>
@@ -1927,16 +1932,16 @@ Formex has plexitude 1 (points). For a plex-3 Formex
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1212&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="go">Formex([[[ 0.5,  0. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[ 1. ,  0.5,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[ 1.5,  1. ,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[ 2. ,  1.5,  0. ]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="go">Formex([[[ 0.5,  0. ,  0. ],</span>
 <span class="go">        [ 0.5,  0.5,  0. ]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[ 0.5,  0.5,  0. ],</span>
 <span class="go">        [ 0.5,  1. ,  0. ]]])</span>
 </pre></div>
@@ -2201,40 +2206,40 @@ number of elements of all input Formices.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">G</span><span class="p">])</span>
 <span class="go">Formex([[[ 1.,  0.,  0.],</span>
 <span class="go">         [ 0.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2.,  0.,  0.],</span>
 <span class="go">         [ 0.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 3.,  0.,  0.],</span>
 <span class="go">         [ 0.,  2.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">G</span><span class="p">],</span><span class="n">nodid</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">Formex([[[ 1.,  0.,  0.],</span>
 <span class="go">         [ 0.,  1.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2.,  0.,  0.],</span>
 <span class="go">         [ 0.,  2.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 3.,  0.,  0.],</span>
 <span class="go">         [ 0.,  3.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">],</span><span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">Formex([[[ 1.,  0.,  0.],</span>
 <span class="go">         [ 2.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2.,  0.,  0.],</span>
 <span class="go">         [ 3.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 3.,  0.,  0.],</span>
 <span class="go">         [ 4.,  0.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span><span class="n">F</span><span class="p">],</span><span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">Formex([[[ 1.,  0.,  0.],</span>
 <span class="go">         [ 2.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 2.,  0.,  0.],</span>
 <span class="go">         [ 3.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 3.,  0.,  0.],</span>
 <span class="go">         [ 4.,  0.,  0.]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">        [[ 4.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]]])</span>
 </pre></div>
@@ -2266,7 +2271,7 @@ number of elements of all input Formices.</p>
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2274,9 +2279,9 @@ number of elements of all input Formices.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

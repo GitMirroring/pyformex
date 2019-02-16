@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>10. geometry — A generic interface to the Coords transformation methods &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>10. geometry — A generic interface to the Coords transformation methods &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="coordsys.html" title="9. coordsys — Coordinate Systems."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -240,32 +241,64 @@ See <cite>UserGuide</cite>.</p>
 <dl class="attribute">
 <dt id="geometry.Geometry.coords">
 <code class="descname">coords</code><a class="headerlink" href="#geometry.Geometry.coords" title="Permalink to this definition">¶</a></dt>
-<dd><p><a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> – A Coords object that holds the coordinates of the points required
+<dd><p>A Coords object that holds the coordinates of the points required
 to describe the type of geometry.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a></td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="geometry.Geometry.prop">
 <code class="descname">prop</code><a class="headerlink" href="#geometry.Geometry.prop" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>int array</em> – Element property numbers. This is a 1-dim int array with length
+<dd><p>Element property numbers. This is a 1-dim int array with length
 <a class="reference internal" href="#geometry.Geometry.nelems" title="geometry.Geometry.nelems"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nelems()</span></code></a>. Each element of the
 Geometry can thus be assigned an integer value. It is up the
 the subclass to define if and how its instances are divided into
 elements, and how to use this element property number.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">int array</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="geometry.Geometry.attrib">
 <code class="descname">attrib</code><a class="headerlink" href="#geometry.Geometry.attrib" title="Permalink to this definition">¶</a></dt>
-<dd><p><a class="reference internal" href="attributes.html#attributes.Attributes" title="attributes.Attributes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Attributes</span></code></a> – An Attributes object that is primarily used to define persisting
+<dd><p>An Attributes object that is primarily used to define persisting
 drawing attributes (like color) for the Geometry object.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference internal" href="attributes.html#attributes.Attributes" title="attributes.Attributes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Attributes</span></code></a></td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="geometry.Geometry.fields">
 <code class="descname">fields</code><a class="headerlink" href="#geometry.Geometry.fields" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>OrderedDict</em> – A dict with the Fields defined on the object. This atribute only
+<dd><p>A dict with the Fields defined on the object. This atribute only
 exists when at least one Field has been defined. See <a class="reference internal" href="#geometry.Geometry.addField" title="geometry.Geometry.addField"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addField()</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">OrderedDict</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
@@ -1357,7 +1390,7 @@ and returns it.</p>
         <li class="right" >
           <a href="coordsys.html" title="9. coordsys — Coordinate Systems."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1365,9 +1398,9 @@ and returns it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

@@ -889,11 +889,15 @@ pyFormex scripts
   can test the ``__name__`` variable to find out whether the script is
   running under the GUI or not::
 
-    if __name__ == "draw":
+    if __name__ == "__draw__":
         # Statements to execute when run under the GUI
 
-    elif __name__ == "script":
+    elif __name__ == "__script__":
         # Statements to execute when run without the GUI
+
+  If the script can run with and without the GUI, you can use ::
+
+    if __name__ in [ '__draw__', '__script__' ]:
 
 
 Coding style
@@ -1002,23 +1006,22 @@ Docstrings
   and one describing the return value (if any). These should
   be structured as follows::
 
-    Parameters:
+    Parameters
+    ----------
+    par1: type
+        Meaning of parameter 1.
+    par2: type
+        Meaning of parameter 2.
 
-    - `par1`: type: meaning of parameter 1.
-    - `par2`: type: meaning of parameter 2.
-    - `par3`, `par4`: type(s): meaning of parameters 3 and 4.
+    Returns
+    -------
+    ret1: type
+        Description of return value 1.
+    ret2: type
+        Description of return value 2.
 
-    Returns:
-
-    - `ret1`: type: return value 1.
-    - `ret2`: type: return value 2.
-
-  If two or more parameters or return values are decribed in the same item,
-  be sure to leave a space after the comma in the list of names!
-  If there is just a single return value, its type and value can also be
-  described in a single sentence, e.g.::
-
-    Returns an int which is zero upon success.
+  If there is only one return value (the common case) you can leave
+  out the 'ret1:' and just specify the type.
 
 - The parameters of class constructor methods (``__init__``) should be
   documented in the Class docstring, not in the ``__init__`` method
@@ -1027,20 +1030,20 @@ Docstrings
 - Special sections (note, warning) can be used to draw special attention of
   the user. Format these as follows (leave a space after '..')::
 
-    .. note::
+     Note
+     ----
+         This is a note.
 
-      This is a note.
-
-    .. warning::
-
-      Be careful!
+     Warning
+     -------
+         Be careful!
 
 - Wherever possible add an example of the use of the function. By preference
   this should be a live example that can be used through the --doctest
   framework. This should be structured as follows::
 
-    Examples:
-
+    Examples
+    --------
       >>> F = Formex('3:012934',[1,3])
       >>> print F.coords
       [[[ 0.  0.  0.]
@@ -1249,9 +1252,9 @@ from the ``sphinx`` directory (though some work from the ``TOPDIR`` as well).
 - The make procedure often produces a long list of warnings and errors.
   You may therefore prefer to use the following command instead ::
 
-    make html 2>&1 | tee > errors
+    make html 2>&1 | tee > build.log
 
-  This will log the stdout and stderr to a file ``errors``, where you
+  This will log the stdout and stderr to a file ``build.log``, where you
   can check afterwards what needs to be fixed.
 
 - When the generated documentation seems ok, include the files into
@@ -1267,6 +1270,8 @@ from the ``sphinx`` directory (though some work from the ``TOPDIR`` as well).
    make latexpdf
 
   This will put the PDF manual in ``sphinx/_build/latex``.
+
+.. warning: I had to install package latexmk lately.
 
 The newly generated documentation is not automatically published on the
 pyFormex website. Currently, only the project manager can do that. After you
@@ -1378,6 +1383,14 @@ version is not enough. Proceed only when everything works fine.
 - Stamp the files with the version ::
 
    make stampall
+
+- Run the following examples with the 'pyformex/data' as current workdir
+  (you can set it in the GUI Cwd widget). This is needed to update some
+  files:
+
+  - FePlast1 (save as feplast1.inp
+  - SpaceTrussRoof_abq
+  - WebGL
 
 - Create updated documentation ::
 

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">15. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-varray">15.1. Functions defined in module varray</a></li>
@@ -237,25 +238,57 @@ an empty row.</li>
 <dl class="attribute">
 <dt id="varray.Varray.nrows">
 <code class="descname">nrows</code><a class="headerlink" href="#varray.Varray.nrows" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>int</em> – The number of rows in the table</p>
+<dd><p>The number of rows in the table</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">int</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="varray.Varray.width">
 <code class="descname">width</code><a class="headerlink" href="#varray.Varray.width" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>int</em> – The length of the longest row in the table</p>
+<dd><p>The length of the longest row in the table</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">int</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="varray.Varray.size">
 <code class="descname">size</code><a class="headerlink" href="#varray.Varray.size" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>int</em> – The total number of entries in the table</p>
+<dd><p>The total number of entries in the table</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">int</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="varray.Varray.shape">
 <code class="descname">shape</code><a class="headerlink" href="#varray.Varray.shape" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>tuple of two ints</em> – The combined (<code class="docutils literal notranslate"><span class="pre">nrows</span></code>,``width``) values.</p>
+<dd><p>The combined (<code class="docutils literal notranslate"><span class="pre">nrows</span></code>,``width``) values.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">tuple of two ints</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <p class="rubric">Examples</p>
@@ -272,6 +305,7 @@ an empty row.</li>
 <span class="go">  [1 2]</span>
 <span class="go">  [0 2 4]</span>
 <span class="go">  [0 2]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <p>Other initialization methods resulting in the same Varray:</p>
@@ -321,6 +355,7 @@ an empty row.</li>
 <span class="go">Varray (2,2)</span>
 <span class="go">  [1 2]</span>
 <span class="go">  [0 2]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <p>Select takes row numbers or bool:</p>
@@ -328,11 +363,12 @@ an empty row.</li>
 <span class="go">Varray (2,2)</span>
 <span class="go">  [1 2]</span>
 <span class="go">  [0 2]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">Va</span><span class="o">.</span><span class="n">lengths</span><span class="o">==</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">Varray (2,2)</span>
 <span class="go">  [1 2]</span>
 <span class="go">  [0 2]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <p>Iterator: A Varray provides its own iterator:</p>
@@ -346,6 +382,7 @@ an empty row.</li>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Varray</span><span class="p">())</span>
 <span class="go">Varray (0,0)</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">L</span><span class="p">,</span><span class="n">R</span> <span class="o">=</span> <span class="n">Va</span><span class="o">.</span><span class="n">sameLength</span><span class="p">()</span>
@@ -612,6 +649,7 @@ same numbers, independent of their order.</p>
 <span class="go">  [0 2]</span>
 <span class="go">  [1 2]</span>
 <span class="go">  [4]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -645,6 +683,7 @@ expand is True). If sort is True, rows are sorted.</p>
 <span class="go">  [0 2]</span>
 <span class="go">  [1 2]</span>
 <span class="go">  [3]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -674,7 +713,7 @@ expand is True). If sort is True, rows are sorted.</p>
         <li class="right" >
           <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -682,9 +721,9 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 13, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

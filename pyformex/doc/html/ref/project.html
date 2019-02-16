@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>18. project — project.py &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>18. project — project.py &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="simple.html" title="17. simple — Predefined geometries with a simple shape."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">18. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-project">18.1. Functions defined in module project</a></li>
@@ -120,7 +121,7 @@
 <p>Functions for managing a project in pyFormex.</p>
 <dl class="class">
 <dt id="project.Project">
-<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Project</code><span class="sig-paren">(</span><em>filename=None</em>, <em>access='wr'</em>, <em>convert=True</em>, <em>signature='pyFormex 1.0.5-a3 (1.0.5-a2-28-gbd1f3880)'</em>, <em>compression=5</em>, <em>binary=True</em>, <em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Project" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Project</code><span class="sig-paren">(</span><em>filename=None</em>, <em>access='wr'</em>, <em>convert=True</em>, <em>signature='pyFormex 1.0.5 (1.0.5-a2-33-g6e9137fc)'</em>, <em>compression=5</em>, <em>binary=True</em>, <em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Project" title="Permalink to this definition">¶</a></dt>
 <dd><p>Project: a persistent storage of pyFormex data.</p>
 <p>A pyFormex Project is a regular Python dict that can contain named data
 of any kind, and can be saved to a file to create persistence over
@@ -242,20 +243,20 @@ may override values read from the file.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">c</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="n">e</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;f&#39;</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="s1">&#39;g&#39;</span><span class="p">:</span><span class="mi">5</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">Project</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> 
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="go">Project name: None</span>
 <span class="go">  access: wr    mode: b     gzip:5</span>
 <span class="go">  signature: pyFormex ...</span>
 <span class="go">  contents: [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
-
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span> 
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span> <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="go">{&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
 <span class="go">{}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span> 
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span> <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="go">{&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
 </pre></div>
 </div>
@@ -356,7 +357,7 @@ of the data inside.</p>
         <li class="right" >
           <a href="simple.html" title="17. simple — Predefined geometries with a simple shape."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -364,9 +365,9 @@ of the data inside.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

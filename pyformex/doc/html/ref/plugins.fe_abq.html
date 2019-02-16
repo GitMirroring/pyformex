@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">43. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-plugins-fe-abq">43.1. Classes defined in module plugins.fe_abq</a></li>
@@ -180,6 +181,7 @@ more parts to the command.</p>
 <span class="go">1, 2, 3, 4.0, last</span>
 <span class="go">*AnotherKey, opt=optionalSet1,</span>
 <span class="go"> 1, 4.7</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -439,8 +441,9 @@ Also note that the order in which the options appear is unspecified.</p>
 <p>The pyFormex watermark contains the version used to create the output.
 This should always be the first line of the output file.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtWatermark</span><span class="p">())</span>
-<span class="go">** Abaqus input file created by pyFormex 1.0.5-a3 (http://pyformex.org)</span>
+<span class="go">** Abaqus input file created by pyFormex 1.0.5 (http://pyformex.org)</span>
 <span class="go">**</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -452,6 +455,7 @@ This should always be the first line of the output file.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtComment</span><span class="p">(</span><span class="s2">&quot;This is a comment</span><span class="se">\n</span><span class="s2"> of two lines.&quot;</span><span class="p">))</span>
 <span class="go">**This is a comment</span>
 <span class="go">** of two lines.</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -465,6 +469,7 @@ This should always be the first line of the output file.</p>
 <span class="go">**</span>
 <span class="go">*HEADING</span>
 <span class="go">This is the heading</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -562,6 +567,7 @@ name. See the examples below.</li>
 <span class="go">*PLASTIC</span>
 <span class="go">200.0, 0.0</span>
 <span class="go">900.0, 0.5</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">intima</span> <span class="o">=</span> <span class="p">{</span>
@@ -578,6 +584,7 @@ name. See the examples below.</li>
 <span class="go">0.0, 0.0, 0.0, 0.0, 0.0</span>
 <span class="go">*DENSITY</span>
 <span class="go">0.1</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nitinol</span> <span class="o">=</span> <span class="p">{</span>
@@ -599,6 +606,7 @@ name. See the examples below.</li>
 <span class="go">0.0, 6.5, 260.0, 100.0, 0.0, 0.03</span>
 <span class="go">*DENSITY</span>
 <span class="go">6.5e-09</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -643,6 +651,7 @@ are to be applied.</li>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtSolidSection</span><span class="p">(</span><span class="n">Attributes</span><span class="p">(</span><span class="n">sec1</span><span class="p">),</span><span class="s1">&#39;section1&#39;</span><span class="p">))</span>
 <span class="go">*SOLID SECTION, ELSET=section1, MATERIAL=steel</span>
 <span class="go">0.12</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -669,6 +678,7 @@ are to be applied.</li>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtSolidSection</span><span class="p">(</span><span class="n">Attributes</span><span class="p">(</span><span class="n">sec1</span><span class="p">),</span><span class="s1">&#39;section1&#39;</span><span class="p">))</span>
 <span class="go">*SOLID SECTION, ELSET=section1, MATERIAL=steel</span>
 <span class="go">0.12</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -695,6 +705,7 @@ are to be applied.</li>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtSolidSection</span><span class="p">(</span><span class="n">Attributes</span><span class="p">(</span><span class="n">sec1</span><span class="p">),</span><span class="s1">&#39;section1&#39;</span><span class="p">))</span>
 <span class="go">*SOLID SECTION, ELSET=section1, MATERIAL=steel</span>
 <span class="go">0.12</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1099,6 +1110,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtContact</span><span class="p">(</span><span class="n">p1</span><span class="p">))</span>
 <span class="go">*CONTACT PAIR, INTERACTION=I1</span>
 <span class="go">s1, m1</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),(</span><span class="s1">&#39;s2&#39;</span><span class="p">,</span><span class="s1">&#39;m2&#39;</span><span class="p">)],</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
@@ -1106,6 +1118,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <span class="go">*CONTACT PAIR, INTERACTION=I1</span>
 <span class="go">s1, m1</span>
 <span class="go">s2, m2</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g1</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;general&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
@@ -1115,6 +1128,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <span class="go">s1, m1</span>
 <span class="go">*CONTACT PROPERTY ASSIGNMENT</span>
 <span class="go">s1, m1, i1</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g2</span> <span class="o">=</span> <span class="n">PDB</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">contact</span><span class="o">=</span><span class="s1">&#39;general&#39;</span><span class="p">,</span><span class="n">include</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;s1&#39;</span><span class="p">,</span><span class="s1">&#39;m1&#39;</span><span class="p">),(</span><span class="s1">&#39;s2&#39;</span><span class="p">,</span><span class="s1">&#39;m2&#39;</span><span class="p">)],</span><span class="n">interaction</span><span class="o">=</span><span class="s1">&#39;i1&#39;</span><span class="p">)</span>
@@ -1126,6 +1140,7 @@ master surface. They are strings with the name of defined orientations.</li>
 <span class="go">*CONTACT PROPERTY ASSIGNMENT</span>
 <span class="go">s1, m1, i1</span>
 <span class="go">s2, m2, i1</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1532,7 +1547,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1540,9 +1555,9 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

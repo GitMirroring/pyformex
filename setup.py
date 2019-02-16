@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
+##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -53,7 +53,7 @@ elif sys.version_info >= (3, 0):
 import manifest
 
 # pyFormex release
-__RELEASE__ = '1.0.5-a3'
+__RELEASE__ = '1.0.5'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
@@ -264,18 +264,22 @@ if pypy or jython:
 if accel:
     try:
         run_setup(accel)
-        sys.exit()
     except BuildFailed:
         exc = sys.exc_info()[1] # work around py 2/3 different syntax
         status_msgs(
             exc.cause,
             "WARNING: The acceleration library could not be compiled, "
             "I will retry without them.")
+        sys.exit()
 
-# Run without compilation
-run_setup(False)
+else:
+    # Run without compilation
+    run_setup(False)
+    status_msgs("WARNING: Building without the acceleration library")
 
-status_msgs("WARNING: Building without the acceleration library")
+# Final messages
+
+status_msgs("NOTE: You should also run the command 'make -C pyformex/extra build install' to build and install some extra executables used by pyFormex.")
 
 if py3k:
     status_msgs("WARNING: This is an experimental Python3 version of pyFormex.\npyFormex is currently not yet fully functional with Python3.\nThis build is for development purposes only. DO NOT USE!")

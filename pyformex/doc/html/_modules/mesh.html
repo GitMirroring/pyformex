@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>mesh &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>mesh &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -62,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -96,7 +97,7 @@
   <h1>Source code for mesh</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -156,45 +157,130 @@
 <span class="sd">    In the Mesh geometrical data model, the coordinates of all the points</span>
 <span class="sd">    are gathered in a single twodimensional array with shape (ncoords,3).</span>
 <span class="sd">    The individual geometrical elements are then described by indices into</span>
-<span class="sd">    the coordinates array.</span>
+<span class="sd">    this coordinates array.</span>
 
 <span class="sd">    This model has some advantages over the Formex data model (which stores</span>
 <span class="sd">    all the points of all the elements by their coordinates):</span>
 
-<span class="sd">    - a more compact storage, because coordinates of coinciding</span>
-<span class="sd">      points are not repeated,</span>
+<span class="sd">    - a more compact storage, because coordinates of coinciding points are</span>
+<span class="sd">      not repeated,</span>
 <span class="sd">    - faster connectivity related algorithms.</span>
 
-<span class="sd">    The downside is that geometry generating algorithms are far more complex</span>
-<span class="sd">    and possibly slower.</span>
+<span class="sd">    The downside is that geometry generating and replicating algorithms are</span>
+<span class="sd">    often far more complex and possibly slower.</span>
 
 <span class="sd">    In pyFormex we therefore mostly use the Formex data model when creating</span>
-<span class="sd">    geometry, but when we come to the point of exporting the geometry to</span>
-<span class="sd">    file (and to other programs), a Mesh data model may be more adequate.</span>
+<span class="sd">    geometry, but when we come to the point of needing connectivity related</span>
+<span class="sd">    algorithms or exporting the geometry to file (and to other programs),</span>
+<span class="sd">    a Mesh data model may be more adequate.</span>
 
-<span class="sd">    The Mesh data model has at least the following attributes:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coords: :class:`~coords.Coords` or other object.</span>
+<span class="sd">        Usually, a 2-dim Coords object holding the coordinates of all the</span>
+<span class="sd">        nodes used in the Mesh geometry.</span>
+<span class="sd">        See details below for different initialization methods.</span>
+<span class="sd">    elems: :class:`~connectivity.Connectivity` (nelems,nplex)</span>
+<span class="sd">        A Connectivity object, defining the elements of the geometry</span>
+<span class="sd">        by indices into the ``coords`` Coords array. All values in elems</span>
+<span class="sd">        should be in the range 0 &lt;= value &lt; ncoords.</span>
+<span class="sd">    prop: int array-like, optional</span>
+<span class="sd">        1-dim int array with non-negative element property numbers.</span>
+<span class="sd">        If provided, :meth:`setProp` will be called to assign the</span>
+<span class="sd">        specified properties.</span>
+<span class="sd">    eltype: str or :class:`~elements.ElementType`, optional</span>
+<span class="sd">        The element type of the geometric entities (elements).</span>
+<span class="sd">        This is only needed if the element type has not yet been</span>
+<span class="sd">        set in the ``elems`` Connectivity. See below.</span>
 
-<span class="sd">    - `coords`: (ncoords,3) shaped Coords object, holding the coordinates of</span>
-<span class="sd">      all points in the Mesh;</span>
-<span class="sd">    - `elems`: (nelems,nplex) shaped Connectivity object, defining the elements</span>
-<span class="sd">      by indices into the Coords array. All values in elems should be in the</span>
-<span class="sd">      range 0 &lt;= value &lt; ncoords.</span>
-<span class="sd">    - `prop`: an array of element property numbers, default None.</span>
-<span class="sd">    - `eltype`: an element type (a subclass of :class:`Element`) or the name</span>
-<span class="sd">      of an Element type, or None (default).</span>
-<span class="sd">      If eltype is None, the eltype of the elems Connectivity table is used,</span>
-<span class="sd">      and if that is missing, a default eltype is derived from the plexitude,</span>
-<span class="sd">      by a call to :func:`elements.elementType`.</span>
-<span class="sd">      In most cases the eltype can be set automatically.</span>
-<span class="sd">      The user can override the default value, but an error will occur if</span>
-<span class="sd">      the element type does not exist or does not match the plexitude.</span>
 
-<span class="sd">    A Mesh can be initialized by its attributes (coords,elems,prop,eltype)</span>
-<span class="sd">    or by a single geometric object that provides a toMesh() method.</span>
+<span class="sd">    A Mesh object can be initialized in many different ways, depending on</span>
+<span class="sd">    the values passed for the ``coords`` and ``elems`` arguments.</span>
 
-<span class="sd">    If only an element type is provided, a unit sized single element Mesh</span>
-<span class="sd">    of that type is created. Without parameters, an empty Mesh is created.</span>
+<span class="sd">    - Coords, Connectivity: This is the most obvious case:</span>
+<span class="sd">      ``coords`` is a 2-dim :class:`~coords.Coords` object holding</span>
+<span class="sd">      the coordinates of all the nodes in the Mesh,</span>
+<span class="sd">      and ``elems`` is a :class:`~connectivity.Connectivity` object</span>
+<span class="sd">      describing the geometric elements by indices into the ``coords``.</span>
 
+<span class="sd">    - Coords, : If A Coords is passed as first argument, but no ``elems``,</span>
+<span class="sd">      the result is a Mesh of points, with plexitude 1. The Connectivity</span>
+<span class="sd">      will be constructed automatically.</span>
+
+<span class="sd">    - object with ``toMesh``, : As a convenience, if another object is</span>
+<span class="sd">      provided that has a ``toMesh`` method and ``elems`` is not provided,</span>
+<span class="sd">      the result of the ``toMesh`` method will be used to initialize</span>
+<span class="sd">      both ``coords`` and ``elems``.</span>
+
+<span class="sd">    - None: If neither ``coords`` nor ``elems`` are specified, but ``eltype``</span>
+<span class="sd">      is, a unit sized single element Mesh of the specified ElementType</span>
+<span class="sd">      is created.</span>
+
+<span class="sd">    - Specifying no parameters at all creates an empty Mesh, without any data.</span>
+
+
+<span class="sd">    Setting the element type can also be done in different ways. If ``elems``</span>
+<span class="sd">    is a Connectivity, it will normally already have a element type.</span>
+<span class="sd">    If not, it can be done by passing it in the ``eltype`` parameter.</span>
+<span class="sd">    In case you pass a simple array or list in the ``elems`` parameter,</span>
+<span class="sd">    an element type is required.</span>
+<span class="sd">    Finally, the user can specify an eltype to override the one in the</span>
+<span class="sd">    Connectivity. It should howver match the plexitude of the connectivity</span>
+<span class="sd">    data.</span>
+
+<span class="sd">    ``eltype`` should be one of the :class:`~elements.ElementType`</span>
+<span class="sd">    subclasses or the element name of such a subclass.</span>
+<span class="sd">    If required but not provided, the pyFormex default is used, which is</span>
+<span class="sd">    based on the plexitude: 1 = point, 2 = line segment,</span>
+<span class="sd">    3 = triangle, 4 or more is a polygon.</span>
+
+
+<span class="sd">    A properly initialized Mesh has the following attributes:</span>
+
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coords: :class:`~coords.Coords` (ncoords,3)</span>
+<span class="sd">        A 2-dim Coords object holding the coordinates of all the nodes used</span>
+<span class="sd">        to describe the Mesh geometry.</span>
+<span class="sd">    elems: :class:`~connectivity.Connectivity` (nelems,nplex)</span>
+<span class="sd">        A Connectivity object, defining the elements of the geometry</span>
+<span class="sd">        by indices into the ``coords`` Coords array. All values in elems</span>
+<span class="sd">        should be in the range 0 &lt;= value &lt; ncoords.</span>
+
+<span class="sd">        The Connectivity also stores the element type of the Mesh.</span>
+<span class="sd">    prop: int array, optional</span>
+<span class="sd">        Element property numbers. See :attr:`geometry.Geometry.prop`.</span>
+<span class="sd">    attrib: :class:`~attributes.Attributes`</span>
+<span class="sd">        An Attributes object. See :attr:`geometry.Geometry.attrib`.</span>
+<span class="sd">    fields: OrderedDict</span>
+<span class="sd">        The Fields defined on the Mesh. See :attr:`geometry.Geometry.fields`.</span>
+
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    The `coords`` attribute of a Mesh can hold points that are not used</span>
+<span class="sd">    or needed to describe the Geometry. They do not influence the result</span>
+<span class="sd">    of Mesh operations, but only use up some memory. If their number becomes</span>
+<span class="sd">    large, you may want to free up that memory by calling the</span>
+<span class="sd">    :meth:`compact` method. Also, before exporting a Mesh (e.g. to a</span>
+<span class="sd">    numerical simulation program), you may want to compact the Mesh first.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Create a Mesh with four points and two triangle elements of type &#39;tri3&#39;.</span>
+
+<span class="sd">    &gt;&gt;&gt; coords = Coords(&#39;0123&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; elems = [[0,1,2], [0,2,3]]</span>
+<span class="sd">    &gt;&gt;&gt; M = Mesh(coords,elems,eltype=&#39;tri3&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; print(M.report())</span>
+<span class="sd">    Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3</span>
+<span class="sd">      BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]</span>
+<span class="sd">      Coords: [[ 0.  0.  0.]</span>
+<span class="sd">               [ 1.  0.  0.]</span>
+<span class="sd">               [ 1.  1.  0.]</span>
+<span class="sd">               [ 0.  1.  0.]]</span>
+<span class="sd">      Elems: [[0 1 2]</span>
+<span class="sd">              [0 2 3]]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1">###################################################################</span>
     <span class="c1">## DEVELOPERS: ATTENTION</span>
@@ -210,6 +296,7 @@
     <span class="c1">###################################################################</span>
 
 
+    <span class="n">_special_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;__getitem__&#39;</span> <span class="p">]</span>
     <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;matchLowerEntitiesMesh&#39;</span><span class="p">,</span> <span class="s1">&#39;matchFaces&#39;</span> <span class="p">]</span>
 
     <span class="n">fieldtypes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;node&#39;</span><span class="p">,</span><span class="s1">&#39;elemc&#39;</span><span class="p">,</span><span class="s1">&#39;elemn&#39;</span><span class="p">]</span>
@@ -265,7 +352,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
 
 
-
     <span class="k">def</span> <span class="nf">__getattribute__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;This is temporarily here to warn people about the eltype removal&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;eltype&#39;</span><span class="p">:</span>
@@ -292,16 +378,19 @@
 <div class="viewcode-block" id="Mesh.setType"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.setType">[docs]</a>    <span class="k">def</span> <span class="nf">setType</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the eltype from a character string.</span>
 
-<span class="sd">        This function allows the user to change the element type of the Mesh.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        eltype: str or :class:`~elements.ElementType`, optional</span>
+<span class="sd">            The element type to be set in the ``elems`` Connectivity.</span>
+
+<span class="sd">        This allows the user to change the element type of the Mesh.</span>
 <span class="sd">        The input is a character string with the name of one of the element</span>
 <span class="sd">        defined in elements.py. The function will only allow to set a type</span>
 <span class="sd">        matching the plexitude of the Mesh.</span>
 
 <span class="sd">        This method is seldom needed, because the applications should</span>
-<span class="sd">        normally set the element type at creation time.</span>
+<span class="sd">        normally set the element type at Mesh/Connectivity creation time.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># For compatibility reasons, the eltype is set as an attribute</span>
-        <span class="c1"># of both the Mesh and the Mesh.elems attribute</span>
         <span class="k">if</span> <span class="n">eltype</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="s1">&#39;eltype&#39;</span><span class="p">):</span>
             <span class="n">eltype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">eltype</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="n">elementType</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">())</span>
@@ -327,6 +416,9 @@
 <div class="viewcode-block" id="Mesh.setNormals"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.setNormals">[docs]</a>    <span class="k">def</span> <span class="nf">setNormals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">normals</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set/Remove the normals of the mesh.</span>
 
+<span class="sd">        For rendering purposes, it is possible to store a set of normals</span>
+<span class="sd">        inside the Mesh object. If the user has better values than the</span>
+<span class="sd">        automatically generated ones, this can be used to override them.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomtools</span> <span class="k">as</span> <span class="n">gt</span>
         <span class="k">if</span> <span class="n">normals</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -341,7 +433,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">normals</span> <span class="o">=</span> <span class="n">normals</span></div>
 
 
-    <span class="k">def</span> <span class="nf">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<div class="viewcode-block" id="Mesh.__getitem__"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.__getitem__">[docs]</a>    <span class="k">def</span> <span class="nf">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return element i of the Mesh.</span>
 
 <span class="sd">        This allows addressing element i of Mesh M as M[i].</span>
@@ -351,7 +443,7 @@
 <span class="sd">        This also allows to change the individual coordinates or nodes, by</span>
 <span class="sd">        an assignment like  M[i][j] = [1.,0.,0.].</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span></div>
 
 
     <span class="k">def</span> <span class="nf">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
@@ -403,7 +495,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">())</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Mesh.toFormex"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toFormex">[docs]</a>    <span class="k">def</span> <span class="nf">toFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -549,14 +641,12 @@
 <span class="sd">        TODO: We should add an option here to let numpy print the full tables.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">bb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span>
-        <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">Mesh: </span><span class="si">%s</span><span class="s2"> nodes, </span><span class="si">%s</span><span class="s2"> elems, plexitude </span><span class="si">%s</span><span class="s2">, ndim </span><span class="si">%s</span><span class="s2">, eltype: </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">  BBox: </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">  Size: </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncoords</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">(),</span> <span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Mesh: nnodes: </span><span class="si">%s</span><span class="s2">, nelems: </span><span class="si">%s</span><span class="s2">, nplex: </span><span class="si">%s</span><span class="s2">, level: </span><span class="si">%s</span><span class="s2">, eltype: </span><span class="si">%s</span><span class="s2"></span>
+<span class="s2">  BBox: </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">    Size: </span><span class="si">%s</span><span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncoords</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">(),</span> <span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
         <span class="k">if</span> <span class="n">full</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;Coords:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="fm">__str__</span><span class="p">()</span> <span class="o">+</span>  <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Elems:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="fm">__str__</span><span class="p">()</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">+</span> <span class="n">at</span><span class="o">.</span><span class="n">stringar</span><span class="p">(</span><span class="s2">&quot;  Coords: &quot;</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span> <span class="o">+</span> \
+                 <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">+</span> <span class="n">at</span><span class="o">.</span><span class="n">stringar</span><span class="p">(</span><span class="s2">&quot;  Elems: &quot;</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">s</span></div>
 
 
@@ -992,7 +1082,7 @@
 <span class="sd">          connections on the upper level.</span>
 
 <span class="sd">        The remainder of the parameters are like in</span>
-<span class="sd">        :meth:`Adjacency.frontWalk`.</span>
+<span class="sd">        :meth:`adjacency.Adjacency.frontWalk`.</span>
 
 <span class="sd">        Returns an array of integers specifying for each element in which step</span>
 <span class="sd">        the element was reached by the walker.</span>
@@ -1025,7 +1115,7 @@
 <span class="sd">          all nodes are considered connections.</span>
 
 <span class="sd">        The remainder of the parameters are like in</span>
-<span class="sd">        :meth:`Adjacency.frontWalk`.</span>
+<span class="sd">        :meth:`adjacency.Adjacency.frontWalk`.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -1044,14 +1134,14 @@
 <span class="sd">        - `sort`: str. Weighted sorting method. It can assume values</span>
 <span class="sd">          &#39;number&#39; (default), &#39;length&#39;, &#39;area&#39;, &#39;volume&#39;.</span>
 <span class="sd">        - `nparts`: is the equivalent of parameter `maxval` in</span>
-<span class="sd">          :meth:`Mesh.frontWalk`.</span>
+<span class="sd">          :meth:`frontWalk`.</span>
 <span class="sd">          Maximum frontal value. If negative (default) the walk will</span>
 <span class="sd">          continue until all elements have been reached. If non-negative,</span>
 <span class="sd">          walking will stop as soon as the frontal value reaches this</span>
 <span class="sd">          maximum.</span>
 
 <span class="sd">        The remainder of the parameters are like in</span>
-<span class="sd">        :meth:`Mesh.frontWalk`.</span>
+<span class="sd">        :meth:`frontWalk`.</span>
 
 <span class="sd">        The Mesh is partitioned in parts in which all elements are</span>
 <span class="sd">        connected. Two elements are connected if it is possible to draw a</span>
@@ -1080,9 +1170,9 @@
         <span class="sd">&quot;&quot;&quot;Split the Mesh into connected parts.</span>
 
 <span class="sd">        The parameters `level` and `startat` are like in</span>
-<span class="sd">        :meth:`Mesh.frontWalk`.</span>
+<span class="sd">        :meth:`frontWalk`.</span>
 <span class="sd">        The parameter `sort` is like in</span>
-<span class="sd">        :meth:`Mesh.partitionByConnection`.</span>
+<span class="sd">        :meth:`partitionByConnection`.</span>
 
 <span class="sd">        Returns a list of Meshes that each form a connected part.</span>
 <span class="sd">        By default the parts are sorted in decreasing order of the number</span>
@@ -1124,7 +1214,7 @@
 
 <span class="sd">        The Mesh is partitioned in parts bounded by the sharp edges in the</span>
 <span class="sd">        surface. The arguments and return value are the same as in</span>
-<span class="sd">        :meth:`TriSurface.partitionByAngle`.</span>
+<span class="sd">        :meth:`trisurface.TriSurface.partitionByAngle`.</span>
 
 <span class="sd">        For eltypes other than &#39;tri3&#39;,</span>
 <span class="sd">        a conversion to &#39;tri3&#39; is done before computing the partitions.</span>
@@ -1276,7 +1366,7 @@
 <span class="sd">          only these nodes will be involved in the fuse operation. This</span>
 <span class="sd">          option can not be used together with the `parts` option.</span>
 <span class="sd">        - Extra arguments for tuning the fuse operation are passed to the</span>
-<span class="sd">          :meth:`Coords:fuse` method.</span>
+<span class="sd">          :meth:`coords.Coords:fuse` method.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">parts</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1313,7 +1403,7 @@
 
 <span class="sd">           self.coords.match(coords,**kargs)</span>
 
-<span class="sd">        See also :meth:`Coords.match`</span>
+<span class="sd">        See also :meth:`coords.Coords.match`</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Coords</span><span class="p">)):</span>
             <span class="n">coords</span><span class="o">=</span><span class="n">coords</span><span class="o">.</span><span class="n">coords</span>
@@ -1619,7 +1709,7 @@
 
 <span class="sd">        - `dir`: int: direction of the reflection (default 0)</span>
 <span class="sd">        - `pos`: float: offset of the mirror plane from origin (default 0.0)</span>
-<span class="sd">        - `reverse`: boolean: if True, the :meth:`Mesh.reverse` method is</span>
+<span class="sd">        - `reverse`: boolean: if True, the :meth:`reverse` method is</span>
 <span class="sd">          called after the reflection to undo the element reversal caused</span>
 <span class="sd">          by the reflection of its coordinates. This will in most cases have</span>
 <span class="sd">          the desired effect. If not however, the user can set this to False</span>
@@ -1782,120 +1872,90 @@
         <span class="k">return</span> <span class="n">M</span></div>
 
 
-<div class="viewcode-block" id="Mesh.reduceDegenerate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.reduceDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">reduceDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Reduce degenerate elements to lower plexitude elements.</span>
+    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;mesh_reduce_degenerate&#39;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">reduceDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">arg</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">splitDegenerate</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
-<span class="sd">        This will try to reduce the degenerate elements of the mesh to elements</span>
-<span class="sd">        of a lower plexitude.</span>
 
-<span class="sd">        Parameters:</span>
+<div class="viewcode-block" id="Mesh.splitDegenerate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.splitDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">splitDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">reduce</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Split a Mesh in non-degenerate and degenerate elements.</span>
 
-<span class="sd">        -`eltype`: string. Element type name. If a target element</span>
-<span class="sd">            type is given, only the matching reduce scheme is tried.</span>
-<span class="sd">            Else, all the target element types for which a reduce</span>
-<span class="sd">            scheme from the Mesh eltype is available, will be tried.</span>
+<span class="sd">        Splits a Mesh in non-degenerate elements and degenerate elements,</span>
+<span class="sd">        and tries to reduce degenerate elements to lower plexitude elements.</span>
 
-<span class="sd">        -`return_indices`: bool. If True a list of indices of element positions</span>
-<span class="sd">            in the original Mesh(for every intermediate Mesh) is also returned.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        reduce: bool or :class:`~elements.ElementType` name</span>
+<span class="sd">            If True, the degenerate elements will be tested against</span>
+<span class="sd">            known degeneration patterns, and the matching elements will be</span>
+<span class="sd">            transformed to non-degenerate elements of a lower plexitude.</span>
+<span class="sd">            If a string, it is an element name and only transforms to this</span>
+<span class="sd">            element type will be considered.</span>
+<span class="sd">            If False, no reduction of the degenerate elements will be</span>
+<span class="sd">            attempted.</span>
+<span class="sd">        return_indices: bool, optional</span>
+<span class="sd">            If True, also returns the element indices in the original</span>
+<span class="sd">            Mesh for all of the elements in the derived Meshes.</span>
 
-<span class="sd">        The result is a list of Meshes of which the last one contains the</span>
-<span class="sd">        elements that could not be reduced and may be empty.</span>
-<span class="sd">        Property numbers propagate to the children. If return_indices</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ML: list of Mesh objects</span>
+<span class="sd">            The list of Meshes resulting from the split operation. The first</span>
+<span class="sd">            holds the non-degenerate elements of the original Mesh. The last</span>
+<span class="sd">            holds the remaining degenerate elements.</span>
+<span class="sd">            The intermediate Meshes, if any, hold elements of a lower plexitude</span>
+<span class="sd">            than the original.</span>
+
+<span class="sd">        Warning</span>
+<span class="sd">        -------</span>
+<span class="sd">        The Meshes that hold reduced elements may still contain degenerate</span>
+<span class="sd">        elements for the new element type</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; M = Mesh(np.zeros((4,3)),</span>
+<span class="sd">        ...     [[0,0,0,0],</span>
+<span class="sd">        ...      [0,0,0,1],</span>
+<span class="sd">        ...      [0,0,1,2],</span>
+<span class="sd">        ...      [0,1,2,3],</span>
+<span class="sd">        ...      [1,2,3,3],</span>
+<span class="sd">        ...      [2,3,3,3],</span>
+<span class="sd">        ...     ],eltype=&#39;quad4&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; M.elems.listDegenerate()</span>
+<span class="sd">        array([0, 1, 2, 4, 5])</span>
+<span class="sd">        &gt;&gt;&gt; for Mi in M.splitDegenerate(): print(Mi)</span>
+<span class="sd">        Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4</span>
+<span class="sd">          BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]</span>
+<span class="sd">        Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3</span>
+<span class="sd">          BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]</span>
+<span class="sd">        &gt;&gt;&gt; conn,ind = M.splitDegenerate(return_indices=True)</span>
+<span class="sd">        &gt;&gt;&gt; print(ind[0],ind[1])</span>
+<span class="sd">        [3] [0 1 2 5 4]</span>
+<span class="sd">        &gt;&gt;&gt; print(conn[1].elems)</span>
+<span class="sd">        [[0 0 0]</span>
+<span class="sd">         [0 0 1]</span>
+<span class="sd">         [0 1 2]</span>
+<span class="sd">         [2 3 3]</span>
+<span class="sd">         [1 2 3]]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1">#</span>
-        <span class="c1"># This duplicates a lot of the functionality of</span>
-        <span class="c1"># Connectivity.reduceDegenerate</span>
-        <span class="c1"># But this is really needed to keep the properties</span>
-        <span class="c1">#</span>
+        <span class="k">if</span> <span class="n">reduce</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="n">deg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">testDegenerate</span><span class="p">()</span>
+            <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">~</span><span class="n">deg</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+                   <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">deg</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="p">]</span>
+            <span class="k">if</span> <span class="n">return_indices</span><span class="p">:</span>
+                <span class="n">ind</span> <span class="o">=</span> <span class="p">[</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">deg</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">deg</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="p">]</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">reduce</span> <span class="ow">is</span> <span class="kc">True</span> <span class="k">else</span> <span class="n">reduce</span>
+            <span class="n">conn</span><span class="p">,</span><span class="n">ind</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">(</span><span class="n">target</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">conn</span> <span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="n">M</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">M</span><span class="p">,</span><span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ML</span><span class="p">,</span><span class="n">ind</span><span class="p">)</span> <span class="p">]</span>
 
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">strategies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">degenerate</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="p">]</span>
-
-        <span class="k">if</span> <span class="n">eltype</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="n">strategies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="p">[])</span>
-            <span class="k">if</span> <span class="n">s</span><span class="p">:</span>
-                <span class="n">strategies</span> <span class="o">=</span> <span class="p">{</span><span class="n">eltype</span><span class="p">:</span><span class="n">s</span><span class="p">}</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">strategies</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">strategies</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="p">]</span>
-
-        <span class="n">m</span> <span class="o">=</span> <span class="bp">self</span>
-        <span class="n">ML</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">w_all</span> <span class="o">=</span> <span class="n">resize</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())</span>
-        <span class="n">all_indices</span> <span class="o">=</span> <span class="p">[]</span>
-
-        <span class="k">for</span> <span class="n">eltype</span> <span class="ow">in</span> <span class="n">strategies</span><span class="p">:</span>
-
-            <span class="n">indices</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">([],</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-            <span class="n">elems</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="n">prop</span> <span class="o">=</span> <span class="p">[]</span>
-
-            <span class="k">for</span> <span class="n">conditions</span><span class="p">,</span> <span class="n">selector</span> <span class="ow">in</span> <span class="n">strategies</span><span class="p">[</span><span class="n">eltype</span><span class="p">]:</span>
-                <span class="n">cond</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">conditions</span><span class="p">)</span>
-                <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[:,</span> <span class="n">cond</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[:,</span> <span class="n">cond</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]])</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-                <span class="n">sel</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">w</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">indices</span><span class="o">=</span><span class="n">concatenate</span><span class="p">([</span><span class="n">indices</span><span class="p">,</span><span class="n">sel</span><span class="p">])</span>
-                <span class="n">w_all</span> <span class="o">+=</span> <span class="n">w</span>
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sel</span><span class="p">):</span>
-                    <span class="n">elems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="n">sel</span><span class="p">][:,</span> <span class="n">selector</span><span class="p">])</span>
-                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                        <span class="n">prop</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">sel</span><span class="p">])</span>
-                    <span class="c1"># remove the reduced elems from m</span>
-                    <span class="n">m</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">w_all</span><span class="p">),</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                        <span class="k">break</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">m</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">w_all</span><span class="p">),</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="n">elems</span><span class="p">:</span>
-                <span class="n">elems</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">elems</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">prop</span><span class="p">:</span>
-                    <span class="n">prop</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">prop</span> <span class="o">=</span> <span class="kc">None</span>
-                <span class="n">ML</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Mesh</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">eltype</span><span class="p">))</span>
-                <span class="n">all_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">all_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span>
-                <span class="k">break</span>
-
-        <span class="n">ML</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
-        <span class="n">all_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">w_all</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">return_indices</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">ML</span><span class="p">,</span> <span class="n">all_indices</span>
+            <span class="k">return</span> <span class="n">ML</span><span class="p">,</span> <span class="n">ind</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">ML</span></div>
-
-<div class="viewcode-block" id="Mesh.splitDegenerate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.splitDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">splitDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">autofix</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Split a Mesh in degenerate and non-degenerate elements.</span>
-
-<span class="sd">        If autofix is True, the degenerate elements will be tested against</span>
-<span class="sd">        known degeneration patterns, and the matching elements will be</span>
-<span class="sd">        transformed to non-degenerate elements of a lower plexitude.</span>
-
-<span class="sd">        The return value is a list of Meshes. The first holds the</span>
-<span class="sd">        non-degenerate elements of the original Mesh. The last holds</span>
-<span class="sd">        the remaining degenerate elements.</span>
-<span class="sd">        The intermediate Meshes, if any, hold elements</span>
-<span class="sd">        of a lower plexitude than the original. These may still contain</span>
-<span class="sd">        degenerate elements.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">deg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">testDegenerate</span><span class="p">()</span>
-        <span class="n">M0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">~</span><span class="n">deg</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">M1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">deg</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">autofix</span><span class="p">:</span>
-            <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span><span class="n">M0</span><span class="p">]</span> <span class="o">+</span> <span class="n">M1</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span><span class="n">M0</span><span class="p">,</span> <span class="n">M1</span><span class="p">]</span>
-
-        <span class="k">return</span> <span class="n">ML</span></div>
 
 
 <div class="viewcode-block" id="Mesh.removeDegenerate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.removeDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -2183,11 +2243,8 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; M = Mesh(Formex(origin())).extrude(3,0,3)</span>
 <span class="sd">        &gt;&gt;&gt; print(M)</span>
-<span class="sd">        &lt;BLANKLINE&gt;</span>
-<span class="sd">        Mesh: 4 nodes, 3 elems, plexitude 2, ndim 1, eltype: line2</span>
-<span class="sd">        BBox: [ 0.  0.  0.], [ 3.  0.  0.]</span>
-<span class="sd">        Size: [ 3.  0.  0.]</span>
-<span class="sd">        &lt;BLANKLINE&gt;</span>
+<span class="sd">        Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2</span>
+<span class="sd">          BBox: [ 0.  0.  0.], [ 3.  0.  0.]    Size: [ 3.  0.  0.]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">isFloat</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
@@ -2227,7 +2284,7 @@
 <span class="sd">        - `eltype`: string. Name of the element type on the</span>
 <span class="sd">          returned Meshes.</span>
 <span class="sd">        - `**kargs`: keyword arguments that are passed to</span>
-<span class="sd">          :meth:`curve.sweep2`, with the same meaning.</span>
+<span class="sd">          :meth:`curve.Curve.sweep2`, with the same meaning.</span>
 <span class="sd">          Usually, you will need to at least set the `normal` parameter.</span>
 
 <span class="sd">        Returns a Mesh obtained by sweeping the given Mesh over a path.</span>
@@ -2346,7 +2403,7 @@
 <span class="sd">        Meshes to be added in.</span>
 
 <span class="sd">        Merging of the nodes can be tuned by specifying extra arguments</span>
-<span class="sd">        that will be passed to :meth:`Coords:fuse`.</span>
+<span class="sd">        that will be passed to :meth:`coords.Coords:fuse`.</span>
 
 <span class="sd">        If any of the meshes has property numbers, the resulting mesh will</span>
 <span class="sd">        inherit the properties. In that case, any meshes without properties</span>
@@ -2457,8 +2514,8 @@
         <span class="sd">&quot;&quot;&quot;Return the intersections of a level-2 Mesh with lines.</span>
 
 <span class="sd">        The Mesh is intersected with lines. The arguments and return values are</span>
-<span class="sd">        the same as in :meth:`TriSurface.intersectionWithLines`, except for</span>
-<span class="sd">        the `approximated`.</span>
+<span class="sd">        the same as in :meth:`trisurface.TriSurface.intersectionWithLines`,</span>
+<span class="sd">        except for the `approximated`.</span>
 
 <span class="sd">        For a Mesh with eltype &#39;tri3&#39;, the intersections are exact. For other</span>
 <span class="sd">        eltypes, if `approximated` is True a conversion to &#39;tri3&#39; is done before</span>
@@ -2684,7 +2741,7 @@
 <span class="sd">      numbers refer to the serialized Coords.</span>
 
 <span class="sd">    The merging operation can be tuned by specifying extra arguments</span>
-<span class="sd">    that will be passed to :meth:`Coords.fuse`.</span>
+<span class="sd">    that will be passed to :meth:`coords.Coords.fuse`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">concatenate</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">fuse</span><span class="p">:</span>
@@ -2707,7 +2764,7 @@
 <span class="sd">      but with numbers referring to the new coordinates.</span>
 
 <span class="sd">    The merging operation can be tuned by specifying extra arguments</span>
-<span class="sd">    that will be passed to :meth:`Coords:fuse`.</span>
+<span class="sd">    that will be passed to :meth:`coords.Coords:fuse`.</span>
 <span class="sd">    Setting fuse=False will merely concatenate all the mesh.coords, but</span>
 <span class="sd">    not fuse them.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -3261,7 +3318,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3269,9 +3326,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 13, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

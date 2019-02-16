@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>7. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">7. <code class="docutils literal notranslate"><span class="pre">mesh</span></code> — Finite element meshes in pyFormex.</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-mesh">7.1. Functions defined in module mesh</a></li>
@@ -127,50 +128,196 @@ It also contains some useful functions to create such models.</p>
 <p>In the Mesh geometrical data model, the coordinates of all the points
 are gathered in a single twodimensional array with shape (ncoords,3).
 The individual geometrical elements are then described by indices into
-the coordinates array.</p>
+this coordinates array.</p>
 <p>This model has some advantages over the Formex data model (which stores
 all the points of all the elements by their coordinates):</p>
 <ul class="simple">
-<li>a more compact storage, because coordinates of coinciding
-points are not repeated,</li>
+<li>a more compact storage, because coordinates of coinciding points are
+not repeated,</li>
 <li>faster connectivity related algorithms.</li>
 </ul>
-<p>The downside is that geometry generating algorithms are far more complex
-and possibly slower.</p>
+<p>The downside is that geometry generating and replicating algorithms are
+often far more complex and possibly slower.</p>
 <p>In pyFormex we therefore mostly use the Formex data model when creating
-geometry, but when we come to the point of exporting the geometry to
-file (and to other programs), a Mesh data model may be more adequate.</p>
-<p>The Mesh data model has at least the following attributes:</p>
-<ul class="simple">
-<li><cite>coords</cite>: (ncoords,3) shaped Coords object, holding the coordinates of
-all points in the Mesh;</li>
-<li><cite>elems</cite>: (nelems,nplex) shaped Connectivity object, defining the elements
-by indices into the Coords array. All values in elems should be in the
-range 0 &lt;= value &lt; ncoords.</li>
-<li><cite>prop</cite>: an array of element property numbers, default None.</li>
-<li><cite>eltype</cite>: an element type (a subclass of <code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span></code>) or the name
-of an Element type, or None (default).
-If eltype is None, the eltype of the elems Connectivity table is used,
-and if that is missing, a default eltype is derived from the plexitude,
-by a call to <a class="reference internal" href="elements.html#elements.elementType" title="elements.elementType"><code class="xref py py-func docutils literal notranslate"><span class="pre">elements.elementType()</span></code></a>.
-In most cases the eltype can be set automatically.
-The user can override the default value, but an error will occur if
-the element type does not exist or does not match the plexitude.</li>
+geometry, but when we come to the point of needing connectivity related
+algorithms or exporting the geometry to file (and to other programs),
+a Mesh data model may be more adequate.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>coords</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> or other object.) – Usually, a 2-dim Coords object holding the coordinates of all the
+nodes used in the Mesh geometry.
+See details below for different initialization methods.</li>
+<li><strong>elems</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> (nelems,nplex)) – A Connectivity object, defining the elements of the geometry
+by indices into the <code class="docutils literal notranslate"><span class="pre">coords</span></code> Coords array. All values in elems
+should be in the range 0 &lt;= value &lt; ncoords.</li>
+<li><strong>prop</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – 1-dim int array with non-negative element property numbers.
+If provided, <code class="xref py py-meth docutils literal notranslate"><span class="pre">setProp()</span></code> will be called to assign the
+specified properties.</li>
+<li><strong>eltype</strong> (str or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>, optional) – The element type of the geometric entities (elements).
+This is only needed if the element type has not yet been
+set in the <code class="docutils literal notranslate"><span class="pre">elems</span></code> Connectivity. See below.</li>
 </ul>
-<p>A Mesh can be initialized by its attributes (coords,elems,prop,eltype)
-or by a single geometric object that provides a toMesh() method.</p>
-<p>If only an element type is provided, a unit sized single element Mesh
-of that type is created. Without parameters, an empty Mesh is created.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A Mesh object can be initialized in many different ways, depending on
+the values passed for the <code class="docutils literal notranslate"><span class="pre">coords</span></code> and <code class="docutils literal notranslate"><span class="pre">elems</span></code> arguments.</p>
+<ul class="simple">
+<li>Coords, Connectivity: This is the most obvious case:
+<code class="docutils literal notranslate"><span class="pre">coords</span></code> is a 2-dim <a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object holding
+the coordinates of all the nodes in the Mesh,
+and <code class="docutils literal notranslate"><span class="pre">elems</span></code> is a <a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> object
+describing the geometric elements by indices into the <code class="docutils literal notranslate"><span class="pre">coords</span></code>.</li>
+<li>Coords, : If A Coords is passed as first argument, but no <code class="docutils literal notranslate"><span class="pre">elems</span></code>,
+the result is a Mesh of points, with plexitude 1. The Connectivity
+will be constructed automatically.</li>
+<li>object with <code class="docutils literal notranslate"><span class="pre">toMesh</span></code>, : As a convenience, if another object is
+provided that has a <code class="docutils literal notranslate"><span class="pre">toMesh</span></code> method and <code class="docutils literal notranslate"><span class="pre">elems</span></code> is not provided,
+the result of the <code class="docutils literal notranslate"><span class="pre">toMesh</span></code> method will be used to initialize
+both <code class="docutils literal notranslate"><span class="pre">coords</span></code> and <code class="docutils literal notranslate"><span class="pre">elems</span></code>.</li>
+<li>None: If neither <code class="docutils literal notranslate"><span class="pre">coords</span></code> nor <code class="docutils literal notranslate"><span class="pre">elems</span></code> are specified, but <code class="docutils literal notranslate"><span class="pre">eltype</span></code>
+is, a unit sized single element Mesh of the specified ElementType
+is created.</li>
+<li>Specifying no parameters at all creates an empty Mesh, without any data.</li>
+</ul>
+<p>Setting the element type can also be done in different ways. If <code class="docutils literal notranslate"><span class="pre">elems</span></code>
+is a Connectivity, it will normally already have a element type.
+If not, it can be done by passing it in the <code class="docutils literal notranslate"><span class="pre">eltype</span></code> parameter.
+In case you pass a simple array or list in the <code class="docutils literal notranslate"><span class="pre">elems</span></code> parameter,
+an element type is required.
+Finally, the user can specify an eltype to override the one in the
+Connectivity. It should howver match the plexitude of the connectivity
+data.</p>
+<p><code class="docutils literal notranslate"><span class="pre">eltype</span></code> should be one of the <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>
+subclasses or the element name of such a subclass.
+If required but not provided, the pyFormex default is used, which is
+based on the plexitude: 1 = point, 2 = line segment,
+3 = triangle, 4 or more is a polygon.</p>
+<p>A properly initialized Mesh has the following attributes:</p>
+<dl class="attribute">
+<dt id="mesh.Mesh.coords">
+<code class="descname">coords</code><a class="headerlink" href="#mesh.Mesh.coords" title="Permalink to this definition">¶</a></dt>
+<dd><p>A 2-dim Coords object holding the coordinates of all the nodes used
+to describe the Mesh geometry.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> (ncoords,3)</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="mesh.Mesh.elems">
+<code class="descname">elems</code><a class="headerlink" href="#mesh.Mesh.elems" title="Permalink to this definition">¶</a></dt>
+<dd><p>A Connectivity object, defining the elements of the geometry
+by indices into the <code class="docutils literal notranslate"><span class="pre">coords</span></code> Coords array. All values in elems
+should be in the range 0 &lt;= value &lt; ncoords.</p>
+<p>The Connectivity also stores the element type of the Mesh.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> (nelems,nplex)</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="mesh.Mesh.prop">
+<code class="descname">prop</code><a class="headerlink" href="#mesh.Mesh.prop" title="Permalink to this definition">¶</a></dt>
+<dd><p>Element property numbers. See <a class="reference internal" href="geometry.html#geometry.Geometry.prop" title="geometry.Geometry.prop"><code class="xref py py-attr docutils literal notranslate"><span class="pre">geometry.Geometry.prop</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">int array, optional</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="mesh.Mesh.attrib">
+<code class="descname">attrib</code><a class="headerlink" href="#mesh.Mesh.attrib" title="Permalink to this definition">¶</a></dt>
+<dd><p>An Attributes object. See <a class="reference internal" href="geometry.html#geometry.Geometry.attrib" title="geometry.Geometry.attrib"><code class="xref py py-attr docutils literal notranslate"><span class="pre">geometry.Geometry.attrib</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference internal" href="attributes.html#attributes.Attributes" title="attributes.Attributes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Attributes</span></code></a></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="mesh.Mesh.fields">
+<code class="descname">fields</code><a class="headerlink" href="#mesh.Mesh.fields" title="Permalink to this definition">¶</a></dt>
+<dd><p>The Fields defined on the Mesh. See <a class="reference internal" href="geometry.html#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">geometry.Geometry.fields</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">OrderedDict</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">The <cite>coords`</cite> attribute of a Mesh can hold points that are not used
+or needed to describe the Geometry. They do not influence the result
+of Mesh operations, but only use up some memory. If their number becomes
+large, you may want to free up that memory by calling the
+<a class="reference internal" href="#mesh.Mesh.compact" title="mesh.Mesh.compact"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compact()</span></code></a> method. Also, before exporting a Mesh (e.g. to a
+numerical simulation program), you may want to compact the Mesh first.</p>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a Mesh with four points and two triangle elements of type ‘tri3’.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">elems</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">report</span><span class="p">())</span>
+<span class="go">Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]</span>
+<span class="go">  Coords: [[ 0.  0.  0.]</span>
+<span class="go">           [ 1.  0.  0.]</span>
+<span class="go">           [ 1.  1.  0.]</span>
+<span class="go">           [ 0.  1.  0.]]</span>
+<span class="go">  Elems: [[0 1 2]</span>
+<span class="go">          [0 2 3]]</span>
+</pre></div>
+</div>
 <dl class="method">
 <dt id="mesh.Mesh.setType">
 <code class="descname">setType</code><span class="sig-paren">(</span><em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.setType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.setType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the eltype from a character string.</p>
-<p>This function allows the user to change the element type of the Mesh.
-The input is a character string with the name of one of the element
-defined in elements.py. The function will only allow to set a type
-matching the plexitude of the Mesh.</p>
-<p>This method is seldom needed, because the applications should
-normally set the element type at creation time.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>eltype</strong> (str or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>, optional) – The element type to be set in the <code class="docutils literal notranslate"><span class="pre">elems</span></code> Connectivity.</li>
+<li><strong>allows the user to change the element type of the Mesh.</strong> (<em>This</em>) – </li>
+<li><strong>input is a character string with the name of one of the element</strong> (<em>The</em>) – </li>
+<li><strong>in elements.py. The function will only allow to set a type</strong> (<em>defined</em>) – </li>
+<li><strong>the plexitude of the Mesh.</strong> (<em>matching</em>) – </li>
+<li><strong>method is seldom needed</strong><strong>, </strong><strong>because the applications should</strong> (<em>This</em>) – </li>
+<li><strong>set the element type at Mesh/Connectivity creation time.</strong> (<em>normally</em>) – </li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -189,6 +336,21 @@ normally set the element type at creation time.</p>
 <dt id="mesh.Mesh.setNormals">
 <code class="descname">setNormals</code><span class="sig-paren">(</span><em>normals=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.setNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.setNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set/Remove the normals of the mesh.</p>
+<p>For rendering purposes, it is possible to store a set of normals
+inside the Mesh object. If the user has better values than the
+automatically generated ones, this can be used to override them.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.__getitem__">
+<code class="descname">__getitem__</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.__getitem__"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.__getitem__" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return element i of the Mesh.</p>
+<p>This allows addressing element i of Mesh M as M[i].
+The return value is an array with the coordinates of all the points
+of the element. M[i][j] then will return the coordinates of node j
+of element i.
+This also allows to change the individual coordinates or nodes, by
+an assignment like  M[i][j] = [1.,0.,0.].</p>
 </dd></dl>
 
 <dl class="method">
@@ -638,7 +800,7 @@ the elements of the Mesh itself make sense. There are no
 connections on the upper level.</li>
 </ul>
 <p>The remainder of the parameters are like in
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">Adjacency.frontWalk()</span></code>.</p>
+<a class="reference internal" href="adjacency.html#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adjacency.Adjacency.frontWalk()</span></code></a>.</p>
 <p>Returns an array of integers specifying for each element in which step
 the element was reached by the walker.</p>
 </dd></dl>
@@ -656,7 +818,7 @@ which are to be considered connectors between elements. If None,
 all nodes are considered connections.</li>
 </ul>
 <p>The remainder of the parameters are like in
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">Adjacency.frontWalk()</span></code>.</p>
+<a class="reference internal" href="adjacency.html#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adjacency.Adjacency.frontWalk()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -668,14 +830,14 @@ all nodes are considered connections.</li>
 <li><cite>sort</cite>: str. Weighted sorting method. It can assume values
 ‘number’ (default), ‘length’, ‘area’, ‘volume’.</li>
 <li><cite>nparts</cite>: is the equivalent of parameter <cite>maxval</cite> in
-<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.frontWalk()</span></code></a>.
+<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.
 Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
 </ul>
 <p>The remainder of the parameters are like in
-<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.frontWalk()</span></code></a>.</p>
+<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.</p>
 <p>The Mesh is partitioned in parts in which all elements are
 connected. Two elements are connected if it is possible to draw a
 continuous (poly)line from a point in one element to a point in
@@ -692,9 +854,9 @@ sorting by specifying sort=’‘.</p>
 <code class="descname">splitByConnection</code><span class="sig-paren">(</span><em>level=0</em>, <em>startat=0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.splitByConnection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.splitByConnection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split the Mesh into connected parts.</p>
 <p>The parameters <cite>level</cite> and <cite>startat</cite> are like in
-<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.frontWalk()</span></code></a>.
+<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.
 The parameter <cite>sort</cite> is like in
-<a class="reference internal" href="#mesh.Mesh.partitionByConnection" title="mesh.Mesh.partitionByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.partitionByConnection()</span></code></a>.</p>
+<a class="reference internal" href="#mesh.Mesh.partitionByConnection" title="mesh.Mesh.partitionByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">partitionByConnection()</span></code></a>.</p>
 <p>Returns a list of Meshes that each form a connected part.
 By default the parts are sorted in decreasing order of the number
 of elements.</p>
@@ -730,7 +892,7 @@ The <cite>mode</cite> argument specifies how a single frontal step is done:</p>
 <dd><p>Partition a level-2 Mesh by the angle between adjacent elements.</p>
 <p>The Mesh is partitioned in parts bounded by the sharp edges in the
 surface. The arguments and return value are the same as in
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">TriSurface.partitionByAngle()</span></code>.</p>
+<a class="reference internal" href="trisurface.html#trisurface.TriSurface.partitionByAngle" title="trisurface.TriSurface.partitionByAngle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">trisurface.TriSurface.partitionByAngle()</span></code></a>.</p>
 <p>For eltypes other than ‘tri3’,
 a conversion to ‘tri3’ is done before computing the partitions.</p>
 </dd></dl>
@@ -840,7 +1002,7 @@ be involved in the fuse operations.</li>
 only these nodes will be involved in the fuse operation. This
 option can not be used together with the <cite>parts</cite> option.</li>
 <li>Extra arguments for tuning the fuse operation are passed to the
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords:fuse()</span></code> method.</li>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords:fuse()</span></code> method.</li>
 </ul>
 </dd></dl>
 
@@ -857,7 +1019,7 @@ This is a convenience function equivalent to</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>See also <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.match()</span></code></p>
+<p>See also <a class="reference internal" href="coords.html#coords.Coords.match" title="coords.Coords.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.match()</span></code></a></p>
 </dd></dl>
 
 <dl class="method">
@@ -1019,7 +1181,7 @@ the element reversal caused by the reflection operation.</p>
 <ul class="simple">
 <li><cite>dir</cite>: int: direction of the reflection (default 0)</li>
 <li><cite>pos</cite>: float: offset of the mirror plane from origin (default 0.0)</li>
-<li><cite>reverse</cite>: boolean: if True, the <a class="reference internal" href="#mesh.Mesh.reverse" title="mesh.Mesh.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.reverse()</span></code></a> method is
+<li><cite>reverse</cite>: boolean: if True, the <a class="reference internal" href="#mesh.Mesh.reverse" title="mesh.Mesh.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reverse()</span></code></a> method is
 called after the reflection to undo the element reversal caused
 by the reflection of its coordinates. This will in most cases have
 the desired effect. If not however, the user can set this to False
@@ -1094,38 +1256,69 @@ and ‘quad4’ and ‘hex8’ and for the derived class ‘TriSurface’.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="mesh.Mesh.reduceDegenerate">
-<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>eltype=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Reduce degenerate elements to lower plexitude elements.</p>
-<p>This will try to reduce the degenerate elements of the mesh to elements
-of a lower plexitude.</p>
-<p>Parameters:</p>
-<dl class="docutils">
-<dt>-<cite>eltype</cite>: string. Element type name. If a target element</dt>
-<dd>type is given, only the matching reduce scheme is tried.
-Else, all the target element types for which a reduce
-scheme from the Mesh eltype is available, will be tried.</dd>
-<dt>-<cite>return_indices</cite>: bool. If True a list of indices of element positions</dt>
-<dd>in the original Mesh(for every intermediate Mesh) is also returned.</dd>
-</dl>
-<p>The result is a list of Meshes of which the last one contains the
-elements that could not be reduced and may be empty.
-Property numbers propagate to the children. If return_indices</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="mesh.Mesh.splitDegenerate">
-<code class="descname">splitDegenerate</code><span class="sig-paren">(</span><em>autofix=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.splitDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.splitDegenerate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Split a Mesh in degenerate and non-degenerate elements.</p>
-<p>If autofix is True, the degenerate elements will be tested against
+<code class="descname">splitDegenerate</code><span class="sig-paren">(</span><em>reduce=True</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.splitDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.splitDegenerate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Split a Mesh in non-degenerate and degenerate elements.</p>
+<p>Splits a Mesh in non-degenerate elements and degenerate elements,
+and tries to reduce degenerate elements to lower plexitude elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>reduce</strong> (bool or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a> name) – If True, the degenerate elements will be tested against
 known degeneration patterns, and the matching elements will be
-transformed to non-degenerate elements of a lower plexitude.</p>
-<p>The return value is a list of Meshes. The first holds the
-non-degenerate elements of the original Mesh. The last holds
-the remaining degenerate elements.
-The intermediate Meshes, if any, hold elements
-of a lower plexitude than the original. These may still contain
-degenerate elements.</p>
+transformed to non-degenerate elements of a lower plexitude.
+If a string, it is an element name and only transforms to this
+element type will be considered.
+If False, no reduction of the degenerate elements will be
+attempted.</li>
+<li><strong>return_indices</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, also returns the element indices in the original
+Mesh for all of the elements in the derived Meshes.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>ML</strong> (<em>list of Mesh objects</em>) – The list of Meshes resulting from the split operation. The first
+holds the non-degenerate elements of the original Mesh. The last
+holds the remaining degenerate elements.
+The intermediate Meshes, if any, hold elements of a lower plexitude
+than the original.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">The Meshes that hold reduced elements may still contain degenerate
+elements for the new element type</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">)),</span>
+<span class="gp">... </span>    <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="gp">... </span>     <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>     <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span>
+<span class="gp">... </span>     <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>     <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>     <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">listDegenerate</span><span class="p">()</span>
+<span class="go">array([0, 1, 2, 4, 5])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">Mi</span> <span class="ow">in</span> <span class="n">M</span><span class="o">.</span><span class="n">splitDegenerate</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">Mi</span><span class="p">)</span>
+<span class="go">Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]</span>
+<span class="go">Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">conn</span><span class="p">,</span><span class="n">ind</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">splitDegenerate</span><span class="p">(</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ind</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">ind</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[3] [0 1 2 5 4]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">conn</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
+<span class="go">[[0 0 0]</span>
+<span class="go"> [0 0 1]</span>
+<span class="go"> [0 1 2]</span>
+<span class="go"> [2 3 3]</span>
+<span class="go"> [1 2 3]]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1301,10 +1494,8 @@ length according to the seeds generated by <code class="docutils literal notrans
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">Formex</span><span class="p">(</span><span class="n">origin</span><span class="p">()))</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
-
-<span class="go">Mesh: 4 nodes, 3 elems, plexitude 2, ndim 1, eltype: line2</span>
-<span class="go">BBox: [ 0.  0.  0.], [ 3.  0.  0.]</span>
-<span class="go">Size: [ 3.  0.  0.]</span>
+<span class="go">Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 3.  0.  0.]    Size: [ 3.  0.  0.]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1330,7 +1521,7 @@ into volumes.</p>
 <li><cite>eltype</cite>: string. Name of the element type on the
 returned Meshes.</li>
 <li><cite>**kargs</cite>: keyword arguments that are passed to
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">curve.sweep2()</span></code>, with the same meaning.
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">curve.Curve.sweep2()</span></code>, with the same meaning.
 Usually, you will need to at least set the <cite>normal</cite> parameter.</li>
 </ul>
 <p>Returns a Mesh obtained by sweeping the given Mesh over a path.
@@ -1376,7 +1567,7 @@ to their distance to the point</dd>
 Meshes with plexitude are ignored though, to allow empty
 Meshes to be added in.</p>
 <p>Merging of the nodes can be tuned by specifying extra arguments
-that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords:fuse()</span></code>.</p>
+that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords:fuse()</span></code>.</p>
 <p>If any of the meshes has property numbers, the resulting mesh will
 inherit the properties. In that case, any meshes without properties
 will be assigned property 0.
@@ -1429,8 +1620,8 @@ at one side of the plane (p,n)</p>
 <code class="descname">intersectionWithLines</code><span class="sig-paren">(</span><em>approximated=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.intersectionWithLines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.intersectionWithLines" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the intersections of a level-2 Mesh with lines.</p>
 <p>The Mesh is intersected with lines. The arguments and return values are
-the same as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">TriSurface.intersectionWithLines()</span></code>, except for
-the <cite>approximated</cite>.</p>
+the same as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">trisurface.TriSurface.intersectionWithLines()</span></code>,
+except for the <cite>approximated</cite>.</p>
 <p>For a Mesh with eltype ‘tri3’, the intersections are exact. For other
 eltypes, if <cite>approximated</cite> is True a conversion to ‘tri3’ is done before
 computing the intersections. This may produce an exact result,
@@ -1568,7 +1759,7 @@ be fused to a single point</li>
 numbers refer to the serialized Coords.</li>
 </ul>
 <p>The merging operation can be tuned by specifying extra arguments
-that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.fuse()</span></code>.</p>
+that will be passed to <a class="reference internal" href="coords.html#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fuse()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1583,7 +1774,7 @@ The return value is a tuple with:</p>
 but with numbers referring to the new coordinates.</li>
 </ul>
 <p>The merging operation can be tuned by specifying extra arguments
-that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords:fuse()</span></code>.
+that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords:fuse()</span></code>.
 Setting fuse=False will merely concatenate all the mesh.coords, but
 not fuse them.</p>
 </dd></dl>
@@ -1954,7 +2145,7 @@ border mesh).</p>
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1962,9 +2153,9 @@ border mesh).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 12, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

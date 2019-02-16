@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">3. <code class="docutils literal notranslate"><span class="pre">arraytools</span></code> — A collection of numerical utilities.</a><ul>
 <li><a class="reference internal" href="#definitions-imported-from-numpy">3.1. Definitions imported from numpy</a></li>
@@ -153,13 +154,29 @@ of pyFormex without changes.</p>
 <dl class="data">
 <dt id="arraytools.DEG">
 <code class="descclassname">arraytools.</code><code class="descname">DEG</code><em class="property"> = 0.017453292519943295</em><a class="headerlink" href="#arraytools.DEG" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float</em> – multiplier to transform degrees to radians = pi/180.</p>
+<dd><p>multiplier to transform degrees to radians = pi/180.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="data">
 <dt id="arraytools.RAD">
 <code class="descclassname">arraytools.</code><code class="descname">RAD</code><em class="property"> = 1.0</em><a class="headerlink" href="#arraytools.RAD" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float</em> – multiplier to transform radians to radians</p>
+<dd><p>multiplier to transform radians to radians</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="data">
@@ -518,13 +535,13 @@ with older pyFormex versions (&lt;= 1.0.4).</p>
 <span class="go">        [4, 5, 6]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">addAxis</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">array([[[1, 2, 3]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[4, 5, 6]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">addAxis</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">array([[[1],</span>
 <span class="go">        [2],</span>
 <span class="go">        [3]],</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">       [[4],</span>
 <span class="go">        [5],</span>
 <span class="go">        [6]]])</span>
@@ -730,7 +747,7 @@ of the specified axis.</p>
 <span class="go">[[[0 0 0 0]</span>
 <span class="go">  [1 1 1 1]</span>
 <span class="go">  [2 2 2 2]]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go"> [[3 3 3 3]</span>
 <span class="go">  [4 4 4 4]</span>
 <span class="go">  [5 5 5 5]]]</span>
@@ -739,7 +756,7 @@ of the specified axis.</p>
 <span class="go">  [0 1 2]</span>
 <span class="go">  [0 1 2]</span>
 <span class="go">  [0 1 2]]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go"> [[3 4 5]</span>
 <span class="go">  [3 4 5]</span>
 <span class="go">  [3 4 5]</span>
@@ -926,7 +943,7 @@ the second holds the maximum value.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">minmax</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">[[[ 0. 0. 0.]</span>
 <span class="go">  [ 1. 1. 0.]]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go"> [[ 0. 0. 0.]</span>
 <span class="go">  [ 2. 2. 0.]]]</span>
 </pre></div>
@@ -2664,6 +2681,7 @@ the corresponding value in <code class="docutils literal notranslate"><span clas
 <span class="go">  [1 4]</span>
 <span class="go">  [3 6 8 9]</span>
 <span class="go">  [2 5 7]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <p>The inverse of <code class="docutils literal notranslate"><span class="pre">ind</span></code> can be used to restore A from val.</p>
@@ -3199,6 +3217,7 @@ and return values.</p>
 <span class="go">  [0 2]</span>
 <span class="go">  [1 2]</span>
 <span class="go">  [3]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
 </div>
 <p>In both cases, the inverse of the inverse returns the original:</p>
@@ -3785,11 +3804,11 @@ using swapaxes(0,axis) allows to create moving views over any axis.</p>
 <span class="go">[[[0 1]</span>
 <span class="go">  [2 3]</span>
 <span class="go">  [4 5]]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go"> [[2 3]</span>
 <span class="go">  [4 5]</span>
 <span class="go">  [6 7]]</span>
-
+<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go"> [[4 5]</span>
 <span class="go">  [6 7]</span>
 <span class="go">  [8 9]]]</span>
@@ -4104,7 +4123,7 @@ is the Python built-in string converter.</li>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4112,9 +4131,9 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-connectivity">11.1. Functions defined in module connectivity</a></li>
@@ -360,7 +361,7 @@ non-degenerate elements.</td>
 
 <dl class="method">
 <dt id="connectivity.Connectivity.reduceDegenerate">
-<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reduce degenerate elements to lower plexitude elements.</p>
 <p>This will try to reduce the degenerate elements of the Connectivity
 to a lower plexitude. This is only possible if an element type
@@ -371,20 +372,31 @@ types to other types depending on the kind of degeneracy.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>target</strong> (<em>str</em><em>, </em><em>optional</em>) – Target element name. If provided, only reductions to that element
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>target</strong> (<em>str</em><em>, </em><em>optional</em>) – Target element name. If provided, only reductions to that element
 type are performed. Else, all the target element types for which
-a reduction scheme is available, will be tried.</td>
+a reduction scheme is available, will be tried.</li>
+<li><strong>return_indices</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, also returns the indices of the elements in the
+input Connectivity that are contained in each of the parts.</li>
+</ul>
+</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list of Connectivity objects</em> – A list of Connectivities of which the first one contains
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>conn</strong> (<em>list of Connectivity objects</em>) – A list of Connectivities of which the first one contains
 the originally non-degenerate elements, the next one(s) contain
 the reduced elements (per reduced element type) and the last one
 contains elements that could not be reduced (may be absent).
-In the following cases a list with only the original is returned:<ul class="simple">
+In the following cases a list with only the original is returned:<ul>
 <li>there are no degenerate elements in the Connectivity;</li>
 <li>the Connectivity does not have an element type;</li>
 <li>the element type of the Connectivity does not have any reduction
 scheme defined.</li>
 </ul>
+</li>
+<li><strong>ind</strong> (<em>list of indices, optional</em>) – Only returned if <code class="docutils literal notranslate"><span class="pre">return_indices</span></code> is True: the indices of the
+elements of <code class="docutils literal notranslate"><span class="pre">self</span></code> contained in each item in <code class="docutils literal notranslate"><span class="pre">conn</span></code>.</li>
+</ul>
+</p>
 </td>
 </tr>
 </tbody>
@@ -392,7 +404,7 @@ scheme defined.</li>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p>If the Connectivity is part of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>, you should
-use the <a class="reference internal" href="mesh.html#mesh.Mesh.reduceDegenerate" title="mesh.Mesh.reduceDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.reduceDegenerate()</span></code></a> method instead, as that
+use the <a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a> method instead, as that
 will preserve the property numbers in the resulting Meshes.</p>
 <p class="last">The resulting reduced Connectivities may still be degenerate for
 their own element type.</p>
@@ -400,8 +412,6 @@ their own element type.</p>
 <div class="admonition seealso">
 <p class="first admonition-title">See also</p>
 <dl class="last docutils">
-<dt><a class="reference internal" href="mesh.html#mesh.Mesh.reduceDegenerate" title="mesh.Mesh.reduceDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.reduceDegenerate()</span></code></a></dt>
-<dd>reduce degenerate elements in a Mesh</dd>
 <dt><a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a></dt>
 <dd>split mesh in non-degenerate and reduced</dd>
 </dl>
@@ -414,11 +424,19 @@ their own element type.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
 <span class="go">[Connectivity([[0, 1, 2],</span>
 <span class="go">              [0, 3, 2]], eltype=&#39;line3&#39;),         Connectivity([[0, 1]], eltype=&#39;line2&#39;)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
 <span class="go">[Connectivity([[0, 1, 2],</span>
 <span class="go">              [0, 3, 2]], eltype=&#39;line3&#39;),         Connectivity([[1, 1],</span>
+<span class="go">              [0, 2],</span>
 <span class="go">              [0, 1]], eltype=&#39;line2&#39;)]</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">(</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">([Connectivity([[0, 1, 2],</span>
+<span class="go">              [0, 3, 2]], eltype=&#39;line3&#39;), Connectivity([[1, 1],</span>
+<span class="go">              [0, 2],</span>
+<span class="go">              [0, 1]], eltype=&#39;line2&#39;)],         [array([0, 2]), array([3, 4, 1])])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1482,7 +1500,7 @@ it is returned anyway.</p>
         <li class="right" >
           <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1490,9 +1508,9 @@ it is returned anyway.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 13, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

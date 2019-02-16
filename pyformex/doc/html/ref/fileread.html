@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>22. fileread — Read geometry from file in a whole number of formats. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>22. fileread — Read geometry from file in a whole number of formats. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -80,7 +81,7 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">22. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from file in a whole number of formats.</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-fileread">22.1. Functions defined in module fileread</a></li>
@@ -205,8 +206,18 @@ Returns a nodes,elems tuple.</p>
 <dt id="fileread.read_stl_bin">
 <code class="descclassname">fileread.</code><code class="descname">read_stl_bin</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_bin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_bin" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a binary stl.</p>
-<p>Returns a Coords with shape (ntri,4,3). The first item of each
-triangle is the normal, the other three are the vertices.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<em>str</em>) – Name of the file to read, holding binary STL data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords (ntri,4,3)</em> – A Coords with ntri triangles. Each triangle consists of 4
+items: the first one is the normal, the other three are the
+coordinates of the vertices.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -250,7 +261,7 @@ Returns a nodes,elems tuple.</p>
         <li class="right" >
           <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -258,9 +269,9 @@ Returns a nodes,elems tuple.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>

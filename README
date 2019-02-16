@@ -1,7 +1,7 @@
-.. $Id$   -*- rst -*-
+..  -*- rst -*-
 
 ..
-  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
+  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: http://pyformex.org
@@ -124,21 +124,28 @@ Go to the created pyformex directory::
 
 Then do (with sudo or as root)::
 
-  (sudo) make install
+  (sudo) python setup.py install
 
 to build pyFormex and some extra utilitites, and install everything
 under /usr/local.
 
+.. Note: The installation path for pyFormex can be changed in the file conf.py.
+
 If you wish, you can first build everything, and only then do the
 installation. Building does not require root privileges::
 
-  make build
-  (sudo) make install
+  python setup.py build
+  (sudo) python setup.py install
 
-The pyFormex program is build in a subdirectory `build`, while the extra
-utilities are build in their `pyformex/extra` subdirectories.
+After successful installation of pyFormex, you may also want to build
+and install some extra binaries that are often used by pyFormex. To do so,
+enter the commands (still from the pyFormex unpacking directory)::
 
-The installation path for pyFormex can be changed in the file conf.py.
+   make -C pyformex/extra build
+   (sudo) make -C pyformex/extra install
+
+While pyFormex program is build in a subdirectory `build`, the extra
+utilities are build in their own `pyformex/extra` subdirectories.
 
 
 After installation you can remove the whole directory where you unpacked
@@ -179,7 +186,7 @@ with installation instructions. It the directory contains a ``Makefile``, this
 usually boils down to the usual::
 
   make
-  make install
+  (sudo) make install
 
 Else, an install script ``install.sh`` is included and installation can be done
 with by executing it from within the subdirectory, with root privileges and with a single parameter 'all'::
@@ -271,7 +278,7 @@ pyFormex is distributed under the GNU GPL version 3 or later.
 
 The main author claims that he wrote this software in his free time,
 for his joy, not as a commissioned task. Any copyright claims made by
-his employer (previous, current r future) should therefore be considered
+his employer (previous, current or future) should therefore be considered
 void.
 
 Over the years, other members of the pyFormex team have made valuable

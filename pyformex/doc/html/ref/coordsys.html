@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>9. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5-a3 documentation</title>
+    <title>9. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -39,6 +39,7 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -70,7 +71,7 @@
         <li class="right" >
           <a href="trisurface.html" title="8. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -158,37 +159,85 @@ the data of the CoordSys and thus change the CoordSys in-place.</p>
 <dl class="attribute">
 <dt id="coordsys.CoordSys.trl">
 <code class="descname">trl</code><a class="headerlink" href="#coordsys.CoordSys.trl" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array (3,)</em> – The origin of the CoordSys</p>
+<dd><p>The origin of the CoordSys</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float array (3,)</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="coordsys.CoordSys.rot">
 <code class="descname">rot</code><a class="headerlink" href="#coordsys.CoordSys.rot" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array (3,3)</em> – The rotation matrix of the CoordSys</p>
+<dd><p>The rotation matrix of the CoordSys</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float array (3,3)</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="coordsys.CoordSys.u">
 <code class="descname">u</code><a class="headerlink" href="#coordsys.CoordSys.u" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array (3,)</em> – The unit vector along the first axis (0).</p>
+<dd><p>The unit vector along the first axis (0).</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float array (3,)</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="coordsys.CoordSys.v">
 <code class="descname">v</code><a class="headerlink" href="#coordsys.CoordSys.v" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array (3,)</em> – The unit vector along the second axis (1).</p>
+<dd><p>The unit vector along the second axis (1).</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float array (3,)</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="coordsys.CoordSys.w">
 <code class="descname">w</code><a class="headerlink" href="#coordsys.CoordSys.w" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array (3,)</em> – The unit vector along the third axis (2).</p>
+<dd><p>The unit vector along the third axis (2).</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float array (3,)</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
 <dt id="coordsys.CoordSys.o">
 <code class="descname">o</code><a class="headerlink" href="#coordsys.CoordSys.o" title="Permalink to this definition">¶</a></dt>
-<dd><p><em>float array (3,)</em> – The origin of the CoordSys.</p>
+<dd><p>The origin of the CoordSys.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body">float array (3,)</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <p class="rubric">Examples</p>
@@ -425,7 +474,7 @@ this method is normally used only with two axes.</p>
         <li class="right" >
           <a href="trisurface.html" title="8. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-a3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -433,9 +482,9 @@ this method is normally used only with two axes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 11, 2019.
+      Last updated on Feb 16, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.7.9.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>
     </div>
   </body>
