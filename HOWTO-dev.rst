@@ -1398,27 +1398,34 @@ version is not enough. Proceed only when everything works fine.
    make latexpdf
    make incdoc
 
+- At this point you may try to rebuild the, install it and checking
+  everything before proceeding to the changes that can not be undone.
+
 - Check in (creating the dist may modify some files) ::
 
-   git commit -a -m "Creating release ..."
+    git commit -a -m "Preparing release ..."
 
-- Create a Tag ::
+- Create a Tag::
 
-   make tag
-   make pushtag
+    make tag      # requires signing!!
+
+- Create the final distribution ::
+
+    make dist
+
+- Push the last commit and the new tag::
+
+    git push
+    make pushtag
 
 - Push source to Savannah::
 
    git push public master
    git push public RELEASETAG
 
-- Create the distribution ::
-
-   make dist
-
 - Put the release files on Savannah::
 
-   make pubrelease
+   make pubrelease    # requires signing!!!
    make pubpdf
    make pubn
    make pub
@@ -1432,9 +1439,9 @@ version is not enough. Proceed only when everything works fine.
 
 - Put the files on our local FTP server ::
 
-   make publocal_off
+   make publocal
 
-- Put the documentation on the web site ::
+- Put the HTML documentation on the web site ::
 
    make pubdoc
    ./publish

@@ -42,11 +42,11 @@ ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 
 RSYNC= rsync -v -e ssh
 
-PDF= pyformex-${VERSION}.pdf
-THE_PDF= _build/latex/${PDF}
+PDF= pyformex-${DOCVERSION}.pdf
+THE_PDF= _build/latex/pyformex.pdf
 
 # Directories where to place PDF and HTML files for publication
-PUBDIR_PDF= ../dist/pyformex/doc
+PUBDIR_PDF= ../dist/doc
 PUBDIR_HTML= ../www/doc-${DOCVERSION}
 
 FTPLOCAL= bumps.ugent.be:/var/ftp/pub/pyformex
@@ -216,6 +216,9 @@ publocal: ${THE_PDF}
 
 # 2. on Savannah
 
+pubtest:
+	echo ${PUBDIR_PDF}/${PDF}
+
 pubpdf: ${PUBDIR_PDF}/${PDF}.sig
 
 ${PUBDIR_PDF}/${PDF}.sig: ${PUBDIR_PDF}/${PDF}
@@ -223,7 +226,7 @@ ${PUBDIR_PDF}/${PDF}.sig: ${PUBDIR_PDF}/${PDF}
 
 ${PUBDIR_PDF}/${PDF}: ${THE_PDF}
 	mkdir -p ${PUBDIR_PDF}
-	cp ${THE_PDF} ${PUBDIR_PDF}
+	cp ${THE_PDF} $@
 
 
 cvswww:

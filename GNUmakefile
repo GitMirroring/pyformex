@@ -126,8 +126,9 @@ NEWVERSIONSTRING= __version__ = "${RELEASE}"
 
 PKGVER= ${PKGNAME}-${RELEASE}.tar.gz
 PKGDIR= dist
-PUBDIR= ${PKGDIR}/pyformex
+PUBDIR= dist
 LATEST= ${PKGNAME}-latest.tar.gz
+PUBFILES= ${addprefix ${PUBDIR}/, ${PKGVER} ${PKGVER}.sig ${LATEST}}
 
 # our local ftp server
 FTPLOCAL= bumps:/var/ftp/pub/pyformex
@@ -271,30 +272,24 @@ manpages:
 
 # Publish the distribution to our ftp server
 #
-# We should make a difference between official and interim releases!
+
+pubtest:
+	echo ${PKGDIR} ${PUBDIR}
+
+publocal: ${PUBFILES}
+	rsync -ltv ${PUBFILES} ${FTPLOCAL}
+
+# Publish the distribution to Savannah
 #
-publocal_int: ${PKGDIR}/${LATEST} ${PKGDIR}/${PKGVER}.sig
-	rsync -ltv ${PKGDIR}/${PKGVER} ${PKGDIR}/${LATEST} ${PKGDIR}/${PKGVER}.sig ${FTPLOCAL}
-
-publocal_off: ${PUBDIR}/${LATEST} ${PUBDIR}/${PKGVER}.sig
-	rsync -ltv ${PUBDIR}/${PKGVER} ${PUBDIR}/${LATEST} ${PUBDIR}/${PKGVER}.sig ${FTPLOCAL}
-
-
-# Move the create tar.gz to the public directory
-pubrelease: ${PKGDIR}/${LATEST} ${PKGDIR}/${PKGVER}.sig
-	mkdir -p ${PUBDIR}
-	mv ${PKGDIR}/${PKGVER} ${PKGDIR}/${LATEST} ${PKGDIR}/${PKGVER}.sig ${PUBDIR}
-	ln -s pyformex/${LATEST} ${PKGDIR}
-
-# and sign the packages  (THIS IS NOW DONE BEFORE MOVING)
-#sign: ${PUBDIR}/${PKGVER}
-#	cd ${PUBDIR}; gpg -b --use-agent ${PKGVER}
 
 pubn: ${PUBDIR}/${PKGVER}.sig
-	rsync ${PUBDIR}/* ${FTPPUB} -rtlvn
+	echo "DRY RUN PUBLICATION!!!"
+	rsync -ltvn ${PUBFILES} ${FTPPUB}
+	rsync -ltvn ${PUBDIR}/doc/* ${FTPPUB}/doc
 
 pub: ${PUBDIR}/${PKGVER}.sig
-	rsync ${PUBDIR}/* ${FTPPUB} -rtlv
+	rsync -ltv ${PUBFILES} ${FTPPUB}
+	rsync -ltv ${PUBDIR}/doc/* ${FTPPUB}/doc
 
 # Register with the python package index
 register:
