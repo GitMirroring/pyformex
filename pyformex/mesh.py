@@ -184,6 +184,8 @@ class Mesh(Geometry):
                [ 0.  1.  0.]]
       Elems: [[0 1 2]
               [0 2 3]]
+    >>> M.nelems(), M.ncoords(), M.nplex(), M.level(), M.elName()
+    (2, 4, 3, 2, 'tri3')
     """
     ###################################################################
     ## DEVELOPERS: ATTENTION
@@ -305,6 +307,10 @@ class Mesh(Geometry):
     def elType(self):
         """Return the element type of the Mesh.
 
+        Examples
+        --------
+        >>> Formex('4:0123').toMesh().elType()
+        <class 'pyformex.elements.Quad4'>
         """
         return self.elems.eltype
 
@@ -312,6 +318,10 @@ class Mesh(Geometry):
     def elName(self):
         """Return the element name of the Mesh.
 
+        Examples
+        --------
+        >>> Formex('4:0123').toMesh().elName()
+        'quad4'
         """
         return self.elType().name()
 
@@ -386,6 +396,87 @@ class Mesh(Geometry):
                 except:
                     raise ValueError("I can not restore a Mesh without eltype")
         self.__dict__.update(state)
+
+
+    def ndim(self):
+        return 3
+
+    def level(self):
+        """Return the level of the elements in the Mesh
+
+        Returns the dimensionality of the elements: 0 (point), 1(line),
+        2 (surface), 3 (volume).
+        """
+        return self.elType().ndim
+
+    def nelems(self):
+        """Return the number of elements in the Mesh"""
+        return self.elems.shape[0]
+
+    def nplex(self):
+        """Return the plexitude of the elements in the Mesh"""
+        return self.elems.shape[1]
+
+    def ncoords(self):
+        """Return the number of nodes in the Mesh"""
+        return self.coords.shape[0]
+
+    nnodes = ncoords
+    npoints = ncoords
+
+    def shape(self):
+        return self.elems.shape
+
+
+    def nedges(self):
+        """Return the number of edges.
+
+        This returns the number of rows that would be in getEdges(),
+        without actually constructing the edges.
+        The edges are not fused!
+        """
+        try:
+            return self.nelems() * self.elType().nedges()
+        except:
+            return 0
+
+
+    def info(self):
+        """Return short info about the Mesh.
+
+        This includes only the shape of the coords and elems arrays.
+        """
+        return "coords" + str(self.coords.shape) + "; elems" + str(self.elems.shape)
+
+    def report(self,full=True):
+        """Create a report on the Mesh shape and size.
+
+        The report always contains the number of nodes, number of elements,
+        plexitude, dimensionality, element type, bbox and size.
+        If full==True(default), it also contains the nodal coordinate
+        list and element connectivity table. Because the latter can be rather
+        bulky, they can be switched off. (Though numpy will limit the printed
+        output).
+
+        TODO: We should add an option here to let numpy print the full tables.
+        """
+        bb = self.bbox()
+        s = """Mesh: nnodes: %s, nelems: %s, nplex: %s, level: %s, eltype: %s
+  BBox: %s, %s    Size: %s""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
+
+        if full:
+            s += '\n' + at.stringar("  Coords: ",self.coords) + \
+                 '\n' + at.stringar("  Elems: ",self.elems)
+        return s
+
+
+    def __str__(self):
+        """Format a Mesh in a string.
+
+        This creates a detailed string representation of a Mesh,
+        containing the report() and the lists of nodes and elements.
+        """
+        return self.report(False)
 
 
     def shallowCopy(self,prop=None):
@@ -485,81 +576,6 @@ class Mesh(Geometry):
 
         else:
             raise ValueError("Can not convert a Mesh of type '%s' to a curve" % self.elName())
-
-
-    def ndim(self):
-        return 3
-    def level(self):
-        """Return the level of the elements in the Mesh
-
-        Returns the dimensionality of the elements: 0 (point), 1(line),
-        2 (surface), 3 (volume).
-        """
-        return self.elType().ndim
-    def nelems(self):
-        """Return the number of elements in the Mesh"""
-        return self.elems.shape[0]
-    def nplex(self):
-        """Return the plexitude of the elements in the Mesh"""
-        return self.elems.shape[1]
-    def ncoords(self):
-        """Return the number of nodes in the Mesh"""
-        return self.coords.shape[0]
-    nnodes = ncoords
-    npoints = ncoords
-    def shape(self):
-        return self.elems.shape
-
-
-    def nedges(self):
-        """Return the number of edges.
-
-        This returns the number of rows that would be in getEdges(),
-        without actually constructing the edges.
-        The edges are not fused!
-        """
-        try:
-            return self.nelems() * self.elType().nedges()
-        except:
-            return 0
-
-
-    def info(self):
-        """Return short info about the Mesh.
-
-        This includes only the shape of the coords and elems arrays.
-        """
-        return "coords" + str(self.coords.shape) + "; elems" + str(self.elems.shape)
-
-    def report(self,full=True):
-        """Create a report on the Mesh shape and size.
-
-        The report always contains the number of nodes, number of elements,
-        plexitude, dimensionality, element type, bbox and size.
-        If full==True(default), it also contains the nodal coordinate
-        list and element connectivity table. Because the latter can be rather
-        bulky, they can be switched off. (Though numpy will limit the printed
-        output).
-
-        TODO: We should add an option here to let numpy print the full tables.
-        """
-        bb = self.bbox()
-        s = """Mesh: nnodes: %s, nelems: %s, nplex: %s, level: %s, eltype: %s
-  BBox: %s, %s    Size: %s""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
-
-        if full:
-            s += '\n' + at.stringar("  Coords: ",self.coords) + \
-                 '\n' + at.stringar("  Elems: ",self.elems)
-        return s
-
-
-    def __str__(self):
-        """Format a Mesh in a string.
-
-        This creates a detailed string representation of a Mesh,
-        containing the report() and the lists of nodes and elements.
-        """
-        return self.report(False)
 
 
     def centroids(self):
@@ -943,20 +959,25 @@ class Mesh(Geometry):
 
         Two elements are said to be adjacent if they share a lower
         entity of the specified level.
-        The level is one of the lower entities of the mesh.
 
-        Parameters:
+        Parameters
+        ----------
+        level: int
+            Hierarchic level of the geometric items connecting two elements:
+            0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
+            the level of the Mesh itself make sense. Default is to consider
+            nodes as the connection between elements.
+        diflevel: int, optional
+            If >= level, and smaller than the level of the Mesh itself,
+            elements that have a connection of this level are removed.
+            Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the
+            adjacency of elements by a node but not by an edge.
 
-        - `level`: hierarchy of the geometric items connecting two elements:
-          0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
-          the elements of the Mesh itself make sense.
-        - `diflevel`: if >= level, and smaller than the hierarchy of
-          self.elems, elements that have a connection of this level are removed.
-          Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the
-          adjacency of elements by a node but not by an edge.
-
-        Returns an Adjacency with integers specifying for each element
-        its neighbours connected by the specified geometrical subitems.
+        Returns
+        -------
+        adj: :class:`~adjacency.Adjacency`
+            An Adjaceny table specifying for each element its neighbours
+            connected by the specified geometrical subitems.
         """
         if diflevel > level:
             return self.adjacency(level).symdiff(self.adjacency(diflevel))
@@ -977,8 +998,8 @@ class Mesh(Geometry):
         both are connected by a lower entity of the specified level. Default
         level is 'point'.
 
-        Parameters:
-
+        Parameters
+        ----------
         - `level`: hierarchy of the geometric items connecting two elements:
           0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
           the elements of the Mesh itself make sense. There are no
@@ -991,6 +1012,11 @@ class Mesh(Geometry):
         the element was reached by the walker.
         """
         if optim_mem:
+            # TODO: deprecate this
+            # - the memory saving is marginal
+            # - it is way slower (x10)
+            # - we can probably get some memory saving from storing
+            #   adjacency in a Varray, or only partially, for tht front
             if level == 0:
                 elems = self.elems
             else:
@@ -998,10 +1024,6 @@ class Mesh(Geometry):
             return elems.frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
 
         else:
-            # TODO:
-            # Might use more memory
-            # Might be faster ????
-            # Needs checking !!
             return self.adjacency(level).frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
 
 
@@ -1345,8 +1367,6 @@ class Mesh(Geometry):
         sel = self.elType().getEntities(level)
         hi, lo = self.elems.insertLevel(sel)
         hiinv = hi.inverse()
-        #~ fm = Mesh(self.coords, self.getLowerEntities(level, unique=True))
-        #~ mesh = Mesh(mesh.coords, mesh.getLowerEntities(level, unique=True))
         fm = Mesh(self.coords, lo)
         sel1 = mesh.elType().getEntities(level)
         mesh = Mesh(mesh.coords, mesh.elems.insertLevel(sel1)[1])
@@ -1724,6 +1744,11 @@ class Mesh(Geometry):
     ## - mesh_wts and mesh_els functions should be moved to elements.py
     def subdivide(self,*ndiv,**kargs):
         """Subdivide the elements of a Mesh.
+
+        Note
+        ----
+        This only works for some element types: 'line2', 'tri3', 'quad4',
+        'hex8'.
 
         Parameters:
 
@@ -2680,19 +2705,24 @@ def mergeMeshes(meshes,fuse=True,**kargs):
 def unitAttractor(x,e0=0.,e1=0.):
     """Moves values in the range 0..1 closer to or away from the limits.
 
-    - `x`: a list or array with values in the range 0.0 to 1.0.
-    - `e0`, `e1`: attractor parameters for the start, resp. the end of the
-      range. A value larger than zero will attract the points closer to the
-      corresponding endpoint, while a negative value will repulse them.
-      If two positive values are given, the middle part of the interval
-      will become sparsely populated.
+    Parameters
+    ----------
+    x: float array-like
+        Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.
+    e0: float
+        Attractor force to the start of the interval (0.0). A negative
+        value will push the values away from this point.
+    e1: float
+        Attractor force to the end of the interval (1.0). A negative
+        value will push the values away from this point.
 
-    .. note: This function is usually called from the :func:`seed` function,
-       passing an initially uniformly distributed set of points.
+    Note
+    ----
+    This function is usually called from the :func:`seed` function,
+    passing an initially uniformly distributed set of points.
 
-    Example:
-
-
+    Examples
+    --------
     >>> set_printoptions(precision=4)
     >>> print(unitAttractor([0.,0.25,0.5,0.75,1.0],2.))
     [ 0.     0.0039 0.0625 0.3164 1.    ]
@@ -2743,6 +2773,12 @@ def seed(n,e0=0.,e1=0.):
     >>> print(seed(5,2.,2.))
     [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]
     >>> set_printoptions(precision=2)
+    >>> for e0 in [ 0., 0.1, 0.2, 0.5, 1.0]: print(seed(5,e0))
+    [ 0.    0.2   0.4   0.6   0.8   1. ]
+    [ 0.    0.18  0.37  0.58  0.79  1.  ]
+    [ 0.    0.16  0.35  0.56  0.77  1.  ]
+    [ 0.    0.1   0.27  0.49  0.73  1.  ]
+    [ 0.    0.04  0.16  0.36  0.64  1.  ]
     """
     x = arange(n+1) * 1. / n
     return unitAttractor(x, e0, e1)
@@ -2846,11 +2882,6 @@ def smartSeed(n,start=0):
     else:
         raise ValueError("Expected an integer, tuple or list; got %s = %s" % (type(n), n))
 
-#
-# Local utilities for support of the subdivide method:
-# TODO:   move these to elements.py ??
-#
-
 
 def gridpoints(seed0,seed1=None,seed2=None):
     """Create weights for 1D, 2D or 3D element coordinates.
@@ -2871,7 +2902,24 @@ def gridpoints(seed0,seed1=None,seed2=None):
 
     Examples
     --------
-
+    >>> gridpoints(4)
+    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    >>> gridpoints(4,2)
+    array([[ 1.  ,  0.  ,  0.  ,  0.  ],
+           [ 0.75,  0.25,  0.  ,  0.  ],
+           [ 0.5 ,  0.5 ,  0.  ,  0.  ],
+           [ 0.25,  0.75,  0.  ,  0.  ],
+           [ 0.  ,  1.  ,  0.  ,  0.  ],
+           [ 0.5 ,  0.  ,  0.  ,  0.5 ],
+           [ 0.38,  0.12,  0.12,  0.38],
+           [ 0.25,  0.25,  0.25,  0.25],
+           [ 0.12,  0.38,  0.38,  0.12],
+           [ 0.  ,  0.5 ,  0.5 ,  0.  ],
+           [ 0.  ,  0.  ,  0.  ,  1.  ],
+           [ 0.  ,  0.  ,  0.25,  0.75],
+           [ 0.  ,  0.  ,  0.5 ,  0.5 ],
+           [ 0.  ,  0.  ,  0.75,  0.25],
+           [ 0.  ,  0.  ,  1.  ,  0.  ]])
     """
     if seed0 is not None:
         if isinstance(seed0, int):
@@ -2897,17 +2945,23 @@ def gridpoints(seed0,seed1=None,seed2=None):
     return pts.reshape(-1, sh).squeeze()
 
 
-# TODO: remove or document in subdivide, fix docstring
 def line2_wts(seed0):
-    """ Create weights for line2 subdivision.
+    """Create weights for line2 subdivision.
 
-        Parameters:
+    Parameters
+    ----------
+    seed0: int or list of floats
+        The subdivisions along the first parametric direction of the element.
+        If an int, the subdivisions will be equally spaced between 0 and 1
 
-        - 'seed0' : int or list of floats . It specifies divisions along the
-          first parametric direction of the element
-
-        If these parametes are integer values the divisions will be equally spaced between  0 and 1
-
+    Examples
+    --------
+    >>> line2_wts(4)
+    array([[ 0.  ,  1.  ],
+           [ 0.25,  0.75],
+           [ 0.5 ,  0.5 ],
+           [ 0.75,  0.25],
+           [ 1.  ,  0.  ]])
     """
     wts = gridpoints(seed0)
     return column_stack([wts,1-wts])
