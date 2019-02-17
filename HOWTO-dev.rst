@@ -1301,7 +1301,7 @@ This will create the package file `pyformex-${VERSION}.tar.gz` in
 `dist/`. The version is read from the `RELEASE` file in the top
 directory. Do not change the *VERSION* or *RELEASE* settings in this
 file by hand: we have `make` commands to do this (see below). Make sure
-that the *RELEASE* contains a trailing field (*aNUMBER*).
+that the *RELEASE* contains a trailing field (*-aNUMBER*).
 This means that it is an (alpha) intermediate, unsupported release.
 Official, supported releases do not have the trailer.
 
@@ -1316,8 +1316,8 @@ alpha status) or by uploading the file to our local file server.
 Once the package file has been distributed by any means, you should immediately
 bump the version, so that the next created distribution will have a higher number::
 
-  make bumpversion
-  git ci -m "Bump version after creating distribution file"
+  make bumprelease
+  git ci -m "Bump release after creating distribution file"
 
 .. note:: There is a (rather small) risk here that two developers might
   independently create a release with the same number.
@@ -1377,7 +1377,7 @@ version is not enough. Proceed only when everything works fine.
 
 - Set the final version in RELEASE (RELEASE==VERSION) ::
 
-   edt RELEASE    # Remove the a* tail
+   make bumpversion  # Removes the -a* tail of the release
    make version
 
 - Stamp the files with the version ::
@@ -1449,21 +1449,21 @@ version is not enough. Proceed only when everything works fine.
 
 - Upload to the python package index ::
 
-   (NOT CORRECT) make upload  # should replace make sdist above
+   (OBSOLETE) make upload  # should replace make sdist above
 
 - Add the release data to the database ::
 
-   edt stats/pyformex-releases.fdb
+   (OBSOLETE)   edt stats/pyformex-releases.fdb
 
 - Create statistics ::
 
-   make stats   # needs more work to get git commit count
+   (OBSOLETE)    make stats   # needs more work to get git commit count
 
 - Bump the RELEASE and VERSION variables in the file RELEASE, then ::
 
-   make bumpversion
+   make bumprelease    # adds a new tail to the RELEASE
    make lib
-   git ci -m 'Bump version after release'
+   git ci -m 'Bump release after making official release'
 
 Well, that was easy, uh? ~)
 
