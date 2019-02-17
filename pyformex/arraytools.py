@@ -4303,7 +4303,6 @@ def stuur(x,xval,yval,exp=2.5):
         return ymax
 
 
-
 def uniformParamValues(n,umin=0.0,umax=1.0):
     """Create a set of uniformly distributed parameter values in a range.
 
@@ -4340,6 +4339,249 @@ def uniformParamValues(n,umin=0.0,umax=1.0):
         return array([0.5*(umax+umin)])
     else:
         return umin + arange(n+1) * (umax-umin) / float(n)
+
+
+def unitAttractor(x,e0=0.,e1=0.):
+    """Moves values in the range 0..1 closer to or away from the limits.
+
+    Parameters
+    ----------
+    x: float array-like
+        Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.
+    e0: float
+        Attractor force to the start of the interval (0.0). A negative
+        value will push the values away from this point.
+    e1: float
+        Attractor force to the end of the interval (1.0). A negative
+        value will push the values away from this point.
+
+    Note
+    ----
+    This function is usually called from the :func:`seed` function,
+    passing an initially uniformly distributed set of points.
+
+    Examples
+    --------
+    >>> set_printoptions(precision=4)
+    >>> print(unitAttractor([0.,0.25,0.5,0.75,1.0],2.))
+    [ 0.     0.0039 0.0625 0.3164 1.    ]
+    >>> set_printoptions(precision=2)
+    """
+    x = asarray(x)
+    e0 = 2**e0
+    e1 = 2**e1
+    at0 = lambda x, e: x**e
+    at1 = lambda x, e: 1.-(1.-x)**e
+    return 0.5 * (at1(at0(x, e0), e1) + at0(at1(x, e1), e0))
+
+
+def seed(n,e0=0.,e1=0.):
+    """Create a list of seed values.
+
+    A seed list is a list of float values in the range 0.0 to 1.0.
+    It can be used to subdivide a line segment or to seed nodes
+    along lines for meshing purposes.
+
+    This function divides the unit interval in `n` parts, resulting
+    in `n+1` seed values. While the intervals are by default of equal
+    length, the `e0` and `e1` can be used to create unevenly spaced
+    seed values.
+
+    Parameters:
+
+    - `n`: positive integer: the number of elements (yielding `n+1`
+      parameter values).
+    - `e0`, `e1`: attractor parameters for the start, resp. the end of the
+      range. A value larger than zero will attract the points closer to the
+      corresponding endpoint, while a negative value will repulse them.
+      If two positive values are given, the middle part of the interval
+      will become sparsely populated.
+
+    Returns a list of `n+1` float values in the range 0.0 to 1.0.
+    The values are in ascending order, starting with 0.0 and ending with 1.0.
+
+    See also :func: `seed1` for an analogue function with attractor at
+    one end and equidistant points at the other.
+
+    See also :func: `smartSeed` for an analogue function accepting a variety
+    of input.
+
+    Example:
+
+    >>> set_printoptions(precision=4)
+    >>> print(seed(5,2.,2.))
+    [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]
+    >>> set_printoptions(precision=2)
+    >>> for e0 in [ 0., 0.1, 0.2, 0.5, 1.0]: print(seed(5,e0))
+    [ 0.    0.2   0.4   0.6   0.8   1. ]
+    [ 0.    0.18  0.37  0.58  0.79  1.  ]
+    [ 0.    0.16  0.35  0.56  0.77  1.  ]
+    [ 0.    0.1   0.27  0.49  0.73  1.  ]
+    [ 0.    0.04  0.16  0.36  0.64  1.  ]
+    """
+    x = arange(n+1) * 1. / n
+    return unitAttractor(x, e0, e1)
+
+
+def seed1(n,nuni=0,e0=0.):
+    """Create a list of seed values.
+
+    A seed list is a list of float values in the range 0.0 to 1.0.
+    It can be used to subdivide a line segment or to seed nodes
+    along lines for meshing purposes.
+
+    This function divides the unit interval in `n` parts, resulting
+    in `n+1` seed values. While the intervals are by default of equal
+    length, the `nuni` and `e0` can be used to create unevenly spaced
+    seed values.
+
+    Parameters:
+
+    - `n`: positive integer: the number of elements (yielding `n+1`
+      parameter values).
+    - `nuni`: 0..n-1: number of intervals at the end of the range that
+      will have equal length. If n < 2, this funnction is equivalent
+      with seed(n,e0,0.0).
+    - `e0` : float: attractor for the start of the range.
+      A value larger than zero will attract the points closer to the
+      startpoint, while a negative value will repulse them.
+
+    Returns a list of `n+1` float values in the range 0.0 to 1.0.
+    The values are in ascending order, starting with 0.0 and ending with 1.0.
+
+    See also :func: `seed` for an analogue function with attractors at
+    both ends of the range.
+
+    Example:
+
+    >>> set_printoptions(precision=4)
+    >>> S = seed1(5,0,1.)
+    >>> print(S)
+    [ 0.   0.04 0.16 0.36 0.64 1.  ]
+    >>> print(S[1:]-S[:-1])
+    [ 0.04 0.12 0.2  0.28 0.36]
+    >>> S = seed1(5,2,1.)
+    >>> print(S)
+    [ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]
+    >>> print(S[1:]-S[:-1])
+    [ 0.0435 0.1304 0.2174 0.3043 0.3043]
+    >>> set_printoptions(precision=2)
+    """
+    if nuni < 2:
+        seeds = seed(n,e0,0.)
+    else:
+        n0 = n-nuni+1
+        seeds = seed(n0,e0,0.)
+        length = seeds[-1] - seeds[-2]
+        seeds2 = seeds[-1] + arange(1,nuni) * length
+        seeds = concatenate([seeds,seeds2])
+    seeds /= float(seeds[-1])
+    return seeds
+
+
+def smartSeed(n,start=0):
+    """Create a list of seed values.
+
+    Like the :func:`seed` function, this function creates a list of float
+    values in the range 0.0 to 1.0. It accepts however a variety of inputs,
+    making it the prefered choice when it is not known in advance how the
+    user wants to control the seeds: automatically created or self specified.
+
+    Parameters:
+
+    - `n`: can be one of the following:
+
+      - a positive integer: returns `seed(n)`,
+      - a tuple (n,), (n,e0) or (n,e0,e1): returns `seed(*n)`,
+      - a list or array of floats: returns the input parameter as is.
+
+    - `start`: 0 or 1: The default (0) makes the full list created by
+      `seed()` to be returned. If 1, the first value (0.0) is omitted:
+      this can be useful when creating seeds over multiple adjacent
+      intervals.
+
+    Example:
+
+    >>> set_printoptions(precision=4)
+    >>> print(smartSeed(5))
+    [ 0.  0.2 0.4 0.6 0.8 1. ]
+    >>> print(smartSeed((5,2.,1.)))
+    [ 0.     0.01   0.1092 0.3701 0.7504 1.    ]
+    >>> print(smartSeed([0.0,0.2,0.3,0.4,0.8,1.0]))
+    [ 0.  0.2  0.3  0.4  0.8  1. ]
+    >>> set_printoptions(precision=2)
+
+    """
+    if isInt(n):
+        return seed(n)[start:]
+    elif isinstance(n, tuple):
+        return seed(*n)[start:]
+    elif isinstance(n, (list, ndarray)):
+        return asarray(n)
+    else:
+        raise ValueError("Expected an integer, tuple or list; got %s = %s" % (type(n), n))
+
+
+def gridpoints(seed0,seed1=None,seed2=None):
+    """Create weights for 1D, 2D or 3D element coordinates.
+
+    Parameters:
+
+    - 'seed0' : int or list of floats . It specifies divisions along
+      the first parametric direction of the element
+
+    - 'seed1' : int or list of floats . It specifies divisions along
+      the second parametric direction of the element
+
+    - 'seed2' : int or list of floats . It specifies divisions along
+      the third parametric direction of the element
+
+    If these parameters are integer values the divisions will be equally
+    spaced between 0 and 1.
+
+    Examples
+    --------
+    >>> gridpoints(4)
+    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    >>> gridpoints(4,2)
+    array([[ 1.  ,  0.  ,  0.  ,  0.  ],
+           [ 0.75,  0.25,  0.  ,  0.  ],
+           [ 0.5 ,  0.5 ,  0.  ,  0.  ],
+           [ 0.25,  0.75,  0.  ,  0.  ],
+           [ 0.  ,  1.  ,  0.  ,  0.  ],
+           [ 0.5 ,  0.  ,  0.  ,  0.5 ],
+           [ 0.38,  0.12,  0.12,  0.38],
+           [ 0.25,  0.25,  0.25,  0.25],
+           [ 0.12,  0.38,  0.38,  0.12],
+           [ 0.  ,  0.5 ,  0.5 ,  0.  ],
+           [ 0.  ,  0.  ,  0.  ,  1.  ],
+           [ 0.  ,  0.  ,  0.25,  0.75],
+           [ 0.  ,  0.  ,  0.5 ,  0.5 ],
+           [ 0.  ,  0.  ,  0.75,  0.25],
+           [ 0.  ,  0.  ,  1.  ,  0.  ]])
+    """
+    if seed0 is not None:
+        if isinstance(seed0, int):
+            seed0 = seed(seed0)
+        sh = 1
+        pts = asarray(seed0)
+    if seed1 is not None:
+        if isinstance(seed1, int):
+            seed1 = seed(seed1)
+        sh = 4
+        x1 = asarray(seed0)
+        y1 = asarray(seed1)
+        x0 = 1.-x1
+        y0 = 1.-y1
+        pts = dstack([outer(y0, x0), outer(y0, x1), outer(y1, x1), outer(y1, x0)])
+    if seed2 is not None:
+        if isinstance(seed2, int):
+            seed2 = seed(seed2)
+        sh = 8
+        z1 = asarray(seed2)
+        z0 = 1.-z1
+        pts = dstack([dstack([outer(pts[:,:, ipts], zz) for ipts in range(pts.shape[2])]) for zz in [z0, z1] ])
+    return pts.reshape(-1, sh).squeeze()
 
 
 def nodalSum(val, elems, nnod=-1):
