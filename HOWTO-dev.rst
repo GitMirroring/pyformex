@@ -1600,6 +1600,22 @@ The following should currently not be used.
     _do publocal
 
 
+Remove old packages from mini-dinstall repository
+-------------------------------------------------
+On bumps in /srv/package do
+
+rm all the relevant files from the repo directory:
+
+rm foobar.{tar.gz,deb,dsc,changes}
+
+run mini-dinstall in batch mode:
+
+mini-dinstall -b
+
+re-sign the Release file:
+
+gpg --detatch-sign -o Release.gpg Release
+
 
 
 .. End

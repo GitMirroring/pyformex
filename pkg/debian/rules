@@ -8,7 +8,7 @@ export DH_OPTIONS
 
 DPKG_EXPORT_BUILDFLAGS = 1
 include /usr/share/dpkg/buildflags.mk
-DEB_BUILD_OPTIONS=noddebs
+DEB_BUILD_MAINT_OPTIONS=noddebs
 
 %:
 	dh $@ --with python2
@@ -19,7 +19,7 @@ build:
 	@echo "=== Building ==="
 	dh_auto_build
 	@echo "=== Building extra ==="
-	make -C $(CURDIR)/pyformex/extra
+	CFLAGS='-O2 -g -Wall' make -C $(CURDIR)/pyformex/extra
 
 binary:
 	@echo "=== Installing ==="

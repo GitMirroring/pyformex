@@ -263,7 +263,7 @@ sdist:
 	python manifest_check.py
 
 ${PKGDIR}/${PKGVER}.sig: ${PKGDIR}/${PKGVER}
-	cd ${PKGDIR}; gpg -b ${PKGVER}
+	cd ${PKGDIR}; gpg -ab ${PKGVER}
 
 # Create all our manpages
 manpages:

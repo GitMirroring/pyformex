@@ -52,7 +52,7 @@ setup() {
 
     if [ "$RELEASE" = "$VERSION" ]; then
 	reltype="official"
-	SOURCE=../dist/pyformex/pyformex-$RELEASE.tar.gz
+	SOURCE=../dist/pyformex-$RELEASE.tar.gz
     else
 	reltype="interim"
 	SOURCE=../dist/pyformex-$RELEASE.tar.gz
@@ -80,9 +80,10 @@ unpack() {
     tar xf $SOURCE
     # python setup.py does not understand DESTDIR
     # so we should not use the upstream Makefile
-    rm $PYFDIR/Makefile
+    rm -f $PYFDIR/Makefile
     rsync $TEMPLATES $PYFDIR/debian --exclude .svn -a
     ln -fn ${SOURCE} ${ORIG}
+    ln -fn ${SOURCE}.asc ${ORIG}.asc
     # For now !!!
     #rm $PYFDIR/debian/*.doc-base
 }
@@ -115,9 +116,12 @@ pkglst() {
 
 
 final() {
+    (
+    rsync debian $PYFDIR -av
     pushd $PYFDIR
     debuild -sa
     popd
+    )  | tee $PYFDIR.log
 }
 
 # This will not include the original source
@@ -135,29 +139,25 @@ getchanges() {
 }
 
 
-upload() {
-    CHANGES=$(getchanges)
-    echo Uploading ${CHANGES}
-    [ -f "$CHANGES" ] && dput mentors $CHANGES
-}
+# upload() {
+#     CHANGES=$(getchanges)
+#     echo Uploading ${CHANGES}
+#     [ -f "$CHANGES" ] && dput mentors $CHANGES
+# }
 
 
 REPOHOST=bumps
 REPOPATH=/srv/packages/deb/mini-dinstall
-REPO=${REPOHOST}:${REPOPATH}/incoming
+REPO=${REPOPATH}/incoming
 uploadlocal() {
     rsync *_$RELEASE[.-]* --exclude '*.upload' $REPO -avn
     read -p "Do you want to upload these packages ?" ans
     if [ "$ans" = "y" -o "$ans" = "Y" ]; then
 	rsync *_$RELEASE[.-]* --exclude '*.upload' $REPO -av
+	mini-dinstall -b
+	echo If all is ok, now do:
+	echo rsync /srv/packages/deb bumps:/srv/package/deb -av --delete
     fi
-}
-
-
-publocal() {
-    CHANGES=$(getchanges)
-    echo Publishing ${CHANGES}
-    ssh ${REPOHOST} reprepro -b ${REPOPATH} --ignore=missingfile include sid ${REPOPATH}/incoming/${CHANGES}
 }
 
 
