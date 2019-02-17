@@ -49,7 +49,7 @@ from pyformex.gui import (
 
 from pyformex.collection import Collection
 from pyformex.coords import Coords
-from pyformex.arraytools import isInt,unitVector
+from pyformex.arraytools import isInt,unitVector,stuur
 from pyformex.gui.signals import *
 
 
@@ -1183,7 +1183,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 a0 = math.atan2(x0[0], x0[1])
                 a1 = math.atan2(x1[0], x1[1])
                 an = (a1-a0) / math.pi * 180
-                ds = utils.stuur(d, [-h/4, h/8, h/4], [-1, 0, 1], 2)
+                ds = stuur(d, [-h/4, h/8, h/4], [-1, 0, 1], 2)
                 twist = - an*ds
                 self.camera.rotate(twist, 0., 0., 1.)
                 self.state = x1
@@ -1194,7 +1194,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             dx = [x-self.statex, y-self.statey]        # movement
             b = projection(dx, x0)
             if abs(b) > 5:
-                val = utils.stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
+                val = stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
                 rot =  [ abs(val), -dx[1], dx[0], 0 ]
                 self.camera.rotate(*rot)
                 self.statex, self.statey = (x, y)
@@ -1244,7 +1244,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     f = exp(4*d)
                     self.camera.zoomArea(f, area=asarray(self.state[1]).reshape(2, 2))
                 elif method == 'dolly':
-                    d = utils.stuur(value, [0, state, size], [5, 1, 0.2], 1.2)
+                    d = stuur(value, [0, state, size], [5, 1, 0.2], 1.2)
                     self.camera.dist = d*self.state[0]
 
             self.update()

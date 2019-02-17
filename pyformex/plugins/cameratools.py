@@ -32,7 +32,7 @@ from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex.gui.widgets import simpleInputItem as _I, InputDialog as Dialog
-from pyformex.utils import stuur
+from pyformex.arraytools import stuur
 
 dialog = None
 

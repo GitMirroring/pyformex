@@ -608,7 +608,7 @@ class Geometry(abstractbaseclass):
 
     rot = rotate
     trl = translate
-    # TODO: activate late? since we have renamed Formex.rep to repm
+    # TODO: activate later? since we have renamed Formex.rep to repm
     #rep = replicate
 
 

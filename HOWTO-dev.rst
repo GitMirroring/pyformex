@@ -1375,9 +1375,9 @@ First, create the distribution and test it out locally: both the installation
 procedure and the operation of the installed program. A working development
 version is not enough. Proceed only when everything works fine.
 
-- Set the final version in RELEASE (RELEASE==VERSION) ::
+- Set the final version in RELEASE (RELEASE==VERSION = new number) ::
 
-   make bumpversion  # Removes the -a* tail of the release
+   make bumpversion  # Create new number without tail
    make version
 
 - Stamp the files with the version ::
@@ -1463,7 +1463,8 @@ version is not enough. Proceed only when everything works fine.
 
    make bumprelease    # adds a new tail to the RELEASE
    make lib
-   git ci -m 'Bump release after making official release'
+   git commit -a -m 'Bump release after making official release'
+   git push
 
 Well, that was easy, uh? ~)
 
