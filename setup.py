@@ -53,7 +53,7 @@ elif sys.version_info >= (3, 0):
 import manifest
 
 # pyFormex release
-__RELEASE__ = '1.0.6-a1'
+__RELEASE__ = '1.0.5-r1'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
