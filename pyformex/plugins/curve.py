@@ -32,17 +32,21 @@ but special cases may be created for handling plane curves.
 from __future__ import absolute_import, division, print_function
 
 import math
+import numpy as np
 
 import pyformex as pf
-from pyformex.coords import *
+from pyformex import arraytools as at
+from pyformex.coords import Coords
 from pyformex.coordsys import CoordSys
 from pyformex.geometry import Geometry
 from pyformex.formex import Formex, connect
 from pyformex.mesh import Mesh
 from pyformex import geomtools as gt
-from pyformex import arraytools
 from pyformex import utils
 from pyformex.varray import Varray
+
+# TODO: Remove this
+from pyformex.coords import *
 
 ##############################################################################
 
@@ -320,6 +324,18 @@ class Curve(Geometry):
           pre-approximation. This pre-approximation is currently
           required to compute curve lengths.
 
+        Examples
+        --------
+        >>> PL = PolyLine([[0,0,0],[1,0,0],[1,1,0]])
+        >>> print(PL.atApproximate(nseg=6))
+        [ 0.    0.33  0.67  1.    1.33  1.67  2.  ]
+        >>> print(PL.atApproximate(ndiv=3))
+        [ 0.    0.33  0.67  1.    1.33  1.67  2.  ]
+        >>> print(PL.atApproximate(ndiv=(2,4)))
+        [ 0.    0.5   1.    1.25  1.5   1.75  2.  ]
+        >>> print(PL.atApproximate(ndiv=(2,)))
+        [ 0.   0.5  1. ]
+
         """
         if ndiv is not None:
             if isInt(ndiv):
@@ -333,7 +349,7 @@ class Curve(Geometry):
             at = S.atLength(nseg) / npre
 
         elif ndiv is not None:
-            at = concatenate([[ 0. ]] + [ i + unitDivisor(n,1) for i,n in enumerate(ndiv) ])
+            at = concatenate([[ 0. ]] + [ i + unitDivisor(n)[1:] for i,n in enumerate(ndiv) ])
 
         else:
             if nseg is None:

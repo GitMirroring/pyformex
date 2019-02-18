@@ -38,6 +38,8 @@ from pyformex.config import Config
 from pyformex import utils
 from pyformex import software
 
+# Note: noe of the above import numpy
+
 ###########################  main  ################################
 
 def filterWarnings():
@@ -352,6 +354,8 @@ def run_doctest(modules):
         numpy.set_printoptions(precision=2,suppress=True)
     else:
         numpy.set_printoptions(precision=2,suppress=True,legacy='1.13')
+    from pyformex import arraytools
+    numpy.set_string_function(arraytools.array2str)
     if not modules:
         modules = ['all']
     for mod in modules:

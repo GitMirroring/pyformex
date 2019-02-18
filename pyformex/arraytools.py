@@ -330,7 +330,7 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None)
     Notes
     -----
     Currently, the only allowed conversion from an ``allow`` type to ``kind``
-    type, is 'i' to 'f'. Thus specifiying ``kind='f', allow='i'`` will accept
+    type, is to 'f'. Thus specifiying ``kind='f', allow='i'`` will accept
     integer input but return float32 output.
 
     See Also
@@ -348,7 +348,7 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None)
     >>> checkArray([1,2],kind='i')
     array([1, 2])
     >>> checkArray([1,2],kind='f',allow='i')
-    array([ 1., 2.], dtype=float32)
+    array([ 1.,  2.])
     >>> checkArray([1,2],size=2)
     array([1, 2])
     >>> checkArray([1,2],ndim=1)
@@ -365,10 +365,11 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None)
             if (np.asarray(a.shape)[w] != shape[w]).any():
                 raise ValueError
         if kind is not None:
-            if allow is None and a.dtype.kind != kind:
-                raise ValueError
-            if kind == 'f':
-                a = a.astype(Float)
+            if a.dtype.kind != kind:
+                if allow is not None and kind == 'f' and a.dtype.kind in allow:
+                    a = a.astype(Float)
+                else:
+                    raise ValueError
         if size is not None:
             if a.size != size:
                 raise ValueError
@@ -971,7 +972,7 @@ def stretch(a,min=None,max=None,axis=None):
            [2, 4, 5]])
     >>> stretch(A.astype(Float),min=2,axis=1)
     array([[ 2. ,  3.5,  5. ],
-           [ 2. ,  3.5,  5. ]], dtype=float32)
+           [ 2. ,  3.5,  5. ]])
     """
     a = np.asarray(a)
     atype = a.dtype
@@ -1026,6 +1027,63 @@ def stringar(s,a):
     n = len(s)
     repl = ' '*n
     return s + str(a).replace('\n','\n'+repl)
+
+
+def array2str(a):
+    """String representation of an array.
+
+    This creates a string representation of an array. It is visually
+    equivalent with numpy.ndarray.__repr__ without the dtype, except
+    for 'uint.' types.
+
+    Note
+    ----
+    This function can be used to set the default string representation
+    of numpy arrays, using the following::
+
+        import numpy as np
+        np.set_string_function(array2str)
+
+    To reset it to the default, do::
+
+        np.set_string_function(None)
+
+    Because this reference manual was created with the default numpy
+    routine replaced with ours, you will never see the dtype, except
+    for uint types. See also the examples below.
+
+    Parameters
+    ----------
+    a: array
+        Any :class:`numpy.ndarray` object.
+
+    Returns
+    -------
+        The string representation of the array as created by its
+        ``__repr__`` method, except that the ``dtype`` is left away.
+
+    Examples
+    --------
+    >>> a = arange(5).astype(np.int8)
+    >>> print(array2str(a))
+    array([0, 1, 2, 3, 4])
+    >>> a
+    array([0, 1, 2, 3, 4])
+
+    Reset the numpy string function to its default.
+    >>> np.set_string_function(None)
+    >>> a
+    array([0, 1, 2, 3, 4], dtype=int8)
+
+    Change back to ours.
+    >>> np.set_string_function(array2str)
+    >>> a
+    array([0, 1, 2, 3, 4])
+
+    """
+    import re
+    from numpy.core import arrayprint
+    return re.sub(r", dtype=[^u]\w*","",arrayprint.array_repr(a))
 
 
 def printar(s,a):
@@ -1871,9 +1929,9 @@ def unitVector(v):
     Examples
     --------
     >>> unitVector(1)
-    array([ 0.,  1.,  0.], dtype=float32)
+    array([ 0.,  1.,  0.])
     >>> unitVector([0.,3.,4.])
-    array([ 0. ,  0.6,  0.8], dtype=float32)
+    array([ 0. ,  0.6,  0.8])
 
     """
     if isInt(v):
@@ -2127,11 +2185,11 @@ def rotmat(x):
     >>> rotmat([[0,0,0],[1,0,0],[0,1,0]])
     array([[ 1.,  0.,  0.],
            [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]], dtype=float32)
+           [ 0.,  0.,  1.]])
     >>> rotmat(eye(3,3))
     array([[-0.71,  0.71,  0.  ],
            [-0.41, -0.41,  0.82],
-           [ 0.58,  0.58,  0.58]], dtype=float32)
+           [ 0.58,  0.58,  0.58]])
     >>> s,c = sind(30),cosd(30)
     >>> R = rotmat([[0,0,0],[c,s,0],[0,1,0]])
     >>> print(R)
@@ -2243,31 +2301,31 @@ def rotMatrix(u,w=[0., 0., 1.]):
     >>> rotMatrix([1,0,0])
     array([[ 1.,  0.,  0.],
            [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]], dtype=float32)
+           [ 0.,  0.,  1.]])
     >>> rotMatrix([0,1,0])
     array([[ 0.,  1.,  0.],
            [-1.,  0.,  0.],
-           [ 0., -0.,  1.]], dtype=float32)
+           [ 0., -0.,  1.]])
     >>> rotMatrix([0,0,1])
     array([[ 0.,  0.,  1.],
            [ 1.,  0.,  0.],
-           [ 0.,  1.,  0.]], dtype=float32)
+           [ 0.,  1.,  0.]])
     >>> rotMatrix([0,1,1])
     array([[ 0.  ,  0.71,  0.71],
            [-1.  ,  0.  ,  0.  ],
-           [ 0.  , -0.71,  0.71]], dtype=float32)
+           [ 0.  , -0.71,  0.71]])
     >>> rotMatrix([1,0,1])
     array([[ 0.71,  0.  ,  0.71],
            [ 0.  ,  1.  ,  0.  ],
-           [-0.71,  0.  ,  0.71]], dtype=float32)
+           [-0.71,  0.  ,  0.71]])
     >>> rotMatrix([1,1,0])
     array([[ 0.71,  0.71,  0.  ],
            [-0.71,  0.71,  0.  ],
-           [ 0.  , -0.  ,  1.  ]], dtype=float32)
+           [ 0.  , -0.  ,  1.  ]])
     >>> rotMatrix([1,1,1])
     array([[ 0.58,  0.58,  0.58],
            [-0.71,  0.71,  0.  ],
-           [-0.41, -0.41,  0.82]], dtype=float32)
+           [-0.41, -0.41,  0.82]])
 
     >>> dot([1,0,0], rotMatrix([1,1,1]))
     array([ 0.58,  0.58,  0.58])
@@ -2320,60 +2378,60 @@ def rotMatrix2(vec1,vec2,upvec=None):
     >>> rotMatrix2([1,0,0],[1,0,0])
     array([[ 1.,  0.,  0.],
            [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]], dtype=float32)
+           [ 0.,  0.,  1.]])
     >>> rotMatrix2([1,0,0],[0,1,0])
     array([[ 0.,  1.,  0.],
            [-1.,  0.,  0.],
-           [ 0.,  0.,  1.]], dtype=float32)
+           [ 0.,  0.,  1.]])
     >>> rotMatrix2([1,0,0],[0,0,1])
     array([[ 0.,  0.,  1.],
            [ 0.,  1.,  0.],
-           [-1.,  0.,  0.]], dtype=float32)
+           [-1.,  0.,  0.]])
     >>> rotMatrix2([1,0,0],[0,1,1])
     array([[ 0.  ,  0.71,  0.71],
            [-0.71,  0.5 , -0.5 ],
-           [-0.71, -0.5 ,  0.5 ]], dtype=float32)
+           [-0.71, -0.5 ,  0.5 ]])
     >>> rotMatrix2([1,0,0],[1,0,1])
     array([[ 0.71,  0.  ,  0.71],
            [ 0.  ,  1.  ,  0.  ],
-           [-0.71,  0.  ,  0.71]], dtype=float32)
+           [-0.71,  0.  ,  0.71]])
     >>> rotMatrix2([1,0,0],[1,1,0])
     array([[ 0.71,  0.71,  0.  ],
            [-0.71,  0.71,  0.  ],
-           [ 0.  ,  0.  ,  1.  ]], dtype=float32)
+           [ 0.  ,  0.  ,  1.  ]])
     >>> rotMatrix2([1,0,0],[1,1,1])
     array([[ 0.58,  0.58,  0.58],
            [-0.58,  0.79, -0.21],
-           [-0.58, -0.21,  0.79]], dtype=float32)
+           [-0.58, -0.21,  0.79]])
 
     >>> rotMatrix2([1,0,0],[1,0,0],[0,0,1])
     array([[ 1.,  0.,  0.],
            [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]], dtype=float32)
+           [ 0.,  0.,  1.]])
     >>> rotMatrix2([1,0,0],[0,1,0],[0,0,1])
     array([[ 0.,  1.,  0.],
            [-1.,  0.,  0.],
-           [ 0.,  0.,  1.]], dtype=float32)
+           [ 0.,  0.,  1.]])
     >>> rotMatrix2([1,0,0],[0,0,1],[0,0,1])
     array([[ 0.,  0.,  1.],
            [ 1.,  0.,  0.],
-           [ 0.,  1.,  0.]], dtype=float32)
+           [ 0.,  1.,  0.]])
     >>> rotMatrix2([1,0,0],[0,1,1],[0,0,1])
     array([[ 0.  ,  0.71,  0.71],
            [-1.  ,  0.  ,  0.  ],
-           [ 0.  , -0.71,  0.71]], dtype=float32)
+           [ 0.  , -0.71,  0.71]])
     >>> rotMatrix2([1,0,0],[1,0,1],[0,0,1])
     array([[ 0.71,  0.  ,  0.71],
            [ 0.  ,  1.  ,  0.  ],
-           [-0.71,  0.  ,  0.71]], dtype=float32)
+           [-0.71,  0.  ,  0.71]])
     >>> rotMatrix2([1,0,0],[1,1,0],[0,0,1])
     array([[ 0.71,  0.71,  0.  ],
            [-0.71,  0.71,  0.  ],
-           [ 0.  ,  0.  ,  1.  ]], dtype=float32)
+           [ 0.  ,  0.  ,  1.  ]])
     >>> rotMatrix2([1,0,0],[1,1,1],[0,0,1])
     array([[ 0.58,  0.58,  0.58],
            [-0.71,  0.71,  0.  ],
-           [-0.41, -0.41,  0.82]], dtype=float32)
+           [-0.41, -0.41,  0.82]])
     """
     vec1 = checkArray(vec1,shape=(3,),kind='f',allow='i')
     vec2 = checkArray(vec2,shape=(3,),kind='f',allow='i')
@@ -4231,46 +4289,6 @@ def randomNoise(shape,min=0.0,max=1.0):
     return random.random(shape) * (max-min) + min
 
 
-def unitDivisor(div,start=0):
-    """Divide a unit interval in equal parts.
-
-    This function is intended to be used by interpolation functions
-    that accept an input as either an int or a list of floats.
-
-    Parameters
-    ----------
-    div: int, or list of floats in the range [0.0, 1.0].
-        If it is an integer, it specifies the number of equal sized parts
-        in which the interval [0.0, 1.0] is to be divided.
-        If a list of floats, its values should be monotonuously increasing
-        from 0.0 to 1.0. The values are returned unchanged.
-    start: 0 or 1
-        Set to 1 to omit the first value (0.0) of the interval in the output.
-
-    Returns
-    -------
-    : 1-dim float array
-        The float values that border the parts of the interval.
-        If `div` is a an integer, returns the floating point values
-    dividing the unit interval in div equal parts. If `div` is a list,
-    just returns `div` as a 1D array.
-
-    Examples
-    --------
-    >>> unitDivisor(4)
-    array([ 0.  , 0.25, 0.5 , 0.75, 1.  ])
-    >>> unitDivisor(4,1)
-    array([ 0.25, 0.5 , 0.75, 1.  ])
-    >>> unitDivisor([0., 0.3, 0.7, 1.0])
-    array([ 0. ,  0.3,  0.7,  1. ])
-    """
-    div = np.asarray(div).ravel()
-    if div.size == 1 and div.dtype.kind=='i':
-        n = div[0]
-        div = arange(start, n+1) / float(n)
-    return div
-
-
 def stuur(x,xval,yval,exp=2.5):
     """Returns a (non)linear response on the input x.
 
@@ -4284,10 +4302,11 @@ def stuur(x,xval,yval,exp=2.5):
 
     Examples
     --------
-    >>> x = unitDivisor(5)
-    >>> print(x)
-    [ 0.   0.2  0.4  0.6  0.8  1. ]
-    >>> stuur(x, (0.,0.5,1.0), (0.,0.5,1.0) )
+    >>> x = unitDivisor(4)
+    >>> x
+    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    >>> array([stuur(xi, (0.,0.5,1.0), (0.,0.5,1.0) ) for xi in x])
+    array([ 0.  ,  0.41,  0.5 ,  0.59,  1.  ])
     """
     xmin, x0, xmax = xval
     ymin, y0, ymax = yval
@@ -4301,6 +4320,42 @@ def stuur(x,xval,yval,exp=2.5):
         return y0 + (ymax-y0) * xr**exp
     else:
         return ymax
+
+
+def unitDivisor(div):
+    """Divide a unit interval in equal parts.
+
+    This function is intended to be used by interpolation functions
+    that accept an input as either an int or a list of floats.
+
+    Parameters
+    ----------
+    div: int, or list of floats in the range [0.0, 1.0].
+        If it is an integer, it specifies the number of equal sized parts
+        in which the interval [0.0, 1.0] is to be divided.
+        If a list of floats, its values should be monotonuously increasing
+        from 0.0 to 1.0. The values are returned unchanged.
+
+    Returns
+    -------
+    : 1-dim float array
+        The float values that border the parts of the interval.
+        If `div` is a an integer, returns the floating point values
+    dividing the unit interval in div equal parts. If `div` is a list,
+    just returns `div` as a 1D array.
+
+    Examples
+    --------
+    >>> unitDivisor(4)
+    array([ 0.  , 0.25, 0.5 , 0.75, 1.  ])
+    >>> unitDivisor([0., 0.3, 0.7, 1.0])
+    array([ 0. ,  0.3,  0.7,  1. ])
+    """
+    if isInt(div):
+        div = np.arange(div+1) / float(div)
+    else:
+        div = checkArray1D(div,kind='f',allow='i')
+    return div
 
 
 def uniformParamValues(n,umin=0.0,umax=1.0):
@@ -4363,9 +4418,11 @@ def unitAttractor(x,e0=0.,e1=0.):
     Examples
     --------
     >>> set_printoptions(precision=4)
-    >>> print(unitAttractor([0.,0.25,0.5,0.75,1.0],2.))
+    >>> print(unitAttractor([0.,0.25,0.5,0.75,1.0], 2.))
     [ 0.     0.0039 0.0625 0.3164 1.    ]
     >>> set_printoptions(precision=2)
+    >>> unitAttractor([0.,0.25,0.5,0.75,1.0])
+    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
     """
     x = asarray(x)
     e0 = 2**e0
@@ -4375,6 +4432,7 @@ def unitAttractor(x,e0=0.,e1=0.):
     return 0.5 * (at1(at0(x, e0), e1) + at0(at1(x, e1), e0))
 
 
+# TODO: this function could be removes and merged into smartSeed
 def seed(n,e0=0.,e1=0.):
     """Create a list of seed values.
 
@@ -4387,27 +4445,32 @@ def seed(n,e0=0.,e1=0.):
     length, the `e0` and `e1` can be used to create unevenly spaced
     seed values.
 
-    Parameters:
+    Parameters
+    ----------
+    n: int
+        Positive integer: the number of elements (yielding `n+1`
+        parameter values).
+    e0: float
+        Attractor force at the start of the interval. A value larger
+        than zero will attract the points closer to 0.0, while
+        a negative value will repulse them.
+    e1: float
+        Attractor force at the end of the interval. A value larger
+        than zero will attract the points closer to 1.0, while
+        a negative value will repulse them.
 
-    - `n`: positive integer: the number of elements (yielding `n+1`
-      parameter values).
-    - `e0`, `e1`: attractor parameters for the start, resp. the end of the
-      range. A value larger than zero will attract the points closer to the
-      corresponding endpoint, while a negative value will repulse them.
-      If two positive values are given, the middle part of the interval
-      will become sparsely populated.
-
-    Returns a list of `n+1` float values in the range 0.0 to 1.0.
+    Returns
+    -------
+    float arraya list of `n+1` float values in the range 0.0 to 1.0.
     The values are in ascending order, starting with 0.0 and ending with 1.0.
 
-    See also :func: `seed1` for an analogue function with attractor at
-    one end and equidistant points at the other.
+    See Also
+    --------
+    seed1: attractor at one end and equidistant points at the other.
+    smartSeed: similar function accepting a variety of input.
 
-    See also :func: `smartSeed` for an analogue function accepting a variety
-    of input.
-
-    Example:
-
+    Examples
+    --------
     >>> set_printoptions(precision=4)
     >>> print(seed(5,2.,2.))
     [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]
@@ -4420,7 +4483,9 @@ def seed(n,e0=0.,e1=0.):
     [ 0.    0.04  0.16  0.36  0.64  1.  ]
     """
     x = arange(n+1) * 1. / n
-    return unitAttractor(x, e0, e1)
+    if e0 != 0. or e1 != 0.:
+        x = unitAttractor(x, e0, e1)
+    return x
 
 
 def seed1(n,nuni=0,e0=0.):
@@ -4479,7 +4544,7 @@ def seed1(n,nuni=0,e0=0.):
     return seeds
 
 
-def smartSeed(n,start=0):
+def smartSeed(n):
     """Create a list of seed values.
 
     Like the :func:`seed` function, this function creates a list of float
@@ -4487,21 +4552,22 @@ def smartSeed(n,start=0):
     making it the prefered choice when it is not known in advance how the
     user wants to control the seeds: automatically created or self specified.
 
-    Parameters:
+    Parameters
+    ----------
+    n: int, tuple or float array-like
+        Action depends on the argument:
 
-    - `n`: can be one of the following:
+        - if an int, returns ``seed(n)``,
+        - if a tuple (n,), (n,e0) or (n,e0,e1): returns ``seed(*n)``,
+        - if a float arra-like: returns the argument as array.
 
-      - a positive integer: returns `seed(n)`,
-      - a tuple (n,), (n,e0) or (n,e0,e1): returns `seed(*n)`,
-      - a list or array of floats: returns the input parameter as is.
+    Returns
+    -------
+    float array
+        The values created depending on the input argument.
 
-    - `start`: 0 or 1: The default (0) makes the full list created by
-      `seed()` to be returned. If 1, the first value (0.0) is omitted:
-      this can be useful when creating seeds over multiple adjacent
-      intervals.
-
-    Example:
-
+    Examples
+    --------
     >>> set_printoptions(precision=4)
     >>> print(smartSeed(5))
     [ 0.  0.2 0.4 0.6 0.8 1. ]
@@ -4513,9 +4579,9 @@ def smartSeed(n,start=0):
 
     """
     if isInt(n):
-        return seed(n)[start:]
+        return seed(n)
     elif isinstance(n, tuple):
-        return seed(*n)[start:]
+        return seed(*n)
     elif isinstance(n, (list, ndarray)):
         return asarray(n)
     else:
@@ -4525,16 +4591,14 @@ def smartSeed(n,start=0):
 def gridpoints(seed0,seed1=None,seed2=None):
     """Create weights for 1D, 2D or 3D element coordinates.
 
-    Parameters:
-
-    - 'seed0' : int or list of floats . It specifies divisions along
-      the first parametric direction of the element
-
-    - 'seed1' : int or list of floats . It specifies divisions along
-      the second parametric direction of the element
-
-    - 'seed2' : int or list of floats . It specifies divisions along
-      the third parametric direction of the element
+    Parameters
+    ----------
+    seed0: int or list of floats
+        Subdivisions along the first parametric direction
+    seed1: int or list of floats
+        Subdivisions along the second parametric direction
+    seed2: int or list of floats
+        Subdivisions along the third parametric direction
 
     If these parameters are integer values the divisions will be equally
     spaced between 0 and 1.

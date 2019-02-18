@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -158,17 +158,17 @@ def GLcolorA(color):
     Example:
 
       >>> GLcolorA('indianred')
-      array([ 0.8 ,  0.36,  0.36], dtype=float32)
+      array([ 0.8 ,  0.36,  0.36])
       >>> print(GLcolorA('#ff0000'))
       [ 1.  0.  0.]
       >>> GLcolorA(red)
-      array([ 1.,  0.,  0.], dtype=float32)
+      array([ 1.,  0.,  0.])
       >>> GLcolorA([200,200,255])
-      array([ 0.78,  0.78,  1.  ], dtype=float32)
+      array([ 0.78,  0.78,  1.  ])
       >>> GLcolorA([1.,1.,1.])
-      array([ 1.,  1.,  1.], dtype=float32)
+      array([ 1.,  1.,  1.])
       >>> GLcolorA(0.6)
-      array([ 0.6,  0.6,  0.6], dtype=float32)
+      array([ 0.6,  0.6,  0.6])
       >>> print(GLcolorA(['black','red','green','blue']))
       [[ 0.  0.  0.]
        [ 1.  0.  0.]

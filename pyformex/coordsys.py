@@ -237,7 +237,7 @@ class CoordSys(object):
         Examples
         --------
         >>> CoordSys().rotate(30).axis(1)
-        array([-0.5 ,  0.87,  0.  ], dtype=float32)
+        array([-0.5 ,  0.87,  0.  ])
         """
         return self.rot[i]
 

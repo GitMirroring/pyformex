@@ -273,7 +273,7 @@ class Formex(Geometry):
     array([[ 0.,  1.],
            [ 1.,  1.],
            [ 1.,  0.],
-           [ 0.,  0.]], dtype=float32)
+           [ 0.,  0.]])
     >>> F.center()
     Coords([ 0.5,  0.5,  0. ])
     >>> F.bboxPoint('+++')
@@ -1486,13 +1486,13 @@ maxprop  = %s
         {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], \
         [2.0,0.0,0.0; 2.0,1.0,0.0], [2.0,1.0,0.0; 2.0,2.0,0.0]}
         >>> F.test(min=0.0,max=1.0)
-        array([ True, False, False, False], dtype=bool)
+        array([ True, False, False, False])
         >>> F.test(nodes=[0],min=0.0,max=1.0)
-        array([ True,  True, False, False], dtype=bool)
+        array([ True,  True, False, False])
         >>> F.test(dir=[1.,-1.,0.],min=[1.,1.,0.])
-        array([False,  True,  True, False], dtype=bool)
+        array([False,  True,  True, False])
         >>> F.test(nodes='any',dir=[1.,-1.,0.],min=[1.,1.,0.])
-        array([ True,  True,  True,  True], dtype=bool)
+        array([ True,  True,  True,  True])
 
         """
         if min is None and max is None:
@@ -2326,7 +2326,7 @@ maxprop  = %s
         Examples
         --------
         >>> Formex('l:127').lengths()
-        array([ 1.  ,  1.  ,  1.41], dtype=float32)
+        array([ 1.  ,  1.  ,  1.41])
 
         """
         if self.nplex() != 2:
@@ -2354,7 +2354,7 @@ maxprop  = %s
         Examples
         --------
         >>> Formex('3:.12.34').areas()
-        array([ 0.5,  0.5], dtype=float32)
+        array([ 0.5,  0.5])
 
         """
         if self.nplex() != 3:
@@ -2382,7 +2382,7 @@ maxprop  = %s
         Examples
         --------
         >>> Formex('4:164I').volumes()
-        array([ 0.17], dtype=float32)
+        array([ 0.17])
 
         """
         if self.nplex() != 4:

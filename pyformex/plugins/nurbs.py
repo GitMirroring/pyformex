@@ -276,7 +276,7 @@ class KnotVector(object):
     >>> K[4],K[-1]
     (0.5, 1.0)
     >>> K[4:6]
-    array([ 0.5,  1. ], dtype=float32)
+    array([ 0.5,  1. ])
 
     """
 

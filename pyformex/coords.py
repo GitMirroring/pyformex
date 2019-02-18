@@ -41,8 +41,10 @@ from __future__ import absolute_import, division, print_function
 
 import numpy as np
 
+from pyformex import arraytools as at
 from pyformex import utils
 
+# TODO: remove this
 from pyformex.arraytools import *
 
 
@@ -226,6 +228,7 @@ class Coords(ndarray):
 
     def __new__(clas, data=None, dtyp=Float, copy=False):
         """Create a new instance of :class:`Coords`."""
+
         if data is None:
             # create an empty array : we need at least a 2D array
             # because we want the last axis to have length 3 and
@@ -237,6 +240,9 @@ class Coords(ndarray):
             if isinstance(data,str):
                 data = pattern(data,aslist=True)
             ar = array(data, dtype=dtyp, copy=copy)
+
+        if ar.dtype.kind != 'f':
+            raise ValueError("data type should be of kind 'f'")
 
         #
         # The Coords object needs to be at least 1-D array, no a scalar
@@ -260,8 +266,8 @@ class Coords(ndarray):
             raise ValueError("Expected a length 1,2 or 3 for last array axis")
 
         # Make sure dtype is a float type
-        if ar.dtype.kind != 'f':
-            ar = ar.astype(Float)
+        # This should not be needed in view of the above
+        assert (ar.dtype.kind == 'f')
 
         # Transform 'subarr' from an ndarray to our new subclass.
         ar = ar.view(clas)
@@ -415,19 +421,19 @@ class Coords(ndarray):
     ################ end property methods ##########
 
 
-    def __repr__(self):
-        """String representation of a Coords
+    # def __repr__(self):
+    #     """String representation of a Coords
 
-        Examples
-        --------
-        >>> Coords([1.0,2.0,3.0])
-        Coords([ 1.,  2.,  3.])
+    #     Examples
+    #     --------
+    #     >>> Coords([1.0,2.0,3.0])
+    #     Coords([ 1.,  2.,  3.])
 
-        """
-        res = np.ndarray.__repr__(self)
-        if self.dtype == Float:
-            res = res.replace(', dtype=float32','')
-        return res
+    #     """
+    #     res = np.ndarray.__repr__(self)
+    #     if self.dtype == Float:
+    #         res = res.replace(', dtype=float32','')
+    #     return res
 
 
     ## THIS IS A CANDIDATE FOR THE LIBRARY
@@ -2995,7 +3001,7 @@ class Coords(ndarray):
         >>> X.swapaxes(1,0)
         array([[ 0.,  3.],
                [ 1.,  4.],
-               [ 2.,  5.]], dtype=float32)
+               [ 2.,  5.]])
         """
         order = [0,1,2]
         order[i],order[j] = j,i
@@ -3039,9 +3045,9 @@ class Coords(ndarray):
                 [ 0.,  0.,  1.]])
         >>> X.rotate(120,axis=[1.,1.,1.])
         Coords([[ 0.,  0.,  0.],
-                [-0.,  1., -0.],
-                [-0.,  1.,  1.],
-                [-0., -0.,  1.]])
+                [ 0.,  1., -0.],
+                [ 0.,  1.,  1.],
+                [-0.,  0.,  1.]])
 
         """
         return roll(self, int(n) % 3, axis=-1)

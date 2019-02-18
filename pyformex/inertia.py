@@ -247,9 +247,9 @@ class Tensor(np.ndarray):
         >>> t = Tensor([-19., 4.6, -8.3, 11.8, 6.45, -4.7 ])
         >>> p,a = t.principal()
         >>> print(t.rotate(np.linalg.linalg.inv(a)))
-        [[ 11.62   0.     0.  ]
-         [ -0.    -9.    -0.  ]
-         [  0.    -0.   -25.32]]
+        [[ 11.62   0.    -0.  ]
+         [  0.    -9.    -0.  ]
+         [ -0.    -0.   -25.32]]
 
         """
         rot = at.checkArray(rot,shape=(3,3),kind='f')

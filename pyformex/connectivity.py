@@ -178,6 +178,8 @@ class Connectivity(np.ndarray):
         ## # Other data
         ar.eltype = eltype  # ! this may be a string!!!!!!!!!!!
         ar.inv = None   # inverse index
+        ar.eadj = None  # element adjacency
+        ar.nadj = None  # node adjacency
         return ar
 
 
@@ -186,6 +188,8 @@ class Connectivity(np.ndarray):
         # all extra attributes added in __new__ should be reset here
         self.eltype = getattr(obj, 'eltype', None)
         self.inv = getattr(obj, 'inv', None)
+        self.eadj = getattr(obj, 'eadj', None)
+        self.nadj = getattr(obj, 'nadj', None)
 
 
     def __reduce__(self):
@@ -229,6 +233,8 @@ class Connectivity(np.ndarray):
 
         """
         res = np.ndarray.__repr__(self)
+        # This is not needed for doctests, but is needed for
+        # normal output
         if self.dtype == at.Int:
             res = res.replace(', dtype=int32','')
         if self.eltype is not None:
@@ -324,7 +330,7 @@ class Connectivity(np.ndarray):
         Examples
         --------
         >>> Connectivity([[0,1,2],[0,1,1],[0,3,2]]).testDegenerate()
-        array([False,  True, False], dtype=bool)
+        array([False,  True, False])
 
         """
         srt = np.asarray(self.copy())
@@ -802,11 +808,11 @@ class Connectivity(np.ndarray):
                [-1,  0,  1],
                [-1,  0,  2],
                [-1, -1, -1],
-               [-1,  1,  2]], dtype=int32)
+               [-1,  1,  2]])
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=False)
         Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])
         """
-        if self.inv is None or self.flags.writeable:
+        if self.inv is None: # or self.flags.writeable:
             if self.size > 0:
                 self.inv = at.inverseIndex(self,expand=expand)
             else:
@@ -858,7 +864,7 @@ class Connectivity(np.ndarray):
         >>> print(A.connectedTo(2))
         [0 2 3]
         >>> A.connectedTo([0,1,3],True)
-        (array([0, 1, 2, 3], dtype=int32), array([2, 3, 2, 2]))
+        (array([0, 1, 2, 3]), array([2, 3, 2, 2]))
 
         """
         nodes = at.checkArray1D(nodes, kind='i')
@@ -947,12 +953,12 @@ class Connectivity(np.ndarray):
         Adjacency([[ 1,  2,  3],
                    [-1,  0,  3],
                    [-1, -1,  0],
-                   [-1,  0,  1]], dtype=int32)
+                   [-1,  0,  1]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e',mask=[1,2,3,5])
         Adjacency([[ 2],
                    [-1],
                    [ 0],
-                   [-1]], dtype=int32)
+                   [-1]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('n')
         Adjacency([[ 1,  2,  5],
                    [-1,  0,  3],
@@ -975,6 +981,11 @@ class Connectivity(np.ndarray):
                    [-1, -1,  2,  5],
                    [-1, -1,  2,  4]])
         """
+        adj = getattr(self,kind+'adj')
+        if adj is not None:
+            # We already computed it
+            return adj
+
         inv = self.inverse()
         if kind == 'e':
             if mask is not None:
@@ -1006,7 +1017,7 @@ class Connectivity(np.ndarray):
     def adjacentElements(self,els,mask=None):
         """Compute adjacent elements.
 
-        This creates an element adjacency table or node adjacency table
+        This creates an element adjacency table or node adjacency table.
         An element `i` is said to be adjacent to element `j`, if the two
         elements have at least one common node.
         A node `i` is said to be adjacent to node `j`, if there is at least
@@ -1039,22 +1050,22 @@ class Connectivity(np.ndarray):
         array([[ 1,  2,  3],
                [-1,  0,  3],
                [-1, -1,  0],
-               [-1,  0,  1]], dtype=int32)
+               [-1,  0,  1]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([0,1,2])
         array([[ 1,  2,  3],
                [-1,  0,  3],
-               [-1, -1,  0]], dtype=int32)
+               [-1, -1,  0]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([1,2,3])
         array([[ 0,  3],
                [-1,  0],
-               [ 0,  1]], dtype=int32)
+               [ 0,  1]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([0,2])
         array([[ 1,  2,  3],
-               [-1, -1,  0]], dtype=int32)
+               [-1, -1,  0]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([2])
-        array([[0]], dtype=int32)
+        array([[0]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements(1)
-        array([[0, 3]], dtype=int32)
+        array([[0, 3]])
         """
         els = at.checkArray1D(els,kind='i')
         nels = els.shape[0]
@@ -1106,7 +1117,7 @@ class Connectivity(np.ndarray):
         >>> C = Connectivity([[2,8,7],[2,3,8],[3,9,8],[4,10,9],[5,6,11],
         ...                   [6,12,11]])
         >>> C.adjacentElements([0])
-        array([[1, 2]], dtype=int32)
+        array([[1, 2]])
         >>> for p in C.frontGenerator(): print(p)
         [ 0 -1 -1 -1 -1 -1]
         [ 0  1  1 -1 -1 -1]
@@ -1985,8 +1996,8 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
                   [0, 2]]), \
     Connectivity([[4, 5]]), Connectivity([[0, 3]])], \
     [array([[ 0, -1],
-           [ 1,  1]], dtype=int32), array([[3, 1]], dtype=int32), \
-    array([[2, 1]], dtype=int32)])
+           [ 1,  1]]), array([[3, 1]]), \
+    array([[2, 1]])])
     >>> connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]])
     [Connectivity([[3, 0, 2],
                   [2, 1, 0],
