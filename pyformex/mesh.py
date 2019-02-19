@@ -924,9 +924,6 @@ class Mesh(Geometry):
         pass
 
 
-
-    # TODO: this should not be using frontWalk.
-    # faster algorithm can be used if only called once
     def adjacentTo(self,elements,level=0):
         """Select the elements adjacent to the specified elements.
 
@@ -937,7 +934,11 @@ class Mesh(Geometry):
         to any of the specified elements. The adjacency is defined
         over nodes, edges or faces, depending on the `level`.
         """
-        return where(self.frontWalk(startat=elements, level=level, maxval=1, optim_mem=True) == 1)[0]
+        if level == 0:
+            elems = self.elems
+        else:
+            elems = self.elems.insertLevel(level)[0]
+        return np.unique(elems.adjacentElements(elements))
 
 
     def reachableFrom(self,elements,level=0):
@@ -992,7 +993,7 @@ class Mesh(Geometry):
         return elems.adjacency()
 
 
-    def frontWalk(self,level=0,startat=0,frontinc=1,partinc=1,maxval=-1,optim_mem=False):
+    def frontWalk(self,level=0,startat=0,frontinc=1,partinc=1,maxval=-1):
         """Visit all elements using a frontal walk.
 
         In a frontal walk a forward step is executed simultanuously from all
@@ -1037,20 +1038,7 @@ class Mesh(Geometry):
         >>> print(M.frontWalk())
         [0 1 2 3 4 1 1 2 3 4]
         """
-        if optim_mem:
-            # TODO: deprecate this
-            # - the memory saving is marginal
-            # - it is way slower (x10)
-            # - we can probably get some memory saving from storing
-            #   adjacency in a Varray, or only partially, for the front
-            if level == 0:
-                elems = self.elems
-            else:
-                elems = self.elems.insertLevel(level)[0]
-            return elems.frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
-
-        else:
-            return self.adjacency(level).frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
+        return self.adjacency(level).frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
 
 
     def maskedEdgeFrontWalk(self,mask=None,startat=0,frontinc=1,partinc=1,maxval=-1):

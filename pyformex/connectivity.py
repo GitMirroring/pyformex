@@ -812,11 +812,12 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=False)
         Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])
         """
-        if self.inv is None: # or self.flags.writeable:
+        if self.inv is None or self.flags.writeable:
             if self.size > 0:
                 self.inv = at.inverseIndex(self,expand=expand)
             else:
                 self.inv = Connectivity()
+            self.flags.writeable = False
         return self.inv
 
 
@@ -986,6 +987,7 @@ class Connectivity(np.ndarray):
             # We already computed it
             return adj
 
+
         inv = self.inverse()
         if kind == 'e':
             if mask is not None:
@@ -996,21 +998,24 @@ class Connectivity(np.ndarray):
                 adj = _elem_adj(inv,self,True)
             else:
                 # use multiprocessing
-                # it saves a bit of memory, but not too much
-                # as we process in parallel
                 adj = _elem_adj_multi(inv,self,nproc=4)
                 maxcols = max([a.shape[1] for a in adj])
                 adj = [at.growAxis(a,maxcols-a.shape[1],axis=1,fill=-1)
                        for a in adj]
                 adj = np.concatenate(adj,axis=0)
-                adj = Adjacency(adj)
 
         elif kind == 'n':
             adj = np.concatenate([np.where(inv>=0, self[:, i][inv], inv)
                                   for i in range(self.nplex())], axis=1)
-            adj = Adjacency(adj)
         else:
             raise ValueError("kind should be 'e' or 'n', got %s" % str(kind))
+
+        adj = Adjacency(adj)
+        # Store the adjacency, because it is expensive to compute
+        # True for eadj, don'tknow for nadj
+        self.flags.writeable = True
+        setattr(self,kind+'adj',adj)
+        self.flags.writeable = False
         return adj
 
 
@@ -1140,7 +1145,6 @@ class Connectivity(np.ndarray):
 
         # Compute inverse once, then lock array
         self.inv = self.inverse()
-        self.flags.writeable = False
 
         # Remember current elements front
         elems = np.clip(np.asarray(startat), 0, self.nelems())
@@ -1170,10 +1174,6 @@ class Connectivity(np.ndarray):
                 # Start a new part
                 elems = elems[[0]]
                 prop += partinc
-
-        # Free array
-        self.inv = None
-        self.flags.writeable = True
 
 
     def frontWalk(self,startat=0,frontinc=1,partinc=1,maxval=-1):
