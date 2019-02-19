@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>7. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -295,6 +295,8 @@ numerical simulation program), you may want to compact the Mesh first.</p>
 <span class="go">           [ 0.  1.  0.]]</span>
 <span class="go">  Elems: [[0 1 2]</span>
 <span class="go">          [0 2 3]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="n">M</span><span class="o">.</span><span class="n">ncoords</span><span class="p">(),</span> <span class="n">M</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">M</span><span class="o">.</span><span class="n">level</span><span class="p">(),</span> <span class="n">M</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span>
+<span class="go">(2, 4, 3, 2, &#39;tri3&#39;)</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -324,12 +326,22 @@ numerical simulation program), you may want to compact the Mesh first.</p>
 <dt id="mesh.Mesh.elType">
 <code class="descname">elType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.elType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.elType" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the element type of the Mesh.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:0123&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span>
+<span class="go">&lt;class &#39;pyformex.elements.Quad4&#39;&gt;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.elName">
 <code class="descname">elName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.elName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.elName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the element name of the Mesh.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:0123&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span>
+<span class="go">&#39;quad4&#39;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -354,72 +366,18 @@ an assignment like  M[i][j] = [1.,0.,0.].</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="mesh.Mesh.shallowCopy">
-<code class="descname">shallowCopy</code><span class="sig-paren">(</span><em>prop=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.shallowCopy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.shallowCopy" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a shallow copy.</p>
-<p>A shallow copy of a Mesh is a Mesh object using the same data arrays
-as the original Mesh. The only thing that can be changed is the
-property array. This is a convenient method to use the same Mesh
-with different property attributes.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="mesh.Mesh.toFormex">
-<code class="descname">toFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toFormex" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert a Mesh to a Formex.</p>
-<p>The Formex inherits the element property numbers and eltype from
-the Mesh. Node property numbers however can not be translated to
-the Formex data model.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="mesh.Mesh.toMesh">
-<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toMesh" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert to a Mesh.</p>
-<p>This just returns the Mesh object itself. It is provided as a
-convenience for use in functions that want work on different Geometry
-types.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="mesh.Mesh.toSurface">
-<code class="descname">toSurface</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toSurface" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert a Mesh to a TriSurface.</p>
-<p>Only Meshes of level 2 (surface) and 3 (volume) can be converted to a
-TriSurface. For a level 3 Mesh, the border Mesh is taken first.
-A level 2 Mesh is converted to element type ‘tri3’ and then to a
-TriSurface.
-The resulting TriSurface is only fully equivalent with the input
-Mesh if the latter has element type ‘tri3’.</p>
-<p>On success, returns a TriSurface corresponding with the input Mesh.
-If the Mesh can not be converted to a TriSurface, an error is raised.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="mesh.Mesh.toCurve">
-<code class="descname">toCurve</code><span class="sig-paren">(</span><em>connect=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toCurve" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert a Mesh to a Curve.</p>
-<p>If the element type is one of ‘line*’ types, the Mesh is converted
-to a Curve. The type of the returned Curve is dependent on the
-element type of the Mesh:</p>
-<ul class="simple">
-<li>‘line2’: PolyLine,</li>
-<li>‘line3’: BezierSpline (degree 2),</li>
-<li>‘line4’: BezierSpline (degree 3)</li>
-</ul>
-<p>If connect is False, this is equivalent with</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">()</span>
-</pre></div>
-</div>
-<p>Any other type will raise an exception.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="mesh.Mesh.level">
 <code class="descname">level</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.level"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.level" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the level of the elements in the Mesh</p>
-<p>Returns the dimensionality of the elements: 0 (point), 1(line),
-2 (surface), 3 (volume).</p>
+<dd><p>Return the level of the elements in the Mesh.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The dimensionality of the elements: 0 (point), 1(line),
+2 (surface), 3 (volume).</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -482,12 +440,122 @@ output).</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="mesh.Mesh.shallowCopy">
+<code class="descname">shallowCopy</code><span class="sig-paren">(</span><em>prop=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.shallowCopy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.shallowCopy" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a shallow copy.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – 1-dim int array with non-negative element property numbers.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A shallow copy of the Mesh, using the same data arrays
+for <code class="docutils literal notranslate"><span class="pre">coords</span></code> and <code class="docutils literal notranslate"><span class="pre">elems</span></code>. If <code class="docutils literal notranslate"><span class="pre">prop</span></code> was provided,
+the new Mesh can have other property numbers.
+This is a convenient method to use the same Mesh
+with different property attributes.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.toFormex">
+<code class="descname">toFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toFormex" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a Mesh to a Formex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – A Formex equivalent with the calling Mesh. The Formex inherits
+the element property numbers and eltype from the Mesh.
+Drawing attributes and Fields are not transfered though.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.toMesh">
+<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toMesh" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert to a Mesh.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – The Mesh itself. This is provided as a convenience for use
+in functions that need to work on different Geometry types.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.toSurface">
+<code class="descname">toSurface</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toSurface" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a Mesh to a TriSurface.</p>
+<p>Only Meshes of level 2 (surface) and 3 (volume) can be converted to a
+TriSurface. For a level 3 Mesh, the border Mesh is taken first.
+A level 2 Mesh is converted to element type ‘tri3’ and then to a
+TriSurface.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="trisurface.html#trisurface.TriSurface" title="trisurface.TriSurface"><code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code></a> – A TriSurface corresponding with the input Mesh. If that has
+eltype ‘tri3’, the resulting TriSurface is fully equivalent.
+Otherwise, a triangular approximation is returned.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If the Mesh can not be converted to a TriSurface.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.toCurve">
+<code class="descname">toCurve</code><span class="sig-paren">(</span><em>connect=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.toCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.toCurve" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a Mesh to a Curve.</p>
+<p>If the element type is one of ‘line*’ types, the Mesh is converted
+to a Curve. The type of the returned Curve is dependent on the
+element type of the Mesh:</p>
+<ul class="simple">
+<li>‘line2’: PolyLine,</li>
+<li>‘line3’: BezierSpline (degree 2),</li>
+<li>‘line4’: BezierSpline (degree 3)</li>
+</ul>
+<p>If connect is False, this is equivalent to</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Any other type will raise an exception.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="mesh.Mesh.centroids">
 <code class="descname">centroids</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.centroids"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.centroids" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the centroids of all elements of the Mesh.</p>
-<p>The centroid of an element is the point whose coordinates
-are the mean values of all points of the element.
-The return value is a Coords object with nelems points.</p>
+<p>The centroid of an element is the point with coordinates
+equal to the average of those of all nodes of the element.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords</em> – A Coords object with shape (<a class="reference internal" href="#mesh.Mesh.nelems" title="mesh.Mesh.nelems"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nelems()</span></code></a>, 3), holding the
+centroids of all the elements in the Mesh.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rectangle</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">W</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">nl</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">nw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">centroids</span><span class="p">()</span>
+<span class="go">Coords([[ 0.5,  0.5,  0. ],</span>
+<span class="go">        [ 1.5,  0.5,  0. ],</span>
+<span class="go">        [ 2.5,  0.5,  0. ],</span>
+<span class="go">        [ 0.5,  1.5,  0. ],</span>
+<span class="go">        [ 1.5,  1.5,  0. ],</span>
+<span class="go">        [ 2.5,  1.5,  0. ]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -497,13 +565,6 @@ The return value is a Coords object with nelems points.</p>
 <p>Returns a coords with shape (nelems,2,3). Along the axis 1
 are stored the minimal and maximal values of the Coords
 in each of the elements of the Mesh.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="mesh.Mesh.getElems">
-<code class="descname">getElems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.getElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.getElems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Get the elems data.</p>
-<p>Returns the element connectivity data as stored in the object.</p>
 </dd></dl>
 
 <dl class="method">
@@ -529,6 +590,48 @@ return only the unique ones.</p>
 not have the requested entities (e.g. the ‘point’ type).
 If the eltype is not defined, or the requested entity level is
 outside the range 0..3, the return value is None.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#mesh.Mesh.level" title="mesh.Mesh.level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">level()</span></code></a></dt>
+<dd>return the dimensionality of the Mesh</dd>
+<dt><a class="reference internal" href="connectivity.html#connectivity.Connectivity.insertLevel" title="connectivity.Connectivity.insertLevel"><code class="xref py py-meth docutils literal notranslate"><span class="pre">connectivity.Connectivity.insertLevel()</span></code></a></dt>
+<dd>returns two tables: elems vs. lower entities, lower enitites vs. nodes.</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<p>Mesh with one ‘quad4’ element and 4 nodes.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The element defined in function of the nodes.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
+<span class="go">[[0 1 2 3]]</span>
+</pre></div>
+</div>
+<p>The edges of the element defined in function of the nodes.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">getLowerEntities</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[[0 1]</span>
+<span class="go"> [1 2]</span>
+<span class="go"> [2 3]</span>
+<span class="go"> [3 0]]</span>
+</pre></div>
+</div>
+<p>And finally, the nodes themselves: not very useful, but works.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">getLowerEntities</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[[0]</span>
+<span class="go"> [1]</span>
+<span class="go"> [2]</span>
+<span class="go"> [3]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.getElems">
+<code class="descname">getElems</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.getElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.getElems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get the elems data.</p>
+<p>Returns the element connectivity data as stored in the object.</p>
 </dd></dl>
 
 <dl class="method">
@@ -767,42 +870,76 @@ specified level. The list will include the original set of elements.</p>
 <code class="descname">adjacency</code><span class="sig-paren">(</span><em>level=0</em>, <em>diflevel=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.adjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create an element adjacency table.</p>
 <p>Two elements are said to be adjacent if they share a lower
-entity of the specified level.
-The level is one of the lower entities of the mesh.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>level</cite>: hierarchy of the geometric items connecting two elements:
+entity of the specified level.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>level</strong> (<em>int</em>) – Hierarchic level of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
-the elements of the Mesh itself make sense.</li>
-<li><cite>diflevel</cite>: if &gt;= level, and smaller than the hierarchy of
-self.elems, elements that have a connection of this level are removed.
+the level of the Mesh itself make sense. Default is to consider
+nodes as the connection between elements.</li>
+<li><strong>diflevel</strong> (<em>int</em><em>, </em><em>optional</em>) – If &gt;= level, and smaller than the level of the Mesh itself,
+elements that have a connection of this level are removed.
 Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the
 adjacency of elements by a node but not by an edge.</li>
 </ul>
-<p>Returns an Adjacency with integers specifying for each element
-its neighbours connected by the specified geometrical subitems.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>adj</strong> (<a class="reference internal" href="adjacency.html#adjacency.Adjacency" title="adjacency.Adjacency"><code class="xref py py-class docutils literal notranslate"><span class="pre">Adjacency</span></code></a>) – An Adjaceny table specifying for each element its neighbours
+connected by the specified geometrical subitems.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.frontWalk">
-<code class="descname">frontWalk</code><span class="sig-paren">(</span><em>level=0</em>, <em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em>, <em>optim_mem=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.frontWalk"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.frontWalk" title="Permalink to this definition">¶</a></dt>
+<code class="descname">frontWalk</code><span class="sig-paren">(</span><em>level=0</em>, <em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.frontWalk"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.frontWalk" title="Permalink to this definition">¶</a></dt>
 <dd><p>Visit all elements using a frontal walk.</p>
 <p>In a frontal walk a forward step is executed simultanuously from all
 the elements in the current front. The elements thus reached become
 the new front. An element can be reached from the current element if
 both are connected by a lower entity of the specified level. Default
 level is ‘point’.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>level</cite>: hierarchy of the geometric items connecting two elements:
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>level</strong> (<em>int</em>) – Hierarchy of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
 the elements of the Mesh itself make sense. There are no
 connections on the upper level.</li>
+<li><strong>startat</strong> (<em>int</em><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<em>int</em>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<em>int</em>) – Increment for the front number when the front gets empty and
+a new part is started.</li>
+<li><strong>maxval</strong> (<em>int</em>) – Maximum frontal value. If negative (default) the walk will
+continue until all elements have been reached. If non-negative,
+walking will stop as soon as the frontal value reaches this
+maximum.</li>
 </ul>
-<p>The remainder of the parameters are like in
-<a class="reference internal" href="adjacency.html#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adjacency.Adjacency.frontWalk()</span></code></a>.</p>
-<p>Returns an array of integers specifying for each element in which step
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – An array of ints specifying for each element in which step
 the element was reached by the walker.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="adjacency.html#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adjacency.Adjacency.frontWalk()</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">())</span>
+<span class="go">[0 1 2 3 4 1 1 2 3 4]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1227,6 +1364,10 @@ for the current element type.</p>
 <dt id="mesh.Mesh.subdivide">
 <code class="descname">subdivide</code><span class="sig-paren">(</span><em>*ndiv</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.subdivide"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.subdivide" title="Permalink to this definition">¶</a></dt>
 <dd><p>Subdivide the elements of a Mesh.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>This only works for some element types: ‘line2’, ‘tri3’, ‘quad4’,
+‘hex8’.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li><cite>ndiv</cite>: specifies the number (and place) of divisions (seeds)
@@ -1248,10 +1389,11 @@ element of the original Mesh.</li>
 </ul>
 <p>Returns a Mesh where each element is replaced by a number of
 smaller elements of the same type.</p>
-<div class="admonition note">
+<div class="last admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">This is currently only implemented for Meshes of type ‘tri3’
 and ‘quad4’ and ‘hex8’ and for the derived class ‘TriSurface’.</p>
+</div>
 </div>
 </dd></dl>
 
@@ -1395,7 +1537,7 @@ which are to be considered walkable.</li>
 <dl class="method">
 <dt id="mesh.Mesh.connect">
 <code class="descname">connect</code><span class="sig-paren">(</span><em>coordslist</em>, <em>div=1</em>, <em>degree=1</em>, <em>loop=False</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.connect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.connect" title="Permalink to this definition">¶</a></dt>
-<dd><p>Connect a sequence of toplogically congruent Meshes into a hypermesh.</p>
+<dd><p>Connect a sequence of topologically congruent Meshes into a hypermesh.</p>
 <p>Parameters:</p>
 <ul>
 <li><p class="first"><cite>coordslist</cite>: either a list of Coords objects, or a list of
@@ -1447,15 +1589,16 @@ Coords item back at the end of the list.</p>
 <li><p class="first"><cite>div</cite>: This should only be used for degree==1.</p>
 <p>With this parameter the generated connections can be further
 subdivided along the connection direction. <cite>div</cite> is either a
-single input for the <a class="reference internal" href="#mesh.smartSeed" title="mesh.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a> function, or a list thereof.
+single input for <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>,
+or a list thereof.
 In the latter case, the length of the list should be one less
 than the length of the <cite>coordslist</cite>. Each pair of consecutive
 items from the coordinate list will be connected using the
 seeds generated by the corresponding value from <cite>div</cite>, passed to
-<a class="reference internal" href="#mesh.smartSeed" title="mesh.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a> with <cite>start=1</cite> parameter. Notice that if seed
+<a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.
+Notice that if seed
 values are specified directly as a list of floats, the list
-should not contain the first value (0.0), while the final value
-should be 1.0.</p>
+should start with a value 0.0 and end with 1.0.</p>
 </li>
 <li><p class="first"><cite>eltype</cite>: the element type of the constructed hypermesh. Normally,
 this is set automatically from the base element type and the
@@ -1477,7 +1620,7 @@ a final conversion to the requested element type is attempted.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>div</strong> (<em>smartseed</em>) – Specifies how the extruded direction will be subdivided in
 elements. It can be anything that is acceptable as input for
-the <a class="reference internal" href="#mesh.smartSeed" title="mesh.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a> function.</li>
+<a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</li>
 <li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction of the extrusion: either a global axis
 number or a direction vector.</li>
 <li><strong>length</strong> (<em>float</em>) – The length of the extrusion, measured along the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</li>
@@ -1486,7 +1629,8 @@ number or a direction vector.</li>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh obtained by extruding the input Mesh over the
 given <code class="docutils literal notranslate"><span class="pre">length</span></code> in direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>, subdividing this
-length according to the seeds generated by <code class="docutils literal notranslate"><span class="pre">smartSeed(div)</span></code>.</p>
+length according to the seeds generated
+by <code class="docutils literal notranslate"><span class="pre">smartSeed(div)</span></code>.</p>
 </td>
 </tr>
 </tbody>
@@ -1780,167 +1924,27 @@ not fuse them.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="mesh.unitAttractor">
-<code class="descclassname">mesh.</code><code class="descname">unitAttractor</code><span class="sig-paren">(</span><em>x</em>, <em>e0=0.0</em>, <em>e1=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#unitAttractor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.unitAttractor" title="Permalink to this definition">¶</a></dt>
-<dd><p>Moves values in the range 0..1 closer to or away from the limits.</p>
-<ul class="simple">
-<li><cite>x</cite>: a list or array with values in the range 0.0 to 1.0.</li>
-<li><cite>e0</cite>, <cite>e1</cite>: attractor parameters for the start, resp. the end of the
-range. A value larger than zero will attract the points closer to the
-corresponding endpoint, while a negative value will repulse them.
-If two positive values are given, the middle part of the interval
-will become sparsely populated.</li>
-</ul>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">unitAttractor</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.75</span><span class="p">,</span><span class="mf">1.0</span><span class="p">],</span><span class="mf">2.</span><span class="p">))</span>
-<span class="go">[ 0.     0.0039 0.0625 0.3164 1.    ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="mesh.seed">
-<code class="descclassname">mesh.</code><code class="descname">seed</code><span class="sig-paren">(</span><em>n</em>, <em>e0=0.0</em>, <em>e1=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#seed"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.seed" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a list of seed values.</p>
-<p>A seed list is a list of float values in the range 0.0 to 1.0.
-It can be used to subdivide a line segment or to seed nodes
-along lines for meshing purposes.</p>
-<p>This function divides the unit interval in <cite>n</cite> parts, resulting
-in <cite>n+1</cite> seed values. While the intervals are by default of equal
-length, the <cite>e0</cite> and <cite>e1</cite> can be used to create unevenly spaced
-seed values.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>n</cite>: positive integer: the number of elements (yielding <cite>n+1</cite>
-parameter values).</li>
-<li><cite>e0</cite>, <cite>e1</cite>: attractor parameters for the start, resp. the end of the
-range. A value larger than zero will attract the points closer to the
-corresponding endpoint, while a negative value will repulse them.
-If two positive values are given, the middle part of the interval
-will become sparsely populated.</li>
-</ul>
-<p>Returns a list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
-The values are in ascending order, starting with 0.0 and ending with 1.0.</p>
-<p>See also :func: <cite>seed1</cite> for an analogue function with attractor at
-one end and equidistant points at the other.</p>
-<p>See also :func: <cite>smartSeed</cite> for an analogue function accepting a variety
-of input.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">))</span>
-<span class="go">[ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="mesh.seed1">
-<code class="descclassname">mesh.</code><code class="descname">seed1</code><span class="sig-paren">(</span><em>n</em>, <em>nuni=0</em>, <em>e0=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#seed1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.seed1" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a list of seed values.</p>
-<p>A seed list is a list of float values in the range 0.0 to 1.0.
-It can be used to subdivide a line segment or to seed nodes
-along lines for meshing purposes.</p>
-<p>This function divides the unit interval in <cite>n</cite> parts, resulting
-in <cite>n+1</cite> seed values. While the intervals are by default of equal
-length, the <cite>nuni</cite> and <cite>e0</cite> can be used to create unevenly spaced
-seed values.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>n</cite>: positive integer: the number of elements (yielding <cite>n+1</cite>
-parameter values).</li>
-<li><cite>nuni</cite>: 0..n-1: number of intervals at the end of the range that
-will have equal length. If n &lt; 2, this funnction is equivalent
-with seed(n,e0,0.0).</li>
-<li><cite>e0</cite> : float: attractor for the start of the range.
-A value larger than zero will attract the points closer to the
-startpoint, while a negative value will repulse them.</li>
-</ul>
-<p>Returns a list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
-The values are in ascending order, starting with 0.0 and ending with 1.0.</p>
-<p>See also :func: <cite>seed</cite> for an analogue function with attractors at
-both ends of the range.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
-<span class="go">[ 0.   0.04 0.16 0.36 0.64 1.  ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">-</span><span class="n">S</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="go">[ 0.04 0.12 0.2  0.28 0.36]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
-<span class="go">[ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">-</span><span class="n">S</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="go">[ 0.0435 0.1304 0.2174 0.3043 0.3043]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="mesh.smartSeed">
-<code class="descclassname">mesh.</code><code class="descname">smartSeed</code><span class="sig-paren">(</span><em>n</em>, <em>start=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#smartSeed"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.smartSeed" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a list of seed values.</p>
-<p>Like the <a class="reference internal" href="#mesh.seed" title="mesh.seed"><code class="xref py py-func docutils literal notranslate"><span class="pre">seed()</span></code></a> function, this function creates a list of float
-values in the range 0.0 to 1.0. It accepts however a variety of inputs,
-making it the prefered choice when it is not known in advance how the
-user wants to control the seeds: automatically created or self specified.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>n</cite>: can be one of the following:<ul>
-<li>a positive integer: returns <cite>seed(n)</cite>,</li>
-<li>a tuple (n,), (n,e0) or (n,e0,e1): returns <cite>seed(*n)</cite>,</li>
-<li>a list or array of floats: returns the input parameter as is.</li>
-</ul>
-</li>
-<li><cite>start</cite>: 0 or 1: The default (0) makes the full list created by
-<cite>seed()</cite> to be returned. If 1, the first value (0.0) is omitted:
-this can be useful when creating seeds over multiple adjacent
-intervals.</li>
-</ul>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
-<span class="go">[ 0.  0.2 0.4 0.6 0.8 1. ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)))</span>
-<span class="go">[ 0.     0.01   0.1092 0.3701 0.7504 1.    ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.8</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]))</span>
-<span class="go">[ 0.  0.2  0.3  0.4  0.8  1. ]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="mesh.gridpoints">
-<code class="descclassname">mesh.</code><code class="descname">gridpoints</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1=None</em>, <em>seed2=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#gridpoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.gridpoints" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create weights for 1D, 2D or 3D element coordinates.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li>‘seed0’ : int or list of floats . It specifies divisions along
-the first parametric direction of the element</li>
-<li>‘seed1’ : int or list of floats . It specifies divisions along
-the second parametric direction of the element</li>
-<li>‘seed2’ : int or list of floats . It specifies divisions along
-the third parametric direction of the element</li>
-</ul>
-<p>If these parameters are integer values the divisions will be equally
-spaced between 0 and 1.</p>
-<p class="rubric">Examples</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="mesh.line2_wts">
 <code class="descclassname">mesh.</code><code class="descname">line2_wts</code><span class="sig-paren">(</span><em>seed0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#line2_wts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.line2_wts" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create weights for line2 subdivision.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li>‘seed0’ : int or list of floats . It specifies divisions along the
-first parametric direction of the element</li>
-</ul>
-<p>If these parametes are integer values the divisions will be equally spaced between  0 and 1</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>seed0</strong> (<em>int</em><em> or </em><em>list of floats</em>) – The subdivisions along the first parametric direction of the element.
+If an int, the subdivisions will be equally spaced between 0 and 1</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">line2_wts</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">array([[ 0.  ,  1.  ],</span>
+<span class="go">       [ 0.25,  0.75],</span>
+<span class="go">       [ 0.5 ,  0.5 ],</span>
+<span class="go">       [ 0.75,  0.25],</span>
+<span class="go">       [ 1.  ,  0.  ]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1956,7 +1960,7 @@ the second parametric direction of the element</li>
 </ul>
 <p>If these parameters are integer values the divisions will be equally
 spaced between  0 and 1</p>
-<p>This is equivalent with <cite>gridpoints(seed0, seed1)</cite>.</p>
+<p>This is equivalent with <cite>~arraytools.gridpoints(seed0, seed1)</cite>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1979,7 +1983,7 @@ the second parametric direction of the element</li>
 </ul>
 <p>If these parameters are integer values the divisions will be equally
 spaced between  0 and 1</p>
-<p>This is equivalent with <cite>gridpoints(seed0, seed1)</cite>.</p>
+<p>This is equivalent with <cite>~arraytools.gridpoints(seed0, seed1)</cite>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -2000,7 +2004,7 @@ spaced between  0 and 1</p>
 <li>an integer number, specifying the number of equally sized elements
 along that direction,</li>
 <li>a tuple (n,) or (n,e0) or (n,e0,e1), to be used as parameters in the
-<a class="reference internal" href="#mesh.seed" title="mesh.seed"><code class="xref py py-func docutils literal notranslate"><span class="pre">mesh.seed()</span></code></a> function,</li>
+<code class="xref py py-func docutils literal notranslate"><span class="pre">mesh.seed()</span></code> function,</li>
 <li>a list of monotonously increasing float values in the range 0.0 to 1.0,
 specifying the relative positions of the nodes. Normally, the first and
 last values of the seeds are 0. and 1., leading to a unit square grid.</li>
@@ -2035,7 +2039,7 @@ spaced between  0 and 1</p>
 
 <dl class="function">
 <dt id="mesh.rectangle">
-<code class="descclassname">mesh.</code><code class="descname">rectangle</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>nl</em>, <em>nw</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">mesh.</code><code class="descname">rectangle</code><span class="sig-paren">(</span><em>L=1.0</em>, <em>W=1.0</em>, <em>nl=1</em>, <em>nw=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a plane rectangular mesh of quad4 elements.</p>
 <p>Parameters:
 - <cite>L</cite>,`W`: length,width of the rectangle.</p>
@@ -2145,7 +2149,7 @@ border mesh).</p>
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2153,7 +2157,7 @@ border mesh).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Feb 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>

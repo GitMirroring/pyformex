@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -294,7 +294,7 @@ True values for the degenerate rows.</td>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">testDegenerate</span><span class="p">()</span>
-<span class="go">array([False,  True, False], dtype=bool)</span>
+<span class="go">array([False,  True, False])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -692,7 +692,7 @@ by <a class="reference internal" href="arraytools.html#arraytools.inverseIndex" 
 <span class="go">       [-1,  0,  1],</span>
 <span class="go">       [-1,  0,  2],</span>
 <span class="go">       [-1, -1, -1],</span>
-<span class="go">       [-1,  1,  2]], dtype=int32)</span>
+<span class="go">       [-1,  1,  2]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="go">Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])</span>
 </pre></div>
@@ -750,7 +750,7 @@ This is only provided if <code class="docutils literal notranslate"><span class=
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">connectedTo</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">[0 2 3]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">connectedTo</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">(array([0, 1, 2, 3], dtype=int32), array([2, 3, 2, 2]))</span>
+<span class="go">(array([0, 1, 2, 3]), array([2, 3, 2, 2]))</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -824,12 +824,12 @@ padded with -1 values to create an equal list length for all items.</p>
 <span class="go">Adjacency([[ 1,  2,  3],</span>
 <span class="go">           [-1,  0,  3],</span>
 <span class="go">           [-1, -1,  0],</span>
-<span class="go">           [-1,  0,  1]], dtype=int32)</span>
+<span class="go">           [-1,  0,  1]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="s1">&#39;e&#39;</span><span class="p">,</span><span class="n">mask</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span>
 <span class="go">Adjacency([[ 2],</span>
 <span class="go">           [-1],</span>
 <span class="go">           [ 0],</span>
-<span class="go">           [-1]], dtype=int32)</span>
+<span class="go">           [-1]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="s1">&#39;n&#39;</span><span class="p">)</span>
 <span class="go">Adjacency([[ 1,  2,  5],</span>
 <span class="go">           [-1,  0,  3],</span>
@@ -859,7 +859,7 @@ padded with -1 values to create an equal list length for all items.</p>
 <dt id="connectivity.Connectivity.adjacentElements">
 <code class="descname">adjacentElements</code><span class="sig-paren">(</span><em>els</em>, <em>mask=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.adjacentElements"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.adjacentElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute adjacent elements.</p>
-<p>This creates an element adjacency table or node adjacency table
+<p>This creates an element adjacency table or node adjacency table.
 An element <cite>i</cite> is said to be adjacent to element <cite>j</cite>, if the two
 elements have at least one common node.
 A node <cite>i</cite> is said to be adjacent to node <cite>j</cite>, if there is at least
@@ -893,22 +893,22 @@ padded with -1 values to create an equal list length for all items.</p>
 <span class="go">array([[ 1,  2,  3],</span>
 <span class="go">       [-1,  0,  3],</span>
 <span class="go">       [-1, -1,  0],</span>
-<span class="go">       [-1,  0,  1]], dtype=int32)</span>
+<span class="go">       [-1,  0,  1]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
 <span class="go">array([[ 1,  2,  3],</span>
 <span class="go">       [-1,  0,  3],</span>
-<span class="go">       [-1, -1,  0]], dtype=int32)</span>
+<span class="go">       [-1, -1,  0]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
 <span class="go">array([[ 0,  3],</span>
 <span class="go">       [-1,  0],</span>
-<span class="go">       [ 0,  1]], dtype=int32)</span>
+<span class="go">       [ 0,  1]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
 <span class="go">array([[ 1,  2,  3],</span>
-<span class="go">       [-1, -1,  0]], dtype=int32)</span>
+<span class="go">       [-1, -1,  0]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">([</span><span class="mi">2</span><span class="p">])</span>
-<span class="go">array([[0]], dtype=int32)</span>
+<span class="go">array([[0]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="go">array([[0, 3]], dtype=int32)</span>
+<span class="go">array([[0, 3]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -939,7 +939,7 @@ created, the front value is extra incremented with <code class="docutils literal
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">7</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">8</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">8</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">9</span><span class="p">],[</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">11</span><span class="p">],</span>
 <span class="gp">... </span>                  <span class="p">[</span><span class="mi">6</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">11</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
-<span class="go">array([[1, 2]], dtype=int32)</span>
+<span class="go">array([[1, 2]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="n">frontGenerator</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="go">[ 0 -1 -1 -1 -1 -1]</span>
 <span class="go">[ 0  1  1 -1 -1 -1]</span>
@@ -1462,7 +1462,7 @@ it is returned anyway.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]],</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">([Connectivity([[1, 0],</span>
 <span class="go">              [0, 2]]),     Connectivity([[4, 5]]), Connectivity([[0, 3]])],     [array([[ 0, -1],</span>
-<span class="go">       [ 1,  1]], dtype=int32), array([[3, 1]], dtype=int32),     array([[2, 1]], dtype=int32)])</span>
+<span class="go">       [ 1,  1]]), array([[3, 1]]),     array([[2, 1]])])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
 <span class="go">[Connectivity([[3, 0, 2],</span>
 <span class="go">              [2, 1, 0],</span>
@@ -1500,7 +1500,7 @@ it is returned anyway.</p>
         <li class="right" >
           <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1508,7 +1508,7 @@ it is returned anyway.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Feb 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
     </span>

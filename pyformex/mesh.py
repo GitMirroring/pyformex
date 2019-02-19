@@ -401,21 +401,28 @@ class Mesh(Geometry):
     def ndim(self):
         return 3
 
-    def level(self):
-        """Return the level of the elements in the Mesh
 
-        Returns the dimensionality of the elements: 0 (point), 1(line),
-        2 (surface), 3 (volume).
+    def level(self):
+        """Return the level of the elements in the Mesh.
+
+        Returns
+        -------
+        int
+            The dimensionality of the elements: 0 (point), 1(line),
+            2 (surface), 3 (volume).
         """
         return self.elType().ndim
+
 
     def nelems(self):
         """Return the number of elements in the Mesh"""
         return self.elems.shape[0]
 
+
     def nplex(self):
         """Return the plexitude of the elements in the Mesh"""
         return self.elems.shape[1]
+
 
     def ncoords(self):
         """Return the number of nodes in the Mesh"""
@@ -423,6 +430,7 @@ class Mesh(Geometry):
 
     nnodes = ncoords
     npoints = ncoords
+
 
     def shape(self):
         return self.elems.shape
@@ -482,10 +490,19 @@ class Mesh(Geometry):
     def shallowCopy(self,prop=None):
         """Return a shallow copy.
 
-        A shallow copy of a Mesh is a Mesh object using the same data arrays
-        as the original Mesh. The only thing that can be changed is the
-        property array. This is a convenient method to use the same Mesh
-        with different property attributes.
+        Parameters
+        ----------
+        prop: int array-like, optional
+            1-dim int array with non-negative element property numbers.
+
+        Returns
+        -------
+        Mesh
+            A shallow copy of the Mesh, using the same data arrays
+            for ``coords`` and ``elems``. If ``prop`` was provided,
+            the new Mesh can have other property numbers.
+            This is a convenient method to use the same Mesh
+            with different property attributes.
         """
         if prop is None:
             prop = self.prop
@@ -495,9 +512,12 @@ class Mesh(Geometry):
     def toFormex(self):
         """Convert a Mesh to a Formex.
 
-        The Formex inherits the element property numbers and eltype from
-        the Mesh. Node property numbers however can not be translated to
-        the Formex data model.
+        Returns
+        -------
+        Formex
+            A Formex equivalent with the calling Mesh. The Formex inherits
+            the element property numbers and eltype from the Mesh.
+            Drawing attributes and Fields are not transfered though.
         """
         return Formex(self.coords[self.elems], self.prop, self.elName())
 
@@ -505,9 +525,11 @@ class Mesh(Geometry):
     def toMesh(self):
         """Convert to a Mesh.
 
-        This just returns the Mesh object itself. It is provided as a
-        convenience for use in functions that want work on different Geometry
-        types.
+        Returns
+        -------
+        Mesh
+            The Mesh itself. This is provided as a convenience for use
+            in functions that need to work on different Geometry types.
         """
         return self
 
@@ -519,11 +541,19 @@ class Mesh(Geometry):
         TriSurface. For a level 3 Mesh, the border Mesh is taken first.
         A level 2 Mesh is converted to element type 'tri3' and then to a
         TriSurface.
-        The resulting TriSurface is only fully equivalent with the input
-        Mesh if the latter has element type 'tri3'.
 
-        On success, returns a TriSurface corresponding with the input Mesh.
-        If the Mesh can not be converted to a TriSurface, an error is raised.
+        Returns
+        -------
+        :class:`~trisurface.TriSurface`
+            A TriSurface corresponding with the input Mesh. If that has
+            eltype 'tri3', the resulting TriSurface is fully equivalent.
+            Otherwise, a triangular approximation is returned.
+
+        Raises
+        ------
+        ValueError
+            If the Mesh can not be converted to a TriSurface.
+
         """
         from pyformex.trisurface import TriSurface
         if self.level() == 3:
@@ -548,7 +578,7 @@ class Mesh(Geometry):
         - 'line3': BezierSpline (degree 2),
         - 'line4': BezierSpline (degree 3)
 
-        If connect is False, this is equivalent with ::
+        If connect is False, this is equivalent to ::
 
           self.toFormex().toCurve()
 
@@ -581,9 +611,25 @@ class Mesh(Geometry):
     def centroids(self):
         """Return the centroids of all elements of the Mesh.
 
-        The centroid of an element is the point whose coordinates
-        are the mean values of all points of the element.
-        The return value is a Coords object with nelems points.
+        The centroid of an element is the point with coordinates
+        equal to the average of those of all nodes of the element.
+
+        Returns
+        -------
+        Coords
+            A Coords object with shape (:meth:`nelems`, 3), holding the
+            centroids of all the elements in the Mesh.
+
+        Examples
+        --------
+        >>> rectangle(L=3,W=2,nl=3,nw=2).centroids()
+        Coords([[ 0.5,  0.5,  0. ],
+                [ 1.5,  0.5,  0. ],
+                [ 2.5,  0.5,  0. ],
+                [ 0.5,  1.5,  0. ],
+                [ 1.5,  1.5,  0. ],
+                [ 2.5,  1.5,  0. ]])
+
         """
         return self.coords[self.elems].mean(axis=1)
 
@@ -598,21 +644,8 @@ class Mesh(Geometry):
         return self.coords[self.elems].bboxes()
 
 
-    def getElems(self):
-        """Get the elems data.
-
-        Returns the element connectivity data as stored in the object.
-        """
-        return self.elems
-
-
 #######################################################################
     ## Entity selection and mesh traversal ##
-
-
-    @utils.deprecated_by('Mesh.getLowerEntitiesSelector','Element.getEntities')
-    def getLowerEntitiesSelector(self,level=-1):
-        return self.elType().getEntities(level)
 
 
     def getLowerEntities(self,level=-1,unique=False):
@@ -639,6 +672,39 @@ class Mesh(Geometry):
         not have the requested entities (e.g. the 'point' type).
         If the eltype is not defined, or the requested entity level is
         outside the range 0..3, the return value is None.
+
+        See Also
+        --------
+        level: return the dimensionality of the Mesh
+        :meth:`connectivity.Connectivity.insertLevel`: returns two tables:
+            elems vs. lower entities, lower enitites vs. nodes.
+
+        Examples
+        --------
+        Mesh with one 'quad4' element and 4 nodes.
+
+        >>> M = Mesh(eltype='quad4')
+
+        The element defined in function of the nodes.
+
+        >>> print(M.elems)
+        [[0 1 2 3]]
+
+        The edges of the element defined in function of the nodes.
+
+        >>> print(M.getLowerEntities(-1))
+        [[0 1]
+         [1 2]
+         [2 3]
+         [3 0]]
+
+        And finally, the nodes themselves: not very useful, but works.
+
+        >>> print(M.getLowerEntities(-2))
+        [[0]
+         [1]
+         [2]
+         [3]]
         """
         sel = self.elType().getEntities(level)
         ent = self.elems.selectNodes(sel)
@@ -648,6 +714,14 @@ class Mesh(Geometry):
             ent = ent.removeDuplicate()
 
         return ent
+
+
+    def getElems(self):
+        """Get the elems data.
+
+        Returns the element connectivity data as stored in the object.
+        """
+        return self.elems
 
 
     def getNodes(self):
@@ -2641,11 +2715,16 @@ class Mesh(Geometry):
 
 
 ##########################################
-    ## Field values ##
+    ## Deprecated ##
 
     @utils.deprecated_by('Mesh.nodalToElement','Field.convert')
     def nodalToElement(self, val):
         return val[self.elems].mean(axis=1)
+
+
+    @utils.deprecated_by('Mesh.getLowerEntitiesSelector','Element.getEntities')
+    def getLowerEntitiesSelector(self,level=-1):
+        return self.elType().getEntities(level)
 
 
 ##########################################
@@ -2866,7 +2945,7 @@ def hex8_els(nx, ny, nz):
     return els
 
 
-def rectangle(L, W, nl, nw):
+def rectangle(L=1., W=1., nl=1, nw=1):
     """Create a plane rectangular mesh of quad4 elements.
 
     Parameters:
