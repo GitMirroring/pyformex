@@ -2788,8 +2788,10 @@ class GeometryFileDialog(FileDialog):
 class ProjectSelection(FileDialog):
     """A file selection dialog specialized for opening projects."""
     def __init__(self,path=None,pattern=None,exist=False,compression=4,
-                 access=None,default=None,convert=True):
+                 protocol=None,access=None,default=None,convert=True):
         """Create the dialog."""
+        from pyformex import project
+        import pickle
         if path is None:
             path = pf.cfg['workdir']
         if pattern is None:
@@ -2812,6 +2814,17 @@ class ProjectSelection(FileDialog):
             nr += 1
 
         if not exist:
+            if protocol is None:
+                protocol = project.default_protocol
+            if pf.PY3:
+                tooltip = "Use at most protocol 2 if you need to read the project back from Python2"
+            else:
+                tooltip = "The pickle protocol to be used."
+
+            self.pro = InputInteger("Protocol",protocol,min=0,max=pickle.HIGHEST_PROTOCOL,ticks=1,tooltip=tooltip)
+            grid.addWidget(self.pro, nr, 0, 1, -1)
+            nr += 1
+
             self.cpr = InputSlider("Compression level (0-9)", compression, min=0, max=9, ticks=1)
             self.cpr.setToolTip("Higher compression levels result in smaller files, but higher load and save times.")
             grid.addWidget(self.cpr, nr, 0, 1, -1)
@@ -2824,7 +2837,9 @@ class ProjectSelection(FileDialog):
             opt = mydict.Dict()
             opt.fn = str(self.selectedFiles()[0])
             opt.acc = self.acc.value()
-            opt.cpr = opt.cvt = None
+            opt.pro = opt.cpr = opt.cvt = None
+            if hasattr(self, 'pro'):
+                opt.pro = self.pro.value()
             if hasattr(self, 'cpr'):
                 opt.cpr = self.cpr.value()
             if hasattr(self, 'cvt'):
