@@ -276,7 +276,7 @@ class Curve(Geometry):
         if split is None:
             split = arange(1, self.nparts)
         else:
-            if arraytools.isInt(split):
+            if at.isInt(split):
                 split = [split]
             split = unique(split)
         if len(split) == 0:
@@ -743,7 +743,7 @@ class PolyLine(Curve):
         .. warning:: This method changes the PolyLine inplace.
         """
         if not self.closed:
-            d = arraytools.length(self.coords[0]-self.coords[-1])
+            d = at.length(self.coords[0]-self.coords[-1])
             if d < atol:
                 self.coords = self.coords[:-1]
                 ret = True
