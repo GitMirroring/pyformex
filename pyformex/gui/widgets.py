@@ -2584,9 +2584,14 @@ class FileDialog(QtWidgets.QFileDialog):
     timeout = accept_any
 
 
-    def __init__(self,path='.',pattern='*',exist=False,multi=False,dir=False,compr=False,button=None,sidebar=None,caption=None,**kargs):
+    def __init__(self,path='.',pattern='*',exist=False,multi=False,dir=False,compr=False,button=None,sidebar=None,caption=None,native=False,**kargs):
         """The constructor shows the widget."""
         QtWidgets.QFileDialog.__init__(self,**kargs)
+        if not native:
+            # native file dialogs can not be customized !!!
+            # therefore we use non-native by default
+            self.setOption(QtWidgets.QFileDialog.DontUseNativeDialog, True)
+
         if os.path.isfile(path):
             self.setDirectory(os.path.dirname(path))
             self.selectFile(path)
@@ -2601,7 +2606,6 @@ class FileDialog(QtWidgets.QFileDialog):
                 mode = QtWidgets.QFileDialog.Directory
             else:
                 mode = QtWidgets.QFileDialog.ExistingFile
-                self.setOption(QtWidgets.QFileDialog.DontUseNativeDialog, True)
                 l = self.findChild(QtWidgets.QListView, 'listView')
                 l.setSelectionMode(QtWidgets.QAbstractItemView.MultiSelection)
                 c = self.findChild(QtWidgets.QTreeView)
@@ -2731,8 +2735,6 @@ class GeometryFileDialog(FileDialog):
             pattern = 'pgf'
         FileDialog.__init__(self, path, pattern, exist, **kargs)
         grid = self.layout()
-        if pf.PY3:
-            print(grid)
         nr = grid.rowCount()
 
         if access is None:
