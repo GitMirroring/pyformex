@@ -848,7 +848,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
 
     if closest:
         d = at.length((pts-q[lineids]))
-        ind = ma.masked_values(inverseIndex(lineids.reshape(-1,1)),-1)
+        ind = ma.masked_values(at.inverseIndex(lineids.reshape(-1,1)),-1)
         d = ma.array(d[ind],mask=ind<0).argmin(axis=1)
         ind = ind[arange(ind.shape[0]),d].compressed()
         pts = pts[ind]
@@ -859,7 +859,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
 
     # This option has been tested only with closest=True
     if reorder:
-        hitsxline = inverseIndex(lineids.reshape(-1,1))
+        hitsxline = at.inverseIndex(lineids.reshape(-1,1))
         j = j[hitsxline[where(hitsxline>-1)]]
         lineids = lineids[hitsxline[where(hitsxline>-1)]]
         cellids = cellids[hitsxline[where(hitsxline>-1)]]
