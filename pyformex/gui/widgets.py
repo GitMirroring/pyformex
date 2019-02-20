@@ -2593,10 +2593,7 @@ class FileDialog(QtWidgets.QFileDialog):
         else:
             self.setDirectory(path)
         pattern = utils.fileDescription(pattern,compr)
-        if isinstance(pattern, str):
-            self.setFilter(pattern)
-        else: # should be a list of patterns
-            self.setFilters(pattern)
+        self.setFilters(pattern)
         if dir:
             if caption is None:
                 caption = "Select a directory"
@@ -2641,6 +2638,27 @@ class FileDialog(QtWidgets.QFileDialog):
         if sidebar:
             sidebarfiles.extend(sidebar)
         self.setSidebarUrls(fileUrls(sidebarfiles))
+
+
+    def setFilters(self,patterns):
+        """Set filter based on name patterns.
+
+        Parameters
+        ----------
+        patterns: list of str
+            Each string has the format 'DESCRIPTION (PATTERNS)'
+            where DESCRIPTION is a text describing the file type
+            and PATTERNS is one or more filename matching patterns,
+            separated by blanks.
+
+        See Also
+        --------
+        :func:`utils.fileDescriptions': predefined patterns for most
+            common file types.
+        """
+        if isinstance(patterns,str):
+            patterns = [ patterns ]
+        return QtWidgets.QFileDialog.setNameFilters(self,patterns)
 
 
     def show(self,timeout=None,timeoutfunc=None,modal=False):
@@ -2713,6 +2731,8 @@ class GeometryFileDialog(FileDialog):
             pattern = 'pgf'
         FileDialog.__init__(self, path, pattern, exist, **kargs)
         grid = self.layout()
+        if pf.PY3:
+            print(grid)
         nr = grid.rowCount()
 
         if access is None:

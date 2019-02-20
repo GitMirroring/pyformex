@@ -23,6 +23,14 @@
   along with this program.  If not, see http://www.gnu.org/licenses/.
 
 
+pyFormex 1.0.5.x Releasenotes
+=============================
+
+- Improved performance of Mesh.frontWalk and Mesh.adjacentTo
+- New example Seed
+- Improved documentation (reference manual)
+
+
 pyFormex 1.0.5  Releasenotes
 ============================
 

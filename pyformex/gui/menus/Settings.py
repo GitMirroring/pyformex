@@ -349,10 +349,11 @@ def setRendering():
         dia['material'].setEnabled(on)
 
     def updateLightParams(matname):
+        if dia is None:
+            return
         matname=str(matname)
         mat = pf.GUI.materials[matname]
         val = utils.prefixDict(mat.dict(), 'material/')
-        print("UPDATE", val)
         dia.updateData(val)
 
     def close():
