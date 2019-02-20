@@ -91,7 +91,7 @@ if pf.PY3:
 
         def __init__(self,f,try_resolve=True):
             """Initialize the Unpickler"""
-            pickle.Unpickler.__init__(self,f)
+            pickle.Unpickler.__init__(self,f,encoding='latin1')
             if try_resolve:
                 self.find_class = find_class
             else:
