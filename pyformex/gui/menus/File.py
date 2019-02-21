@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -73,6 +73,7 @@ def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
     if not fn.endswith('.pyf'):
         fn += '.pyf'
     access = res.acc
+    protocol = res.pro
     compression = res.cpr
     convert = res.cvt
     signature = pf.fullVersion()
@@ -81,7 +82,7 @@ def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
     print("Opening project %s" % fn)
     pf.GUI.setBusy() # loading  may take a while
     try:
-        proj = project.Project(fn, access=access, convert=convert, signature=signature, compression=compression)
+        proj = project.Project(fn, access=access, convert=convert, signature=signature, compression=compression, protocol=protocol)
         if proj.signature != signature:
             pf.warning("The project was written with %s, while you are now running %s. If the latter is the newer one, this should probably not cause any problems. Saving is always done in the current format of the running version. Save your project and this message will be avoided on the next reopening." % (proj.signature, signature))
     except:
@@ -292,13 +293,21 @@ def saveProject():
 def saveAsProject():
     """Save the current project under a new name.
 
-    A new project file is created, with the contents of the  current project.
-    The new project file becaomes the current one.
+    A new project file is created, with the contents of the current project.
+    The new project file becomes the current one.
     """
     proj = openProject(pf.PF.filename, exist=False, access=['w'], default='w')
+    #
+    #
+    # TODO: can we do proj.update(pf.PF) and pf.PF = proj instead ?
+    #
     if proj is not None: # even if empty
         pf.PF.filename = proj.filename
         pf.PF.gzip = proj.gzip
+        pf.PF.access = proj.access
+        pf.PF.signature = proj.signature
+        pf.PF.mode = proj.mode
+        pf.PF.protocol = proj.protocol
         saveProject()
     if pf.PF.filename is not None:
         updateSettings({
