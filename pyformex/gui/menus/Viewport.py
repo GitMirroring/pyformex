@@ -56,16 +56,15 @@ def setTriade():
 def setGrid():
     res = draw.askItems([
         _I('grid', True, text='Show grid'),
-        _I('d', 30, text='Distance between grid lines'),
+        _I('d', 100, text='Distance between grid lines'),
         _I('s', 0, text='Total grid size (0=canvas size)'),
         _I('lw',1, text='Line width'),
-        _I('lc1','black',itemtype='color',text='Line color'),
-        _I('lc2','darkgrey',itemtype='color',text='Line color'),
+        _I('lc','black',itemtype='color',text='Line color'),
         _I('ontop', False),
         ])
     if res:
         s = res['s'] if res['s'] >= 1 else None
-        draw.setGrid(on=res['grid'],d=res['d'],s=s,linewidth=res['lw'],ontop=res['ontop'],color=(res['lc1'],res['lc2']),lighting=False)
+        draw.setGrid(on=res['grid'],d=res['d'],s=s,linewidth=res['lw'],ontop=res['ontop'],color=res['lc'],lighting=False)
 
 
 def setBgColor():
