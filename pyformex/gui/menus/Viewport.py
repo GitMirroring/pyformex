@@ -60,11 +60,19 @@ def setGrid():
         _I('s', 0, text='Total grid size (0=canvas size)'),
         _I('lw',1, text='Line width'),
         _I('lc','black',itemtype='color',text='Line color'),
+        _I('twocolor',False),
+        _I('lc2','grey80',itemtype='color',text='Second line color'),
         _I('ontop', False),
+        ],enablers=[
+            ('twocolor',True,'lc2')
         ])
     if res:
         s = res['s'] if res['s'] >= 1 else None
-        draw.setGrid(on=res['grid'],d=res['d'],s=s,linewidth=res['lw'],ontop=res['ontop'],color=res['lc'],lighting=False)
+        if res['twocolor']:
+            color = (res['lc'],res['lc2'])
+        else:
+            color = res['lc']
+        draw.setGrid(on=res['grid'],d=res['d'],s=s,linewidth=res['lw'],ontop=res['ontop'],color=color,lighting=False)
 
 
 def setBgColor():
