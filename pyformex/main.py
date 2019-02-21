@@ -568,11 +568,15 @@ def parseArguments(args):
        )
     MO("--debug",
        action="store", dest="debug", default='',
-       help="Display debugging information to sys.stdout. The value is a comma-separated list of (case-insensitive) strings corresponding with the attributes of the DebugLevels class. The individual values are OR-ed together to produce a final debug value. The special value 'all' can be used to switch on all debug info.",
+       help="Display debugging information to sys.stdout. The value is a comma-separated list of (case-insensitive) debgu items. Use option --debugitems to list  them. The special value 'all' can be used to switch on all debug info.",
        )
     MO("--debuglevel",
        action="store", dest="debuglevel", type=int, default=0,
        help="Display debugging info to sys.stdout. The value is an int with the bits of the requested debug levels set. A value of -1 switches on all debug info. If this option is used, it overrides the --debug option.",
+       )
+    MO("--debugitems",
+       action="store_true", dest="debugitems", default=False,
+       help="Show all available debug items. Each of these can be used with the -debug option.",
        )
     MO("--mesa",
        action="store_true", dest="mesa", default=False,
@@ -728,6 +732,10 @@ def processReportOptions():
 
     if pf.options.listmodules is not None:
         print('\n'.join(list_modules(pf.options.listmodules)))
+        ret = True
+
+    if pf.options.debugitems:
+        print(pf.debugItems())
         ret = True
 
     if pf.options.pytest is not None:

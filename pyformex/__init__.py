@@ -302,8 +302,8 @@ class DebugLevels(object):
     INFO, WARNING, OPTION, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW, \
           CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, \
           PROJECT, WEBGL, MULTI, LEGACY, OPENGL2, PLUGIN, UNICODE, FONT, \
-          VTK, DOCTEST = \
-          [ 2 ** i for i in range(29) ]
+          PGF, VTK, DOCTEST = \
+          [ 2 ** i for i in range(30) ]
 
 try:
     # Python2 stores the local variable 'i'
@@ -313,6 +313,11 @@ except:
     pass
 
 DEBUG = DebugLevels
+
+
+def debugItems():
+    """Return all existing debug items"""
+    return [ k.lower() for k in dir(DebugLevels) if not k.startswith('_') ]
 
 
 def debugLevel(sl):
