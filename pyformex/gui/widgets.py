@@ -2725,7 +2725,7 @@ class GeometryFileDialog(FileDialog):
 
     """
     def __init__(self,path=None,pattern=None,exist=False,
-                 sep=' ', compression=4,
+                 mode='binary', compression=4,
                  access=None,default=None,convert=True,
                  **kargs):
         """Create the dialog."""
@@ -2751,8 +2751,8 @@ class GeometryFileDialog(FileDialog):
         ##     nr += 1
 
         if not exist:
-            self.sep = InputString("Data separator (empty means binary)", sep,tooltip="This string will be used as separator between any two data. Standard is a single blank, for ascii format. Specifying an empty string will force binary format.")
-            grid.addWidget(self.sep, nr, 0, 1, -1)
+            self.mod = InputRadio("Mode", mode, choices=['binary','ascii','short lines ascii'],tooltip="'binary' produces smaller files, 'short lines ascii' is easier to edit, 'ascii' types may be compressed to produce smaller files")
+            grid.addWidget(self.mod, nr, 0, 1, -1)
             nr += 1
 
             self.cpr = InputSlider("Compression level (0-9)", compression, min=0, max=9, ticks=1)
@@ -2766,19 +2766,19 @@ class GeometryFileDialog(FileDialog):
 
         Returns a Dict or dict.
         If the user accepts the results, a Dict with the following entries
-        is returned: fn, acc, and optional sep, cpr, cvt
+        is returned: fn, acc, and optional mod, cpr, cvt
         If the user hits CANCEL or ESC, an empty dict is returned.
         """
         res = FileDialog.getResults(self,timeout)
         if res:
-            res.acc = self.acc.value()
-            if hasattr(self, 'sep'):
-                res.sep = self.sep.value()
+            res.access = self.acc.value()
+            if hasattr(self, 'mod'):
+                res.mode = self.mod.value()
             if hasattr(self, 'cpr'):
-                res.cpr = self.cpr.value()
+                res.compression = self.cpr.value()
             if hasattr(self, 'cvt'):
                 res.cvt = self.cvt.value()
-            print(res)
+            #print(res)
             return res
 
         else:

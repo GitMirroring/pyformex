@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -300,7 +300,7 @@ def readInp(fn=None):
         return
 
 
-def writeGeometry(obj,filename,filetype=None,sep=' ',shortlines=False,compr=False):
+def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
     """Write the geometry items in objdict to the specified file.
 
     Returns the number of objects written.
@@ -313,6 +313,8 @@ def writeGeometry(obj,filename,filetype=None,sep=' ',shortlines=False,compr=Fals
     ext = '.'+filetype
 
     if ext in utils.fileExtensions('pgf',compr=compr):
+        sep = '' if kargs['mode']=='binary' else ' '
+        shortlines = kargs['mode'].startswith('short')
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
     elif ext in utils.fileExtensions('obj',compr=compr) or \
@@ -341,32 +343,40 @@ def writeGeometry(obj,filename,filetype=None,sep=' ',shortlines=False,compr=Fals
     return nobj
 
 
-def exportGeometry(types=['pgf', 'all'],mode='multi',sep=' ',shortlines=False,compr=False):
-    """Write geometry to file."""
-    selection.ask(mode=mode)
+def exportGeometry(types,selmode,compr=False,**kargs):
+    """Write geometry to file.
+
+    mode: 'multi' allows writing more than one object
+    """
+    if not selection.check():
+        selection.ask(mode=selmode)
     if not selection.check():
         return
 
     cur = pf.cfg['workdir']
-    fn = askNewFilename(cur=cur, filter=types,compr=compr)
-    if fn:
+    res = askFile(cur=cur, filter=types, exist=False, compr=compr, **kargs)
+    if res:
+        fn = res['fn']
+        del res['fn']
         print("Writing geometry file %s" % fn)
-        res = writeGeometry(selection.odict(), fn, sep=sep, shortlines=shortlines,compr=compr)
+        res = writeGeometry(selection.odict(), fn, compr=compr, **res)
         print("Contents: %s" % res)
 
 
 def exportPgf():
-    exportGeometry('pgf', compr=True)
-def exportPgfShortlines():
-    exportGeometry('pgf', shortlines=True,compr=True)
-def exportPgfBinary():
-    exportGeometry('pgf', sep='',compr=True)
+    kargs = {
+        'compr' : True,
+        'compression' : 4,
+        'mode' : 'binary',
+    }
+    exportGeometry('pgf', 'multi', **kargs)
+
 def exportOff():
-    exportGeometry(['off'], mode='single')
+    exportGeometry('off', 'single')
 def exportObj():
-    exportGeometry(['obj'], mode='single')
+    exportGeometry('obj', 'single')
 def exportPly():
-    exportGeometry(['ply'], mode='single')
+    exportGeometry('ply', 'single')
 
 
 def convertGeometryFile():
@@ -1182,11 +1192,10 @@ def create_menu():
             ]),
         ("&Export ", [
             (utils.fileDescription('pgf'), exportPgf),
-            ("pyFormex Geometry File (binary)", exportPgfBinary),
-            ("pyFormex Geometry File with short lines", exportPgfShortlines),
-            (utils.fileDescription('obj'), exportObj),
             (utils.fileDescription('off'), exportOff),
-            (utils.fileDescription('ply'), exportPly),
+            (utils.fileDescription('obj'), exportObj),
+        # commented out because currently broken
+        #   (utils.fileDescription('ply'), exportPly),
             ]),
         ("&Select ", [
             ('Any', set_selection),

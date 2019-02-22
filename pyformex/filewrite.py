@@ -42,7 +42,7 @@ from pyformex import utils
 
 
 if pf.PY3:
-    # We can not use the accelerated functions yet
+    # We can not use the accelerated functions
     from pyformex.lib.misc_e import tofile_int32, tofile_float32
 else:
     from pyformex.lib import misc
@@ -87,7 +87,9 @@ def writeData(fil,data,sep='',fmt=None,end=''):
       value is a newline character.
     """
     kind = data.dtype.kind
-    if fmt is None:
+    if isinstance(fmt,dict):
+        fmt = fmt.get(kind,None)
+    if not fmt or  '%' not in fmt:
         data.tofile(fil, sep)
     else:
         val = data.reshape(-1, data.shape[-1])

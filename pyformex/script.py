@@ -973,6 +973,7 @@ def writeGeomFile(filename,objects,sep=' ',mode='w',shortlines=False,**kargs):
 
     Returns the number of objects written to the file.
     """
+    pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (filename,sep,shortlines,kargs),pf.DEBUG.PGF)
     print("Writing PGF file '%s'" % os.path.abspath(filename))
     f = geomfile.GeometryFile(filename, mode, sep=sep,**kargs)
     # TODO: shis option could goto into GeometryFile

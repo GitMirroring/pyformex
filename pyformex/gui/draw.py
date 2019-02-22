@@ -334,7 +334,7 @@ def dialogTimedOut():
     return _dialog_result == widgets.TIMEOUT
 
 
-def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True,timeout=None,caption=None,sidebar=None):
+def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True,timeout=None,caption=None,sidebar=None,**kargs):
     """Ask for a file name or multiple file names using a file dialog.
 
     Parameters:
@@ -365,6 +365,7 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
       title.
     - `sidebar`: list of paths. If specified, these will be added to the
       sidebar (in addition to the configured paths).
+    - `kargs`: more arguments for the (specialized) file dialog or for
 
     Returns the result of the file dialog. If the user accepted the selection,
     this will be a Dict with at least a key 'fn' holding the selected
@@ -380,9 +381,9 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
         fn = os.path.basename(cur)
         cur = os.path.dirname(cur)
     if filter == 'pgf':
-        w = widgets.GeometryFileDialog(cur, filter, exist, compr=compr, caption=caption,sidebar=sidebar)
+        w = widgets.GeometryFileDialog(cur, filter, exist, compr=compr, caption=caption,sidebar=sidebar,**kargs)
     else:
-        w = widgets.FileDialog(cur, filter, exist, multi=multi, compr=compr, caption=caption, sidebar=sidebar)
+        w = widgets.FileDialog(cur, filter, exist, multi=multi, compr=compr, caption=caption, sidebar=sidebar,**kargs)
     if fn:
         w.selectFile(fn)
     res = w.getResults(timeout)
@@ -412,6 +413,7 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
             chdir(cur)
     pf.GUI.update()
     pf.app.processEvents()
+    _dialog_result = res
     return res
 
 
@@ -430,13 +432,16 @@ def askFilename(*args,**kargs):
         return None
 
 
-def askNewFilename(cur=None,filter="All files (*.*)",compr=False,timeout=None,caption=None,sidebar=None):
+def askNewFilename(cur=None,filter="All files (*.*)",compr=False,
+                   timeout=None,caption=None,sidebar=None,**kargs):
     """Ask a single new filename.
 
     This is a convenience function for calling askFilename with the
     arguments exist=False.
     """
-    return askFilename(cur=cur, filter=filter, exist=False, multi=False, compr=compr, timeout=timeout, caption=caption, sidebar=sidebar)
+    return askFilename(cur=cur, filter=filter, exist=False, multi=False,
+                       compr=compr, timeout=timeout, caption=caption,
+                       sidebar=sidebar,**kargs)
 
 
 def askDirname(path=None,change=True,byfile=False,caption=None):

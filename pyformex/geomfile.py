@@ -119,7 +119,7 @@ class GeometryFile(object):
     # Always read/write in binary mode
 
     def __init__(self,filename,mode=None,compr=None,level=5,delete_temp=True,
-                 sep=' ',ifmt=' ',ffmt=' ',version=None):
+                 sep=' ',ifmt='',ffmt='',version=None):
         """Create the GeometryFile object."""
         if version is None:
             version = GeometryFile._version_
@@ -238,7 +238,7 @@ class GeometryFile(object):
         """
         if not self.writing:
             raise RuntimeError("File is not opened for writing")
-        filewrite.writeData(self.fil, data, sep)
+        filewrite.writeData(self.fil, data, sep, fmt=self.fmt)
         self.writeline('') # Add a '\n'
 
 
@@ -308,7 +308,7 @@ class GeometryFile(object):
             writefunc = getattr(self, 'write'+geom.__class__.__name__)
         except:
             pf.warning("Can not (yet) write objects of type %s to geometry file: skipping" % type(geom))
-            return 1
+            return 0
 
         if name is None:
             name = geom.attrib.name
@@ -319,16 +319,16 @@ class GeometryFile(object):
             writefunc(geom, name, sep)
         except:
             pf.warning("Error while writing objects of type %s to geometry file: skipping" % type(geom))
-            raise
+            return 0
 
         if geom.attrib and Version(self.version) >= Version('2.0'):
             try:
                 self.writeAttrib(geom.attrib)
             except:
                 pf.warning("Error while writing objects of type %s to geometry file: skipping" % type(geom))
-                raise
+                return 0
 
-        return 0
+        return 1
 
 
     def writeAttrib(self,attrib):
