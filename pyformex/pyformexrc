@@ -239,6 +239,17 @@ marktype = 'sphere'         # type of 3D mark
 wiremode = -1               # which edges to display
 
 
+# Separate section because canvas is under stricter control
+[canvasgrid]
+showgrid = False     # show grid by default
+size = 0             # 0 means size of current canvas ! does not resize !
+spacing = 100        # spacing between lines
+linewidth = 1        # line thickness
+color = 'black'      # line color
+twocolor = False     # use two colors alternately
+color2 = 'grey80'    # second line color
+ontop = True         # show the lines above the rendering
+
 [draw]
 rendermode = 'smooth'    # default rendering mode
 numbersontop = True

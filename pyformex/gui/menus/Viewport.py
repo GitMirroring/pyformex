@@ -54,25 +54,37 @@ def setTriade():
 
 
 def setGrid():
-    res = draw.askItems([
-        _I('grid', True, text='Show grid'),
-        _I('d', 100, text='Distance between grid lines'),
-        _I('s', 0, text='Total grid size (0=canvas size)'),
-        _I('lw',1, text='Line width'),
-        _I('lc','black',itemtype='color',text='Line color'),
-        _I('twocolor',False),
-        _I('lc2','grey80',itemtype='color',text='Second line color'),
-        _I('ontop', False),
+    canvasgrid_settings = dict([
+        (k,pf.cfg['canvasgrid/'+k]) for k in ['showgrid','spacing','size',
+                'linewidth','color','twocolor','color2','ontop']])
+    res = draw.askItems(store=canvasgrid_settings,items=[
+        _I('showgrid',False, text='Show grid'),
+        _I('spacing', text='Distance between grid lines'),
+        _I('size', text='Total grid size (0=canvas size)'),
+        _I('linewidth',text='Line width'),
+        _I('color', itemtype='color',text='Line color'),
+        _I('twocolor',),
+        _I('color2', itemtype='color',text='Second line color'),
+        _I('ontop', ),
+        _I('_save_', False, text='Save as my defaults'),
         ],enablers=[
-            ('twocolor',True,'lc2')
+            ('twocolor',True,'color2')
         ])
     if res:
-        s = res['s'] if res['s'] >= 1 else None
         if res['twocolor']:
-            color = (res['lc'],res['lc2'])
+            color = (res['color'],res['color2'])
         else:
-            color = res['lc']
-        draw.setGrid(on=res['grid'],d=res['d'],s=s,linewidth=res['lw'],ontop=res['ontop'],color=color,lighting=False)
+            color = res['color']
+        s = res['size'] if res['size'] >= 1 else None
+        if res['showgrid']:
+            draw.setGrid(on=res['showgrid'],d=res['spacing'],s=s,linewidth=res['linewidth'],ontop=res['ontop'],color=color,lighting=False)
+        save = res['_save_']
+        del res['showgrid']
+        del res['_save_']
+        res = utils.prefixDict(res,prefix='canvasgrid/')
+        res['_save_'] = save
+        print(res)
+        updateSettings(res)
 
 
 def setBgColor():
