@@ -23,8 +23,8 @@
 ##
 """FieldColor
 
-This examples shows how to use the 'fld:name' color attribute in drawing
-and how to interactively select the colors displayed on an object.
+This examples shows how to interactively change the colors displayed
+on an object.
 """
 from __future__ import absolute_import, division, print_function
 

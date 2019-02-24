@@ -1025,8 +1025,8 @@ class Actor(BaseActor):
             elif color.startswith('fld:'):
                 # get colors from a named field
                 fld = self.object.getField(color[4:])
-                if fld and fld.fldtype == 'node':
-                    color = fld.data
+                if fld:
+                    color = fld.convert('elemn').data
                     colormap = None
                 else:
                     pf.warning("Could not set color from field %s" % color)

@@ -130,13 +130,14 @@ def run():
     if model == 'Dots':
         base = '1:0'
     else:
+        # Do not use: does not work well for large data sets
         base = '4:0123'
     F = Formex(base).replic2(nx,ny).toMesh().reflect(1)  # Image rows are top down, should change in DicomStack
 
     for iz in range(nz):
         color = pixar[:,:,iz] / Float(maxval)
         color = repeat(color[...,newaxis],3).reshape(-1,3)
-        F.addField('node',color,'slice_%s' % iz)
+        F.addField('elemc',color,'slice_%s' % iz)
 
     FA = draw(F, color='fld:slice_0', colormap=None, marksize=dotsize, name='image')
     pf.GUI.setBusy(False)
