@@ -39,11 +39,11 @@ _topics = ['image', 'field']
 _techniques = ['color', 'filename', 'dialog']
 
 from pyformex import utils
-utils.requireModule('gdcm')
+utils.requireModule('pydicom')
 
 from pyformex.gui.draw import *
-from pyformex.plugins.imagearray import DicomStack
 
+from pyformex.plugins.imagearray import DicomStack
 
 def allcloseV(a,**kargs):
     """Check that all values in a have the same value
