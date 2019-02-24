@@ -264,7 +264,9 @@ class Field(object):
         Returns a Field of type `totype`.
         """
         data = None
-        if totype in self.geometry.fieldtypes:
+        if totype == self.fldtype:
+            data = self.data
+        elif totype in self.geometry.fieldtypes:
             if self.fldtype == 'node':
                 if totype == 'elemn':
                     data = self.data[self.geometry.elems]
