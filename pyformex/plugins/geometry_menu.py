@@ -50,6 +50,7 @@ from pyformex.gui.draw import *
 from pyformex.plugins import (
     objects, partition, sectionize, dxf, surface_menu,
     )
+from pyformex.plugins.saveload import savePZF, loadPZF
 
 import os
 
@@ -184,6 +185,9 @@ def readGeometry(filename,filetype=None):
         if filetype == 'pgf':
             res = readGeomFile(filename)
 
+        elif filetype == 'pzf':
+            res = loadPZF(filename)
+
         elif filetype in utils.fileTypes('surface'):
             surf = TriSurface.read(filename)
             name = next(autoName(TriSurface))
@@ -221,7 +225,7 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
     If select and draw are True (default), the selection is drawn.
     """
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'surface', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
     elif isinstance(ftype, list):
         pass
     else:
@@ -244,6 +248,9 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
 
 def importPgf():
     importGeometry(ftype='pgf',compr=True)
+
+def importPzf():
+    importGeometry(ftype='pzf',compr=False)
 
 def importSurface():
     importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'],compr=True)
@@ -317,6 +324,10 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
         shortlines = kargs['mode'].startswith('short')
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
+    elif ext in utils.fileExtensions('pzf',compr=compr):
+        savePZF(filename, **obj)
+        nobj = len(obj)
+
     elif ext in utils.fileExtensions('obj',compr=compr) or \
              ext in utils.fileExtensions('off',compr=compr) or \
              ext in utils.fileExtensions('ply',compr=compr) :
@@ -371,6 +382,8 @@ def exportPgf():
     }
     exportGeometry('pgf', 'multi', **kargs)
 
+def exportPzf():
+    exportGeometry('pzf', 'multi')
 def exportOff():
     exportGeometry('off', 'single')
 def exportObj():
@@ -1176,6 +1189,7 @@ def create_menu():
     MenuData = [
         ("&Import ", [
             (utils.fileDescription('pgf'), importPgf),
+            (utils.fileDescription('pzf')+'(Experimental)', importPzf),
             (utils.fileDescription('surface'), importSurface),
             (utils.fileDescription('tetgen'), importTetgen),
             ("Abaqus/Calculix FE model (*.inp)", importInp),
@@ -1192,6 +1206,7 @@ def create_menu():
             ]),
         ("&Export ", [
             (utils.fileDescription('pgf'), exportPgf),
+            (utils.fileDescription('pzf')+'(Experimental)', exportPzf),
             (utils.fileDescription('off'), exportOff),
             (utils.fileDescription('obj'), exportObj),
         # commented out because currently broken

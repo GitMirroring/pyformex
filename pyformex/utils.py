@@ -335,6 +335,7 @@ file_description = OrderedDict([
     ('postproc', 'Postproc scripts (*_post.py *.post)'),
     ('pyformex', 'pyFormex scripts (*.py *.pye)'),
     ('pyf', 'pyFormex projects (*.pyf)'),
+    ('pzf', 'pyFormex zip files (*.pzf)'),
     ('smesh', 'Tetgen surface mesh files (*.smesh)'),
     ('stl', 'STL files (*.stl)'),
     ('stlb', 'Binary STL files (*.stl)'),  # Use only for output
