@@ -1,4 +1,4 @@
-#
+## $Id$
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -343,7 +343,11 @@ def draw(F,
         pf.debug("SETTING VIEW to %s" % opts.view, pf.DEBUG.DRAW)
         setView(opts.view)
 
-    with busyCursor():
+    pf.GUI.setBusy()
+
+    try:
+        # Catch errors to make sure we can reset busy cursor
+
         pf.app.processEvents()
 
         actors = []
@@ -403,6 +407,9 @@ def draw(F,
         # Make sure next drawing operation is retarded
         if opts.wait:
             pf.GUI.drawlock.lock()
+
+    finally:
+        pf.GUI.setBusy(False)
 
     # Return the created Actor(s)
     return actors
@@ -698,36 +705,37 @@ def drawImage3D(image,nx=0,ny=0,pixel='dot'):
 
     See also :func:`drawImage`.
     """
+    pf.GUI.setBusy()
     from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
     from pyformex.opengl.colors import GLcolorA
 
-    with busyCursor():
-        # Create the colors
-        #print("TYPE %s" % type(image))
-        if isinstance(image,np.ndarray):
-            # undocumented feature: allow direct draw of 2d array
-            color = GLcolorA(image)
-            nx,ny = color.shape[:2]
-            colortable = None
-            print(color)
-        else:
-            image = resizeImage(image, nx, ny)
-            nx, ny = image.width(), image.height()
-            color, colortable = qimage2glcolor(image)
+    # Create the colors
+    #print("TYPE %s" % type(image))
+    if isinstance(image,np.ndarray):
+        # undocumented feature: allow direct draw of 2d array
+        color = GLcolorA(image)
+        nx,ny = color.shape[:2]
+        colortable = None
+        print(color)
+    else:
+        image = resizeImage(image, nx, ny)
+        nx, ny = image.width(), image.height()
+        color, colortable = qimage2glcolor(image)
 
-        # Create a 2D grid of nx*ny elements
-        # !! THIS CAN PROBABLY BE DONE FASTER
-        if isinstance(pixel, Formex) and pixel.nelems()==1:
-            F = pixel
-        elif pixel == 'quad':
-            F = Formex('4:0123')
-        else:
-            F = Formex('1:0')
-        F = F.replicm((nx, ny)).centered()
-        F._imageshape_ = (nx,ny)
+    # Create a 2D grid of nx*ny elements
+    # !! THIS CAN PROBABLY BE DONE FASTER
+    if isinstance(pixel, Formex) and pixel.nelems()==1:
+        F = pixel
+    elif pixel == 'quad':
+        F = Formex('4:0123')
+    else:
+        F = Formex('1:0')
+    F = F.replicm((nx, ny)).centered()
+    F._imageshape_ = (nx,ny)
 
-        # Draw the grid using the image colors
-        FA = draw(F, color=color, colormap=colortable, nolight=True)
+    # Draw the grid using the image colors
+    FA = draw(F, color=color, colormap=colortable, nolight=True)
+    pf.GUI.setBusy(False)
     return FA
 
 

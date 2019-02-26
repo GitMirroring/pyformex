@@ -1,4 +1,4 @@
-#
+# $Id$
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -40,6 +40,7 @@ from pyformex.elements import *
 
 def atExit():
     pf.cfg['gui/autozoomfactor'] = saved_autozoomfactor
+    pf.GUI.setBusy(False)
 
 
 def drawMesh(M):
@@ -53,6 +54,7 @@ def run():
     global saved_autozoomfactor
     saved_autozoomfactor = pf.cfg['gui/autozoomfactor']
 
+    pf.GUI.setBusy()
     pf.cfg['gui/autozoomfactor'] = 2.0
 
     clear()
@@ -128,8 +130,7 @@ def run():
 
         A = None
         for i in range(n):
-            with busyCursor():
-                carpet(M)
+            carpet(M)
             B = pf.canvas.actors[-1:]
             if A:
                 undraw(A)
@@ -149,8 +150,7 @@ def run():
         canvasSize(nx*200, ny*200)
         print("just saving image")
         from pyformex.gui import image, guimain
-        with busyCursor():
-            carpet(M)
+        carpet(M)
         image.save('testje2.png')
         #return(all=True)
         guimain.quitGUI()

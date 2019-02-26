@@ -728,6 +728,7 @@ class Gui(QtWidgets.QMainWindow):
 
     def setBusy(self,busy=True,force=False):
         if busy:
+            #pf.app.setOverrideCursor(QtGui.QCursor(QtCore.Qt.WaitCursor))
             pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
         else:
             pf.app.restoreOverrideCursor()
@@ -965,7 +966,8 @@ class Gui(QtWidgets.QMainWindow):
         pf.canvas.cancel_selection()
         pf.canvas.cancel_draw()
         draw.clear_canvas()
-        self.resetCursor()
+        #draw.wakeup()
+        self.setBusy(False)
 
 
     def onExit(self, func):
@@ -1498,7 +1500,10 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # cleanup
     if splash is not None:
         splash.showMessage("Set status bar");
+    pf.GUI.setBusy(False)         # HERE
     pf.GUI.addStatusBarButtons()
+
+    pf.GUI.setBusy(False)        # OR HERE
 
     pf.debug("Showing the GUI", pf.DEBUG.GUI)
     if splash is not None:

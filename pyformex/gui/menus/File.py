@@ -80,10 +80,16 @@ def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
 
     # OK, we have all data, now create/open the project
     print("Opening project %s" % fn)
-    with busyCursor(): # loading  may take a while
+    pf.GUI.setBusy() # loading  may take a while
+    try:
         proj = project.Project(fn, access=access, convert=convert, signature=signature, compression=compression, protocol=protocol)
         if proj.signature != signature:
             pf.warning("The project was written with %s, while you are now running %s. If the latter is the newer one, this should probably not cause any problems. Saving is always done in the current format of the running version. Save your project and this message will be avoided on the next reopening." % (proj.signature, signature))
+    except:
+        proj = None
+        raise
+    finally:
+        pf.GUI.setBusy(False)
 
     proj.hits = 0
     pf.debug("START COUNTING HITS", pf.DEBUG.PROJECT)
@@ -277,10 +283,11 @@ def saveProject():
     """
     if pf.PF.filename is not None:
         print("Saving Project contents: %s" % pf.PF.contents())
-        with busyCursor():
-            # Always put the current version is projects saved from file menu!
-            pf.PF.signature = pf.fullVersion()
-            pf.PF.save()
+        pf.GUI.setBusy()
+        # Always put the current version is projects saved from file menu!
+        pf.PF.signature = pf.fullVersion()
+        pf.PF.save()
+        pf.GUI.setBusy(False)
 
 
 def saveAsProject():
@@ -544,28 +551,31 @@ def createMovieInteractive():
     if not res:
         return
 
-    with busyCursor():
-        image.createMovie(**res)
+    pf.GUI.setBusy()
+    image.createMovie(**res)
+    pf.GUI.setBusy(False)
+
 
 
 #
 # TODO: this no longer works with the new webgl; should redo
 #
-# def exportPGF():
-#     """Export the current scene to PGF"""
-#     from pyformex.plugins.webgl import WebGL
-#     fn = draw.askNewFilename(pf.cfg['workdir'], ['pgf', 'all'])
-#     if fn:
-#         with busyCursor():
-#             print("Exporting current scene to %s" % fn)
-#             fn = os.path.basename(fn)
-#             if not fn.endswith('.pgf'):
-#                 fn += '.pgf'
-#             name = utils.projectName(fn)
-#             W = WebGL(name)
-#             W.addScene()
-#             res = W.exportPGF(fn, sep='')
-#             print("Contents: %s" % res)
+## def exportPGF():
+##     """Export the current scene to PGF"""
+##     from pyformex.plugins.webgl import WebGL
+##     fn = draw.askNewFilename(pf.cfg['workdir'], ['pgf', 'all'])
+##     if fn:
+##         pf.GUI.setBusy()
+##         print("Exporting current scene to %s" % fn)
+##         fn = os.path.basename(fn)
+##         if not fn.endswith('.pgf'):
+##             fn += '.pgf'
+##         name = utils.projectName(fn)
+##         W = WebGL(name)
+##         W.addScene()
+##         res = W.exportPGF(fn, sep='')
+##         print("Contents: %s" % res)
+##         pf.GUI.setBusy(False)
 
 
 last_exported_webgl = None

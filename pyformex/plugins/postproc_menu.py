@@ -686,8 +686,9 @@ I strongly recommend you to cancel the operation now.
             return
 
         # import the results DB
-        with busyCursor():
-            runScript(fn)
+        pf.GUI.setBusy(True)
+        runScript(fn)
+        pf.GUI.setBusy(False)
 
         ### check whether the import succeeded
         name = FeResult._name_

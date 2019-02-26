@@ -1,4 +1,4 @@
-#
+# $Id$
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -31,11 +31,11 @@ to import it.
 from __future__ import absolute_import, division, print_function
 
 import numpy as np
-from contextlib import contextmanager
 
 import pyformex as pf
+
 from pyformex import utils
-from pyformex.gui import widgets, QtCore
+from pyformex.gui import widgets
 
 # Things that we want in the scripting language
 Dialog = widgets.InputDialog
@@ -49,16 +49,6 @@ from pyformex.gui import image
 
 
 #################### Interacting with the user ###############################
-
-
-@contextmanager
-def busyCursor():
-    pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
-    try:
-        yield pf.app.overrideCursor()
-    finally:
-        pf.app.restoreOverrideCursor()
-        pf.GUI.processEvents()
 
 
 def exitGui(res=0):
@@ -1183,14 +1173,15 @@ def exportWebGL(fn,createdby=50,**kargs):
     """
     from pyformex.plugins.webgl import WebGL
     print("Exporting current scene to %s" % fn)
-    with busyCursor():
-        if os.path.isabs(fn):
-            chdir(os.path.dirname(fn))
-        fn = os.path.basename(fn)
-        name = utils.projectName(fn)
-        W = WebGL(name=name,**kargs)
-        W.addScene(name)
-        fn = W.export(createdby=createdby)
+    pf.GUI.setBusy()
+    if os.path.isabs(fn):
+        chdir(os.path.dirname(fn))
+    fn = os.path.basename(fn)
+    name = utils.projectName(fn)
+    W = WebGL(name=name,**kargs)
+    W.addScene(name)
+    fn = W.export(createdby=createdby)
+    pf.GUI.setBusy(False)
     return fn
 
 
@@ -1209,32 +1200,32 @@ def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,autho
 
     from pyformex.plugins.webgl import WebGL
     ret = None
-    with busyCursor():
-        if fn is not None:
-            if the_multiWebGL is not None:
-                the_multiWebGL.export()
-                the_multiWebGL = None
-
-            print("OK",the_multiWebGL)
-
-            if os.path.isabs(fn):
-                chdir(os.path.dirname(fn))
-            fn = os.path.basename(fn)
-            proj = utils.projectName(fn)
-            print("PROJECT %s" % proj)
-            the_multiWebGL = WebGL(proj, title=title, description=description,
-                                   keywords=keywords, author=author)
-
+    pf.GUI.setBusy()
+    if fn is not None:
         if the_multiWebGL is not None:
-            if name is not None:
-                print("Exporting current scene to %s" % the_multiWebGL.name)
-                the_multiWebGL.addScene(name)
+            the_multiWebGL.export()
+            the_multiWebGL = None
 
-            elif fn is None: # No name, and not just starting
-                print("Finishing export of %s" % the_multiWebGL.name)
-                ret = the_multiWebGL.export(createdby=createdby)
-                the_multiWebGL = None
+        print("OK",the_multiWebGL)
 
+        if os.path.isabs(fn):
+            chdir(os.path.dirname(fn))
+        fn = os.path.basename(fn)
+        proj = utils.projectName(fn)
+        print("PROJECT %s" % proj)
+        the_multiWebGL = WebGL(proj, title=title, description=description, keywords=keywords, author=author)
+
+    if the_multiWebGL is not None:
+        if name is not None:
+            print("Exporting current scene to %s" % the_multiWebGL.name)
+            the_multiWebGL.addScene(name)
+
+        elif fn is None: # No name, and not just starting
+            print("Finishing export of %s" % the_multiWebGL.name)
+            ret = the_multiWebGL.export(createdby=createdby)
+            the_multiWebGL = None
+
+    pf.GUI.setBusy(False)
     return ret
 
 
