@@ -174,8 +174,7 @@ def readGeometry(filename,filetype=None):
     'inp': Abaqus and CalculiX input format
     'tetgen':
     """
-    pf.GUI.setBusy(True)
-    try:
+    with busyCursor():
         res = {}
         if filetype is None:
             filetype,compr = utils.fileTypeComprFromExt(filename)
@@ -211,8 +210,6 @@ def readGeometry(filename,filetype=None):
 
         else:
             error("Can not import from file %s of type %s" % (filename, filetype))
-    finally:
-        pf.GUI.setBusy(False)
 
     return res
 
@@ -280,15 +277,14 @@ def importModel(fn=None):
     if isinstance(fn, str):
         fn = [fn]
 
-    pf.GUI.setBusy(True)
-    for f in fn:
-        d = fileread.readMeshFile(f)
-        modelname = os.path.basename(f).replace('.mesh', '')
-        export({modelname:d})
-        M = fileread.extractMeshes(d)
-        names = [ "%s-%d"%(modelname, i) for i in range(len(M)) ]
-        export2(names, M)
-    pf.GUI.setBusy(False)
+    with busyCursor():
+        for f in fn:
+            d = fileread.readMeshFile(f)
+            modelname = os.path.basename(f).replace('.mesh', '')
+            export({modelname:d})
+            M = fileread.extractMeshes(d)
+            names = [ "%s-%d"%(modelname, i) for i in range(len(M)) ]
+            export2(names, M)
 
 
 def readInp(fn=None):
@@ -300,11 +296,9 @@ def readInp(fn=None):
         if not fn:
             return
 
-        pf.GUI.setBusy(True)
-        for f in fn:
-            fileread.convertInp(f)
-        pf.GUI.setBusy(False)
-        return
+        with busyCursor():
+            for f in fn:
+                fileread.convertInp(f)
 
 
 def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):

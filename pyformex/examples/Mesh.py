@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -67,9 +67,6 @@ _topics = ['geometry', 'mesh']
 _techniques = ['extrude', 'border', 'pause']
 
 from pyformex.gui.draw import *
-def atExit():
-    #print "THIS IS THE EXIT FUNC"
-    pf.GUI.setBusy(False)
 
 
 def run():

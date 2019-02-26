@@ -522,6 +522,7 @@ def runScript(fn,argv=[]):
     msg = "Finished script %s in %s seconds" % (fn, t.seconds())
     if pf.GUI:
         pf.GUI.board.write(msg, color='red')
+        pf.GUI.resetCursor()
     else:
         print(msg)
     return res
@@ -622,6 +623,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
     msg = "Finished %s in %s seconds" % (appname, t.seconds())
     if pf.GUI:
         pf.GUI.board.write(msg, color='green')
+        pf.GUI.resetCursor()
     else:
         print(msg)
     pf.debug("Memory: %s" % vmSize(), pf.DEBUG.MEM)
