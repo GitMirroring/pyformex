@@ -889,7 +889,7 @@ class Canvas(object):
         if self.triade:
             self.removeTriade()
         if triade:
-            from pyformex.opengl.draw import draw
+            from pyformex.gui.draw import draw
             self.triade = None
             x, y, w, h = GL.glGetIntegerv(GL.GL_VIEWPORT)
             if pos[0] == 'l':

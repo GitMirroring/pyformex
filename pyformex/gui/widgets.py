@@ -2657,7 +2657,7 @@ class FileDialog(QtWidgets.QFileDialog):
 
         See Also
         --------
-        :func:`utils.fileDescriptions': predefined patterns for most
+        :func:`utils.fileDescriptions`: predefined patterns for most
             common file types.
         """
         if isinstance(patterns,str):

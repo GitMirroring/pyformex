@@ -34,8 +34,10 @@
 # serve to show the default.
 
 import sys, os
-from distutils.version import LooseVersion as SaneVersion
+from sphinx.util import logging
+logger = logging.getLogger(__name__)
 
+from distutils.version import LooseVersion as SaneVersion
 # If your documentation needs a minimal Sphinx version, state it here.
 needs_sphinx = '1.4'
 

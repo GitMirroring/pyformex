@@ -151,11 +151,9 @@ def ship_section_init(secname,modname):
 def filter_local(name,fullname):
     """Filter definitions to include in doc
 
-    We only include names defined in the module itself, except
-    for the gui.draw module, where we also include the defines from
-    openg.draw
+    We only include names defined in the module itself.
     """
-    return name.__module__ == fullname or (fullname == 'pyformex.gui.draw' and name.__module__ == 'pyformex.opengl.draw')
+    return name.__module__ == fullname
 
 
 def filter_names(info):
