@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -153,58 +153,6 @@ def pick_matrix(x, y, w, h, viewport):
     m[3, 0] = (viewport[2] + 2.0 * (viewport[0] - x)) / w;
     m[3, 1] = (viewport[3] + 2.0 * (viewport[1] - y)) / h;
     return m
-
-
-
-
-built_in_views = {
-    'front': (0., 0., 0.),
-    'back': (180., 0., 0.),
-    'right': (90., 0., 0.),
-    'left': (270., 0., 0.),
-    'top': (0., 90., 0.),
-    'bottom': (0., -90., 0.),
-    'iso0': (45., 45., 0.),
-    'iso1': (45., 135., 0.),
-    'iso2': (45., 225., 0.),
-    'iso3': (45., 315., 0.),
-    'iso4': (-45., 45., 0.),
-    'iso5': (-45., 135., 0.),
-    'iso6': (-45., 225., 0.),
-    'iso7': (-45., 315., 0.),
-    }
-
-
-
-
-
-
-class ViewAngles(dict):
-    """A dict to keep named camera angle settings.
-
-    This class keeps a dictionary of named angle settings. Each value is
-    a tuple of (longitude, latitude, twist) camera angles.
-    This is a static class which should not need to be instantiated.
-
-    There are seven predefined values: six for looking along global
-    coordinate axes, one isometric view.
-    """
-
-    def __init__(self,data = built_in_views):
-       dict.__init__(self, data)
-       self['iso'] = self['iso0']
-
-
-    def get(self, name):
-        """Get the angles for a named view.
-
-        Returns a tuple of angles (longitude, latitude, twist) if the
-        named view was defined, or None otherwise
-        """
-        return dict.get(self, name, None)
-
-
-view_angles = ViewAngles()
 
 
 class Camera(object):
