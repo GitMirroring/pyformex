@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -100,47 +100,45 @@ def run():
 
     print("Number of files: %s" % len(files))
 
-    pf.GUI.setBusy()
-    DS = DicomStack(files)
-    pf.GUI.setBusy(False)
+    with busyCursor():
+        DS = DicomStack(files)
     print("z-value of the slices:]n",DS.zvalue())
 
     raw = ack("Use RAW values instead of Hounsfield?")
 
-    pf.GUI.setBusy()
-    pixar = DS.pixar(raw).astype(Float)  # TODO: Set in DicomStack
-    print(pixar.shape)
-    print("Data: %s (%s..%s)" % (pixar.dtype,pixar.min(),pixar.max()))
-    scale = DS.spacing()
-    origin = DS.origin()
-    zscale = origin[1:,2] - origin[:-1,2]
-    if allcloseV(scale) and allcloseV(origin[:,:2]) and allcloseV(zscale):
-        scale = scale[0]
-        scale[2] = zscale[0]
-        print("Scale: %s " % scale)
-    else:
-        print("Scale/origin is not uniform!")
+    with busyCursor():
+        pixar = DS.pixar(raw).astype(Float)  # TODO: Set in DicomStack
+        print(pixar.shape)
+        print("Data: %s (%s..%s)" % (pixar.dtype,pixar.min(),pixar.max()))
+        scale = DS.spacing()
+        origin = DS.origin()
+        zscale = origin[1:,2] - origin[:-1,2]
+        if allcloseV(scale) and allcloseV(origin[:,:2]) and allcloseV(zscale):
+            scale = scale[0]
+            scale[2] = zscale[0]
+            print("Scale: %s " % scale)
+        else:
+            print("Scale/origin is not uniform!")
 
-    maxval = pixar.max()
-    nx,ny,nz = pixar.shape
+        maxval = pixar.max()
+        nx,ny,nz = pixar.shape
 
-    # Create a 2D grid of nx*ny elements
-    model = 'Dots'
-    dotsize = 3
-    if model == 'Dots':
-        base = '1:0'
-    else:
-        # Do not use: does not work well for large data sets
-        base = '4:0123'
-    F = Formex(base).replic2(nx,ny).toMesh().reflect(1)  # Image rows are top down, should change in DicomStack
+        # Create a 2D grid of nx*ny elements
+        model = 'Dots'
+        dotsize = 3
+        if model == 'Dots':
+            base = '1:0'
+        else:
+            # Do not use: does not work well for large data sets
+            base = '4:0123'
+        F = Formex(base).replic2(nx,ny).toMesh().reflect(1)  # Image rows are top down, should change in DicomStack
 
-    for iz in range(nz):
-        color = pixar[:,:,iz] / Float(maxval)
-        color = repeat(color[...,newaxis],3).reshape(-1,3)
-        F.addField('elemc',color,'slice_%s' % iz)
+        for iz in range(nz):
+            color = pixar[:,:,iz] / Float(maxval)
+            color = repeat(color[...,newaxis],3).reshape(-1,3)
+            F.addField('elemc',color,'slice_%s' % iz)
 
-    FA = draw(F, color='fld:slice_0', colormap=None, marksize=dotsize, name='image')
-    pf.GUI.setBusy(False)
+        FA = draw(F, color='fld:slice_0', colormap=None, marksize=dotsize, name='image')
 
     nframes = nz
     frame = 0

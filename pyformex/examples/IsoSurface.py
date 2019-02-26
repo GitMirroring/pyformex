@@ -98,17 +98,16 @@ def run():
             files = files[::step]
             print(files)
 
-        pf.GUI.setBusy()
-        if ans == 1:
-            data = loadImages(files)
-            scale = ones(3)
-        else:
-            data, scale = ia.dicom2numpy(files)
-            print("Spacing: %s" % scale)
-            # normalize
-            dmin, dmax = data.min(), data.max()
-            data = (data-dmin).astype(float32)/(dmax-dmin)
-        pf.GUI.setBusy(False)
+        with busyCursor():
+            if ans == 1:
+                data = loadImages(files)
+                scale = ones(3)
+            else:
+                data, scale = ia.dicom2numpy(files)
+                print("Spacing: %s" % scale)
+                # normalize
+                dmin, dmax = data.min(), data.max()
+                data = (data-dmin).astype(float32)/(dmax-dmin)
 
         # level at which the isosurface is computed
         res = askItems([
@@ -135,6 +134,8 @@ def run():
 
         # function to generate data: the distance from the origin
         dist = lambda x, y, z: sqrt(x*x+y*y+z*z)
+        # a bit more spectacular:
+        dist = lambda x, y, z: sin(sqrt(x*y*z)/20)
         data = fromfunction(dist, (nz+1, ny+1, nx+1))
         scale = ones(3)
 
@@ -150,16 +151,15 @@ def run():
 
     # Compute the isosurface
     from pyformex.timer import Timer
-    pf.GUI.setBusy()
-    timer = Timer()
-    tri = sf.isosurface(data, level, nproc=4, tet=tet)
-    sec = timer.seconds()
-    print("Got %s triangles in %s seconds" % (len(tri), sec))
-    if len(tri) > 0:
-        S = TriSurface(tri).scale(scale[::-1])
-        draw(S,color=blue,bkcolor=red)
-        export({'isosurf':S})
-    pf.GUI.setBusy(False)
+    with busyCursor():
+        timer = Timer()
+        tri = sf.isosurface(data, level, nproc=4, tet=tet)
+        sec = timer.seconds()
+        print("Got %s triangles in %s seconds" % (len(tri), sec))
+        if len(tri) > 0:
+            S = TriSurface(tri).scale(scale[::-1])
+            draw(S,color=blue,bkcolor=red)
+            export({'isosurf':S})
 
 
 # The following is to make it work as a script

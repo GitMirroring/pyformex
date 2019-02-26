@@ -32,6 +32,7 @@ from __future__ import absolute_import, division, print_function
 
 import os
 import numpy as np
+from contextlib import contextmanager
 
 import pyformex as pf
 from pyformex import arraytools as at
@@ -39,7 +40,7 @@ from pyformex import utils
 from pyformex import coords
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex,connect
-from pyformex.gui import widgets
+from pyformex.gui import widgets, QtCore
 from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.opengl import colors, actors, decors
@@ -56,6 +57,16 @@ from pyformex.gui import image
 
 
 #################### Interacting with the user ###############################
+
+
+@contextmanager
+def busyCursor():
+    pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
+    try:
+        yield pf.app.overrideCursor()
+    finally:
+        pf.app.restoreOverrideCursor()
+        pf.GUI.processEvents()
 
 
 def exitGui(res=0):
@@ -1180,15 +1191,14 @@ def exportWebGL(fn,createdby=50,**kargs):
     """
     from pyformex.plugins.webgl import WebGL
     print("Exporting current scene to %s" % fn)
-    pf.GUI.setBusy()
-    if os.path.isabs(fn):
-        chdir(os.path.dirname(fn))
-    fn = os.path.basename(fn)
-    name = utils.projectName(fn)
-    W = WebGL(name=name,**kargs)
-    W.addScene(name)
-    fn = W.export(createdby=createdby)
-    pf.GUI.setBusy(False)
+    with busyCursor():
+        if os.path.isabs(fn):
+            chdir(os.path.dirname(fn))
+        fn = os.path.basename(fn)
+        name = utils.projectName(fn)
+        W = WebGL(name=name,**kargs)
+        W.addScene(name)
+        fn = W.export(createdby=createdby)
     return fn
 
 
@@ -1207,32 +1217,31 @@ def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,autho
 
     from pyformex.plugins.webgl import WebGL
     ret = None
-    pf.GUI.setBusy()
     if fn is not None:
+        with busyCursor():
+            if the_multiWebGL is not None:
+                the_multiWebGL.export()
+                the_multiWebGL = None
+
+            print("OK",the_multiWebGL)
+
+            if os.path.isabs(fn):
+                chdir(os.path.dirname(fn))
+            fn = os.path.basename(fn)
+            proj = utils.projectName(fn)
+            print("PROJECT %s" % proj)
+            the_multiWebGL = WebGL(proj, title=title, description=description, keywords=keywords, author=author)
+
         if the_multiWebGL is not None:
-            the_multiWebGL.export()
-            the_multiWebGL = None
+            if name is not None:
+                print("Exporting current scene to %s" % the_multiWebGL.name)
+                the_multiWebGL.addScene(name)
 
-        print("OK",the_multiWebGL)
+            elif fn is None: # No name, and not just starting
+                print("Finishing export of %s" % the_multiWebGL.name)
+                ret = the_multiWebGL.export(createdby=createdby)
+                the_multiWebGL = None
 
-        if os.path.isabs(fn):
-            chdir(os.path.dirname(fn))
-        fn = os.path.basename(fn)
-        proj = utils.projectName(fn)
-        print("PROJECT %s" % proj)
-        the_multiWebGL = WebGL(proj, title=title, description=description, keywords=keywords, author=author)
-
-    if the_multiWebGL is not None:
-        if name is not None:
-            print("Exporting current scene to %s" % the_multiWebGL.name)
-            the_multiWebGL.addScene(name)
-
-        elif fn is None: # No name, and not just starting
-            print("Finishing export of %s" % the_multiWebGL.name)
-            ret = the_multiWebGL.export(createdby=createdby)
-            the_multiWebGL = None
-
-    pf.GUI.setBusy(False)
     return ret
 
 
@@ -1572,11 +1581,7 @@ def draw(F,
         pf.debug("SETTING VIEW to %s" % opts.view, pf.DEBUG.DRAW)
         setView(opts.view)
 
-    pf.GUI.setBusy()
-
-    try:
-        # Catch errors to make sure we can reset busy cursor
-
+    with busyCursor():
         pf.app.processEvents()
 
         actors = []
@@ -1636,9 +1641,6 @@ def draw(F,
         # Make sure next drawing operation is retarded
         if opts.wait:
             pf.GUI.drawlock.lock()
-
-    finally:
-        pf.GUI.setBusy(False)
 
     # Return the created Actor(s)
     return actors
@@ -1934,37 +1936,36 @@ def drawImage3D(image,nx=0,ny=0,pixel='dot'):
 
     See also :func:`drawImage`.
     """
-    pf.GUI.setBusy()
     from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
     from pyformex.opengl.colors import GLcolorA
 
-    # Create the colors
-    #print("TYPE %s" % type(image))
-    if isinstance(image,np.ndarray):
-        # undocumented feature: allow direct draw of 2d array
-        color = GLcolorA(image)
-        nx,ny = color.shape[:2]
-        colortable = None
-        print(color)
-    else:
-        image = resizeImage(image, nx, ny)
-        nx, ny = image.width(), image.height()
-        color, colortable = qimage2glcolor(image)
+    with busyCursor():
+        # Create the colors
+        #print("TYPE %s" % type(image))
+        if isinstance(image,np.ndarray):
+            # undocumented feature: allow direct draw of 2d array
+            color = GLcolorA(image)
+            nx,ny = color.shape[:2]
+            colortable = None
+            print(color)
+        else:
+            image = resizeImage(image, nx, ny)
+            nx, ny = image.width(), image.height()
+            color, colortable = qimage2glcolor(image)
 
-    # Create a 2D grid of nx*ny elements
-    # !! THIS CAN PROBABLY BE DONE FASTER
-    if isinstance(pixel, Formex) and pixel.nelems()==1:
-        F = pixel
-    elif pixel == 'quad':
-        F = Formex('4:0123')
-    else:
-        F = Formex('1:0')
-    F = F.replicm((nx, ny)).centered()
-    F._imageshape_ = (nx,ny)
+        # Create a 2D grid of nx*ny elements
+        # !! THIS CAN PROBABLY BE DONE FASTER
+        if isinstance(pixel, Formex) and pixel.nelems()==1:
+            F = pixel
+        elif pixel == 'quad':
+            F = Formex('4:0123')
+        else:
+            F = Formex('1:0')
+        F = F.replicm((nx, ny)).centered()
+        F._imageshape_ = (nx,ny)
 
-    # Draw the grid using the image colors
-    FA = draw(F, color=color, colormap=colortable, nolight=True)
-    pf.GUI.setBusy(False)
+        # Draw the grid using the image colors
+        FA = draw(F, color=color, colormap=colortable, nolight=True)
     return FA
 
 

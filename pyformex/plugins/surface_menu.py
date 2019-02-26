@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -123,12 +123,11 @@ def readSelection(select=True,draw=True,multi=True):
             fn = [ fn ]
         chdir(fn[0])
         names = [utils.projectName(_fn) for _fn in fn]
-        pf.GUI.setBusy()
-        surfaces = [ read_Surface(f, False) for f in fn ]
-        if len(surfaces) > 1:
-            for i, S in enumerate(surfaces):
-                S.setProp(i)
-        pf.GUI.setBusy(False)
+        with busyCursor():
+            surfaces = [ read_Surface(f, False) for f in fn ]
+            if len(surfaces) > 1:
+                for i, S in enumerate(surfaces):
+                    S.setProp(i)
         export2(names, surfaces)
         if select:
             print("Set selection to %s" % str(names))
@@ -349,9 +348,8 @@ def export_surface(types=['surface', 'gts', 'stl', 'off', 'neu', 'smesh', 'vtp',
             if ftype is None:
                 ftype = utils.fileTypeFromExt(fn)
             print("Exporting surface model to %s (%s)" % (fn, ftype.upper()))
-            pf.GUI.setBusy()
-            F.write(fn, ftype)
-            pf.GUI.setBusy(False)
+            with busyCursor():
+                F.write(fn, ftype)
 
 # TODO: this should be merged with export_surface
 
@@ -377,9 +375,8 @@ def export_stl():
             color = None
         print("Stored color is %s" % color)
         print("Exporting surface model to %s (%s)" % (fn, ftype.upper()))
-        pf.GUI.setBusy()
-        F.write(fn, ftype, color)
-        pf.GUI.setBusy(False)
+        with busyCursor():
+            F.write(fn, ftype, color)
 
 
 def export_webgl():
@@ -388,9 +385,8 @@ def export_webgl():
         fn = askNewFilename(pf.cfg['workdir'], 'stl')
         if fn:
             print("Exporting surface model to %s" % fn)
-            pf.GUI.setBusy()
-            F.webgl(fn)
-            pf.GUI.setBusy(False)
+            with busyCursor():
+                F.webgl(fn)
 
 
 def createPointsOnSurface():
@@ -1068,11 +1064,10 @@ def slicer():
     if res:
         axis = res['Direction']
         nslices = res['# slices']
-        pf.GUI.setBusy(True)
         t = timer.Timer()
-        slices = S.slice(dir=axis, nplanes=nslices)
+        with busyCursor():
+            slices = S.slice(dir=axis, nplanes=nslices)
         print("Sliced in %s seconds" % t.seconds())
-        pf.GUI.setBusy(False)
         print([ s.nelems() for s in slices ])
         draw([ s for s in slices if s.nelems() > 0], color='red', bbox='last', view=None)
         export({'%s/slices' % selection[0]:slices})
@@ -1093,9 +1088,8 @@ def spliner():
         axis = res['Direction']
         nslices = res['# slices']
         remove_cruft = res['remove_invalid']
-        pf.GUI.setBusy(True)
-        slices = S.slice(dir=axis, nplanes=nslices)
-        pf.GUI.setBusy(False)
+        with busyCursor():
+            slices = S.slice(dir=axis, nplanes=nslices)
         print([ s.nelems() for s in slices ])
         split = [ s.splitProp() for s in slices if s.nelems() > 0 ]
         split = olist.flatten(split)

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,7 +33,7 @@ from pyformex import zip
 from pyformex import geomfile
 from pyformex.coords import bbox
 from pyformex.script import named
-from pyformex.gui.draw import drawBbox, _I
+from pyformex.gui.draw import drawBbox, _I, busyCursor
 from pyformex.odict import OrderedDict
 
 from copy import deepcopy
@@ -334,12 +334,11 @@ class DrawableObjects(Objects):
     def draw(self,**kargs):
         clear()
         pf.debug("Drawing SELECTION: %s" % self.names, pf.DEBUG.DRAW)
-        pf.GUI.setBusy(True)
-        self._actors = draw(self.names,clear=False,shrink=self.shrink,wait=False,**kargs)
-        for f in self.annotations:
-            pf.debug("Drawing ANNOTATION: %s" % f, pf.DEBUG.DRAW)
-            self.drawAnnotation(f)
-        pf.GUI.setBusy(False)
+        with busyCursor():
+            self._actors = draw(self.names,clear=False,shrink=self.shrink,wait=False,**kargs)
+            for f in self.annotations:
+                pf.debug("Drawing ANNOTATION: %s" % f, pf.DEBUG.DRAW)
+                self.drawAnnotation(f)
 
 
     def drawChanges(self):

@@ -174,45 +174,41 @@ def readGeometry(filename,filetype=None):
     'inp': Abaqus and CalculiX input format
     'tetgen':
     """
-    pf.GUI.setBusy(True)
-    try:
+    res = {}
+    if filetype is None:
+        filetype,compr = utils.fileTypeComprFromExt(filename)
+
+    print("Reading file %s of type '%s' (%s)" % (filename,filetype,compr))
+
+    if filetype == 'pgf':
+        res = readGeomFile(filename)
+
+    elif filetype == 'pzf':
+        res = loadPZF(filename)
+
+    elif filetype in utils.fileTypes('surface'):
+        surf = TriSurface.read(filename)
+        name = next(autoName(TriSurface))
+        res = {name:surf}
+
+    elif filetype == 'inp':
+        parts = fileread.readInpFile(filename)
         res = {}
-        if filetype is None:
-            filetype,compr = utils.fileTypeComprFromExt(filename)
+        color_by_part = len(parts) > 1
+        j = 0
+        for name in parts:
+            for i, mesh in enumerate(parts[name].meshes()):
+                p = j if color_by_part else i
+                print("Color %s" % p)
+                res["%s-%s" % (name, i)] = mesh.setProp(p)
+            j += 1
 
-        print("Reading file %s of type '%s' (%s)" % (filename,filetype,compr))
+    elif filetype in utils.fileTypes('tetgen'):
+        from pyformex.plugins import tetgen
+        res = tetgen.readTetgen(filename)
 
-        if filetype == 'pgf':
-            res = readGeomFile(filename)
-
-        elif filetype == 'pzf':
-            res = loadPZF(filename)
-
-        elif filetype in utils.fileTypes('surface'):
-            surf = TriSurface.read(filename)
-            name = next(autoName(TriSurface))
-            res = {name:surf}
-
-        elif filetype == 'inp':
-            parts = fileread.readInpFile(filename)
-            res = {}
-            color_by_part = len(parts) > 1
-            j = 0
-            for name in parts:
-                for i, mesh in enumerate(parts[name].meshes()):
-                    p = j if color_by_part else i
-                    print("Color %s" % p)
-                    res["%s-%s" % (name, i)] = mesh.setProp(p)
-                j += 1
-
-        elif filetype in utils.fileTypes('tetgen'):
-            from pyformex.plugins import tetgen
-            res = tetgen.readTetgen(filename)
-
-        else:
-            error("Can not import from file %s of type %s" % (filename, filetype))
-    finally:
-        pf.GUI.setBusy(False)
+    else:
+        error("Can not import from file %s of type %s" % (filename, filetype))
 
     return res
 
@@ -234,8 +230,9 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
     fn = askFilename(cur=cur, filter=ftype, compr=compr)
     if fn:
         print("Reading geometry file %s" % fn)
-        res = readGeometry(fn)
-        export(res)
+        with busyCursor():
+            res = readGeometry(fn)
+            export(res)
         print("Items read: %s" % ', '.join([ "'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
             selection.set(list(res.keys()))
@@ -280,15 +277,14 @@ def importModel(fn=None):
     if isinstance(fn, str):
         fn = [fn]
 
-    pf.GUI.setBusy(True)
-    for f in fn:
-        d = fileread.readMeshFile(f)
-        modelname = os.path.basename(f).replace('.mesh', '')
-        export({modelname:d})
-        M = fileread.extractMeshes(d)
-        names = [ "%s-%d"%(modelname, i) for i in range(len(M)) ]
-        export2(names, M)
-    pf.GUI.setBusy(False)
+    with busyCursor():
+        for f in fn:
+            d = fileread.readMeshFile(f)
+            modelname = os.path.basename(f).replace('.mesh', '')
+            export({modelname:d})
+            M = fileread.extractMeshes(d)
+            names = [ "%s-%d"%(modelname, i) for i in range(len(M)) ]
+            export2(names, M)
 
 
 def readInp(fn=None):
@@ -300,10 +296,9 @@ def readInp(fn=None):
         if not fn:
             return
 
-        pf.GUI.setBusy(True)
-        for f in fn:
-            fileread.convertInp(f)
-        pf.GUI.setBusy(False)
+        with busyCursor():
+            for f in fn:
+                fileread.convertInp(f)
         return
 
 
