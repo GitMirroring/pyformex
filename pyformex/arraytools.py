@@ -370,6 +370,12 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None)
                     a = a.astype(Float)
                 else:
                     raise ValueError
+            if kind == 'f':
+                # FORCE TO float32, otherwise we break some opengl function
+                # e.g. setTriade
+                # Leave this until we have a proper dtype==Float checking
+                # everywhere
+                a = a.astype(Float)
         if size is not None:
             if a.size != size:
                 raise ValueError
