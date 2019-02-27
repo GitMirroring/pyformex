@@ -134,6 +134,7 @@ from pyformex.geometry import Geometry
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
+from pyformex.plugins.curve import PolyLine, BezierSpline
 
 
 if pf.PY3:
@@ -204,9 +205,18 @@ def Mesh_pzf_dict(self):
     kargs['eltype'] = self.elName()
     return kargs
 
+def PolyLine_pzf_dict(self):
+    kargs = Geometry.pzf_dict(self)
+    if self.closed:
+        kargs['closed'] = []
+    return kargs
+
+
 Geometry.pzf_dict = Geometry_pzf_dict
 Formex.pzf_dict = Formex_pzf_dict
 Mesh.pzf_dict = Mesh_pzf_dict
+PolyLine.pzf_dict = PolyLine_pzf_dict
+
 
 
 
@@ -249,7 +259,6 @@ def split_PZF_keys(d):
 
     for k in d:
         s = k.split('__')
-        #print("%s: %s" % (s,d[k]))
         if len(s) >= 3:
             name, clas, attr = s[:3]
             od = D.setdefault(name, {'class':clas})
@@ -266,12 +275,11 @@ def split_PZF_keys(d):
     for k in D:
         if not 'class' in D[k]:
             raise ValueError("Invalid PZF file: no 'class' attribute for object'%s'" % k)
-
     return D
 
 
 def loadFormex(**kargs):
-    print("loadFormex",kargs.keys())
+    #print("loadFormex",kargs.keys())
     coords = kargs['coords']
     kargs = utils.selectDict(kargs,['prop','eltype'])
     if 'eltype' in kargs and kargs['eltype'] == 'None':
@@ -280,10 +288,17 @@ def loadFormex(**kargs):
     return F
 
 def loadMesh(**kargs):
-    print("loadMesh",kargs.keys())
+    #print("loadMesh",kargs.keys())
     kargs = utils.selectDict(kargs,['coords','elems','prop','eltype'])
     M = Mesh(**kargs)
     return M
+
+def loadPolyLine(**kargs):
+    #print("loadPolyLine",kargs.keys())
+    closed = 'closed' in kargs
+    kargs = utils.selectDict(kargs,['coords'])
+    PL = PolyLine(closed=closed,**kargs)
+    return PL
 
 def loadFields(obj,pzfd,fields):
     """Load fields from pzf file on an object"""
@@ -328,12 +343,17 @@ def loadPZF(fil):
         dk = d[k]
         clas = dk['class']
         del dk['class']
+        print("Loading %s '%s'" % (clas,k))
         if clas == 'Formex':
             O = loadFormex(**dk)
         elif clas == 'Mesh':
             O = loadMesh(**dk)
         elif clas == 'TriSurface':
             O = loadMesh(**dk)
+        elif clas == 'PolyLine':
+            O = loadPolyLine(**dk)
+        else:
+            utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
         if O is not None:
             if 'fields' in dk:
                 loadFields(O,D,dk['fields'])

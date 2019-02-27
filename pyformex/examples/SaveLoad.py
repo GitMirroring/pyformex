@@ -38,6 +38,7 @@ from pyformex.gui.draw import *
 from pyformex.plugins.saveload import savePZF, loadPZF
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
+from pyformex.examples.Spirals import createSpiral
 
 
 def run():
@@ -52,6 +53,8 @@ def run():
     M += M.reflect(1)
     T = TriSurface.read(os.path.join(getcfg('datadir'), 'man.off'))
     T = T.scale(4).align('00-',[0.,0.,0.])
+    PL = createSpiral(nseg=100,turns=1.8,phi=30.,alpha=70.,c=0.8)
+    PL.attrib(linewidth=3)
     F.setProp('range')
     M.attrib(color='fld:dist3n',lighting=False)
     T.attrib(color='gold',mode='smooth')
@@ -63,8 +66,7 @@ def run():
     data = abs(M.centroids() - [5.,3.,0.])
     data /= data.max()
     M.addField('elemc',data,'dist3c')
-    draw([F,M,T])
-
+    draw([F,M,T,PL])
     pause(msg="""..
 
 SaveLoad example
@@ -89,7 +91,7 @@ model to.
     if not fn.endswith('.pzf'):
         fn += '.pzf'
 
-    savePZF(fn, F=F, M=M, T=T)
+    savePZF(fn, F=F, M=M, T=T, spiral=PL)
     clear()
     F = M = T = None
     pause(msg="""
@@ -103,7 +105,8 @@ from the saved file, and display it again.
     F = d['F']
     M = d['M']
     T = d['T']
-    draw([F,M,T])
+    PL = d['spiral']
+    draw([F,M,T,PL])
 
 
 if __name__ == '__draw__':

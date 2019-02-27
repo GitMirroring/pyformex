@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -39,15 +39,6 @@ _techniques = ['transform', 'spiral']
 from pyformex.gui.draw import *
 from pyformex.plugins import curve
 
-m = 100 # number of cells along spiral
-a = 1. # number of 360 degree turns
-
-F = Formex(origin()) # base pattern, here a point
-F = F.replicate(m)
-s = a*2*pi/(m-1)
-F = F.scale(s)
-
-
 def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:0):
     """Perform a spiral transformation on a coordinate array"""
     theta = X[..., dir[0]]
@@ -59,34 +50,38 @@ def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:0):
     X = hstack([x, y, z]).reshape(X.shape)
     return Coords(X)
 
+def createLine(nseg,turns):
+    """Create a line along x-as with nseg segments and length nturns*2*pi"""
+    F = Formex(origin())     # a point at the origin
+    F = F.replicate(nseg+1)  # replicate nseg+1 times
+    s = turns*2*pi/nseg      # scale to get length = nturns * 2 * pi
+    F = F.scale(s)
+    return F
 
-nwires=6
-
-phi = 30.
-alpha2 = 70.
-c = 1.
-a = c*tand(phi)
-b = tand(phi) / tand(alpha2)
-
-
-zf = lambda x : c * exp(b*x)
-rf = lambda x : a * exp(b*x)
-
-
-S = spiral(F.coords, [0, 1, 2], rf)#.rosette(nwires,360./nwires)
-
-PL = curve.PolyLine(S[:, 0,:])
+def createSpiral(nseg=100,turns=1.,phi=30.,alpha=70.,c=0.):
+    F = createLine(nseg,turns)
+    a = tand(phi)
+    b = tand(phi) / tand(alpha)
+    zf = lambda x : c * exp(b*x)
+    rf = lambda x : a * exp(b*x)
+    S = spiral(F.coords, [0, 1, 2], rf, zf)
+    PL = curve.PolyLine(S[:, 0,:])
+    return PL
 
 def run():
     linewidth(2)
     clear()
     flat()
+    view('front')
+    F = createLine(100,1.)
+    PL = createSpiral(100,1.)
     draw(origin())
     draw(F, color=blue)
     drawNumbers(F, color=blue)
     draw(PL, color=red)
     draw(PL.coords, color=red)
     drawNumbers(PL.coords, color=red)
+    zoomAll()
     return
 
 
