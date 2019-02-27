@@ -1335,9 +1335,17 @@ def drawable(objects):
         if hasattr(i, 'actor'):
             return i
         elif hasattr(i, 'toFormex'):
-            return i.toFormex()
+            a = i.toFormex()
+            if hasattr(i,'attrib'):
+                # copy over drawing attributes
+                a.attrib(**i.attrib)
+            return a
         elif hasattr(i, 'toMesh'):
-            return i.toMesh()
+            a = i.toMesh()
+            if hasattr(i,'attrib'):
+                # copy over drawing attributes
+                a.attrib(**i.attrib)
+            return a
         else:
             return None
     r = [ fltr(i) for i in objects ]
