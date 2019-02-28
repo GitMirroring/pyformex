@@ -35,7 +35,7 @@ _topics = ['save']
 _techniques = ['pzf','field','savePZF','loadPZF']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.saveload import savePZF, loadPZF
+from pyformex.plugins.saveload import savePZF, loadPZF, listPZF
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
@@ -67,6 +67,10 @@ def run():
     data /= data.max()
     M.addField('elemc',data,'dist3c')
     draw([F,M,T,PL])
+
+    CS = CoordSys()
+    drawAxes(CS, size=0.5, psize=0.0)
+
     pause(msg="""..
 
 SaveLoad example
@@ -91,9 +95,11 @@ model to.
     if not fn.endswith('.pzf'):
         fn += '.pzf'
 
-    savePZF(fn, F=F, M=M, T=T, spiral=PL)
+    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS)
     clear()
     F = M = T = None
+    print("Archive contents:")
+    print(listPZF(fn))
     pause(msg="""
 Now we have saved the whole model in PZF format and
 erased it from the screen and from memory.
@@ -106,7 +112,9 @@ from the saved file, and display it again.
     M = d['M']
     T = d['T']
     PL = d['spiral']
+    CS = d['CS']
     draw([F,M,T,PL])
+    drawAxes(CS, size=0.5, psize=0.0)
 
 
 if __name__ == '__draw__':

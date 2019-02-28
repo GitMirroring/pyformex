@@ -63,42 +63,47 @@ and then set a drawing attribute 'color=fld:some_field_name'.
 Being a zip archive, the contents of it are individual files. Every
 file contains exactly one numpy array. We encode some of the string data
 into the file names: the object name, its class name, the attribute name.
-For a field we also encode the field name and field type. Thus, the contents
-of some stored PZF file can look like this::
+For a field we also encode the field name and field type. For example,
+the contents of the 'saveload.pzf' file in the pyformex/data folder is::
 
     F__Formex__coords.npy
     F__Formex__prop.npy
     M__Mesh__attrib.npy
     M__Mesh__coords.npy
     M__Mesh__elems.npy
-    M__Mesh__eltype.npy
+    M__Mesh__eltype__quad4.npy
     M__Mesh__field__elemc__dist3c.npy
     M__Mesh__field__node__dist.npy
     M__Mesh__field__node__dist3n.npy
     T__TriSurface__attrib.npy
     T__TriSurface__coords.npy
     T__TriSurface__elems.npy
-    T__TriSurface__eltype.npy
+    spiral__PolyLine__attrib.npy
+    spiral__PolyLine__coords.npy
 
 The .npy extension of the files stresses the fact that each individual file
 stores a numpy array in .npy format. They could be restored to plain numpy
 arrays, but the pyFormex reader will take info from the file names and combine
-them into proper pyFormex objects. The file name is made up from different
-fields, separated  by two underscores '__'.
+them into proper pyFormex objects. The file name is made up of different
+fields, separated by two underscores '__'.
 
 The first two fields are the object's name and class. Evidently, you can
 not use a double underscore in an object name. From the file names, it is
 immediately clear what this archive contains: a Formex 'F', a Mesh 'M' and
 a TriSurface 'T'. The file manager will normally show the file names sorted
-so that it is easy to see what each object consist of. It is also conceivable
+so that it is easy to see what each object consists of. It is also conceivable
 to delete some files from the archive, or to extract the archive, move, delete,
 change or rename some files, and zip the resulting files again.
 
 The third field in the file name is the class attribute which has its data
 stored in the file. For attributes like 'coords', 'elems' 'prop', that are
-numpy arrays, this is evident. Attributes that are strings, like 'eltype',
-will be converted by numpy to character arrays. We just need to convert them
-back to strings when loading a PZF file. The 'attrib' attribute is more
+numpy arrays, this is evident. Attributes whose value is a string are a bit
+more complex: if the string is short and does not contain strange control
+characters, it can be encoded directly in the file name as the fourth field:
+the Mesh 'eltype' field is an example. If the string is long or contains
+strange characters, it is stored as a numpy character array.
+This needs special attention on readback to allow portability over Python2
+and Python3. The 'attrib' attribute is even more
 complex: it is a dict that may contain different type of objects. The 'color'
 key for example could have a string or an int or float array type. Currently
 we are serializing the whole 'attrib' in a json format string, and store the
@@ -127,6 +132,7 @@ See also: example SaveLoad
 from __future__ import absolute_import, division, print_function
 import numpy as np
 import json
+import zipfile
 
 import pyformex as pf
 from pyformex import utils
@@ -135,11 +141,31 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex.plugins.curve import PolyLine, BezierSpline
+from pyformex.coordsys import CoordSys
+
+
+def bytes2str(b):
+    """Convert bytes to str in any version"""
+    s = str(b)
+    if pf.PY3:
+        s = s[2:-1]
+    return s
 
 
 if pf.PY3:
     # Python3 correctly restores .json to 'str' (since this is unicode).
     json_loads = json.loads
+
+    def readStr(filename):
+        """Read a string from a saved numpy character
+
+        The character array may be of kind 'S' (bytes) or 'U' (unicode)
+        but always returns an object of class str.
+        """
+        a = np.load(filename)
+        if a.dtype.kind == 'S':
+            a = a.astype('U')
+        return str(a)
 
 else:
 
@@ -178,6 +204,17 @@ else:
 
     json_loads = json_loads_byteified
 
+    def readStr(filename):
+        """Read a string from a saved numpy character
+
+        The character array may be of kind 'S' (bytes) or 'U' (unicode)
+        but always returns an object of type str.
+        """
+        a = np.load(filename)
+        if a.dtype.kind == 'U':
+            a = a.astype('S')
+        return str(a)
+
 
 def Geometry_pzf_dict(self):
     """Construct common part of all Geometry pzf dicts"""
@@ -196,13 +233,18 @@ def Geometry_pzf_dict(self):
 def Formex_pzf_dict(self):
     kargs = Geometry.pzf_dict(self)
     if self.eltype:
-        kargs['eltype'] = self.eltype
+        kargs["%s__%s" % ('eltype',self.eltype)] = []
     return kargs
 
 def Mesh_pzf_dict(self):
     kargs = Geometry.pzf_dict(self)
     kargs['elems'] = self.elems
-    kargs['eltype'] = self.elName()
+    kargs["%s__%s" % ('eltype',self.elName())] = []
+    return kargs
+
+def TriSurface_pzf_dict(self):
+    kargs = Geometry.pzf_dict(self)
+    kargs['elems'] = self.elems
     return kargs
 
 def PolyLine_pzf_dict(self):
@@ -211,13 +253,22 @@ def PolyLine_pzf_dict(self):
         kargs['closed'] = []
     return kargs
 
+def CoordSys_pzf_dict(self):
+    return {
+        'rot' : self.rot,
+        'trl' : self.trl
+        }
+
 
 Geometry.pzf_dict = Geometry_pzf_dict
 Formex.pzf_dict = Formex_pzf_dict
 Mesh.pzf_dict = Mesh_pzf_dict
+TriSurface.pzf_dict = TriSurface_pzf_dict
 PolyLine.pzf_dict = PolyLine_pzf_dict
+CoordSys.pzf_dict = CoordSys_pzf_dict
 
-
+Formex.pzf_args = ['coords']
+TriSurface.pzf_args = ['coords','elems']
 
 
 def savePZF(filename,**kargs):
@@ -264,34 +315,22 @@ def split_PZF_keys(d):
             od = D.setdefault(name, {'class':clas})
             od = D[name]
             if attr in ['eltype']:
-                od[attr] = str(d[k])
+                od[attr] = s[3]
             elif attr=='field':
                 if 'fields' not in od:
                     od['fields'] = []
                 od['fields'].append(k)
             else:
                 od[attr] = None if d[k].tolist() is None else d[k]
+                if pf.PY3 and od[attr].dtype.kind == 'S':
+                    # Convert bytes to unicode in Python3
+                    od[attr] = od[attr].astype('U')
 
     for k in D:
         if not 'class' in D[k]:
             raise ValueError("Invalid PZF file: no 'class' attribute for object'%s'" % k)
     return D
 
-
-def loadFormex(**kargs):
-    #print("loadFormex",kargs.keys())
-    coords = kargs['coords']
-    kargs = utils.selectDict(kargs,['prop','eltype'])
-    if 'eltype' in kargs and kargs['eltype'] == 'None':
-          del kargs['eltype']
-    F = Formex(coords,**kargs)
-    return F
-
-def loadMesh(**kargs):
-    #print("loadMesh",kargs.keys())
-    kargs = utils.selectDict(kargs,['coords','elems','prop','eltype'])
-    M = Mesh(**kargs)
-    return M
 
 def loadPolyLine(**kargs):
     #print("loadPolyLine",kargs.keys())
@@ -311,7 +350,7 @@ def loadAttrib(obj,attrib):
     """Load attrib dict on the object"""
     attrib = bytes(attrib)
     d = json_loads(attrib)
-    print("attribs for %s object: %s" % (obj.__class__.__name__,d))
+    pf.debug("attribs for %s object: %s" % (obj.__class__.__name__,d),pf.DEBUG.PGF)
     obj.attrib(**d)
 
 
@@ -341,26 +380,35 @@ def loadPZF(fil):
     for k in d:
         O = None
         dk = d[k]
-        clas = dk['class']
-        del dk['class']
+        clas = dk.pop('class')
         print("Loading %s '%s'" % (clas,k))
-        if clas == 'Formex':
-            O = loadFormex(**dk)
-        elif clas == 'Mesh':
-            O = loadMesh(**dk)
-        elif clas == 'TriSurface':
-            O = loadMesh(**dk)
-        elif clas == 'PolyLine':
+        fields = dk.pop('fields',None)
+        attrib = dk.pop('attrib',None)
+        if clas == 'PolyLine':
             O = loadPolyLine(**dk)
         else:
-            utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
+            pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)
+            Clas = globals().get(clas,None)
+            if Clas is None:
+                utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
+            args = [ dk.pop(arg) for arg in getattr(Clas,'pzf_args',[]) ]
+            pf.debug("Got %s args, kargs: %s" % (len(args),dk.keys()),pf.DEBUG.PGF)
+            O = Clas(*args,**dk)
+
         if O is not None:
-            if 'fields' in dk:
-                loadFields(O,D,dk['fields'])
-            if 'attrib' in dk:
-                loadAttrib(O,dk['attrib'])
+            if fields:
+                loadFields(O,D,fields)
+            if attrib:
+                loadAttrib(O,attrib)
 
         d[k] = O
     return d
+
+
+def listPZF(filename):
+    with zipfile.ZipFile(filename,'r') as fil:
+        files = fil.namelist()
+    return sorted(files)
+
 
 # End
