@@ -393,17 +393,10 @@ class Gui(QtWidgets.QMainWindow):
         else:
             self.viewsMenu = None
 
-        defviews = pf.cfg['gui/defviews']
-        views = [ v[0] for v in defviews ]
-        viewicons = [ v[1] for v in defviews ]
-
-        self.viewbtns = menu.ActionList(
-            views, self.setView,
-            menu=self.viewsMenu,
-            toolbar=self.viewbar,
-            icons = viewicons
-            )
-
+        # Save front orientation
+        self.frontview = None
+        self.setViewButtons(pf.cfg['gui/defviews']
+)
         ## TESTING SAVE CURRENT VIEW ##
 
         self.saved_views = {}
@@ -505,6 +498,58 @@ class Gui(QtWidgets.QMainWindow):
             self.doc_dialog = None
 
 
+    def clearViewButtons(self):
+        """Clear the view buttons in views toolbar and views menu.
+
+        This is typically use from setViewButtons to change the
+        current buttons to a new set.
+        """
+        viewbtns = getattr(self,'viewbtns',None)
+        if viewbtns:
+            viewbtns.removeAll()
+            self.viewbtns = None
+            self.update()
+
+
+    def setViewButtons(self,defviews):
+        """Set view buttons in views toolbar and views menu.
+
+        defviews can be on of 'xy' or 'xz', or else it is
+        a list of tuple (viewname, viewicon)
+        """
+        if isinstance(defviews,str):
+            self.frontview = defviews
+            viewnames, realnames, viewicons = views.setOrientation(defviews)
+        else:
+            viewnames = [ v[0] for v in defviews ]
+            viewicons = [ v[1] for v in defviews ]
+
+        self.clearViewButtons()
+
+        self.viewbtns = menu.ActionList(
+            viewnames, self.setView,
+            menu=self.viewsMenu,
+            toolbar=self.viewbar,
+            icons = viewicons
+            )
+        self.update()
+
+
+    def createView(self, name, angles):
+        """Create a new view and add it to the list of predefined views.
+
+        This creates a named view with specified angles or, if the name
+        already exists, changes its angles to the new values.
+
+        It adds the view to the views Menu and Toolbar, if these exist and
+        do not have the name yet.
+        """
+        if name not in self.viewbtns.names():
+            iconpath = utils.findIcon('userview')
+            self.viewbtns.add(name, iconpath)
+        views.setAngles(name,angles)
+
+
     def saveView(self,name=None,addtogui=True):
         """Save the current view and optionally create a button for it.
 
@@ -529,21 +574,6 @@ class Gui(QtWidgets.QMainWindow):
         m, p = self.saved_views.get(name, (None, None))
         if m is not None:
             self.viewports.current.camera.setModelview(m)
-
-
-    def createView(self, name, angles):
-        """Create a new view and add it to the list of predefined views.
-
-        This creates a named view with specified angles or, if the name
-        already exists, changes its angles to the new values.
-
-        It adds the view to the views Menu and Toolbar, if these exist and
-        do not have the name yet.
-        """
-        if name not in self.viewbtns.names():
-            iconpath = utils.findIcon('userview')
-            self.viewbtns.add(name, iconpath)
-        views.view_angles[name] = angles
 
 
     def setView(self, view):

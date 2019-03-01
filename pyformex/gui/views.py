@@ -27,46 +27,22 @@
 from __future__ import absolute_import, division, print_function
 
 
-built_in_views = {
-    'front': (0., 0., 0.),
-    'back': (180., 0., 0.),
-    'right': (90., 0., 0.),
-    'left': (270., 0., 0.),
-    'top': (0., 90., 0.),
-    'bottom': (0., -90., 0.),
-    'iso0': (45., 45., 0.),
-    'iso1': (45., 135., 0.),
-    'iso2': (45., 225., 0.),
-    'iso3': (45., 315., 0.),
-    'iso4': (-45., 45., 0.),
-    'iso5': (-45., 135., 0.),
-    'iso6': (-45., 225., 0.),
-    'iso7': (-45., 315., 0.),
-    'xy'  : (  0.,   0., 0.),
-    'x-y' : (  0., 180., 0.),
-    'xz'  : (  0., -90., 0.),
-    'x-z' : (  0.,  90., 0.),
-    '-xy' : (180.,   0., 0.),
-    '-x-y': (180., 180., 0.),
-    '-xz' : (180.,  90., 0.),
-    '-x-z': (180., -90., 0.),
-    'yx'  : (180.,   0., 90.),
-    'y-x' : (  0.,   0., 90.),
-    'yz'  : ( 90.,   0., 90.),
-    'y-z' : (-90.,   0., 90.),
-    '-yx' : (  0.,   0.,-90.),
-    '-y-x': (180.,   0.,-90.),
-    '-yz' : (-90.,   0.,-90.),
-    '-y-z': ( 90.,   0.,-90.),
-    'zx'  : (-90.,  90., 0.),
-    'z-x' : (-90., -90., 0.),
-    'zy'  : (-90.,   0., 0.),
-    'z-y' : (-90., 180., 0.),
-    '-zx' : ( 90., -90., 0.),
-    '-z-x': ( 90.,  90., 0.),
-    '-zy' : ( 90.,   0., 0.),
-    '-z-y': ( 90., 180., 0.),
-    }
+import re
+RE_view = re.compile("(-?[xyz])(-?[xyz])")
+
+def iconName(viewname):
+    """Get the icon name for an axis view"""
+    m = RE_view.match(viewname)
+    if m:
+        x,y = m.group(1), m.group(2)
+        iconname = 'view-' + \
+            x[-1] + ('l' if x[0]=='-' else 'r') + '-' + \
+            y[-1] + ('d' if y[0]=='-' else 'u')
+    elif viewname.startswith('iso'):
+        iconname = 'view-iso1'
+    else:
+        iconname = viewname
+    return iconname
 
 class ViewAngles(dict):
     """A dict to keep named camera angle settings.
@@ -79,9 +55,92 @@ class ViewAngles(dict):
     coordinate axes, one isometric view.
     """
 
-    def __init__(self,data = built_in_views):
+
+    built_in_abs_views = {
+        'xy'  : (  0.,   0., 0.),
+        'x-y' : (  0., 180., 0.),
+        'xz'  : (  0., -90., 0.),
+        'x-z' : (  0.,  90., 0.),
+        '-xy' : (180.,   0., 0.),
+        '-x-y': (180., 180., 0.),
+        '-xz' : (180.,  90., 0.),
+        '-x-z': (180., -90., 0.),
+        'yx'  : (180.,   0., 90.),
+        'y-x' : (  0.,   0., 90.),
+        'yz'  : ( 90.,   0., 90.),
+        'y-z' : (-90.,   0., 90.),
+        '-yx' : (  0.,   0.,-90.),
+        '-y-x': (180.,   0.,-90.),
+        '-yz' : (-90.,   0.,-90.),
+        '-y-z': ( 90.,   0.,-90.),
+        'zx'  : (-90.,  90., 0.),
+        'z-x' : (-90., -90., 0.),
+        'zy'  : (-90.,   0., 0.),
+        'z-y' : (-90., 180., 0.),
+        '-zx' : ( 90., -90., 0.),
+        '-z-x': ( 90.,  90., 0.),
+        '-zy' : ( 90.,   0., 0.),
+        '-z-y': ( 90., 180., 0.),
+        }
+
+    built_in_rel_views = {
+        'iso0' : (  45., 35.2644, 0.),
+        'iso1' : ( 135., 35.2644, 0.),
+        'iso2' : ( 225., 35.2644, 0.),
+        'iso3' : ( 315., 35.2644, 0.),
+        'iso4' : (  45.,-35.2644, 0.),
+        'iso5' : ( 135.,-35.2644, 0.),
+        'iso6' : ( 225.,-35.2644, 0.),
+        'iso7' : ( 315.,-35.2644, 0.),
+        }
+
+    aliases = [ 'front', 'back', 'right', 'left', 'top', 'bottom' ]
+
+    buttons = aliases + ['iso0', 'iso3' ]
+
+    defviews = {
+        'xy': [ 'xy', '-xy', '-zy', 'zy', 'x-z', 'xz', 'iso0', 'iso3' ],
+        'xz': [ 'xz', '-xz', 'yz', '-yz', 'xy', 'x-y', 'iso0', 'iso3' ],
+    }
+    defaxes = {
+        'xy': ((0.,-1., 0.), (1., 0., 0.), (0., 0.,-1.)),
+        'xz': ((0., 0.,-1.), (1., 0., 0.), (0., 1., 0.)),
+        }
+
+    def __init__(self,data = built_in_rel_views):
        dict.__init__(self, data)
-       self['iso'] = self['iso0']
+       for a,n in zip(ViewAngles.aliases,ViewAngles.defviews['xy']):
+           self[a] = ViewAngles.built_in_abs_views[n]
+       self.setOrientation('xz')
+
+
+    def setOrientation(self,orient):
+        """Set standard orientation.
+
+        Parameters
+        ----------
+        orient: str
+            The front orientation. Should be one of 'xy' or 'xz'.
+            The other relative orientations are derived from it.
+
+        Returns
+        -------
+        aliases: list
+            List of standard relative orientations
+        realnames:
+            List of the real orientation anmes corresponding with aliases
+        icons:
+            List of icon names corresponding with the realnames
+        """
+        if orient in ViewAngles.defviews:
+            self.orient = orient
+            self.angle_axes = ViewAngles.defaxes[orient]
+            aliases = ViewAngles.buttons
+            realnames = ViewAngles.defviews[orient]
+            icons = [ iconName(n) for n in realnames ]
+            return aliases, realnames, icons
+        else:
+            raise ValueError("Invalid front orientation: %s" % orient)
 
 
     def get(self, name):
@@ -90,13 +149,38 @@ class ViewAngles(dict):
         Returns a tuple of angles (longitude, latitude, twist) if the
         named view was defined, or None otherwise
         """
-        return dict.get(self, name, None)
+        angles = ViewAngles.built_in_abs_views.get(name,None)
+        if angles is not None:
+            orient = 'xy'
+        else:
+            angles = dict.get(self, name, None)
+            orient = self.orient
+        return angles, orient
 
 
+# The global storage of named views
 view_angles = ViewAngles()
 
 def getAngles(name):
+    """Get angles (and orient) of a named view."""
     return view_angles.get(name)
+
+def getAngleAxes(orient):
+    return view_angles.angle_axes
+
+def getOrientation():
+    return view_angles.orient
+
+def setAngles(name,angles):
+    """Define new or redefine old view"""
+    view_angles[name] = angles
+
+def viewNames(names):
+    """Return a list of all view names"""
+    return sorted(list(built_in_abs_views.keys()) + list(view_angles.keys()))
+
+def setOrientation(orient):
+    return view_angles.setOrientation(orient)
 
 
 # End

@@ -54,6 +54,7 @@ from pyformex.script import *
 from pyformex.opengl.colors import *
 from pyformex.gui.toolbar import timeout
 from pyformex.gui import image
+from pyformex.gui import views
 
 
 #################### Interacting with the user ###############################
@@ -2114,6 +2115,20 @@ def undraw(items):
 #    pf.app.processEvents()
 
 
+#############################################################
+## views ##
+
+
+# TODO: merge with view??
+def viewAngles(long=0.,lat=0.,twist=0.):
+    pf.GUI.drawlock.wait()
+    orient = views.getOrientation()
+    pf.canvas.setCamera(None,angles=(long,lat,twist),orient=orient)
+    pf.canvas.update()
+    if wait:
+        pf.GUI.drawlock.lock()
+
+
 def view(v,wait=True):
     """Show a named view, either a builtin or a user defined.
 
@@ -2127,16 +2142,64 @@ def view(v,wait=True):
     """
     pf.GUI.drawlock.wait()
     if v != 'last':
-        angles = pf.canvas.view_angles.get(v)
+        angles, orient = views.getAngles(v)
         if not angles:
             utils.warn("A view named '%s' has not been created yet" % v)
             return
-        pf.canvas.setCamera(None, angles)
+        pf.canvas.setCamera(None, angles, orient)
     setView(v)
     pf.canvas.update()
     if wait:
         pf.GUI.drawlock.lock()
 
+
+def createView(name,angles,addtogui=False):
+    """Create a new named view (or redefine an old).
+
+    The angles are (longitude, latitude, twist).
+    The named view is global to all viewports.
+    If addtogui is True, a view button to set this view is added to the GUI.
+    """
+    views.setAngles(name,angles)
+    if addtogui:
+        pf.GUI.createView(name, angles)
+
+
+def setView(name,angles=None):
+    """Set the default view for future drawing operations.
+
+    If no angles are specified, the name should be an existing view, or
+    the predefined value 'last'.
+    If angles are specified, this is equivalent to createView(name,angles)
+    followed by setView(name).
+    """
+    if name != 'last' and angles:
+        createView(name, angles)
+    setDrawOptions({'view':name})
+
+
+def saveView(name,addtogui=False):
+    pf.GUI.saveView(name)
+
+
+def frontView():
+    view("front")
+def backView():
+    view("back")
+def leftView():
+    view("left")
+def rightView():
+    view("right")
+def topView():
+    view("top");
+def bottomView():
+    view("bottom")
+def isoView():
+    view("iso")
+
+
+#########################################################################
+## decorations ##
 
 def setTriade(on=None,pos='lb',siz=50,triade=None):
     """Toggle the display of the global axes on or off.
@@ -2273,52 +2336,6 @@ def decorate(decor):
 def undecorate(decor):
     pf.canvas.removeDecoration(decor)
     pf.canvas.update()
-
-
-def createView(name,angles,addtogui=False):
-    """Create a new named view (or redefine an old).
-
-    The angles are (longitude, latitude, twist).
-    By default, the view is local to the script's viewport.
-    If addtogui is True, a view button to set this view is added to the GUI.
-    """
-    pf.canvas.view_angles[name] = angles
-    if addtogui:
-        pf.GUI.createView(name, angles)
-
-
-def setView(name,angles=None):
-    """Set the default view for future drawing operations.
-
-    If no angles are specified, the name should be an existing view, or
-    the predefined value 'last'.
-    If angles are specified, this is equivalent to createView(name,angles)
-    followed by setView(name).
-    """
-    if name != 'last' and angles:
-        createView(name, angles)
-    setDrawOptions({'view':name})
-
-
-def saveView(name,addtogui=False):
-    pf.GUI.saveView(name)
-
-
-def frontView():
-    view("front")
-def backView():
-    view("back")
-def leftView():
-    view("left")
-def rightView():
-    view("right")
-def topView():
-    view("top");
-def bottomView():
-    view("bottom")
-def isoView():
-    view("iso")
-
 
 def bgcolor(color=None,image=None):
     """Change the background color and image.

@@ -238,7 +238,9 @@ def settings():
                 ]),
             _T('GUI', [
                 _G('Appearance', appearance),
-                _G('Components', toolbars+actionbuttons+[
+                _G('Components', toolbars + [
+                    _I('gui/defviews', pf.cfg['gui/defviews'], itemtype='hradio', choices=['xy','xz'],tooltip="Axes defining the front view"),
+                ] + actionbuttons + [
                     _I('gui/console', gui_console_options[pf.cfg['gui/console']], itemtype='hradio', choices=list(gui_console_options.values()), text="Board"),
                     _I('gui/redirect', pf.cfg['gui/redirect']),
                     _I('gui/coordsbox'),
@@ -590,6 +592,9 @@ def resetFactory():
 def updateConsole():
     pf.GUI.createConsole(pf.cfg['gui/console'])
 
+def updateDefViews():
+    pf.GUI.setViewButtons(pf.cfg['gui/defviews'])
+
 def coordsbox():
     """Toggle the coordinate display box on or off"""
     pf.GUI.coordsbox.setVisible(pf.cfg['gui/coordsbox'])
@@ -630,6 +635,7 @@ _activate_settings = {
 #    'gui/interpreter':updateInterpreter,
     'gui/console': updateConsole,
     'gui/coordsbox': coordsbox,
+    'gui/defviews': updateDefViews,
     'gui/timeoutbutton': timeoutbutton,
     'gui/showfocus': updateCanvas,
     'gui/style': updateStyle,

@@ -2020,7 +2020,7 @@ def rotationMatrix3(rx,ry,rz, angle_spec=DEG):
     """Create a rotation matrix defined by three angles.
 
     This applies successive rotations about the 0, 1 and 2 axes, over
-    the angles rx, ry and rx, respectively. These angles are also known
+    the angles rx, ry and rz, respectively. These angles are also known
     as the cardan angles.
 
     Parameters

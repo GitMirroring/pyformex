@@ -34,20 +34,17 @@ the current OpenGL framework in pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
+import OpenGL.GL as GL
 
 from pyformex.opengl.matrix import Matrix4, Vector4
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.plugins.nurbs import Coords4
 
-import numpy as np
-
 #
 # DEVS: collect all GL calls here, so we can easily move them somewhere else
 #
-
-import OpenGL.GL as GL
-
 
 def gl_projection():
     """Get the OpenGL projection matrix"""
@@ -268,7 +265,7 @@ class Camera(object):
         self._perspective = True
         self.lensChanged = True
 
-        self.setModelview(angles=angles)
+        self.setAngles(angles)
         self.setLens(45., 4./3.)
         self.setClip(0.1, 10.)
         self.area = None
@@ -418,21 +415,26 @@ class Camera(object):
         return self.modelview.rot[:, 2].reshape((3,))
 
 
-    def setAngles(self, angles):
+    def setAngles(self, angles, axes=None):
         """Set the rotation angles.
 
-        angles is either:
+        Parameters
+        ----------
+        angles: tuple of floats
+            A tuple of three angles (long,lat,twist) in degrees.
+            A value None is also accepted, but has no effect.
 
-        - a tuple of angles (long,lat,twist)
-        - a named view corresponding to angles in view_angles
-        - None
+        axes: if specified, any number of rotations can be applied.
         """
         if not self.locked:
-            if isinstance(angles, str):
-                angles = view_angles.get(angles)
             if angles is None:
                 return
-            self.setModelview(angles=angles)
+            if isinstance(angles, str):
+                raise ValueError("Invalid value for camera angles: %s" % angles)
+                #angles = view_angles.get(angles)
+            if axes is None:
+                axes = ((0., -1., 0.), (1., 0., 0.), (0., 0., -1.))
+            self.setModelview(angles=zip(angles,axes)[::-1])
 
 
     @property
@@ -872,10 +874,11 @@ class Camera(object):
           Modelview transformation. It will be set as the current camera
           Modelview matrix.
 
-        - else, if `angles` is specified, it is a sequence of the three
-          camera angles (latitude, longitude and twist). The camera
-          Modelview matrix is set from the current camera focus,
-          the current camera distance, and the specified angles.
+        - else, if `angles` is specified, it is a sequence of tuples
+          (angle, axis) each of which define a rotation of the camera
+          around an axis through the focus point.
+          The camera Modelview matrix is set from the current camera focus,
+          the current camera distance, and the specified angles/axes.
           This option is typically used to change the viewing direction
           of the camera, while keeping the focus point and camera distance.
 
@@ -893,16 +896,17 @@ class Camera(object):
         if self.locked:
             return
 
-        if m is None and (self.viewChanged or angles is not None):
+        if m is None and angles is not None:
             m = Matrix4()
             m.translate([0, 0, -self.dist])
-            if angles is None:
-                m.rotate(self._modelview.rot)
-            else:
-                long, lat, twist = angles
-                m.rotate(-twist % 360, [0.0, 0.0, 1.0])
-                m.rotate(lat % 360, [1.0, 0.0, 0.0])
-                m.rotate(-long % 360, [0.0, 1.0, 0.0])
+            #print(list(angles))
+            for angle, axis in angles:
+                m.rotate(angle,axis)
+            m.translate(-self.focus)
+        elif m is None and self.viewChanged:
+            m = Matrix4()
+            m.translate([0, 0, -self.dist])
+            m.rotate(self._modelview.rot)
             m.translate(-self.focus)
 
         if m is not None:

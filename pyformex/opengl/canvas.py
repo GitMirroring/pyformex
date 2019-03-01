@@ -46,6 +46,7 @@ from .drawable import Actor
 from .camera import Camera
 from .renderer import Renderer
 from .scene import Scene, ItemList
+from pyformex.gui import views
 
 
 def glVersion(mode='all'):
@@ -598,7 +599,6 @@ class Canvas(object):
         self.rendermode = None
         self.setRenderMode(pf.cfg['draw/rendermode'])
         self.resetLighting()
-        self.view_angles = views.ViewAngles()
         self.cursor = None
         self.focus = False
         pf.debug("Canvas Setting:\n%s"% self.settings, pf.DEBUG.DRAW)
@@ -1212,7 +1212,7 @@ class Canvas(object):
         self.scene.bbox = bbox
 
 
-    def setCamera(self,bbox=None,angles=None):
+    def setCamera(self,bbox=None,angles=None,orient='xy'):
         """Sets the camera looking under angles at bbox.
 
         This function sets the camera parameters to view the specified
@@ -1259,12 +1259,21 @@ class Canvas(object):
 
         # set camera angles
         if isinstance(angles, str):
-            angles = self.view_angles.get(angles)
+            #print("canvas0: %s (%s)" % (angles, orient))
+            angles, orient = views.getAngles(angles)
+            #print("canvas1: %s (%s)" % (angles, orient))
         if angles is not None:
+            #print("canvas2: %s (%s)" % (angles, orient))
             try:
-                self.camera.setAngles(angles)
+                axes = views.getAngleAxes(orient)
+                #print("canvas3: %s" % str(axes))
+                if orient == 'xz':
+                    angles = angles + (-90.,)
+                    axes = axes + ((1.,0.,0.),)
+                    #print("canvas4: %s (%s)" % (angles, axes))
+                self.camera.setAngles(angles,axes)
             except:
-                raise ValueError('Invalid view angles specified')
+                raise ValueError("Invalid view angles specified: %s %s" % (angles,orient))
 
         # set camera distance and clipping planes
         if bbox is not None:

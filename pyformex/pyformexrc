@@ -168,11 +168,12 @@ timeoutbutton = False # add timeout button to toolbar
 timeoutvalue = 2      # timeout after this number of seconds
 coordsbox = False     # add coords display widget to toolbar
 
-defviews = [('front','view-xr-yu'),('back','view-xl-yu'),\
-            ('right','view-zl-yu'),('left','view-zr-yu'),\
-            ('top','view-xr-zd'),('bottom','view-xr-zu'),\
-            ('iso','view-iso1'),\
-            ]
+defviews = 'xy'       # If 'xy' or 'xz', standard views are set automatically
+# defviews = [('front','view-xr-yu'),('back','view-xl-yu'),\
+#             ('right','view-zl-yu'),('left','view-zr-yu'),\
+#             ('top','view-xr-zd'),('bottom','view-xr-zu'),\
+#             ('iso','view-iso1'),\
+#             ]
 zoomfactor = 1.05      # zooming factor for zoom buttons
 rotfactor = 7.5        # rotation angle for rotation buttons
 panfactor = 0.05       # translation factor for pan buttons
