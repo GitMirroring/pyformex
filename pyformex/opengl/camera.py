@@ -247,32 +247,47 @@ class Camera(object):
     #    and afterwards back to Modelview should be performed.
 
 
-    def __init__(self,focus=[0., 0., 0.],angles=[0., 0., 0.],dist=1.):
+    def __init__(self, focus=(0.,0.,0.), angles=(0.,0.,0.), dist=1.,
+                 fovy=45., aspect=4./3., clip=(0.01,100.), perspective=True,
+                 area=(0.,0.,1.,1.),
+                 locked=False, keep_aspect=True, tracking=False,
+    ):
         """Create a new camera.
 
         The default camera is positioned at (0.,0.,1.) looking along the -z
         axis in the direction of the point (0.,0.,0.) and with the upvector
         in the direction of the y-axis.
         """
-        self.locked = False
-
-        self._modelview = Matrix4()
+        self.locked = locked     # this needs to be before focus setter!
         self.focus = focus
         self.dist = dist
-        self.viewChanged = True
-
-        self._projection = Matrix4()
-        self._perspective = True
-        self.lensChanged = True
-
-        self.setAngles(angles)
-        self.setLens(45., 4./3.)
-        self.setClip(0.1, 10.)
-        self.area = None
-        self.resetArea()
         self.keep_aspect = True
         self.tracking = False
+
+        self._modelview = Matrix4()
+        self._projection = Matrix4()
         self.p = self.v = None
+        self.viewChanged = True
+        self.lensChanged = True
+
+        self._perspective = perspective
+        self.setAngles(angles)
+        self.setLens(fovy, aspect)
+        self.setClip(*clip)
+        self.area = None
+        self.setArea(*area,relative=False)
+
+    # NEEDED TO SAVE CAMERA
+    # - focus
+    # - angles
+    # - dist
+    # - fovy, aspect
+    # - near and far clip
+    # - area
+    # - perspective
+    # - locked
+    # - tracking
+    # - keep_aspect
 
 
     @property
@@ -400,6 +415,19 @@ class Camera(object):
 
 
     @property
+    def angles(self):
+        """Return the camera angles.
+
+        Returns a tuple (longitude, latitude, twist) in local camera axes.
+        """
+        R = self.modelview.rot.T
+        R = R[[2,0,1]]
+        R = R[:,[2,0,1]]
+        a = [ at.Float(angle) for angle in at.cardanAngles(R) ]
+        return ( a[2], -a[1], a[0] )
+
+
+    @property
     def upvector(self):
         """Return the camera up vector"""
         return self.modelview.rot[:, 1].reshape((3,))
@@ -470,6 +498,7 @@ class Camera(object):
   Eye: %s
   Focus: %s
   Distance: %s
+  Angles: %s
   Axis: %s
   UpVector: %s
   Rotation Matrix:
@@ -478,7 +507,7 @@ class Camera(object):
   Aspect Ratio: %s
   Area: %s, %s
   Near/Far Clip: %s, %s
-""" % (self.eye, self.focus, self.dist, self.axis, self.upvector, self.rot, self.fovy, self.aspect, self.area[0], self.area[1], self.near, self.far)
+""" % (self.eye, self.focus, self.dist, self.angles, self.axis, self.upvector, self.rot, self.fovy, self.aspect, self.area[0], self.area[1], self.near, self.far)
 
 
     def dolly(self, val):
