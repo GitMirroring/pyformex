@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -101,6 +101,12 @@ def zoomAll(*args,**kargs):
 @viewport_function
 def zoomRectangle(*args,**kargs):
         pass
+@viewport_function
+def saveCamera(*args,**kargs):
+        pass
+@viewport_function
+def loadCamera(*args,**kargs):
+        pass
 
 
 MenuData = (_('&Camera'),[
@@ -137,6 +143,8 @@ MenuData = (_('&Camera'),[
     ('---', None),
     (_('&Report'), reportCamera),
     (_('&Settings'), showCameraTool),
+    (_('&Save'), saveCamera),
+    (_('&Load'), loadCamera),
     ])
 
 

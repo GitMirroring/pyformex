@@ -759,6 +759,20 @@ def lockCamera():
 def unlockCamera():
     pf.canvas.camera.lock(False)
 
+def saveCamera(fn=None):
+    if fn is None:
+        fn = askNewFilename(pf.cfg['workdir'],'all')
+    if fn:
+        pf.canvas.camera.save(fn)
+        print("Saved Camera to '%s'" % fn)
+
+def loadCamera(fn=None):
+    if fn is None:
+        fn = askFilename(pf.cfg['workdir'],'all')
+    if fn:
+        print("Loading Camera from '%s'" % fn)
+        pf.canvas.camera.load(fn)
+
 
 def zoomRectangle():
     """Zoom a rectangle selected by the user."""

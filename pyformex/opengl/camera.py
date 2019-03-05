@@ -41,6 +41,7 @@ from pyformex.opengl.matrix import Matrix4, Vector4
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.plugins.nurbs import Coords4
+from pyformex.config import Config
 
 #
 # DEVS: collect all GL calls here, so we can easily move them somewhere else
@@ -277,17 +278,27 @@ class Camera(object):
         self.area = None
         self.setArea(*area,relative=False)
 
-    # NEEDED TO SAVE CAMERA
-    # - focus
-    # - angles
-    # - dist
-    # - fovy, aspect
-    # - near and far clip
-    # - area
-    # - perspective
-    # - locked
-    # - tracking
-    # - keep_aspect
+
+    def settings(self):
+        """Dict to allow save/load of camera
+
+        This dict contains all data that allow save and restore
+        of the camera to exactly the same settings (on the same
+        size of Canvas).
+        """
+        return {
+            'focus' : self.focus.tolist(),
+            'angles': self.angles,
+            'dist': self.dist,
+            'fovy': self.fovy,
+            'aspect': self.aspect,
+            'clip': (self.near, self.far),
+            'area': self.area.ravel().tolist(),
+            'perspective' : self.perspective,
+            'locked': self.locked,
+            'tracking': self.tracking,
+            'keep_aspect': self.keep_aspect,
+            }
 
 
     @property
@@ -736,7 +747,7 @@ class Camera(object):
         """Enable/disable coordinate tracking using the camera"""
         if onoff:
             self.tracking = True
-            #self.set3DMatrices()
+            #self.set3Datrices()
         else:
             self.tracking = False
 
@@ -1113,14 +1124,28 @@ class Camera(object):
             return inside
 
 
+    def save(self,filename):
+        """Save the camera settings to file"""
+        d = self.settings()
+        C = Config()
+        C.update(d)
+        C.write('camera.txt',header="#Camera saved from pyFormex\n",trailer="#End\n")
+
+    def load(self,filename):
+        """Load the camera settings from file"""
+        from pyformex.gui import toolbar
+        D = Config()
+        try:
+            D.read(filename)
+            self.__init__(**D)
+            # Since this might have changed the perspective state
+            # of the current camera, updat the gui perspective button
+            toolbar.updatePerspectiveButton()
+        except:
+            raise ValueError("Invalid Camera save file: %s" % filename)
+
 #################################
     # Compatibility: should be removed after complete conversion
-
-    def getGLmodelview(self):
-        return Matrix4(GL.glGetDoublev(GL.GL_MODELVIEW_MATRIX))
-
-    def getGLprojection(self):
-        return Matrix4(GL.glGetDoublev(GL.GL_PROJECTION_MATRIX))
 
 
     loadModelView = loadModelview
@@ -1129,12 +1154,6 @@ class Camera(object):
     def set3DMatrices(self):
         self.loadProjection()
         self.loadModelView()
-        #print("MODELVIEW",self.modelview)
-        #print("MODELVIEW",self.getGLmodelview())
-        #print("PROJECTION",self.projection)
-        #print("PROJECTION",self.getGLprojection())
-
-
 
 
     def setPerspective(self,on=True):
