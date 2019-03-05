@@ -42,7 +42,7 @@ SPHINXDIR= sphinx
 SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/*.py) \
 	$(wildcard ${PYFORMEXDIR}/gui/*.py) \
-	$(wildcard ${PYFORMEXDIR}/gui/menu/*.py) \
+	$(wildcard ${PYFORMEXDIR}/gui/menus/*.py) \
 	$(wildcard ${PYFORMEXDIR}/opengl/*.py) \
 	$(wildcard ${PYFORMEXDIR}/plugins/*.py) \
 	$(wildcard ${PYFORMEXDIR}/vtk_light/*.py) \
