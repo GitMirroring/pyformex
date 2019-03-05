@@ -301,6 +301,15 @@ class Camera(object):
             }
 
 
+    def apply(self,settings):
+        """Apply a dict of settings.
+
+        This allows setting any of the arguments of the initialisation,
+        but from a dict type of argument.
+        """
+        self.__init__(**settings)
+
+
     @property
     def modelview(self):
         """Return the current modelview matrix.
@@ -1126,9 +1135,7 @@ class Camera(object):
 
     def save(self,filename):
         """Save the camera settings to file"""
-        d = self.settings()
-        C = Config()
-        C.update(d)
+        C = Config(self.settings())
         C.write(filename,header="#Camera saved from pyFormex\n",trailer="#End\n")
 
 

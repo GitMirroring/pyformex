@@ -84,7 +84,8 @@ M: Mesh: a square plate with circular hole, colored from a Field being the
 T: TriSurface: a surface representing a man, colored in gold, standing
    inside the cylinder.
 
-When you hit the button, we will ask you for a .pgf filename to save the
+You can now change the camera settings like you wish.
+When you hit the button, we will ask you for a .pzf filename to save the
 model to.
 """)
 
@@ -95,7 +96,7 @@ model to.
     if not fn.endswith('.pzf'):
         fn += '.pzf'
 
-    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS)
+    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS, _camera=pf.canvas.camera)
     clear()
     F = M = T = None
     print("Archive contents:")
@@ -115,7 +116,9 @@ from the saved file, and display it again.
     CS = d['CS']
     draw([F,M,T,PL])
     drawAxes(CS, size=0.5, psize=0.0)
-
+    if '_camera' in d:
+        pf.canvas.camera.apply(d['_camera'])
+        pf.canvas.update()
 
 if __name__ == '__draw__':
     run()

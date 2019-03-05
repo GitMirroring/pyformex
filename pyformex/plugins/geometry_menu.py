@@ -241,13 +241,26 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
             if draw:
                 selection.draw()
                 zoomAll()
+        return res
+    return {}
 
 
 def importPgf():
     importGeometry(ftype='pgf',compr=True)
 
 def importPzf():
-    importGeometry(ftype='pzf',compr=False)
+    res = importGeometry(ftype='pzf',compr=False,draw=False)
+    selection.draw()
+    # TODO:  make camera settings an optional argument of zoomAll ?
+    if '_camera' in res:
+        settings = res['_camera']
+        # For now, force aspect to that of canvas
+        # TODO: it would be better to resize canvas to aspect of loaded camera
+        settings['aspect'] = pf.canvas.aspect
+        pf.canvas.camera.apply(settings)
+        pf.canvas.update()
+    else:
+        zoomAll()
 
 def importSurface():
     importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'],compr=True)
@@ -310,6 +323,10 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
     nobj = 0
     if filetype is None:
         filetype = utils.fileTypeFromExt(filename)
+
+    if filetype in ['pzf']:
+        if ack("Include the current camera settings?"):
+            obj['_camera'] = pf.canvas.camera
 
     print("Writing file of type %s" % filetype)
     ext = '.'+filetype
@@ -1216,6 +1233,7 @@ def create_menu():
             ('Curve', set_selection, {'data':'curve'}),
             ('NurbsCurve', set_selection, {'data':'nurbs'}),
             ]),
+        ("&List Selection", selection.printNames),
         ("&Draw Selection", selection.draw),
         ("&Clear Selection", selection.clear),
         ("&Forget Selection", selection.forget),

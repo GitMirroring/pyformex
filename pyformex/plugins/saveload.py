@@ -121,10 +121,11 @@ The practical use is by these two function::
     dic = loadPGF(filename)
 
 Though it is currently not enforced, we suggest to always use an extension
-'.pzf' for the file name. The dictionary dic contains the pyFormex objects
+'.pzf' for the file name. The dictionary ``dic`` contains the pyFormex objects
 with their names as keys.
 
-Limitations: currently, only Formex, Mesh and TriSurface can be stored.
+Limitations: currently, only objects of the following classes can be stored:
+Formex, Mesh, TriSurface, PolyLine, CoordSys, Camera.
 
 See also: example SaveLoad
 
@@ -142,6 +143,8 @@ from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex.plugins.curve import PolyLine, BezierSpline
 from pyformex.coordsys import CoordSys
+from pyformex.opengl.camera import Camera
+from pyformex.config import Config
 
 
 def bytes2str(b):
@@ -259,6 +262,10 @@ def CoordSys_pzf_dict(self):
         'trl' : self.trl
         }
 
+def Camera_pzf_dict(self):
+    C = Config(self.settings())
+    return { 'settings': str(C) }
+
 
 Geometry.pzf_dict = Geometry_pzf_dict
 Formex.pzf_dict = Formex_pzf_dict
@@ -266,6 +273,7 @@ Mesh.pzf_dict = Mesh_pzf_dict
 TriSurface.pzf_dict = TriSurface_pzf_dict
 PolyLine.pzf_dict = PolyLine_pzf_dict
 CoordSys.pzf_dict = CoordSys_pzf_dict
+Camera.pzf_dict = Camera_pzf_dict
 
 Formex.pzf_args = ['coords']
 TriSurface.pzf_args = ['coords','elems']
@@ -281,23 +289,32 @@ def savePZF(filename,**kargs):
         to use an extension '.pzf'.
     kargs: keyword arguments
         The objects to be saved. Each object will be saved with a name
-        equal to the keyword argument. Currently only objects of classes
-        Formex, Mesh and TriSurface can be saved.
+        equal to the keyword argument. The keyword should not end with
+        an underscore '_', nor contain a double underscore '__'. Keywords
+        starting with a single underscore are reservecfor special use
+        and should not be used for any other object.
 
     Notes
     -----
+    Reserved keywords:
+    - '_camera': stores the current camerasettings::
+
+        savePZF(filename, _camera=pf.canvas.camera, ...)
+
     See also example SaveLoad.
 
     """
     save_dict = {}
     for k in kargs:
+        if k.endswith('_') or '__' in k:
+            raise ValueError("Invalid keyword argument '%s' for savePZF" % k)
         o = kargs[k]
         if hasattr(o,'pzf_dict'):
             clas = o.__class__.__name__
             d = utils.prefixDict(o.pzf_dict(),'%s__%s__' % (k,clas))
+            save_dict.update(d)
         else:
-            print("Object %s of type %s can not (yet) be written to PZF file: kipping." % (k,type(o)))
-        save_dict.update(d)
+            print("Object %s of type %s can not (yet) be written to PZF file: skipping." % (k,type(o)))
 
     print("Saving %s objects to PZF file %s" % (len(save_dict),filename))
     print("Contents: %s" % sorted(save_dict.keys()))
@@ -371,6 +388,32 @@ def loadPZF(fil):
 
     Notes
     -----
+    If the returned dict contains a camera setting, the camera can be
+    restored as follows::
+
+        if '_camera' in d:
+            pf.canvas.camera.apply(d['_camera'])
+            pf.canvas.update()
+
+    This will however also restore the camera aspect ratio (width/height).
+    If the canvas where you load has another aspect ratio, the image will
+    become distorted: a square will look like a rectangle. This may be
+    a desired feature (like to show a very long, thin object), but in most
+    cases it is not. Thus you may want to set the camera aspect to the same
+    value as your canvas, e.g. before applying the loaded settings:
+
+        d = loadPZF(filename)
+        settings = g.get('_camera',None)
+        if settings:
+            settings['aspect'] = pf.canvas.aspect
+            pf.canvas.camera.apply(settings)
+            pf.canvas.update()
+
+    Now your image will come out with the same aspect as when saving.
+    If the canvas where you load has a larger aspect ratio, you will get
+    extra space at the sides; if it is much smaller, you may miss some
+    parts at the sides. Resize the canvas to view everything.
+
     See also example SaveLoad.
 
     """
@@ -386,6 +429,8 @@ def loadPZF(fil):
         attrib = dk.pop('attrib',None)
         if clas == 'PolyLine':
             O = loadPolyLine(**dk)
+        elif clas == 'Camera':
+            O = Config(str(dk['settings']))
         else:
             pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)
             Clas = globals().get(clas,None)

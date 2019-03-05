@@ -229,6 +229,10 @@ class Objects(object):
         forget([ n for n in self.listAll() if not n in self.names ])
 
 
+    def printNames():
+        print(self.names)
+
+
     def printval(self):
         """Print the selection."""
         objects = self.check()
