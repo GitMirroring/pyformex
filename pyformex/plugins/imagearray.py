@@ -392,8 +392,11 @@ if utils.checkModule('pydicom') or pf.sphinx:
                 try:
                     obj.fn = fn
                     obj.image = dataset.pixel_array
-                    obj.spacing = np.concatenate([dataset.PixelSpacing,
-                                               [dataset.SpacingBetweenSlices]])
+                    obj.spacing = dataset.PixelSpacing
+                    try:
+                        obj.spacingz = dataset.SpacingBetweenSlices
+                    except:
+                        obj.spacingz = None
                     obj.origin = np.array(dataset.ImagePositionPatient)
                     obj.intercept = dataset.RescaleIntercept
                     obj.slope = dataset.RescaleSlope
@@ -406,6 +409,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
                 ok.sort(key=lambda obj:obj.origin[2], reverse=reverse)
 
             self.ok, self.rejected = ok,rejected
+
 
 
         def nfiles(self):
@@ -423,7 +427,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
             return [ obj.fn for obj in self.rejected ]
 
 
-        def spacing(self):
+        def pspacing(self):
             """Return the pixel spacing and slice thickness.
 
             Return the pixel spacing (x,y) and the slice thickness (z)
@@ -444,7 +448,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
             return np.array([ obj.origin for obj in self.ok ])
 
 
-        def zvalue(self):
+        def zvalues(self):
             """Return the zvalue of all accepted images.
 
             The zvalue is the z value of the origin of the image.
@@ -452,6 +456,28 @@ if utils.checkModule('pydicom') or pf.sphinx:
             Returns: a float array of shape (nfiles).
             """
             return np.array([ obj.origin[2] for obj in self.ok ])
+
+
+        def zspacing(self):
+            """Check for constant slice spacing."""
+            zval = self.zvalues()
+            zdif = zval[1:] - zval[:-1]
+            if np.allclose(zdif,zdif[0]):
+                self.spacingz = zdif[0]
+            else:
+                self.spacingz = None
+            return self.spacingz
+
+
+        def spacing(self):
+            """Return uniform spacing parameters, if uniform."""
+            pspacing = self.pspacing()
+            if np.allclose(pspacing[:,0],pspacing[0,0]) and \
+               np.allclose(pspacing[:,1],pspacing[0,1]):
+                self.spacingp = pspacing[0]
+                if self.zspacing():
+                    return np.concatenate([self.spacingp,[self.spacingz]])
+            return None
 
 
         def image(self,i):

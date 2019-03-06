@@ -102,7 +102,11 @@ def run():
 
     with busyCursor():
         DS = DicomStack(files)
-    print("z-value of the slices:]n",DS.zvalue())
+    #print("z-value of the slices:]n",DS.zvalues())
+    spacing = DS.spacing()
+    print("spacing: %s" % spacing)
+    if spacing is None:
+        return
 
     raw = ack("Use RAW values instead of Hounsfield?")
 
@@ -120,8 +124,13 @@ def run():
         else:
             print("Scale/origin is not uniform!")
 
+        pixar = pixar[:,:,:600]
         maxval = pixar.max()
         nx,ny,nz = pixar.shape
+
+
+        # Free some memory
+        del DS
 
         # Create a 2D grid of nx*ny elements
         model = 'Dots'
