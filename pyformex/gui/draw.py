@@ -764,13 +764,13 @@ def saveCamera(fn=None):
         fn = askNewFilename(pf.cfg['workdir'],'all')
     if fn:
         pf.canvas.camera.save(fn)
-        print("Saved Camera to '%s'" % fn)
+        print("Saved Camera Settings to '%s'" % fn)
 
 def loadCamera(fn=None):
     if fn is None:
         fn = askFilename(pf.cfg['workdir'],'all')
     if fn:
-        print("Loading Camera from '%s'" % fn)
+        print("Loading Camera Settings from '%s'" % fn)
         pf.canvas.camera.load(fn)
 
 
@@ -2568,6 +2568,22 @@ def clear(sticky=False):
 def redraw():
     pf.canvas.redrawAll()
     pf.canvas.update()
+
+
+def saveCanvas(fn=None):
+    if fn is None:
+        fn = askNewFilename(pf.cfg['workdir'],'all')
+    if fn:
+        pf.GUI.viewports.save(fn)
+        print("Saved Canvas Settings to '%s'" % fn)
+
+
+def loadCanvas(fn=None):
+    if fn is None:
+        fn = askFilename(pf.cfg['workdir'],'all')
+    if fn:
+        print("Loading Canvas Settings from '%s'" % fn)
+        pf.GUI.viewports.load(fn)
 
 
 ###########################################################################

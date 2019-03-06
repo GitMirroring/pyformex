@@ -1136,7 +1136,7 @@ class Camera(object):
     def save(self,filename):
         """Save the camera settings to file"""
         C = Config(self.settings())
-        C.write(filename,header="#Camera saved from pyFormex\n",trailer="#End\n")
+        C.write(filename,header="#Camera settings saved from pyFormex\n",trailer="#End\n")
 
 
     def load(self,filename):

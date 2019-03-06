@@ -39,15 +39,16 @@ from numpy import *
 
 
 import pyformex as pf
-from pyformex import zip, round, utils
+from pyformex import round, utils
 
 from pyformex.opengl import canvas
 from pyformex.gui import (
     QtCore, QtGui, QtOpenGL, QtWidgets,
-    image, toolbar,
+    image, toolbar, qtutils,
     )
 
 from pyformex.collection import Collection
+from pyformex.config import Config
 from pyformex.coords import Coords
 from pyformex.arraytools import isInt,unitVector,stuur
 from pyformex.gui.signals import *
@@ -68,6 +69,20 @@ def length (v):
 def projection(v, w):
     """Return the (signed) length of the projection of vector v on vector w."""
     return dotpr(v, w)/length(w)
+
+
+
+def dict2Config(d):
+    C = Config()
+    for k in d:
+        v = d[k]
+        if isinstance(v,(str,int,np.integer,float,np.floating,tuple,list)):
+            C[k] = v
+        elif isinstance(v,np.ndarray):
+            C[k] = v.tolist()
+        else:
+            print("Can not store key '%s' of type '%s' in Config; skipping" % (k,type(v)))
+    return C
 
 
 # signals
@@ -421,8 +436,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def getSize(self):
         """Return the size of this canvas"""
-        from pyformex.gui.guimain import Size
-        return Size(self)
+        return qtutils.Size(self)
 
 
     def saneSize(self, width=0, height=0):
@@ -1920,6 +1934,44 @@ Viewport %s;  Current:%s;  Settings:
             vp.redrawAll()
             #vp.updateGL()
             pf.GUI.processEvents()
+
+
+    def save(self,filename):
+        """Save the canvas settings to file
+
+        Currently only works on single viewport.
+        """
+        if len(self.all) > 1:
+            raise RuntimeError("Currently only single canvas can be saved!")
+
+        C = dict2Config(pf.canvas.settings)
+        C['canvas_size'] = pf.canvas.getSize()
+        C['central_size'] = qtutils.Size(pf.GUI.central)
+        C['gui_size'] = qtutils.Size(pf.GUI)
+        C.write(filename,header="#Canvas settings saved from pyFormex\n",trailer="#End\n")
+
+
+    def load(self,filename):
+        """Load the canvas settings from file"""
+        try:
+            C = Config(filename)
+        except:
+            raise ValueError("Invalid Camera save file: %s" % filename)
+        self.changeLayout(1)
+        if 'gui_size' in C:
+            w,h = C['gui_size']
+            pf.GUI.resize(w,h)
+            del C['gui_size']
+        if 'central_size' in C:
+            w,h = C['central_size']
+            pf.GUI.central.resize(w,h)
+            del C['central_size']
+        if 'canvas_size' in C:
+            w,h = C['canvas_size']
+            pf.canvas.changeSize(w,h)
+            del C['canvas_size']
+        pf.canvas.settings.update(C)
+        self.update()
 
 
 def _auto_initialize():

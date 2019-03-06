@@ -434,6 +434,8 @@ MenuData = (_('&Viewport'), [
     (_('&Change viewport layout'), viewportLayout),
     (_('&Add new viewport'), draw.addViewport),
     (_('&Remove last viewport'), draw.removeViewport),
+    (_('&Save'), draw.saveCanvas),
+    (_('&Load'), draw.loadCanvas),
     ])
 
 
