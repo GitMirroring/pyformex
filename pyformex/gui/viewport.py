@@ -1945,6 +1945,7 @@ Viewport %s;  Current:%s;  Settings:
             raise RuntimeError("Currently only single canvas can be saved!")
 
         C = dict2Config(pf.canvas.settings)
+        C['rendermode'] = pf.canvas.rendermode
         C['canvas_size'] = pf.canvas.getSize()
         C['central_size'] = qtutils.Size(pf.GUI.central)
         C['gui_size'] = qtutils.Size(pf.GUI)
@@ -1958,19 +1959,19 @@ Viewport %s;  Current:%s;  Settings:
         except:
             raise ValueError("Invalid Camera save file: %s" % filename)
         self.changeLayout(1)
-        if 'gui_size' in C:
-            w,h = C['gui_size']
-            pf.GUI.resize(w,h)
-            del C['gui_size']
-        if 'central_size' in C:
-            w,h = C['central_size']
-            pf.GUI.central.resize(w,h)
-            del C['central_size']
-        if 'canvas_size' in C:
-            w,h = C['canvas_size']
-            pf.canvas.changeSize(w,h)
-            del C['canvas_size']
+        size = C.pop('gui_size',None)
+        if size:
+            pf.GUI.resize(*size)
+        size = C.pop('central_size',None)
+        if size:
+            pf.GUI.central.resize(*size)
+        size = C.pop('canvas_size',None)
+        if size:
+            pf.canvas.changeSize(*size)
+        mode = C.pop('rendermode',None)
         pf.canvas.settings.update(C)
+        if mode:
+            pf.canvas.setRenderMode(mode)
         self.update()
 
 
