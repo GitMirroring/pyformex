@@ -229,7 +229,7 @@ class Objects(object):
         forget([ n for n in self.listAll() if not n in self.names ])
 
 
-    def printNames():
+    def printNames(self):
         print(self.names)
 
 
