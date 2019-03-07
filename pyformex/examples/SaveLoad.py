@@ -67,6 +67,7 @@ def run():
     data /= data.max()
     M.addField('elemc',data,'dist3c')
     X = Coords('263374').scale(5).rotate(-90.,0).trl([10.,10.,10.])
+    X[-1].y -= 5
     C = BezierSpline(X,degree=3,closed=True)
     C.attrib(linewidth=2,color=pyformex_pink)
     draw([F,M,T,PL,C,X])
