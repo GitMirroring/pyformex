@@ -2259,8 +2259,6 @@ def setTriade(on=None,pos='lb',siz=50,triade=None):
             triade = candy.Axes(reverse=False)
         elif triade == 'man':
             triade = Formex.read(os.path.join(pf.cfg['datadir'],'man.pgf'))
-            #print(type(triade))
-            #print(triade.attrib)
         pf.canvas.setTriade(pos,siz,triade)
     else:
         pf.canvas.removeTriade()
@@ -2271,28 +2269,34 @@ def setTriade(on=None,pos='lb',siz=50,triade=None):
 def setGrid(on=None,d=None,s=None,**kargs):
     """Toggle the display of the canvas grid on or off.
 
-    This is a convenient feature to display a grid on the canvas.
+    Parameters
+    ----------
+    on: bool.
+        If True, the grid is displayed. If False, it is removed.
+        The default (None) toggles between on and off.
+    d: None, int or (int,int), optional
+        Only used when ``on==True``.
+        Distance in pixels between the grid lines. A tuple of two values
+        specifies the distance in x,y direction. If not specified, the
+        previous grid is used, or a default grid with d=100
+        is created.
+    s: None, int or (int,int), optional
+        Only used when ``on==True``.
+        The grid size in pixels. A tuple of two values specifies size in
+        x,y direction. If not specified the size is set equal to the
+        desktop screen size. This allows resizing the window while still
+        seeing the grid on the full canvas.
+    kargs: optional
+        Extra drawing parameters that influence the appearence of the
+        grid. Example::
 
-    Parameters:
+            setGrid(d=200,linewidth=3,color=red,ontop=True)
 
-    - `on`: boolean. If True, the grid is displayed. If
-      False, it is removed. The default (None) toggles between on and off.
-      The remaining parameters are only used on enabling the grid.
-    - `d`: None, int or (int,int). Distance in pixels between the grid lines.
-      A tuple of two values specifies the distance in x,y direction. If not
-      specified, the previous grid is used, or a default grid with d=100
-      is created.
-    - `s`: None, int or (int,int). Half the size of the grid in pixels. A tuple
-      of two values specifies size in x,y direction. If not specified the size
-      is set equal to the current openGL canvas size.
+    Notes
+    -----
+    This is a convenient function to display a grid on the canvas. The grid
+    may someday become an integral part of the Canvas.
 
-    The grid is currently centered on the canvas, but we intend to add
-    parameters to align it on any of the corners.
-
-    Extra drawing parameters may be added to influence the appearence of the
-    grid. An example::
-
-      setGrid(d=200,linewidth=3,color=red,ontop=True)
     """
     if on is None:
         # toggle
@@ -2300,8 +2304,13 @@ def setGrid(on=None,d=None,s=None,**kargs):
     if on:
         # show grid
         w,h = pf.canvas.width(),pf.canvas.height()
+        # anchor point is at the center
         x,y = w//2,h//2
         if s is None:
+            # Use full desktop size, and anchor at the lower left
+            g = pf.app.desktop().screenGeometry()
+            w,h = g.width(), g.height()
+            x,y = w//2,h//2
             s = (w,h)
         if d is None:
             # reuse or default
@@ -2324,6 +2333,7 @@ def setGrid(on=None,d=None,s=None,**kargs):
             nx,ny = int(np.ceil(float(sx)/dx/2)), int(np.ceil(float(sy)/dy/2))
             x0,y0 = x-nx*dx, y-ny*dy
             x1,y1 = x+nx*dx, y+ny*dy
+            print(x0,y0,x1,y1)
             grid = decors.Grid2D(x0,y0,x1,y1,2*nx,2*ny,rendertype=2,**kargs)
         pf.canvas.setGrid(grid)
     else:

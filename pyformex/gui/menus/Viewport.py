@@ -58,7 +58,7 @@ def setGrid():
         (k,pf.cfg['canvasgrid/'+k]) for k in ['showgrid','spacing','size',
                 'linewidth','color','twocolor','color2','ontop']])
     res = draw.askItems(store=canvasgrid_settings,items=[
-        _I('showgrid',False, text='Show grid'),
+        _I('showgrid',True, text='Show grid'),
         _I('spacing', text='Distance between grid lines'),
         _I('size', text='Total grid size (0=canvas size)'),
         _I('linewidth',text='Line width'),
