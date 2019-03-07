@@ -1665,28 +1665,7 @@ Viewport %s;  Current:%s;  Settings:
             pf.GUI.processEvents()
 
 
-
-class FramedGridLayout(QtWidgets.QGridLayout):
-    """A QtWidgets.QGridLayout where each added widget is framed."""
-
-    def __init__(self,parent=None):
-        """Initialize the multicanvas."""
-        QtWidgets.QGridLayout.__init__(self)
-        self.setContentsMargins(0, 0, 0, 0)
-#       self.frames = []
-
-
-    def addWidget(*args):
-#        f = QtWidgets.QFrame(w)
-#        self.frames.append(f)
-        QtWidgets.QGridLayout.addWidget(*args)
-
-
-    def removeWidget(self, w):
-        QtWidgets.QGridLayout.removeWidget(self, w)
-
-
-class MultiCanvas(FramedGridLayout):
+class MultiCanvas(QtWidgets.QGridLayout):
     """An OpenGL canvas with multiple viewports and QT interaction.
 
     The MultiCanvas implements a central QT widget containing one or more
@@ -1694,7 +1673,8 @@ class MultiCanvas(FramedGridLayout):
     """
     def __init__(self,parent=None):
         """Initialize the multicanvas."""
-        FramedGridLayout.__init__(self)
+        QtWidgets.QGridLayout.__init__(self)
+        self.setContentsMargins(0, 0, 0, 0)
         self.all = []
         self.current = None
         self.ncols = 2

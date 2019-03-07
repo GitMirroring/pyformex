@@ -124,7 +124,7 @@ def run():
         else:
             print("Scale/origin is not uniform!")
 
-        pixar = pixar[:,:,:600]
+        #pixar = pixar[:,:,:600]
         maxval = pixar.max()
         nx,ny,nz = pixar.shape
 

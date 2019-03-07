@@ -137,6 +137,7 @@ import zipfile
 
 import pyformex as pf
 from pyformex import utils
+from pyformex.coords import Coords
 from pyformex.geometry import Geometry
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
@@ -219,6 +220,10 @@ else:
         return str(a)
 
 
+def Coords_pzf_dict(self):
+    return {'data':self}
+
+
 def Geometry_pzf_dict(self):
     """Construct common part of all Geometry pzf dicts"""
     kargs = {}
@@ -256,6 +261,15 @@ def PolyLine_pzf_dict(self):
         kargs['closed'] = []
     return kargs
 
+def BezierSpline_pzf_dict(self):
+    kargs = Geometry.pzf_dict(self)
+    kargs['control'] = kargs['coords']
+    kargs['degree__%s' % self.degree] = []
+    del kargs['coords']
+    if self.closed:
+        kargs['closed'] = []
+    return kargs
+
 def CoordSys_pzf_dict(self):
     return {
         'rot' : self.rot,
@@ -266,15 +280,18 @@ def Camera_pzf_dict(self):
     C = Config(self.settings())
     return { 'settings': str(C) }
 
-
+# Install the above in their classes
+Coords.pzf_dict = Coords_pzf_dict
 Geometry.pzf_dict = Geometry_pzf_dict
 Formex.pzf_dict = Formex_pzf_dict
 Mesh.pzf_dict = Mesh_pzf_dict
 TriSurface.pzf_dict = TriSurface_pzf_dict
 PolyLine.pzf_dict = PolyLine_pzf_dict
+BezierSpline.pzf_dict = BezierSpline_pzf_dict
 CoordSys.pzf_dict = CoordSys_pzf_dict
 Camera.pzf_dict = Camera_pzf_dict
 
+# Class initializations requiring positional arguments need to be declared here
 Formex.pzf_args = ['coords']
 TriSurface.pzf_args = ['coords','elems']
 
@@ -331,8 +348,15 @@ def split_PZF_keys(d):
             name, clas, attr = s[:3]
             od = D.setdefault(name, {'class':clas})
             od = D[name]
-            if attr in ['eltype']:
+            if attr in ('closed',):
+                # existence means True
+                od[attr] = True
+            elif attr in ('eltype',):
+                # value is string encoded in name
                 od[attr] = s[3]
+            elif attr in ('degree',):
+                # value is int encoded in name
+                od[attr] = int(s[3])
             elif attr=='field':
                 if 'fields' not in od:
                     od['fields'] = []
@@ -350,14 +374,22 @@ def split_PZF_keys(d):
 
 
 def loadPolyLine(**kargs):
-    #print("loadPolyLine",kargs.keys())
+    """Create PolyLine from PZF file dict"""
+    print(kargs)
+    closed = 'closed' in kargs
+    kargs = utils.selectDict(kargs,['coords'])
+    PL = PolyLine(closed=closed,**kargs)
+    return PL
+
+def loadBezierSpline(**kargs):
+    """Create BezierSpline from PZF file dict"""
     closed = 'closed' in kargs
     kargs = utils.selectDict(kargs,['coords'])
     PL = PolyLine(closed=closed,**kargs)
     return PL
 
 def loadFields(obj,pzfd,fields):
-    """Load fields from pzf file on an object"""
+    """Load fields from PZF file on an object"""
     for f in fields:
         fldtype, fldname = f.split('__')[3:]
         data = pzfd[f]
@@ -427,9 +459,7 @@ def loadPZF(fil):
         print("Loading %s '%s'" % (clas,k))
         fields = dk.pop('fields',None)
         attrib = dk.pop('attrib',None)
-        if clas == 'PolyLine':
-            O = loadPolyLine(**dk)
-        elif clas == 'Camera':
+        if clas == 'Camera':
             O = Config(str(dk['settings']))
         else:
             pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)

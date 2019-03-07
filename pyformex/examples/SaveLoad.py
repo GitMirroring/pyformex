@@ -66,7 +66,10 @@ def run():
     data = abs(M.centroids() - [5.,3.,0.])
     data /= data.max()
     M.addField('elemc',data,'dist3c')
-    draw([F,M,T,PL])
+    X = Coords('263374').scale(5).rotate(-90.,0).trl([10.,10.,10.])
+    C = BezierSpline(X,degree=3,closed=True)
+    C.attrib(linewidth=2,color=pyformex_pink)
+    draw([F,M,T,PL,C,X])
 
     CS = CoordSys()
     drawAxes(CS, size=0.5, psize=0.0)
@@ -96,9 +99,9 @@ model to.
     if not fn.endswith('.pzf'):
         fn += '.pzf'
 
-    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS, _camera=pf.canvas.camera)
+    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _camera=pf.canvas.camera)
     clear()
-    F = M = T = None
+    F = M = T = PL = CS = C = X = None
     print("Archive contents:")
     print(listPZF(fn))
     pause(msg="""
@@ -114,7 +117,9 @@ from the saved file, and display it again.
     T = d['T']
     PL = d['spiral']
     CS = d['CS']
-    draw([F,M,T,PL])
+    C = d['curve']
+    X = d['X']
+    draw([F,M,T,PL,C,X])
     drawAxes(CS, size=0.5, psize=0.0)
     if '_camera' in d:
         pf.canvas.camera.apply(d['_camera'])
