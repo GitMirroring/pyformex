@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -219,7 +219,7 @@ class Scene(object):
                 #print(type(actor))
                 self.decorations.delete(actor)
             elif actor.rendertype == 3:
-                self.backgounds.delete(actor)
+                self.backgrounds.delete(actor)
             else:
                 self.actors.delete(actor)
             self._bbox = None

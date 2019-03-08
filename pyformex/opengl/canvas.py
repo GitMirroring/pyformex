@@ -600,9 +600,23 @@ class Canvas(object):
         self.setRenderMode(pf.cfg['draw/rendermode'])
         self.resetLighting()
         self.cursor = None
+        self._focus = None
         self.focus = False
         pf.debug("Canvas Setting:\n%s"% self.settings, pf.DEBUG.DRAW)
         self.makeCurrent()  # we need correct OpenGL context
+
+
+    @property
+    def focus(self):
+        return self._focus is not None
+
+    @focus.setter
+    def focus(self,onoff):
+        if onoff:
+            self.add_focus_rectangle()
+        else:
+            self.remove_focus_rectangle()
+        self.updateGL()
 
 
     @property
@@ -1105,13 +1119,6 @@ class Canvas(object):
         glSmooth()
         glFill()
 
-        # draw the focus rectangle if more than one viewport
-        if len(pf.GUI.viewports.all) > 1 and pf.cfg['gui/showfocus']:
-            if self.hasFocus(): # QT focus
-                self.draw_focus_rectangle(0, color=colors.blue)
-            if self.focus:      # pyFormex DRAW focus
-                self.draw_focus_rectangle(2, color=colors.red)
-
         # draw the highlighted actors
         pf.debug("draw highlights", pf.DEBUG.DRAW)
         if self.highlights:
@@ -1410,14 +1417,20 @@ class Canvas(object):
         pass
 
 
-    def draw_focus_rectangle(self,ofs=0,color=colors.pyformex_pink):
-        """Draw the focus rectangle.
-
-        """
+    def add_focus_rectangle(self,color=colors.pyformex_pink):
+        """Draw the focus rectangle."""
         from . import decors
-        #w, h = self.width(), self.height()
-        self._focus = decors.Grid2D(-1.,-1.,1.,1., color=color, linewidth=2, rendertype=3)
-        self.addAny(self._focus)
+        if self._focus is None:
+            self._focus = decors.Grid2D(-1.,-1.,1.,1., color=color, linewidth=2, rendertype=3)
+        if self._focus not in self.scene.backgrounds:
+            self.addAny(self._focus)
+            self.update()
+
+
+    def remove_focus_rectangle(self):
+        if self._focus:
+            self.removeAny(self._focus)
+        self._focus = None
 
 
     def draw_cursor(self, x, y):
