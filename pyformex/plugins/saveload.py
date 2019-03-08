@@ -277,7 +277,7 @@ def CoordSys_pzf_dict(self):
         }
 
 def Camera_pzf_dict(self):
-    C = Config(self.settings())
+    C = Config(self.settings)
     return { 'settings': str(C) }
 
 # Install the above in their classes

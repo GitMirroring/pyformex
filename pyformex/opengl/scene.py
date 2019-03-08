@@ -37,7 +37,7 @@ class ItemList(list):
     This is used to collect the Actors, Decorations and Annotations
     in a scene.
     Currently the implementation does not check that the objects are of
-    the proper type.
+    the proper type or are not occurring multiple times.
     """
 
     def __init__(self, scene):

@@ -50,7 +50,7 @@ from pyformex.gui import (
 from pyformex.collection import Collection
 from pyformex.config import Config
 from pyformex.coords import Coords
-from pyformex.arraytools import isInt,unitVector,stuur
+from pyformex.arraytools import isInt,unitVector,stuur,checkInt
 from pyformex.gui.signals import *
 
 
@@ -69,20 +69,6 @@ def length (v):
 def projection(v, w):
     """Return the (signed) length of the projection of vector v on vector w."""
     return dotpr(v, w)/length(w)
-
-
-
-def dict2Config(d):
-    C = Config()
-    for k in d:
-        v = d[k]
-        if isinstance(v,(str,int,np.integer,float,np.floating,tuple,list)):
-            C[k] = v
-        elif isinstance(v,np.ndarray):
-            C[k] = v.tolist()
-        else:
-            print("Can not store key '%s' of type '%s' in Config; skipping" % (k,type(v)))
-    return C
 
 
 # signals
@@ -224,6 +210,25 @@ def printOpenGLContext(ctxt):
         print("context is sharing: %d" % ctxt.isSharing())
     else:
         print("No OpenGL context yet!")
+
+
+def dict2Config(d):
+    """Convert a dict to a Config.
+
+    A Config is a specialized dict type that can only take some
+    kind of values. This will raise an exception if other values
+    are in the dict.
+    """
+    C = Config()
+    for k in d:
+        v = d[k]
+        if isinstance(v,(str,int,np.integer,float,np.floating,tuple,list)):
+            C[k] = v
+        elif isinstance(v,np.ndarray):
+            C[k] = v.tolist()
+        else:
+            raise ValueError("Can not store key '%s' of type '%s' in Config." % (k,type(v)))
+    return C
 
 
 ### Some (OLD) drawing functions ############################################
@@ -1446,9 +1451,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         else:
             e.ignore()
 
-################# Multiple Viewports ###############
 
-class NewMultiCanvas(QtWidgets.QGridLayout):
+###########################################################################
+#####    Multiple Viewports    #######
+
+class MultiCanvas(QtWidgets.QGridLayout):
     """An OpenGL canvas with multiple viewports and QT interaction.
 
     The MultiCanvas implements a central QT widget containing one or more
@@ -1457,9 +1464,15 @@ class NewMultiCanvas(QtWidgets.QGridLayout):
     def __init__(self,parent=None):
         """Initialize the multicanvas."""
         QtWidgets.QGridLayout.__init__(self)
+        self.setContentsMargins(0, 0, 0, 0)
         self.all = []
+        self.links = {}
         self.current = None
+        self.ncols = 2
         self.rowwise = True
+        self.pos = None
+        self.rstretch = None
+        self.cstretch = None
         self.parent = parent
 
 
@@ -1477,212 +1490,46 @@ class NewMultiCanvas(QtWidgets.QGridLayout):
         available space)
         Each of this parameters is optional.
 
-        If pos is given, it specifies all viewports and nvps, nrows and ncols
-        are disregarded.
-
-        Else:
-
-        If nvps is given, it specifies the number of viewports in the layout.
-        Else, nvps will be set to the current number of viewports.
+        If a number of viewports is given, viewports will be added
+        or removed to match the requested number.
+        By default they are laid out rowwise over two columns.
 
         If ncols is an int, viewports are laid out rowwise over ncols
         columns and nrows is ignored. If ncols is None and nrows is an int,
-        viewports are laid out columnwise over nrows rows.
-
-        If nvps is not equal to the current number of viewports, viewports
-        will be added or removed to match the requested number.
-
-        By default they are laid out rowwise over two columns.
+        viewports are laid out columnwise over nrows rows. Alternatively,
+        the pos argument can be used to specify the layout of the viewports.
         """
-        if pos is None:
-            # get the new layout definition
-            if nvps is None:
-                nvps = len(self.all)
-            if ncols is None:
-                if nrows is None:
-                    ncols = self.ncols()
-            if isInt(ncols):
-                pos = [ divmod(i, ncols) for i in range(nvps) ]
-            elif isInt(nrows):
-                pos = [ divmod(i, nrows)[::-1] for i in range(nvps) ]
-            else:
-                return
+        # add or remove viewports to match the requested number
+        if isInt(nvps):
+            while len(self.all) > nvps:
+                self.removeView()
+            while len(self.all) < nvps:
+                self.addView()
+        # get the new layout definition
+        if isInt(ncols):
+            rowwise = True
+            pos = None
+        elif isInt(nrows):
+            ncols = nrows
+            rowwise = False
+            pos = None
+        elif isinstance(pos, list) and len(pos) == len(self.all):
+            ncols = None
+            rowwise = None
         else:
-            nvps = len(pos)
-
-        while len(self.all) < nvps:
-            # create new viewports
-            view = self.createView()
-            self.all.append(view)
-
-        while len(self.all) > nvps:
-            # remove viewports
-            self.removeView()
-
-        # remove all views from the canvas
+            return
+        # remove the viewport widgets
         for w in self.all:
             self.removeWidget(w)
-           # w.hide()
-
-        # create the new layout
-        for view, args in zip(self.all, pos):
-            self.addView(view,*args)
-        self.setCurrent(self.all[-1])
-
-
-    def createView(self,shared=None):
-        """Create a new viewport
-
-        If another QtCanvas instance is passed, both will share the same
-        display lists and textures.
-        """
-        if shared is not None:
-            pf.debug("SHARING display lists WITH %s" % shared, pf.DEBUG.DRAW)
-        view = QtCanvas(self.parent, shared)
-        if len(self.all) > 0:
-            # copy default settings from previous
-            view.resetDefaults(self.all[-1].settings)
-        return(view)
-
-
-    def addView(self,view,row,col,rowspan=1,colspan=1):
-        """Add a new viewport and make it visible"""
-        self.addWidget(view, row, col, rowspan, colspan)
-        view.raise_()
-        view.initializeGL()   # Initialize OpenGL context and camera
-
-
-    def removeView(self,view=None):
-        """Remove a view from the canvas
-
-        If view is None, the last one is removed.
-        You can not remove a view when there is only one left.
-        """
-        if len(self.all) > 1:
-            if view is None:
-                view = self.all.pop()
-            else:
-                i = self.all.find(view)
-                if i < 0:
-                    return
-                view = self.all.pop(i)
-                if self.current == view:
-                    self.setCurrent(self.all[i-1])
-                self.removeWidget(view)
-                view.close()
-
-
-    def setCurrent(self, view):
-        """Make the specified viewport the current one.
-
-        view can be either a viewport or viewport number.
-        The current viewport is the one that will be used for drawing
-        operations. This may be different from the viewport having GUI
-        focus (pf.canvas).
-        """
-        #print "NEWCANVAS SETTING CURRENT VIEWPORT"
-        if isInt(view) and view in range(len(self.all)):
-            view = self.all[view]
-        if view == self.current:
-            return  # already current
-
-        if view in self.all:
-            if self.current:
-                self.current.focus = False
-                self.current.updateGL()
-            self.current = view
-            self.current.focus = True
-            self.current.updateGL()
-
-        pf.canvas = pf.GUI.viewports.current
-
-
-
-    def currentView(self):
-        return self.all.index(self.current)
-
-
-    def nrows(self):
-        return self.rowCount()
-
-
-    def ncols(self):
-        return self.columnCount()
-
-
-    def setStretch(self, rowstretch, colstretch):
-        """Set the row and column stretch factors.
-
-        rowstretch and colstretch are lists of stretch factors to be applied
-        on the subsequent rows/columns. If the lists are shorter than the
-        number of rows/columns, the
-        """
-        if rowstretch:
-            for i in range(min(len(rowstretch), self.nrows())):
-                self.setRowStretch(i, rowstretch[i])
-        if colstretch:
-            for i in range(min(len(colstretch), self.ncols())):
-                self.setColumnStretch(i, colstretch[i])
-
-
-    def updateAll(self):
-         pf.debug("UPDATING ALL VIEWPORTS", pf.DEBUG.GUI)
-         for v in self.all:
-             v.update()
-         pf.GUI.processEvents()
-
-
-    def printSettings(self):
-        for i, v in enumerate(self.all):
-            print("""
-## VIEWPORTS ##
-Viewport %s;  Current:%s;  Settings:
-%s
-""" % (i, v == self.current, v.settings))
-
-
-    def link(self, vp, to):
-        """Link viewport vp to to"""
-        print("LINK %s to %s" % (vp, to))
-        print("LINKING CURRENTLY DISABLED")
-        return
-        nvps = len(self.all)
-        if vp in range(nvps) and to in range(nvps) and vp != to:
-            to = self.all[to]
-            oldvp = self.all[vp]
-            utils.warn('warn_viewport_linking')
-            newvp = self.newView(to)
-            self.all[vp] = newvp
-            self.removeWidget(oldvp)
-            oldvp.close()
-            self.showWidget(newvp)
-            vp = newvp
-            vp.scene = to.scene
-            vp.show()
-            vp.setCamera()
-            vp.redrawAll()
-            #vp.updateGL()
-            pf.GUI.processEvents()
-
-
-class MultiCanvas(QtWidgets.QGridLayout):
-    """An OpenGL canvas with multiple viewports and QT interaction.
-
-    The MultiCanvas implements a central QT widget containing one or more
-    QtCanvas widgets.
-    """
-    def __init__(self,parent=None):
-        """Initialize the multicanvas."""
-        QtWidgets.QGridLayout.__init__(self)
-        self.setContentsMargins(0, 0, 0, 0)
-        self.all = []
-        self.current = None
-        self.ncols = 2
-        self.rowwise = True
-        self.pos = None
-        self.rstretch = None
-        self.cstretch = None
-        self.parent = parent
+        # assign the new layout arguments
+        self.ncols = ncols
+        self.rowwise = rowwise
+        self.pos = pos
+        self.rstretch = rstretch
+        self.cstretch = cstretch
+        # add the viewport widgets
+        for w in self.all:
+            self.showWidget(w)
 
 
     def newView(self,shared=True,settings=None):
@@ -1742,19 +1589,17 @@ class MultiCanvas(QtWidgets.QGridLayout):
 
         canv can be either a viewport or viewport number.
         """
-        #print "SETTING CURRENT VIEWPORT"
         if isInt(canv) and canv in range(len(self.all)):
             canv = self.all[canv]
         if canv == self.current:
-            #print "ALREADY CURRENT"
             pass
         elif canv in self.all:
-            #print "CHANGING CURRENT"
             if self.current:
                 self.current.focus = False
                 self.current.updateGL()
             self.current = canv
-            self.current.focus = True
+            # Only show focus if more than 1
+            self.current.focus = len(pf.GUI.viewports.all) > 1 and pf.cfg['gui/showfocus']
             self.current.updateGL()
             toolbar.updateViewportButtons(self.current)
 
@@ -1767,6 +1612,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
 
 
     def currentView(self):
+        """Return the index of the current view"""
         return self.all.index(self.current)
 
 
@@ -1798,14 +1644,21 @@ class MultiCanvas(QtWidgets.QGridLayout):
 
 
     def removeView(self):
+        """Remove the last view"""
         if len(self.all) > 1:
             w = self.all.pop()
+            lastnr = len(self.all)
+            if lastnr in self.links:
+                del self.links[lastnr]
             if self.pos is not None:
                 self.pos = self.pos[:-1]
             if self.current == w:
                 self.setCurrent(self.all[-1])
             self.removeWidget(w)
             w.close()
+            # Remove focus rectangle if only one left
+            if len(self.all) == 1:
+                self.current.focus = False
             # set the stretch factors
             pos = [self.getItemPosition(self.indexOf(w)) for w in self.all]
             if self.rstretch is not None:
@@ -1838,82 +1691,62 @@ Viewport %s;  Current:%s;  Settings:
 """ % (i, v == self.current, v.settings))
 
 
-    def changeLayout(self,nvps=None,ncols=None,nrows=None,pos=None,rstretch=None,cstretch=None):
-        """Change the lay-out of the viewports on the OpenGL widget.
-
-        nvps: number of viewports
-        ncols: number of columns
-        nrows: number of rows
-        pos: list holding the position and span of each viewport
-        [[row,col,rowspan,colspan],...]
-        rstretch: list holding the stretch factor for each row
-        cstretch: list holding the stretch factor for each column
-        (rows/columns with a higher stretch factor take more of the
-        available space)
-        Each of this parameters is optional.
-
-        If a number of viewports is given, viewports will be added
-        or removed to match the requested number.
-        By default they are laid out rowwise over two columns.
-
-        If ncols is an int, viewports are laid out rowwise over ncols
-        columns and nrows is ignored. If ncols is None and nrows is an int,
-        viewports are laid out columnwise over nrows rows. Alternatively,
-        the pos argument can be used to specify the layout of the viewports.
-        """
-        # add or remove viewports to match the requested number
-        if isInt(nvps):
-            while len(self.all) > nvps:
-                self.removeView()
-            while len(self.all) < nvps:
-                self.addView()
-        # get the new layout definition
-        if isInt(ncols):
-            rowwise = True
-            pos = None
-        elif isInt(nrows):
-            ncols = nrows
-            rowwise = False
-            pos = None
-        elif isinstance(pos, list) and len(pos) == len(self.all):
-            ncols = None
-            rowwise = None
-        else:
-            return
-        # remove the viewport widgets
-        for w in self.all:
-            self.removeWidget(w)
-        # assign the new layout arguments
-        self.ncols = ncols
-        self.rowwise = rowwise
-        self.pos = pos
-        self.rstretch = rstretch
-        self.cstretch = cstretch
-        # add the viewport widgets
-        for w in self.all:
-            self.showWidget(w)
-
-
+    # TODO: We should probably limit linking to the changelayout case
     def link(self, vp, to):
         """Link viewport vp to to"""
-        print("LINK %s to %s" % (vp, to))
         nvps = len(self.all)
-        if vp in range(nvps) and to in range(nvps) and vp != to:
-            to = self.all[to]
-            oldvp = self.all[vp]
-            utils.warn('warn_viewport_linking')
-            newvp = self.newView(shared=True)
-            self.all[vp] = newvp
-            self.removeWidget(oldvp)
-            oldvp.close()
-            self.showWidget(newvp)
-            vp = newvp
-            vp.scene.actors = to.scene.actors
-            vp.show()
-            vp.setCamera()
-            vp.redrawAll()
-            #vp.updateGL()
-            pf.GUI.processEvents()
+        vp = checkInt(vp,0,nvps-1)
+        to = checkInt(to,0,nvps-1)
+        # resolve links
+        while to != vp and to in self.links:
+            to = self.links[to]
+        if to == vp:
+            raise ValueError("Can not link viewport to itself")
+        print("Link viewport %s to %s" % (vp, to))
+        self.links[vp] = to
+        tovp = self.all[to]
+        oldvp = self.all[vp]
+        utils.warn('warn_viewport_linking')
+        newvp = self.newView(shared=True)
+        self.all[vp] = newvp
+        self.removeWidget(oldvp)
+        oldvp.close()
+        self.showWidget(newvp)
+        newvp.scene = tovp.scene
+        #newvp.scene.actors = to.scene.actors
+        newvp.show()
+        newvp.setCamera()
+        newvp.redrawAll()
+        #newvp.updateGL()
+        pf.GUI.processEvents()
+
+
+    def config(self):
+        """Return the full configuration needed to restore this MultiCanvas.
+
+        Currently only works on single viewport.
+        """
+        C = Config()
+        C['nvps'] = len(self.all)
+        if len(self.all) > 1:
+            C['current'] = self.viewIndex(self.current)
+            C['canvas'] = self.viewIndex(pf.canvas)
+        if self.rowwise:
+            C['ncols'] = self.ncols
+        else:
+            C['nrows'] = self.ncols
+        for i,vp in enumerate(self.all):
+            Ci = dict2Config(vp.settings)
+            Ci['rendermode'] = vp.rendermode
+            C.update(Ci,name='canvas%s'%i)
+            Ci = dict2Config(vp.camera.settings)
+            C.update(Ci,name='camera%s'%i)
+
+        # GUI settings:
+        #C['canvas_size'] = pf.canvas.getSize()
+        C['central_size'] = qtutils.Size(pf.GUI.central)
+        C['gui_size'] = qtutils.Size(pf.GUI)
+        return C
 
 
     def save(self,filename):
@@ -1921,15 +1754,38 @@ Viewport %s;  Current:%s;  Settings:
 
         Currently only works on single viewport.
         """
-        if len(self.all) > 1:
-            raise RuntimeError("Currently only single canvas can be saved!")
-
-        C = dict2Config(pf.canvas.settings)
-        C['rendermode'] = pf.canvas.rendermode
-        C['canvas_size'] = pf.canvas.getSize()
-        C['central_size'] = qtutils.Size(pf.GUI.central)
-        C['gui_size'] = qtutils.Size(pf.GUI)
+        C = self.config()
         C.write(filename,header="#Canvas settings saved from pyFormex\n",trailer="#End\n")
+
+
+    def loadConfig(self,config):
+        """Reset the viewports size, layout and cameras from a Config dict"""
+        d = utils.selectDict(config,['nvps','ncols','nrows'],remove=True)
+        size = config.pop('gui_size',None)
+        if size:
+            pf.GUI.resize(*size)
+        size = config.pop('central_size',None)
+        if size:
+            pf.GUI.central.resize(*size)
+        self.changeLayout(**d)
+        # size = config.pop('canvas_size',None)
+        # if size:
+        #     pf.canvas.changeSize(*size)
+        for i in range(len(self.all)):
+            Ci = utils.subDict(config,'canvas%s'%i)
+            mode = Ci.pop('rendermode',None)
+            canvas = self.all[i]
+            canvas.settings.update(Ci)
+            if mode:
+                canvas.setRenderMode(mode)
+            Ci = utils.subDict(config,'camera%s'%i)
+            canvas.camera.loadConfig(Ci)
+
+        current = config.pop('current',None)
+        if current:
+            self.setCurrent(current)
+
+        self.update()
 
 
     def load(self,filename):
@@ -1938,21 +1794,7 @@ Viewport %s;  Current:%s;  Settings:
             C = Config(filename)
         except:
             raise ValueError("Invalid Camera save file: %s" % filename)
-        self.changeLayout(1)
-        size = C.pop('gui_size',None)
-        if size:
-            pf.GUI.resize(*size)
-        size = C.pop('central_size',None)
-        if size:
-            pf.GUI.central.resize(*size)
-        size = C.pop('canvas_size',None)
-        if size:
-            pf.canvas.changeSize(*size)
-        mode = C.pop('rendermode',None)
-        pf.canvas.settings.update(C)
-        if mode:
-            pf.canvas.setRenderMode(mode)
-        self.update()
+        self.loadConfig(C)
 
 
 def _auto_initialize():

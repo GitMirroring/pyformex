@@ -279,6 +279,7 @@ class Camera(object):
         self.setArea(*area,relative=False)
 
 
+    @property
     def settings(self):
         """Dict to allow save/load of camera
 
@@ -1135,22 +1136,28 @@ class Camera(object):
 
     def save(self,filename):
         """Save the camera settings to file"""
-        C = Config(self.settings())
+        C = Config(self.settings)
         C.write(filename,header="#Camera settings saved from pyFormex\n",trailer="#End\n")
+
+
+    def loadConfig(self,config):
+        """Load the camera settings from a Config"""
+        from pyformex.gui import toolbar
+        self.__init__(**config)
+        # Since this might have changed the perspective state
+        # of the current camera, updat the gui perspective button
+        toolbar.updatePerspectiveButton()
 
 
     def load(self,filename):
         """Load the camera settings from file"""
-        from pyformex.gui import toolbar
-        D = Config()
+        config = Config()
         try:
-            D.read(filename)
-            self.__init__(**D)
-            # Since this might have changed the perspective state
-            # of the current camera, updat the gui perspective button
-            toolbar.updatePerspectiveButton()
+            config.read(filename)
         except:
             raise ValueError("Invalid Camera save file: %s" % filename)
+        self.loadConfig(config)
+
 
 #################################
     # Compatibility: should be removed after complete conversion

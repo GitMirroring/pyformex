@@ -1119,6 +1119,12 @@ class Canvas(object):
         glSmooth()
         glFill()
 
+        # # Set correct focus rectangle status
+        # if self.focus:
+        #     if not self._focus in self.scene.backgrounds:
+        #         self.addAny(self._focus)
+
+
         # draw the highlighted actors
         pf.debug("draw highlights", pf.DEBUG.DRAW)
         if self.highlights:
@@ -1422,6 +1428,7 @@ class Canvas(object):
         from . import decors
         if self._focus is None:
             self._focus = decors.Grid2D(-1.,-1.,1.,1., color=color, linewidth=2, rendertype=3)
+            self._focus.sticky = True
         if self._focus not in self.scene.backgrounds:
             self.addAny(self._focus)
             self.update()
@@ -1430,7 +1437,7 @@ class Canvas(object):
     def remove_focus_rectangle(self):
         if self._focus:
             self.removeAny(self._focus)
-        self._focus = None
+            self._focus = None
 
 
     def draw_cursor(self, x, y):
