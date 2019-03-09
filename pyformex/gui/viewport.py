@@ -212,25 +212,6 @@ def printOpenGLContext(ctxt):
         print("No OpenGL context yet!")
 
 
-def dict2Config(d):
-    """Convert a dict to a Config.
-
-    A Config is a specialized dict type that can only take some
-    kind of values. This will raise an exception if other values
-    are in the dict.
-    """
-    C = Config()
-    for k in d:
-        v = d[k]
-        if isinstance(v,(str,int,np.integer,float,np.floating,tuple,list)):
-            C[k] = v
-        elif isinstance(v,np.ndarray):
-            C[k] = v.tolist()
-        else:
-            raise ValueError("Can not store key '%s' of type '%s' in Config." % (k,type(v)))
-    return C
-
-
 ### Some (OLD) drawing functions ############################################
 
 
@@ -1726,6 +1707,7 @@ Viewport %s;  Current:%s;  Settings:
 
         Currently only works on single viewport.
         """
+        from pyformex.plugins.saveload import dict2Config
         C = Config()
         C['nvps'] = len(self.all)
         if len(self.all) > 1:
@@ -1772,13 +1754,13 @@ Viewport %s;  Current:%s;  Settings:
         # if size:
         #     pf.canvas.changeSize(*size)
         for i in range(len(self.all)):
-            Ci = utils.subDict(config,'canvas%s'%i)
+            Ci = config['canvas%s'%i]
             mode = Ci.pop('rendermode',None)
             canvas = self.all[i]
             canvas.settings.update(Ci)
             if mode:
                 canvas.setRenderMode(mode)
-            Ci = utils.subDict(config,'camera%s'%i)
+            Ci = config['camera%s'%i]
             canvas.camera.loadConfig(Ci)
 
         current = config.pop('current',None)
@@ -1796,15 +1778,5 @@ Viewport %s;  Current:%s;  Settings:
             raise ValueError("Invalid Camera save file: %s" % filename)
         self.loadConfig(C)
 
-
-def _auto_initialize():
-    global MultiCanvas
-    try:
-        if pf.options.newviewports:
-            MultiCanvas = NewMultiCanvas
-    except:
-        pass
-
-_auto_initialize()
 
 # End

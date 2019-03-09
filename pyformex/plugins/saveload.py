@@ -98,10 +98,11 @@ change or rename some files, and zip the resulting files again.
 The third field in the file name is the class attribute which has its data
 stored in the file. For attributes like 'coords', 'elems' 'prop', that are
 numpy arrays, this is evident. Attributes whose value is a string are a bit
-more complex: if the string is short and does not contain strange control
-characters, it can be encoded directly in the file name as the fourth field:
-the Mesh 'eltype' field is an example. If the string is long or contains
-strange characters, it is stored as a numpy character array.
+more complex: if the string is short and simple (does not contain strange
+control or unicode characters), it can be encoded directly in the file name
+as the fourth field: the Mesh 'eltype' field is an example.
+If the string is long or contains strange characters, it is stored as a
+charcter array (NEW: we can now store directly as text file. See below)
 This needs special attention on readback to allow portability over Python2
 and Python3. The 'attrib' attribute is even more
 complex: it is a dict that may contain different type of objects. The 'color'
@@ -124,16 +125,23 @@ Though it is currently not enforced, we suggest to always use an extension
 '.pzf' for the file name. The dictionary ``dic`` contains the pyFormex objects
 with their names as keys.
 
+Data of string type can now be stored directly as a text file in the zip
+archive. This is especially convenient for things that could allow editing.
+Modern file managers allow transparent unpacking of a file in the zip archive,
+editing of the file and store back into the archive.
+
 Limitations: currently, only objects of the following classes can be stored:
-Formex, Mesh, TriSurface, PolyLine, CoordSys, Camera.
+Coords, Formex, Mesh, TriSurface, PolyLine, BezierSpline, CoordSys,
+Camera settings.
 
 See also: example SaveLoad
 
 """
 from __future__ import absolute_import, division, print_function
-import numpy as np
+import os, sys
 import json
 import zipfile
+import numpy as np
 
 import pyformex as pf
 from pyformex import utils
@@ -144,8 +152,29 @@ from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex.plugins.curve import PolyLine, BezierSpline
 from pyformex.coordsys import CoordSys
-from pyformex.opengl.camera import Camera
 from pyformex.config import Config
+
+
+_pzf_version = '1.0'
+
+
+def dict2Config(d):
+    """Convert a dict to a Config.
+
+    A Config is a specialized dict type that can only take some
+    kind of values. This will raise an exception if other values
+    are in the dict.
+    """
+    C = Config()
+    for k in d:
+        v = d[k]
+        if isinstance(v,(str,int,np.integer,float,np.floating,tuple,list)):
+            C[k] = v
+        elif isinstance(v,np.ndarray):
+            C[k] = v.tolist()
+        else:
+            raise ValueError("Can not store key '%s' of type '%s' in Config." % (k,type(v)))
+    return C
 
 
 def bytes2str(b):
@@ -276,9 +305,12 @@ def CoordSys_pzf_dict(self):
         'trl' : self.trl
         }
 
-def Camera_pzf_dict(self):
-    C = Config(self.settings)
-    return { 'settings': str(C) }
+#def Camera_pzf_dict(self):
+#     C = Config(self.settings)
+#     return { 'settings': str(C) }
+
+def Config_pzf_dict(self):
+    return { 'settings': str(self) }
 
 # Install the above in their classes
 Coords.pzf_dict = Coords_pzf_dict
@@ -289,11 +321,71 @@ TriSurface.pzf_dict = TriSurface_pzf_dict
 PolyLine.pzf_dict = PolyLine_pzf_dict
 BezierSpline.pzf_dict = BezierSpline_pzf_dict
 CoordSys.pzf_dict = CoordSys_pzf_dict
-Camera.pzf_dict = Camera_pzf_dict
+Config.pzf_dict = Config_pzf_dict
 
 # Class initializations requiring positional arguments need to be declared here
 Formex.pzf_args = ['coords']
 TriSurface.pzf_args = ['coords','elems']
+
+
+# This contains parts borrowed from numpy.lib.npyio._savez
+def save2zip(zipf, namedict, allow_pickle=True, pickle_kwargs=None):
+    """Save a dict to an open zip file"""
+
+    from numpy.lib import format
+    #from numpy.lib._iotools import _is_string_like
+
+    if sys.version_info >= (3, 6):
+        # Since Python 3.6 it is possible to write directly to a ZIP file.
+        for key, val in namedict.items():
+            if isinstance(val,str):
+                fname = key + '.txt'
+                if not val.endswith('\n'):
+                    val += '\n'
+            else:
+                fname = key + '.npy'
+                val = np.asanyarray(val)
+            force_zip64 = val.nbytes >= 2**30
+            with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
+                if isinstance(val,str):
+                    fil.write(val)
+                else:
+                    format.write_array(fil, val,
+                                       allow_pickle=allow_pickle,
+                                       pickle_kwargs=pickle_kwargs)
+    else:
+        # Stage arrays in a temporary file on disk, before writing to zip.
+        # Import deferred for startup time improvement
+        import tempfile
+        # Since target file might be big enough to exceed capacity of a global
+        # temporary directory, create temp file side-by-side with the target file.
+        file_dir, file_prefix = (None, 'tmp')
+        fd, tmpfile = tempfile.mkstemp(prefix=file_prefix, dir=file_dir, suffix='-numpy.npy')
+        os.close(fd)
+        try:
+            for key, val in namedict.items():
+                if isinstance(val,str):
+                    fname = key + '.txt'
+                    mode = 'w'
+                    if not val.endswith('\n'):
+                        val += '\n'
+                else:
+                    fname = key + '.npy'
+                    mode = 'wb'
+                    val = np.asanyarray(val)
+                try:
+                    with open(tmpfile, mode) as fil:
+                        if isinstance(val,str):
+                            fil.write(val)
+                        else:
+                            format.write_array(fil, val,
+                                           allow_pickle=allow_pickle,
+                                           pickle_kwargs=pickle_kwargs)
+                    zipf.write(tmpfile, arcname=fname)
+                except IOError as exc:
+                    raise IOError("Failed to write to %s: %s" % (tmpfile, exc))
+        finally:
+            os.remove(tmpfile)
 
 
 def savePZF(filename,**kargs):
@@ -314,17 +406,24 @@ def savePZF(filename,**kargs):
     Notes
     -----
     Reserved keywords:
-    - '_camera': stores the current camerasettings::
+    - '_camera': stores the current camerasettings
+    - '_canvas': stores the full canvas layout and camera settings
+    ::
 
-        savePZF(filename, _camera=pf.canvas.camera, ...)
+        savePZF(filename, _camera=True, _canvas=True, ...)
 
     See also example SaveLoad.
 
     """
     save_dict = {}
     for k in kargs:
-        if k.endswith('_') or '__' in k:
+        if k.endswith('_') or '__' in k or k=='':
             raise ValueError("Invalid keyword argument '%s' for savePZF" % k)
+        if k.startswith('_'):
+            if k == '_camera':
+                kargs[k] = Config(pf.canvas.camera.settings)
+            elif k == '_canvas':
+                kargs[k] = pf.GUI.viewports.config()
         o = kargs[k]
         if hasattr(o,'pzf_dict'):
             clas = o.__class__.__name__
@@ -333,10 +432,15 @@ def savePZF(filename,**kargs):
         else:
             print("Object %s of type %s can not (yet) be written to PZF file: skipping." % (k,type(o)))
 
+    # Do not store camera if we store canvas
+    if '_canvas' in kargs and '_camera' in kargs:
+        del kargs['_camera']
     print("Saving %s objects to PZF file %s" % (len(save_dict),filename))
     print("Contents: %s" % sorted(save_dict.keys()))
-    with open(filename,'wb') as fil:
-        np.savez(fil,**save_dict)
+    save_dict['__FORMAT'] = "PZF %s (created by %s)\n" % (_pzf_version,pf.fullVersion())
+    with zipfile.ZipFile(filename,'w') as zip:
+        save2zip(zip,save_dict)
+
 
 
 def split_PZF_keys(d):
@@ -344,9 +448,12 @@ def split_PZF_keys(d):
 
     for k in d:
         s = k.split('__')
+        if s[-1].endswith('.txt'):
+            s[-1] = s[-1][:-4]
         if len(s) >= 3:
             name, clas, attr = s[:3]
-            od = D.setdefault(name, {'class':clas})
+            if name not in D:
+                D[name] = {'class':clas}
             od = D[name]
             if attr in ('closed',):
                 # existence means True
@@ -362,10 +469,13 @@ def split_PZF_keys(d):
                     od['fields'] = []
                 od['fields'].append(k)
             else:
-                od[attr] = None if d[k].tolist() is None else d[k]
+                if isinstance(d[k],np.ndarray) and d[k].size == 0:
+                    d[k] = None
+                od[attr] = d[k]
                 if pf.PY3 and od[attr].dtype.kind == 'S':
                     # Convert bytes to unicode in Python3
                     od[attr] = od[attr].astype('U')
+                #print(type(od[attr]))
 
     for k in D:
         if not 'class' in D[k]:
@@ -375,7 +485,7 @@ def split_PZF_keys(d):
 
 def loadPolyLine(**kargs):
     """Create PolyLine from PZF file dict"""
-    print(kargs)
+    #print(kargs)
     closed = 'closed' in kargs
     kargs = utils.selectDict(kargs,['coords'])
     PL = PolyLine(closed=closed,**kargs)
@@ -459,7 +569,7 @@ def loadPZF(fil):
         print("Loading %s '%s'" % (clas,k))
         fields = dk.pop('fields',None)
         attrib = dk.pop('attrib',None)
-        if clas == 'Camera':
+        if clas == 'Config':
             O = Config(str(dk['settings']))
         else:
             pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)

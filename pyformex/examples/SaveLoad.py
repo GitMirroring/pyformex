@@ -100,7 +100,7 @@ model to.
     if not fn.endswith('.pzf'):
         fn += '.pzf'
 
-    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _camera=pf.canvas.camera)
+    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _camera=True)
     clear()
     F = M = T = PL = CS = C = X = None
     print("Archive contents:")

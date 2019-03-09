@@ -602,10 +602,6 @@ def parseArguments(args):
        action="store", dest="vtk", default='default',
        help="Specify which version of python-vtk to use in vtk_itf plugin. The value can be one of: 'standard', 'light', or 'default'. 'standard' is the version as distributed from python-vtk. 'light' is the trimmed vtk6 version as distributed with pyFormex.",
        )
-    MO("--newviewports",
-       action="store_true", dest="newviewports", default=False,
-       help="Use the new multiple viewport canvas implementation. This is an experimental feature only intended for developers.",
-       )
     MO("--testcamera",
        action="store_true", dest="testcamera", default=False,
        help="Print camera settings whenever they change.",

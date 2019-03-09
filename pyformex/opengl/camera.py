@@ -302,15 +302,6 @@ class Camera(object):
             }
 
 
-    def apply(self,settings):
-        """Apply a dict of settings.
-
-        This allows setting any of the arguments of the initialisation,
-        but from a dict type of argument.
-        """
-        self.__init__(**settings)
-
-
     @property
     def modelview(self):
         """Return the current modelview matrix.
@@ -1134,19 +1125,28 @@ class Camera(object):
             return inside
 
 
+    def config(self):
+        """Return a Config with the settings to be saved for a restore"""
+        from pyformex.plugins.saveload import dict2Config
+        C = dict2Config(self.settings)
+        return C
+
+
     def save(self,filename):
         """Save the camera settings to file"""
-        C = Config(self.settings)
+        C = self.config()
         C.write(filename,header="#Camera settings saved from pyFormex\n",trailer="#End\n")
 
 
     def loadConfig(self,config):
-        """Load the camera settings from a Config"""
+        """Load the camera settings from a Config or dict"""
         from pyformex.gui import toolbar
         self.__init__(**config)
         # Since this might have changed the perspective state
         # of the current camera, updat the gui perspective button
         toolbar.updatePerspectiveButton()
+
+    apply = loadConfig
 
 
     def load(self,filename):

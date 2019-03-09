@@ -248,17 +248,22 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
 def importPgf():
     importGeometry(ftype='pgf',compr=True)
 
-def importPzf():
+def importPzf(_canvas=True,_camera=True):
     res = importGeometry(ftype='pzf',compr=False,draw=False)
     selection.draw()
     # TODO:  make camera settings an optional argument of zoomAll ?
-    if '_camera' in res:
-        settings = res['_camera']
-        # For now, force aspect to that of canvas
-        # TODO: it would be better to resize canvas to aspect of loaded camera
-        settings['aspect'] = pf.canvas.aspect
-        pf.canvas.camera.apply(settings)
-        pf.canvas.update()
+    if '_canvas' in res:
+        if _canvas or ack("The PZF file contains canvas and camera settings.\nDo you want to apply them?"):
+            settings = res['_canvas']
+            pf.GUI.viewports.loadConfig(settings)
+            pf.GUI.viewports.update()
+    elif '_camera' in res:
+        if _camera or ack("The PZF file contains camera settings.\nDo you want to apply them?"):
+            settings = res['_camera']
+            # Force aspect to that of canvas
+            settings['aspect'] = pf.canvas.aspect
+            pf.canvas.camera.loadConfig(settings)
+            pf.canvas.update()
     else:
         zoomAll()
 
@@ -325,8 +330,11 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
         filetype = utils.fileTypeFromExt(filename)
 
     if filetype in ['pzf']:
-        if ack("Include the current camera settings?"):
-            obj['_camera'] = pf.canvas.camera
+        res = ask("Include the current camera/canvas settings?",["No","Camera only","Full Canvas Layout"])
+        if res.startswith("Camera"):
+            obj['_camera'] = True
+        elif res.startswith("Full"):
+            obj['_canvas'] = True
 
     print("Writing file of type %s" % filetype)
     ext = '.'+filetype
@@ -371,9 +379,13 @@ def exportGeometry(types,selmode,compr=False,**kargs):
 
     mode: 'multi' allows writing more than one object
     """
-    if not selection.check():
-        selection.ask(mode=selmode)
-    if not selection.check():
+    #if not selection.check():
+    if types=='pzf':
+        from pyformex.gui.menus.Globals import database as db
+    else:
+        db = selection
+    db.ask(mode=selmode)
+    if not db.check():
         return
 
     cur = pf.cfg['workdir']
@@ -382,7 +394,7 @@ def exportGeometry(types,selmode,compr=False,**kargs):
         fn = res['fn']
         del res['fn']
         print("Writing geometry file %s" % fn)
-        res = writeGeometry(selection.odict(), fn, compr=compr, **res)
+        res = writeGeometry(db.odict(), fn, compr=compr, **res)
         print("Contents: %s" % res)
 
 
