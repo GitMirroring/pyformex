@@ -45,6 +45,7 @@ SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/gui/menus/*.py) \
 	$(wildcard ${PYFORMEXDIR}/opengl/*.py) \
 	$(wildcard ${PYFORMEXDIR}/plugins/*.py) \
+	$(wildcard ${PYFORMEXDIR}/test/*.py) \
 	$(wildcard ${PYFORMEXDIR}/vtk_light/*.py) \
 	$(wildcard ${LIBDIR}/*.py) \
 

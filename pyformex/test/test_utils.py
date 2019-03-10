@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -32,5 +32,31 @@ import pyformex as pf
 import numpy as np
 from pyformex.utils import *
 
+def test_system():
+    P = system('../pyformex --version')
+    assert P.sta==0
+    assert P.out==''
+    assert P.err.strip()==pf.fullVersion()
+
+def test_command(capsys):
+    P = command('../pyformex --version')
+    assert P.sta==0
+    stdout, stderr = capsys.readouterr()
+    assert stdout.startswith("Running command")
+
+def test_lastCommandReport():
+    P = system('../pyformex --version')
+    s = lastCommandReport()
+    out = """\
+======== LAST COMMAND REPORT =====================
+     cmd: ../pyformex --version
+  status: 0
+  stderr: """+"""
+%s
+==================================================
+""" % pf.fullVersion()
+    assert len(out) == len(s)
+
+test_lastCommandReport()
 
 # End

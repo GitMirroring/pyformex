@@ -44,7 +44,12 @@ from pyformex.software import (hasModule, checkModule, requireModule,
 from pyformex.odict import OrderedDict
 from pyformex.config import formatDict
 
+_exclude_members_ = [ 'runCommand' ]
+
+
 shuffle = random.shuffle
+
+
 
 
 # Some regular expressions
@@ -157,44 +162,64 @@ last_command = None
 def system(cmd,timeout=None,wait=True,verbose=False,raise_error=False,**kargs):
     """Execute an external command.
 
-    This (and the more user oriented :func:`utils.command`) are the
-    prefered way to execute external commands from inside pyFormex.
+    This and the more user oriented :func:`command` are the
+    prefered ways to execute external commands from inside pyFormex.
 
-    Parameters:
+    Parameters
+    ----------
+    cmd: str
+        The command to be executed
+    timeout: float, optional
+        If specified and > 0.0, the command will time out and be terminated
+        or killed after the specified number of seconds.
+    wait: bool
+        If True (default), the caller waits for the process to terminate.
+        Setting this value to False will allow the caller to continue
+        immediately, but it will not be able to retrieve the standard output
+        and standard error of the process.
+    verbose: bool
+        If True, some extra informative messages are printed:
 
-    - `cmd`: a string with the command to be executed
-    - `timeout`: float. If specified and > 0.0, the command will time out
-      and be terminated or killed after the specified number of seconds.
-    - `wait`: bool. If True (default), the caller waits for the Process
-      to terminate. Setting this value to False will allow the caller to
-      continue, but it will not be able to retrieve the standard output
-      and standard error of the process.
-    - `verbose`: bool. If True, some extra informative message are printed:
-      - the command that will be run
-      - an occurring timeout condition,
-      - in case of a nonzero exit, the full stdout, exit status and stderr
+        - the command that will be run,
+        - an occurring timeout condition,
+        - in case of a nonzero exit, the full stdout, exit status and stderr.
 
-    - `raise_error`: bool. If True, and verbose is True, and the command
-      fails to execute or returns with a nonzero return code other than
-      one cause by a timeout, an error is raised.
+    raise_error: bool.
+        If True, and verbose is True, and the command fails to execute or
+        returns with a nonzero return code other than one cause by a timeout,
+        an error is raised.
 
-    Additional parameters can be specified and will be passed to the Popen
-    constructor. See the Python documentation for full info.
-    Some typical examples:
+    kargs: optional keyword parameters
+        Additional parameters that are passed to the Popen constructor.
+        See the Python documentation for full info.
+        Some often used parameters are below.
+    shell: bool
+        The default (False) is to run the command as a subprocess. This
+        has limitations however, as it will only accept parameters that
+        are processed by that command. Typically, you can not use
+        composite commands, I/O redirection, glob expansions.
 
-    - `shell`: bool: default False. If True, the command is run in a new shell.
-      The `cmd` should then be specified exactly as it would be entered in a
-      shell.
-    - `stdout`: an open file object. The standard output of the command will
-      be written to that file.
-    - `stdin`: an open file object. The standard input of the command will
-      be read from that file.
+        With ``shell=True``, the command is run in a new shell.
+        The ``cmd`` should then be specified exactly as it would be
+        entered in a shell, and can contain anything the shell will accept.
+    stdout: open file object
+        If specified, the standard output of the command will
+        be written to that file.
+    stdin: open file object
+        If specified, the standard input of the command will
+        be read from that file.
 
-    Returns the Process used to run the command. This gives access to all
-    its info, like the exit code, stdout and stderr, and whether the command
-    timed out or not. See :class:`Process` for more info.
-    This Process is also saved as the global variable
-    :attr:`utils.last_command` to allow checking the outcome of the command
+    Returns
+    -------
+    :class:`Process` object.
+        The Process used to run the command. This gives access to all
+        its info, like the exit code, stdout and stderr, and whether the command
+        timed out or not. See :class:`Process` for more info.
+
+    Notes
+    -----
+    The returned Process is also saved as the global variable
+    :attr:`last_command` to allow checking the outcome of the command
     from other places but the caller.
     """
     global last_command
@@ -223,16 +248,24 @@ def system(cmd,timeout=None,wait=True,verbose=False,raise_error=False,**kargs):
 def command(cmd,verbose=True,raise_error=True,**kargs):
     """Run an external command in a user friendly way.
 
-    This is equivalent with the :func:`system` function but having
-    verbose=True and raise_error=True by default.
+    This is equivalent with the :func:`system` function but has
+    verbose=True and raise_error=True options on by default.
     """
     pf.debug("Command: %s" % cmd, pf.DEBUG.INFO)
     return system(cmd,verbose=verbose,raise_error=raise_error,**kargs)
 
 
 def lastCommandReport():
-    """Produce a report about the last command.
+    """Produce a report about the last run external command.
 
+    Returns
+    -------
+    str
+        An extensive report about the last run command, including
+        output and error messages.
+
+    Notes
+    -----
     This is mostly useful in interactive work, to find out
     why a command failed.
     """
@@ -267,6 +300,7 @@ def lastCommandReport():
     return s
 
 
+# TODO: remove or move
 @deprecated_by('utils.runCommand','utils.command')
 def runCommand(cmd,timeout=None,shell=True,**kargs):
     """Run an external command in a user friendly way.
@@ -281,9 +315,14 @@ def runCommand(cmd,timeout=None,shell=True,**kargs):
 def killProcesses(pids,signal=15):
     """Send the specified signal to the processes in list
 
-    - `pids`: a list of process ids.
-    - `signal`: the signal to send to the processes. The default (15) will
-      try to terminate the process. See 'man kill' for more values.
+    Parameters
+    ----------
+    pids: list of int
+        List of process ids to be killed.
+    signal: int
+        Signal to be send to the processes. The default (15) will
+        try to terminate the process in a friendly way.
+        See ``man kill`` for more values.
     """
     for pid in pids:
         try:
@@ -295,9 +334,13 @@ def killProcesses(pids,signal=15):
 def execSource(script,glob={}):
     """Execute Python code in another thread.
 
-    - `script`: a string with executable Python code
-    - `glob`: an optional gloabls dict specifying the environment in
-      which the source code is executed.
+    Parameters
+    ----------
+    script: str
+        A string containing some executable Python/pyFormex code.
+    glob: dict, optional
+        A dict with globals specifying the environment in which the
+        source code is executed.
     """
     pf.interpreter.locals = glob
     pf.interpreter.runsource(script, '<input>', 'exec')
@@ -315,13 +358,13 @@ def execSource(script,glob={}):
 file_description = OrderedDict([
     ('all', 'All files (*)'),
     ('ccx', 'CalCuliX files (*.dat *.inp)'),
-    ('gz',  'Compressed files (*.gz *.bz2)'),
     ('dcm', 'DICOM images (*.dcm)'),
     ('dxf', 'AutoCAD .dxf files (*.dxf)'),
     ('dxfall', 'AutoCAD .dxf or converted(*.dxf *.dxftext)'),
     ('dxftext', 'Converted AutoCAD files (*.dxftext)'),
     ('flavia', 'flavia results (*.flavia.msh *.flavia.res)'),
     ('gts', 'GTS files (*.gts)'),
+    ('gz',  'Compressed files (*.gz *.bz2)'),
     ('html', 'Web pages (*.html)'),
     ('icon', 'Icons (*.xpm)'),
     ('img', 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'),
@@ -346,131 +389,60 @@ file_description = OrderedDict([
 ])
 
 
-def splitFileDescription(fdesc,compr=False):
-    """Split a file descriptor.
-
-    A file descriptor is a string consisting of an initial part followed
-    by a second part enclosed in parentheses.
-    The second part is a space separated list of glob patterns. An example
-    file descriptor is 'file type text (\*.ext1 \*.ext2)'.
-    The values of :attr:`utils.file_description` all have this format.
-
-    This function splits the file descriptor in two parts: the leading text
-    and a list of global patterns.
-
-    Parameters:
-
-    - `ftype`: a file descriptor string.
-    - `compr`: bool. If True, the compressed file types are automatically
-      added.
-
-    Returns a tuple:
-
-    - `desc`: the file type description text
-    - `ext`: a list of strings each starting with a '.'.
-
-    >>> splitFileDescription(file_description['img'])
-    ('Images ', ['.png', '.jpg', '.jpeg', '.eps', '.gif', '.bmp'])
-    >>> splitFileDescription(file_description['pgf'],compr=True)
-    ('pyFormex geometry files ', ['.pgf', '.pgf.gz', '.pgf.bz2'])
-    """
-    import re
-    desc,ext,dummy = re.compile('[()]').split(fdesc)
-    ext = [ e.lstrip('*') for e in ext.split(' ') ]
-    if compr:
-        ext = addCompressedTypes(ext)
-    return desc,ext
-
-
-def fileExtensionsFromFilter(fdesc,compr=False):
-    """Return the list of file extensions from a given filter.
-
-    Parameters:
-
-    - `fdesc`: one of the values in :attr:`utils.file_description`.
-
-    Returns a list of strings starting with a '.'.
-
-    >>> fileExtensionsFromFilter(file_description['ccx'])
-    ['.dat', '.inp']
-    >>> fileExtensionsFromFilter(file_description['ccx'],compr=True)
-    ['.dat', '.dat.gz', '.dat.bz2', '.inp', '.inp.gz', '.inp.bz2']
-    """
-    return splitFileDescription(fdesc,compr)[1]
-
-
-def fileExtensions(ftype,compr=False):
-    """Return the list of file extensions from a given type.
-
-    ftype is one of the keys in :attr:`utils.file_description`.
-
-    Returns a list of strings starting with a '.'.
-
-    >>> fileExtensions('pgf')
-    ['.pgf']
-    >>> fileExtensions('pgf',compr=True)
-    ['.pgf', '.pgf.gz', '.pgf.bz2']
-    """
-    return fileExtensionsFromFilter(file_description[ftype],compr)
-
-
-def fileTypes(ftype,compr=False):
-    """Return the list of file extension types for a given type.
-
-    This is like fileExtensions, but the strings do not have the
-    leading dot and are guaranteed to be lower case.
-
-    Returns a list of normalized file types.
-
-    >>> fileTypes('pgf')
-    ['pgf']
-    >>> fileTypes('pgf',compr=True)
-    ['pgf', 'pgf.gz', 'pgf.bz2']
-    """
-    return [ normalizeFileType(e) for e in fileExtensions(ftype,compr) ]
-
-
-def addCompressedTypes(ext):
-    """Add the defined compress types to a list of extensions
-
-    >>> addCompressedTypes(['.ccx','.inp'])
-    ['.ccx', '.ccx.gz', '.ccx.bz2', '.inp', '.inp.gz', '.inp.bz2']
-    """
-    from . import olist
-    ext =  [ [e] + [ e+ec for ec in ['.gz','.bz2'] ] for e in ext ]
-    return olist.flatten(ext)
-
-
 def fileDescription(ftype,compr=False):
     """Return a description of the specified file type(s).
 
-    Parameters:
+    Parameters
+    ----------
+    ftype: str or list of str
+        The file type (or types) for which a description is requested.
+        The case of the string(s) is ignored: it is converted to lower case.
 
-    - `ftype`: a string or a list of strings. If it is a list, the return
-      value will be a list of the corresponding return values for each of
-      the strings in it. Each input string is converted to lower case
-      and represents a file type. It can be one of the following:
+    Returns
+    -------
+    str of list of str
+        The file description(s) corresponding with the specified file type(s).
+        The return value(s) depend(s) on the value of the input string(s) in the
+        the following way (see Examples below)::
 
-      - a key in the :attr:`file_description` dict: the corresponding value
-        will be returned (see Examples below).
-      - a string of only alphanumerical characters: it will be interpreted
-        as a file extension and the corresponding return value is
-        ``FTYPE files (*.ftype)``
-      - any other string is returned as as: this allows the user to compose
-        his filters himself.
+        - if it is a key in the :attr:`file_description` dict, the
+          corresponding value is returned;
+        - if it is a string of only alphanumerical characters: it is interpreted
+          as a file extension and the corresponding return value is
+          ``FTYPE files (*.ftype)``;
+        - any other string is returned as as: this allows the user to compose
+          his filters himself.
 
-    Examples:
+    See also
+    --------
+    splitFileDescription
 
+    Examples
+    --------
+    >>> fileDescription('img')
+    'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
+    >>> fileDescription(['stl','all'])
+    ['STL files (*.stl)', 'All files (*)']
+    >>> fileDescription('inp')
+    'Abaqus or CalCuliX input files (*.inp)'
+    >>> fileDescription('doc')
+    'DOC files (*.doc)'
+    >>> fileDescription('*.inp')
+    '*.inp'
+    >>> fileDescription('pgf',compr=True)
+    'pyFormex geometry files  (*.pgf *.pgf.gz *.pgf.bz2)'
+
+    This lists all known types in pyFormex::
     >>> print(formatDict(file_description))
     all = 'All files (*)'
     ccx = 'CalCuliX files (*.dat *.inp)'
-    gz = 'Compressed files (*.gz *.bz2)'
     dcm = 'DICOM images (*.dcm)'
     dxf = 'AutoCAD .dxf files (*.dxf)'
     dxfall = 'AutoCAD .dxf or converted(*.dxf *.dxftext)'
     dxftext = 'Converted AutoCAD files (*.dxftext)'
     flavia = 'flavia results (*.flavia.msh *.flavia.res)'
     gts = 'GTS files (*.gts)'
+    gz = 'Compressed files (*.gz *.bz2)'
     html = 'Web pages (*.html)'
     icon = 'Icons (*.xpm)'
     img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
@@ -493,18 +465,6 @@ def fileDescription(ftype,compr=False):
     vtk = 'All VTK types (*.vtk *.vtp)'
     vtp = 'vtkPolyData file (*.vtp)'
     <BLANKLINE>
-    >>> fileDescription('img')
-    'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
-    >>> fileDescription(['stl','all'])
-    ['STL files (*.stl)', 'All files (*)']
-    >>> fileDescription('doc')
-    'DOC files (*.doc)'
-    >>> fileDescription('inp')
-    'Abaqus or CalCuliX input files (*.inp)'
-    >>> fileDescription('*.inp')
-    '*.inp'
-    >>> fileDescription(['stl','all'],compr=True)
-    ['STL files  (*.stl *.stl.gz *.stl.bz2)', 'All files  (* *.gz *.bz2)']
 
     """
     if isinstance(ftype, list):
@@ -521,6 +481,156 @@ def fileDescription(ftype,compr=False):
         ext = [ '*'+e for e in ext ]
         ret = "%s (%s)" % (desc, ' '.join(ext))
     return ret
+
+
+def splitFileDescription(fdesc,compr=False):
+    """Split a file descriptor.
+
+    A file descriptor is a string consisting of an initial part followed
+    by a second part enclosed in parentheses.
+    The second part is a space separated list of glob patterns. An example
+    file descriptor is 'file type text (\*.ext1 \*.ext2)'.
+    The values of :attr:`file_description` all have this format.
+
+    This function splits the file descriptor in two parts: the leading text
+    and a list of global patterns.
+
+    Parameters
+    ----------
+    fdesc: str
+        A file descriptor string.
+    compr: bool,optional
+        If True, the compressed file types are automatically added.
+
+    Returns
+    -------
+    desc: str
+        The file type description text.
+    ext: list of str
+        A list of the matching extensions for this type. Each string
+        starts with a '.'.
+
+    See also
+    --------
+    fileDescription: return the file descriptor from file type
+    fileExtensionsFromFilter: return only the list of extensions
+
+    Examples
+    --------
+    >>> splitFileDescription(file_description['img'])
+    ('Images ', ['.png', '.jpg', '.jpeg', '.eps', '.gif', '.bmp'])
+    >>> splitFileDescription(file_description['pgf'],compr=True)
+    ('pyFormex geometry files ', ['.pgf', '.pgf.gz', '.pgf.bz2'])
+    """
+    import re
+    desc,ext,dummy = re.compile('[()]').split(fdesc)
+    ext = [ e.lstrip('*') for e in ext.split(' ') ]
+    if compr:
+        ext = addCompressedTypes(ext)
+    return desc,ext
+
+
+def fileExtensionsFromFilter(fdesc,compr=False):
+    """Return the list of file extensions for a given file type.
+
+    Parameters
+    ----------
+    fdesc: str
+        A file descriptor string.
+    compr: bool,optional
+        If True, the compressed file types are automatically added.
+
+    Returns
+    -------
+    list of str
+        A list of the matching extensions for this type. Each string
+        starts with a '.'.
+
+    Examples
+    --------
+    >>> fileExtensionsFromFilter(file_description['ccx'])
+    ['.dat', '.inp']
+    >>> fileExtensionsFromFilter(file_description['ccx'],compr=True)
+    ['.dat', '.dat.gz', '.dat.bz2', '.inp', '.inp.gz', '.inp.bz2']
+    """
+    return splitFileDescription(fdesc,compr)[1]
+
+
+def fileExtensions(ftype,compr=False):
+    """Return the list of file extensions from a given type.
+
+    Parameters
+    ----------
+    ftype: str
+        The file type (see :func:`fileDescription`.
+    compr: bool,optional
+        If True, the compressed file types are automatically added.
+
+    Returns
+    -------
+    list of str
+        A list of the matching extensions for this type. Each string
+        starts with a '.'.
+
+    Examples
+    --------
+    >>> fileExtensions('pgf')
+    ['.pgf']
+    >>> fileExtensions('pgf',compr=True)
+    ['.pgf', '.pgf.gz', '.pgf.bz2']
+    """
+    return fileExtensionsFromFilter(file_description[ftype],compr)
+
+
+def fileTypes(ftype,compr=False):
+    """Return the list of file extension types for a given type.
+
+    Parameters
+    ----------
+    ftype: str
+        The file type (see :func:`fileDescription`.
+    compr: bool,optional
+        If True, the compressed file types are automatically added.
+
+    Returns
+    -------
+    list of str
+        A list of the normalized matching extensions for this type.
+        Normalized extension do not have the leading dot and are
+        lower case only.
+
+    Examples
+    --------
+    >>> fileTypes('pgf')
+    ['pgf']
+    >>> fileTypes('pgf',compr=True)
+    ['pgf', 'pgf.gz', 'pgf.bz2']
+    """
+    return [ normalizeFileType(e) for e in fileExtensions(ftype,compr) ]
+
+
+def addCompressedTypes(ext):
+    """Add the defined compress types to a list of extensions
+
+    Parameters
+    ----------
+    ext: list of str
+        A list a filename extensions
+
+    Returns
+    -------
+    list of str
+        The list of filename extensions echo extended with the
+        corresponding compressed types.
+
+    Examples
+    --------
+    >>> addCompressedTypes(['.ccx','.inp'])
+    ['.ccx', '.ccx.gz', '.ccx.bz2', '.inp', '.inp.gz', '.inp.bz2']
+    """
+    from . import olist
+    ext =  [ [e] + [ e+ec for ec in ['.gz','.bz2'] ] for e in ext ]
+    return olist.flatten(ext)
 
 
 ##########################################################################
