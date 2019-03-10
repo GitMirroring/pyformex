@@ -2029,12 +2029,13 @@ Most likely because 'python-scipy' is not installed on your system.""")
 class Contour(Curve):
     """A class for storing a contour.
 
-    The contour class stores a continuous (usually closed) curve which consists of
-    a sequence of strokes, each stroke either being a straight segment or a quadratic
-    or cubic Bezier curve. A stroke is thus defined by 2, 3 or 4 points.
-    The contour is defined by a list of points and a Varray of element connectivity.
-    This format is well suited to store contours of scalable fonts. The contours are
-    in that case usually 2D.
+    The contour class stores a continuous (usually closed) curve which consists
+    of a sequence of strokes, each stroke either being a straight segment or a
+    quadratic or cubic Bezier curve. A stroke is thus defined by 2, 3 or 4
+    points.
+    The contour is defined by a list of points and a Varray of element
+    connectivity. This format is well suited to store contours of scalable
+    fonts. The contours are in that case usually 2D.
     """
     def __init__(self,coords,elems):
         Geometry.__init__(self)

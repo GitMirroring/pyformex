@@ -113,14 +113,7 @@ from the saved file, and display it again.
 """)
 
     d = loadPZF(fn)
-    F = d['F']
-    M = d['M']
-    T = d['T']
-    PL = d['spiral']
-    CS = d['CS']
-    C = d['curve']
-    X = d['X']
-    draw([F,M,T,PL,C,X])
+    draw(d.values())
     drawAxes(CS, size=0.5, psize=0.0)
     if '_camera' in d:
         pf.canvas.camera.apply(d['_camera'])

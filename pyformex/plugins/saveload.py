@@ -151,6 +151,7 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex.plugins.curve import PolyLine, BezierSpline
+from pyformex.plugins.nurbs import NurbsCurve, NurbsSurface
 from pyformex.coordsys import CoordSys
 from pyformex.config import Config
 
@@ -299,6 +300,29 @@ def BezierSpline_pzf_dict(self):
         kargs['closed'] = []
     return kargs
 
+def NurbsCurve_pzf_dict(self):
+    kargs = {
+        'control': self.coords,
+        'knots': self.knotu.values(),
+        'degree__%s' % self.degree: [],
+        }
+    if self.closed:
+        kargs['closed'] = []
+    return kargs
+
+def NurbsSurface_pzf_dict(self):
+    kargs = {
+        'control': self.coords,
+        'knotu': self.knotu.values(),
+        'knotv': self.knotv.values(),
+        'dict': Config({
+            'degree': self.degree,
+            'closed': self.closed,
+            })
+        }
+    return kargs
+
+
 def CoordSys_pzf_dict(self):
     return {
         'rot' : self.rot,
@@ -320,6 +344,8 @@ Mesh.pzf_dict = Mesh_pzf_dict
 TriSurface.pzf_dict = TriSurface_pzf_dict
 PolyLine.pzf_dict = PolyLine_pzf_dict
 BezierSpline.pzf_dict = BezierSpline_pzf_dict
+NurbsCurve.pzf_dict = NurbsCurve_pzf_dict
+NurbsSurface.pzf_dict = NurbsSurface_pzf_dict
 CoordSys.pzf_dict = CoordSys_pzf_dict
 Config.pzf_dict = Config_pzf_dict
 
@@ -578,6 +604,8 @@ def loadPZF(fil):
                 utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
             args = [ dk.pop(arg) for arg in getattr(Clas,'pzf_args',[]) ]
             pf.debug("Got %s args, kargs: %s" % (len(args),dk.keys()),pf.DEBUG.PGF)
+            if clas in ['NurbsCurve']:
+                print(dk)
             O = Clas(*args,**dk)
 
         if O is not None:

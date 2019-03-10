@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -39,6 +39,9 @@ from pyformex.gui.draw import *
 from pyformex import simple
 from pyformex.plugins.curve import *
 from pyformex.plugins.nurbs import *
+from pyformex.plugins import geometry_menu as gm
+
+AN = gm.autoname['nurbscurve']
 
 
 def drawThePoints(N,n,color=None):
@@ -119,6 +122,7 @@ def drawNurbs(points,pointtype,degree,strategy,closed,blended,weighted=False,Cle
     else:
         N = globalInterpolationCurve(X, degree=degree, strategy=strategy)
     draw(N, color=red)
+    pf.PF[AN.next()] = N
     if showpoints:
         drawThePoints(N, npoints, color=black)
     if showcurv:
