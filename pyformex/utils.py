@@ -484,6 +484,7 @@ def fileDescription(ftype,compr=False):
     postproc = 'Postproc scripts (*_post.py *.post)'
     pyformex = 'pyFormex scripts (*.py *.pye)'
     pyf = 'pyFormex projects (*.pyf)'
+    pzf = 'pyFormex zip files (*.pzf)'
     smesh = 'Tetgen surface mesh files (*.smesh)'
     stl = 'STL files (*.stl)'
     stlb = 'Binary STL files (*.stl)'
@@ -1894,6 +1895,57 @@ class NameSequence(object):
         if callable(sort):
             files = sort(files)
         return files
+
+################### automatic naming of objects ##########################
+
+_autoname = {}
+
+def autoName(clas):
+    """Return the autoname class instance for objects of type clas.
+
+    This allows for objects of a certain class to be automatically
+    named throughout pyFormex.
+
+    Parameters
+    ----------
+    clas: str or class or object
+        The object class name. If a str, it is the class name. If a class,
+        the name is found from it. If an object, the name is taken from
+        the object's class. In all cases the name is converted to lower
+        case
+
+    Returns
+    -------
+    NameSequence instance
+        A NameSequence that will generate subsequent names corresponding
+        with the specified class.
+
+    Examples
+    --------
+    >>> from pyformex.formex import Formex
+    >>> F = Formex()
+    >>> print(next(autoName(Formex)))
+    formex-0
+    >>> print(next(autoName(F)))
+    formex-1
+    >>> print(next(autoName('Formex')))
+    formex-2
+
+    """
+    if isinstance(clas, str):
+        name = clas
+    else:
+        try:
+            name = clas.__name__
+        except:
+            try:
+                name = clas.__class__.__name__
+            except:
+                raise ValueError("Expected an instance, class or string")
+    name = name.lower()
+    if not name in _autoname:
+        _autoname[name] = NameSequence(name+'-0')
+    return _autoname[name]
 
 
 def prefixDict(d,prefix=''):

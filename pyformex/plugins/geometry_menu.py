@@ -33,15 +33,13 @@ from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex import (
-    zip, utils, fileread, filewrite, simple, timer,
+    utils, fileread, filewrite, simple, timer,
     )
 
 from pyformex.geometry import Geometry
 from pyformex.geomfile import GeometryFile
-from pyformex.formex import Formex
 from pyformex.connectivity import Connectivity
-from pyformex.mesh import Mesh, mergeMeshes
-from pyformex.trisurface import TriSurface
+from pyformex.mesh import mergeMeshes
 from pyformex.elements import elementType
 
 from pyformex.gui import menu
@@ -55,37 +53,6 @@ from pyformex.plugins.saveload import savePZF, loadPZF
 import os
 
 _name_ = 'geometry_menu'
-
-################### automatic naming of objects ##########################
-
-_autoname = {}
-autoname = _autoname    # alias used by some other plugins that still need to be updated
-
-def autoName(clas):
-    """Return the autoname class instance for objects of type clas.
-
-    clas can be either a class instance, a class object, or a string
-    with a class name. The resulting autoname object will generate
-    strings starting with the class name in lower case.
-
-    >>> F = Formex()
-    >>> print autoName(F).next()
-    formex-000
-    """
-    if isinstance(clas, str):
-        name = clas
-    else:
-        try:
-            name = clas.__name__
-        except:
-            try:
-                name = clas.__class__.__name__
-            except:
-                raise ValueError("Expected an instance, class or string")
-    name = name.lower()
-    if not name in _autoname:
-        _autoname[name] = utils.NameSequence(name)
-    return _autoname[name]
 
 ##################### selection of objects ##########################
 
@@ -188,7 +155,7 @@ def readGeometry(filename,filetype=None):
 
     elif filetype in utils.fileTypes('surface'):
         surf = TriSurface.read(filename)
-        name = next(autoName(TriSurface))
+        name = next(utils.autoName(TriSurface))
         res = {name:surf}
 
     elif filetype == 'inp':
@@ -648,7 +615,7 @@ def createGrid():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = next(autoName(res['object type']))
+            name = next(utils.autoName(res['object type']))
         F = Formex(res['base']).replic2(
             n1=res['nx'], n2=res['ny'],
             t1=res['stepx'], t2=res['stepy'],
@@ -682,7 +649,7 @@ def createRectangle():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = next(autoName(res['object type']))
+            name = next(utils.autoName(res['object type']))
         F = simple.rectangle(
             nx=res['nx'], ny=res['ny'],
             b=res['width'], h=res['height'],
@@ -717,7 +684,7 @@ def createCylinder():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = next(autoName(res['object type']))
+            name = next(utils.autoName(res['object type']))
 
         F = simple.cylinder(
             L=res['height'],
@@ -768,7 +735,7 @@ def createCone():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = next(autoName(res['object type']))
+            name = next(utils.autoName(res['object type']))
 
         F = simple.sector(r=res['radius'], t=res['angle'], nr=res['div_along_radius'],
                           nt=res['div_along_circ'], h=res['height'], diag=res['diagonals'])
@@ -805,7 +772,7 @@ def createSphere():
         pf.PF[_data_] = res
         name = res['name']
         if name == '__auto__':
-            name = next(autoName(res['object type']))
+            name = next(utils.autoName(res['object type']))
         if res['method'] in [ 'icosa', 'octa' ]:
             F = simple.sphere(res['ndiv'],base=res['method'])
             print("Surface has %s vertices and %s faces" % (F.ncoords(), F.nelems()))

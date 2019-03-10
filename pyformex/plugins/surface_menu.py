@@ -31,13 +31,13 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex import zip, simple, timer
 from pyformex.gui import widgets, menu
-from pyformex.plugins import plot2d, formex_menu, fe_abq
+from pyformex.plugins import plot2d, fe_abq
 
 from pyformex.odict import OrderedDict
 from pyformex.arraytools import niceLogSize
 from pyformex.gui.colorscale import ColorScale
 from pyformex.gui.draw import *
-from pyformex.trisurface import *
+from pyformex.trisurface import TriSurface
 from pyformex.plugins.objects import DrawableObjects
 from pyformex.plugins.tools import Plane
 from pyformex.opengl.decors import ColorLegend
@@ -182,6 +182,7 @@ def toFormex(suffix=''):
     surface names plus the suffix, else, the surface names will be used
     (and the surfaces will thus be cleared from memory).
     """
+    from pyformex.plugins import formex_menu
     if not selection.check():
         selection.ask()
 
@@ -209,6 +210,7 @@ def fromFormex(suffix=''):
     Formex names plus the suffix, else, the Formex names will be used
     (and the Formices will thus be cleared from memory).
     """
+    from pyformex.plugins import formex_menu
     if not formex_menu.selection.check():
         formex_menu.selection.ask()
 
@@ -399,14 +401,14 @@ def createPointsOnSurface():
     if S:
         P = tools_menu.createPointsOnSurface(S)
         draw(P,color=red)
-        pname = gm.autoName('coords').peek()
+        pname = utils.autoName('coords').peek()
         res = askItems([
             _I('name', pname, text='Name for storing the object'),
             ])
         if res:
             name = res['name']
             if name == pname:
-                gm.autoName('coords').next()
+                utils.autoName('coords').next()
             export({name:P})
         return P
 

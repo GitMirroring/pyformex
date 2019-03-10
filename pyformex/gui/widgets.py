@@ -1662,7 +1662,7 @@ class InputDialog(QtWidgets.QDialog):
         self.results = OrderedDict()
         self._pos = None
         self.store = store
-        self.autoname = utils.NameSequence('input')
+        self.autoname = utils.autoName('input')
         self.prefix = prefix
         self.autoprefix = autoprefix
         if flat is None:

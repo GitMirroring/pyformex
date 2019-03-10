@@ -761,7 +761,7 @@ class TriSurface(Mesh):
         >>> print(I.mass)  # doctest: +ELLIPSIS
         4.1526...
         >>> print(I.ctr)
-        [-0. -0. -0.]
+        [ 0.  0.  0.]
         >>> print(I.tensor)
         [[ 1.65  0.   -0.  ]
          [ 0.    1.65 -0.  ]

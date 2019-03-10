@@ -176,7 +176,7 @@ class GeometryFile(object):
     @property
     def autoname(self):
         if self._autoname is None:
-            self._autoname = utils.NameSequence(utils.projectName(self.file.name)+'-0')
+            self._autoname = utils.autoName(utils.projectName(self.file.name))
         return self._autoname
 
 

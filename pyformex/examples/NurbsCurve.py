@@ -39,9 +39,8 @@ from pyformex.gui.draw import *
 from pyformex import simple
 from pyformex.plugins.curve import *
 from pyformex.plugins.nurbs import *
-from pyformex.plugins import geometry_menu as gm
 
-AN = gm.autoname['nurbscurve']
+AN = utils.autoName('Nurbscurve')
 
 
 def drawThePoints(N,n,color=None):

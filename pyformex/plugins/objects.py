@@ -33,7 +33,6 @@ from pyformex import zip
 from pyformex import geomfile
 from pyformex.coords import bbox
 from pyformex.script import named
-from pyformex.gui.draw import drawBbox, _I, busyCursor
 from pyformex.odict import OrderedDict
 
 from copy import deepcopy
@@ -294,6 +293,7 @@ def draw_free_edges(n):
 
 def draw_bbox(n):
     """Draw the bbox of an object."""
+    from pyformex.gui.draw import drawBbox
     return drawBbox(named(n))
 
 
@@ -336,6 +336,7 @@ class DrawableObjects(Objects):
 
 
     def draw(self,**kargs):
+        from pyformex.gui.draw import busyCursor
         clear()
         pf.debug("Drawing SELECTION: %s" % self.names, pf.DEBUG.DRAW)
         with busyCursor():

@@ -37,7 +37,6 @@ from pyformex import script
 from pyformex.odict import OrderedDict
 
 from pyformex.gui import QtGui, QtCore, QtWidgets, Signal
-from pyformex.gui import toolbar, image, draw
 
 # TODO: this should be removed!
 from pyformex.gui import *
