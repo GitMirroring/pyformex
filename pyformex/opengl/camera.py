@@ -474,7 +474,7 @@ class Camera(object):
                 #angles = view_angles.get(angles)
             if axes is None:
                 axes = ((0., -1., 0.), (1., 0., 0.), (0., 0., -1.))
-            self.setModelview(angles=zip(angles,axes)[::-1])
+            self.setModelview(angles=list(zip(angles,axes))[::-1])
 
 
     @property

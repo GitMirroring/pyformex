@@ -38,6 +38,7 @@ _level = 'advanced'
 _topics = ['image', 'field']
 _techniques = ['color', 'filename', 'dialog']
 
+import os
 from pyformex import utils
 utils.requireModule('pydicom')
 
@@ -91,7 +92,8 @@ def run():
     if not fp:
         return
     print("You selected %s" % fp)
-    dirname,base,ext = utils.splitFilename(fp)
+    filename, ext = os.path.splitext(fp)
+    dirname,stem = os.path.split(filename)
     if ext:
         filepat = [ '.*\.%s$' % ext[1:] ]
     else:

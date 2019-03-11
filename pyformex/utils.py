@@ -23,6 +23,13 @@
 ##
 """A collection of miscellaneous utility functions.
 
+The pyformex.utils module contains a wide variety of utilitary functions.
+Because there are so many and they are so widely used, the utils module
+is imported in the environment where scripts and apps are executed, so
+that users can always call the utils functions without explicitely
+importing the module.
+
+
 """
 from __future__ import absolute_import, division, print_function
 
@@ -35,9 +42,10 @@ import random
 
 
 import pyformex as pf
+from pyformex import Path
 from pyformex.process import Process
 # These are here to re-export them as utils functions
-from pyformex import (zip, round, isFile, isString)
+from pyformex import (round, isFile, isString)
 from pyformex.software import (hasModule, checkModule, requireModule,
                                hasExternal, checkExternal, requireExternal,
                                checkVersion)
@@ -300,18 +308,6 @@ def lastCommandReport():
     return s
 
 
-# TODO: remove or move
-@deprecated_by('utils.runCommand','utils.command')
-def runCommand(cmd,timeout=None,shell=True,**kargs):
-    """Run an external command in a user friendly way.
-
-    This is like with the utils.command, but with shell=True by default,
-    and the return value is a tuple (P.sta,P.out) instead of the Process P.
-    """
-    P = command(cmd,timeout=timeout,shell=shell,**kargs)
-    return P.sta, P.out.rstrip('\n')
-
-
 def killProcesses(pids,signal=15):
     """Send the specified signal to the processes in list
 
@@ -350,10 +346,8 @@ def execSource(script,glob={}):
 ## File types ##
 ################
 
-#def all_image_extensions():
-#    """Return a list with all known image extensions."""
-#    imgfmt = []
-
+# The pyFormex database of known file types.
+# Only add file types here if they are relevan for pyFormex
 
 file_description = OrderedDict([
     ('all', 'All files (*)'),
@@ -637,69 +631,86 @@ def addCompressedTypes(ext):
 ## Filenames ##
 ###############
 
+def splitFilename(path,accept_ext=None,reject_ext=None):
+    """Split a path in a tuple parent, stem, ext.
 
-def splitFilename(filename,accept_ext=None,reject_ext=None):
-    """Split a file name in dir,base,ext tuple.
+    Parameters
+    ----------
+    path: str or Path
+        File or directory path.
+    accept_ext: list of str, optional
+        List of acceptable extension strings. If specified, only extensions
+        appearing in this list will be recognized as such, while other ones
+        will be made part of the stem.
+    reject_ext: list of str, optional
+        List of unacceptable extension strings. If specified, extensions
+        appearing in this list will not be recognized as such, and be made
+        part of the stem.
 
-    Parameters:
+    Returns
+    -------
+    parent: str
+        The parent path, not including the final path separator (unless
+        it is the only one). If the path starts with the only path
+        separator, ``parent`` consists of that single separator.
+        If the filename does not contain a path separator, ``parent`` is a
+        single dot '.'.
+    stem: str
+        Last component of the path without the extension. It is only empty
+        if the input path is an empty string or a single dot.
+    ext: str
+        File extension: this is the part of the last path component
+        starting from the last '.' character that is not the first nor
+        the last character of the last path component.
+        If the last component does not contain a '.' character or the only '.'
+        character is also the first or the last character of the component
+        (after the last path separator), the extension is an empty string.
+        If not empty, it always starts with a '.'.
 
-    - `filename`: a filename, possibly including a directory path
-    - `accept_ext`: optional list of acceptable extension strings.
-      If specified, only extensions appearing in this list will be
-      recognized as such, while other ones will be made part of the
-      base name.
-    - `reject_ext`: optional list of unacceptable extension strings.
-      If specified, extensions appearing in this list will not be
-      recognized as such, and be made part of the base name.
-
-    Returns a tuple dir,base,ext:
-
-    - `dir`: the directory path, not including the final path separator (unless
-      it is the only one). If the filename starts with a single path separator,
-      `dir` will consist of that single separator. If the filename does not
-      contain a path separator, `dir` will be an empty string.
-    - `base`: filename without the extension. It can only be empty if the
-      input is an empty string.
-    - `ext`: file extension: This is the part of the filename starting from
-      the last '.' character that is not the first character of the filename.
-      If the filename does not contain a '.' character or the only '.'
-      character is also the first character of the filename (after the last
-      path separator), the extension is an empty string. If not empty, it
-      always starts with a '.'. A filename with
-
-    Examples:
-
-      >>> splitFilename("cc/dd/aa.bb")
-      ('cc/dd', 'aa', '.bb')
-      >>> splitFilename("cc/dd/aa.")
-      ('cc/dd', 'aa', '.')
-      >>> splitFilename("..//aa.bb")
-      ('..', 'aa', '.bb')
-      >>> splitFilename("aa.bb")
-      ('', 'aa', '.bb')
-      >>> splitFilename("aa/bb")
-      ('aa', 'bb', '')
-      >>> splitFilename("aa/bb/")
-      ('aa/bb', '', '')
-      >>> splitFilename("/aa/bb")
-      ('/aa', 'bb', '')
-      >>> splitFilename(".bb")
-      ('', '.bb', '')
-      >>> splitFilename("/")
-      ('/', '', '')
-      >>> splitFilename(".")
-      ('', '.', '')
-      >>> splitFilename("")
-      ('', '', '')
-      >>> splitFilename("cc/dd/aa.bb",accept_ext=['.aa','.cc'])
-      ('cc/dd', 'aa.bb', '')
-      >>> splitFilename("cc/dd/aa.bb",reject_ext=['.bb'])
-      ('cc/dd', 'aa.bb', '')
+    Examples
+    --------
+    >>> splitFilename("cc/dd/aa.bb")
+    ('cc/dd', 'aa', '.bb')
+    >>> splitFilename("cc/dd/aa.")
+    ('cc/dd', 'aa.', '')
+    >>> splitFilename("..//aa.bb")
+    ('..', 'aa', '.bb')
+    >>> splitFilename("/aa.bb")
+    ('/', 'aa', '.bb')
+    >>> splitFilename("aa.bb")
+    ('.', 'aa', '.bb')
+    >>> splitFilename("aa/bb")
+    ('aa', 'bb', '')
+    >>> splitFilename("aa/bb/")
+    ('aa', 'bb', '')
+    >>> splitFilename("/aa/bb")
+    ('/aa', 'bb', '')
+    >>> splitFilename(".bb")
+    ('.', '.bb', '')
+    >>> splitFilename("/")
+    ('/', '', '')
+    >>> splitFilename(".")
+    ('.', '', '')
+    >>> splitFilename("")
+    ('.', '', '')
+    >>> splitFilename("cc/dd/aa.bb",accept_ext=['.aa','.cc'])
+    ('cc/dd', 'aa.bb', '')
+    >>> splitFilename("cc/dd/aa.bb",reject_ext=['.bb'])
+    ('cc/dd', 'aa.bb', '')
     """
-    dirname, basename = os.path.split(filename)
-    basename, ext = os.path.splitext(basename)
-    if accept_ext and ext not in accept_ext or \
-       reject_ext and ext in reject_ext:
+    if Path:
+        p = Path(path)
+        dirname, basename, ext = str(p.parent), p.stem, p.suffix
+    else:
+        if reject_ext is None:
+            reject_ext =  ['.']
+        else:
+            reject_ext.append('.')
+        dirname, basename = os.path.split(path)
+        basename, ext = os.path.splitext(basename)
+        if dirname == '':
+            dirname = '.'
+    if accept_ext and ext not in accept_ext or reject_ext and ext in reject_ext:
         basename, ext = basename+ext, ''
     return dirname, basename, ext
 
@@ -717,8 +728,18 @@ def buildFilename(dirname,basename,ext=''):
 
       os.path.join(dirname,basename) + ext
 
+    Examples
+    --------
+    >>> buildFilename('/home/user/.config','pyformex.conf')
+    '/home/user/.config/pyformex.conf'
+    >>> buildFilename('/home/user/.config','pyformex','.conf')
+    '/home/user/.config/pyformex.conf'
+
     """
-    return os.path.join(dirname, basename) + ext
+    if Path:
+        return str(Path(dirname, basename+ext))
+    else:
+        return os.path.join(dirname, basename) + ext
 
 
 def changeExt(filename,ext,accept_ext=None,reject_ext=None):
@@ -751,17 +772,17 @@ def changeExt(filename,ext,accept_ext=None,reject_ext=None):
     'image.jpg'
     >>> changeExt('image','.jpg')
     'image.jpg'
-    >>> changeExt('image','jpg') # Deprecated
-    'image.jpg'
     >>> changeExt('image.1','.jpg')
     'image.jpg'
     >>> changeExt('image.1','.jpg',reject_ext=['.1'])
     'image.1.jpg'
     """
     if not ext.startswith('.'):
-        ext = ".%s" % ext
-    dirname, basename, oldext = splitFilename(filename, accept_ext, reject_ext)
-    return buildFilename(dirname, basename, ext)
+        raise ValueError("Ext should  start wit a dot")
+    filename, oldext = os.path.splitext(filename)
+    if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
+        filename += oldext
+    return filename + ext
 
 
 def tildeExpand(fn):
@@ -2446,5 +2467,18 @@ def totalMemSize(o, handlers={}, verbose=False):
 
     return sizeof(o)
 
+
+###########################################################################
+####  Deprecated  #####
+
+@deprecated_by('utils.runCommand','utils.command')
+def runCommand(cmd,timeout=None,shell=True,**kargs):
+    """Run an external command in a user friendly way.
+
+    This is like with the utils.command, but with shell=True by default,
+    and the return value is a tuple (P.sta,P.out) instead of the Process P.
+    """
+    P = command(cmd,timeout=timeout,shell=shell,**kargs)
+    return P.sta, P.out.rstrip('\n')
 
 ### End

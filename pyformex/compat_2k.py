@@ -35,6 +35,15 @@ from __future__ import absolute_import, division, print_function
 
 from future_builtins import zip
 
+py2_warning = """
+#####################################################################
+##  Warning! This is the Python2 version of pyFormex. Support for  ##
+##  this version will be dropped by Jan 1, 2020. Please try out    ##
+##  the Python3 version (pyformex -3) and report any problems.     ##
+##  See Help->Developer Guidelines->Migration to Python3.          ##
+#####################################################################
+"""
+
 _PY2_round = __builtins__['round']
 
 to_str = str
@@ -71,6 +80,10 @@ def round(number, ndigits=None):
     else:
         return retAmount
 
+try:
+    from pathlib2 import Path
+except:
+    Path = None
 
 
 import cPickle as pickle

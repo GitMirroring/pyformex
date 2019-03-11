@@ -61,7 +61,7 @@ if PY3:
     # We only support 3.4+
     minimal_version = 0x03040000
     target_version = 0x03060000
-    future_version = 0x03070000
+    future_version = 0x03080000
 else:
     # Dropping support for pre 2.7 will help migration to 3.x
     minimal_version = 0x02070000
@@ -115,6 +115,7 @@ if PY3:
     startup_messages += py3_warning
 else:
     from pyformex.compat_2k import *
+    startup_messages += py2_warning
 
 
 #### Detect install type ########
