@@ -715,6 +715,7 @@ def splitFilename(path,accept_ext=None,reject_ext=None):
     return dirname, basename, ext
 
 
+# TODO: remove after full conversion to pathlib
 def buildFilename(dirname,basename,ext=''):
     """Build a filename from a directory path, filename and optional extension.
 
@@ -742,32 +743,39 @@ def buildFilename(dirname,basename,ext=''):
         return os.path.join(dirname, basename) + ext
 
 
-def changeExt(filename,ext,accept_ext=None,reject_ext=None):
-    """Change the extension of a file name.
+def changeExt(path,ext,accept_ext=None,reject_ext=None):
+    """Change the extension of a file path.
 
-    This function splits the specified file name in a base name and an
-    extension, replaces the extension with the specified one, and returns
-    the reassembled file name.
     If the filename has no extension part, the specified extension is just
     appended.
 
-    Parameters:
+    Parameters
+    ----------
+    path: str or Path
+        The file path, possibly including a directory path and extension
+    ext: str
+        The required extension of the output file name. The string
+        should start with a '.'.
+    accept_ext: list of str, optional
+        List of acceptable extension strings. If specified, only extensions
+        appearing in this list will be recognized as such, while other ones
+        will be kept as part of the stem.
+    reject_ext: list of str, optional
+        List of unacceptable extension strings. If specified, extensions
+        appearing in this list will not be recognized as such, and be kept as
+        part of the stem.
 
-    - `fn`: file name, possibly including a directory path and extension
-    - `ext`: string: required extension of the output file name. The string
-      should start with a '.'.
-    - `accept_ext`, `reject_ext`: lists of strings starting with a '.'.
-      These have the same meaning as in :func:`splitFilename`.
+    Returns
+    -------
+    str
+        The file name with the specified extension.
 
-    Returns a file name with the specified extension.
+    Raises
+    ------
+    ValueError: if the specified extension does not start with a dot.
 
-    .. note: If the specified extension does not start with a '.', a dot
-       is prepended. This feature is retained for compatibility reasons
-       but may be removed in future. New code should only use extensions
-       starting with a dot.
-
-    Example:
-
+    Examples
+    --------
     >>> changeExt('image.png','.jpg')
     'image.jpg'
     >>> changeExt('image','.jpg')
@@ -777,33 +785,40 @@ def changeExt(filename,ext,accept_ext=None,reject_ext=None):
     >>> changeExt('image.1','.jpg',reject_ext=['.1'])
     'image.1.jpg'
     """
-    if not ext.startswith('.'):
-        raise ValueError("Ext should  start wit a dot")
-    filename, oldext = os.path.splitext(filename)
-    if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
-        filename += oldext
-    return filename + ext
-
-
-def tildeExpand(fn):
-    """Perform tilde expansion on a filename.
-
-    Bash, the most used command shell in Linux, expands a '~' in arguments
-    to the users home direction.
-    This function can be used to do the same for strings that did not receive
-    the bash tilde expansion, such as strings in the configuration file.
-    """
-    return fn.replace('~', os.environ['HOME'])
+    if Path:
+        p = Path(path)
+        oldext = p.suffix
+        if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
+            return str(p) + ext
+        else:
+            return str(p.with_suffix(ext))
+    else:
+        if not ext.startswith('.'):
+            raise ValueError("Ext should  start wit a dot")
+        filename, oldext = os.path.splitext(path)
+        if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
+            filename += oldext
+        return filename + ext
 
 
 def normalizeFileType(ftype):
     """Normalize a filetype string.
 
-    The string is converted to lower case and a leading dot is removed.
-    This makes it fit for use with a filename extension.
+    This converts a string to lower case and removes a leading dot.
 
-    Example:
+    Parameters
+    ----------
+    ftype: str
+        A string, usually a file type or filename suffix.
 
+    Result
+    ------
+    str
+        The input string converted to lower case and with a leading
+        dot removed.
+
+    Examples
+    --------
     >>> normalizeFileType('pdf')
     'pdf'
     >>> normalizeFileType('.pdf')
@@ -820,44 +835,75 @@ def normalizeFileType(ftype):
     return ftype
 
 
-def splitExt(fname):
-    """Split a file name in a=name and extension.
+def fileSuffix(fname):
+    """Return a filename suffix.
 
-    The extension is the part of the file name starting from the last dot.
-    However, if the file extension is '.gz' or '.bz2', and the filename
-    contains another dot, the extension is set to the filename part after
-    starting at the penultimate dot.
+    The returned suffix is in most cases the part of the filename starting
+    at the last dot. If however the thus obtained suffix is a common
+    compression type (.gz or .bz2) and the file contains another dot that
+    is not at the start of the filename), the returned suffix starts at
+    the penultimate dot.
     This allows for transparent handling of compressed files.
 
-    Returns a tuple (name,ext).
+    Parameters
+    ----------
+    fname: str or Path
+        A filename possibly containing a suffix and directory path.
 
-    Example:
+    Returns
+    -------
+    str
+        The filename suffix. If the suffix is a compressed type (.gz or .bz2)
+        the returned suffix also includes the preceding suffix part, if any.
 
-    >>> splitExt('pyformex')
-    ('pyformex', '')
-    >>> splitExt('pyformex.pgf')
-    ('pyformex', '.pgf')
-    >>> splitExt('pyformex.pgf.gz')
-    ('pyformex', '.pgf.gz')
-    >>> splitExt('pyformex.gz')
-    ('pyformex', '.gz')
+    Examples
+    --------
+    >>> fileSuffix('pyformex')
+    ''
+    >>> fileSuffix('pyformex.pgf')
+    '.pgf'
+    >>> fileSuffix('pyformex.pgf.gz')
+    '.pgf.gz'
+    >>> fileSuffix('pyformex.gz')
+    '.gz'
+    >>> fileSuffix('abcd/pyformex.gz')
+    '.gz'
     """
-    name, ext = os.path.splitext(fname)
-    if ext in [ '.gz', '.bz2' ]:
-        name,ext1 = os.path.splitext(name)
-        if ext1:
+    if Path:
+        p = Path(fname)
+        name, ext = p.stem, p.suffix
+        if ext in [ '.gz', '.bz2' ]:
+            p = Path(name)
+            name, ext1 = p.stem, p.suffix
             ext = ext1 + ext
-    return name, ext
+    else:
+        name, ext = os.path.splitext(fname)
+        if ext in [ '.gz', '.bz2' ]:
+            name,ext1 = os.path.splitext(name)
+            if ext1:
+                ext = ext1 + ext
+    return ext
 
 
 def fileTypeFromExt(fname):
     """Derive the file type from the file name.
 
     The derived file type is the file extension part as obtained by
-    :func:`splitExt` without the leading dot and in lower case.
+    :func:`fileSuffix` without the leading dot and in lower case.
 
-    Example:
+    Parameters
+    ----------
+    fname: str or Path
+        A filename possibly containing a suffix and directory path.
 
+    Returns
+    -------
+    str:
+        The normalized file type as derived from the file suffix.
+        The string is all lower case and does not have a leading dot.
+
+    Examples
+    --------
     >>> fileTypeFromExt('pyformex')
     ''
     >>> fileTypeFromExt('pyformex.pgf')
@@ -867,26 +913,30 @@ def fileTypeFromExt(fname):
     >>> fileTypeFromExt('pyformex.gz')
     'gz'
     """
-    return normalizeFileType(splitExt(fname)[1])
+    return normalizeFileType(fileSuffix(fname))
 
 
 def fileTypeComprFromExt(fname):
     """Derive the file type and compression from the file name.
 
     This derives the uncompressed file type and the compression type
-    from the file name extension.
+    from the file name suffix.
 
-    It first computes fileTypeFromExt(fname) and then splits it in the
-    pure filetype and the compression type.
+    Parameters
+    ----------
+    fname: str or Path
+        A filename possibly containing a suffix and directory path.
 
-    Returns a tuple:
+    Returns
+    -------
+    filetype: str
+        The file type of the uncompressed file
+    compressed: str
+        The compression type: either '', 'gz' or 'bz2'.
+        If the file was uncompressed, this is an empty string.
 
-    - `filetype`: the file type of the uncompressed file
-    - `compressed`: the compression type: either '', '.gz' or '.bz2'.
-      If the file was uncompressed, this is an empty string.
-
-    Example:
-
+    Examples
+    --------
     >>> fileTypeComprFromExt('pyformex')
     ('', '')
     >>> fileTypeComprFromExt('pyformex.pgf')
@@ -896,11 +946,11 @@ def fileTypeComprFromExt(fname):
     >>> fileTypeComprFromExt('pyformex.gz')
     ('gz', '')
     """
-    ext = fileTypeFromExt(fname)
-    ext,gz = os.path.splitext(ext)
-    if gz.startswith('.'):
-        gz = gz[1:]
-    return ext,gz
+    exts = fileTypeFromExt(fname).split('.')
+    if len(exts) == 2:
+        return exts[0], exts[1]
+    else:
+        return exts[0], ''
 
 
 def projectName(fn):
@@ -908,8 +958,20 @@ def projectName(fn):
 
     The project name is the basename of the file without the extension.
     It is equivalent with splitFilename(fn)[1]
+
+    Examples
+    --------
+    >>> projectName('aa/bb/cc.dd')
+    'cc'
+    >>> projectName('cc.dd')
+    'cc'
+    >>> projectName('cc')
+    'cc'
     """
-    return splitExt(os.path.basename(fn))[0]
+    if Path:
+        return Path(fn).stem
+    else:
+        return splitFilename(fn)[1]
 
 
 def fileSize(fn):
@@ -922,15 +984,12 @@ def findIcon(name):
 
     If no icon file is found, returns the question mark icon.
     """
-    #print("Looking for icon %s" % name)
     for icondir in pf.cfg['gui/icondirs']:
         for icontype in pf.cfg['gui/icontypes']:
             fname = buildFilename(icondir, name, icontype)
             if os.path.exists(fname):
-                #print("Found icon %s" % fname)
                 return fname
 
-    #print("NOT FOUND: use default")
     return buildFilename(pf.cfg['icondir'], 'question.xpm')
 
 
@@ -1958,7 +2017,7 @@ class NameSequence(object):
     If the name starts with a non-numeric part, it is taken as a constant
     part.
     If the name ends with a numeric part, the next generated names will
-    be obtained by incrementing this part. If not, a string '-000' will
+    be obtained by incrementing this part. If not, a string '-0' will
     be appended and names will be generated by incrementing this part.
 
     If an extension is given, it will be appended as is to the names.
@@ -1974,7 +2033,7 @@ class NameSequence(object):
     >>> [ next(N) for i in range(3) ]
     ['abc-8x.png', 'abc-9x.png', 'abc-10x.png']
     >>> next(NameSequence('abc','.png'))
-    'abc-000.png'
+    'abc-0.png'
     >>> N = NameSequence('/home/user/abc23','5.png')
     >>> [ next(N) for i in range(2) ]
     ['/home/user/abc235.png', '/home/user/abc245.png']
@@ -1988,7 +2047,7 @@ class NameSequence(object):
             format = "%%0%dd" % len(number)
         else:
             self.nr = 0
-            format = "-%03d"
+            format = "-%d"
         self.name = prefix+format+suffix+ext
 
     def __next__(self):
@@ -2480,5 +2539,13 @@ def runCommand(cmd,timeout=None,shell=True,**kargs):
     """
     P = command(cmd,timeout=timeout,shell=shell,**kargs)
     return P.sta, P.out.rstrip('\n')
+
+
+####  Removed  ####
+
+# tildeExpand = os.path.expanduser
+
+# splitExt: replaced with fileSuffix
+
 
 ### End

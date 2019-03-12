@@ -812,7 +812,7 @@ def chdir(path,create=False):
     for persistence between pyFormex invocations.
 
     """
-    path = utils.tildeExpand(path)
+    path = os.path.expanduser(path)
     if os.path.exists(path):
         if not os.path.isdir(path):
             path = os.path.dirname(os.path.abspath(path))
@@ -872,7 +872,7 @@ def mkdir(path, clear=False, new=False):
     - `new` is True, and the path exists.
 
     """
-    path = utils.tildeExpand(path)
+    path = os.path.expanduser(path)
     if new and os.path.exists(path):
         raise OsError("Path already exists: %s" % path)
     if clear:

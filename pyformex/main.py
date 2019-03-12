@@ -449,7 +449,7 @@ def loadUserConfig():
     userprefs = list(filter(os.path.exists, userprefs))
 
     if pf.options.config:
-        userprefs.append(utils.tildeExpand(pf.options.config))
+        userprefs.append(os.path.expanduser(pf.options.config))
 
     if len(userprefs) == 0:
         # We should always have a place to store the user preferences
