@@ -49,7 +49,7 @@ elif [ "$1" = "-3" ]; then
     PYVER=3
     shift
 else
-    PYVER=
+    PYVER=${PYFORMEX_PYTHON}
 fi
 
 python="python$PYVER"
