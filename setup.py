@@ -29,6 +29,8 @@ To uninstall pyFormex: pyformex --remove
 """
 from __future__ import print_function
 
+print(__file__)
+
 import os,sys
 from glob import glob
 
@@ -42,11 +44,11 @@ from distutils.util import change_root, convert_path
 # Detect platform
 pypy = hasattr(sys, 'pypy_version_info')
 jython = sys.platform.startswith('java')
-py3k = False
+PY2 = False
 if sys.version_info < (2, 7):
     raise Exception("pyFormex requires Python 2.7 or higher.")
-elif sys.version_info >= (3, 0):
-    py3k = True
+elif sys.version_info < (3, 0):
+    PY2 = True
 
 
 # define the things to include
@@ -281,7 +283,7 @@ else:
 
 status_msgs("NOTE: You should also run the command 'make -C pyformex/extra build install' to build and install some extra executables used by pyFormex.")
 
-if py3k:
-    status_msgs("WARNING: This is an experimental Python3 version of pyFormex.\npyFormex is currently not yet fully functional with Python3.\nThis build is for development purposes only. DO NOT USE!")
+if PY2:
+    status_msgs("WARNING: This is a Python2 version of pyFormex.\nSupport for pyFormex on Python2 will be ended by Jan 1, 2020.\nPlease try to use the Python3 version.")
 
 # End

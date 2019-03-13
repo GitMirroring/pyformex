@@ -96,7 +96,7 @@ if pf.PY3 and bindings=='pyside2':
     def QByteArrayToStr(self):
         """Convert a QByteArray to a Python3 str"""
         return str(self)[2:-1]
-else:
+if pf.PY2:
     def QByteArrayToStr(self):
         """Convert a QByteArray to a Python2 str"""
         return str(self)

@@ -34,11 +34,11 @@ import numpy as np
 import pyformex as pf
 
 from abc import ABCMeta, abstractmethod
+if pf.PY2:
+     abstractbaseclass = object
 if pf.PY3:
      from abc import ABC
      abstractbaseclass = ABC
-else:
-     abstractbaseclass = object
 
 from pyformex import utils
 from pyformex.coords import Coords, Int
@@ -219,7 +219,7 @@ class Geometry(abstractbaseclass):
     #
     ##########################################################################
 
-    if not pf.PY3:
+    if pf.PY2:
          __metaclass__ = ABCMeta
 
 

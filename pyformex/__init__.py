@@ -53,20 +53,23 @@ executable = sys.executable
 
 #########  Check Python version #############
 
-# A single variable to flag Python 3+
-PY3 = sys.hexversion >= 0x03000000
+# A single variable to flag Python2
+PY2 = sys.hexversion < 0x03000000
+PY3 = not PY2
 
 # intended Python version
-if PY3:
-    # We only support 3.4+
-    minimal_version = 0x03040000
-    target_version = 0x03060000
-    future_version = 0x03080000
-else:
-    # Dropping support for pre 2.7 will help migration to 3.x
+# We only support 3.4+
+minimal_version = 0x03040000
+target_version = 0x03070000
+future_version = 0x03080000
+
+if PY2:
+    # No more support for pre 2.7
+    # 2.7 support will end on Jan 1, 2020
     minimal_version = 0x02070000
     target_version = 0x02070000
     future_version = 0x03000000
+
 
 def major(v):
     """Return the major component of version"""
@@ -106,16 +109,28 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 """ % (human_version(sys.hexversion), human_version(minimal_version))
     #print(startup_warnings)
 
+if PY2:
+    if datetime.date.today() >= datetime.date(2020,1,1):
+        startup_warnings += """
+#######################################################################
+##  Your are running pyFormex with Python version %s, but pyFormex  ##
+##  support for Python 2.x has ended as of Jan 1, 2020.              ##
+##  Consider running pyFormex on Python 3.6 or higher, so you can    ##
+##  enjoy continued support and updates.                             ##
+#######################################################################
+""" % (human_version(sys.hexversion), )
+
+
 # Compatibility between Python2 and Python3
 # We keep these in separate modules, because the ones for 2k might
 # not compile in 3k and vice-versa.
 
-if PY3:
-    from pyformex.compat_3k import *
-    startup_messages += py3_warning
-else:
+if PY2:
     from pyformex.compat_2k import *
     startup_messages += py2_warning
+else:
+    from pyformex.compat_3k import *
+    startup_messages += py3_warning
 
 
 #### Detect install type ########
@@ -188,10 +203,10 @@ if installtype in 'SG':
     if msg:
         # Try rebyuilding
         print("Rebuilding pyFormex libraries, please wait")
-        if PY3:
-            target = 'lib3'
-        else:
+        if PY2:
             target = 'lib'
+        else:
+            target = 'lib3'
         cmd = "cd %s/..; make %s" % (pyformexdir,target)
         os.system(cmd)
         msg = checkLibraries()

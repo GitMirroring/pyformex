@@ -23,9 +23,16 @@
   along with this program.  If not, see http://www.gnu.org/licenses/.
 
 
-pyFormex 1.0.5.x Releasenotes
+pyFormex 1.0.5-r1 Releasenotes
 =============================
 
+- Start phasing out Python2 version. An environment variable
+  PYFORMEX_PYTHON can be set to the default Python version to be used.
+- Start using pathlib library. This is the last version that does not
+  require pathlib.
+- New PZF file format for storing Geometry and a lot more. This format
+  can not only store geometry, but also the camera settings and
+  canvas layout.
 - Improved performance of Mesh.frontWalk and Mesh.adjacentTo
 - New example Seed
 - Improved documentation (reference manual)

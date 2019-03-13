@@ -2818,7 +2818,7 @@ class ProjectSelection(FileDialog):
                 protocol = project.default_protocol
             if pf.PY3:
                 tooltip = "Use at most protocol 2 if you need to read the project back from Python2"
-            else:
+            if pf.PY2:
                 tooltip = "The pickle protocol to be used."
 
             self.pro = InputInteger("Protocol",protocol,min=0,max=pickle.HIGHEST_PROTOCOL,ticks=1,tooltip=tooltip)

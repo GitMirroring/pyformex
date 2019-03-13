@@ -201,8 +201,7 @@ if pf.PY3:
             a = a.astype('U')
         return str(a)
 
-else:
-
+if pf.PY2:
     # Under Python2, loading .json results in unicode strings
     # We need to change these to bytes in order to get back 'str' types.
     # Got this from stackoverflow.com

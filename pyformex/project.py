@@ -97,8 +97,7 @@ if pf.PY3:
             else:
                 pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
 
-
-else:
+if pf.PY2:
     default_protocol = pickle.HIGHEST_PROTOCOL
     def Unpickler(f,try_resolve=True):
         """Create an Unpickler object"""

@@ -34,7 +34,7 @@ import pyformex as pf
 from pyformex.gui import QtGui, QtCore, QtWidgets
 from pyformex.gui.guimain import Board
 
-if not pf.PY3:
+if pf.PY2:
     range = xrange
 
 

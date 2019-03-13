@@ -451,7 +451,7 @@ class Varray(object):
         self._row += 1
         return row
 
-    if not pf.PY3:
+    if pf.PY2:
         # In Python2 the next method is used instead of __next__
         next = __next__
 

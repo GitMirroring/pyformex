@@ -1231,7 +1231,7 @@ def moduleList(package='all'):
     if pf.PY3:
         if 'compat_2k' in modules:
             modules.remove('compat_2k')
-    else:
+    if pf.PY2:
         if 'compat_3k' in modules:
             modules.remove('compat_3k')
     if package == 'core':
