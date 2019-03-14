@@ -317,9 +317,9 @@ class DebugLevels(object):
     NONE = 0
     INFO, WARNING, OPTION, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW, \
           CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, \
-          PROJECT, WEBGL, MULTI, LEGACY, OPENGL2, PLUGIN, UNICODE, FONT, \
+          PROJECT, WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, \
           PGF, VTK, DOCTEST = \
-          [ 2 ** i for i in range(30) ]
+          [ 2 ** i for i in range(29) ]
 
 try:
     # Python2 stores the local variable 'i'

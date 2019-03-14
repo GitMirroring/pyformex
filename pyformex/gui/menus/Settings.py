@@ -34,7 +34,7 @@ from pyformex import gui
 from pyformex import zip,utils
 from pyformex.gui import widgets, toolbar, draw
 from pyformex.main import savePreferences
-from pyformex.gui.draw import _I, _G, _T
+from pyformex.gui.draw import _I, _G, _H, _T
 
 
 def updateSettings(res,save=None):
@@ -555,7 +555,9 @@ def setDebug():
     options.remove('NONE')
     values = [ getattr(pf.DEBUG, o) for o in options ]
     items = [ _I(o, bool(pf.options.debuglevel & v)) for o, v in zip(options, values) ]
-    res = draw.askItems(items)
+    n = (len(options)+1) // 2
+    cols = [ _H('col',items[:n]), _H('col',items[n:]), ]
+    res = draw.askItems(cols)
     if res:
         print(res)
         debug = 0
