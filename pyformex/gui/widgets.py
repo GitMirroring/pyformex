@@ -1406,35 +1406,6 @@ class InputWidget(InputItem):
             self.input.setValue(val)
 
 
-class InputForm(QtWidgets.QVBoxLayout):
-    """An input form.
-
-    The input form is a layout box in which the items are layed out
-    vertically. The layout can also contain any number of tab widgets
-    in which items can be layed out using tab pages.
-    """
-
-    def __init__(self):
-        """Initialize the InputForm."""
-        QtWidgets.QVBoxLayout.__init__(self)
-        self.tabs = []      # list of tab widgets in this form
-        self.last = None    # last added itemtype
-
-
-class ScrollForm(QtWidgets.QScrollArea):
-    """An scrolling input form.
-
-    The input form is a layout box in which the items are layed out
-    vertically. The layout can also contain any number of tab widgets
-    in which items can be layed out using tab pages.
-    """
-
-    def __init__(self):
-        """Initialize the ScrollForm."""
-        QtWidgets.QScrollArea.__init__(self)
-        self.form = InputForm()
-
-
 class InputGroup(QtWidgets.QGroupBox):
     """A boxed group of InputItems."""
 
@@ -1567,6 +1538,22 @@ QtWidgets.QTabWidget.enableItem = enableItem
 
 default_dialog_flags = QtCore.Qt.WindowMaximizeButtonHint | QtCore.Qt.CustomizeWindowHint
 
+
+class InputForm(QtWidgets.QVBoxLayout):
+    """An input form.
+
+    The input form is a layout box in which the items are layed out
+    vertically. The layout can also contain any number of tab widgets
+    in which items can be layed out using tab pages.
+    """
+
+    def __init__(self):
+        """Initialize the InputForm."""
+        QtWidgets.QVBoxLayout.__init__(self)
+        self.tabs = []      # list of tab widgets in this form
+        self.last = None    # last added itemtype
+
+
 class InputDialog(QtWidgets.QDialog):
     """A dialog widget to interactively set the value of one or more items.
 
@@ -1632,7 +1619,11 @@ class InputDialog(QtWidgets.QDialog):
       combo or group. Also, any input field should only have one enabler!
 
     """
-    def __init__(self,items,caption=None,parent=None,flags=None,actions=None,default=None,store=None,prefix='',autoprefix=False,flat=None,modal=None,enablers=[],scroll=False,size=None,align_right=False):
+    def __init__(self, items, caption=None, parent=None, flags=None,
+                 actions=None, default=None, store=None, prefix='',
+                 autoprefix=False, flat=None, modal=None, enablers=[],
+                 scroll=False, buttonsattop=False, size=None,
+                 align_right=False):
         """Create a dialog asking the user for the value of items."""
         if parent is None:
             parent = pf.GUI
@@ -1647,16 +1638,30 @@ class InputDialog(QtWidgets.QDialog):
         if modal is not None:
             self.setModal(modal)
 
-        try:
+        if size:
             w, h = size
             if isinstance(w, float):
                 w = int(w*pf.maxsize[0])
             if isinstance(h, float):
                 h = int(h*pf.maxsize[1])
             self.resize(w, h)
-        except:
-            pass
 
+        self.inputarea = QtWidgets.QWidget()
+
+        if scroll:
+            self.scroll = QtWidgets.QScrollArea(parent=self)
+            # scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+            # scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+            #self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
+            self.scroll.setWidget(self.inputarea)
+            self.scroll.setWidgetResizable(True)
+        else:
+            self.scroll = self.inputarea
+
+        self.form = InputForm()
+        self.inputarea.setLayout(self.form)
+
+        # add needed widgets to layout
         self.fields = []
         self.groups = {}
         self.results = OrderedDict()
@@ -1669,25 +1674,21 @@ class InputDialog(QtWidgets.QDialog):
             self.flat = self.autoprefix
         else:
             self.flat = flat
-
-        # create the form with the input fields
         self.tab = None  # tabwidget for all the tabs in this form
-        if scroll:
-            self.scroll = ScrollForm()
-            self.form = self.scroll.form
-        else:
-            self.form = InputForm()
+
+        # add the action buttons
+        but = ButtonBox(actions=actions, default=default, parent=self, stretch=[0, 1])
+        if buttonsattop:
+            self.form.addWidget(but)
 
         # add the items to the input form
         # converting first allows for sloppy input
         items = [ convertInputItem(i) for i in items ]
         self.add_items(items, self.form, self.prefix)
 
-        # add the action buttons
-        but = ButtonBox(actions=actions, default=default, parent=self, stretch=[0, 1])
-        self.form.addWidget(but)
+        if not buttonsattop:
+            self.form.addWidget(but)
 
-        self.setLayout(self.form)
         self.accepted.connect(self.acceptData)
 
         # add the enablers
@@ -1727,6 +1728,11 @@ class InputDialog(QtWidgets.QDialog):
         # emit the signal to adjust initial state
         for signal in init_signals:
             signal.emit(0)
+
+        # Add a layout for QDialog and add the scroll/inputarea widget to it
+        self._layout = QtWidgets.QHBoxLayout(self)
+        self._layout.addWidget(self.scroll)
+        self.setLayout(self._layout);
 
 
     def add_items(self,items,form,prefix=''):
@@ -1888,7 +1894,7 @@ class InputDialog(QtWidgets.QDialog):
             self.setAttribute(QtCore.Qt.WA_DeleteOnClose)
 
         #self.adjustSize()
-        self.setMaximumHeight(1000)
+        #self.setMaximumHeight(800)
         #print self.maximumHeight()
         QtWidgets.QDialog.show(self)
 
@@ -1970,26 +1976,6 @@ class InputDialog(QtWidgets.QDialog):
         pf.app.processEvents()
         self._pos = self.saveGeometry()
         return self.results
-
-
-
-class ScrollDialog(InputDialog):
-    def __init__(self,*args,**kargs):
-        # This is experimental !!!
-        InputDialog.__init__(self,*args,**kargs)
-        self.scroll = QtWidgets.QScrollArea()
-        self.scroll.setWidget(self)
-        #self.viewport().setBackgroundRole(QtGui.QPalette.Dark)
-        self.scroll.viewport().setAutoFillBackground(True)
-        #self.scroll.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,QtWidgets.QSizePolicy.Maximum)
-        #self.scroll.resize(pf.GUI.width()/2,pf.GUI.height())
-        #self.scroll.setWidgetResizable(True)
-
-    def show(self):
-        self.scroll.show()
-
-    def close(self):
-        self.scroll.close()
 
 
 # Create a dict with itemtype <-> InputItem mapping

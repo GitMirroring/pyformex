@@ -211,6 +211,9 @@ def settings():
     dia = widgets.InputDialog(
         caption='pyFormex Settings',
         store=pf.cfg,
+        scroll=True,        # This has huge input pages
+        size=(0.6,0.9),
+        buttonsattop=True,  # Put buttons at top
         items=[
             _T('General', [
                 _I('syspath', tooltip="If you need to import modules from a non-standard path, you can supply additional paths to search here."),
@@ -280,8 +283,8 @@ def settings():
             ('Accept', accept),
             ],
         )
-    #dia.resize(800,400)
     dia.show()
+
 
 
 def askConfigPreferences(items,prefix=None,store=None):

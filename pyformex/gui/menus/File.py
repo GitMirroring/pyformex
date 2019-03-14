@@ -26,15 +26,15 @@
 """
 from __future__ import absolute_import, division, print_function
 
+import os, shutil
+from gettext import gettext as _
+
 import pyformex as pf
 from pyformex import utils, project
 
 from .Settings import updateSettings
 from .. import widgets, draw, image
-from ..draw import _I, _G
-
-import os, shutil
-from gettext import gettext as _
+from ..draw import _I, _G, busyCursor
 
 
 ##################### handle project files ##########################
@@ -82,8 +82,8 @@ def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
     print("Opening project %s" % fn)
     with busyCursor(): # loading  may take a while
         proj = project.Project(fn, access=access, convert=convert, signature=signature, compression=compression, protocol=protocol)
-        if proj.signature != signature:
-            pf.warning("The project was written with %s, while you are now running %s. If the latter is the newer one, this should probably not cause any problems. Saving is always done in the current format of the running version. Save your project and this message will be avoided on the next reopening." % (proj.signature, signature))
+    if proj.signature != signature:
+        pf.warning("The project was written with %s, while you are now running %s. If the latter is the newer one, this should probably not cause any problems. Saving is always done in the current format of the running version. Save your project and this message will be avoided on the next reopening." % (proj.signature, signature))
 
     proj.hits = 0
     pf.debug("START COUNTING HITS", pf.DEBUG.PROJECT)
