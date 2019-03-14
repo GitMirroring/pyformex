@@ -635,7 +635,7 @@ class Geometry(abstractbaseclass):
 
         Parameters
         ----------
-        prop: int, int array-like or 'range'
+        prop: int, int :term:`array_like` or 'range'
             The property number(s) to assign to the elements. If a single int,
             all elements get the same property value.
             If the number of passed values is less than the number of elements,
@@ -680,7 +680,7 @@ class Geometry(abstractbaseclass):
 
         Parameters
         ----------
-        prop: int or int array-like
+        prop: int or int :term:
             The property values to turn into a valid set for the object.
             If a single int, all elements get the same property value.
             If the number of passed values is less than the number of elements,
@@ -747,7 +747,7 @@ class Geometry(abstractbaseclass):
 
         Parameters
         ----------
-        prop: int or int array-like
+        prop: int or int :term:
             The property value(s) to be found.
 
         Returns
@@ -919,7 +919,7 @@ class Geometry(abstractbaseclass):
 
         Parameters
         ----------
-        prop: int or int array-like
+        prop: int or int :term:
             The property value(s) for which the elements should be selected.
 
         Returns
@@ -949,7 +949,7 @@ class Geometry(abstractbaseclass):
 
         Parameters
         ----------
-        prop: int or int array-like
+        prop: int or int :term:
             The property value(s) of the elements that should be left out.
 
         Returns
@@ -979,7 +979,7 @@ class Geometry(abstractbaseclass):
 
         Parameters
         ----------
-        prop: int array-like, optional
+        prop: int :term:`array_like`, optional
             A 1-dim int array with length ``self.nelems()`` to be used in place
             of the objects own :attr:`prop` attribute. If None (default),
             the latter will be used.
@@ -1037,7 +1037,7 @@ class Geometry(abstractbaseclass):
         ----------
         fldtype: str
             The field type. See :class:`~field.Field` for details.
-        data: array-like
+        data: :term:
             The field data. See :class:`~field.Field` for details.
         fldname: str
             The field name. See :class:`~field.Field` for details. This name

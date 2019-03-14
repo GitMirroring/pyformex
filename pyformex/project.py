@@ -31,7 +31,6 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex import pickle
 from pyformex import utils
-from pyformex import zip
 
 from pyformex.track import TrackedDict
 
@@ -97,7 +96,7 @@ if pf.PY3:
             else:
                 pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
 
-if pf.PY2:
+if pf.PY2 and not pf.sphinx:
     default_protocol = pickle.HIGHEST_PROTOCOL
     def Unpickler(f,try_resolve=True):
         """Create an Unpickler object"""

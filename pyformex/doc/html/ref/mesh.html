@@ -153,7 +153,7 @@ See details below for different initialization methods.</li>
 <li><strong>elems</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> (nelems,nplex)) – A Connectivity object, defining the elements of the geometry
 by indices into the <code class="docutils literal notranslate"><span class="pre">coords</span></code> Coords array. All values in elems
 should be in the range 0 &lt;= value &lt; ncoords.</li>
-<li><strong>prop</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – 1-dim int array with non-negative element property numbers.
+<li><strong>prop</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – 1-dim int array with non-negative element property numbers.
 If provided, <code class="xref py py-meth docutils literal notranslate"><span class="pre">setProp()</span></code> will be called to assign the
 specified properties.</li>
 <li><strong>eltype</strong> (str or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>, optional) – The element type of the geometric entities (elements).
@@ -447,7 +447,7 @@ output).</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – 1-dim int array with non-negative element property numbers.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – 1-dim int array with non-negative element property numbers.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A shallow copy of the Mesh, using the same data arrays
 for <code class="docutils literal notranslate"><span class="pre">coords</span></code> and <code class="docutils literal notranslate"><span class="pre">elems</span></code>. If <code class="docutils literal notranslate"><span class="pre">prop</span></code> was provided,
@@ -832,9 +832,9 @@ switched off by setting <cite>compact=False</cite>.</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.connectedTo">
-<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.connectedTo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.connectedTo" title="Permalink to this definition">¶</a></dt>
+<code class="descname">connectedTo</code><span class="sig-paren">(</span><em>entities</em>, <em>level=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.connectedTo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.connectedTo" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select the elements connected to specific lower entities.</p>
-<p><cite>entities</cite>: int or array_like, int. Entity selector.
+<p><cite>entities</cite>: int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int. Entity selector.
 <cite>level</cite>: int. Entity level. Default 0 (nodes).</p>
 <p>Returns a list of the numbers of the elements that contain at
 least one of the specified lower entities.</p>
@@ -844,7 +844,7 @@ least one of the specified lower entities.</p>
 <dt id="mesh.Mesh.adjacentTo">
 <code class="descname">adjacentTo</code><span class="sig-paren">(</span><em>elements</em>, <em>level=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.adjacentTo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.adjacentTo" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select the elements adjacent to the specified elements.</p>
-<p><cite>elements</cite>: int or array_like, int. Element selector.
+<p><cite>elements</cite>: int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int. Element selector.
 <cite>level</cite>: int. Entity level used to define adjacency. Default 0 (nodes).</p>
 <p>Returns a list of all the elements in the Mesh adjacent
 to any of the specified elements. The adjacency is defined
@@ -856,7 +856,7 @@ over nodes, edges or faces, depending on the <cite>level</cite>.</p>
 <code class="descname">reachableFrom</code><span class="sig-paren">(</span><em>elements</em>, <em>level=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.reachableFrom"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.reachableFrom" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select the elements reachable from the specified elements.</p>
 <ul class="simple">
-<li><cite>elements</cite>: int or array_like, int. Element selector.</li>
+<li><cite>elements</cite>: int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int. Element selector.</li>
 <li><cite>level</cite>: int. Specify how elements can be reached:
 via node (0), edge (1) or face (2).</li>
 </ul>
@@ -1130,12 +1130,12 @@ is lower than 3).</p>
 are merged into a single node.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>parts</cite>: int array-like with length equal to number of elements.
+<li><cite>parts</cite>: int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with length equal to number of elements.
 If specified, it will be used to split the Mesh into parts (see
 <code class="xref py py-func docutils literal notranslate"><span class="pre">splitProp()</span></code>) and do the fuse operation per part.
 Elements for which the value of <cite>nparts</cite> is negative will not
 be involved in the fuse operations.</li>
-<li><cite>nodes</cite>: int array-like: a list of node numbers. If specified,
+<li><cite>nodes</cite>: int :term:: a list of node numbers. If specified,
 only these nodes will be involved in the fuse operation. This
 option can not be used together with the <cite>parts</cite> option.</li>
 <li>Extra arguments for tuning the fuse operation are passed to the
@@ -1526,7 +1526,7 @@ specified.</p>
 a mask (a subset of elements). Walking is possible over nodes, edges or faces,
 as specified in level.</p>
 <ul class="simple">
-<li><cite>startat</cite>: int or array_like, int.</li>
+<li><cite>startat</cite>: int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int.</li>
 <li><cite>level</cite>: int. Specify how elements can be reached:
 via node (0), edge (1) or face (2).</li>
 <li><cite>mask</cite>: a boolean array or index flagging the elements
@@ -1621,7 +1621,7 @@ a final conversion to the requested element type is attempted.</p>
 <li><strong>div</strong> (<em>smartseed</em>) – Specifies how the extruded direction will be subdivided in
 elements. It can be anything that is acceptable as input for
 <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction of the extrusion: either a global axis
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the extrusion: either a global axis
 number or a direction vector.</li>
 <li><strong>length</strong> (<em>float</em>) – The length of the extrusion, measured along the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</li>
 </ul>
@@ -2157,9 +2157,9 @@ border mesh).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 19, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

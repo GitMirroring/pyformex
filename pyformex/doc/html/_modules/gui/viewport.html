@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.viewport &#8212; pyFormex 1.0.5 documentation</title>
+    <title>gui.viewport &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -136,17 +136,18 @@
 
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span><span class="p">,</span> <span class="nb">round</span><span class="p">,</span> <span class="n">utils</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">round</span><span class="p">,</span> <span class="n">utils</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">canvas</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="p">(</span>
     <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtOpenGL</span><span class="p">,</span> <span class="n">QtWidgets</span><span class="p">,</span>
-    <span class="n">image</span><span class="p">,</span> <span class="n">toolbar</span><span class="p">,</span>
+    <span class="n">image</span><span class="p">,</span> <span class="n">toolbar</span><span class="p">,</span> <span class="n">qtutils</span><span class="p">,</span>
     <span class="p">)</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.collection</span> <span class="k">import</span> <span class="n">Collection</span>
+<span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">Config</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
-<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">isInt</span><span class="p">,</span><span class="n">unitVector</span>
+<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">isInt</span><span class="p">,</span><span class="n">unitVector</span><span class="p">,</span><span class="n">stuur</span><span class="p">,</span><span class="n">checkInt</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui.signals</span> <span class="k">import</span> <span class="o">*</span>
 
 
@@ -518,8 +519,7 @@
 
 <div class="viewcode-block" id="QtCanvas.getSize"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.getSize">[docs]</a>    <span class="k">def</span> <span class="nf">getSize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the size of this canvas&quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">pyformex.gui.guimain</span> <span class="k">import</span> <span class="n">Size</span>
-        <span class="k">return</span> <span class="n">Size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">qtutils</span><span class="o">.</span><span class="n">Size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="QtCanvas.saneSize"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.saneSize">[docs]</a>    <span class="k">def</span> <span class="nf">saneSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
@@ -1280,7 +1280,7 @@
                 <span class="n">a0</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">x0</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x0</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="n">a1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">x1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x1</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="n">an</span> <span class="o">=</span> <span class="p">(</span><span class="n">a1</span><span class="o">-</span><span class="n">a0</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mi">180</span>
-                <span class="n">ds</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">stuur</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="n">h</span><span class="o">/</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">/</span><span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="n">ds</span> <span class="o">=</span> <span class="n">stuur</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="n">h</span><span class="o">/</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">/</span><span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>
                 <span class="n">twist</span> <span class="o">=</span> <span class="o">-</span> <span class="n">an</span><span class="o">*</span><span class="n">ds</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">twist</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">x1</span>
@@ -1291,7 +1291,7 @@
             <span class="n">dx</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">statex</span><span class="p">,</span> <span class="n">y</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">statey</span><span class="p">]</span>        <span class="c1"># movement</span>
             <span class="n">b</span> <span class="o">=</span> <span class="n">projection</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">x0</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
-                <span class="n">val</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">stuur</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">h</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">h</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">180</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">+</span><span class="mi">180</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">val</span> <span class="o">=</span> <span class="n">stuur</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">h</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">h</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">180</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">+</span><span class="mi">180</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
                 <span class="n">rot</span> <span class="o">=</span>  <span class="p">[</span> <span class="nb">abs</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="o">-</span><span class="n">dx</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dx</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span> <span class="p">]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="o">*</span><span class="n">rot</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">statex</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">statey</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -1341,7 +1341,7 @@
                     <span class="n">f</span> <span class="o">=</span> <span class="n">exp</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">d</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">zoomArea</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">area</span><span class="o">=</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
                 <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;dolly&#39;</span><span class="p">:</span>
-                    <span class="n">d</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">stuur</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">size</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="mf">1.2</span><span class="p">)</span>
+                    <span class="n">d</span> <span class="o">=</span> <span class="n">stuur</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">size</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="mf">1.2</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">dist</span> <span class="o">=</span> <span class="n">d</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
@@ -1529,9 +1529,11 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">e</span><span class="o">.</span><span class="n">ignore</span><span class="p">()</span></div>
 
-<span class="c1">################# Multiple Viewports ###############</span>
 
-<div class="viewcode-block" id="NewMultiCanvas"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas">[docs]</a><span class="k">class</span> <span class="nc">NewMultiCanvas</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="p">):</span>
+<span class="c1">###########################################################################</span>
+<span class="c1">#####    Multiple Viewports    #######</span>
+
+<div class="viewcode-block" id="MultiCanvas"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas">[docs]</a><span class="k">class</span> <span class="nc">MultiCanvas</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;An OpenGL canvas with multiple viewports and QT interaction.</span>
 
 <span class="sd">    The MultiCanvas implements a central QT widget containing one or more</span>
@@ -1540,13 +1542,19 @@
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize the multicanvas.&quot;&quot;&quot;</span>
         <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setContentsMargins</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">all</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">links</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span> <span class="o">=</span> <span class="mi">2</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rowwise</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rstretch</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">parent</span>
 
 
-<div class="viewcode-block" id="NewMultiCanvas.changeLayout"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.changeLayout">[docs]</a>    <span class="k">def</span> <span class="nf">changeLayout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nvps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncols</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nrows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">rstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">cstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="MultiCanvas.changeLayout"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.changeLayout">[docs]</a>    <span class="k">def</span> <span class="nf">changeLayout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nvps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncols</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nrows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">rstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">cstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Change the lay-out of the viewports on the OpenGL widget.</span>
 
 <span class="sd">        nvps: number of viewports</span>
@@ -1560,232 +1568,46 @@
 <span class="sd">        available space)</span>
 <span class="sd">        Each of this parameters is optional.</span>
 
-<span class="sd">        If pos is given, it specifies all viewports and nvps, nrows and ncols</span>
-<span class="sd">        are disregarded.</span>
-
-<span class="sd">        Else:</span>
-
-<span class="sd">        If nvps is given, it specifies the number of viewports in the layout.</span>
-<span class="sd">        Else, nvps will be set to the current number of viewports.</span>
+<span class="sd">        If a number of viewports is given, viewports will be added</span>
+<span class="sd">        or removed to match the requested number.</span>
+<span class="sd">        By default they are laid out rowwise over two columns.</span>
 
 <span class="sd">        If ncols is an int, viewports are laid out rowwise over ncols</span>
 <span class="sd">        columns and nrows is ignored. If ncols is None and nrows is an int,</span>
-<span class="sd">        viewports are laid out columnwise over nrows rows.</span>
-
-<span class="sd">        If nvps is not equal to the current number of viewports, viewports</span>
-<span class="sd">        will be added or removed to match the requested number.</span>
-
-<span class="sd">        By default they are laid out rowwise over two columns.</span>
+<span class="sd">        viewports are laid out columnwise over nrows rows. Alternatively,</span>
+<span class="sd">        the pos argument can be used to specify the layout of the viewports.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># get the new layout definition</span>
-            <span class="k">if</span> <span class="n">nvps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">nvps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">ncols</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">nrows</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">ncols</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">ncols</span><span class="p">):</span>
-                <span class="n">pos</span> <span class="o">=</span> <span class="p">[</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">ncols</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvps</span><span class="p">)</span> <span class="p">]</span>
-            <span class="k">elif</span> <span class="n">isInt</span><span class="p">(</span><span class="n">nrows</span><span class="p">):</span>
-                <span class="n">pos</span> <span class="o">=</span> <span class="p">[</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">nrows</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvps</span><span class="p">)</span> <span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span>
+        <span class="c1"># add or remove viewports to match the requested number</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">nvps</span><span class="p">):</span>
+            <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">nvps</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">removeView</span><span class="p">()</span>
+            <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">nvps</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">addView</span><span class="p">()</span>
+        <span class="c1"># get the new layout definition</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">ncols</span><span class="p">):</span>
+            <span class="n">rowwise</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">pos</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="n">isInt</span><span class="p">(</span><span class="n">nrows</span><span class="p">):</span>
+            <span class="n">ncols</span> <span class="o">=</span> <span class="n">nrows</span>
+            <span class="n">rowwise</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">pos</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">):</span>
+            <span class="n">ncols</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">rowwise</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">nvps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
-
-        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">nvps</span><span class="p">:</span>
-            <span class="c1"># create new viewports</span>
-            <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createView</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
-
-        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">nvps</span><span class="p">:</span>
-            <span class="c1"># remove viewports</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">removeView</span><span class="p">()</span>
-
-        <span class="c1"># remove all views from the canvas</span>
+            <span class="k">return</span>
+        <span class="c1"># remove the viewport widgets</span>
         <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-           <span class="c1"># w.hide()</span>
-
-        <span class="c1"># create the new layout</span>
-        <span class="k">for</span> <span class="n">view</span><span class="p">,</span> <span class="n">args</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">,</span> <span class="n">pos</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">addView</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setCurrent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="NewMultiCanvas.createView"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.createView">[docs]</a>    <span class="k">def</span> <span class="nf">createView</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">shared</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create a new viewport</span>
-
-<span class="sd">        If another QtCanvas instance is passed, both will share the same</span>
-<span class="sd">        display lists and textures.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">shared</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;SHARING display lists WITH </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">shared</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
-        <span class="n">view</span> <span class="o">=</span> <span class="n">QtCanvas</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">shared</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="c1"># copy default settings from previous</span>
-            <span class="n">view</span><span class="o">.</span><span class="n">resetDefaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">settings</span><span class="p">)</span>
-        <span class="k">return</span><span class="p">(</span><span class="n">view</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="NewMultiCanvas.addView"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.addView">[docs]</a>    <span class="k">def</span> <span class="nf">addView</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">view</span><span class="p">,</span><span class="n">row</span><span class="p">,</span><span class="n">col</span><span class="p">,</span><span class="n">rowspan</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">colspan</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Add a new viewport and make it visible&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">rowspan</span><span class="p">,</span> <span class="n">colspan</span><span class="p">)</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">initializeGL</span><span class="p">()</span>   <span class="c1"># Initialize OpenGL context and camera</span></div>
-
-
-<div class="viewcode-block" id="NewMultiCanvas.removeView"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.removeView">[docs]</a>    <span class="k">def</span> <span class="nf">removeView</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">view</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Remove a view from the canvas</span>
-
-<span class="sd">        If view is None, the last one is removed.</span>
-<span class="sd">        You can not remove a view when there is only one left.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">view</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="k">return</span>
-                <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">==</span> <span class="n">view</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">setCurrent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
-                <span class="n">view</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="NewMultiCanvas.setCurrent"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.setCurrent">[docs]</a>    <span class="k">def</span> <span class="nf">setCurrent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Make the specified viewport the current one.</span>
-
-<span class="sd">        view can be either a viewport or viewport number.</span>
-<span class="sd">        The current viewport is the one that will be used for drawing</span>
-<span class="sd">        operations. This may be different from the viewport having GUI</span>
-<span class="sd">        focus (pf.canvas).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1">#print &quot;NEWCANVAS SETTING CURRENT VIEWPORT&quot;</span>
-        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">view</span><span class="p">)</span> <span class="ow">and</span> <span class="n">view</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)):</span>
-            <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">view</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">view</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">:</span>
-            <span class="k">return</span>  <span class="c1"># already current</span>
-
-        <span class="k">if</span> <span class="n">view</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="kc">False</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">updateGL</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="n">view</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">updateGL</span><span class="p">()</span>
-
-        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">current</span></div>
-
-
-
-    <span class="k">def</span> <span class="nf">currentView</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
-
-
-    <span class="k">def</span> <span class="nf">nrows</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span>
-
-
-    <span class="k">def</span> <span class="nf">ncols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">columnCount</span><span class="p">()</span>
-
-
-<div class="viewcode-block" id="NewMultiCanvas.setStretch"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.setStretch">[docs]</a>    <span class="k">def</span> <span class="nf">setStretch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rowstretch</span><span class="p">,</span> <span class="n">colstretch</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Set the row and column stretch factors.</span>
-
-<span class="sd">        rowstretch and colstretch are lists of stretch factors to be applied</span>
-<span class="sd">        on the subsequent rows/columns. If the lists are shorter than the</span>
-<span class="sd">        number of rows/columns, the</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">rowstretch</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rowstretch</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nrows</span><span class="p">())):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">setRowStretch</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">rowstretch</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">colstretch</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">colstretch</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span><span class="p">())):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">setColumnStretch</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">colstretch</span><span class="p">[</span><span class="n">i</span><span class="p">])</span></div>
-
-
-    <span class="k">def</span> <span class="nf">updateAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;UPDATING ALL VIEWPORTS&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
-         <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
-             <span class="n">v</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
-         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
-
-
-    <span class="k">def</span> <span class="nf">printSettings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">## VIEWPORTS ##</span>
-<span class="s2">Viewport </span><span class="si">%s</span><span class="s2">;  Current:</span><span class="si">%s</span><span class="s2">;  Settings:</span>
-<span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">settings</span><span class="p">))</span>
-
-
-<div class="viewcode-block" id="NewMultiCanvas.link"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.NewMultiCanvas.link">[docs]</a>    <span class="k">def</span> <span class="nf">link</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vp</span><span class="p">,</span> <span class="n">to</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Link viewport vp to to&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LINK </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vp</span><span class="p">,</span> <span class="n">to</span><span class="p">))</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LINKING CURRENTLY DISABLED&quot;</span><span class="p">)</span>
-        <span class="k">return</span>
-        <span class="n">nvps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vp</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvps</span><span class="p">)</span> <span class="ow">and</span> <span class="n">to</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvps</span><span class="p">)</span> <span class="ow">and</span> <span class="n">vp</span> <span class="o">!=</span> <span class="n">to</span><span class="p">:</span>
-            <span class="n">to</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
-            <span class="n">oldvp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_viewport_linking&#39;</span><span class="p">)</span>
-            <span class="n">newvp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">newView</span><span class="p">(</span><span class="n">to</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span> <span class="o">=</span> <span class="n">newvp</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">oldvp</span><span class="p">)</span>
-            <span class="n">oldvp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">showWidget</span><span class="p">(</span><span class="n">newvp</span><span class="p">)</span>
-            <span class="n">vp</span> <span class="o">=</span> <span class="n">newvp</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">scene</span> <span class="o">=</span> <span class="n">to</span><span class="o">.</span><span class="n">scene</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">setCamera</span><span class="p">()</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">redrawAll</span><span class="p">()</span>
-            <span class="c1">#vp.updateGL()</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span></div></div>
-
-
-
-<div class="viewcode-block" id="FramedGridLayout"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.FramedGridLayout">[docs]</a><span class="k">class</span> <span class="nc">FramedGridLayout</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A QtWidgets.QGridLayout where each added widget is framed.&quot;&quot;&quot;</span>
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Initialize the multicanvas.&quot;&quot;&quot;</span>
-        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setContentsMargins</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="c1">#       self.frames = []</span>
-
-
-    <span class="k">def</span> <span class="nf">addWidget</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
-<span class="c1">#        f = QtWidgets.QFrame(w)</span>
-<span class="c1">#        self.frames.append(f)</span>
-        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
-
-
-    <span class="k">def</span> <span class="nf">removeWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
-        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGridLayout</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="MultiCanvas"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas">[docs]</a><span class="k">class</span> <span class="nc">MultiCanvas</span><span class="p">(</span><span class="n">FramedGridLayout</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;An OpenGL canvas with multiple viewports and QT interaction.</span>
-
-<span class="sd">    The MultiCanvas implements a central QT widget containing one or more</span>
-<span class="sd">    QtCanvas widgets.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Initialize the multicanvas.&quot;&quot;&quot;</span>
-        <span class="n">FramedGridLayout</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">all</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span> <span class="o">=</span> <span class="mi">2</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rowwise</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rstretch</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">parent</span>
+        <span class="c1"># assign the new layout arguments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span> <span class="o">=</span> <span class="n">ncols</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rowwise</span> <span class="o">=</span> <span class="n">rowwise</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="n">pos</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rstretch</span> <span class="o">=</span> <span class="n">rstretch</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span> <span class="o">=</span> <span class="n">cstretch</span>
+        <span class="c1"># add the viewport widgets</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">showWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MultiCanvas.newView"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.newView">[docs]</a>    <span class="k">def</span> <span class="nf">newView</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">shared</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">settings</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -1845,19 +1667,17 @@
 
 <span class="sd">        canv can be either a viewport or viewport number.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1">#print &quot;SETTING CURRENT VIEWPORT&quot;</span>
         <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">canv</span><span class="p">)</span> <span class="ow">and</span> <span class="n">canv</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)):</span>
             <span class="n">canv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">canv</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">canv</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">:</span>
-            <span class="c1">#print &quot;ALREADY CURRENT&quot;</span>
             <span class="k">pass</span>
         <span class="k">elif</span> <span class="n">canv</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
-            <span class="c1">#print &quot;CHANGING CURRENT&quot;</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">updateGL</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="n">canv</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="c1"># Only show focus if more than 1</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/showfocus&#39;</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">updateGL</span><span class="p">()</span>
             <span class="n">toolbar</span><span class="o">.</span><span class="n">updateViewportButtons</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
 
@@ -1869,8 +1689,9 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">view</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">currentView</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
+<div class="viewcode-block" id="MultiCanvas.currentView"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.currentView">[docs]</a>    <span class="k">def</span> <span class="nf">currentView</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the index of the current view&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MultiCanvas.showWidget"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.showWidget">[docs]</a>    <span class="k">def</span> <span class="nf">showWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
@@ -1900,15 +1721,22 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">setColumnStretch</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span><span class="p">[</span><span class="n">i</span><span class="p">])</span></div>
 
 
-    <span class="k">def</span> <span class="nf">removeView</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="MultiCanvas.removeView"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.removeView">[docs]</a>    <span class="k">def</span> <span class="nf">removeView</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Remove the last view&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">w</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">lastnr</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">lastnr</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="p">[</span><span class="n">lastnr</span><span class="p">]</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">==</span> <span class="n">w</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">setCurrent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
             <span class="n">w</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="c1"># Remove focus rectangle if only one left</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="c1"># set the stretch factors</span>
             <span class="n">pos</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">getItemPosition</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">indexOf</span><span class="p">(</span><span class="n">w</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">]</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rstretch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1920,7 +1748,7 @@
                 <span class="n">col</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">])</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span><span class="p">)):</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">setColumnStretch</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span><span class="p">[:</span><span class="n">col</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span><span class="p">[:</span><span class="n">col</span><span class="p">]</span></div>
 
 
 <span class="c1">##     def setCamera(self,bbox,view):</span>
@@ -1941,93 +1769,112 @@
 <span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">settings</span><span class="p">))</span>
 
 
-<div class="viewcode-block" id="MultiCanvas.changeLayout"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.changeLayout">[docs]</a>    <span class="k">def</span> <span class="nf">changeLayout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nvps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncols</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nrows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">rstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">cstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Change the lay-out of the viewports on the OpenGL widget.</span>
-
-<span class="sd">        nvps: number of viewports</span>
-<span class="sd">        ncols: number of columns</span>
-<span class="sd">        nrows: number of rows</span>
-<span class="sd">        pos: list holding the position and span of each viewport</span>
-<span class="sd">        [[row,col,rowspan,colspan],...]</span>
-<span class="sd">        rstretch: list holding the stretch factor for each row</span>
-<span class="sd">        cstretch: list holding the stretch factor for each column</span>
-<span class="sd">        (rows/columns with a higher stretch factor take more of the</span>
-<span class="sd">        available space)</span>
-<span class="sd">        Each of this parameters is optional.</span>
-
-<span class="sd">        If a number of viewports is given, viewports will be added</span>
-<span class="sd">        or removed to match the requested number.</span>
-<span class="sd">        By default they are laid out rowwise over two columns.</span>
-
-<span class="sd">        If ncols is an int, viewports are laid out rowwise over ncols</span>
-<span class="sd">        columns and nrows is ignored. If ncols is None and nrows is an int,</span>
-<span class="sd">        viewports are laid out columnwise over nrows rows. Alternatively,</span>
-<span class="sd">        the pos argument can be used to specify the layout of the viewports.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># add or remove viewports to match the requested number</span>
-        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">nvps</span><span class="p">):</span>
-            <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">nvps</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">removeView</span><span class="p">()</span>
-            <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">nvps</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">addView</span><span class="p">()</span>
-        <span class="c1"># get the new layout definition</span>
-        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">ncols</span><span class="p">):</span>
-            <span class="n">rowwise</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="n">pos</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">elif</span> <span class="n">isInt</span><span class="p">(</span><span class="n">nrows</span><span class="p">):</span>
-            <span class="n">ncols</span> <span class="o">=</span> <span class="n">nrows</span>
-            <span class="n">rowwise</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="n">pos</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">):</span>
-            <span class="n">ncols</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="n">rowwise</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span>
-        <span class="c1"># remove the viewport widgets</span>
-        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-        <span class="c1"># assign the new layout arguments</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span> <span class="o">=</span> <span class="n">ncols</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rowwise</span> <span class="o">=</span> <span class="n">rowwise</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="n">pos</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rstretch</span> <span class="o">=</span> <span class="n">rstretch</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cstretch</span> <span class="o">=</span> <span class="n">cstretch</span>
-        <span class="c1"># add the viewport widgets</span>
-        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">showWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span></div>
-
-
+    <span class="c1"># TODO: We should probably limit linking to the changelayout case</span>
 <div class="viewcode-block" id="MultiCanvas.link"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.link">[docs]</a>    <span class="k">def</span> <span class="nf">link</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vp</span><span class="p">,</span> <span class="n">to</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Link viewport vp to to&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LINK </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vp</span><span class="p">,</span> <span class="n">to</span><span class="p">))</span>
         <span class="n">nvps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vp</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvps</span><span class="p">)</span> <span class="ow">and</span> <span class="n">to</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvps</span><span class="p">)</span> <span class="ow">and</span> <span class="n">vp</span> <span class="o">!=</span> <span class="n">to</span><span class="p">:</span>
-            <span class="n">to</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
-            <span class="n">oldvp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_viewport_linking&#39;</span><span class="p">)</span>
-            <span class="n">newvp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">newView</span><span class="p">(</span><span class="n">shared</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span> <span class="o">=</span> <span class="n">newvp</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">oldvp</span><span class="p">)</span>
-            <span class="n">oldvp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">showWidget</span><span class="p">(</span><span class="n">newvp</span><span class="p">)</span>
-            <span class="n">vp</span> <span class="o">=</span> <span class="n">newvp</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">actors</span> <span class="o">=</span> <span class="n">to</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">actors</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">setCamera</span><span class="p">()</span>
-            <span class="n">vp</span><span class="o">.</span><span class="n">redrawAll</span><span class="p">()</span>
-            <span class="c1">#vp.updateGL()</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span></div></div>
+        <span class="n">vp</span> <span class="o">=</span> <span class="n">checkInt</span><span class="p">(</span><span class="n">vp</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">nvps</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">to</span> <span class="o">=</span> <span class="n">checkInt</span><span class="p">(</span><span class="n">to</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">nvps</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># resolve links</span>
+        <span class="k">while</span> <span class="n">to</span> <span class="o">!=</span> <span class="n">vp</span> <span class="ow">and</span> <span class="n">to</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+            <span class="n">to</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">to</span> <span class="o">==</span> <span class="n">vp</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not link viewport to itself&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Link viewport </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vp</span><span class="p">,</span> <span class="n">to</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span> <span class="o">=</span> <span class="n">to</span>
+        <span class="n">tovp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
+        <span class="n">oldvp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_viewport_linking&#39;</span><span class="p">)</span>
+        <span class="n">newvp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">newView</span><span class="p">(</span><span class="n">shared</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span> <span class="o">=</span> <span class="n">newvp</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">oldvp</span><span class="p">)</span>
+        <span class="n">oldvp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">showWidget</span><span class="p">(</span><span class="n">newvp</span><span class="p">)</span>
+        <span class="n">newvp</span><span class="o">.</span><span class="n">scene</span> <span class="o">=</span> <span class="n">tovp</span><span class="o">.</span><span class="n">scene</span>
+        <span class="c1">#newvp.scene.actors = to.scene.actors</span>
+        <span class="n">newvp</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="n">newvp</span><span class="o">.</span><span class="n">setCamera</span><span class="p">()</span>
+        <span class="n">newvp</span><span class="o">.</span><span class="n">redrawAll</span><span class="p">()</span>
+        <span class="c1">#newvp.updateGL()</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span></div>
 
 
-<span class="k">def</span> <span class="nf">_auto_initialize</span><span class="p">():</span>
-    <span class="k">global</span> <span class="n">MultiCanvas</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">newviewports</span><span class="p">:</span>
-            <span class="n">MultiCanvas</span> <span class="o">=</span> <span class="n">NewMultiCanvas</span>
-    <span class="k">except</span><span class="p">:</span>
-        <span class="k">pass</span>
+<div class="viewcode-block" id="MultiCanvas.config"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.config">[docs]</a>    <span class="k">def</span> <span class="nf">config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the full configuration needed to restore this MultiCanvas.</span>
 
-<span class="n">_auto_initialize</span><span class="p">()</span>
+<span class="sd">        Currently only works on single viewport.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.plugins.saveload</span> <span class="k">import</span> <span class="n">dict2Config</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">Config</span><span class="p">()</span>
+        <span class="n">C</span><span class="p">[</span><span class="s1">&#39;nvps&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">C</span><span class="p">[</span><span class="s1">&#39;current&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">viewIndex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
+            <span class="n">C</span><span class="p">[</span><span class="s1">&#39;canvas&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">viewIndex</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rowwise</span><span class="p">:</span>
+            <span class="n">C</span><span class="p">[</span><span class="s1">&#39;ncols&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">C</span><span class="p">[</span><span class="s1">&#39;nrows&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncols</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">vp</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">):</span>
+            <span class="n">Ci</span> <span class="o">=</span> <span class="n">dict2Config</span><span class="p">(</span><span class="n">vp</span><span class="o">.</span><span class="n">settings</span><span class="p">)</span>
+            <span class="n">Ci</span><span class="p">[</span><span class="s1">&#39;rendermode&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">rendermode</span>
+            <span class="n">C</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">Ci</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;canvas</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">Ci</span> <span class="o">=</span> <span class="n">dict2Config</span><span class="p">(</span><span class="n">vp</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">settings</span><span class="p">)</span>
+            <span class="n">C</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">Ci</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;camera</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
+
+        <span class="c1"># GUI settings:</span>
+        <span class="c1">#C[&#39;canvas_size&#39;] = pf.canvas.getSize()</span>
+        <span class="n">C</span><span class="p">[</span><span class="s1">&#39;central_size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">qtutils</span><span class="o">.</span><span class="n">Size</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">central</span><span class="p">)</span>
+        <span class="n">C</span><span class="p">[</span><span class="s1">&#39;gui_size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">qtutils</span><span class="o">.</span><span class="n">Size</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">C</span></div>
+
+
+<div class="viewcode-block" id="MultiCanvas.save"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.save">[docs]</a>    <span class="k">def</span> <span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Save the canvas settings to file</span>
+
+<span class="sd">        Currently only works on single viewport.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">()</span>
+        <span class="n">C</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="s2">&quot;#Canvas settings saved from pyFormex</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">trailer</span><span class="o">=</span><span class="s2">&quot;#End</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MultiCanvas.loadConfig"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.loadConfig">[docs]</a>    <span class="k">def</span> <span class="nf">loadConfig</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">config</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Reset the viewports size, layout and cameras from a Config dict&quot;&quot;&quot;</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">config</span><span class="p">,[</span><span class="s1">&#39;nvps&#39;</span><span class="p">,</span><span class="s1">&#39;ncols&#39;</span><span class="p">,</span><span class="s1">&#39;nrows&#39;</span><span class="p">],</span><span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;gui_size&#39;</span><span class="p">,</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">size</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="o">*</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;central_size&#39;</span><span class="p">,</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">size</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">central</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="o">*</span><span class="n">size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">changeLayout</span><span class="p">(</span><span class="o">**</span><span class="n">d</span><span class="p">)</span>
+        <span class="c1"># size = config.pop(&#39;canvas_size&#39;,None)</span>
+        <span class="c1"># if size:</span>
+        <span class="c1">#     pf.canvas.changeSize(*size)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">)):</span>
+            <span class="n">Ci</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s1">&#39;canvas</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="n">Ci</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;rendermode&#39;</span><span class="p">,</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">canvas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">Ci</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mode</span><span class="p">:</span>
+                <span class="n">canvas</span><span class="o">.</span><span class="n">setRenderMode</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+            <span class="n">Ci</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s1">&#39;camera</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">loadConfig</span><span class="p">(</span><span class="n">Ci</span><span class="p">)</span>
+
+        <span class="n">current</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;current&#39;</span><span class="p">,</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">current</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setCurrent</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MultiCanvas.load"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.MultiCanvas.load">[docs]</a>    <span class="k">def</span> <span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Load the canvas settings from file&quot;&quot;&quot;</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid Camera save file: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loadConfig</span><span class="p">(</span><span class="n">C</span><span class="p">)</span></div></div>
+
 
 <span class="c1"># End</span>
 </pre></div>
@@ -2047,7 +1894,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2055,9 +1902,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

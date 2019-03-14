@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>field &#8212; pyFormex 1.0.5 documentation</title>
+    <title>field &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -222,21 +222,21 @@
 <span class="sd">    &gt;&gt;&gt; d = M.coords.distanceFromPlane([0.,0.,0.],[1.,0.,0.])</span>
 <span class="sd">    &gt;&gt;&gt; f1 = Field(M,&#39;node&#39;,d)</span>
 <span class="sd">    &gt;&gt;&gt; print(f1)</span>
-<span class="sd">    Field &#39;Field-0&#39;, type &#39;node&#39;, shape (6,), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-0&#39;, type &#39;node&#39;, shape (6,), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [ 0. 0. 1. 1. 2. 2.]</span>
 <span class="sd">    &gt;&gt;&gt; f2 = f1.convert(&#39;elemn&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; print(f2)</span>
-<span class="sd">    Field &#39;Field-1&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-1&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0. 1. 1. 0.]</span>
 <span class="sd">     [ 1. 2. 2. 1.]]</span>
 <span class="sd">    &gt;&gt;&gt; f3 = f2.convert(&#39;elemc&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; print(f3)</span>
-<span class="sd">    Field &#39;Field-2&#39;, type &#39;elemc&#39;, shape (2,), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-2&#39;, type &#39;elemc&#39;, shape (2,), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [ 0.5 1.5]</span>
 <span class="sd">    &gt;&gt;&gt; d1 = M.coords.distanceFromPlane([0.,0.,0.],[0.,1.,0.])</span>
 <span class="sd">    &gt;&gt;&gt; f4 = Field(M,&#39;node&#39;,at.column_stack([d,d1]))</span>
 <span class="sd">    &gt;&gt;&gt; print(f4)</span>
-<span class="sd">    Field &#39;Field-3&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-3&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0. 0.]</span>
 <span class="sd">     [ 0. 1.]</span>
 <span class="sd">     [ 1. 0.]</span>
@@ -245,7 +245,7 @@
 <span class="sd">     [ 2. 1.]]</span>
 <span class="sd">    &gt;&gt;&gt; f5 = f4.convert(&#39;elemn&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; print(f5)</span>
-<span class="sd">    Field &#39;Field-4&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-4&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[[ 0. 0.]</span>
 <span class="sd">      [ 1. 0.]</span>
 <span class="sd">      [ 1. 1.]</span>
@@ -257,15 +257,15 @@
 <span class="sd">      [ 1. 1.]]]</span>
 <span class="sd">    &gt;&gt;&gt; f6 = f5.convert(&#39;elemc&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; print(f6)</span>
-<span class="sd">    Field &#39;Field-5&#39;, type &#39;elemc&#39;, shape (2, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-5&#39;, type &#39;elemc&#39;, shape (2, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0.5 0.5]</span>
 <span class="sd">     [ 1.5 0.5]]</span>
 <span class="sd">    &gt;&gt;&gt; print(f3.convert(&#39;elemn&#39;))</span>
-<span class="sd">    Field &#39;Field-6&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-6&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0.5 0.5 0.5 0.5]</span>
 <span class="sd">     [ 1.5 1.5 1.5 1.5]]</span>
 <span class="sd">    &gt;&gt;&gt; print(f3.convert(&#39;node&#39;))</span>
-<span class="sd">    Field &#39;Field-8&#39;, type &#39;node&#39;, shape (6, 1), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-8&#39;, type &#39;node&#39;, shape (6, 1), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0.5]</span>
 <span class="sd">     [ 0.5]</span>
 <span class="sd">     [ 1. ]</span>
@@ -273,7 +273,7 @@
 <span class="sd">     [ 1.5]</span>
 <span class="sd">     [ 1.5]]</span>
 <span class="sd">    &gt;&gt;&gt; print(f6.convert(&#39;elemn&#39;))</span>
-<span class="sd">    Field &#39;Field-9&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-9&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[[ 0.5 0.5]</span>
 <span class="sd">      [ 0.5 0.5]</span>
 <span class="sd">      [ 0.5 0.5]</span>
@@ -284,7 +284,7 @@
 <span class="sd">      [ 1.5 0.5]</span>
 <span class="sd">      [ 1.5 0.5]]]</span>
 <span class="sd">    &gt;&gt;&gt; print(f6.convert(&#39;node&#39;))</span>
-<span class="sd">    Field &#39;Field-11&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="sd">    Field &#39;field-11&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0.5 0.5]</span>
 <span class="sd">     [ 0.5 0.5]</span>
 <span class="sd">     [ 1.  0.5]</span>
@@ -293,7 +293,7 @@
 <span class="sd">     [ 1.5 0.5]]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">_autoname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">NameSequence</span><span class="p">(</span><span class="s1">&#39;Field-0&#39;</span><span class="p">)</span>
+    <span class="n">_autoname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">autoName</span><span class="p">(</span><span class="s1">&#39;Field&#39;</span><span class="p">)</span>
 
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">geometry</span><span class="p">,</span><span class="n">fldtype</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">fldname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -361,7 +361,9 @@
 <span class="sd">        Returns a Field of type `totype`.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">data</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">totype</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">fieldtypes</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">totype</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">fldtype</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span>
+        <span class="k">elif</span> <span class="n">totype</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">fieldtypes</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fldtype</span> <span class="o">==</span> <span class="s1">&#39;node&#39;</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">totype</span> <span class="o">==</span> <span class="s1">&#39;elemn&#39;</span><span class="p">:</span>
                     <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
@@ -408,7 +410,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -416,9 +418,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

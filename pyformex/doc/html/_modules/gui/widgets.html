@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.widgets &#8212; pyFormex 1.0.5 documentation</title>
+    <title>gui.widgets &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1503,35 +1503,6 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="n">val</span><span class="p">)</span></div></div>
 
 
-<div class="viewcode-block" id="InputForm"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputForm">[docs]</a><span class="k">class</span> <span class="nc">InputForm</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QVBoxLayout</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;An input form.</span>
-
-<span class="sd">    The input form is a layout box in which the items are layed out</span>
-<span class="sd">    vertically. The layout can also contain any number of tab widgets</span>
-<span class="sd">    in which items can be layed out using tab pages.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Initialize the InputForm.&quot;&quot;&quot;</span>
-        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QVBoxLayout</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span> <span class="o">=</span> <span class="p">[]</span>      <span class="c1"># list of tab widgets in this form</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="kc">None</span>    <span class="c1"># last added itemtype</span></div>
-
-
-<div class="viewcode-block" id="ScrollForm"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.ScrollForm">[docs]</a><span class="k">class</span> <span class="nc">ScrollForm</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QScrollArea</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;An scrolling input form.</span>
-
-<span class="sd">    The input form is a layout box in which the items are layed out</span>
-<span class="sd">    vertically. The layout can also contain any number of tab widgets</span>
-<span class="sd">    in which items can be layed out using tab pages.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Initialize the ScrollForm.&quot;&quot;&quot;</span>
-        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QScrollArea</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">form</span> <span class="o">=</span> <span class="n">InputForm</span><span class="p">()</span></div>
-
-
 <div class="viewcode-block" id="InputGroup"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputGroup">[docs]</a><span class="k">class</span> <span class="nc">InputGroup</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QGroupBox</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A boxed group of InputItems.&quot;&quot;&quot;</span>
 
@@ -1564,6 +1535,21 @@
         <span class="sd">&quot;&quot;&quot;Change the widget&#39;s value.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isCheckable</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setChecked</span><span class="p">(</span><span class="n">val</span><span class="p">)</span></div></div>
+
+
+<div class="viewcode-block" id="InputHBox"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputHBox">[docs]</a><span class="k">class</span> <span class="nc">InputHBox</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;A tab page in an input form.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">hbox</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Initialize the input item.&quot;&quot;&quot;</span>
+        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">form</span> <span class="o">=</span> <span class="n">InputForm</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
+        <span class="n">hbox</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span></div>
 
 
 <div class="viewcode-block" id="InputTab"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputTab">[docs]</a><span class="k">class</span> <span class="nc">InputTab</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">):</span>
@@ -1606,6 +1592,13 @@
     <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
     <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;items&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">items</span>
     <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;itemtype&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;group&#39;</span>
+    <span class="k">return</span> <span class="n">kargs</span></div>
+
+<div class="viewcode-block" id="hboxInputItem"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.hboxInputItem">[docs]</a><span class="k">def</span> <span class="nf">hboxInputItem</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">items</span><span class="o">=</span><span class="p">[],</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;A convenience function to create an InputItem dictionary&quot;&quot;&quot;</span>
+    <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+    <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;items&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">items</span>
+    <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;itemtype&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;hbox&#39;</span>
     <span class="k">return</span> <span class="n">kargs</span></div>
 
 <div class="viewcode-block" id="tabInputItem"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.tabInputItem">[docs]</a><span class="k">def</span> <span class="nf">tabInputItem</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">items</span><span class="o">=</span><span class="p">[],</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -1663,6 +1656,23 @@
 
 
 <span class="n">default_dialog_flags</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">WindowMaximizeButtonHint</span> <span class="o">|</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">CustomizeWindowHint</span>
+
+
+<div class="viewcode-block" id="InputForm"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputForm">[docs]</a><span class="k">class</span> <span class="nc">InputForm</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QVBoxLayout</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;An input form.</span>
+
+<span class="sd">    The input form is a layout box in which the items are layed out</span>
+<span class="sd">    vertically. The layout can also contain any number of tab widgets</span>
+<span class="sd">    in which items can be layed out using tab pages.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Initialize the InputForm.&quot;&quot;&quot;</span>
+        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QVBoxLayout</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span> <span class="o">=</span> <span class="p">[]</span>      <span class="c1"># list of tab widgets in this form</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hboxes</span> <span class="o">=</span> <span class="p">[]</span>    <span class="c1"># list of hbox widgets in this form</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="kc">None</span>    <span class="c1"># last added itemtype</span></div>
+
 
 <div class="viewcode-block" id="InputDialog"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog">[docs]</a><span class="k">class</span> <span class="nc">InputDialog</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QDialog</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A dialog widget to interactively set the value of one or more items.</span>
@@ -1729,7 +1739,11 @@
 <span class="sd">      combo or group. Also, any input field should only have one enabler!</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">flags</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">autoprefix</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">flat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">modal</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">enablers</span><span class="o">=</span><span class="p">[],</span><span class="n">scroll</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">align_right</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">actions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+                 <span class="n">autoprefix</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">enablers</span><span class="o">=</span><span class="p">[],</span>
+                 <span class="n">scroll</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">buttonsattop</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">align_right</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a dialog asking the user for the value of items.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">parent</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span>
@@ -1744,47 +1758,57 @@
         <span class="k">if</span> <span class="n">modal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setModal</span><span class="p">(</span><span class="n">modal</span><span class="p">)</span>
 
-        <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">size</span><span class="p">:</span>
             <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">size</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
                 <span class="n">w</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">pf</span><span class="o">.</span><span class="n">maxsize</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
                 <span class="n">h</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">h</span><span class="o">*</span><span class="n">pf</span><span class="o">.</span><span class="n">maxsize</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">pass</span>
 
+        <span class="bp">self</span><span class="o">.</span><span class="n">inputarea</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">scroll</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QScrollArea</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+            <span class="c1"># scroll-&gt;setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOn);</span>
+            <span class="c1"># scroll-&gt;setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);</span>
+            <span class="c1">#self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">setWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputarea</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">setWidgetResizable</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputarea</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">form</span> <span class="o">=</span> <span class="n">InputForm</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inputarea</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
+
+        <span class="c1"># add needed widgets to layout</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fields</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">groups</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pos</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">store</span> <span class="o">=</span> <span class="n">store</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">autoname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">NameSequence</span><span class="p">(</span><span class="s1">&#39;input&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">autoname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">autoName</span><span class="p">(</span><span class="s1">&#39;input&#39;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">prefix</span> <span class="o">=</span> <span class="n">prefix</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">autoprefix</span> <span class="o">=</span> <span class="n">autoprefix</span>
         <span class="k">if</span> <span class="n">flat</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">autoprefix</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">flat</span> <span class="o">=</span> <span class="n">flat</span>
-
-        <span class="c1"># create the form with the input fields</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tab</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># tabwidget for all the tabs in this form</span>
-        <span class="k">if</span> <span class="n">scroll</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span> <span class="o">=</span> <span class="n">ScrollForm</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">form</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">form</span> <span class="o">=</span> <span class="n">InputForm</span><span class="p">()</span>
+
+        <span class="c1"># add the action buttons</span>
+        <span class="n">but</span> <span class="o">=</span> <span class="n">ButtonBox</span><span class="p">(</span><span class="n">actions</span><span class="o">=</span><span class="n">actions</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">buttonsattop</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">but</span><span class="p">)</span>
 
         <span class="c1"># add the items to the input form</span>
         <span class="c1"># converting first allows for sloppy input</span>
         <span class="n">items</span> <span class="o">=</span> <span class="p">[</span> <span class="n">convertInputItem</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">items</span> <span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add_items</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">)</span>
 
-        <span class="c1"># add the action buttons</span>
-        <span class="n">but</span> <span class="o">=</span> <span class="n">ButtonBox</span><span class="p">(</span><span class="n">actions</span><span class="o">=</span><span class="n">actions</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">but</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">buttonsattop</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">but</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">accepted</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">acceptData</span><span class="p">)</span>
 
         <span class="c1"># add the enablers</span>
@@ -1825,6 +1849,11 @@
         <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">init_signals</span><span class="p">:</span>
             <span class="n">signal</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
+        <span class="c1"># Add a layout for QDialog and add the scroll/inputarea widget to it</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QHBoxLayout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_layout</span><span class="p">);</span>
+
 
 <div class="viewcode-block" id="InputDialog.add_items"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog.add_items">[docs]</a>    <span class="k">def</span> <span class="nf">add_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add input items to form.</span>
@@ -1835,7 +1864,6 @@
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
 
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-
                 <span class="n">itemtype</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;itemtype&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">itemtype</span> <span class="o">==</span> <span class="s1">&#39;tab&#39;</span><span class="p">:</span>
@@ -1843,6 +1871,9 @@
 
                 <span class="k">elif</span> <span class="n">itemtype</span> <span class="o">==</span> <span class="s1">&#39;group&#39;</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">add_group</span><span class="p">(</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">,</span><span class="o">**</span><span class="n">item</span><span class="p">)</span>
+
+                <span class="k">elif</span> <span class="n">itemtype</span> <span class="o">==</span> <span class="s1">&#39;hbox&#39;</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">add_hbox</span><span class="p">(</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">,</span><span class="o">**</span><span class="n">item</span><span class="p">)</span>
 
                 <span class="k">else</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">add_input</span><span class="p">(</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">,</span><span class="o">**</span><span class="n">item</span><span class="p">)</span>
@@ -1857,6 +1888,38 @@
 
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid input item (type </span><span class="si">%s</span><span class="s2">). Expected a dict or a QWidget.&quot;</span> <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">item</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="InputDialog.add_group"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog.add_group">[docs]</a>    <span class="k">def</span> <span class="nf">add_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Add a group of input items.&quot;&quot;&quot;</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">InputGroup</span><span class="p">(</span><span class="n">prefix</span><span class="o">+</span><span class="n">name</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">)</span>
+        <span class="n">form</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">isCheckable</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">autoprefix</span><span class="p">:</span>
+            <span class="n">prefix</span> <span class="o">+=</span> <span class="n">name</span><span class="o">+</span><span class="s1">&#39;/&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_items</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputDialog.add_hbox"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog.add_hbox">[docs]</a>    <span class="k">def</span> <span class="nf">add_hbox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Add a hbox of input items.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">last</span> <span class="o">==</span> <span class="s1">&#39;hbox&#39;</span><span class="p">:</span>
+            <span class="c1"># Add to previous hbox widget</span>
+            <span class="n">hbox</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">hboxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Create a new hbox widget</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">()</span>
+            <span class="n">hbox</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QHBoxLayout</span><span class="p">()</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="n">hbox</span><span class="p">)</span>
+            <span class="n">form</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+            <span class="n">form</span><span class="o">.</span><span class="n">hboxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hbox</span><span class="p">)</span>
+
+        <span class="n">w</span> <span class="o">=</span> <span class="n">InputHBox</span><span class="p">(</span><span class="n">prefix</span><span class="o">+</span><span class="n">name</span><span class="p">,</span><span class="n">hbox</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">autoprefix</span><span class="p">:</span>
+            <span class="n">prefix</span> <span class="o">+=</span> <span class="n">name</span><span class="o">+</span><span class="s1">&#39;/&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_items</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">addStretch</span><span class="p">()</span> <span class="c1"># makes items in hbox align to top</span></div>
 
 
 <div class="viewcode-block" id="InputDialog.add_tab"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog.add_tab">[docs]</a>    <span class="k">def</span> <span class="nf">add_tab</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">):</span>
@@ -1875,18 +1938,6 @@
             <span class="n">prefix</span> <span class="o">+=</span> <span class="n">name</span><span class="o">+</span><span class="s1">&#39;/&#39;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add_items</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">)</span>
         <span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">addStretch</span><span class="p">()</span> <span class="c1"># makes items in tab align to top</span></div>
-
-
-<div class="viewcode-block" id="InputDialog.add_group"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog.add_group">[docs]</a>    <span class="k">def</span> <span class="nf">add_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">items</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Add a group of input items.&quot;&quot;&quot;</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">InputGroup</span><span class="p">(</span><span class="n">prefix</span><span class="o">+</span><span class="n">name</span><span class="p">,</span><span class="o">**</span><span class="n">extra</span><span class="p">)</span>
-        <span class="n">form</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">isCheckable</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">autoprefix</span><span class="p">:</span>
-            <span class="n">prefix</span> <span class="o">+=</span> <span class="n">name</span><span class="o">+</span><span class="s1">&#39;/&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add_items</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="InputDialog.add_input"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputDialog.add_input">[docs]</a>    <span class="k">def</span> <span class="nf">add_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">form</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="o">**</span><span class="n">item</span><span class="p">):</span>
@@ -1985,7 +2036,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">setAttribute</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">WA_DeleteOnClose</span><span class="p">)</span>
 
         <span class="c1">#self.adjustSize()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setMaximumHeight</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+        <span class="c1">#self.setMaximumHeight(800)</span>
         <span class="c1">#print self.maximumHeight()</span>
         <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QDialog</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
@@ -2067,26 +2118,6 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">saveGeometry</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span></div></div>
-
-
-
-<span class="k">class</span> <span class="nc">ScrollDialog</span><span class="p">(</span><span class="n">InputDialog</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="c1"># This is experimental !!!</span>
-        <span class="n">InputDialog</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QScrollArea</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">setWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="c1">#self.viewport().setBackgroundRole(QtGui.QPalette.Dark)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">setAutoFillBackground</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-        <span class="c1">#self.scroll.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,QtWidgets.QSizePolicy.Maximum)</span>
-        <span class="c1">#self.scroll.resize(pf.GUI.width()/2,pf.GUI.height())</span>
-        <span class="c1">#self.scroll.setWidgetResizable(True)</span>
-
-    <span class="k">def</span> <span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-    <span class="k">def</span> <span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">scroll</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
 
 <span class="c1"># Create a dict with itemtype &lt;-&gt; InputItem mapping</span>
@@ -2681,19 +2712,21 @@
     <span class="n">timeout</span> <span class="o">=</span> <span class="n">accept_any</span>
 
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="n">pattern</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">button</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="n">pattern</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">button</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">native</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;The constructor shows the widget.&quot;&quot;&quot;</span>
         <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">native</span><span class="p">:</span>
+            <span class="c1"># native file dialogs can not be customized !!!</span>
+            <span class="c1"># therefore we use non-native by default</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setOption</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">DontUseNativeDialog</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setDirectory</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setDirectory</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="n">pattern</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileDescription</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span><span class="n">compr</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setFilter</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span> <span class="c1"># should be a list of patterns</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setFilters</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setFilters</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">dir</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">caption</span> <span class="o">=</span> <span class="s2">&quot;Select a directory&quot;</span>
@@ -2701,7 +2734,6 @@
                 <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">Directory</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFile</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">setOption</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">DontUseNativeDialog</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
                 <span class="n">l</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChild</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QListView</span><span class="p">,</span> <span class="s1">&#39;listView&#39;</span><span class="p">)</span>
                 <span class="n">l</span><span class="o">.</span><span class="n">setSelectionMode</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">MultiSelection</span><span class="p">)</span>
                 <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChild</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QTreeView</span><span class="p">)</span>
@@ -2738,6 +2770,27 @@
         <span class="k">if</span> <span class="n">sidebar</span><span class="p">:</span>
             <span class="n">sidebarfiles</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">sidebar</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setSidebarUrls</span><span class="p">(</span><span class="n">fileUrls</span><span class="p">(</span><span class="n">sidebarfiles</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="FileDialog.setFilters"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.FileDialog.setFilters">[docs]</a>    <span class="k">def</span> <span class="nf">setFilters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">patterns</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set filter based on name patterns.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        patterns: list of str</span>
+<span class="sd">            Each string has the format &#39;DESCRIPTION (PATTERNS)&#39;</span>
+<span class="sd">            where DESCRIPTION is a text describing the file type</span>
+<span class="sd">            and PATTERNS is one or more filename matching patterns,</span>
+<span class="sd">            separated by blanks.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        :func:`utils.fileDescriptions`: predefined patterns for most</span>
+<span class="sd">            common file types.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">patterns</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
+            <span class="n">patterns</span> <span class="o">=</span> <span class="p">[</span> <span class="n">patterns</span> <span class="p">]</span>
+        <span class="k">return</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">setNameFilters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">patterns</span><span class="p">)</span></div>
 
 
     <span class="k">def</span> <span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">timeoutfunc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">modal</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2800,7 +2853,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pattern</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                 <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                 <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;binary&#39;</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
                  <span class="n">access</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">convert</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create the dialog.&quot;&quot;&quot;</span>
@@ -2826,8 +2879,8 @@
         <span class="c1">##     nr += 1</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">sep</span> <span class="o">=</span> <span class="n">InputString</span><span class="p">(</span><span class="s2">&quot;Data separator (empty means binary)&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span><span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;This string will be used as separator between any two data. Standard is a single blank, for ascii format. Specifying an empty string will force binary format.&quot;</span><span class="p">)</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mod</span> <span class="o">=</span> <span class="n">InputRadio</span><span class="p">(</span><span class="s2">&quot;Mode&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;binary&#39;</span><span class="p">,</span><span class="s1">&#39;ascii&#39;</span><span class="p">,</span><span class="s1">&#39;short lines ascii&#39;</span><span class="p">],</span><span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;&#39;binary&#39; produces smaller files, &#39;short lines ascii&#39; is easier to edit, &#39;ascii&#39; types may be compressed to produce smaller files&quot;</span><span class="p">)</span>
+            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mod</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
             <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">InputSlider</span><span class="p">(</span><span class="s2">&quot;Compression level (0-9)&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -2841,19 +2894,19 @@
 
 <span class="sd">        Returns a Dict or dict.</span>
 <span class="sd">        If the user accepts the results, a Dict with the following entries</span>
-<span class="sd">        is returned: fn, acc, and optional sep, cpr, cvt</span>
+<span class="sd">        is returned: fn, acc, and optional mod, cpr, cvt</span>
 <span class="sd">        If the user hits CANCEL or ESC, an empty dict is returned.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">FileDialog</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">timeout</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">acc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;sep&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">sep</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sep</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">access</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;mod&#39;</span><span class="p">):</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mod</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cpr&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">compression</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cvt&#39;</span><span class="p">):</span>
                 <span class="n">res</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cvt</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+            <span class="c1">#print(res)</span>
             <span class="k">return</span> <span class="n">res</span>
 
         <span class="k">else</span><span class="p">:</span>
@@ -2863,8 +2916,10 @@
 <div class="viewcode-block" id="ProjectSelection"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.ProjectSelection">[docs]</a><span class="k">class</span> <span class="nc">ProjectSelection</span><span class="p">(</span><span class="n">FileDialog</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A file selection dialog specialized for opening projects.&quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pattern</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">compression</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-                 <span class="n">access</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">convert</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                 <span class="n">protocol</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">access</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">convert</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create the dialog.&quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">project</span>
+        <span class="kn">import</span> <span class="nn">pickle</span>
         <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2887,6 +2942,17 @@
             <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">protocol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">protocol</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">default_protocol</span>
+            <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
+                <span class="n">tooltip</span> <span class="o">=</span> <span class="s2">&quot;Use at most protocol 2 if you need to read the project back from Python2&quot;</span>
+            <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
+                <span class="n">tooltip</span> <span class="o">=</span> <span class="s2">&quot;The pickle protocol to be used.&quot;</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">pro</span> <span class="o">=</span> <span class="n">InputInteger</span><span class="p">(</span><span class="s2">&quot;Protocol&quot;</span><span class="p">,</span><span class="n">protocol</span><span class="p">,</span><span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="n">pickle</span><span class="o">.</span><span class="n">HIGHEST_PROTOCOL</span><span class="p">,</span><span class="n">ticks</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">tooltip</span><span class="o">=</span><span class="n">tooltip</span><span class="p">)</span>
+            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pro</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
+
             <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">InputSlider</span><span class="p">(</span><span class="s2">&quot;Compression level (0-9)&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;Higher compression levels result in smaller files, but higher load and save times.&quot;</span><span class="p">)</span>
             <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
@@ -2899,7 +2965,9 @@
             <span class="n">opt</span> <span class="o">=</span> <span class="n">mydict</span><span class="o">.</span><span class="n">Dict</span><span class="p">()</span>
             <span class="n">opt</span><span class="o">.</span><span class="n">fn</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">selectedFiles</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
             <span class="n">opt</span><span class="o">.</span><span class="n">acc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="n">opt</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">opt</span><span class="o">.</span><span class="n">pro</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;pro&#39;</span><span class="p">):</span>
+                <span class="n">opt</span><span class="o">.</span><span class="n">pro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pro</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cpr&#39;</span><span class="p">):</span>
                 <span class="n">opt</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cvt&#39;</span><span class="p">):</span>
@@ -3602,7 +3670,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3610,9 +3678,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

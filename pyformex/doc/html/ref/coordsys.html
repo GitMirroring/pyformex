@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>9. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>9. coordsys — Coordinate Systems. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="trisurface.html" title="8. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -127,18 +127,18 @@ coordinate axis results.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>oab</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em><em>, </em><em>optional</em>) – Three non-collinear points O, A and B, that define the CoordSys
+<li><strong>oab</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3), optional) – Three non-collinear points O, A and B, that define the CoordSys
 in the following way: O is the origin of the coordinate system,
 A is a point along the positive first axis and B is a point B in
 the plane of the first two axes.</li>
-<li><strong>points</strong> (<em>float array-like</em><em> (</em><em>4</em><em>,</em><em>3</em><em>)</em><em>, </em><em>optional</em>) – The CoordSys is specified by four points: the first three are
+<li><strong>points</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (4,3), optional) – The CoordSys is specified by four points: the first three are
 points on the three coordinate axes, at distance +1 from the
 origin; the fourth point is the origin. The use of this parameter
 is deprecated. It can be replaced with <cite>oab=points[3,0,1]</cite>.</li>
-<li><strong>rot</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em><em>, </em><em>optional</em>) – Rotation matrix that transforms the global global axes to be
+<li><strong>rot</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3), optional) – Rotation matrix that transforms the global global axes to be
 parallel to the constructed CoordSys. The user is responsible to
 make sure that <cite>rot</cite> is a proper orthonormal rotation matrix.</li>
-<li><strong>trl</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Translation vector that moves the global origin to the origin of the
+<li><strong>trl</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – Translation vector that moves the global origin to the origin of the
 CoordSys, in other words, this is the origin of the new CoordSys
 in global coordinates.</li>
 </ul>
@@ -348,7 +348,7 @@ the global axes.</p>
 to use one of the u, v or w attributes</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">CoordSys</span><span class="p">()</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="go">array([-0.5 ,  0.87,  0.  ], dtype=float32)</span>
+<span class="go">array([-0.5 ,  0.87,  0.  ])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -474,7 +474,7 @@ this method is normally used only with two axes.</p>
         <li class="right" >
           <a href="trisurface.html" title="8. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -482,9 +482,9 @@ this method is normally used only with two axes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

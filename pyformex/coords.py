@@ -105,7 +105,7 @@ class Coords(ndarray):
 
     Parameters
     ----------
-    data: float array-like, or string
+    data: float :term:`array_like`, or string
         Data to initialize the Coords. The last axis should have a length
         of 1, 2 or 3, but will be expanded to 3 if it is less, filling the
         missing coordinates with zeros. Thus, if you only specify two
@@ -679,7 +679,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        wts: float array-like, optional
+        wts: float :term:`array_like`, optional
             Weight to be attributed to the points. If provided, and `axis` is
             an int, `wts` should be 1-dim with the same length as the
             specified axis. Else, it has a shape equal to self.shape or
@@ -1073,7 +1073,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        p: float array-like with shape (3,) or (1,3)
+        p: float :term:`array_like` with shape (3,) or (1,3)
             Coordinates of a single point in space
 
         Returns
@@ -1102,9 +1102,9 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        p: float array-like with shape (3,) or (1,3)
+        p: float :term:`array_like` with shape (3,) or (1,3)
             Coordinates of some point on the line.
-        n: float array-like with shape (3,) or (1,3)
+        n: float :term:`array_like` with shape (3,) or (1,3)
             Vector specifying the direction of the line.
 
         Returns
@@ -1135,9 +1135,9 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        p: float array-like with shape (3,) or (1,3)
+        p: float :term:`array_like` with shape (3,) or (1,3)
             Coordinates of some point in the plane.
-        n: float array-like with shape (3,) or (1,3)
+        n: float :term:`array_like` with shape (3,) or (1,3)
             The normal vector to the plane.
 
         Returns
@@ -1171,7 +1171,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        p: array-like (3,)
+        p: :term:`array_like` (3,)
             Coordinates of a single point in space
 
         Returns
@@ -1204,10 +1204,10 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        n: a single int or a float array-like (3,)
+        n: a single int or a float :term:`array_like` (3,)
             The direction of the normal to the plane. If an int, it is the
             number of a global axis. Else it is a vector with 3 components.
-        p: array-like (3,), optional
+        p: :term:`array_like` (3,), optional
             Coordinates of a point in the plane. If not provided,
             the :meth:`center` of the Coords is used.
         return_points: bool
@@ -1348,7 +1348,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        dir: a single int or a float array-like (3,)
+        dir: a single int or a float :term:`array_like` (3,)
             The direction in which to measure distances. If an int, it is
             one of the global axes (0,1,2). Else it is a vector with 3
             components. The default direction is the global x-axis.
@@ -1433,7 +1433,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        f: float array-like, broadcastable to self.shape.
+        f: float :term:`array_like`, broadcastable to self.shape.
             The coordinates to replace the current ones. This can not
             be used to chage the shape of the Coords.
 
@@ -1546,10 +1546,10 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        dir: int (0,1,2) or float array-like (...,3)
+        dir: int (0,1,2) or float :term:`array_like` (...,3)
             The translation vector. If an int, it specifies a global axis
             and the translation is in the direction of that axis.
-            If an array-like, it specifies one or more translation vectors.
+            If an :term:`array_like`, it specifies one or more translation vectors.
             If more than one, the array should be broadcastable to the Coords
             shape: this allows to translate different parts of the Coords over
             different vectors, all in one operation.
@@ -1693,7 +1693,7 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        angle: float or float array-like (3,3)
+        angle: float or float :term:`array_like` (3,3)
             If a float, it is the rotation angle, by default in degrees,
             and the parameters (angle, axis, angel_spec) are passed to
             :func:`~arraytools.rotationMatrix` to produce a (3,3) rotation
@@ -1701,13 +1701,13 @@ class Coords(ndarray):
             Alternatively, the rotation matrix may be directly provided
             in the `angle` parameter. The `axis` and `angle_spec` are then
             ignored.
-        axis: int (0,1,2) or float array-like (3,)
+        axis: int (0,1,2) or float :term:`array_like` (3,)
             Only used if `angle` is a float.
             If provided, it specifies the direction of the rotation axis:
             either one of 0,1,2 for a global axis, or a vector with
             3 components for a general direction. The default (axis 2)
             is convenient for working with 2D-structures in the x-y plane.
-        around: float array-like (3,)
+        around: float :term:`array_like` (3,)
             If provided, it species a point on the rotation axis. If not,
             the rotation axis goes through the origin of the global axes.
         angle_spec: float, DEG or RAD, optional
@@ -1866,11 +1866,11 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        mat: float array-like (3,3)
+        mat: float :term:`array_like` (3,3)
             Matrix used in post-multiplication on a row vector to produce
             a new vector. The matrix can express scaling and/or rotation
             or a more general (affine) transformation.
-        vec: float array-like (3,)
+        vec: float :term:`array_like` (3,)
             Translation vector to add after the transformation with `mat`.
 
         Returns
@@ -2034,10 +2034,10 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        x: float array-like (3,3)
+        x: float :term:`array_like` (3,3)
             Original coordinates of three non-collinear points. These points
             can be be part of the Coords or not.
-        y: float array-like (3,3)
+        y: float :term:`array_like` (3,3)
             Final coordinates of the three points.
 
         Returns
@@ -2856,7 +2856,7 @@ class Coords(ndarray):
 
             Often an inline lambda function is used, but a normally defined
             function will work as well.
-        point: float array-like (3,)
+        point: float :term:`array_like` (3,)
             The point to where the distance is computed.
         dist: int or tuple of ints (0, 1, 2)
              The coordinate directions that are used to compute the distance
@@ -3060,10 +3060,10 @@ class Coords(ndarray):
 
         Parameters
         ----------
-        n: int (0,1,2) or float array-like (3,)
+        n: int (0,1,2) or float :term:`array_like` (3,)
             The normal direction to the plane on which to project the Coords.
             If an int, it is a global axis.
-        P: float array-like (3,)
+        P: float :term:`array_like` (3,)
             A point in the projection plane, by default the global origin.
 
         Returns
@@ -3113,7 +3113,7 @@ class Coords(ndarray):
         ----------
         radius: float, optional
             The radius of the sphere, default 1.
-        center: float array-like (3,), optional
+        center: float :term:`array_like` (3,), optional
             The center of the sphere. This point should not be part
             the the Coords. The default is the origin of the global axes.
 
@@ -3165,7 +3165,7 @@ class Coords(ndarray):
             The radius of the sphere, default 1.
         dir: int (0,1,2), optional
             The global axis parallel to the cylinder's axis.
-        center: float array-like (3,), optional
+        center: float :term:`array_like` (3,), optional
             A point on the axis of the cylinder. Default is the origin of
             the global axes.
 
@@ -3215,7 +3215,7 @@ class Coords(ndarray):
         ----------
         S: :class:`~trisurface.TriSurface`
             A triangulated surface
-        dir: int (0,1,2) or float array-like (3,)
+        dir: int (0,1,2) or float :term:`array_like` (3,)
             The direction of the projection, either a global axis direction
             or specified as a vector with three components.
         missing: 'o', 'r' or 'e'
@@ -3375,7 +3375,7 @@ class Coords(ndarray):
         ----------
         n: int
             Number of times to replicate the Coords.
-        dir: int (0,1,2) or float array-like (3,)
+        dir: int (0,1,2) or float :term:`array_like` (3,)
             The translation vector. If an int, it specifies a global axis
             and the translation is in the direction of that axis.
         step: float
@@ -4531,7 +4531,7 @@ def align(L,align,offset=(0.,0.,0.)):
         Thus the string ``'|--'`` will juxtapose the objects in the x-direction,
         while aligning them on their minimal coordinates in the y- and
         z- direction.
-    offset: float array-like (3,), optional
+    offset: float :term:`array_like` (3,), optional
         An extra translation to be given to each subsequent object. This can
         be used to create a space between the objects, instead of
         juxtaposing them.

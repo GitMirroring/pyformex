@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>51. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>51. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.neu_exp.html" title="50. plugins.neu_exp — Gambit neutral file exporter."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -148,7 +148,7 @@ lifetime of the object.</p>
 <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
 <p>Parameters:</p>
 <dl class="docutils">
-<dt><cite>data</cite>: array_like</dt>
+<dt><cite>data</cite>: <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a></dt>
 <dd>If specified, data should evaluate to an array of floats, with the
 length of its last axis not larger than 4. When equal to four, each
 tuple along the last axis represents a ingle point in homogeneous
@@ -157,7 +157,7 @@ If smaller than four, the last axis will be expanded to four by adding
 values zero in the second and third position and values 1 in the last
 position.
 If no data are given, a single point (0.,0.,0.) will be created.</dd>
-<dt><cite>w</cite>: array_like</dt>
+<dt><cite>w</cite>: <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a></dt>
 <dd>If specified, the w values are used to denormalize the homogeneous
 data such that the last component becomes w.</dd>
 <dt><cite>dtyp</cite>: data-type</dt>
@@ -307,7 +307,7 @@ Therefore, the knot vector is stored in two arrays of the same length:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">K</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="n">K</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 <span class="go">(0.5, 1.0)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">K</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span>
-<span class="go">array([ 0.5,  1. ], dtype=float32)</span>
+<span class="go">array([ 0.5,  1. ])</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -1048,7 +1048,7 @@ corresponding curve.</p>
         <li class="right" >
           <a href="plugins.neu_exp.html" title="50. plugins.neu_exp — Gambit neutral file exporter."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1056,9 +1056,9 @@ corresponding curve.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

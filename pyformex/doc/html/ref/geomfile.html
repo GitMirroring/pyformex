@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>19. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.0.5 documentation</title>
+    <title>19. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="project.html" title="18. project — project.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -114,7 +114,7 @@
 pyFormex Geometry File Format.</p>
 <dl class="class">
 <dt id="geomfile.GeometryFile">
-<em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=' '</em>, <em>ffmt=' '</em>, <em>version=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=''</em>, <em>ffmt=''</em>, <em>version=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class to handle files in the pyFormex Geometry File format.</p>
 <p>The pyFormex Geometry File (PGF) format allows the persistent storage
 of most of the geometrical objects available in pyFormex using a format
@@ -150,11 +150,11 @@ details.</p>
 <li><cite>filename</cite>: string: the name of the file to open.
 If the file name ends with ‘.gz’ or ‘.bz2’, transparent (de)compression
 will be used, as provided by the <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal notranslate"><span class="pre">utils.File</span></code></a> class.</li>
-<li><cite>mode</cite>: one of ‘r’, ‘w’ or ‘a’: specifies that the file should be
+<li><cite>mode</cite>: one of ‘rb’, ‘wb’ or ‘ab’: specifies that the file should be
 opened in read, write or append mode. If omitted, an
 existing file will be opened in read mode and a non-existing in write
-mode. Opening an existing file in ‘w’ mode will overwrite the file,
-while opening it in ‘a’ mode will allow to append to the file.</li>
+mode. Opening an existing file in ‘wb’ mode will overwrite the file,
+while opening it in ‘ab’ mode will allow to append to the file.</li>
 <li><cite>compr</cite>: string, one of ‘gz’ or ‘bz2’: identifies the compression
 algorithm to be used: gzip or bzip2. If the file name is ending with
 ‘.gz’ or ‘.bz2’, <cite>compr</cite> is set automatically from the extension.</li>
@@ -171,13 +171,25 @@ See also <code class="xref py py-func docutils literal notranslate"><span class=
 <li><cite>ifmt</cite> and <cite>ffmt</cite> are present for historical and development reasons,
 but currently inactive.</li>
 <li><cite>version</cite>: if specified, write according to old version standard.
-Available: ‘1.9’, ‘2.0’(default)</li>
+Available: ‘1.9’, ‘2.0’, ‘2.1’(default)</li>
 </ul>
 <dl class="method">
+<dt id="geomfile.GeometryFile.readline">
+<code class="descname">readline</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readline" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a line from the file</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="geomfile.GeometryFile.writeline">
+<code class="descname">writeline</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeline" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write a text line to the file</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="geomfile.GeometryFile.reopen">
-<code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='r'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.reopen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.reopen" title="Permalink to this definition">¶</a></dt>
+<code class="descname">reopen</code><span class="sig-paren">(</span><em>mode='rb'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.reopen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.reopen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reopen the file, possibly changing the mode.</p>
-<p>The default mode for the reopen is ‘r’</p>
+<p>The default mode for the reopen is ‘rb’</p>
 </dd></dl>
 
 <dl class="method">
@@ -201,7 +213,7 @@ the data block</li>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeData">
-<code class="descname">writeData</code><span class="sig-paren">(</span><em>data</em>, <em>sep</em>, <em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">writeData</code><span class="sig-paren">(</span><em>data</em>, <em>sep</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write an array of data to a pyFormex geometry file.</p>
 <p>If fmt is None, the data are written using numpy.tofile, with
 the specified separator. If sep is an empty string, the data block
@@ -507,7 +519,7 @@ be skipped.</p>
         <li class="right" >
           <a href="project.html" title="18. project — project.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -515,9 +527,9 @@ be skipped.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

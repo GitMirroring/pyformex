@@ -74,7 +74,7 @@ class Coords4(np.ndarray):
 
     Parameters:
 
-    `data`: array_like
+    `data`: :term:`array_like`
       If specified, data should evaluate to an array of floats, with the
       length of its last axis not larger than 4. When equal to four, each
       tuple along the last axis represents a ingle point in homogeneous
@@ -84,7 +84,7 @@ class Coords4(np.ndarray):
       position.
       If no data are given, a single point (0.,0.,0.) will be created.
 
-    `w`: array_like
+    `w`: :term:`array_like`
       If specified, the w values are used to denormalize the homogeneous
       data such that the last component becomes w.
 

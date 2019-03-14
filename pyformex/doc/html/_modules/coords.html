@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>coords &#8212; pyFormex 1.0.5 documentation</title>
+    <title>coords &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -138,8 +138,10 @@
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 
+<span class="c1"># TODO: remove this</span>
 <span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="o">*</span>
 
 
@@ -200,7 +202,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    data: float array-like, or string</span>
+<span class="sd">    data: float :term:`array_like`, or string</span>
 <span class="sd">        Data to initialize the Coords. The last axis should have a length</span>
 <span class="sd">        of 1, 2 or 3, but will be expanded to 3 if it is less, filling the</span>
 <span class="sd">        missing coordinates with zeros. Thus, if you only specify two</span>
@@ -323,6 +325,7 @@
 
     <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtyp</span><span class="o">=</span><span class="n">Float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new instance of :class:`Coords`.&quot;&quot;&quot;</span>
+
         <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># create an empty array : we need at least a 2D array</span>
             <span class="c1"># because we want the last axis to have length 3 and</span>
@@ -334,6 +337,9 @@
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
                 <span class="n">data</span> <span class="o">=</span> <span class="n">pattern</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">aslist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">ar</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtyp</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="n">copy</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;data type should be of kind &#39;f&#39;&quot;</span><span class="p">)</span>
 
         <span class="c1">#</span>
         <span class="c1"># The Coords object needs to be at least 1-D array, no a scalar</span>
@@ -357,8 +363,8 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a length 1,2 or 3 for last array axis&quot;</span><span class="p">)</span>
 
         <span class="c1"># Make sure dtype is a float type</span>
-        <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
-            <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
+        <span class="c1"># This should not be needed in view of the above</span>
+        <span class="k">assert</span> <span class="p">(</span><span class="n">ar</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
 
         <span class="c1"># Transform &#39;subarr&#39; from an ndarray to our new subclass.</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
@@ -512,19 +518,19 @@
     <span class="c1">################ end property methods ##########</span>
 
 
-    <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;String representation of a Coords</span>
+    <span class="c1"># def __repr__(self):</span>
+    <span class="c1">#     &quot;&quot;&quot;String representation of a Coords</span>
 
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; Coords([1.0,2.0,3.0])</span>
-<span class="sd">        Coords([ 1.,  2.,  3.])</span>
+    <span class="c1">#     Examples</span>
+    <span class="c1">#     --------</span>
+    <span class="c1">#     &gt;&gt;&gt; Coords([1.0,2.0,3.0])</span>
+    <span class="c1">#     Coords([ 1.,  2.,  3.])</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">Float</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;, dtype=float32&#39;</span><span class="p">,</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">res</span>
+    <span class="c1">#     &quot;&quot;&quot;</span>
+    <span class="c1">#     res = np.ndarray.__repr__(self)</span>
+    <span class="c1">#     if self.dtype == Float:</span>
+    <span class="c1">#         res = res.replace(&#39;, dtype=float32&#39;,&#39;&#39;)</span>
+    <span class="c1">#     return res</span>
 
 
     <span class="c1">## THIS IS A CANDIDATE FOR THE LIBRARY</span>
@@ -770,7 +776,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        wts: float array-like, optional</span>
+<span class="sd">        wts: float :term:`array_like`, optional</span>
 <span class="sd">            Weight to be attributed to the points. If provided, and `axis` is</span>
 <span class="sd">            an int, `wts` should be 1-dim with the same length as the</span>
 <span class="sd">            specified axis. Else, it has a shape equal to self.shape or</span>
@@ -1164,7 +1170,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        p: float array-like with shape (3,) or (1,3)</span>
+<span class="sd">        p: float :term:`array_like` with shape (3,) or (1,3)</span>
 <span class="sd">            Coordinates of a single point in space</span>
 
 <span class="sd">        Returns</span>
@@ -1193,9 +1199,9 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        p: float array-like with shape (3,) or (1,3)</span>
+<span class="sd">        p: float :term:`array_like` with shape (3,) or (1,3)</span>
 <span class="sd">            Coordinates of some point on the line.</span>
-<span class="sd">        n: float array-like with shape (3,) or (1,3)</span>
+<span class="sd">        n: float :term:`array_like` with shape (3,) or (1,3)</span>
 <span class="sd">            Vector specifying the direction of the line.</span>
 
 <span class="sd">        Returns</span>
@@ -1226,9 +1232,9 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        p: float array-like with shape (3,) or (1,3)</span>
+<span class="sd">        p: float :term:`array_like` with shape (3,) or (1,3)</span>
 <span class="sd">            Coordinates of some point in the plane.</span>
-<span class="sd">        n: float array-like with shape (3,) or (1,3)</span>
+<span class="sd">        n: float :term:`array_like` with shape (3,) or (1,3)</span>
 <span class="sd">            The normal vector to the plane.</span>
 
 <span class="sd">        Returns</span>
@@ -1262,7 +1268,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        p: array-like (3,)</span>
+<span class="sd">        p: :term:`array_like` (3,)</span>
 <span class="sd">            Coordinates of a single point in space</span>
 
 <span class="sd">        Returns</span>
@@ -1295,10 +1301,10 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        n: a single int or a float array-like (3,)</span>
+<span class="sd">        n: a single int or a float :term:`array_like` (3,)</span>
 <span class="sd">            The direction of the normal to the plane. If an int, it is the</span>
 <span class="sd">            number of a global axis. Else it is a vector with 3 components.</span>
-<span class="sd">        p: array-like (3,), optional</span>
+<span class="sd">        p: :term:`array_like` (3,), optional</span>
 <span class="sd">            Coordinates of a point in the plane. If not provided,</span>
 <span class="sd">            the :meth:`center` of the Coords is used.</span>
 <span class="sd">        return_points: bool</span>
@@ -1439,7 +1445,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        dir: a single int or a float array-like (3,)</span>
+<span class="sd">        dir: a single int or a float :term:`array_like` (3,)</span>
 <span class="sd">            The direction in which to measure distances. If an int, it is</span>
 <span class="sd">            one of the global axes (0,1,2). Else it is a vector with 3</span>
 <span class="sd">            components. The default direction is the global x-axis.</span>
@@ -1524,7 +1530,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        f: float array-like, broadcastable to self.shape.</span>
+<span class="sd">        f: float :term:`array_like`, broadcastable to self.shape.</span>
 <span class="sd">            The coordinates to replace the current ones. This can not</span>
 <span class="sd">            be used to chage the shape of the Coords.</span>
 
@@ -1637,10 +1643,10 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        dir: int (0,1,2) or float array-like (...,3)</span>
+<span class="sd">        dir: int (0,1,2) or float :term:`array_like` (...,3)</span>
 <span class="sd">            The translation vector. If an int, it specifies a global axis</span>
 <span class="sd">            and the translation is in the direction of that axis.</span>
-<span class="sd">            If an array-like, it specifies one or more translation vectors.</span>
+<span class="sd">            If an :term:`array_like`, it specifies one or more translation vectors.</span>
 <span class="sd">            If more than one, the array should be broadcastable to the Coords</span>
 <span class="sd">            shape: this allows to translate different parts of the Coords over</span>
 <span class="sd">            different vectors, all in one operation.</span>
@@ -1784,7 +1790,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        angle: float or float array-like (3,3)</span>
+<span class="sd">        angle: float or float :term:`array_like` (3,3)</span>
 <span class="sd">            If a float, it is the rotation angle, by default in degrees,</span>
 <span class="sd">            and the parameters (angle, axis, angel_spec) are passed to</span>
 <span class="sd">            :func:`~arraytools.rotationMatrix` to produce a (3,3) rotation</span>
@@ -1792,13 +1798,13 @@
 <span class="sd">            Alternatively, the rotation matrix may be directly provided</span>
 <span class="sd">            in the `angle` parameter. The `axis` and `angle_spec` are then</span>
 <span class="sd">            ignored.</span>
-<span class="sd">        axis: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">        axis: int (0,1,2) or float :term:`array_like` (3,)</span>
 <span class="sd">            Only used if `angle` is a float.</span>
 <span class="sd">            If provided, it specifies the direction of the rotation axis:</span>
 <span class="sd">            either one of 0,1,2 for a global axis, or a vector with</span>
 <span class="sd">            3 components for a general direction. The default (axis 2)</span>
 <span class="sd">            is convenient for working with 2D-structures in the x-y plane.</span>
-<span class="sd">        around: float array-like (3,)</span>
+<span class="sd">        around: float :term:`array_like` (3,)</span>
 <span class="sd">            If provided, it species a point on the rotation axis. If not,</span>
 <span class="sd">            the rotation axis goes through the origin of the global axes.</span>
 <span class="sd">        angle_spec: float, DEG or RAD, optional</span>
@@ -1957,11 +1963,11 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        mat: float array-like (3,3)</span>
+<span class="sd">        mat: float :term:`array_like` (3,3)</span>
 <span class="sd">            Matrix used in post-multiplication on a row vector to produce</span>
 <span class="sd">            a new vector. The matrix can express scaling and/or rotation</span>
 <span class="sd">            or a more general (affine) transformation.</span>
-<span class="sd">        vec: float array-like (3,)</span>
+<span class="sd">        vec: float :term:`array_like` (3,)</span>
 <span class="sd">            Translation vector to add after the transformation with `mat`.</span>
 
 <span class="sd">        Returns</span>
@@ -2125,10 +2131,10 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        x: float array-like (3,3)</span>
+<span class="sd">        x: float :term:`array_like` (3,3)</span>
 <span class="sd">            Original coordinates of three non-collinear points. These points</span>
 <span class="sd">            can be be part of the Coords or not.</span>
-<span class="sd">        y: float array-like (3,3)</span>
+<span class="sd">        y: float :term:`array_like` (3,3)</span>
 <span class="sd">            Final coordinates of the three points.</span>
 
 <span class="sd">        Returns</span>
@@ -2947,7 +2953,7 @@
 
 <span class="sd">            Often an inline lambda function is used, but a normally defined</span>
 <span class="sd">            function will work as well.</span>
-<span class="sd">        point: float array-like (3,)</span>
+<span class="sd">        point: float :term:`array_like` (3,)</span>
 <span class="sd">            The point to where the distance is computed.</span>
 <span class="sd">        dist: int or tuple of ints (0, 1, 2)</span>
 <span class="sd">             The coordinate directions that are used to compute the distance</span>
@@ -3092,7 +3098,7 @@
 <span class="sd">        &gt;&gt;&gt; X.swapaxes(1,0)</span>
 <span class="sd">        array([[ 0.,  3.],</span>
 <span class="sd">               [ 1.,  4.],</span>
-<span class="sd">               [ 2.,  5.]], dtype=float32)</span>
+<span class="sd">               [ 2.,  5.]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="p">,</span><span class="n">i</span>
@@ -3151,10 +3157,10 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        n: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">        n: int (0,1,2) or float :term:`array_like` (3,)</span>
 <span class="sd">            The normal direction to the plane on which to project the Coords.</span>
 <span class="sd">            If an int, it is a global axis.</span>
-<span class="sd">        P: float array-like (3,)</span>
+<span class="sd">        P: float :term:`array_like` (3,)</span>
 <span class="sd">            A point in the projection plane, by default the global origin.</span>
 
 <span class="sd">        Returns</span>
@@ -3204,7 +3210,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        radius: float, optional</span>
 <span class="sd">            The radius of the sphere, default 1.</span>
-<span class="sd">        center: float array-like (3,), optional</span>
+<span class="sd">        center: float :term:`array_like` (3,), optional</span>
 <span class="sd">            The center of the sphere. This point should not be part</span>
 <span class="sd">            the the Coords. The default is the origin of the global axes.</span>
 
@@ -3256,7 +3262,7 @@
 <span class="sd">            The radius of the sphere, default 1.</span>
 <span class="sd">        dir: int (0,1,2), optional</span>
 <span class="sd">            The global axis parallel to the cylinder&#39;s axis.</span>
-<span class="sd">        center: float array-like (3,), optional</span>
+<span class="sd">        center: float :term:`array_like` (3,), optional</span>
 <span class="sd">            A point on the axis of the cylinder. Default is the origin of</span>
 <span class="sd">            the global axes.</span>
 
@@ -3306,7 +3312,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        S: :class:`~trisurface.TriSurface`</span>
 <span class="sd">            A triangulated surface</span>
-<span class="sd">        dir: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">        dir: int (0,1,2) or float :term:`array_like` (3,)</span>
 <span class="sd">            The direction of the projection, either a global axis direction</span>
 <span class="sd">            or specified as a vector with three components.</span>
 <span class="sd">        missing: &#39;o&#39;, &#39;r&#39; or &#39;e&#39;</span>
@@ -3466,7 +3472,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        n: int</span>
 <span class="sd">            Number of times to replicate the Coords.</span>
-<span class="sd">        dir: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">        dir: int (0,1,2) or float :term:`array_like` (3,)</span>
 <span class="sd">            The translation vector. If an int, it specifies a global axis</span>
 <span class="sd">            and the translation is in the direction of that axis.</span>
 <span class="sd">        step: float</span>
@@ -4622,7 +4628,7 @@
 <span class="sd">        Thus the string ``&#39;|--&#39;`` will juxtapose the objects in the x-direction,</span>
 <span class="sd">        while aligning them on their minimal coordinates in the y- and</span>
 <span class="sd">        z- direction.</span>
-<span class="sd">    offset: float array-like (3,), optional</span>
+<span class="sd">    offset: float :term:`array_like` (3,), optional</span>
 <span class="sd">        An extra translation to be given to each subsequent object. This can</span>
 <span class="sd">        be used to create a space between the objects, instead of</span>
 <span class="sd">        juxtaposing them.</span>
@@ -4673,7 +4679,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -4681,9 +4687,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

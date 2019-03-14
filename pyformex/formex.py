@@ -105,10 +105,10 @@ class Formex(Geometry):
 
     Parameters
     ----------
-    data: Formex, Coords, array-like or string
+    data: Formex, Coords, :term:`array_like` or string
         Data to initalize the coordinates attribute ``coords`` in the Formex.
         See more details below.
-    prop: int array-like, optional
+    prop: int :term:`array_like`, optional
         1-dim int array with non-negative element property numbers.
         If provided, :meth:`setProp` will be called to assign the
         specified properties.
@@ -122,7 +122,7 @@ class Formex(Geometry):
 
 
     The Formex coordinate data can be initialized by another :class:`Formex`,
-    by a :class:`Coords`, by a 1D, 2D or 3D array-like, or by a string
+    by a :class:`Coords`, by a 1D, 2D or 3D :term:`array_like`, or by a string
     to be used in one of the
     pattern functions to create a coordinate list.
     If 2D coordinates are given, a 3-rd coordinate 0.0 is added.
@@ -873,7 +873,7 @@ maxprop  = %s
 
         Parameters
         ----------
-        elem: float array-like (3,)
+        elem: float :term:`array_like` (3,)
             The coordinates of athe point to return as a string.
 
         Returns
@@ -895,7 +895,7 @@ maxprop  = %s
 
         Parameters
         ----------
-        elem: float array-like (nplex,3)
+        elem: float :term:`array_like` (nplex,3)
             The element to return as a string.
 
         Returns
@@ -1433,7 +1433,7 @@ maxprop  = %s
             The default ('all') will flag the elements that have all their
             nodes between the planes x=min and x=max, i.e. the elements that
             fall completely between these planes.
-        dir: a single int or a float array-like (3,)
+        dir: a single int or a float :term:`array_like` (3,)
             The direction in which to measure distances. If an int, it is
             one of the global axes (0,1,2). Else it is a vector with 3
             components. The default direction is the global x-axis.
@@ -1711,7 +1711,7 @@ maxprop  = %s
         ----------
         n: int
             Number of copies to create
-        dir: int (0,1,2) or float array-like (3,)
+        dir: int (0,1,2) or float :term:`array_like` (3,)
             The translation vector. If an int, it specifies a global axis
             and the translation is in the direction of that axis.
         step: float
@@ -1764,7 +1764,7 @@ maxprop  = %s
         ----------
         n: list of int
             Number of copies to create in the subsequent replications.
-        dir: list of int (0,1,2) or list of float array-like (3,)
+        dir: list of int (0,1,2) or list of float :term:`array_like` (3,)
             Subsequent translation vectors. See :meth:`replicate`.
         step: list of floats
             The step for the subsequent replications.
@@ -1906,11 +1906,11 @@ maxprop  = %s
             Number of copies to create
         angle: float
             Angle between successive copies.
-        axis: int or (3,) float array-like
+        axis: int or (3,) float :term:
             The rotation axis. If an int
             one of 0,1,2, specifying a global axis, or a vector with 3 components
             specifying an axis through the origin. The returned matrix is 3D.
-        around: float array-like (3,)
+        around: float :term:`array_like` (3,)
             If provided, it species a point on the rotation axis. If not,
             the rotation axis goes through the origin of the global axes.
         angle_spec: float, DEG or RAD, optional
@@ -2194,9 +2194,9 @@ maxprop  = %s
 
         Parameters
         ----------
-        p: array-like (3,)
+        p: :term:`array_like` (3,)
             A point in the plane
-        n: array-like (3,)
+        n: :term:`array_like` (3,)
             The normal vector on the plane.
         atol: float
             A tolerance value: points whose distance from the plane is less
@@ -2265,9 +2265,9 @@ maxprop  = %s
 
         Parameters
         ----------
-        p: array-like (3,)
+        p: :term:`array_like` (3,)
             A point in the cutting plane.
-        n: array-like (3,)
+        n: :term:`array_like` (3,)
             The normal vector to the cutting plane.
         side: str, one of '', '+' or '-'
             Specifies which side of the plane should be returned.

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>10. geometry — A generic interface to the Coords transformation methods &#8212; pyFormex 1.0.5 documentation</title>
+    <title>10. geometry — A generic interface to the Coords transformation methods &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coordsys.html" title="9. coordsys — Coordinate Systems."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -839,7 +839,7 @@ color.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em>, </em><em>int array-like</em><em> or </em><em>'range'</em>) – <p>The property number(s) to assign to the elements. If a single int,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (int, int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or ‘range’) – <p>The property number(s) to assign to the elements. If a single int,
 all elements get the same property value.
 If the number of passed values is less than the number of elements,
 the list will be repeated. If more values are passed than the
@@ -883,7 +883,7 @@ used in a chain with other operations.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int array-like</em>) – The property values to turn into a valid set for the object.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property values to turn into a valid set for the object.
 If a single int, all elements get the same property value.
 If the number of passed values is less than the number of elements,
 the list will be repeated. If more values are passed than the
@@ -950,7 +950,7 @@ properties are defined, an empty array is returned.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int array-like</em>) – The property value(s) to be found.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property value(s) to be found.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – A 1-dim int array with the indices of all the elements that
 have the property value <code class="docutils literal notranslate"><span class="pre">prop</span></code>, or one of the values in <code class="docutils literal notranslate"><span class="pre">prop</span></code>.<p>If the object has no properties, an empty array is returned.</p>
@@ -996,7 +996,7 @@ that are independent of those of the caller.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.select">
-<code class="descname">select</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.select"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.select" title="Permalink to this definition">¶</a></dt>
+<code class="descname">select</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.select"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.select" title="Permalink to this definition">¶</a></dt>
 <dd><p>Select some element(s) from a Geometry.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1042,7 +1042,7 @@ the selected elements.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.cselect">
-<code class="descname">cselect</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cselect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cselect" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cselect</code><span class="sig-paren">(</span><em>sel</em>, <em>compact=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cselect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cselect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the Geometry with the selected elements removed.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1088,7 +1088,7 @@ all but the selected elements.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.clip">
-<code class="descname">clip</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.clip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.clip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">clip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.clip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.clip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry only containing the selected elements.</p>
 <p>This is equivalent with <a class="reference internal" href="#geometry.Geometry.select" title="geometry.Geometry.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> but having <code class="docutils literal notranslate"><span class="pre">compact=True</span></code>
 as default.</p>
@@ -1105,7 +1105,7 @@ as default.</p>
 
 <dl class="method">
 <dt id="geometry.Geometry.cclip">
-<code class="descname">cclip</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cclip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cclip" title="Permalink to this definition">¶</a></dt>
+<code class="descname">cclip</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geometry.html#Geometry.cclip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geometry.Geometry.cclip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Geometry with the selected elements removed.</p>
 <p>This is equivalent with <a class="reference internal" href="#geometry.Geometry.select" title="geometry.Geometry.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a> but having <code class="docutils literal notranslate"><span class="pre">compact=True</span></code>
 as default.</p>
@@ -1128,7 +1128,7 @@ as default.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int array-like</em>) – The property value(s) for which the elements should be selected.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property value(s) for which the elements should be selected.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Geometry (or subclass) object</em> – An object of the same class as the caller, but only containing
 the elements that have a property value equal to <code class="docutils literal notranslate"><span class="pre">prop</span></code>, or
@@ -1159,7 +1159,7 @@ elements is returned.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int array-like</em>) – The property value(s) of the elements that should be left out.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property value(s) of the elements that should be left out.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Geometry (or subclass) object</em> – An object of the same class as the caller, with all but
 the elements that have a property value equal to <code class="docutils literal notranslate"><span class="pre">prop</span></code>, or
@@ -1190,7 +1190,7 @@ elements is returned.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – A 1-dim int array with length <code class="docutils literal notranslate"><span class="pre">self.nelems()</span></code> to be used in place
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – A 1-dim int array with length <code class="docutils literal notranslate"><span class="pre">self.nelems()</span></code> to be used in place
 of the objects own <a class="reference internal" href="#geometry.Geometry.prop" title="geometry.Geometry.prop"><code class="xref py py-attr docutils literal notranslate"><span class="pre">prop</span></code></a> attribute. If None (default),
 the latter will be used.</td>
 </tr>
@@ -1227,7 +1227,7 @@ object with the specified data and adds it to the Geometry object’s
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>fldtype</strong> (<em>str</em>) – The field type. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
-<li><strong>data</strong> (<em>array-like</em>) – The field data. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
+<li><strong>data</strong> – The field data. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
 <li><strong>fldname</strong> (<em>str</em>) – The field name. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details. This name
 is also used as key to store the Field in the <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a>
 dict.</li>
@@ -1390,7 +1390,7 @@ and returns it.</p>
         <li class="right" >
           <a href="coordsys.html" title="9. coordsys — Coordinate Systems."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1398,9 +1398,9 @@ and returns it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

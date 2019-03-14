@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>38. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>38. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.ccxinp.html" title="37. plugins.ccxinp —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -301,6 +301,18 @@ number of segments per part of the curve used in the
 pre-approximation. This pre-approximation is currently
 required to compute curve lengths.</li>
 </ul>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">PL</span> <span class="o">=</span> <span class="n">PolyLine</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">PL</span><span class="o">.</span><span class="n">atApproximate</span><span class="p">(</span><span class="n">nseg</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
+<span class="go">[ 0.    0.33  0.67  1.    1.33  1.67  2.  ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">PL</span><span class="o">.</span><span class="n">atApproximate</span><span class="p">(</span><span class="n">ndiv</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">[ 0.    0.33  0.67  1.    1.33  1.67  2.  ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">PL</span><span class="o">.</span><span class="n">atApproximate</span><span class="p">(</span><span class="n">ndiv</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">)))</span>
+<span class="go">[ 0.    0.5   1.    1.25  1.5   1.75  2.  ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">PL</span><span class="o">.</span><span class="n">atApproximate</span><span class="p">(</span><span class="n">ndiv</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,)))</span>
+<span class="go">[ 0.   0.5  1. ]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -508,10 +520,10 @@ respect to the curve.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>coords</strong> (<em>Coords object</em>) – The Coords object to be copied, possibly scaled and positioned
 at each point of the curve.</li>
-<li><strong>origin</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The local origin in the Coords. This is the point that will
+<li><strong>origin</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The local origin in the Coords. This is the point that will
 be positioned at the curve’s points. It is also the center of
 scaling if <cite>scale</cite> is provided.</li>
-<li><strong>scale</strong> (<em>float array-like</em><em>, </em><em>optional</em>) – If provided, it should have the shape (npts,3). For each point
+<li><strong>scale</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If provided, it should have the shape (npts,3). For each point
 of the curve, it specifies the three scaling factors to be used
 in the three coordinate directions on the <cite>coords</cite> for the copy
 that is to be plavced at that point.</li>
@@ -964,13 +976,13 @@ control points. In many cases the off-curve control points can be
 generated automatically.</p>
 <p>Parameters:</p>
 <ul>
-<li><p class="first"><cite>coords</cite> : array_like (npoints,3)
+<li><p class="first"><cite>coords</cite> : <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (npoints,3)
 The points that are on the curve. For an open curve, npoints=nparts+1,
 for a closed curve, npoints = nparts.
 If not specified, the on-curve points should be included in the
 <cite>control</cite> argument.</p>
 </li>
-<li><p class="first"><cite>deriv</cite> : array_like (npoints,3) or (2,3) or a list of 2 values
+<li><p class="first"><cite>deriv</cite> : <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (npoints,3) or (2,3) or a list of 2 values
 one of which can be None and the other is a shape(3,) arraylike.
 If specified, it gives the direction of the curve at all points or at
 the endpoints only for a shape (2,3) array or only at one of the
@@ -1167,12 +1179,13 @@ after the last part by applying de Casteljau’s algorithm on this part.</p>
 <dt id="plugins.curve.Contour">
 <em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Contour</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing a contour.</p>
-<p>The contour class stores a continuous (usually closed) curve which consists of
-a sequence of strokes, each stroke either being a straight segment or a quadratic
-or cubic Bezier curve. A stroke is thus defined by 2, 3 or 4 points.
-The contour is defined by a list of points and a Varray of element connectivity.
-This format is well suited to store contours of scalable fonts. The contours are
-in that case usually 2D.</p>
+<p>The contour class stores a continuous (usually closed) curve which consists
+of a sequence of strokes, each stroke either being a straight segment or a
+quadratic or cubic Bezier curve. A stroke is thus defined by 2, 3 or 4
+points.
+The contour is defined by a list of points and a Varray of element
+connectivity. This format is well suited to store contours of scalable
+fonts. The contours are in that case usually 2D.</p>
 <dl class="method">
 <dt id="plugins.curve.Contour.endPoints">
 <code class="descname">endPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.endPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.endPoints" title="Permalink to this definition">¶</a></dt>
@@ -1467,7 +1480,7 @@ and the user should normally not specify enddir.</p>
         <li class="right" >
           <a href="plugins.ccxinp.html" title="37. plugins.ccxinp —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1475,9 +1488,9 @@ and the user should normally not specify enddir.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

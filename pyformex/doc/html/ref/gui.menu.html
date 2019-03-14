@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>27. gui.menu — Menus for the pyFormex GUI. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>27. gui.menu — Menus for the pyFormex GUI. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.widgets.html" title="26. gui.widgets — A collection of custom widgets used in the pyFormex GUI"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -279,12 +279,6 @@ items will be inserted before the specified item.</li>
 <p>When triggered, this action sends a signal (default ‘CLICKED’) with a
 custom string as parameter. The connected slot can then act depending
 on this parameter.</p>
-<dl class="method">
-<dt id="gui.menu.DAction.activated">
-<code class="descname">activated</code><span class="sig-paren">(</span><em>ok</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/menu.html#DAction.activated"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.menu.DAction.activated" title="Permalink to this definition">¶</a></dt>
-<dd><p>Signal</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
@@ -305,6 +299,18 @@ a matching button will be inserted in each of these.
 If an icon is specified, it will be used on the menu and toolbar.
 The icon is either a filename or a QIcon object.
 If text is specified, it is displayed instead of the action’s name.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.menu.ActionList.remove">
+<code class="descname">remove</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/menu.html#ActionList.remove"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.menu.ActionList.remove" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove an action by name</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.menu.ActionList.removeAll">
+<code class="descname">removeAll</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/menu.html#ActionList.removeAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.menu.ActionList.removeAll" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove all actions from self</p>
 </dd></dl>
 
 <dl class="method">
@@ -346,7 +352,7 @@ If text is specified, it is displayed instead of the action’s name.</p>
         <li class="right" >
           <a href="gui.widgets.html" title="26. gui.widgets — A collection of custom widgets used in the pyFormex GUI"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -354,9 +360,9 @@ If text is specified, it is displayed instead of the action’s name.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

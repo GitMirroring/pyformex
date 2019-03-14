@@ -397,7 +397,7 @@ def fileDescription(ftype,compr=False):
     str of list of str
         The file description(s) corresponding with the specified file type(s).
         The return value(s) depend(s) on the value of the input string(s) in the
-        the following way (see Examples below)::
+        the following way (see Examples below):
 
         - if it is a key in the :attr:`file_description` dict, the
           corresponding value is returned;
@@ -426,7 +426,8 @@ def fileDescription(ftype,compr=False):
     >>> fileDescription('pgf',compr=True)
     'pyFormex geometry files  (*.pgf *.pgf.gz *.pgf.bz2)'
 
-    This lists all known types in pyFormex::
+    This lists all known types in pyFormex:
+
     >>> print(formatDict(file_description))
     all = 'All files (*)'
     ccx = 'CalCuliX files (*.dat *.inp)'
@@ -636,7 +637,7 @@ def splitFilename(path,accept_ext=None,reject_ext=None):
 
     Parameters
     ----------
-    path: str or Path
+    path: :term:`path_like`
         File or directory path.
     accept_ext: list of str, optional
         List of acceptable extension strings. If specified, only extensions
@@ -751,7 +752,7 @@ def changeExt(path,ext,accept_ext=None,reject_ext=None):
 
     Parameters
     ----------
-    path: str or Path
+    path: :term:`path_like`
         The file path, possibly including a directory path and extension
     ext: str
         The required extension of the output file name. The string
@@ -847,7 +848,7 @@ def fileSuffix(fname):
 
     Parameters
     ----------
-    fname: str or Path
+    fname: :term:`path_like`
         A filename possibly containing a suffix and directory path.
 
     Returns
@@ -893,7 +894,7 @@ def fileTypeFromExt(fname):
 
     Parameters
     ----------
-    fname: str or Path
+    fname: :term:`path_like`
         A filename possibly containing a suffix and directory path.
 
     Returns
@@ -924,7 +925,7 @@ def fileTypeComprFromExt(fname):
 
     Parameters
     ----------
-    fname: str or Path
+    fname: :term:`path_like`
         A filename possibly containing a suffix and directory path.
 
     Returns
@@ -975,14 +976,49 @@ def projectName(fn):
 
 
 def fileSize(fn):
-    """Return the size in bytes of the file fn"""
+    """Return the size in bytes of a file
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The filename
+
+    Returns
+    -------
+    int
+        The number of bytes in the file
+
+    Examples
+    >>> fileSize(pf.cfg['datadir']+'/horse.off')
+    39502
+    """
     return os.path.getsize(fn)
 
 
 def findIcon(name):
     """Return the file name for an icon with given name.
 
-    If no icon file is found, returns the question mark icon.
+    Parameters
+    ----------
+    name: str
+        Name of the icon: this is the stem fof the filename.
+
+    Returns
+    -------
+    str
+        The full path name of an icon file with the specified name, found
+        in the pyFormex icon folder, or the question mark icon file, if
+        no match was found.
+
+    Examples
+    --------
+    >>> findIcon('view-xr-yu').replace(pf.cfg['pyformexdir'],'')
+    '/icons/view-xr-yu.xpm'
+    >>> findIcon('right').replace(pf.cfg['pyformexdir'],'')
+    '/icons/64x64/right.png'
+    >>> findIcon('xyz').replace(pf.cfg['pyformexdir'],'')
+    '/icons/question.xpm'
+
     """
     for icondir in pf.cfg['gui/icondirs']:
         for icontype in pf.cfg['gui/icontypes']:
@@ -996,11 +1032,27 @@ def findIcon(name):
 def listIconNames(dirs=None,types=None):
     """Return the list of available icons by their name.
 
-    - `dirs`: list of paths. If specified, only return names from these
-      directories.
-    - `types`: list of strings, each starting with a dot.
-      If specified, only return names of icons matching any of
-      these file types.
+    Parameters
+    ----------
+    dirs: list of paths, optional
+        If specified, only return icons names from these directories.
+    types: list of strings, optional
+        List of file suffixes, each starting with a dot. If specified,
+        Only names of icons having one of these suffixes are returned.
+
+    Returns
+    -------
+    list of str
+        A sorted list of the icon names available in the pyFormex icons folder.
+
+    Examples
+    --------
+    >>> listIconNames()[:4]
+    ['clock', 'dist-angle', 'down', 'down']
+    >>> listIconNames([pf.cfg['icondir']+'/64x64'])[:4]
+    ['down', 'ff', 'info', 'lamp']
+    >>> listIconNames(types=['.xpm'])[:4]
+    ['clock', 'dist-angle', 'down', 'far']
     """
     if dirs is None:
         dirs = pf.cfg['gui/icondirs']
@@ -1012,7 +1064,7 @@ def listIconNames(dirs=None,types=None):
         files = listFiles(icondir)
         files = [ projectName(f) for f in files if matchAny(types, f) ]
         icons.extend(files)
-    return icons
+    return sorted(icons)
 
 
 ##########################################################################
@@ -1020,8 +1072,32 @@ def listIconNames(dirs=None,types=None):
 ################
 
 def prefixFiles(prefix, files):
-    """Prepend a prefix path to a list of filenames."""
-    return [ os.path.join(prefix, f) for f in files ]
+    """Prepend a prefix path to a list of filenames.
+
+    Parameters
+    ----------
+    prefix: :term:`path_like`
+        Prefix to add at the start of all filenames.
+    files: list of :term:`path_like`
+        List of file names to be prepended with ``prefix``.
+
+    Returns
+    -------
+    list of Paths
+        The filenames with the prefix prepended.
+
+    Examples
+    --------
+    >>> for f in prefixFiles('/var/tmp',['file1','file2.jpg']):
+    ...     print(f)
+    /var/tmp/file1
+    /var/tmp/file2.jpg
+
+    """
+    if Path:
+        return [ Path(prefix, f) for f in files ]
+    else:
+        return [ os.path.join(prefix, f) for f in files ]
 
 
 def unPrefixFiles(prefix, files):

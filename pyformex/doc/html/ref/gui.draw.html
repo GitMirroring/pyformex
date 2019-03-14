@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -322,7 +322,7 @@ or if the user already closed the dialog, None is returned.</p>
 
 <dl class="function">
 <dt id="gui.draw.askFile">
-<code class="descclassname">gui.draw.</code><code class="descname">askFile</code><span class="sig-paren">(</span><em>cur=None</em>, <em>filter='all'</em>, <em>exist=True</em>, <em>multi=False</em>, <em>compr=False</em>, <em>change=True</em>, <em>timeout=None</em>, <em>caption=None</em>, <em>sidebar=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">askFile</code><span class="sig-paren">(</span><em>cur=None</em>, <em>filter='all'</em>, <em>exist=True</em>, <em>multi=False</em>, <em>compr=False</em>, <em>change=True</em>, <em>timeout=None</em>, <em>caption=None</em>, <em>sidebar=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask for a file name or multiple file names using a file dialog.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -352,6 +352,7 @@ specified number of seconds.</li>
 title.</li>
 <li><cite>sidebar</cite>: list of paths. If specified, these will be added to the
 sidebar (in addition to the configured paths).</li>
+<li><cite>kargs</cite>: more arguments for the (specialized) file dialog or for</li>
 </ul>
 <p>Returns the result of the file dialog. If the user accepted the selection,
 this will be a Dict with at least a key ‘fn’ holding the selected
@@ -372,7 +373,7 @@ returns None.</p>
 
 <dl class="function">
 <dt id="gui.draw.askNewFilename">
-<code class="descclassname">gui.draw.</code><code class="descname">askNewFilename</code><span class="sig-paren">(</span><em>cur=None</em>, <em>filter='All files (*.*)'</em>, <em>compr=False</em>, <em>timeout=None</em>, <em>caption=None</em>, <em>sidebar=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askNewFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askNewFilename" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">askNewFilename</code><span class="sig-paren">(</span><em>cur=None</em>, <em>filter='All files (*.*)'</em>, <em>compr=False</em>, <em>timeout=None</em>, <em>caption=None</em>, <em>sidebar=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askNewFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askNewFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask a single new filename.</p>
 <p>This is a convenience function for calling askFilename with the
 arguments exist=False.</p>
@@ -756,7 +757,7 @@ to their default operating mode.</p>
 
 <dl class="function">
 <dt id="gui.draw.flatten">
-<code class="descclassname">gui.draw.</code><code class="descname">flatten</code><span class="sig-paren">(</span><em>objects</em>, <em>recurse=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#flatten"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.flatten" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">flatten</code><span class="sig-paren">(</span><em>objects</em>, <em>recurse=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#flatten"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.flatten" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flatten a list of geometric objects.</p>
 <p>Each item in the list should be either:</p>
 <ul class="simple">
@@ -772,7 +773,7 @@ That should be done by the caller.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawable">
-<code class="descclassname">gui.draw.</code><code class="descname">drawable</code><span class="sig-paren">(</span><em>objects</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawable" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawable</code><span class="sig-paren">(</span><em>objects</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawable" title="Permalink to this definition">¶</a></dt>
 <dd><p>Filters the drawable objects from a list.</p>
 <p>The input is a list, usually of drawable objects. For each item in the
 list, the following is done:</p>
@@ -787,7 +788,7 @@ converted,</li>
 
 <dl class="function">
 <dt id="gui.draw.draw">
-<code class="descclassname">gui.draw.</code><code class="descname">draw</code><span class="sig-paren">(</span><em>F</em>, <em>clear=None</em>, <em>single=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.draw" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">draw</code><span class="sig-paren">(</span><em>F</em>, <em>clear=None</em>, <em>single=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.draw" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw geometrical object(s) with specified drawing options and settings.</p>
 <p>This is the generic drawing function in pyFormex.
 The user can specifies the Geometry and optional drawing parameters.
@@ -972,7 +973,7 @@ The values are the contributions of the red, green and blue components.</p>
 
 <dl class="function">
 <dt id="gui.draw.setDrawOptions">
-<code class="descclassname">gui.draw.</code><code class="descname">setDrawOptions</code><span class="sig-paren">(</span><em>kargs0={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#setDrawOptions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setDrawOptions" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">setDrawOptions</code><span class="sig-paren">(</span><em>kargs0={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#setDrawOptions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setDrawOptions" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set default values for the draw options.</p>
 <p>Draw options are a set of options that hold default values for the
 draw() function arguments and for some canvas settings.
@@ -982,19 +983,19 @@ keyword arguments.</p>
 
 <dl class="function">
 <dt id="gui.draw.reset">
-<code class="descclassname">gui.draw.</code><code class="descname">reset</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#reset"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.reset" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">reset</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#reset"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.reset" title="Permalink to this definition">¶</a></dt>
 <dd><p>reset the canvas</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.shrink">
-<code class="descclassname">gui.draw.</code><code class="descname">shrink</code><span class="sig-paren">(</span><em>onoff</em>, <em>factor=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.shrink" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">shrink</code><span class="sig-paren">(</span><em>onoff</em>, <em>factor=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.shrink" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set shrinking on or off, and optionally set shrink factor</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.drawVectors">
-<code class="descclassname">gui.draw.</code><code class="descname">drawVectors</code><span class="sig-paren">(</span><em>P</em>, <em>v</em>, <em>size=None</em>, <em>nolight=True</em>, <em>**drawOptions</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawVectors"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawVectors" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawVectors</code><span class="sig-paren">(</span><em>P</em>, <em>v</em>, <em>size=None</em>, <em>nolight=True</em>, <em>**drawOptions</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawVectors"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawVectors" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw a set of vectors.</p>
 <p>If size is None, draws the vectors v at the points P.
 If size is specified, draws the vectors size*normalize(v)
@@ -1005,7 +1006,7 @@ or sets of points. If sets, they should be of the same size.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawMarks">
-<code class="descclassname">gui.draw.</code><code class="descname">drawMarks</code><span class="sig-paren">(</span><em>X</em>, <em>M</em>, <em>color='black'</em>, <em>prefix=''</em>, <em>ontop=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawMarks"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawMarks" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawMarks</code><span class="sig-paren">(</span><em>X</em>, <em>M</em>, <em>color='black'</em>, <em>prefix=''</em>, <em>ontop=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawMarks"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawMarks" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw a list of marks at points X.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1022,13 +1023,13 @@ If False, hidden marks can be hidden by the drawn geometry.</li>
 
 <dl class="function">
 <dt id="gui.draw.drawFreeEdges">
-<code class="descclassname">gui.draw.</code><code class="descname">drawFreeEdges</code><span class="sig-paren">(</span><em>M</em>, <em>color='black'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawFreeEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawFreeEdges" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawFreeEdges</code><span class="sig-paren">(</span><em>M</em>, <em>color='black'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawFreeEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawFreeEdges" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw the feature edges of a Mesh</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.drawNumbers">
-<code class="descclassname">gui.draw.</code><code class="descname">drawNumbers</code><span class="sig-paren">(</span><em>G</em>, <em>numbers=None</em>, <em>color='black'</em>, <em>trl=None</em>, <em>offset=0</em>, <em>prefix=''</em>, <em>ontop=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawNumbers" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawNumbers</code><span class="sig-paren">(</span><em>G</em>, <em>numbers=None</em>, <em>color='black'</em>, <em>trl=None</em>, <em>offset=0</em>, <em>prefix=''</em>, <em>ontop=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawNumbers" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw numbers on all elements of a Geometry G.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1049,7 +1050,7 @@ an easy ways to compare the drawing with systems using base 1 numbering.</li>
 
 <dl class="function">
 <dt id="gui.draw.drawPropNumbers">
-<code class="descclassname">gui.draw.</code><code class="descname">drawPropNumbers</code><span class="sig-paren">(</span><em>F</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawPropNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawPropNumbers" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawPropNumbers</code><span class="sig-paren">(</span><em>F</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawPropNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawPropNumbers" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw property numbers on all elements of F.</p>
 <p>This calls drawNumbers to draw the property numbers on the elements.
 All arguments of drawNumbers except <cite>numbers</cite> may be passed.
@@ -1058,7 +1059,7 @@ If the object F thus not have property numbers, -1 values are drawn.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawVertexNumbers">
-<code class="descclassname">gui.draw.</code><code class="descname">drawVertexNumbers</code><span class="sig-paren">(</span><em>F</em>, <em>color='black'</em>, <em>trl=None</em>, <em>ontop=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawVertexNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawVertexNumbers" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawVertexNumbers</code><span class="sig-paren">(</span><em>F</em>, <em>color='black'</em>, <em>trl=None</em>, <em>ontop=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawVertexNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawVertexNumbers" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw (local) numbers on all vertices of F.</p>
 <p>Normally, the numbers are drawn at the location of the vertices.
 A translation may be given to put the numbers out of the location,
@@ -1068,7 +1069,7 @@ or to allow to view a mark at the vertices.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawBbox">
-<code class="descclassname">gui.draw.</code><code class="descname">drawBbox</code><span class="sig-paren">(</span><em>F</em>, <em>color='black'</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawBbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawBbox" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawBbox</code><span class="sig-paren">(</span><em>F</em>, <em>color='black'</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawBbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawBbox" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw the bounding box of the geometric object F.</p>
 <p>F is any object that has a <cite>bbox</cite> method.
 Returns the drawn Annotation.</p>
@@ -1076,7 +1077,7 @@ Returns the drawn Annotation.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawText">
-<code class="descclassname">gui.draw.</code><code class="descname">drawText</code><span class="sig-paren">(</span><em>text</em>, <em>pos</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawText" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawText</code><span class="sig-paren">(</span><em>text</em>, <em>pos</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show a text at position pos.</p>
 <p>Draws a text at a given position. The position can be either a 2D
 canvas position, specified in pixel coordinates (int), or a 3D position,
@@ -1114,13 +1115,13 @@ parts of the geometry with a label.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawViewportAxes3D">
-<code class="descclassname">gui.draw.</code><code class="descname">drawViewportAxes3D</code><span class="sig-paren">(</span><em>pos</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawViewportAxes3D"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawViewportAxes3D" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawViewportAxes3D</code><span class="sig-paren">(</span><em>pos</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawViewportAxes3D"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawViewportAxes3D" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw two viewport axes at a 3D position.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.drawAxes">
-<code class="descclassname">gui.draw.</code><code class="descname">drawAxes</code><span class="sig-paren">(</span><em>cs=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawAxes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawAxes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawAxes</code><span class="sig-paren">(</span><em>cs=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawAxes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawAxes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw the axes of a coordinate system.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1134,7 +1135,7 @@ and the negative parts in C,M,Y.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawPrincipal">
-<code class="descclassname">gui.draw.</code><code class="descname">drawPrincipal</code><span class="sig-paren">(</span><em>F</em>, <em>weight=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawPrincipal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawPrincipal" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawPrincipal</code><span class="sig-paren">(</span><em>F</em>, <em>weight=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawPrincipal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawPrincipal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw the principal axes of the geometric object F.</p>
 <p>F is Coords or Geometry.
 If weight is specified, it is an array of weights attributed to the points
@@ -1144,7 +1145,7 @@ Other parameter are drawing attributes passed to <a class="reference internal" h
 
 <dl class="function">
 <dt id="gui.draw.drawImage3D">
-<code class="descclassname">gui.draw.</code><code class="descname">drawImage3D</code><span class="sig-paren">(</span><em>image</em>, <em>nx=0</em>, <em>ny=0</em>, <em>pixel='dot'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawImage3D"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawImage3D" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawImage3D</code><span class="sig-paren">(</span><em>image</em>, <em>nx=0</em>, <em>ny=0</em>, <em>pixel='dot'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawImage3D"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawImage3D" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw an image as a colored Formex</p>
 <p>Draws a raster image as a colored Formex. While there are other and
 better ways to display an image in pyFormex (such as using the imageView
@@ -1169,7 +1170,7 @@ will be important when zooming in. The default is ‘dot’.</li>
 
 <dl class="function">
 <dt id="gui.draw.drawImage">
-<code class="descclassname">gui.draw.</code><code class="descname">drawImage</code><span class="sig-paren">(</span><em>image</em>, <em>w=0</em>, <em>h=0</em>, <em>x=-1</em>, <em>y=-1</em>, <em>color=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>ontop=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawImage" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawImage</code><span class="sig-paren">(</span><em>image</em>, <em>w=0</em>, <em>h=0</em>, <em>x=-1</em>, <em>y=-1</em>, <em>color=(1.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>ontop=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawImage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draws an image as a viewport decoration.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1196,7 +1197,7 @@ fills the background.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawField">
-<code class="descclassname">gui.draw.</code><code class="descname">drawField</code><span class="sig-paren">(</span><em>fld</em>, <em>comp=0</em>, <em>scale='RAINBOW'</em>, <em>symmetric_scale=False</em>, <em>cvalues=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawField"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawField" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawField</code><span class="sig-paren">(</span><em>fld</em>, <em>comp=0</em>, <em>scale='RAINBOW'</em>, <em>symmetric_scale=False</em>, <em>cvalues=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawField"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawField" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw intensity of a scalar field over a Mesh.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1223,19 +1224,19 @@ NAN data are converted to numerical values using numpy.nan_to_num.</p>
 
 <dl class="function">
 <dt id="gui.draw.drawActor">
-<code class="descclassname">gui.draw.</code><code class="descname">drawActor</code><span class="sig-paren">(</span><em>A</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawActor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawActor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawActor</code><span class="sig-paren">(</span><em>A</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawActor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawActor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw an actor and update the screen.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.drawAny">
-<code class="descclassname">gui.draw.</code><code class="descname">drawAny</code><span class="sig-paren">(</span><em>A</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#drawAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawAny" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">drawAny</code><span class="sig-paren">(</span><em>A</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawAny" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw an Actor/Annotation/Decoration and update the screen.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.undraw">
-<code class="descclassname">gui.draw.</code><code class="descname">undraw</code><span class="sig-paren">(</span><em>items</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#undraw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.undraw" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">undraw</code><span class="sig-paren">(</span><em>items</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#undraw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.undraw" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove an item or a number of items from the canvas.</p>
 <p>Use the return value from one of the draw… functions to remove
 the item that was drawn from the canvas.
@@ -1244,7 +1245,7 @@ A single item or a list of items may be specified.</p>
 
 <dl class="function">
 <dt id="gui.draw.view">
-<code class="descclassname">gui.draw.</code><code class="descname">view</code><span class="sig-paren">(</span><em>v</em>, <em>wait=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#view"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.view" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">view</code><span class="sig-paren">(</span><em>v</em>, <em>wait=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#view"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.view" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show a named view, either a builtin or a user defined.</p>
 <p>This shows the current scene from another viewing angle.
 Switching views of a scene is much faster than redrawing a scene.
@@ -1255,8 +1256,27 @@ and by default it will restart the lock to retard the next draing operation.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="gui.draw.createView">
+<code class="descclassname">gui.draw.</code><code class="descname">createView</code><span class="sig-paren">(</span><em>name</em>, <em>angles</em>, <em>addtogui=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#createView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.createView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a new named view (or redefine an old).</p>
+<p>The angles are (longitude, latitude, twist).
+The named view is global to all viewports.
+If addtogui is True, a view button to set this view is added to the GUI.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.draw.setView">
+<code class="descclassname">gui.draw.</code><code class="descname">setView</code><span class="sig-paren">(</span><em>name</em>, <em>angles=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#setView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the default view for future drawing operations.</p>
+<p>If no angles are specified, the name should be an existing view, or
+the predefined value ‘last’.
+If angles are specified, this is equivalent to createView(name,angles)
+followed by setView(name).</p>
+</dd></dl>
+
+<dl class="function">
 <dt id="gui.draw.setTriade">
-<code class="descclassname">gui.draw.</code><code class="descname">setTriade</code><span class="sig-paren">(</span><em>on=None</em>, <em>pos='lb'</em>, <em>siz=50</em>, <em>triade=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#setTriade"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setTriade" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">setTriade</code><span class="sig-paren">(</span><em>on=None</em>, <em>pos='lb'</em>, <em>siz=50</em>, <em>triade=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#setTriade"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setTriade" title="Permalink to this definition">¶</a></dt>
 <dd><p>Toggle the display of the global axes on or off.</p>
 <p>This is a convenient feature to display the global axes
 directions with rotating actor at fixed viewport size and
@@ -1293,65 +1313,56 @@ following are available:</p>
 
 <dl class="function">
 <dt id="gui.draw.setGrid">
-<code class="descclassname">gui.draw.</code><code class="descname">setGrid</code><span class="sig-paren">(</span><em>on=None</em>, <em>d=None</em>, <em>s=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#setGrid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setGrid" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">setGrid</code><span class="sig-paren">(</span><em>on=None</em>, <em>d=None</em>, <em>s=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#setGrid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setGrid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Toggle the display of the canvas grid on or off.</p>
-<p>This is a convenient feature to display a grid on the canvas.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>on</cite>: boolean. If True, the grid is displayed. If
-False, it is removed. The default (None) toggles between on and off.
-The remaining parameters are only used on enabling the grid.</li>
-<li><cite>d</cite>: None, int or (int,int). Distance in pixels between the grid lines.
-A tuple of two values specifies the distance in x,y direction. If not
-specified, the previous grid is used, or a default grid with d=100
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>on</strong> (<em>bool.</em>) – If True, the grid is displayed. If False, it is removed.
+The default (None) toggles between on and off.</li>
+<li><strong>d</strong> (<em>None</em><em>, </em><em>int</em><em> or </em><em>(</em><em>int</em><em>,</em><em>int</em><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
+Distance in pixels between the grid lines. A tuple of two values
+specifies the distance in x,y direction. If not specified, the
+previous grid is used, or a default grid with d=100
 is created.</li>
-<li><cite>s</cite>: None, int or (int,int). Half the size of the grid in pixels. A tuple
-of two values specifies size in x,y direction. If not specified the size
-is set equal to the current openGL canvas size.</li>
-</ul>
-<p>The grid is currently centered on the canvas, but we intend to add
-parameters to align it on any of the corners.</p>
-<p>Extra drawing parameters may be added to influence the appearence of the
-grid. An example:</p>
+<li><strong>s</strong> (<em>None</em><em>, </em><em>int</em><em> or </em><em>(</em><em>int</em><em>,</em><em>int</em><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
+The grid size in pixels. A tuple of two values specifies size in
+x,y direction. If not specified the size is set equal to the
+desktop screen size. This allows resizing the window while still
+seeing the grid on the full canvas.</li>
+<li><strong>kargs</strong> (<em>optional</em>) – <p>Extra drawing parameters that influence the appearence of the
+grid. Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">setGrid</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span><span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">red</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This is a convenient function to display a grid on the canvas. The grid
+may someday become an integral part of the Canvas.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.annotate">
-<code class="descclassname">gui.draw.</code><code class="descname">annotate</code><span class="sig-paren">(</span><em>annot</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#annotate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.annotate" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">annotate</code><span class="sig-paren">(</span><em>annot</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#annotate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.annotate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw an annotation.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.decorate">
-<code class="descclassname">gui.draw.</code><code class="descname">decorate</code><span class="sig-paren">(</span><em>decor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#decorate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.decorate" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">decorate</code><span class="sig-paren">(</span><em>decor</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#decorate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.decorate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw a decoration.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="gui.draw.createView">
-<code class="descclassname">gui.draw.</code><code class="descname">createView</code><span class="sig-paren">(</span><em>name</em>, <em>angles</em>, <em>addtogui=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#createView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.createView" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a new named view (or redefine an old).</p>
-<p>The angles are (longitude, latitude, twist).
-By default, the view is local to the script’s viewport.
-If addtogui is True, a view button to set this view is added to the GUI.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.draw.setView">
-<code class="descclassname">gui.draw.</code><code class="descname">setView</code><span class="sig-paren">(</span><em>name</em>, <em>angles=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#setView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setView" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the default view for future drawing operations.</p>
-<p>If no angles are specified, the name should be an existing view, or
-the predefined value ‘last’.
-If angles are specified, this is equivalent to createView(name,angles)
-followed by setView(name).</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="gui.draw.bgcolor">
-<code class="descclassname">gui.draw.</code><code class="descname">bgcolor</code><span class="sig-paren">(</span><em>color=None</em>, <em>image=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#bgcolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.bgcolor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">bgcolor</code><span class="sig-paren">(</span><em>color=None</em>, <em>image=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#bgcolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.bgcolor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the background color and image.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -1367,37 +1378,37 @@ color to sea the image unaltered.</li>
 
 <dl class="function">
 <dt id="gui.draw.fgcolor">
-<code class="descclassname">gui.draw.</code><code class="descname">fgcolor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#fgcolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.fgcolor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">fgcolor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#fgcolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.fgcolor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the default foreground color.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.hicolor">
-<code class="descclassname">gui.draw.</code><code class="descname">hicolor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#hicolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.hicolor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">hicolor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#hicolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.hicolor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the highlight color.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.colormap">
-<code class="descclassname">gui.draw.</code><code class="descname">colormap</code><span class="sig-paren">(</span><em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#colormap"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.colormap" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">colormap</code><span class="sig-paren">(</span><em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#colormap"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.colormap" title="Permalink to this definition">¶</a></dt>
 <dd><p>Gets/Sets the current canvas color map</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.colorindex">
-<code class="descclassname">gui.draw.</code><code class="descname">colorindex</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#colorindex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.colorindex" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">colorindex</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#colorindex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.colorindex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the index of a color in the current colormap</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.renderModes">
-<code class="descclassname">gui.draw.</code><code class="descname">renderModes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#renderModes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.renderModes" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">renderModes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#renderModes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.renderModes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a list of predefined render profiles.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.renderMode">
-<code class="descclassname">gui.draw.</code><code class="descname">renderMode</code><span class="sig-paren">(</span><em>mode</em>, <em>light=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#renderMode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.renderMode" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">renderMode</code><span class="sig-paren">(</span><em>mode</em>, <em>light=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#renderMode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.renderMode" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the rendering profile to a predefined mode.</p>
 <p>Currently the following modes are defined:</p>
 <ul class="simple">
@@ -1412,7 +1423,7 @@ color to sea the image unaltered.</li>
 
 <dl class="function">
 <dt id="gui.draw.wireMode">
-<code class="descclassname">gui.draw.</code><code class="descname">wireMode</code><span class="sig-paren">(</span><em>mode</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#wireMode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.wireMode" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">wireMode</code><span class="sig-paren">(</span><em>mode</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#wireMode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.wireMode" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the wire rendering mode.</p>
 <p>Currently the following modes are defined: ‘none’, ‘border’,
 ‘feature’,’all’</p>
@@ -1420,19 +1431,19 @@ color to sea the image unaltered.</li>
 
 <dl class="function">
 <dt id="gui.draw.lights">
-<code class="descclassname">gui.draw.</code><code class="descname">lights</code><span class="sig-paren">(</span><em>state=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#lights"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.lights" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">lights</code><span class="sig-paren">(</span><em>state=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#lights"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.lights" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the lights on or off</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.transparent">
-<code class="descclassname">gui.draw.</code><code class="descname">transparent</code><span class="sig-paren">(</span><em>state=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#transparent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.transparent" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">transparent</code><span class="sig-paren">(</span><em>state=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#transparent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.transparent" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the transparency mode on or off.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.set_material_value">
-<code class="descclassname">gui.draw.</code><code class="descname">set_material_value</code><span class="sig-paren">(</span><em>typ</em>, <em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#set_material_value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.set_material_value" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">set_material_value</code><span class="sig-paren">(</span><em>typ</em>, <em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#set_material_value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.set_material_value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of one of the material lighting parameters</p>
 <p>typ is one of ‘ambient’,’specular’,’emission’,’shininess’
 val is a value between 0.0 and 1.0</p>
@@ -1440,25 +1451,25 @@ val is a value between 0.0 and 1.0</p>
 
 <dl class="function">
 <dt id="gui.draw.linewidth">
-<code class="descclassname">gui.draw.</code><code class="descname">linewidth</code><span class="sig-paren">(</span><em>wid</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#linewidth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.linewidth" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">linewidth</code><span class="sig-paren">(</span><em>wid</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#linewidth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.linewidth" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth to be used in line drawings.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.linestipple">
-<code class="descclassname">gui.draw.</code><code class="descname">linestipple</code><span class="sig-paren">(</span><em>factor</em>, <em>pattern</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#linestipple"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.linestipple" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">linestipple</code><span class="sig-paren">(</span><em>factor</em>, <em>pattern</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#linestipple"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.linestipple" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the linewidth to be used in line drawings.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.pointsize">
-<code class="descclassname">gui.draw.</code><code class="descname">pointsize</code><span class="sig-paren">(</span><em>siz</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#pointsize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.pointsize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">pointsize</code><span class="sig-paren">(</span><em>siz</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#pointsize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.pointsize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the size to be used in point drawings.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.canvasSize">
-<code class="descclassname">gui.draw.</code><code class="descname">canvasSize</code><span class="sig-paren">(</span><em>width</em>, <em>height</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#canvasSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.canvasSize" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">canvasSize</code><span class="sig-paren">(</span><em>width</em>, <em>height</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#canvasSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.canvasSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Resize the canvas to (width x height).</p>
 <p>If a negative value is given for either width or height,
 the corresponding size is set equal to the maximum visible size
@@ -1469,7 +1480,7 @@ active is not approved.</p>
 
 <dl class="function">
 <dt id="gui.draw.clear">
-<code class="descclassname">gui.draw.</code><code class="descname">clear</code><span class="sig-paren">(</span><em>sticky=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyformex/opengl/draw.html#clear"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.clear" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">clear</code><span class="sig-paren">(</span><em>sticky=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#clear"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.clear" title="Permalink to this definition">¶</a></dt>
 <dd><p>Clear the canvas.</p>
 <p>Removes everything from the current scene and displays an empty
 background.</p>
@@ -1502,7 +1513,7 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1510,9 +1521,9 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

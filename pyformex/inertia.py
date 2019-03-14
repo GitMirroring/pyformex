@@ -60,7 +60,7 @@ class Tensor(np.ndarray):
 
     Parameters:
 
-    - `data`: array-like (float) of shape (3,3) or (6,)
+    - `data`: :term:`array_like` (float) of shape (3,3) or (6,)
     - `symmetric`: bool. If True (default), the tensor is forced to be
       symmetric by averaging the off-diagonal elements.
     - `cs`: CoordSys. The coordinate system of the tensor.

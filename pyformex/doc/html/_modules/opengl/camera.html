@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.camera &#8212; pyFormex 1.0.5 documentation</title>
+    <title>opengl.camera &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -95,7 +95,7 @@
           <div class="body" role="main">
             
   <h1>Source code for opengl.camera</h1><div class="highlight"><pre>
-<span></span><span class="c1"># $Id$</span>
+<span></span><span class="c1">#</span>
 <span class="c1">##</span>
 <span class="c1">##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
@@ -131,20 +131,18 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">OpenGL.GL</span> <span class="k">as</span> <span class="nn">GL</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.opengl.matrix</span> <span class="k">import</span> <span class="n">Matrix4</span><span class="p">,</span> <span class="n">Vector4</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.plugins.nurbs</span> <span class="k">import</span> <span class="n">Coords4</span>
-
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">Config</span>
 
 <span class="c1">#</span>
 <span class="c1"># DEVS: collect all GL calls here, so we can easily move them somewhere else</span>
 <span class="c1">#</span>
-
-<span class="kn">import</span> <span class="nn">OpenGL.GL</span> <span class="k">as</span> <span class="nn">GL</span>
-
 
 <div class="viewcode-block" id="gl_projection"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.gl_projection">[docs]</a><span class="k">def</span> <span class="nf">gl_projection</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Get the OpenGL projection matrix&quot;&quot;&quot;</span>
@@ -252,58 +250,6 @@
     <span class="k">return</span> <span class="n">m</span></div>
 
 
-
-
-<span class="n">built_in_views</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;front&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;back&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">180.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;right&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">90.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;left&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">270.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;top&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">90.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;bottom&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="o">-</span><span class="mf">90.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso0&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">45.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso1&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">135.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso2&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">225.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso3&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">315.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso4&#39;</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">45.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso5&#39;</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">135.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso6&#39;</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">225.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="s1">&#39;iso7&#39;</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">315.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
-    <span class="p">}</span>
-
-
-
-
-
-
-<div class="viewcode-block" id="ViewAngles"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.ViewAngles">[docs]</a><span class="k">class</span> <span class="nc">ViewAngles</span><span class="p">(</span><span class="nb">dict</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A dict to keep named camera angle settings.</span>
-
-<span class="sd">    This class keeps a dictionary of named angle settings. Each value is</span>
-<span class="sd">    a tuple of (longitude, latitude, twist) camera angles.</span>
-<span class="sd">    This is a static class which should not need to be instantiated.</span>
-
-<span class="sd">    There are seven predefined values: six for looking along global</span>
-<span class="sd">    coordinate axes, one isometric view.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span> <span class="o">=</span> <span class="n">built_in_views</span><span class="p">):</span>
-       <span class="nb">dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
-       <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;iso&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;iso0&#39;</span><span class="p">]</span>
-
-
-<div class="viewcode-block" id="ViewAngles.get"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.ViewAngles.get">[docs]</a>    <span class="k">def</span> <span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Get the angles for a named view.</span>
-
-<span class="sd">        Returns a tuple of angles (longitude, latitude, twist) if the</span>
-<span class="sd">        named view was defined, or None otherwise</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="nb">dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div></div>
-
-
-<span class="n">view_angles</span> <span class="o">=</span> <span class="n">ViewAngles</span><span class="p">()</span>
-
-
 <div class="viewcode-block" id="Camera"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera">[docs]</a><span class="k">class</span> <span class="nc">Camera</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A camera for 3D model rendering.</span>
 
@@ -399,32 +345,58 @@
     <span class="c1">#    and afterwards back to Modelview should be performed.</span>
 
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">focus</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span><span class="n">angles</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span><span class="n">dist</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">focus</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),</span> <span class="n">angles</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span>
+                 <span class="n">fovy</span><span class="o">=</span><span class="mf">45.</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="mf">4.</span><span class="o">/</span><span class="mf">3.</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span><span class="mf">100.</span><span class="p">),</span> <span class="n">perspective</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                 <span class="n">area</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),</span>
+                 <span class="n">locked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">keep_aspect</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tracking</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new camera.</span>
 
 <span class="sd">        The default camera is positioned at (0.,0.,1.) looking along the -z</span>
 <span class="sd">        axis in the direction of the point (0.,0.,0.) and with the upvector</span>
 <span class="sd">        in the direction of the y-axis.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">locked</span> <span class="o">=</span> <span class="kc">False</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_modelview</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">locked</span> <span class="o">=</span> <span class="n">locked</span>     <span class="c1"># this needs to be before focus setter!</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="n">focus</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dist</span> <span class="o">=</span> <span class="n">dist</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">viewChanged</span> <span class="o">=</span> <span class="kc">True</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_projection</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_perspective</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">lensChanged</span> <span class="o">=</span> <span class="kc">True</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">setModelview</span><span class="p">(</span><span class="n">angles</span><span class="o">=</span><span class="n">angles</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setLens</span><span class="p">(</span><span class="mf">45.</span><span class="p">,</span> <span class="mf">4.</span><span class="o">/</span><span class="mf">3.</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setClip</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">10.</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">area</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">resetArea</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">keep_aspect</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tracking</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_modelview</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_projection</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">viewChanged</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lensChanged</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_perspective</span> <span class="o">=</span> <span class="n">perspective</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setLens</span><span class="p">(</span><span class="n">fovy</span><span class="p">,</span> <span class="n">aspect</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setClip</span><span class="p">(</span><span class="o">*</span><span class="n">clip</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">area</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setArea</span><span class="p">(</span><span class="o">*</span><span class="n">area</span><span class="p">,</span><span class="n">relative</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Dict to allow save/load of camera</span>
+
+<span class="sd">        This dict contains all data that allow save and restore</span>
+<span class="sd">        of the camera to exactly the same settings (on the same</span>
+<span class="sd">        size of Canvas).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s1">&#39;focus&#39;</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="s1">&#39;angles&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">,</span>
+            <span class="s1">&#39;dist&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span>
+            <span class="s1">&#39;fovy&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">fovy</span><span class="p">,</span>
+            <span class="s1">&#39;aspect&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">aspect</span><span class="p">,</span>
+            <span class="s1">&#39;clip&#39;</span><span class="p">:</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">near</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">far</span><span class="p">),</span>
+            <span class="s1">&#39;area&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="s1">&#39;perspective&#39;</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">perspective</span><span class="p">,</span>
+            <span class="s1">&#39;locked&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">locked</span><span class="p">,</span>
+            <span class="s1">&#39;tracking&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">tracking</span><span class="p">,</span>
+            <span class="s1">&#39;keep_aspect&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">keep_aspect</span><span class="p">,</span>
+            <span class="p">}</span>
 
 
     <span class="nd">@property</span>
@@ -552,6 +524,19 @@
 
 
     <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">angles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the camera angles.</span>
+
+<span class="sd">        Returns a tuple (longitude, latitude, twist) in local camera axes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">modelview</span><span class="o">.</span><span class="n">rot</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">R</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">R</span><span class="p">[:,[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="p">[</span> <span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="k">for</span> <span class="n">angle</span> <span class="ow">in</span> <span class="n">at</span><span class="o">.</span><span class="n">cardanAngles</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="p">]</span>
+        <span class="k">return</span> <span class="p">(</span> <span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="o">-</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">)</span>
+
+
+    <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">upvector</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the camera up vector&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">modelview</span><span class="o">.</span><span class="n">rot</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">3</span><span class="p">,))</span>
@@ -567,21 +552,26 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">modelview</span><span class="o">.</span><span class="n">rot</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">3</span><span class="p">,))</span>
 
 
-<div class="viewcode-block" id="Camera.setAngles"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.setAngles">[docs]</a>    <span class="k">def</span> <span class="nf">setAngles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">angles</span><span class="p">):</span>
+<div class="viewcode-block" id="Camera.setAngles"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.setAngles">[docs]</a>    <span class="k">def</span> <span class="nf">setAngles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">angles</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the rotation angles.</span>
 
-<span class="sd">        angles is either:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        angles: tuple of floats</span>
+<span class="sd">            A tuple of three angles (long,lat,twist) in degrees.</span>
+<span class="sd">            A value None is also accepted, but has no effect.</span>
 
-<span class="sd">        - a tuple of angles (long,lat,twist)</span>
-<span class="sd">        - a named view corresponding to angles in view_angles</span>
-<span class="sd">        - None</span>
+<span class="sd">        axes: if specified, any number of rotations can be applied.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">locked</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-                <span class="n">angles</span> <span class="o">=</span> <span class="n">view_angles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">angles</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">return</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setModelview</span><span class="p">(</span><span class="n">angles</span><span class="o">=</span><span class="n">angles</span><span class="p">)</span></div>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid value for camera angles: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">angles</span><span class="p">)</span>
+                <span class="c1">#angles = view_angles.get(angles)</span>
+            <span class="k">if</span> <span class="n">axes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">axes</span> <span class="o">=</span> <span class="p">((</span><span class="mf">0.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setModelview</span><span class="p">(</span><span class="n">angles</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span><span class="n">axes</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></div>
 
 
     <span class="nd">@property</span>
@@ -617,6 +607,7 @@
 <span class="s2">  Eye: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  Focus: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  Distance: </span><span class="si">%s</span><span class="s2"></span>
+<span class="s2">  Angles: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  Axis: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  UpVector: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  Rotation Matrix:</span>
@@ -625,7 +616,7 @@
 <span class="s2">  Aspect Ratio: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  Area: </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">  Near/Far Clip: </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">eye</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">upvector</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fovy</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">aspect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">near</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">far</span><span class="p">)</span></div>
+<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">eye</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dist</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">upvector</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fovy</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">aspect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">near</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">far</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Camera.dolly"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.dolly">[docs]</a>    <span class="k">def</span> <span class="nf">dolly</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
@@ -854,7 +845,7 @@
         <span class="sd">&quot;&quot;&quot;Enable/disable coordinate tracking using the camera&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">onoff</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">tracking</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="c1">#self.set3DMatrices()</span>
+            <span class="c1">#self.set3Datrices()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">tracking</span> <span class="o">=</span> <span class="kc">False</span></div>
 
@@ -1021,10 +1012,11 @@
 <span class="sd">          Modelview transformation. It will be set as the current camera</span>
 <span class="sd">          Modelview matrix.</span>
 
-<span class="sd">        - else, if `angles` is specified, it is a sequence of the three</span>
-<span class="sd">          camera angles (latitude, longitude and twist). The camera</span>
-<span class="sd">          Modelview matrix is set from the current camera focus,</span>
-<span class="sd">          the current camera distance, and the specified angles.</span>
+<span class="sd">        - else, if `angles` is specified, it is a sequence of tuples</span>
+<span class="sd">          (angle, axis) each of which define a rotation of the camera</span>
+<span class="sd">          around an axis through the focus point.</span>
+<span class="sd">          The camera Modelview matrix is set from the current camera focus,</span>
+<span class="sd">          the current camera distance, and the specified angles/axes.</span>
 <span class="sd">          This option is typically used to change the viewing direction</span>
 <span class="sd">          of the camera, while keeping the focus point and camera distance.</span>
 
@@ -1042,16 +1034,17 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">locked</span><span class="p">:</span>
             <span class="k">return</span>
 
-        <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">viewChanged</span> <span class="ow">or</span> <span class="n">angles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">angles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">m</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
             <span class="n">m</span><span class="o">.</span><span class="n">translate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">dist</span><span class="p">])</span>
-            <span class="k">if</span> <span class="n">angles</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">m</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_modelview</span><span class="o">.</span><span class="n">rot</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">long</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">twist</span> <span class="o">=</span> <span class="n">angles</span>
-                <span class="n">m</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="o">-</span><span class="n">twist</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
-                <span class="n">m</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">lat</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
-                <span class="n">m</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="o">-</span><span class="n">long</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+            <span class="c1">#print(list(angles))</span>
+            <span class="k">for</span> <span class="n">angle</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">angles</span><span class="p">:</span>
+                <span class="n">m</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span><span class="n">axis</span><span class="p">)</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">viewChanged</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">translate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">dist</span><span class="p">])</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_modelview</span><span class="o">.</span><span class="n">rot</span><span class="p">)</span>
             <span class="n">m</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1229,14 +1222,42 @@
             <span class="k">return</span> <span class="n">inside</span></div>
 
 
+<div class="viewcode-block" id="Camera.config"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.config">[docs]</a>    <span class="k">def</span> <span class="nf">config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return a Config with the settings to be saved for a restore&quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.plugins.saveload</span> <span class="k">import</span> <span class="n">dict2Config</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">dict2Config</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">C</span></div>
+
+
+<div class="viewcode-block" id="Camera.save"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.save">[docs]</a>    <span class="k">def</span> <span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Save the camera settings to file&quot;&quot;&quot;</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">()</span>
+        <span class="n">C</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="s2">&quot;#Camera settings saved from pyFormex</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">trailer</span><span class="o">=</span><span class="s2">&quot;#End</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Camera.loadConfig"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.loadConfig">[docs]</a>    <span class="k">def</span> <span class="nf">loadConfig</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">config</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Load the camera settings from a Config or dict&quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">toolbar</span>
+        <span class="bp">self</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">)</span>
+        <span class="c1"># Since this might have changed the perspective state</span>
+        <span class="c1"># of the current camera, updat the gui perspective button</span>
+        <span class="n">toolbar</span><span class="o">.</span><span class="n">updatePerspectiveButton</span><span class="p">()</span></div>
+
+    <span class="n">apply</span> <span class="o">=</span> <span class="n">loadConfig</span>
+
+
+<div class="viewcode-block" id="Camera.load"><a class="viewcode-back" href="../../ref/opengl.camera.html#opengl.camera.Camera.load">[docs]</a>    <span class="k">def</span> <span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Load the camera settings from file&quot;&quot;&quot;</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">Config</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid Camera save file: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loadConfig</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></div>
+
+
 <span class="c1">#################################</span>
     <span class="c1"># Compatibility: should be removed after complete conversion</span>
-
-    <span class="k">def</span> <span class="nf">getGLmodelview</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Matrix4</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">glGetDoublev</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_MODELVIEW_MATRIX</span><span class="p">))</span>
-
-    <span class="k">def</span> <span class="nf">getGLprojection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Matrix4</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">glGetDoublev</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_PROJECTION_MATRIX</span><span class="p">))</span>
 
 
     <span class="n">loadModelView</span> <span class="o">=</span> <span class="n">loadModelview</span>
@@ -1245,12 +1266,6 @@
     <span class="k">def</span> <span class="nf">set3DMatrices</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">loadProjection</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">loadModelView</span><span class="p">()</span>
-        <span class="c1">#print(&quot;MODELVIEW&quot;,self.modelview)</span>
-        <span class="c1">#print(&quot;MODELVIEW&quot;,self.getGLmodelview())</span>
-        <span class="c1">#print(&quot;PROJECTION&quot;,self.projection)</span>
-        <span class="c1">#print(&quot;PROJECTION&quot;,self.getGLprojection())</span>
-
-
 
 
     <span class="k">def</span> <span class="nf">setPerspective</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">on</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -1274,7 +1289,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1282,9 +1297,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

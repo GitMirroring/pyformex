@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.canvas &#8212; pyFormex 1.0.5 documentation</title>
+    <title>opengl.canvas &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -143,6 +143,7 @@
 <span class="kn">from</span> <span class="nn">.camera</span> <span class="k">import</span> <span class="n">Camera</span>
 <span class="kn">from</span> <span class="nn">.renderer</span> <span class="k">import</span> <span class="n">Renderer</span>
 <span class="kn">from</span> <span class="nn">.scene</span> <span class="k">import</span> <span class="n">Scene</span><span class="p">,</span> <span class="n">ItemList</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">views</span>
 
 
 <span class="k">def</span> <span class="nf">glVersion</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
@@ -695,11 +696,24 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">rendermode</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setRenderMode</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;draw/rendermode&#39;</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetLighting</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">view_angles</span> <span class="o">=</span> <span class="n">views</span><span class="o">.</span><span class="n">ViewAngles</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cursor</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Canvas Setting:</span><span class="se">\n</span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>  <span class="c1"># we need correct OpenGL context</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">focus</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+    <span class="nd">@focus</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span> <span class="nf">focus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">onoff</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_focus_rectangle</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">remove_focus_rectangle</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateGL</span><span class="p">()</span>
 
 
     <span class="nd">@property</span>
@@ -986,7 +1000,7 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">triade</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">removeTriade</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">triade</span><span class="p">:</span>
-            <span class="kn">from</span> <span class="nn">pyformex.opengl.draw</span> <span class="k">import</span> <span class="n">draw</span>
+            <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">draw</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">triade</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">GL</span><span class="o">.</span><span class="n">glGetIntegerv</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_VIEWPORT</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;l&#39;</span><span class="p">:</span>
@@ -1202,12 +1216,11 @@
         <span class="n">glSmooth</span><span class="p">()</span>
         <span class="n">glFill</span><span class="p">()</span>
 
-        <span class="c1"># draw the focus rectangle if more than one viewport</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">all</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/showfocus&#39;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasFocus</span><span class="p">():</span> <span class="c1"># QT focus</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">draw_focus_rectangle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">blue</span><span class="p">)</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">:</span>      <span class="c1"># pyFormex DRAW focus</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">draw_focus_rectangle</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">red</span><span class="p">)</span>
+        <span class="c1"># # Set correct focus rectangle status</span>
+        <span class="c1"># if self.focus:</span>
+        <span class="c1">#     if not self._focus in self.scene.backgrounds:</span>
+        <span class="c1">#         self.addAny(self._focus)</span>
+
 
         <span class="c1"># draw the highlighted actors</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;draw highlights&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
@@ -1309,7 +1322,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">bbox</span> <span class="o">=</span> <span class="n">bbox</span>
 
 
-<div class="viewcode-block" id="Canvas.setCamera"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setCamera">[docs]</a>    <span class="k">def</span> <span class="nf">setCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">angles</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setCamera"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setCamera">[docs]</a>    <span class="k">def</span> <span class="nf">setCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">angles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">orient</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Sets the camera looking under angles at bbox.</span>
 
 <span class="sd">        This function sets the camera parameters to view the specified</span>
@@ -1356,12 +1369,21 @@
 
         <span class="c1"># set camera angles</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="n">angles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">view_angles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+            <span class="c1">#print(&quot;canvas0: %s (%s)&quot; % (angles, orient))</span>
+            <span class="n">angles</span><span class="p">,</span> <span class="n">orient</span> <span class="o">=</span> <span class="n">views</span><span class="o">.</span><span class="n">getAngles</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+            <span class="c1">#print(&quot;canvas1: %s (%s)&quot; % (angles, orient))</span>
         <span class="k">if</span> <span class="n">angles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1">#print(&quot;canvas2: %s (%s)&quot; % (angles, orient))</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+                <span class="n">axes</span> <span class="o">=</span> <span class="n">views</span><span class="o">.</span><span class="n">getAngleAxes</span><span class="p">(</span><span class="n">orient</span><span class="p">)</span>
+                <span class="c1">#print(&quot;canvas3: %s&quot; % str(axes))</span>
+                <span class="k">if</span> <span class="n">orient</span> <span class="o">==</span> <span class="s1">&#39;xz&#39;</span><span class="p">:</span>
+                    <span class="n">angles</span> <span class="o">=</span> <span class="n">angles</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mf">90.</span><span class="p">,)</span>
+                    <span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span> <span class="o">+</span> <span class="p">((</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),)</span>
+                    <span class="c1">#print(&quot;canvas4: %s (%s)&quot; % (angles, axes))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span><span class="n">axes</span><span class="p">)</span>
             <span class="k">except</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Invalid view angles specified&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid view angles specified: </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">angles</span><span class="p">,</span><span class="n">orient</span><span class="p">))</span>
 
         <span class="c1"># set camera distance and clipping planes</span>
         <span class="k">if</span> <span class="n">bbox</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1498,14 +1520,21 @@
         <span class="k">pass</span></div>
 
 
-<div class="viewcode-block" id="Canvas.draw_focus_rectangle"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.draw_focus_rectangle">[docs]</a>    <span class="k">def</span> <span class="nf">draw_focus_rectangle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ofs</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">pyformex_pink</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Draw the focus rectangle.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<div class="viewcode-block" id="Canvas.add_focus_rectangle"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.add_focus_rectangle">[docs]</a>    <span class="k">def</span> <span class="nf">add_focus_rectangle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">pyformex_pink</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Draw the focus rectangle.&quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">.</span> <span class="k">import</span> <span class="n">decors</span>
-        <span class="c1">#w, h = self.width(), self.height()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="o">=</span> <span class="n">decors</span><span class="o">.</span><span class="n">Grid2D</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">addAny</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="p">)</span></div>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="o">=</span> <span class="n">decors</span><span class="o">.</span><span class="n">Grid2D</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="o">.</span><span class="n">sticky</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">backgrounds</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">addAny</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span> <span class="nf">remove_focus_rectangle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">removeAny</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="o">=</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="Canvas.draw_cursor"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.draw_cursor">[docs]</a>    <span class="k">def</span> <span class="nf">draw_cursor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
@@ -1714,7 +1743,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1722,9 +1751,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

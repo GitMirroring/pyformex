@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>varray &#8212; pyFormex 1.0.5 documentation</title>
+    <title>varray &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -208,7 +208,7 @@
 <span class="sd">          the rows obtained by prepending each row with the row length.</span>
 <span class="sd">          The caller should make sure these 1D data are consistent.</span>
 
-<span class="sd">    ind: 1-dim int array-like, optional</span>
+<span class="sd">    ind: 1-dim int :term:`array_like`, optional</span>
 <span class="sd">        This is only used when `data` is a pure concatenation of all rows.</span>
 <span class="sd">        It holds the position in `data` of the first element of each row.</span>
 <span class="sd">        Its length is equal to the number of rows (`nrows`) or `nrows+1`.</span>
@@ -548,7 +548,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_row</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="n">row</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
         <span class="c1"># In Python2 the next method is used instead of __next__</span>
         <span class="nb">next</span> <span class="o">=</span> <span class="fm">__next__</span>
 
@@ -648,7 +648,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        ind: int or int array-like</span>
+<span class="sd">        ind: int or int :term:</span>
 <span class="sd">            Index in the flat data of the element(s) to remove.</span>
 
 <span class="sd">        Returns</span>
@@ -849,7 +849,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -857,9 +857,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

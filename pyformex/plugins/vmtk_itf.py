@@ -76,7 +76,7 @@ def centerline(self,seedselector='pickpoint',sourcepoints=[],
       for the closest surface point of the open profiles. To avoid this problem with
       this option the vmtksurfacecapper is activated with option centerpoint to
       select the correct point.
-    - `sourcepoints`: list: source point coordinates (flattened array-like or Coords-like array)
+    - `sourcepoints`: list: source point coordinates (flattened :term:`array_like` or Coords-like array)
       for `pointlist` method or a list of point ids for `idlist` method.
     - `targetpoints`: list: flattened target point coordinates for `pointlist` method
       or a list of point ids for `idlist` method

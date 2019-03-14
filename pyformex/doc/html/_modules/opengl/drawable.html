@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.drawable &#8212; pyFormex 1.0.5 documentation</title>
+    <title>opengl.drawable &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -123,13 +123,14 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="n">int32</span><span class="p">,</span><span class="n">float32</span>
+<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
+<span class="kn">from</span> <span class="nn">OpenGL.arrays.vbo</span> <span class="k">import</span> <span class="n">VBO</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl.sanitize</span> <span class="k">import</span> <span class="n">saneFloat</span><span class="p">,</span> <span class="n">saneLineStipple</span><span class="p">,</span> <span class="n">saneColorSet</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">colors</span>
-<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
-<span class="kn">from</span> <span class="nn">OpenGL.arrays.vbo</span> <span class="k">import</span> <span class="n">VBO</span>
-<span class="c1">#from pyformex.opengl.shader import Shader</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl.texture</span> <span class="k">import</span> <span class="n">Texture</span>
 <span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
@@ -138,8 +139,6 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomtools</span> <span class="k">as</span> <span class="n">gt</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="n">int32</span><span class="p">,</span><span class="n">float32</span>
 
 
 <span class="c1">### Drawable Objects ###############################################</span>
@@ -307,7 +306,7 @@
             <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">useObjectColor</span> <span class="o">=</span> <span class="mi">0</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">multiplex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span><span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span><span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-                <span class="c1">#pf.debug(&quot;Multiplexing colors: %s -&gt; %s &quot; % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL2)</span>
+                <span class="c1">#pf.debug(&quot;Multiplexing colors: %s -&gt; %s &quot; % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL)</span>
             <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">useObjectColor</span> <span class="o">=</span> <span class="mi">0</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span>
@@ -1122,8 +1121,8 @@
             <span class="k">elif</span> <span class="n">color</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;fld:&#39;</span><span class="p">):</span>
                 <span class="c1"># get colors from a named field</span>
                 <span class="n">fld</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">getField</span><span class="p">(</span><span class="n">color</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>
-                <span class="k">if</span> <span class="n">fld</span> <span class="ow">and</span> <span class="n">fld</span><span class="o">.</span><span class="n">fldtype</span> <span class="o">==</span> <span class="s1">&#39;node&#39;</span><span class="p">:</span>
-                    <span class="n">color</span> <span class="o">=</span> <span class="n">fld</span><span class="o">.</span><span class="n">data</span>
+                <span class="k">if</span> <span class="n">fld</span><span class="p">:</span>
+                    <span class="n">color</span> <span class="o">=</span> <span class="n">fld</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemn&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
                     <span class="n">colormap</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Could not set color from field </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">color</span><span class="p">)</span>
@@ -1395,7 +1394,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1403,9 +1402,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

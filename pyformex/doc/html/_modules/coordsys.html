@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>coordsys &#8212; pyFormex 1.0.5 documentation</title>
+    <title>coordsys &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -157,21 +157,21 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    oab: float array-like (3,3), optional</span>
+<span class="sd">    oab: float :term:`array_like` (3,3), optional</span>
 <span class="sd">        Three non-collinear points O, A and B, that define the CoordSys</span>
 <span class="sd">        in the following way: O is the origin of the coordinate system,</span>
 <span class="sd">        A is a point along the positive first axis and B is a point B in</span>
 <span class="sd">        the plane of the first two axes.</span>
-<span class="sd">    points: float array-like (4,3), optional</span>
+<span class="sd">    points: float :term:`array_like` (4,3), optional</span>
 <span class="sd">        The CoordSys is specified by four points: the first three are</span>
 <span class="sd">        points on the three coordinate axes, at distance +1 from the</span>
 <span class="sd">        origin; the fourth point is the origin. The use of this parameter</span>
 <span class="sd">        is deprecated. It can be replaced with `oab=points[3,0,1]`.</span>
-<span class="sd">    rot: float array-like (3,3), optional</span>
+<span class="sd">    rot: float :term:`array_like` (3,3), optional</span>
 <span class="sd">        Rotation matrix that transforms the global global axes to be</span>
 <span class="sd">        parallel to the constructed CoordSys. The user is responsible to</span>
 <span class="sd">        make sure that `rot` is a proper orthonormal rotation matrix.</span>
-<span class="sd">    trl: float array-like (3,)</span>
+<span class="sd">    trl: float :term:`array_like` (3,)</span>
 <span class="sd">        Translation vector that moves the global origin to the origin of the</span>
 <span class="sd">        CoordSys, in other words, this is the origin of the new CoordSys</span>
 <span class="sd">        in global coordinates.</span>
@@ -334,7 +334,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; CoordSys().rotate(30).axis(1)</span>
-<span class="sd">        array([-0.5 ,  0.87,  0.  ], dtype=float32)</span>
+<span class="sd">        array([-0.5 ,  0.87,  0.  ])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></div>
 
@@ -486,7 +486,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -494,9 +494,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

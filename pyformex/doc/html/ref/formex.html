@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5 documentation</title>
+    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -180,9 +180,9 @@ as tetraeders.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>data</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a><em>, </em><a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a><em>, </em><em>array-like</em><em> or </em><em>string</em>) – Data to initalize the coordinates attribute <code class="docutils literal notranslate"><span class="pre">coords</span></code> in the Formex.
+<li><strong>data</strong> (Formex, Coords, <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or string) – Data to initalize the coordinates attribute <code class="docutils literal notranslate"><span class="pre">coords</span></code> in the Formex.
 See more details below.</li>
-<li><strong>prop</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – 1-dim int array with non-negative element property numbers.
+<li><strong>prop</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – 1-dim int array with non-negative element property numbers.
 If provided, <code class="xref py py-meth docutils literal notranslate"><span class="pre">setProp()</span></code> will be called to assign the
 specified properties.</li>
 <li><strong>eltype</strong> (str or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>, optional) – The element type of the geometric entities (elements).
@@ -197,7 +197,7 @@ based on the plexitude: 1 = point, 2 = line segment,
 </tbody>
 </table>
 <p>The Formex coordinate data can be initialized by another <a class="reference internal" href="#formex.Formex" title="formex.Formex"><code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code></a>,
-by a <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, by a 1D, 2D or 3D array-like, or by a string
+by a <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, by a 1D, 2D or 3D <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, or by a string
 to be used in one of the
 pattern functions to create a coordinate list.
 If 2D coordinates are given, a 3-rd coordinate 0.0 is added.
@@ -344,7 +344,7 @@ for the usage of these methods:</p>
 <span class="go">array([[ 0.,  1.],</span>
 <span class="go">       [ 1.,  1.],</span>
 <span class="go">       [ 1.,  0.],</span>
-<span class="go">       [ 0.,  0.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">center</span><span class="p">()</span>
 <span class="go">Coords([ 0.5,  0.5,  0. ])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">bboxPoint</span><span class="p">(</span><span class="s1">&#39;+++&#39;</span><span class="p">)</span>
@@ -826,7 +826,7 @@ Any other input geometry will fail to convert.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elem</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The coordinates of athe point to return as a string.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elem</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The coordinates of athe point to return as a string.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A string with the representation of a single point.</td>
 </tr>
@@ -847,7 +847,7 @@ Any other input geometry will fail to convert.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elem</strong> (<em>float array-like</em><em> (</em><em>nplex</em><em>,</em><em>3</em><em>)</em>) – The element to return as a string.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elem</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (nplex,3)) – The element to return as a string.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A string with the representation of a single element.</td>
 </tr>
@@ -1242,7 +1242,7 @@ in the tests. It should be one of the following:</p>
 nodes between the planes x=min and x=max, i.e. the elements that
 fall completely between these planes.</p>
 </li>
-<li><strong>dir</strong> (<em>a single int</em><em> or </em><em>a float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction in which to measure distances. If an int, it is
+<li><strong>dir</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction in which to measure distances. If an int, it is
 one of the global axes (0,1,2). Else it is a vector with 3
 components. The default direction is the global x-axis.</li>
 <li><strong>min</strong> (<em>float</em><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
@@ -1293,13 +1293,13 @@ the test.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
 <span class="go">{[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0],         [2.0,0.0,0.0; 2.0,1.0,0.0], [2.0,1.0,0.0; 2.0,2.0,0.0]}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
-<span class="go">array([ True, False, False, False], dtype=bool)</span>
+<span class="go">array([ True, False, False, False])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
-<span class="go">array([ True,  True, False, False], dtype=bool)</span>
+<span class="go">array([ True,  True, False, False])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
-<span class="go">array([False,  True,  True, False], dtype=bool)</span>
+<span class="go">array([False,  True,  True, False])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="s1">&#39;any&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
-<span class="go">array([ True,  True,  True,  True], dtype=bool)</span>
+<span class="go">array([ True,  True,  True,  True])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1469,7 +1469,7 @@ steps.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>int</em>) – Number of copies to create</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
 <li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
@@ -1523,7 +1523,7 @@ The parameters are lists of values like those for replicate.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>list of int</em>) – Number of copies to create in the subsequent replications.</li>
-<li><strong>dir</strong> (<em>list of int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>list of float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Subsequent translation vectors. See <a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a>.</li>
+<li><strong>dir</strong> (list of int (0,1,2) or list of float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – Subsequent translation vectors. See <a class="reference internal" href="#formex.Formex.replicate" title="formex.Formex.replicate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replicate()</span></code></a>.</li>
 <li><strong>step</strong> (<em>list of floats</em>) – The step for the subsequent replications.</li>
 </ul>
 </td>
@@ -1654,10 +1654,10 @@ not be used in new code.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>int</em>) – Number of copies to create</li>
 <li><strong>angle</strong> (<em>float</em>) – Angle between successive copies.</li>
-<li><strong>axis</strong> (<em>int</em><em> or </em><em>(</em><em>3</em><em>,</em><em>) </em><em>float array-like</em>) – The rotation axis. If an int
+<li><strong>axis</strong> (<em>int</em><em> or </em><em>(</em><em>3</em><em>,</em><em>) </em><em>float :term:</em>) – The rotation axis. If an int
 one of 0,1,2, specifying a global axis, or a vector with 3 components
 specifying an axis through the origin. The returned matrix is 3D.</li>
-<li><strong>around</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – If provided, it species a point on the rotation axis. If not,
+<li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it species a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
 <li><strong>angle_spec</strong> (<em>float</em><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angle in degrees. Use RAD to
 specify the angle in radians.</li>
@@ -1907,8 +1907,8 @@ to specifying <code class="docutils literal notranslate"><span class="pre">div=a
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>p</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – A point in the plane</li>
-<li><strong>n</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The normal vector on the plane.</li>
+<li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – A point in the plane</li>
+<li><strong>n</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The normal vector on the plane.</li>
 <li><strong>atol</strong> (<em>float</em>) – A tolerance value: points whose distance from the plane is less
 than <code class="docutils literal notranslate"><span class="pre">atol</span></code> are considered to be lying in the plane.</li>
 </ul>
@@ -1962,8 +1962,8 @@ Formex has plexitude 1 (points). For a plex-3 Formex
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>p</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – A point in the cutting plane.</li>
-<li><strong>n</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The normal vector to the cutting plane.</li>
+<li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – A point in the cutting plane.</li>
+<li><strong>n</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The normal vector to the cutting plane.</li>
 <li><strong>side</strong> (<em>str</em><em>, </em><em>one of ''</em><em>, </em><em>'+'</em><em> or </em><em>'-'</em>) – Specifies which side of the plane should be returned.
 If an empty string (default), both sides are returned.
 If ‘+’ or ‘-‘, only the part at the positive, resp. negative
@@ -2012,7 +2012,7 @@ plane are split up into multiple parts.</p>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:127&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span><span class="p">()</span>
-<span class="go">array([ 1.  ,  1.  ,  1.41], dtype=float32)</span>
+<span class="go">array([ 1.  ,  1.  ,  1.41])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2035,7 +2035,7 @@ three points.</p>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">areas</span><span class="p">()</span>
-<span class="go">array([ 0.5,  0.5], dtype=float32)</span>
+<span class="go">array([ 0.5,  0.5])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2058,7 +2058,7 @@ by its 4 points.</p>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:164I&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volumes</span><span class="p">()</span>
-<span class="go">array([ 0.17], dtype=float32)</span>
+<span class="go">array([ 0.17])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2246,6 +2246,106 @@ number of elements of all input Formices.</p>
 </div>
 </dd></dl>
 
+<dl class="function">
+<dt id="formex.interpolate">
+<code class="descclassname">formex.</code><code class="descname">interpolate</code><span class="sig-paren">(</span><em>self</em>, <em>G</em>, <em>div</em>, <em>swap=False</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.interpolate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create linear interpolations between two Formices.</p>
+<p>A linear interpolation of two equally shaped Formices F and G at
+parameter value t is an equally shaped Formex H where each coordinate
+is obtained from:  Hijk = Fijk + t * (Gijk-Fijk).
+Thus, a <code class="docutils literal notranslate"><span class="pre">F.interpolate(G,[0.,0.5,1.0])</span></code> will contain all elements
+of F and G and all elements with mean coordinates between those of
+F and G.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>G</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with same shape as <cite>self</cite>.</li>
+<li><strong>div</strong> (<em>int</em><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
+interpolation. Usually, they are in the range 0.0 (self)
+to 1.0 (X). Values outside the range can be used however
+and result in linear extrapolations.</p>
+<p>If an int is provided, a list with <code class="docutils literal notranslate"><span class="pre">(div+1)</span></code> parameter
+values is used, obtained by dividing the interval [0..1] into
+<cite>div</cite> equal segments. Then, specifying <code class="docutils literal notranslate"><span class="pre">div=n</span></code> is equivalent
+to specifying <code class="docutils literal notranslate"><span class="pre">div=arange(n+1)/float(n))</span></code>.</p>
+</li>
+<li><strong>swap</strong> (<em>bool</em><em>, </em><em>optional</em>) – If swap=True, the returned Formex will have the elements of
+the interpolation Formices interleaved. The default is to
+return a simple concatenation.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with the concatenation of all generated interpolations,
+if swap is False (default). With swap=True, the elements of the
+interpolations are interleaved: first all the first elements
+from all the interpolations, then all the second elements, etc.
+The elements inherit the property numbers from self, if any.
+The Formex has the same eltype as self, if it is set.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="coords.html#coords.Coords.interpolate" title="coords.Coords.interpolate"><code class="xref py py-func docutils literal notranslate"><span class="pre">coords.Coords.interpolate()</span></code></a></p>
+</div>
+<p class="rubric">Notes</p>
+<p>See also example Interpolate.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">],[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">0.0</span><span class="p">],[</span><span class="mf">4.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Formex([[[ 0. ,  0. ,  0. ],</span>
+<span class="go">         [ 1. ,  0. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.5,  0.5,  0. ],</span>
+<span class="go">         [ 2. ,  1. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1. ,  1. ,  0. ],</span>
+<span class="go">         [ 3. ,  2. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1.5,  1.5,  0. ],</span>
+<span class="go">         [ 4. ,  3. ,  0. ]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]],[[</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]],[[</span><span class="mf">4.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Formex([[[ 0. ,  0. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1. ,  0. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.5,  0.5,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 2. ,  1. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1. ,  1. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 3. ,  2. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1.5,  1.5,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 4. ,  3. ,  0. ]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">swap</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">Formex([[[ 0. ,  0. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.5,  0.5,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1. ,  1. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1.5,  1.5,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 1. ,  0. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 2. ,  1. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 3. ,  2. ,  0. ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 4. ,  3. ,  0. ]]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </div>
 </div>
 
@@ -2271,7 +2371,7 @@ number of elements of all input Formices.</p>
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2279,9 +2379,9 @@ number of elements of all input Formices.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>68. opengl.camera — OpenGL camera handling &#8212; pyFormex 1.0.5 documentation</title>
+    <title>68. opengl.camera — OpenGL camera handling &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.webgl.html" title="67. plugins.webgl — View and manipulate 3D models in your browser."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -84,8 +84,7 @@
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">68. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-opengl-camera">68.1. Classes defined in module opengl.camera</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-opengl-camera">68.2. Functions defined in module opengl.camera</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-opengl-camera">68.1. Functions defined in module opengl.camera</a></li>
 </ul>
 </li>
 </ul>
@@ -125,30 +124,9 @@ the current OpenGL framework in pyFormex.</p>
 <ol class="upperalpha simple" start="3">
 <li>2013 Benedict Verhegghe and the pyFormex project.</li>
 </ol>
-<div class="section" id="classes-defined-in-module-opengl-camera">
-<h2>68.1. Classes defined in module opengl.camera<a class="headerlink" href="#classes-defined-in-module-opengl-camera" title="Permalink to this headline">¶</a></h2>
-<dl class="class">
-<dt id="opengl.camera.ViewAngles">
-<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">ViewAngles</code><span class="sig-paren">(</span><em>data={'back': (180.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'bottom': (0.0</em>, <em>-90.0</em>, <em>0.0)</em>, <em>'front': (0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'iso0': (45.0</em>, <em>45.0</em>, <em>0.0)</em>, <em>'iso1': (45.0</em>, <em>135.0</em>, <em>0.0)</em>, <em>'iso2': (45.0</em>, <em>225.0</em>, <em>0.0)</em>, <em>'iso3': (45.0</em>, <em>315.0</em>, <em>0.0)</em>, <em>'iso4': (-45.0</em>, <em>45.0</em>, <em>0.0)</em>, <em>'iso5': (-45.0</em>, <em>135.0</em>, <em>0.0)</em>, <em>'iso6': (-45.0</em>, <em>225.0</em>, <em>0.0)</em>, <em>'iso7': (-45.0</em>, <em>315.0</em>, <em>0.0)</em>, <em>'left': (270.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'right': (90.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>'top': (0.0</em>, <em>90.0</em>, <em>0.0)}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#ViewAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.ViewAngles" title="Permalink to this definition">¶</a></dt>
-<dd><p>A dict to keep named camera angle settings.</p>
-<p>This class keeps a dictionary of named angle settings. Each value is
-a tuple of (longitude, latitude, twist) camera angles.
-This is a static class which should not need to be instantiated.</p>
-<p>There are seven predefined values: six for looking along global
-coordinate axes, one isometric view.</p>
-<dl class="method">
-<dt id="opengl.camera.ViewAngles.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#ViewAngles.get"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.ViewAngles.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Get the angles for a named view.</p>
-<p>Returns a tuple of angles (longitude, latitude, twist) if the
-named view was defined, or None otherwise</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="class">
 <dt id="opengl.camera.Camera">
-<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">Camera</code><span class="sig-paren">(</span><em>focus=[0.0, 0.0, 0.0], angles=[0.0, 0.0, 0.0], dist=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.camera.</code><code class="descname">Camera</code><span class="sig-paren">(</span><em>focus=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>angles=(0.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>dist=1.0</em>, <em>fovy=45.0</em>, <em>aspect=1.3333333333333333</em>, <em>clip=(0.01</em>, <em>100.0)</em>, <em>perspective=True</em>, <em>area=(0.0</em>, <em>0.0</em>, <em>1.0</em>, <em>1.0)</em>, <em>locked=False</em>, <em>keep_aspect=True</em>, <em>tracking=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera" title="Permalink to this definition">¶</a></dt>
 <dd><p>A camera for 3D model rendering.</p>
 <p>The Camera class holds all the camera parameters related to the
 rendering of a 3D scene onto a 2D canvas. These includes parameters
@@ -227,6 +205,15 @@ the camera distance.</p>
 <li><cite>projection</cite>: Matrix4: the OpenGL Projection transformation matrix</li>
 </ul>
 <dl class="attribute">
+<dt id="opengl.camera.Camera.settings">
+<code class="descname">settings</code><a class="headerlink" href="#opengl.camera.Camera.settings" title="Permalink to this definition">¶</a></dt>
+<dd><p>Dict to allow save/load of camera</p>
+<p>This dict contains all data that allow save and restore
+of the camera to exactly the same settings (on the same
+size of Canvas).</p>
+</dd></dl>
+
+<dl class="attribute">
 <dt id="opengl.camera.Camera.modelview">
 <code class="descname">modelview</code><a class="headerlink" href="#opengl.camera.Camera.modelview" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the current modelview matrix.</p>
@@ -279,6 +266,13 @@ projection. If it is False, the camera uses orthogonal projection.</p>
 </dd></dl>
 
 <dl class="attribute">
+<dt id="opengl.camera.Camera.angles">
+<code class="descname">angles</code><a class="headerlink" href="#opengl.camera.Camera.angles" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the camera angles.</p>
+<p>Returns a tuple (longitude, latitude, twist) in local camera axes.</p>
+</dd></dl>
+
+<dl class="attribute">
 <dt id="opengl.camera.Camera.upvector">
 <code class="descname">upvector</code><a class="headerlink" href="#opengl.camera.Camera.upvector" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the camera up vector</p>
@@ -293,14 +287,21 @@ projection. If it is False, the camera uses orthogonal projection.</p>
 
 <dl class="method">
 <dt id="opengl.camera.Camera.setAngles">
-<code class="descname">setAngles</code><span class="sig-paren">(</span><em>angles</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setAngles" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setAngles</code><span class="sig-paren">(</span><em>angles</em>, <em>axes=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.setAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.setAngles" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the rotation angles.</p>
-<p>angles is either:</p>
-<ul class="simple">
-<li>a tuple of angles (long,lat,twist)</li>
-<li>a named view corresponding to angles in view_angles</li>
-<li>None</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>angles</strong> (<em>tuple of floats</em>) – A tuple of three angles (long,lat,twist) in degrees.
+A value None is also accepted, but has no effect.</li>
+<li><strong>axes</strong> (<em>if specified</em><em>, </em><em>any number of rotations can be applied.</em>) – </li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="attribute">
@@ -510,10 +511,11 @@ will be used.</p>
 <li>if <cite>mat</cite> is specified, it is a 4x4 matrix with a valuable
 Modelview transformation. It will be set as the current camera
 Modelview matrix.</li>
-<li>else, if <cite>angles</cite> is specified, it is a sequence of the three
-camera angles (latitude, longitude and twist). The camera
-Modelview matrix is set from the current camera focus,
-the current camera distance, and the specified angles.
+<li>else, if <cite>angles</cite> is specified, it is a sequence of tuples
+(angle, axis) each of which define a rotation of the camera
+around an axis through the focus point.
+The camera Modelview matrix is set from the current camera focus,
+the current camera distance, and the specified angles/axes.
 This option is typically used to change the viewing direction
 of the camera, while keeping the focus point and camera distance.</li>
 <li>else, if the viewChanged flags is set, the camera Modelview
@@ -627,6 +629,36 @@ of all the points is returned.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="opengl.camera.Camera.config">
+<code class="descname">config</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.config"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.config" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a Config with the settings to be saved for a restore</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.camera.Camera.save">
+<code class="descname">save</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.save"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.save" title="Permalink to this definition">¶</a></dt>
+<dd><p>Save the camera settings to file</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.camera.Camera.loadConfig">
+<code class="descname">loadConfig</code><span class="sig-paren">(</span><em>config</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.loadConfig"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.loadConfig" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load the camera settings from a Config or dict</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.camera.Camera.apply">
+<code class="descname">apply</code><span class="sig-paren">(</span><em>config</em><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.apply" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load the camera settings from a Config or dict</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.camera.Camera.load">
+<code class="descname">load</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#Camera.load"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.Camera.load" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load the camera settings from file</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="opengl.camera.Camera.loadModelView">
 <code class="descname">loadModelView</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opengl.camera.Camera.loadModelView" title="Permalink to this definition">¶</a></dt>
 <dd><p>Load the Modelview matrix.</p>
@@ -638,9 +670,8 @@ OpenGL engine.</p>
 
 </dd></dl>
 
-</div>
 <div class="section" id="functions-defined-in-module-opengl-camera">
-<h2>68.2. Functions defined in module opengl.camera<a class="headerlink" href="#functions-defined-in-module-opengl-camera" title="Permalink to this headline">¶</a></h2>
+<h2>68.1. Functions defined in module opengl.camera<a class="headerlink" href="#functions-defined-in-module-opengl-camera" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.camera.gl_projection">
 <code class="descclassname">opengl.camera.</code><code class="descname">gl_projection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/camera.html#gl_projection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.camera.gl_projection" title="Permalink to this definition">¶</a></dt>
@@ -748,7 +779,7 @@ values.</p>
         <li class="right" >
           <a href="plugins.webgl.html" title="67. plugins.webgl — View and manipulate 3D models in your browser."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -756,9 +787,9 @@ values.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

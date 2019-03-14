@@ -32,9 +32,9 @@
 
 .. _cha:reference:
 
-##########################
- pyFormex reference manual
-##########################
+#########################
+pyFormex reference manual
+#########################
 
 .. topic:: Abstract
 

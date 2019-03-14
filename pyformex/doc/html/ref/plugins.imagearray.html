@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>46. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>46. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.flavia.html" title="45. plugins.flavia —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -172,8 +172,8 @@ in the same order as <cite>files</cite>.</li>
 </dd></dl>
 
 <dl class="method">
-<dt id="plugins.imagearray.DicomStack.spacing">
-<code class="descname">spacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.spacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.spacing" title="Permalink to this definition">¶</a></dt>
+<dt id="plugins.imagearray.DicomStack.pspacing">
+<code class="descname">pspacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.pspacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.pspacing" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the pixel spacing and slice thickness.</p>
 <p>Return the pixel spacing (x,y) and the slice thickness (z)
 in the accepted images.</p>
@@ -189,11 +189,23 @@ in the accepted images.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="plugins.imagearray.DicomStack.zvalue">
-<code class="descname">zvalue</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.zvalue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.zvalue" title="Permalink to this definition">¶</a></dt>
+<dt id="plugins.imagearray.DicomStack.zvalues">
+<code class="descname">zvalues</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.zvalues"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.zvalues" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the zvalue of all accepted images.</p>
 <p>The zvalue is the z value of the origin of the image.</p>
 <p>Returns: a float array of shape (nfiles).</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.imagearray.DicomStack.zspacing">
+<code class="descname">zspacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.zspacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.zspacing" title="Permalink to this definition">¶</a></dt>
+<dd><p>Check for constant slice spacing.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.imagearray.DicomStack.spacing">
+<code class="descname">spacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.spacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.spacing" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return uniform spacing parameters, if uniform.</p>
 </dd></dl>
 
 <dl class="method">
@@ -353,66 +365,6 @@ so we go through a conversion to a numpy array and back.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="plugins.imagearray.loadImage_gdcm">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">loadImage_gdcm</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#loadImage_gdcm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.loadImage_gdcm" title="Permalink to this definition">¶</a></dt>
-<dd><p>Load a DICOM image into a numpy array.</p>
-<p>This function uses the python-gdcm module to load a DICOM image
-into a numpy array. See also <code class="xref py py-func docutils literal notranslate"><span class="pre">loadImage_dicom()</span></code> for an
-equivalent using python-dicom.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>file</cite>: the name of a DICOM image file</li>
-</ul>
-<dl class="docutils">
-<dt>Returns a 2D array with the pixel data of the image. The first</dt>
-<dd>axis is the <cite>y</cite> value, the last the <cite>x</cite>.</dd>
-</dl>
-<p>As a side effect, this function sets the global variables
-<cite>_dicom_spacing</cite> and <cite>_dicom_origin</cite> to a to a (3,) array with
-the pixel/slice spacing factors, resp. the origin, in order (x,y,z).
-It also sets the _dicom_slope, _dicom_intercept global variables.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="plugins.imagearray.readDicom">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">readDicom</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="headerlink" href="#plugins.imagearray.readDicom" title="Permalink to this definition">¶</a></dt>
-<dd><p>Load a DICOM image into a numpy array.</p>
-<p>This function uses the python-gdcm module to load a DICOM image
-into a numpy array. See also <code class="xref py py-func docutils literal notranslate"><span class="pre">loadImage_dicom()</span></code> for an
-equivalent using python-dicom.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>file</cite>: the name of a DICOM image file</li>
-</ul>
-<dl class="docutils">
-<dt>Returns a 2D array with the pixel data of the image. The first</dt>
-<dd>axis is the <cite>y</cite> value, the last the <cite>x</cite>.</dd>
-</dl>
-<p>As a side effect, this function sets the global variables
-<cite>_dicom_spacing</cite> and <cite>_dicom_origin</cite> to a to a (3,) array with
-the pixel/slice spacing factors, resp. the origin, in order (x,y,z).
-It also sets the _dicom_slope, _dicom_intercept global variables.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="plugins.imagearray.dicom2numpy">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">dicom2numpy</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#dicom2numpy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.dicom2numpy" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read a set of DICOM image files.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>files</cite>: a list of file names of dicom images of the same size,
-or a directory containing such images. In the latter case, all the
-DICOM images in the directory will be read.</li>
-</ul>
-<p>Returns a tuple of:</p>
-<ul class="simple">
-<li><cite>pixar</cite>: a 3D array with the pixel data of all the images. The first
-axis is the <cite>z</cite> value, the last the <cite>x</cite>.</li>
-<li><cite>scale</cite>: a (3,) array with the scaling factors, in order (x,y,z).</li>
-</ul>
-</dd></dl>
-
-<dl class="function">
 <dt id="plugins.imagearray.saveGreyImage">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">saveGreyImage</code><span class="sig-paren">(</span><em>a</em>, <em>f</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#saveGreyImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.saveGreyImage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Save a 2D int array as a grey image.</p>
@@ -425,6 +377,13 @@ the grey values of the pixels.</li>
 stored starting at the top. If your data already have the vertical axis
 downwards, use flip=False.</li>
 </ul>
+</dd></dl>
+
+<dl class="function">
+<dt id="plugins.imagearray.dicom2numpy">
+<code class="descclassname">plugins.imagearray.</code><code class="descname">dicom2numpy</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#dicom2numpy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.dicom2numpy" title="Permalink to this definition">¶</a></dt>
+<dd><p>Easy conversion of a set of dicom images to a numpy array</p>
+<p>Returns the picel array and the spacing.</p>
 </dd></dl>
 
 </div>
@@ -452,7 +411,7 @@ downwards, use flip=False.</li>
         <li class="right" >
           <a href="plugins.flavia.html" title="45. plugins.flavia —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -460,9 +419,9 @@ downwards, use flip=False.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

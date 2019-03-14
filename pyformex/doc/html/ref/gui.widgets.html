@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.5 documentation</title>
+    <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="software.html" title="25. software — software.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -814,24 +814,6 @@ specified in the dict.</li>
 </dd></dl>
 
 <dl class="class">
-<dt id="gui.widgets.InputForm">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputForm</code><a class="reference internal" href="../_modules/gui/widgets.html#InputForm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputForm" title="Permalink to this definition">¶</a></dt>
-<dd><p>An input form.</p>
-<p>The input form is a layout box in which the items are layed out
-vertically. The layout can also contain any number of tab widgets
-in which items can be layed out using tab pages.</p>
-</dd></dl>
-
-<dl class="class">
-<dt id="gui.widgets.ScrollForm">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ScrollForm</code><a class="reference internal" href="../_modules/gui/widgets.html#ScrollForm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ScrollForm" title="Permalink to this definition">¶</a></dt>
-<dd><p>An scrolling input form.</p>
-<p>The input form is a layout box in which the items are layed out
-vertically. The layout can also contain any number of tab widgets
-in which items can be layed out using tab pages.</p>
-</dd></dl>
-
-<dl class="class">
 <dt id="gui.widgets.InputGroup">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputGroup</code><span class="sig-paren">(</span><em>name</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputGroup"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputGroup" title="Permalink to this definition">¶</a></dt>
 <dd><p>A boxed group of InputItems.</p>
@@ -850,14 +832,29 @@ in which items can be layed out using tab pages.</p>
 </dd></dl>
 
 <dl class="class">
+<dt id="gui.widgets.InputHBox">
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputHBox</code><span class="sig-paren">(</span><em>name</em>, <em>hbox</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputHBox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputHBox" title="Permalink to this definition">¶</a></dt>
+<dd><p>A tab page in an input form.</p>
+</dd></dl>
+
+<dl class="class">
 <dt id="gui.widgets.InputTab">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputTab</code><span class="sig-paren">(</span><em>name</em>, <em>tab</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputTab"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputTab" title="Permalink to this definition">¶</a></dt>
 <dd><p>A tab page in an input form.</p>
 </dd></dl>
 
 <dl class="class">
+<dt id="gui.widgets.InputForm">
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputForm</code><a class="reference internal" href="../_modules/gui/widgets.html#InputForm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputForm" title="Permalink to this definition">¶</a></dt>
+<dd><p>An input form.</p>
+<p>The input form is a layout box in which the items are layed out
+vertically. The layout can also contain any number of tab widgets
+in which items can be layed out using tab pages.</p>
+</dd></dl>
+
+<dl class="class">
 <dt id="gui.widgets.InputDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputDialog</code><span class="sig-paren">(</span><em>items</em>, <em>caption=None</em>, <em>parent=None</em>, <em>flags=None</em>, <em>actions=None</em>, <em>default=None</em>, <em>store=None</em>, <em>prefix=''</em>, <em>autoprefix=False</em>, <em>flat=None</em>, <em>modal=None</em>, <em>enablers=[]</em>, <em>scroll=False</em>, <em>size=None</em>, <em>align_right=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputDialog</code><span class="sig-paren">(</span><em>items</em>, <em>caption=None</em>, <em>parent=None</em>, <em>flags=None</em>, <em>actions=None</em>, <em>default=None</em>, <em>store=None</em>, <em>prefix=''</em>, <em>autoprefix=False</em>, <em>flat=None</em>, <em>modal=None</em>, <em>enablers=[]</em>, <em>scroll=False</em>, <em>buttonsattop=False</em>, <em>size=None</em>, <em>align_right=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A dialog widget to interactively set the value of one or more items.</p>
 <p>Overview</p>
 <p>The pyFormex user has full access to the Qt4 framework on which the
@@ -923,15 +920,21 @@ layout is the widget layout where the input widgets will be added</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="gui.widgets.InputDialog.add_tab">
-<code class="descname">add_tab</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_tab"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_tab" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a Tab page of input items.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="gui.widgets.InputDialog.add_group">
 <code class="descname">add_group</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_group"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_group" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a group of input items.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.widgets.InputDialog.add_hbox">
+<code class="descname">add_hbox</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_hbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_hbox" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a hbox of input items.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.widgets.InputDialog.add_tab">
+<code class="descname">add_tab</code><span class="sig-paren">(</span><em>form</em>, <em>prefix</em>, <em>name</em>, <em>items</em>, <em>**extra</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.add_tab"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.add_tab" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a Tab page of input items.</p>
 </dd></dl>
 
 <dl class="method">
@@ -964,7 +967,7 @@ For a modal dialog, this is implicitely executed by getResults().</p>
 
 <dl class="method">
 <dt id="gui.widgets.InputDialog.acceptData">
-<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide.QtGui.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.acceptData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.acceptData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">acceptData</code><span class="sig-paren">(</span><em>result=PySide2.QtWidgets.QDialog.DialogCode.Accepted</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputDialog.acceptData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputDialog.acceptData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the dialog’s return value from the field values.</p>
 <p>This function is connected to the ‘accepted()’ signal.
 Modal dialogs should normally not need to call it.
@@ -1088,7 +1091,7 @@ it is set equal to the <cite>edit</cite>.</li>
 
 <dl class="method">
 <dt id="gui.widgets.TableModel.setData">
-<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.setData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.setData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#TableModel.setData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.TableModel.setData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 </dd></dl>
 
@@ -1158,7 +1161,7 @@ the data readonly.</li>
 
 <dl class="method">
 <dt id="gui.widgets.ArrayModel.setData">
-<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.setData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.setData" title="Permalink to this definition">¶</a></dt>
+<code class="descname">setData</code><span class="sig-paren">(</span><em>index</em>, <em>value</em>, <em>role=PySide2.QtCore.Qt.ItemDataRole.EditRole</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ArrayModel.setData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ArrayModel.setData" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set the value of an individual table element.</p>
 </dd></dl>
 
@@ -1231,7 +1234,7 @@ adjust the column widths.</p>
 
 <dl class="class">
 <dt id="gui.widgets.FileDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">FileDialog</code><span class="sig-paren">(</span><em>path='.'</em>, <em>pattern='*'</em>, <em>exist=False</em>, <em>multi=False</em>, <em>dir=False</em>, <em>compr=False</em>, <em>button=None</em>, <em>sidebar=None</em>, <em>caption=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">FileDialog</code><span class="sig-paren">(</span><em>path='.'</em>, <em>pattern='*'</em>, <em>exist=False</em>, <em>multi=False</em>, <em>dir=False</em>, <em>compr=False</em>, <em>button=None</em>, <em>sidebar=None</em>, <em>caption=None</em>, <em>native=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A file selection dialog.</p>
 <p>The FileDialog dialog is a special purpose complex dialog widget
 that allows to interactively select a file or directory from the file
@@ -1276,6 +1279,30 @@ existing files can be selected.</p>
 </li>
 </ul>
 <dl class="method">
+<dt id="gui.widgets.FileDialog.setFilters">
+<code class="descname">setFilters</code><span class="sig-paren">(</span><em>patterns</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog.setFilters"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog.setFilters" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set filter based on name patterns.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>patterns</strong> (<em>list of str</em>) – Each string has the format ‘DESCRIPTION (PATTERNS)’
+where DESCRIPTION is a text describing the file type
+and PATTERNS is one or more filename matching patterns,
+separated by blanks.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.fileDescriptions()</span></code></dt>
+<dd>predefined patterns for most common file types.</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="gui.widgets.FileDialog.value">
 <code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the selected value</p>
@@ -1311,7 +1338,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 
 <dl class="class">
 <dt id="gui.widgets.GeometryFileDialog">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>sep=' '</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#GeometryFileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.GeometryFileDialog" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>mode='binary'</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#GeometryFileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.GeometryFileDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>A file selection dialog specialized for opening pgf files.</p>
 <dl class="method">
 <dt id="gui.widgets.GeometryFileDialog.getResults">
@@ -1319,7 +1346,7 @@ Returns None if the user hits CANCEL or ESC.</p>
 <dd><p>Ask the user to fill in the dialog.</p>
 <p>Returns a Dict or dict.
 If the user accepts the results, a Dict with the following entries
-is returned: fn, acc, and optional sep, cpr, cvt
+is returned: fn, acc, and optional mod, cpr, cvt
 If the user hits CANCEL or ESC, an empty dict is returned.</p>
 </dd></dl>
 
@@ -1333,7 +1360,7 @@ If the user hits CANCEL or ESC, an empty dict is returned.</p>
 
 <dl class="class">
 <dt id="gui.widgets.ProjectSelection">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ProjectSelection</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ProjectSelection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ProjectSelection" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">ProjectSelection</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>compression=4</em>, <em>protocol=None</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#ProjectSelection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.ProjectSelection" title="Permalink to this definition">¶</a></dt>
 <dd><p>A file selection dialog specialized for opening projects.</p>
 <dl class="method">
 <dt id="gui.widgets.ProjectSelection.getResults">
@@ -1603,6 +1630,12 @@ be called is if the widget is destructed before the timer has finished.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="gui.widgets.hboxInputItem">
+<code class="descclassname">gui.widgets.</code><code class="descname">hboxInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>items=[]</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#hboxInputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.hboxInputItem" title="Permalink to this definition">¶</a></dt>
+<dd><p>A convenience function to create an InputItem dictionary</p>
+</dd></dl>
+
+<dl class="function">
 <dt id="gui.widgets.tabInputItem">
 <code class="descclassname">gui.widgets.</code><code class="descname">tabInputItem</code><span class="sig-paren">(</span><em>name</em>, <em>items=[]</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#tabInputItem"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.tabInputItem" title="Permalink to this definition">¶</a></dt>
 <dd><p>A convenience function to create an InputItem dictionary</p>
@@ -1755,7 +1788,7 @@ colors.RGBcolor</p>
         <li class="right" >
           <a href="software.html" title="25. software — software.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1763,9 +1796,9 @@ colors.RGBcolor</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

@@ -60,21 +60,21 @@ class CoordSys(object):
 
     Parameters
     ----------
-    oab: float array-like (3,3), optional
+    oab: float :term:`array_like` (3,3), optional
         Three non-collinear points O, A and B, that define the CoordSys
         in the following way: O is the origin of the coordinate system,
         A is a point along the positive first axis and B is a point B in
         the plane of the first two axes.
-    points: float array-like (4,3), optional
+    points: float :term:`array_like` (4,3), optional
         The CoordSys is specified by four points: the first three are
         points on the three coordinate axes, at distance +1 from the
         origin; the fourth point is the origin. The use of this parameter
         is deprecated. It can be replaced with `oab=points[3,0,1]`.
-    rot: float array-like (3,3), optional
+    rot: float :term:`array_like` (3,3), optional
         Rotation matrix that transforms the global global axes to be
         parallel to the constructed CoordSys. The user is responsible to
         make sure that `rot` is a proper orthonormal rotation matrix.
-    trl: float array-like (3,)
+    trl: float :term:`array_like` (3,)
         Translation vector that moves the global origin to the origin of the
         CoordSys, in other words, this is the origin of the new CoordSys
         in global coordinates.

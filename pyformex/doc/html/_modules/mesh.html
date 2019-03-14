@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>mesh &#8212; pyFormex 1.0.5 documentation</title>
+    <title>mesh &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -184,7 +184,7 @@
 <span class="sd">        A Connectivity object, defining the elements of the geometry</span>
 <span class="sd">        by indices into the ``coords`` Coords array. All values in elems</span>
 <span class="sd">        should be in the range 0 &lt;= value &lt; ncoords.</span>
-<span class="sd">    prop: int array-like, optional</span>
+<span class="sd">    prop: int :term:`array_like`, optional</span>
 <span class="sd">        1-dim int array with non-negative element property numbers.</span>
 <span class="sd">        If provided, :meth:`setProp` will be called to assign the</span>
 <span class="sd">        specified properties.</span>
@@ -281,6 +281,8 @@
 <span class="sd">               [ 0.  1.  0.]]</span>
 <span class="sd">      Elems: [[0 1 2]</span>
 <span class="sd">              [0 2 3]]</span>
+<span class="sd">    &gt;&gt;&gt; M.nelems(), M.ncoords(), M.nplex(), M.level(), M.elName()</span>
+<span class="sd">    (2, 4, 3, 2, &#39;tri3&#39;)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1">###################################################################</span>
     <span class="c1">## DEVELOPERS: ATTENTION</span>
@@ -402,6 +404,10 @@
 <div class="viewcode-block" id="Mesh.elType"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.elType">[docs]</a>    <span class="k">def</span> <span class="nf">elType</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the element type of the Mesh.</span>
 
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;4:0123&#39;).toMesh().elType()</span>
+<span class="sd">        &lt;class &#39;pyformex.elements.Quad4&#39;&gt;</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">eltype</span></div>
 
@@ -409,6 +415,10 @@
 <div class="viewcode-block" id="Mesh.elName"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.elName">[docs]</a>    <span class="k">def</span> <span class="nf">elName</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the element name of the Mesh.</span>
 
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; Formex(&#39;4:0123&#39;).toMesh().elName()</span>
+<span class="sd">        &#39;quad4&#39;</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">()</span></div>
 
@@ -485,125 +495,40 @@
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="Mesh.shallowCopy"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.shallowCopy">[docs]</a>    <span class="k">def</span> <span class="nf">shallowCopy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return a shallow copy.</span>
-
-<span class="sd">        A shallow copy of a Mesh is a Mesh object using the same data arrays</span>
-<span class="sd">        as the original Mesh. The only thing that can be changed is the</span>
-<span class="sd">        property array. This is a convenient method to use the same Mesh</span>
-<span class="sd">        with different property attributes.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Mesh.toFormex"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toFormex">[docs]</a>    <span class="k">def</span> <span class="nf">toFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Convert a Mesh to a Formex.</span>
-
-<span class="sd">        The Formex inherits the element property numbers and eltype from</span>
-<span class="sd">        the Mesh. Node property numbers however can not be translated to</span>
-<span class="sd">        the Formex data model.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">())</span></div>
-
-
-<div class="viewcode-block" id="Mesh.toMesh"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toMesh">[docs]</a>    <span class="k">def</span> <span class="nf">toMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Convert to a Mesh.</span>
-
-<span class="sd">        This just returns the Mesh object itself. It is provided as a</span>
-<span class="sd">        convenience for use in functions that want work on different Geometry</span>
-<span class="sd">        types.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Mesh.toSurface"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toSurface">[docs]</a>    <span class="k">def</span> <span class="nf">toSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Convert a Mesh to a TriSurface.</span>
-
-<span class="sd">        Only Meshes of level 2 (surface) and 3 (volume) can be converted to a</span>
-<span class="sd">        TriSurface. For a level 3 Mesh, the border Mesh is taken first.</span>
-<span class="sd">        A level 2 Mesh is converted to element type &#39;tri3&#39; and then to a</span>
-<span class="sd">        TriSurface.</span>
-<span class="sd">        The resulting TriSurface is only fully equivalent with the input</span>
-<span class="sd">        Mesh if the latter has element type &#39;tri3&#39;.</span>
-
-<span class="sd">        On success, returns a TriSurface corresponding with the input Mesh.</span>
-<span class="sd">        If the Mesh can not be converted to a TriSurface, an error is raised.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">pyformex.trisurface</span> <span class="k">import</span> <span class="n">TriSurface</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">()</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getBorderMesh</span><span class="p">()</span>
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert a Mesh of level </span><span class="si">%s</span><span class="s2"> to a Surface&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">())</span>
-
-        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Mesh.toCurve"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toCurve">[docs]</a>    <span class="k">def</span> <span class="nf">toCurve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">connect</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Convert a Mesh to a Curve.</span>
-
-<span class="sd">        If the element type is one of &#39;line*&#39; types, the Mesh is converted</span>
-<span class="sd">        to a Curve. The type of the returned Curve is dependent on the</span>
-<span class="sd">        element type of the Mesh:</span>
-
-<span class="sd">        - &#39;line2&#39;: PolyLine,</span>
-<span class="sd">        - &#39;line3&#39;: BezierSpline (degree 2),</span>
-<span class="sd">        - &#39;line4&#39;: BezierSpline (degree 3)</span>
-
-<span class="sd">        If connect is False, this is equivalent with ::</span>
-
-<span class="sd">          self.toFormex().toCurve()</span>
-
-<span class="sd">        Any other type will raise an exception.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;line2&#39;</span><span class="p">,</span> <span class="s1">&#39;line3&#39;</span><span class="p">,</span> <span class="s1">&#39;line4&#39;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="n">connect</span><span class="p">:</span>
-                <span class="c1"># BV: Does this work for all types?</span>
-                <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">connectedLineElems</span>
-
-                <span class="n">elems</span> <span class="o">=</span> <span class="n">connectedLineElems</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">elems</span><span class="p">)</span><span class="o">!=</span><span class="mi">1</span><span class="p">:</span>
-                    <span class="c1"># BV: We should return all connected parts</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert a Mesh to a single continuos curve&quot;</span> <span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">elems</span><span class="o">=</span><span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                    <span class="n">closed</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-                    <span class="c1"># BV: This should be done without conversion to Formex</span>
-                    <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">())</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">(</span><span class="n">closed</span><span class="o">=</span><span class="n">closed</span><span class="p">)</span>
-
-
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">closed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">(</span><span class="n">closed</span><span class="o">=</span><span class="n">closed</span><span class="p">)</span>
-
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert a Mesh of type &#39;</span><span class="si">%s</span><span class="s2">&#39; to a curve&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">())</span></div>
-
-
     <span class="k">def</span> <span class="nf">ndim</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="mi">3</span>
-<div class="viewcode-block" id="Mesh.level"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.level">[docs]</a>    <span class="k">def</span> <span class="nf">level</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the level of the elements in the Mesh</span>
 
-<span class="sd">        Returns the dimensionality of the elements: 0 (point), 1(line),</span>
-<span class="sd">        2 (surface), 3 (volume).</span>
+
+<div class="viewcode-block" id="Mesh.level"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.level">[docs]</a>    <span class="k">def</span> <span class="nf">level</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the level of the elements in the Mesh.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            The dimensionality of the elements: 0 (point), 1(line),</span>
+<span class="sd">            2 (surface), 3 (volume).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">ndim</span></div>
+
+
 <div class="viewcode-block" id="Mesh.nelems"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the number of elements in the Mesh&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
 <div class="viewcode-block" id="Mesh.nplex"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.nplex">[docs]</a>    <span class="k">def</span> <span class="nf">nplex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the plexitude of the elements in the Mesh&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
 <div class="viewcode-block" id="Mesh.ncoords"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.ncoords">[docs]</a>    <span class="k">def</span> <span class="nf">ncoords</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the number of nodes in the Mesh&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
     <span class="n">nnodes</span> <span class="o">=</span> <span class="n">ncoords</span>
     <span class="n">npoints</span> <span class="o">=</span> <span class="n">ncoords</span>
+
+
     <span class="k">def</span> <span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span>
 
@@ -659,12 +584,149 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
 
+<div class="viewcode-block" id="Mesh.shallowCopy"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.shallowCopy">[docs]</a>    <span class="k">def</span> <span class="nf">shallowCopy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return a shallow copy.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        prop: int :term:`array_like`, optional</span>
+<span class="sd">            1-dim int array with non-negative element property numbers.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A shallow copy of the Mesh, using the same data arrays</span>
+<span class="sd">            for ``coords`` and ``elems``. If ``prop`` was provided,</span>
+<span class="sd">            the new Mesh can have other property numbers.</span>
+<span class="sd">            This is a convenient method to use the same Mesh</span>
+<span class="sd">            with different property attributes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Mesh.toFormex"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toFormex">[docs]</a>    <span class="k">def</span> <span class="nf">toFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Convert a Mesh to a Formex.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Formex</span>
+<span class="sd">            A Formex equivalent with the calling Mesh. The Formex inherits</span>
+<span class="sd">            the element property numbers and eltype from the Mesh.</span>
+<span class="sd">            Drawing attributes and Fields are not transfered though.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="Mesh.toMesh"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toMesh">[docs]</a>    <span class="k">def</span> <span class="nf">toMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Convert to a Mesh.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            The Mesh itself. This is provided as a convenience for use</span>
+<span class="sd">            in functions that need to work on different Geometry types.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="Mesh.toSurface"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toSurface">[docs]</a>    <span class="k">def</span> <span class="nf">toSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Convert a Mesh to a TriSurface.</span>
+
+<span class="sd">        Only Meshes of level 2 (surface) and 3 (volume) can be converted to a</span>
+<span class="sd">        TriSurface. For a level 3 Mesh, the border Mesh is taken first.</span>
+<span class="sd">        A level 2 Mesh is converted to element type &#39;tri3&#39; and then to a</span>
+<span class="sd">        TriSurface.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        :class:`~trisurface.TriSurface`</span>
+<span class="sd">            A TriSurface corresponding with the input Mesh. If that has</span>
+<span class="sd">            eltype &#39;tri3&#39;, the resulting TriSurface is fully equivalent.</span>
+<span class="sd">            Otherwise, a triangular approximation is returned.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the Mesh can not be converted to a TriSurface.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.trisurface</span> <span class="k">import</span> <span class="n">TriSurface</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">()</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getBorderMesh</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert a Mesh of level </span><span class="si">%s</span><span class="s2"> to a Surface&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">())</span>
+
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Mesh.toCurve"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.toCurve">[docs]</a>    <span class="k">def</span> <span class="nf">toCurve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">connect</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Convert a Mesh to a Curve.</span>
+
+<span class="sd">        If the element type is one of &#39;line*&#39; types, the Mesh is converted</span>
+<span class="sd">        to a Curve. The type of the returned Curve is dependent on the</span>
+<span class="sd">        element type of the Mesh:</span>
+
+<span class="sd">        - &#39;line2&#39;: PolyLine,</span>
+<span class="sd">        - &#39;line3&#39;: BezierSpline (degree 2),</span>
+<span class="sd">        - &#39;line4&#39;: BezierSpline (degree 3)</span>
+
+<span class="sd">        If connect is False, this is equivalent to ::</span>
+
+<span class="sd">          self.toFormex().toCurve()</span>
+
+<span class="sd">        Any other type will raise an exception.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;line2&#39;</span><span class="p">,</span> <span class="s1">&#39;line3&#39;</span><span class="p">,</span> <span class="s1">&#39;line4&#39;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">connect</span><span class="p">:</span>
+                <span class="c1"># BV: Does this work for all types?</span>
+                <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">connectedLineElems</span>
+
+                <span class="n">elems</span> <span class="o">=</span> <span class="n">connectedLineElems</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">elems</span><span class="p">)</span><span class="o">!=</span><span class="mi">1</span><span class="p">:</span>
+                    <span class="c1"># BV: We should return all connected parts</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert a Mesh to a single continuos curve&quot;</span> <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">elems</span><span class="o">=</span><span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="n">closed</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+                    <span class="c1"># BV: This should be done without conversion to Formex</span>
+                    <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">())</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">(</span><span class="n">closed</span><span class="o">=</span><span class="n">closed</span><span class="p">)</span>
+
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">closed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">toCurve</span><span class="p">(</span><span class="n">closed</span><span class="o">=</span><span class="n">closed</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not convert a Mesh of type &#39;</span><span class="si">%s</span><span class="s2">&#39; to a curve&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">elName</span><span class="p">())</span></div>
+
+
 <div class="viewcode-block" id="Mesh.centroids"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.centroids">[docs]</a>    <span class="k">def</span> <span class="nf">centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the centroids of all elements of the Mesh.</span>
 
-<span class="sd">        The centroid of an element is the point whose coordinates</span>
-<span class="sd">        are the mean values of all points of the element.</span>
-<span class="sd">        The return value is a Coords object with nelems points.</span>
+<span class="sd">        The centroid of an element is the point with coordinates</span>
+<span class="sd">        equal to the average of those of all nodes of the element.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Coords</span>
+<span class="sd">            A Coords object with shape (:meth:`nelems`, 3), holding the</span>
+<span class="sd">            centroids of all the elements in the Mesh.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; rectangle(L=3,W=2,nl=3,nw=2).centroids()</span>
+<span class="sd">        Coords([[ 0.5,  0.5,  0. ],</span>
+<span class="sd">                [ 1.5,  0.5,  0. ],</span>
+<span class="sd">                [ 2.5,  0.5,  0. ],</span>
+<span class="sd">                [ 0.5,  1.5,  0. ],</span>
+<span class="sd">                [ 1.5,  1.5,  0. ],</span>
+<span class="sd">                [ 2.5,  1.5,  0. ]])</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
 
@@ -679,21 +741,8 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span><span class="o">.</span><span class="n">bboxes</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Mesh.getElems"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getElems">[docs]</a>    <span class="k">def</span> <span class="nf">getElems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Get the elems data.</span>
-
-<span class="sd">        Returns the element connectivity data as stored in the object.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span></div>
-
-
 <span class="c1">#######################################################################</span>
     <span class="c1">## Entity selection and mesh traversal ##</span>
-
-
-    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Mesh.getLowerEntitiesSelector&#39;</span><span class="p">,</span><span class="s1">&#39;Element.getEntities&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">getLowerEntitiesSelector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Mesh.getLowerEntities"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getLowerEntities">[docs]</a>    <span class="k">def</span> <span class="nf">getLowerEntities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">unique</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -720,6 +769,39 @@
 <span class="sd">        not have the requested entities (e.g. the &#39;point&#39; type).</span>
 <span class="sd">        If the eltype is not defined, or the requested entity level is</span>
 <span class="sd">        outside the range 0..3, the return value is None.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        level: return the dimensionality of the Mesh</span>
+<span class="sd">        :meth:`connectivity.Connectivity.insertLevel`: returns two tables:</span>
+<span class="sd">            elems vs. lower entities, lower enitites vs. nodes.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        Mesh with one &#39;quad4&#39; element and 4 nodes.</span>
+
+<span class="sd">        &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;)</span>
+
+<span class="sd">        The element defined in function of the nodes.</span>
+
+<span class="sd">        &gt;&gt;&gt; print(M.elems)</span>
+<span class="sd">        [[0 1 2 3]]</span>
+
+<span class="sd">        The edges of the element defined in function of the nodes.</span>
+
+<span class="sd">        &gt;&gt;&gt; print(M.getLowerEntities(-1))</span>
+<span class="sd">        [[0 1]</span>
+<span class="sd">         [1 2]</span>
+<span class="sd">         [2 3]</span>
+<span class="sd">         [3 0]]</span>
+
+<span class="sd">        And finally, the nodes themselves: not very useful, but works.</span>
+
+<span class="sd">        &gt;&gt;&gt; print(M.getLowerEntities(-2))</span>
+<span class="sd">        [[0]</span>
+<span class="sd">         [1]</span>
+<span class="sd">         [2]</span>
+<span class="sd">         [3]]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
         <span class="n">ent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
@@ -729,6 +811,14 @@
             <span class="n">ent</span> <span class="o">=</span> <span class="n">ent</span><span class="o">.</span><span class="n">removeDuplicate</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="n">ent</span></div>
+
+
+<div class="viewcode-block" id="Mesh.getElems"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getElems">[docs]</a>    <span class="k">def</span> <span class="nf">getElems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get the elems data.</span>
+
+<span class="sd">        Returns the element connectivity data as stored in the object.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span></div>
 
 
 <div class="viewcode-block" id="Mesh.getNodes"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getNodes">[docs]</a>    <span class="k">def</span> <span class="nf">getNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -987,7 +1077,7 @@
     <span class="k">def</span> <span class="nf">connectedTo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">entities</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Select the elements connected to specific lower entities.</span>
 
-<span class="sd">        `entities`: int or array_like, int. Entity selector.</span>
+<span class="sd">        `entities`: int or :term:`array_like`, int. Entity selector.</span>
 <span class="sd">        `level`: int. Entity level. Default 0 (nodes).</span>
 
 <span class="sd">        Returns a list of the numbers of the elements that contain at</span>
@@ -1008,20 +1098,24 @@
 <div class="viewcode-block" id="Mesh.adjacentTo"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.adjacentTo">[docs]</a>    <span class="k">def</span> <span class="nf">adjacentTo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">elements</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Select the elements adjacent to the specified elements.</span>
 
-<span class="sd">        `elements`: int or array_like, int. Element selector.</span>
+<span class="sd">        `elements`: int or :term:`array_like`, int. Element selector.</span>
 <span class="sd">        `level`: int. Entity level used to define adjacency. Default 0 (nodes).</span>
 
 <span class="sd">        Returns a list of all the elements in the Mesh adjacent</span>
 <span class="sd">        to any of the specified elements. The adjacency is defined</span>
 <span class="sd">        over nodes, edges or faces, depending on the `level`.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">(</span><span class="n">startat</span><span class="o">=</span><span class="n">elements</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">maxval</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">optim_mem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+        <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">elems</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">elems</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">level</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">elems</span><span class="o">.</span><span class="n">adjacentElements</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Mesh.reachableFrom"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.reachableFrom">[docs]</a>    <span class="k">def</span> <span class="nf">reachableFrom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">elements</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Select the elements reachable from the specified elements.</span>
 
-<span class="sd">        - `elements`: int or array_like, int. Element selector.</span>
+<span class="sd">        - `elements`: int or :term:`array_like`, int. Element selector.</span>
 <span class="sd">        - `level`: int. Specify how elements can be reached:</span>
 <span class="sd">          via node (0), edge (1) or face (2).</span>
 
@@ -1040,20 +1134,25 @@
 
 <span class="sd">        Two elements are said to be adjacent if they share a lower</span>
 <span class="sd">        entity of the specified level.</span>
-<span class="sd">        The level is one of the lower entities of the mesh.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        level: int</span>
+<span class="sd">            Hierarchic level of the geometric items connecting two elements:</span>
+<span class="sd">            0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than</span>
+<span class="sd">            the level of the Mesh itself make sense. Default is to consider</span>
+<span class="sd">            nodes as the connection between elements.</span>
+<span class="sd">        diflevel: int, optional</span>
+<span class="sd">            If &gt;= level, and smaller than the level of the Mesh itself,</span>
+<span class="sd">            elements that have a connection of this level are removed.</span>
+<span class="sd">            Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the</span>
+<span class="sd">            adjacency of elements by a node but not by an edge.</span>
 
-<span class="sd">        - `level`: hierarchy of the geometric items connecting two elements:</span>
-<span class="sd">          0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than</span>
-<span class="sd">          the elements of the Mesh itself make sense.</span>
-<span class="sd">        - `diflevel`: if &gt;= level, and smaller than the hierarchy of</span>
-<span class="sd">          self.elems, elements that have a connection of this level are removed.</span>
-<span class="sd">          Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the</span>
-<span class="sd">          adjacency of elements by a node but not by an edge.</span>
-
-<span class="sd">        Returns an Adjacency with integers specifying for each element</span>
-<span class="sd">        its neighbours connected by the specified geometrical subitems.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        adj: :class:`~adjacency.Adjacency`</span>
+<span class="sd">            An Adjaceny table specifying for each element its neighbours</span>
+<span class="sd">            connected by the specified geometrical subitems.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">diflevel</span> <span class="o">&gt;</span> <span class="n">level</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="n">level</span><span class="p">)</span><span class="o">.</span><span class="n">symdiff</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="n">diflevel</span><span class="p">))</span>
@@ -1065,7 +1164,7 @@
         <span class="k">return</span> <span class="n">elems</span><span class="o">.</span><span class="n">adjacency</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Mesh.frontWalk"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.frontWalk">[docs]</a>    <span class="k">def</span> <span class="nf">frontWalk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">startat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">frontinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">partinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">maxval</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">optim_mem</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Mesh.frontWalk"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.frontWalk">[docs]</a>    <span class="k">def</span> <span class="nf">frontWalk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">startat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">frontinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">partinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">maxval</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Visit all elements using a frontal walk.</span>
 
 <span class="sd">        In a frontal walk a forward step is executed simultanuously from all</span>
@@ -1074,32 +1173,43 @@
 <span class="sd">        both are connected by a lower entity of the specified level. Default</span>
 <span class="sd">        level is &#39;point&#39;.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        level: int</span>
+<span class="sd">            Hierarchy of the geometric items connecting two elements:</span>
+<span class="sd">            0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than</span>
+<span class="sd">            the elements of the Mesh itself make sense. There are no</span>
+<span class="sd">            connections on the upper level.</span>
+<span class="sd">        startat: int or list of ints</span>
+<span class="sd">            Initial element number(s) in the front.</span>
+<span class="sd">        frontinc: int</span>
+<span class="sd">            Increment for the front number on each frontal step.</span>
+<span class="sd">        partinc: int</span>
+<span class="sd">            Increment for the front number when the front gets empty and</span>
+<span class="sd">            a new part is started.</span>
+<span class="sd">        maxval: int</span>
+<span class="sd">            Maximum frontal value. If negative (default) the walk will</span>
+<span class="sd">            continue until all elements have been reached. If non-negative,</span>
+<span class="sd">            walking will stop as soon as the frontal value reaches this</span>
+<span class="sd">            maximum.</span>
 
-<span class="sd">        - `level`: hierarchy of the geometric items connecting two elements:</span>
-<span class="sd">          0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than</span>
-<span class="sd">          the elements of the Mesh itself make sense. There are no</span>
-<span class="sd">          connections on the upper level.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            An array of ints specifying for each element in which step</span>
+<span class="sd">            the element was reached by the walker.</span>
 
-<span class="sd">        The remainder of the parameters are like in</span>
-<span class="sd">        :meth:`adjacency.Adjacency.frontWalk`.</span>
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        :meth:`adjacency.Adjacency.frontWalk`</span>
 
-<span class="sd">        Returns an array of integers specifying for each element in which step</span>
-<span class="sd">        the element was reached by the walker.</span>
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;).subdivide(5,2)</span>
+<span class="sd">        &gt;&gt;&gt; print(M.frontWalk())</span>
+<span class="sd">        [0 1 2 3 4 1 1 2 3 4]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">optim_mem</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">elems</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">elems</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">level</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="k">return</span> <span class="n">elems</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">(</span><span class="n">startat</span><span class="o">=</span><span class="n">startat</span><span class="p">,</span> <span class="n">frontinc</span><span class="o">=</span><span class="n">frontinc</span><span class="p">,</span> <span class="n">partinc</span><span class="o">=</span><span class="n">partinc</span><span class="p">,</span> <span class="n">maxval</span><span class="o">=</span><span class="n">maxval</span><span class="p">)</span>
-
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># TODO:</span>
-            <span class="c1"># Might use more memory</span>
-            <span class="c1"># Might be faster ????</span>
-            <span class="c1"># Needs checking !!</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="n">level</span><span class="p">)</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">(</span><span class="n">startat</span><span class="o">=</span><span class="n">startat</span><span class="p">,</span> <span class="n">frontinc</span><span class="o">=</span><span class="n">frontinc</span><span class="p">,</span> <span class="n">partinc</span><span class="o">=</span><span class="n">partinc</span><span class="p">,</span> <span class="n">maxval</span><span class="o">=</span><span class="n">maxval</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="n">level</span><span class="p">)</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">(</span><span class="n">startat</span><span class="o">=</span><span class="n">startat</span><span class="p">,</span> <span class="n">frontinc</span><span class="o">=</span><span class="n">frontinc</span><span class="p">,</span> <span class="n">partinc</span><span class="o">=</span><span class="n">partinc</span><span class="p">,</span> <span class="n">maxval</span><span class="o">=</span><span class="n">maxval</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Mesh.maskedEdgeFrontWalk"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.maskedEdgeFrontWalk">[docs]</a>    <span class="k">def</span> <span class="nf">maskedEdgeFrontWalk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">startat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">frontinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">partinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">maxval</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
@@ -1357,12 +1467,12 @@
 
 <span class="sd">        Parameters:</span>
 
-<span class="sd">        - `parts`: int array-like with length equal to number of elements.</span>
+<span class="sd">        - `parts`: int :term:`array_like` with length equal to number of elements.</span>
 <span class="sd">          If specified, it will be used to split the Mesh into parts (see</span>
 <span class="sd">          :func:`splitProp`) and do the fuse operation per part.</span>
 <span class="sd">          Elements for which the value of `nparts` is negative will not</span>
 <span class="sd">          be involved in the fuse operations.</span>
-<span class="sd">        - `nodes`: int array-like: a list of node numbers. If specified,</span>
+<span class="sd">        - `nodes`: int :term:: a list of node numbers. If specified,</span>
 <span class="sd">          only these nodes will be involved in the fuse operation. This</span>
 <span class="sd">          option can not be used together with the `parts` option.</span>
 <span class="sd">        - Extra arguments for tuning the fuse operation are passed to the</span>
@@ -1442,8 +1552,6 @@
         <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
         <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
         <span class="n">hiinv</span> <span class="o">=</span> <span class="n">hi</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
-        <span class="c1">#~ fm = Mesh(self.coords, self.getLowerEntities(level, unique=True))</span>
-        <span class="c1">#~ mesh = Mesh(mesh.coords, mesh.getLowerEntities(level, unique=True))</span>
         <span class="n">fm</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">lo</span><span class="p">)</span>
         <span class="n">sel1</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
         <span class="n">mesh</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">sel1</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
@@ -1822,6 +1930,11 @@
 <div class="viewcode-block" id="Mesh.subdivide"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.subdivide">[docs]</a>    <span class="k">def</span> <span class="nf">subdivide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">ndiv</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Subdivide the elements of a Mesh.</span>
 
+<span class="sd">        Note</span>
+<span class="sd">        ----</span>
+<span class="sd">        This only works for some element types: &#39;line2&#39;, &#39;tri3&#39;, &#39;quad4&#39;,</span>
+<span class="sd">        &#39;hex8&#39;.</span>
+
 <span class="sd">        Parameters:</span>
 
 <span class="sd">        - `ndiv`: specifies the number (and place) of divisions (seeds)</span>
@@ -2042,7 +2155,7 @@
 <span class="sd">        a mask (a subset of elements). Walking is possible over nodes, edges or faces,</span>
 <span class="sd">        as specified in level.</span>
 
-<span class="sd">        - `startat`: int or array_like, int.</span>
+<span class="sd">        - `startat`: int or :term:`array_like`, int.</span>
 <span class="sd">        - `level`: int. Specify how elements can be reached:</span>
 <span class="sd">          via node (0), edge (1) or face (2).</span>
 <span class="sd">        - `mask`: a boolean array or index flagging the elements</span>
@@ -2074,7 +2187,7 @@
     <span class="c1">#</span>
 
 <div class="viewcode-block" id="Mesh.connect"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.connect">[docs]</a>    <span class="k">def</span> <span class="nf">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">coordslist</span><span class="p">,</span><span class="n">div</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">degree</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">loop</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Connect a sequence of toplogically congruent Meshes into a hypermesh.</span>
+        <span class="sd">&quot;&quot;&quot;Connect a sequence of topologically congruent Meshes into a hypermesh.</span>
 
 <span class="sd">        Parameters:</span>
 
@@ -2131,15 +2244,16 @@
 
 <span class="sd">          With this parameter the generated connections can be further</span>
 <span class="sd">          subdivided along the connection direction. `div` is either a</span>
-<span class="sd">          single input for the :func:`smartSeed` function, or a list thereof.</span>
+<span class="sd">          single input for :func:`~arraytools.smartSeed`,</span>
+<span class="sd">          or a list thereof.</span>
 <span class="sd">          In the latter case, the length of the list should be one less</span>
 <span class="sd">          than the length of the `coordslist`. Each pair of consecutive</span>
 <span class="sd">          items from the coordinate list will be connected using the</span>
 <span class="sd">          seeds generated by the corresponding value from `div`, passed to</span>
-<span class="sd">          :func:`smartSeed` with `start=1` parameter. Notice that if seed</span>
+<span class="sd">          :func:`~arraytools.smartSeed`.</span>
+<span class="sd">          Notice that if seed</span>
 <span class="sd">          values are specified directly as a list of floats, the list</span>
-<span class="sd">          should not contain the first value (0.0), while the final value</span>
-<span class="sd">          should be 1.0.</span>
+<span class="sd">          should start with a value 0.0 and end with 1.0.</span>
 
 <span class="sd">        - `eltype`: the element type of the constructed hypermesh. Normally,</span>
 <span class="sd">          this is set automatically from the base element type and the</span>
@@ -2180,7 +2294,7 @@
             <span class="n">div</span><span class="o">=</span><span class="p">[</span><span class="n">div</span><span class="p">]</span>
 
         <span class="c1"># now we should have list of: ints, tuples or floatlists</span>
-        <span class="n">div</span> <span class="o">=</span> <span class="p">[</span> <span class="n">smartSeed</span><span class="p">(</span><span class="n">divi</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">divi</span> <span class="ow">in</span> <span class="n">div</span> <span class="p">]</span>
+        <span class="n">div</span> <span class="o">=</span> <span class="p">[</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">divi</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">for</span> <span class="n">divi</span> <span class="ow">in</span> <span class="n">div</span> <span class="p">]</span>
         <span class="c1"># check length</span>
         <span class="n">nsteps</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">clist</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">degree</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">div</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -2225,8 +2339,8 @@
 <span class="sd">        div: smartseed</span>
 <span class="sd">            Specifies how the extruded direction will be subdivided in</span>
 <span class="sd">            elements. It can be anything that is acceptable as input for</span>
-<span class="sd">            the :func:`smartSeed` function.</span>
-<span class="sd">        dir: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">            :func:`~arraytools.smartSeed`.</span>
+<span class="sd">        dir: int (0,1,2) or float :term:`array_like` (3,)</span>
 <span class="sd">            The direction of the extrusion: either a global axis</span>
 <span class="sd">            number or a direction vector.</span>
 <span class="sd">        length: float</span>
@@ -2237,7 +2351,8 @@
 <span class="sd">        Mesh</span>
 <span class="sd">            A Mesh obtained by extruding the input Mesh over the</span>
 <span class="sd">            given ``length`` in direction ``dir``, subdividing this</span>
-<span class="sd">            length according to the seeds generated by ``smartSeed(div)``.</span>
+<span class="sd">            length according to the seeds generated</span>
+<span class="sd">            by ``smartSeed(div)``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -2250,7 +2365,7 @@
         <span class="k">if</span> <span class="n">isFloat</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
             <span class="c1"># Probably old style extrude parameters?</span>
             <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_mesh_extrude&quot;</span><span class="p">)</span>
-        <span class="n">t</span> <span class="o">=</span> <span class="n">smartSeed</span><span class="p">(</span><span class="n">div</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">div</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">degree</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">t2</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
             <span class="n">t</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">t</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">t2</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()])</span>
@@ -2697,11 +2812,16 @@
 
 
 <span class="c1">##########################################</span>
-    <span class="c1">## Field values ##</span>
+    <span class="c1">## Deprecated ##</span>
 
     <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Mesh.nodalToElement&#39;</span><span class="p">,</span><span class="s1">&#39;Field.convert&#39;</span><span class="p">)</span>
     <span class="k">def</span> <span class="nf">nodalToElement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">val</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;Mesh.getLowerEntitiesSelector&#39;</span><span class="p">,</span><span class="s1">&#39;Element.getEntities&#39;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">getLowerEntitiesSelector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
 
 
 <span class="c1">##########################################</span>
@@ -2774,239 +2894,25 @@
     <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="p">[</span><span class="n">Connectivity</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">eltype</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">elems</span><span class="p">)]</span></div>
 
 
-<div class="viewcode-block" id="unitAttractor"><a class="viewcode-back" href="../ref/mesh.html#mesh.unitAttractor">[docs]</a><span class="k">def</span> <span class="nf">unitAttractor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">e0</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">e1</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Moves values in the range 0..1 closer to or away from the limits.</span>
+<div class="viewcode-block" id="line2_wts"><a class="viewcode-back" href="../ref/mesh.html#mesh.line2_wts">[docs]</a><span class="k">def</span> <span class="nf">line2_wts</span><span class="p">(</span><span class="n">seed0</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Create weights for line2 subdivision.</span>
 
-<span class="sd">    - `x`: a list or array with values in the range 0.0 to 1.0.</span>
-<span class="sd">    - `e0`, `e1`: attractor parameters for the start, resp. the end of the</span>
-<span class="sd">      range. A value larger than zero will attract the points closer to the</span>
-<span class="sd">      corresponding endpoint, while a negative value will repulse them.</span>
-<span class="sd">      If two positive values are given, the middle part of the interval</span>
-<span class="sd">      will become sparsely populated.</span>
-
-<span class="sd">    .. note: This function is usually called from the :func:`seed` function,</span>
-<span class="sd">       passing an initially uniformly distributed set of points.</span>
-
-<span class="sd">    Example:</span>
-
-
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
-<span class="sd">    &gt;&gt;&gt; print(unitAttractor([0.,0.25,0.5,0.75,1.0],2.))</span>
-<span class="sd">    [ 0.     0.0039 0.0625 0.3164 1.    ]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="n">e0</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">e0</span>
-    <span class="n">e1</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">e1</span>
-    <span class="n">at0</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="n">e</span>
-    <span class="n">at1</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="mf">1.</span><span class="o">-</span><span class="p">(</span><span class="mf">1.</span><span class="o">-</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="n">e</span>
-    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">at1</span><span class="p">(</span><span class="n">at0</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e0</span><span class="p">),</span> <span class="n">e1</span><span class="p">)</span> <span class="o">+</span> <span class="n">at0</span><span class="p">(</span><span class="n">at1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e1</span><span class="p">),</span> <span class="n">e0</span><span class="p">))</span></div>
-
-
-<div class="viewcode-block" id="seed"><a class="viewcode-back" href="../ref/mesh.html#mesh.seed">[docs]</a><span class="k">def</span> <span class="nf">seed</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">e0</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">e1</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Create a list of seed values.</span>
-
-<span class="sd">    A seed list is a list of float values in the range 0.0 to 1.0.</span>
-<span class="sd">    It can be used to subdivide a line segment or to seed nodes</span>
-<span class="sd">    along lines for meshing purposes.</span>
-
-<span class="sd">    This function divides the unit interval in `n` parts, resulting</span>
-<span class="sd">    in `n+1` seed values. While the intervals are by default of equal</span>
-<span class="sd">    length, the `e0` and `e1` can be used to create unevenly spaced</span>
-<span class="sd">    seed values.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `n`: positive integer: the number of elements (yielding `n+1`</span>
-<span class="sd">      parameter values).</span>
-<span class="sd">    - `e0`, `e1`: attractor parameters for the start, resp. the end of the</span>
-<span class="sd">      range. A value larger than zero will attract the points closer to the</span>
-<span class="sd">      corresponding endpoint, while a negative value will repulse them.</span>
-<span class="sd">      If two positive values are given, the middle part of the interval</span>
-<span class="sd">      will become sparsely populated.</span>
-
-<span class="sd">    Returns a list of `n+1` float values in the range 0.0 to 1.0.</span>
-<span class="sd">    The values are in ascending order, starting with 0.0 and ending with 1.0.</span>
-
-<span class="sd">    See also :func: `seed1` for an analogue function with attractor at</span>
-<span class="sd">    one end and equidistant points at the other.</span>
-
-<span class="sd">    See also :func: `smartSeed` for an analogue function accepting a variety</span>
-<span class="sd">    of input.</span>
-
-<span class="sd">    Example:</span>
-
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
-<span class="sd">    &gt;&gt;&gt; print(seed(5,2.,2.))</span>
-<span class="sd">    [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">n</span>
-    <span class="k">return</span> <span class="n">unitAttractor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e0</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="seed1"><a class="viewcode-back" href="../ref/mesh.html#mesh.seed1">[docs]</a><span class="k">def</span> <span class="nf">seed1</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">nuni</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">e0</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Create a list of seed values.</span>
-
-<span class="sd">    A seed list is a list of float values in the range 0.0 to 1.0.</span>
-<span class="sd">    It can be used to subdivide a line segment or to seed nodes</span>
-<span class="sd">    along lines for meshing purposes.</span>
-
-<span class="sd">    This function divides the unit interval in `n` parts, resulting</span>
-<span class="sd">    in `n+1` seed values. While the intervals are by default of equal</span>
-<span class="sd">    length, the `nuni` and `e0` can be used to create unevenly spaced</span>
-<span class="sd">    seed values.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `n`: positive integer: the number of elements (yielding `n+1`</span>
-<span class="sd">      parameter values).</span>
-<span class="sd">    - `nuni`: 0..n-1: number of intervals at the end of the range that</span>
-<span class="sd">      will have equal length. If n &lt; 2, this funnction is equivalent</span>
-<span class="sd">      with seed(n,e0,0.0).</span>
-<span class="sd">    - `e0` : float: attractor for the start of the range.</span>
-<span class="sd">      A value larger than zero will attract the points closer to the</span>
-<span class="sd">      startpoint, while a negative value will repulse them.</span>
-
-<span class="sd">    Returns a list of `n+1` float values in the range 0.0 to 1.0.</span>
-<span class="sd">    The values are in ascending order, starting with 0.0 and ending with 1.0.</span>
-
-<span class="sd">    See also :func: `seed` for an analogue function with attractors at</span>
-<span class="sd">    both ends of the range.</span>
-
-<span class="sd">    Example:</span>
-
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
-<span class="sd">    &gt;&gt;&gt; S = seed1(5,0,1.)</span>
-<span class="sd">    &gt;&gt;&gt; print(S)</span>
-<span class="sd">    [ 0.   0.04 0.16 0.36 0.64 1.  ]</span>
-<span class="sd">    &gt;&gt;&gt; print(S[1:]-S[:-1])</span>
-<span class="sd">    [ 0.04 0.12 0.2  0.28 0.36]</span>
-<span class="sd">    &gt;&gt;&gt; S = seed1(5,2,1.)</span>
-<span class="sd">    &gt;&gt;&gt; print(S)</span>
-<span class="sd">    [ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]</span>
-<span class="sd">    &gt;&gt;&gt; print(S[1:]-S[:-1])</span>
-<span class="sd">    [ 0.0435 0.1304 0.2174 0.3043 0.3043]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">nuni</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="n">seeds</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">e0</span><span class="p">,</span><span class="mf">0.</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">n0</span> <span class="o">=</span> <span class="n">n</span><span class="o">-</span><span class="n">nuni</span><span class="o">+</span><span class="mi">1</span>
-        <span class="n">seeds</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span><span class="n">e0</span><span class="p">,</span><span class="mf">0.</span><span class="p">)</span>
-        <span class="n">length</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
-        <span class="n">seeds2</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">nuni</span><span class="p">)</span> <span class="o">*</span> <span class="n">length</span>
-        <span class="n">seeds</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">seeds</span><span class="p">,</span><span class="n">seeds2</span><span class="p">])</span>
-    <span class="n">seeds</span> <span class="o">/=</span> <span class="nb">float</span><span class="p">(</span><span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">seeds</span></div>
-
-
-<div class="viewcode-block" id="smartSeed"><a class="viewcode-back" href="../ref/mesh.html#mesh.smartSeed">[docs]</a><span class="k">def</span> <span class="nf">smartSeed</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Create a list of seed values.</span>
-
-<span class="sd">    Like the :func:`seed` function, this function creates a list of float</span>
-<span class="sd">    values in the range 0.0 to 1.0. It accepts however a variety of inputs,</span>
-<span class="sd">    making it the prefered choice when it is not known in advance how the</span>
-<span class="sd">    user wants to control the seeds: automatically created or self specified.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `n`: can be one of the following:</span>
-
-<span class="sd">      - a positive integer: returns `seed(n)`,</span>
-<span class="sd">      - a tuple (n,), (n,e0) or (n,e0,e1): returns `seed(*n)`,</span>
-<span class="sd">      - a list or array of floats: returns the input parameter as is.</span>
-
-<span class="sd">    - `start`: 0 or 1: The default (0) makes the full list created by</span>
-<span class="sd">      `seed()` to be returned. If 1, the first value (0.0) is omitted:</span>
-<span class="sd">      this can be useful when creating seeds over multiple adjacent</span>
-<span class="sd">      intervals.</span>
-
-<span class="sd">    Example:</span>
-
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
-<span class="sd">    &gt;&gt;&gt; print(smartSeed(5))</span>
-<span class="sd">    [ 0.  0.2 0.4 0.6 0.8 1. ]</span>
-<span class="sd">    &gt;&gt;&gt; print(smartSeed((5,2.,1.)))</span>
-<span class="sd">    [ 0.     0.01   0.1092 0.3701 0.7504 1.    ]</span>
-<span class="sd">    &gt;&gt;&gt; print(smartSeed([0.0,0.2,0.3,0.4,0.8,1.0]))</span>
-<span class="sd">    [ 0.  0.2  0.3  0.4  0.8  1. ]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">seed</span><span class="p">(</span><span class="n">n</span><span class="p">)[</span><span class="n">start</span><span class="p">:]</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">seed</span><span class="p">(</span><span class="o">*</span><span class="n">n</span><span class="p">)[</span><span class="n">start</span><span class="p">:]</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="n">ndarray</span><span class="p">)):</span>
-        <span class="k">return</span> <span class="n">asarray</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an integer, tuple or list; got </span><span class="si">%s</span><span class="s2"> = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">n</span><span class="p">))</span></div>
-
-<span class="c1">#</span>
-<span class="c1"># Local utilities for support of the subdivide method:</span>
-<span class="c1"># TODO:   move these to elements.py ??</span>
-<span class="c1">#</span>
-
-
-<div class="viewcode-block" id="gridpoints"><a class="viewcode-back" href="../ref/mesh.html#mesh.gridpoints">[docs]</a><span class="k">def</span> <span class="nf">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span><span class="n">seed1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">seed2</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Create weights for 1D, 2D or 3D element coordinates.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - &#39;seed0&#39; : int or list of floats . It specifies divisions along</span>
-<span class="sd">      the first parametric direction of the element</span>
-
-<span class="sd">    - &#39;seed1&#39; : int or list of floats . It specifies divisions along</span>
-<span class="sd">      the second parametric direction of the element</span>
-
-<span class="sd">    - &#39;seed2&#39; : int or list of floats . It specifies divisions along</span>
-<span class="sd">      the third parametric direction of the element</span>
-
-<span class="sd">    If these parameters are integer values the divisions will be equally</span>
-<span class="sd">    spaced between 0 and 1.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    seed0: int or list of floats</span>
+<span class="sd">        The subdivisions along the first parametric direction of the element.</span>
+<span class="sd">        If an int, the subdivisions will be equally spaced between 0 and 1</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-
+<span class="sd">    &gt;&gt;&gt; line2_wts(4)</span>
+<span class="sd">    array([[ 0.  ,  1.  ],</span>
+<span class="sd">           [ 0.25,  0.75],</span>
+<span class="sd">           [ 0.5 ,  0.5 ],</span>
+<span class="sd">           [ 0.75,  0.25],</span>
+<span class="sd">           [ 1.  ,  0.  ]])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">seed0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="n">seed0</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
-        <span class="n">sh</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">seed1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed1</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="n">seed1</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
-        <span class="n">sh</span> <span class="o">=</span> <span class="mi">4</span>
-        <span class="n">x1</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
-        <span class="n">y1</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
-        <span class="n">x0</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">x1</span>
-        <span class="n">y0</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">y1</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">dstack</span><span class="p">([</span><span class="n">outer</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">x0</span><span class="p">),</span> <span class="n">outer</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">),</span> <span class="n">outer</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">x1</span><span class="p">),</span> <span class="n">outer</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">x0</span><span class="p">)])</span>
-    <span class="k">if</span> <span class="n">seed2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed2</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="n">seed2</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">seed2</span><span class="p">)</span>
-        <span class="n">sh</span> <span class="o">=</span> <span class="mi">8</span>
-        <span class="n">z1</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed2</span><span class="p">)</span>
-        <span class="n">z0</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">z1</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">dstack</span><span class="p">([</span><span class="n">dstack</span><span class="p">([</span><span class="n">outer</span><span class="p">(</span><span class="n">pts</span><span class="p">[:,:,</span> <span class="n">ipts</span><span class="p">],</span> <span class="n">zz</span><span class="p">)</span> <span class="k">for</span> <span class="n">ipts</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])])</span> <span class="k">for</span> <span class="n">zz</span> <span class="ow">in</span> <span class="p">[</span><span class="n">z0</span><span class="p">,</span> <span class="n">z1</span><span class="p">]</span> <span class="p">])</span>
-    <span class="k">return</span> <span class="n">pts</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">sh</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span></div>
-
-
-<span class="c1"># TODO: remove or document in subdivide, fix docstring</span>
-<div class="viewcode-block" id="line2_wts"><a class="viewcode-back" href="../ref/mesh.html#mesh.line2_wts">[docs]</a><span class="k">def</span> <span class="nf">line2_wts</span><span class="p">(</span><span class="n">seed0</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot; Create weights for line2 subdivision.</span>
-
-<span class="sd">        Parameters:</span>
-
-<span class="sd">        - &#39;seed0&#39; : int or list of floats . It specifies divisions along the</span>
-<span class="sd">          first parametric direction of the element</span>
-
-<span class="sd">        If these parametes are integer values the divisions will be equally spaced between  0 and 1</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">wts</span> <span class="o">=</span> <span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
+    <span class="n">wts</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">wts</span><span class="p">,</span><span class="mi">1</span><span class="o">-</span><span class="n">wts</span><span class="p">])</span></div>
 
 
@@ -3049,9 +2955,9 @@
 <span class="sd">    If these parameters are integer values the divisions will be equally</span>
 <span class="sd">    spaced between  0 and 1</span>
 
-<span class="sd">    This is equivalent with `gridpoints(seed0, seed1)`.</span>
+<span class="sd">    This is equivalent with `~arraytools.gridpoints(seed0, seed1)`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">at</span><span class="o">.</span><span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="quad4_els"><a class="viewcode-back" href="../ref/mesh.html#mesh.quad4_els">[docs]</a><span class="k">def</span> <span class="nf">quad4_els</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">):</span>
@@ -3088,9 +2994,9 @@
 <span class="sd">    The node and element numbers vary first in the x, then in the y direction.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Quad4</span>
-    <span class="n">seed0</span> <span class="o">=</span> <span class="n">smartSeed</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
-    <span class="n">seed1</span> <span class="o">=</span> <span class="n">smartSeed</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
-    <span class="n">wts</span> <span class="o">=</span> <span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">)</span>
+    <span class="n">seed0</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
+    <span class="n">seed1</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
+    <span class="n">wts</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">)</span>
     <span class="n">n0</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
     <span class="n">n1</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
     <span class="n">E</span> <span class="o">=</span> <span class="n">Quad4</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
@@ -3122,7 +3028,7 @@
 <span class="sd">    If these parametes are integer values the divisions will be equally</span>
 <span class="sd">    spaced between  0 and 1</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">,</span> <span class="n">seed2</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">at</span><span class="o">.</span><span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">,</span> <span class="n">seed2</span><span class="p">)</span></div>
 
 
 
@@ -3136,7 +3042,7 @@
     <span class="k">return</span> <span class="n">els</span></div>
 
 
-<div class="viewcode-block" id="rectangle"><a class="viewcode-back" href="../ref/mesh.html#mesh.rectangle">[docs]</a><span class="k">def</span> <span class="nf">rectangle</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">nl</span><span class="p">,</span> <span class="n">nw</span><span class="p">):</span>
+<div class="viewcode-block" id="rectangle"><a class="viewcode-back" href="../ref/mesh.html#mesh.rectangle">[docs]</a><span class="k">def</span> <span class="nf">rectangle</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">W</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">nl</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nw</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a plane rectangular mesh of quad4 elements.</span>
 
 <span class="sd">    Parameters:</span>
@@ -3175,16 +3081,15 @@
     <span class="n">trf0</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="n">X0</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
     <span class="n">trf1</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="n">X0</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">3</span><span class="p">]])</span>
 
-    <span class="n">seedr</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">nr</span><span class="p">,</span> <span class="n">e0</span><span class="p">)</span>
-    <span class="n">seedl</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">nl</span><span class="p">)</span>
-    <span class="n">seedw</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">nw</span><span class="p">)</span>
+    <span class="n">seedr</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">((</span><span class="n">nr</span><span class="p">,</span> <span class="n">e0</span><span class="p">))</span>
+    <span class="n">seedl</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">nl</span><span class="p">)</span>
+    <span class="n">seedw</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">nw</span><span class="p">)</span>
     <span class="n">gridl</span> <span class="o">=</span> <span class="n">quadgrid</span><span class="p">(</span><span class="n">seedr</span><span class="p">,</span> <span class="n">seedl</span><span class="p">)</span><span class="o">.</span><span class="n">resized</span><span class="p">([</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
     <span class="n">gridw</span> <span class="o">=</span> <span class="n">quadgrid</span><span class="p">(</span><span class="n">seedr</span><span class="p">,</span> <span class="n">seedw</span><span class="p">)</span><span class="o">.</span><span class="n">resized</span><span class="p">([</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
 
     <span class="n">gridl</span> <span class="o">=</span> <span class="n">gridl</span><span class="o">.</span><span class="n">isopar</span><span class="p">(</span><span class="s1">&#39;quad9&#39;</span><span class="p">,</span> <span class="n">trf0</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
     <span class="n">gridw</span> <span class="o">=</span> <span class="n">gridw</span><span class="o">.</span><span class="n">isopar</span><span class="p">(</span><span class="s1">&#39;quad9&#39;</span><span class="p">,</span> <span class="n">trf1</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">gridl</span><span class="o">+</span><span class="n">gridw</span><span class="p">)</span><span class="o">.</span><span class="n">fuse</span><span class="p">()</span></div>
-
 
 
 <div class="viewcode-block" id="quadrilateral"><a class="viewcode-back" href="../ref/mesh.html#mesh.quadrilateral">[docs]</a><span class="k">def</span> <span class="nf">quadrilateral</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span><span class="p">):</span>
@@ -3318,7 +3223,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3326,9 +3231,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

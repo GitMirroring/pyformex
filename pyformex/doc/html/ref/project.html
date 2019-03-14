@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>18. project — project.py &#8212; pyFormex 1.0.5 documentation</title>
+    <title>18. project — project.py &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="simple.html" title="17. simple — Predefined geometries with a simple shape."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -84,7 +84,8 @@
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">18. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-project">18.1. Functions defined in module project</a></li>
+<li><a class="reference internal" href="#classes-defined-in-module-project">18.1. Classes defined in module project</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-project">18.2. Functions defined in module project</a></li>
 </ul>
 </li>
 </ul>
@@ -119,9 +120,17 @@
   <div class="section" id="module-project">
 <span id="project-project-py"></span><span id="sec-ref-project"></span><h1>18. <a class="reference internal" href="#module-project" title="project: project.py"><code class="xref py py-mod docutils literal notranslate"><span class="pre">project</span></code></a> — project.py<a class="headerlink" href="#module-project" title="Permalink to this headline">¶</a></h1>
 <p>Functions for managing a project in pyFormex.</p>
+<div class="section" id="classes-defined-in-module-project">
+<h2>18.1. Classes defined in module project<a class="headerlink" href="#classes-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
+<dl class="class">
+<dt id="project.Unpickler">
+<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Unpickler</code><span class="sig-paren">(</span><em>f</em>, <em>try_resolve=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Unpickler"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Unpickler" title="Permalink to this definition">¶</a></dt>
+<dd><p>Customized Unpickler class</p>
+</dd></dl>
+
 <dl class="class">
 <dt id="project.Project">
-<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Project</code><span class="sig-paren">(</span><em>filename=None</em>, <em>access='wr'</em>, <em>convert=True</em>, <em>signature='pyFormex 1.0.5 (1.0.5-a2-33-g6e9137fc)'</em>, <em>compression=5</em>, <em>binary=True</em>, <em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Project" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Project</code><span class="sig-paren">(</span><em>filename=None</em>, <em>access='wr'</em>, <em>convert=True</em>, <em>signature='pyFormex 1.0.5-r1 (release-1.0.5-65-g040d6ec0)'</em>, <em>compression=5</em>, <em>binary=True</em>, <em>data={}</em>, <em>protocol=3</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Project" title="Permalink to this definition">¶</a></dt>
 <dd><p>Project: a persistent storage of pyFormex data.</p>
 <p>A pyFormex Project is a regular Python dict that can contain named data
 of any kind, and can be saved to a file to create persistence over
@@ -158,8 +167,8 @@ and saving back your project files with newer pyFormex versions may help
 to avoid read-back problems over longer time.</p>
 <p class="last">For a problemless long time storage of Geometry type objects you may
 consider to write them to a pyFormex Geometry file (.pgf) instead, since
-this uses a stable ascii based format. It can (currently) not deal
-with other data types however.</p>
+this uses a stable ascii based format. It can however (currently) only
+store obects of class Geometry or one of its subclasses.</p>
 </div>
 <p>Parameters:</p>
 <ul>
@@ -318,18 +327,13 @@ of the data inside.</p>
 
 </dd></dl>
 
+</div>
 <div class="section" id="functions-defined-in-module-project">
-<h2>18.1. Functions defined in module project<a class="headerlink" href="#functions-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
+<h2>18.2. Functions defined in module project<a class="headerlink" href="#functions-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="project.find_class">
 <code class="descclassname">project.</code><code class="descname">find_class</code><span class="sig-paren">(</span><em>module</em>, <em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#find_class"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.find_class" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find a class whose name or module has changed</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="project.Unpickler">
-<code class="descclassname">project.</code><code class="descname">Unpickler</code><span class="sig-paren">(</span><em>f</em>, <em>try_resolve=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Unpickler"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Unpickler" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create an Unpickler object</p>
 </dd></dl>
 
 </div>
@@ -357,7 +361,7 @@ of the data inside.</p>
         <li class="right" >
           <a href="simple.html" title="17. simple — Predefined geometries with a simple shape."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -365,9 +369,9 @@ of the data inside.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

@@ -87,7 +87,7 @@ class Mesh(Geometry):
         A Connectivity object, defining the elements of the geometry
         by indices into the ``coords`` Coords array. All values in elems
         should be in the range 0 <= value < ncoords.
-    prop: int array-like, optional
+    prop: int :term:`array_like`, optional
         1-dim int array with non-negative element property numbers.
         If provided, :meth:`setProp` will be called to assign the
         specified properties.
@@ -492,7 +492,7 @@ class Mesh(Geometry):
 
         Parameters
         ----------
-        prop: int array-like, optional
+        prop: int :term:`array_like`, optional
             1-dim int array with non-negative element property numbers.
 
         Returns
@@ -980,7 +980,7 @@ class Mesh(Geometry):
     def connectedTo(self,entities,level=0):
         """Select the elements connected to specific lower entities.
 
-        `entities`: int or array_like, int. Entity selector.
+        `entities`: int or :term:`array_like`, int. Entity selector.
         `level`: int. Entity level. Default 0 (nodes).
 
         Returns a list of the numbers of the elements that contain at
@@ -1001,7 +1001,7 @@ class Mesh(Geometry):
     def adjacentTo(self,elements,level=0):
         """Select the elements adjacent to the specified elements.
 
-        `elements`: int or array_like, int. Element selector.
+        `elements`: int or :term:`array_like`, int. Element selector.
         `level`: int. Entity level used to define adjacency. Default 0 (nodes).
 
         Returns a list of all the elements in the Mesh adjacent
@@ -1018,7 +1018,7 @@ class Mesh(Geometry):
     def reachableFrom(self,elements,level=0):
         """Select the elements reachable from the specified elements.
 
-        - `elements`: int or array_like, int. Element selector.
+        - `elements`: int or :term:`array_like`, int. Element selector.
         - `level`: int. Specify how elements can be reached:
           via node (0), edge (1) or face (2).
 
@@ -1370,12 +1370,12 @@ class Mesh(Geometry):
 
         Parameters:
 
-        - `parts`: int array-like with length equal to number of elements.
+        - `parts`: int :term:`array_like` with length equal to number of elements.
           If specified, it will be used to split the Mesh into parts (see
           :func:`splitProp`) and do the fuse operation per part.
           Elements for which the value of `nparts` is negative will not
           be involved in the fuse operations.
-        - `nodes`: int array-like: a list of node numbers. If specified,
+        - `nodes`: int :term:: a list of node numbers. If specified,
           only these nodes will be involved in the fuse operation. This
           option can not be used together with the `parts` option.
         - Extra arguments for tuning the fuse operation are passed to the
@@ -2058,7 +2058,7 @@ class Mesh(Geometry):
         a mask (a subset of elements). Walking is possible over nodes, edges or faces,
         as specified in level.
 
-        - `startat`: int or array_like, int.
+        - `startat`: int or :term:`array_like`, int.
         - `level`: int. Specify how elements can be reached:
           via node (0), edge (1) or face (2).
         - `mask`: a boolean array or index flagging the elements
@@ -2243,7 +2243,7 @@ class Mesh(Geometry):
             Specifies how the extruded direction will be subdivided in
             elements. It can be anything that is acceptable as input for
             :func:`~arraytools.smartSeed`.
-        dir: int (0,1,2) or float array-like (3,)
+        dir: int (0,1,2) or float :term:`array_like` (3,)
             The direction of the extrusion: either a global axis
             number or a direction vector.
         length: float

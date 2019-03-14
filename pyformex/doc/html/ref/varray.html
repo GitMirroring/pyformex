@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -220,7 +220,7 @@ the rows obtained by prepending each row with the row length.
 The caller should make sure these 1D data are consistent.</li>
 </ul>
 </li>
-<li><strong>ind</strong> (<em>1-dim int array-like</em><em>, </em><em>optional</em>) – This is only used when <cite>data</cite> is a pure concatenation of all rows.
+<li><strong>ind</strong> (1-dim int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – This is only used when <cite>data</cite> is a pure concatenation of all rows.
 It holds the position in <cite>data</cite> of the first element of each row.
 Its length is equal to the number of rows (<cite>nrows</cite>) or <cite>nrows+1</cite>.
 It is a non-decreasing series of integer values, starting with 0.
@@ -471,12 +471,6 @@ the rows to be returned.</td>
 </dd></dl>
 
 <dl class="method">
-<dt id="varray.Varray.next">
-<code class="descname">next</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#varray.Varray.next" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the next row of the Varray</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="varray.Varray.index">
 <code class="descname">index</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.index"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.index" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a selector to an index.</p>
@@ -556,7 +550,7 @@ unchanged.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>ind</strong> (<em>int</em><em> or </em><em>int array-like</em>) – Index in the flat data of the element(s) to remove.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>ind</strong> (<em>int</em><em> or </em><em>int :term:</em>) – Index in the flat data of the element(s) to remove.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Varray</em> – A Varray with the element(s) ind removed.</td>
 </tr>
@@ -713,7 +707,7 @@ expand is True). If sort is True, rows are sorted.</p>
         <li class="right" >
           <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -721,9 +715,9 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

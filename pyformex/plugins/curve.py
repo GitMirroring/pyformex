@@ -588,11 +588,11 @@ class Curve(Geometry):
         coords: Coords object
             The Coords object to be copied, possibly scaled and positioned
             at each point of the curve.
-        origin: float array-like (3,)
+        origin: float :term:`array_like` (3,)
             The local origin in the Coords. This is the point that will
             be positioned at the curve's points. It is also the center of
             scaling if `scale` is provided.
-        scale: float array-like, optional
+        scale: float :term:`array_like`, optional
             If provided, it should have the shape (npts,3). For each point
             of the curve, it specifies the three scaling factors to be used
             in the three coordinate directions on the `coords` for the copy
@@ -1520,12 +1520,12 @@ class BezierSpline(Curve):
 
     Parameters:
 
-    - `coords` : array_like (npoints,3)
+    - `coords` : :term:`array_like` (npoints,3)
       The points that are on the curve. For an open curve, npoints=nparts+1,
       for a closed curve, npoints = nparts.
       If not specified, the on-curve points should be included in the
       `control` argument.
-    - `deriv` : array_like (npoints,3) or (2,3) or a list of 2 values
+    - `deriv` : :term:`array_like` (npoints,3) or (2,3) or a list of 2 values
       one of which can be None and the other is a shape(3,) arraylike.
       If specified, it gives the direction of the curve at all points or at
       the endpoints only for a shape (2,3) array or only at one of the

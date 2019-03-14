@@ -1143,8 +1143,8 @@ def vtkCut(self, implicitdata, method=None):
             or a box (cuboid) defined by 4 points, a formex or a mesh. See _vtkBox.
         -  method ==  `boxplanes`  : Coords, Mesh or Formex. Coords array of shape (2,3) specifying
             minimal  and coordinates of the box. Formex or Mesh specifying one hexahedron. See _vtkPlanesBox.
-        -  method ==  `planes`  : points array-like of shape (npoints,3) and
-                normal vectors array-like of shape (npoints,3) defining the cutting planes.
+        -  method ==  `planes`  : points :term:`array_like` of shape (npoints,3) and
+                normal vectors :term:`array_like` of shape (npoints,3) defining the cutting planes.
         -  method ==  `surface`  : a closed convex manifold trisurface.
 
     - `method`: str or None. If string allowed values are `plane`, `sphere`,
@@ -1198,8 +1198,8 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
             or a box (cuboid) defined by 4 points, a formex or a mesh. See _vtkBox.
         -  method ==  `boxplanes`  : Coords, Mesh or Formex. Coords array of shape (2,3) specifying
             minimal  and coordinates of the box. Formex or Mesh specifying one hexahedron. See _vtkPlanesBox.
-        -  method ==  `planes`  : points array-like of shape (npoints,3) and
-                normal vectors array-like of shape (npoints,3) defining the cutting planes.
+        -  method ==  `planes`  : points :term:`array_like` of shape (npoints,3) and
+                normal vectors :term:`array_like` of shape (npoints,3) defining the cutting planes.
         -  method ==  `surface`  : a closed convex manifold trisurface.
 
     - `method`: str or None. If string allowed values are `plane`,`planes`, `sphere`,

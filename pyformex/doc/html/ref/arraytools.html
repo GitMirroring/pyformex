@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -141,14 +141,20 @@ of pyFormex without changes.</p>
 <h2>3.2. Variables defined in module arraytools<a class="headerlink" href="#variables-defined-in-module-arraytools" title="Permalink to this headline">¶</a></h2>
 <dl class="data">
 <dt id="arraytools.Float">
-<code class="descclassname">arraytools.</code><code class="descname">Float</code><em class="property"> = &lt;type 'numpy.float32'&gt;</em><a class="headerlink" href="#arraytools.Float" title="Permalink to this definition">¶</a></dt>
-<dd><p>32-bit floating-point number. Character code ‘f’. C float compatible.</p>
+<code class="descclassname">arraytools.</code><code class="descname">Float</code><em class="property"> = &lt;class 'numpy.float32'&gt;</em><a class="headerlink" href="#arraytools.Float" title="Permalink to this definition">¶</a></dt>
+<dd><p>Single-precision floating-point number type, compatible with C <code class="docutils literal notranslate"><span class="pre">float</span></code>.
+Character code: <code class="docutils literal notranslate"><span class="pre">'f'</span></code>.
+Canonical name: <code class="docutils literal notranslate"><span class="pre">np.single</span></code>.
+Alias <em>on this platform</em>: <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>: 32-bit-precision floating-point number type: sign bit, 8 bits exponent, 23 bits mantissa.</p>
 </dd></dl>
 
 <dl class="data">
 <dt id="arraytools.Int">
-<code class="descclassname">arraytools.</code><code class="descname">Int</code><em class="property"> = &lt;type 'numpy.int32'&gt;</em><a class="headerlink" href="#arraytools.Int" title="Permalink to this definition">¶</a></dt>
-<dd><p>32-bit integer. Character code ‘i’. C int compatible.</p>
+<code class="descclassname">arraytools.</code><code class="descname">Int</code><em class="property"> = &lt;class 'numpy.int32'&gt;</em><a class="headerlink" href="#arraytools.Int" title="Permalink to this definition">¶</a></dt>
+<dd><p>Signed integer type, compatible with C <code class="docutils literal notranslate"><span class="pre">int</span></code>.
+Character code: <code class="docutils literal notranslate"><span class="pre">'i'</span></code>.
+Canonical name: <code class="docutils literal notranslate"><span class="pre">np.intc</span></code>.
+Alias <em>on this platform</em>: <code class="docutils literal notranslate"><span class="pre">np.int32</span></code>: 32-bit signed integer (-2147483648 to 2147483647).</p>
 </dd></dl>
 
 <dl class="data">
@@ -385,7 +391,7 @@ of both arrays has the same length, or one of the shapes has a length
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – Anything that can be converted into a numpy array.</li>
+<li><strong>a</strong> – Anything that can be converted into a numpy array.</li>
 <li><strong>shape</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the shape of the array should match this value
 along each axis for which a nonzero value is specified. The
 length of the shape tuple should also match.</li>
@@ -414,7 +420,7 @@ provided parameters.</p>
 </table>
 <p class="rubric">Notes</p>
 <p>Currently, the only allowed conversion from an <code class="docutils literal notranslate"><span class="pre">allow</span></code> type to <code class="docutils literal notranslate"><span class="pre">kind</span></code>
-type, is ‘i’ to ‘f’. Thus specifiying <code class="docutils literal notranslate"><span class="pre">kind='f',</span> <span class="pre">allow='i'</span></code> will accept
+type, is to ‘f’. Thus specifiying <code class="docutils literal notranslate"><span class="pre">kind='f',</span> <span class="pre">allow='i'</span></code> will accept
 integer input but return float32 output.</p>
 <div class="admonition seealso">
 <p class="first admonition-title">See also</p>
@@ -430,7 +436,7 @@ integer input but return float32 output.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
 <span class="go">array([1, 2])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-<span class="go">array([ 1., 2.], dtype=float32)</span>
+<span class="go">array([ 1.,  2.])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">array([1, 2])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -476,7 +482,7 @@ range math:<cite>nmin &lt;= i &lt; nmax</cite>. Default range is [0,unlimited].<
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>nrs</strong> (<em>array-like</em><em>, </em><em>int</em>) – Input array with integers to check against provided limits.</li>
+<li><strong>nrs</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int) – Input array with integers to check against provided limits.</li>
 <li><strong>nmin</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – If not None, no value in <code class="docutils literal notranslate"><span class="pre">a</span></code> should be lower than this.</li>
 <li><strong>nmax</strong> (<em>-</em>) – </li>
 <li><strong>nmax</strong> – If provided, no value in <code class="docutils literal notranslate"><span class="pre">a</span></code> should be higher than this.</li>
@@ -510,13 +516,13 @@ the specified limmits.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – The array in wich to add an extra axis.</li>
+<li><strong>a</strong> – The array in wich to add an extra axis.</li>
 <li><strong>axis</strong> (<em>int</em>) – Position in the expanded array where the new axis is created.
 Should be in the range [-a.ndim,a.ndim].</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array-like</em> – Same type and data as <cite>a</cite>, but shape has one extra axis with length 1
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – Same type and data as <cite>a</cite>, but shape has one extra axis with length 1
 in the specified position.</p>
 </td>
 </tr>
@@ -558,7 +564,7 @@ with older pyFormex versions (&lt;= 1.0.4).</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – The array in which to extend n axis.</li>
+<li><strong>a</strong> – The array in which to extend n axis.</li>
 <li><strong>add</strong> (<em>int</em>) – The length over which the specified axis should grow.
 If add&lt;=0, the array is returned unchanged.</li>
 <li><strong>axis</strong> (<em>int</em>) – Position of the target axis in the array. Default is last (-1).</li>
@@ -566,7 +572,7 @@ If add&lt;=0, the array is returned unchanged.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>array-like</em> – Same type and data as <cite>a</cite>, but length of specified axis has been
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>term:</em> – Same type and data as <cite>a</cite>, but length of specified axis has been
 increased with a value <cite>add</cite> and the new elements are filled with
 the value <cite>fill</cite>.</p>
 </td>
@@ -600,8 +606,8 @@ the value <cite>fill</cite>.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – The array in which to reorder the elements.</li>
-<li><strong>order</strong> (<em>int array-like | str</em>) – <p>Specifies how to reorder the elements. It can be an integer index
+<li><strong>a</strong> – The array in which to reorder the elements.</li>
+<li><strong>order</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> | str) – <p>Specifies how to reorder the elements. It can be an integer index
 which should be a permutation of <cite>arange(a.shape[axis])</cite>. Each value
 in the index specified the old index of the elements that should be
 placed at its position. This is equivalent to <cite>a.take(order,axis)</cite>.</p>
@@ -617,7 +623,7 @@ Default is last (-1).</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array-like</em> – Same type and data as <cite>a</cite>, but the element planes are along <cite>axis</cite>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – Same type and data as <cite>a</cite>, but the element planes are along <cite>axis</cite>
 have been reordered.</p>
 </td>
 </tr>
@@ -640,13 +646,13 @@ have been reordered.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – The array in which to reorder the elements.</li>
+<li><strong>a</strong> – The array in which to reorder the elements.</li>
 <li><strong>axis</strong> (<em>int</em>) – The axis of the array along which the elements are to be reordered.
 Default is last (-1).</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array-like</em> – Same type and data as <cite>a</cite>, but the elements along <cite>axis</cite> are now
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – Same type and data as <cite>a</cite>, but the elements along <cite>axis</cite> are now
 in reversed order.</p>
 </td>
 </tr>
@@ -680,14 +686,14 @@ an indexing operation. Thus <strong>reverseAxis(A,-1)</strong> is equivalent to
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – First array</li>
-<li><strong>b</strong> (<em>array-like</em>) – Second array, with same type and shape as <cite>a</cite>, except that the first
+<li><strong>a</strong> – First array</li>
+<li><strong>b</strong> – Second array, with same type and shape as <cite>a</cite>, except that the first
 dimension may be one less than that of <cite>a</cite>, and if data type of <cite>b</cite>
 can be one that is convertible to that of <cite>a</cite>.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array-like</em> – An array with interleaved rows from <cite>a</cite> and <cite>b</cite>. The array has the
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – An array with interleaved rows from <cite>a</cite> and <cite>b</cite>. The array has the
 datatype of <cite>a</cite> and its first axis has the combined length of that
 of <cite>a</cite> and <cite>b</cite>.</p>
 </td>
@@ -718,7 +724,7 @@ the data of the array <cite>n</cite> times in the direction of the new axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – The input array.</li>
+<li><strong>a</strong> – The input array.</li>
 <li><strong>n</strong> (<em>int</em>) – Number of times to repeat the data in direction of <cite>axis</cite>.</li>
 <li><strong>axis</strong> (<em>int</em><em>, </em><em>optional</em>) – Position of the new axis in the expanded array. Should be
 in the range -a.ndim..a.ndim.</li>
@@ -774,8 +780,8 @@ of the specified axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em><em>, </em><em>1-dim</em>) – The input array. Can be a list or a single element.</li>
-<li><strong>n</strong> (<em>int array-like</em><em>, </em><em>1-dim</em>) – Number of times to repeat the corresponding value of <code class="docutils literal notranslate"><span class="pre">a</span></code>.
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 1-dim) – The input array. Can be a list or a single element.</li>
+<li><strong>n</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 1-dim) – Number of times to repeat the corresponding value of <code class="docutils literal notranslate"><span class="pre">a</span></code>.
 If <code class="docutils literal notranslate"><span class="pre">n</span></code> has less elements than <code class="docutils literal notranslate"><span class="pre">a</span></code>, it is reused until
 the end of <code class="docutils literal notranslate"><span class="pre">a</span></code> is reached.</li>
 </ul>
@@ -879,7 +885,7 @@ If nblk &gt;= n, returns range(n+1), thus all slices have length 1.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – Array to be divided in subarrays.</li>
+<li><strong>a</strong> – Array to be divided in subarrays.</li>
 <li><strong>nblk</strong> (<em>int</em>) – Number of subarrays to obtain. The subarrays will be
 of almost the same size.</li>
 <li><strong>axis</strong> (<em>int:</em>) – Axis along which to split the array (default 0)</li>
@@ -924,7 +930,7 @@ a list with only the original array is returned.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em>) – The data array for which to compute the minimum and maximum.</li>
+<li><strong>a</strong> – The data array for which to compute the minimum and maximum.</li>
 <li><strong>axis</strong> (<em>int</em>) – The array axis along which to compute the minimum and maximum.</li>
 </ul>
 </td>
@@ -959,7 +965,7 @@ the second holds the maximum value.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array_like</em><em>, </em><em>int</em><em> or </em><em>float</em>) – Input data.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int or float) – Input data.</li>
 <li><strong>min</strong> (<em>int</em><em> or </em><em>float</em><em>, </em><em>optional</em>) – The targeted minimum value in the array. Same type as <cite>a</cite>.
 If not provided, the minimum of a is used.</li>
 <li><strong>max</strong> (<em>int</em><em> or </em><em>float</em><em>, </em><em>optional</em>) – The targeted maximum value in the array. Same type as <cite>a</cite>.
@@ -993,7 +999,7 @@ the values have been linearly scaled to fill the specified range.</p>
 <span class="go">       [2, 4, 5]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">stretch</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">),</span><span class="nb">min</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">array([[ 2. ,  3.5,  5. ],</span>
-<span class="go">       [ 2. ,  3.5,  5. ]], dtype=float32)</span>
+<span class="go">       [ 2. ,  3.5,  5. ]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1027,6 +1033,61 @@ the first line of the array.</p>
 <span class="go">                 [2 3]]</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.array2str">
+<code class="descclassname">arraytools.</code><code class="descname">array2str</code><span class="sig-paren">(</span><em>a</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#array2str"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.array2str" title="Permalink to this definition">¶</a></dt>
+<dd><p>String representation of an array.</p>
+<p>This creates a string representation of an array. It is visually
+equivalent with numpy.ndarray.__repr__ without the dtype, except
+for ‘uint.’ types.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>This function can be used to set the default string representation
+of numpy arrays, using the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="n">np</span><span class="o">.</span><span class="n">set_string_function</span><span class="p">(</span><span class="n">array2str</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To reset it to the default, do:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">set_string_function</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="last">Because this reference manual was created with the default numpy
+routine replaced with ours, you will never see the dtype, except
+for uint types. See also the examples below.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>array</em>) – Any <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> object.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><em>The string representation of the array as created by its</em></li>
+<li><code class="docutils literal notranslate"><span class="pre">__repr__</span></code> method, except that the <code class="docutils literal notranslate"><span class="pre">dtype</span></code> is left away.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">array2str</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+<span class="go">array([0, 1, 2, 3, 4])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="go">array([0, 1, 2, 3, 4])</span>
+</pre></div>
+</div>
+<p>Reset the numpy string function to its default.
+&gt;&gt;&gt; np.set_string_function(None)
+&gt;&gt;&gt; a
+array([0, 1, 2, 3, 4], dtype=int8)</p>
+<p>Change back to ours.
+&gt;&gt;&gt; np.set_string_function(array2str)
+&gt;&gt;&gt; a
+array([0, 1, 2, 3, 4])</p>
 </dd></dl>
 
 <dl class="function">
@@ -1069,7 +1130,7 @@ alignment</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>fil</strong> (<em>file</em><em> or </em><em>str</em>) – Open file object or filename.</li>
-<li><strong>array</strong> (<em>array-like</em>) – The array to write to the file.</li>
+<li><strong>array</strong> – The array to write to the file.</li>
 <li><strong>sep</strong> (<em>str</em>) – If empty, the array is written in binary mode.
 If not empty, the array is written in text mode, with this
 string as separator between the elements.</li>
@@ -1507,8 +1568,8 @@ a single decimal digit.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis.</li>
-<li><strong>B</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis. Same shape
+<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>B</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
 <li><strong>axis</strong> (<em>int</em>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
@@ -1516,7 +1577,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array-like, shape as A and B with axis direction removed.</em> – The elements contain the dot product of the vectors of A and B at
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, shape as A and B with axis direction removed. – The elements contain the dot product of the vectors of A and B at
 that position.</p>
 </td>
 </tr>
@@ -1547,14 +1608,14 @@ in the direction of the specified axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
 <li><strong>axis</strong> (<em>int</em>) – Axis of A in which direction the vectors are layed out.
 Default is the last axis. A and B shoud have the same length
 along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array-like, shape of A with axis direction removed.</em> – The elements contain the length of the vector in A at that position.</p>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, shape of A with axis direction removed. – The elements contain the length of the vector in A at that position.</p>
 </td>
 </tr>
 </tbody>
@@ -1582,7 +1643,7 @@ along this axis.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
 <li><strong>axis</strong> (<em>int</em>) – Axis of A in which direction the vectors are layed out.</li>
 <li><strong>on_zeros</strong> (<em>'n'</em><em>, </em><em>'e'</em><em> or </em><em>'i'</em>) – <p>Specifies how to treat occurrences of zero length vectors (having
 all components equal to zero):</p>
@@ -1646,8 +1707,8 @@ if <code class="docutils literal notranslate"><span class="pre">return_length=Tr
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis.</li>
-<li><strong>B</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis. Same shape
+<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>B</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
 <li><strong>axis</strong> (<em>int</em>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
@@ -1655,7 +1716,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>float array-like, shape as A and B with axis direction removed.</em> – The elements contain the length of the projections of vectors of A
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, shape as A and B with axis direction removed. – The elements contain the length of the projections of vectors of A
 on the directions of the corresponding vectors of B.</p>
 </td>
 </tr>
@@ -1697,7 +1758,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array-like, same shape as A and B.</em> – The vectors in the axis direction are the vectors of A projected
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, same shape as A and B. – The vectors in the axis direction are the vectors of A projected
 on the direction of the corresponding vectors of B.</p>
 </td>
 </tr>
@@ -1734,8 +1795,8 @@ on the direction of the corresponding vectors of B.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis.</li>
-<li><strong>B</strong> (<em>float array-like</em>) – Array containing vectors in the direction of axis. Same shape
+<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>B</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
 <li><strong>axis</strong> (<em>int</em>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
@@ -1743,7 +1804,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array-like, same shape as A and B.</em> – The vectors in the axis direction are the components of the vectors
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, same shape as A and B. – The vectors in the axis direction are the components of the vectors
 of A orthogonal to the direction of the corresponding vectors of B.</p>
 </td>
 </tr>
@@ -1776,9 +1837,9 @@ of A orthogonal to the direction of the corresponding vectors of B.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>p</strong> (<em>float array-like with shape</em><em> (</em><em>ndim</em><em>,</em><em>)</em>) – Point to test against the boundaries.</li>
-<li><strong>mi</strong> (<em>float array-like with shape</em><em> (</em><em>ndim</em><em>,</em><em>)</em>) – Minimum values for the components of p</li>
-<li><strong>ma</strong> (<em>float array-like with shape</em><em> (</em><em>ndim</em><em>,</em><em>)</em>) – Maximum values for the components of p</li>
+<li><strong>p</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (ndim,)) – Point to test against the boundaries.</li>
+<li><strong>mi</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (ndim,)) – Minimum values for the components of p</li>
+<li><strong>ma</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (ndim,)) – Maximum values for the components of p</li>
 </ul>
 </td>
 </tr>
@@ -1809,7 +1870,7 @@ n-dimensional points (mi,ma).</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>v</strong> (<em>a single integer</em><em> or </em><em>a</em><em> (</em><em>3</em><em>,</em><em>) </em><em>shaped float array-like.</em>) – If an int, it specifies one of the global axes (0,1,2).
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>v</strong> (<em>a single integer</em><em> or </em><em>a</em><em> (</em><em>3</em><em>,</em><em>) </em><em>shaped float :term:.</em>) – If an int, it specifies one of the global axes (0,1,2).
 Else, it is a vector in 3D space.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>(3,) shaped float array</em> – A unit vector along the specified direction.</td>
@@ -1818,9 +1879,9 @@ Else, it is a vector in 3D space.</td>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unitVector</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="go">array([ 0.,  1.,  0.], dtype=float32)</span>
+<span class="go">array([ 0.,  1.,  0.])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">unitVector</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">4.</span><span class="p">])</span>
-<span class="go">array([ 0. ,  0.6,  0.8], dtype=float32)</span>
+<span class="go">array([ 0. ,  0.6,  0.8])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1835,7 +1896,7 @@ Else, it is a vector in 3D space.</td>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>angle</strong> (<em>float</em>) – Rotation angle, by default in degrees.</li>
-<li><strong>axis</strong> (<em>int</em><em> or </em><em>(</em><em>3</em><em>,</em><em>) </em><em>float array-like</em><em>, </em><em>optional</em>) – If not provided, a 2D rotation matrix is returned.
+<li><strong>axis</strong> (int or (3,) float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If not provided, a 2D rotation matrix is returned.
 If provided, it specifies the rotation axis in a 3D world. It is either
 one of 0,1,2, specifying a global axis, or a vector with 3 components
 specifying an axis through the origin. The returned matrix is 3D.</li>
@@ -1883,7 +1944,7 @@ Shape is (3,3) if axis is specified, or (2,2) if not.</p>
 <code class="descclassname">arraytools.</code><code class="descname">rotationMatrix3</code><span class="sig-paren">(</span><em>rx</em>, <em>ry</em>, <em>rz</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#rotationMatrix3"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.rotationMatrix3" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a rotation matrix defined by three angles.</p>
 <p>This applies successive rotations about the 0, 1 and 2 axes, over
-the angles rx, ry and rx, respectively. These angles are also known
+the angles rx, ry and rz, respectively. These angles are also known
 as the cardan angles.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1934,7 +1995,7 @@ corresponding to the given rotation matrix.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>R</strong> (<em>(</em><em>3</em><em>,</em><em>3</em><em>) </em><em>float array_like</em>) – Rotation matrix for post multiplication (see Notes)</li>
+<li><strong>R</strong> ((3,3) float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Rotation matrix for post multiplication (see Notes)</li>
 <li><strong>angle_spec</strong> (<a class="reference internal" href="#arraytools.DEG" title="arraytools.DEG"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DEG</span></code></a>, <a class="reference internal" href="#arraytools.RAD" title="arraytools.RAD"><code class="xref py py-attr docutils literal notranslate"><span class="pre">RAD</span></code></a> or float, nonzero.) – Divisor applied to the resulting angles before returning.
 The default divisor DEG makes the angles be returned in
 degrees. Use RAD to get angles in radians.</li>
@@ -1998,7 +2059,7 @@ will then be the solution with rx==0.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>x</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – The rows contain the coordinates in 3D space of three non-colinear
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>x</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – The rows contain the coordinates in 3D space of three non-colinear
 points x0, x1, x2.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><strong>rotmat</strong> (<em>matrix(3,3)</em>) – Rotation matrix which transforms the global axes
@@ -2036,11 +2097,11 @@ point with the transpose of the rotation matrix.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rotmat</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
 <span class="go">array([[ 1.,  0.,  0.],</span>
 <span class="go">       [ 0.,  1.,  0.],</span>
-<span class="go">       [ 0.,  0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotmat</span><span class="p">(</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">array([[-0.71,  0.71,  0.  ],</span>
 <span class="go">       [-0.41, -0.41,  0.82],</span>
-<span class="go">       [ 0.58,  0.58,  0.58]], dtype=float32)</span>
+<span class="go">       [ 0.58,  0.58,  0.58]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">,</span><span class="n">c</span> <span class="o">=</span> <span class="n">sind</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="n">cosd</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">R</span> <span class="o">=</span> <span class="n">rotmat</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="n">c</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
@@ -2072,8 +2133,8 @@ transform the points x thus that:</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>x</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Original coordinates of three  non-colinear points.</li>
-<li><strong>y</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Final coordinates of the three points.</li>
+<li><strong>x</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – Original coordinates of three  non-colinear points.</li>
+<li><strong>y</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – Final coordinates of the three points.</li>
 </ul>
 </td>
 </tr>
@@ -2112,9 +2173,9 @@ by <code class="docutils literal notranslate"><span class="pre">(coords-x0)*rot+
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>u</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>array-like</em>) – Vector specifying the direction to which the global axis 0 should
+<li><strong>u</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Vector specifying the direction to which the global axis 0 should
 be rotated by the returned rotation matrix.</li>
-<li><strong>w</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>array-like</em>) – Vector that is not parallel to u. This vector is used to uniquely
+<li><strong>w</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Vector that is not parallel to u. This vector is used to uniquely
 define the resulting rotation. It will be equivalen to rotating
 first around <code class="docutils literal notranslate"><span class="pre">w</span></code>, until the target <code class="docutils literal notranslate"><span class="pre">u</span></code> lies in the plane
 of the rotated axis 0 and <code class="docutils literal notranslate"><span class="pre">w</span></code>, then rotated in that plane until
@@ -2148,31 +2209,31 @@ coordinates.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([[ 1.,  0.,  0.],</span>
 <span class="go">       [ 0.,  1.,  0.],</span>
-<span class="go">       [ 0.,  0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([[ 0.,  1.,  0.],</span>
 <span class="go">       [-1.,  0.,  0.],</span>
-<span class="go">       [ 0., -0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0., -0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.,  0.,  1.],</span>
 <span class="go">       [ 1.,  0.,  0.],</span>
-<span class="go">       [ 0.,  1.,  0.]], dtype=float32)</span>
+<span class="go">       [ 0.,  1.,  0.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.  ,  0.71,  0.71],</span>
 <span class="go">       [-1.  ,  0.  ,  0.  ],</span>
-<span class="go">       [ 0.  , -0.71,  0.71]], dtype=float32)</span>
+<span class="go">       [ 0.  , -0.71,  0.71]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.71,  0.  ,  0.71],</span>
 <span class="go">       [ 0.  ,  1.  ,  0.  ],</span>
-<span class="go">       [-0.71,  0.  ,  0.71]], dtype=float32)</span>
+<span class="go">       [-0.71,  0.  ,  0.71]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([[ 0.71,  0.71,  0.  ],</span>
 <span class="go">       [-0.71,  0.71,  0.  ],</span>
-<span class="go">       [ 0.  , -0.  ,  1.  ]], dtype=float32)</span>
+<span class="go">       [ 0.  , -0.  ,  1.  ]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.58,  0.58,  0.58],</span>
 <span class="go">       [-0.71,  0.71,  0.  ],</span>
-<span class="go">       [-0.41, -0.41,  0.82]], dtype=float32)</span>
+<span class="go">       [-0.41, -0.41,  0.82]])</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">rotMatrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
@@ -2190,9 +2251,9 @@ coordinates.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>array-like</em>) – Original vector.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>array-like</em>) – Direction of <code class="docutils literal notranslate"><span class="pre">vec1</span></code> after rotation.</li>
-<li><strong>upvec</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>array-like</em><em>, </em><em>optional</em>) – If provided, the rotation matrix will be such that the plane of
+<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Original vector.</li>
+<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Direction of <code class="docutils literal notranslate"><span class="pre">vec1</span></code> after rotation.</li>
+<li><strong>upvec</strong> ((3,) <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If provided, the rotation matrix will be such that the plane of
 vec2 and the rotated upvec will be parallel to the original upvec.
 If not provided, the rotation matrix will perform a rotation
 around the normal to the plane ov the two vectors.</li>
@@ -2223,61 +2284,61 @@ coordinates.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([[ 1.,  0.,  0.],</span>
 <span class="go">       [ 0.,  1.,  0.],</span>
-<span class="go">       [ 0.,  0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([[ 0.,  1.,  0.],</span>
 <span class="go">       [-1.,  0.,  0.],</span>
-<span class="go">       [ 0.,  0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.,  0.,  1.],</span>
 <span class="go">       [ 0.,  1.,  0.],</span>
-<span class="go">       [-1.,  0.,  0.]], dtype=float32)</span>
+<span class="go">       [-1.,  0.,  0.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.  ,  0.71,  0.71],</span>
 <span class="go">       [-0.71,  0.5 , -0.5 ],</span>
-<span class="go">       [-0.71, -0.5 ,  0.5 ]], dtype=float32)</span>
+<span class="go">       [-0.71, -0.5 ,  0.5 ]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.71,  0.  ,  0.71],</span>
 <span class="go">       [ 0.  ,  1.  ,  0.  ],</span>
-<span class="go">       [-0.71,  0.  ,  0.71]], dtype=float32)</span>
+<span class="go">       [-0.71,  0.  ,  0.71]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">array([[ 0.71,  0.71,  0.  ],</span>
 <span class="go">       [-0.71,  0.71,  0.  ],</span>
-<span class="go">       [ 0.  ,  0.  ,  1.  ]], dtype=float32)</span>
+<span class="go">       [ 0.  ,  0.  ,  1.  ]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.58,  0.58,  0.58],</span>
 <span class="go">       [-0.58,  0.79, -0.21],</span>
-<span class="go">       [-0.58, -0.21,  0.79]], dtype=float32)</span>
+<span class="go">       [-0.58, -0.21,  0.79]])</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 1.,  0.,  0.],</span>
 <span class="go">       [ 0.,  1.,  0.],</span>
-<span class="go">       [ 0.,  0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.,  1.,  0.],</span>
 <span class="go">       [-1.,  0.,  0.],</span>
-<span class="go">       [ 0.,  0.,  1.]], dtype=float32)</span>
+<span class="go">       [ 0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.,  0.,  1.],</span>
 <span class="go">       [ 1.,  0.,  0.],</span>
-<span class="go">       [ 0.,  1.,  0.]], dtype=float32)</span>
+<span class="go">       [ 0.,  1.,  0.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.  ,  0.71,  0.71],</span>
 <span class="go">       [-1.  ,  0.  ,  0.  ],</span>
-<span class="go">       [ 0.  , -0.71,  0.71]], dtype=float32)</span>
+<span class="go">       [ 0.  , -0.71,  0.71]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.71,  0.  ,  0.71],</span>
 <span class="go">       [ 0.  ,  1.  ,  0.  ],</span>
-<span class="go">       [-0.71,  0.  ,  0.71]], dtype=float32)</span>
+<span class="go">       [-0.71,  0.  ,  0.71]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.71,  0.71,  0.  ],</span>
 <span class="go">       [-0.71,  0.71,  0.  ],</span>
-<span class="go">       [ 0.  ,  0.  ,  1.  ]], dtype=float32)</span>
+<span class="go">       [ 0.  ,  0.  ,  1.  ]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">array([[ 0.58,  0.58,  0.58],</span>
 <span class="go">       [-0.71,  0.71,  0.  ],</span>
-<span class="go">       [-0.41, -0.41,  0.82]], dtype=float32)</span>
+<span class="go">       [-0.41, -0.41,  0.82]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2291,8 +2352,8 @@ coordinates.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em><em>, </em><em>2-dim</em>) – Array with shape (m,n).</li>
-<li><strong>b</strong> (<em>array-like</em><em>, </em><em>2-dim</em>) – Array with square shape (n,n).</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – Array with shape (m,n).</li>
+<li><strong>b</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – Array with square shape (n,n).</li>
 </ul>
 </td>
 </tr>
@@ -2324,8 +2385,8 @@ coordinates.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em><em>, </em><em>2-dim</em>) – Array with shape (n,m).</li>
-<li><strong>b</strong> (<em>array-like</em><em>, </em><em>2-dim</em>) – Array with square shape (n,n).</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – Array with shape (n,m).</li>
+<li><strong>b</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – Array with square shape (n,n).</li>
 </ul>
 </td>
 </tr>
@@ -2362,8 +2423,8 @@ to axes defined by the rotation matrix a.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>float array-like</em><em> (</em><em>n+1</em><em>,</em><em>nd</em><em>)</em>) – <cite>nd</cite>-dimensional coefficients of a polynom of degree <cite>n</cite> <code class="docutils literal notranslate"><span class="pre">n</span></code> <em>n</em> <strong>n</strong> in a scalar variable <cite>u</cite>. The coefficients are in order of increasing degree.</li>
-<li><strong>u</strong> (<em>float array-like</em><em> (</em><em>nu</em><em>)</em>) – Parametric values where the polynom is to be evaluated.</li>
+<li><strong>a</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (n+1,nd)) – <cite>nd</cite>-dimensional coefficients of a polynom of degree <cite>n</cite> <code class="docutils literal notranslate"><span class="pre">n</span></code> <em>n</em> <strong>n</strong> in a scalar variable <cite>u</cite>. The coefficients are in order of increasing degree.</li>
+<li><strong>u</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (nu)) – Parametric values where the polynom is to be evaluated.</li>
 </ul>
 </td>
 </tr>
@@ -2518,7 +2579,7 @@ position <cite>0..nval</cite>.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>index</strong> (<em>1-dim int array_like</em>) – Array with non-negative integer values.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>index</strong> (1-dim int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with non-negative integer values.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – A 1-dim int array with length equal to <cite>nval</cite>, where <cite>nval</cite>
 is the number of different values in <cite>index</cite>. The elements are
@@ -2554,7 +2615,7 @@ get a value -1 in the inverse index.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>index</strong> (<em>1-dim int array_like</em>) – Array with non-negative values, which all have to be unique.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>index</strong> (1-dim int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with non-negative values, which all have to be unique.
 It’s highest value is <cite>max = index.max()</cite>.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>1-dim int array</em> – Array with length <cite>max+1</cite>, with the position in <cite>index</cite> of each
@@ -2588,7 +2649,7 @@ sequential index, so that
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>array-like</em><em>, </em><em>int</em>) – List of integers to compute the cumulative sum for.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int) – List of integers to compute the cumulative sum for.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>array, int</em> – Array with <code class="docutils literal notranslate"><span class="pre">len(a)+1</span></code> integers holding the cumulative sum of the
 integers from <code class="docutils literal notranslate"><span class="pre">a</span></code> with a 0 prepended.</td>
@@ -2629,7 +2690,7 @@ the start and end of each block in the concatenation.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>array-like</em><em>, </em><em>1-dim</em>) – The data array, will be flattened if it is not 1-dim.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 1-dim) – The data array, will be flattened if it is not 1-dim.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><strong>mult</strong> (<em>1-dim int array</em>) – The multiplicity of the unique values in a</li>
@@ -2658,7 +2719,7 @@ with the same value.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int array-like</em><em>, </em><em>1-dim</em>) – Array with integer values to be split in subsets</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 1-dim) – Array with integer values to be split in subsets</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><strong>val</strong> (<em>array of ints</em>) – The unique values in <code class="docutils literal notranslate"><span class="pre">a</span></code>, sorted in increasing order.</li>
@@ -2707,8 +2768,8 @@ according to decreasing sum of weights in the set.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>1-dim int array-like</em>) – Input array containing non-negative integer sets to be sorted.</li>
-<li><strong>w</strong> (<em>1-dim int</em><em> or </em><em>float array-like</em><em>, </em><em>optional</em>) – If provided, it should have the same length as a. Each element of a
+<li><strong>a</strong> (<em>1-dim int :term:</em>) – Input array containing non-negative integer sets to be sorted.</li>
+<li><strong>w</strong> (1-dim int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If provided, it should have the same length as a. Each element of a
 will be attributed the corresponding weight.
 Specifying no weigth is equivalent to giving all elements the same
 weight.</li>
@@ -2782,7 +2843,7 @@ not included in the index.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>index</strong> (<em>1-dim array_like</em><em>, </em><em>of type int</em><em> or </em><em>bool.</em>) – If integer, the array contains non-negative numbers in the range(0,n)
+<li><strong>index</strong> (1-dim <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, of type int or bool.) – If integer, the array contains non-negative numbers in the range(0,n)
 and the return value will be the numbers in range(0,n) not included
 in index.
 If boolean, False value flag elements to be included (having a value
@@ -2824,7 +2885,7 @@ column, then on the second to resolve ties, etc..</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>array_like</em><em>, </em><em>2-dim</em>) – The array to be sorted</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – The array to be sorted</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array, 1-dim</em> – Index specifying the order in which the rows have to
 be taken to obtain an array sorted by columns.</td>
@@ -2910,7 +2971,7 @@ or -1 if their elements are not the same or not in the same order.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em><em>, </em><em>2-dim</em>) – The array in which to find the equal rows.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – The array in which to find the equal rows.</li>
 <li><strong>permutations</strong> (<em>str</em>) – <p>Defines which permutations of the row data are allowed while still
 considering the rows equal. Possible values are:</p>
 <ul>
@@ -3065,7 +3126,7 @@ rows for each of the rows of <code class="docutils literal notranslate"><span cl
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array-like</em><em>, </em><em>2-dim</em>) – Array from which to find the unique rows.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – Array from which to find the unique rows.</li>
 <li><strong>permutations</strong> (<em>bool</em>) – If True, rows which are permutations of the same data are considered
 equal. The default is to consider permutations as different.</li>
 <li><strong>roll</strong> (<em>bool</em>) – If True, rows which can be rolled into the same contents are
@@ -3323,7 +3384,7 @@ a group number.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>val</strong> (<em>1-dim array</em>) – Data values</li>
-<li><strong>gid</strong> (<em>1-dim int array-like</em>) – Array with same length as val, containing the group identifiers.</li>
+<li><strong>gid</strong> (<em>1-dim int :term:</em>) – Array with same length as val, containing the group identifiers.</li>
 </ul>
 </td>
 </tr>
@@ -3357,8 +3418,8 @@ obtained with <code class="docutils literal notranslate"><span class="pre">val[m
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float array-like</em>) – Array with 1 or n vectors in 3D space.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float array-like.</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:.</em>) – Array with 1 or n vectors in 3D space.</li>
 </ul>
 </td>
 </tr>
@@ -3411,8 +3472,8 @@ an axis with components NaN.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float array-like</em>) – Array with 1 or n vectors in 3D space.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float array-like.</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:.</em>) – Array with 1 or n vectors in 3D space.</li>
 </ul>
 </td>
 </tr>
@@ -3451,8 +3512,8 @@ an axis with components NaN.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float array-like</em>) – Array with 1 or n vectors in 3D space.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float array-like.</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:.</em>) – Array with 1 or n vectors in 3D space.</li>
 </ul>
 </td>
 </tr>
@@ -3547,7 +3608,7 @@ each pair of vectors (vec1,vec2).</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int</em><em> or </em><em>float array-like</em><em>(</em><em>..</em><em>,</em><em>2</em><em>,</em><em>2</em><em>)</em>) – Array containing one or more (2,2) square matrices.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int</em><em> or </em><em>float :term:</em><em>(</em><em>..</em><em>,</em><em>2</em><em>,</em><em>2</em><em>)</em>) – Array containing one or more (2,2) square matrices.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int or float number or array(…)</em> – The determinant(s) of the matrices. The result has the same type
 as the input array.</td>
@@ -3586,7 +3647,7 @@ as the input array.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int</em><em> or </em><em>float array-like</em><em>(</em><em>..</em><em>,</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Array containing one or more (3,3) square matrices.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int</em><em> or </em><em>float :term:</em><em>(</em><em>..</em><em>,</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Array containing one or more (3,3) square matrices.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int or float number or array(…)</em> – The determinant(s) of the matrices. The result has the same type
 as the input array.</td>
@@ -3626,7 +3687,7 @@ as the input array.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int</em><em> or </em><em>float array-like</em><em>(</em><em>..</em><em>,</em><em>4</em><em>,</em><em>4</em><em>)</em>) – Array containing one or more (4,4) square matrices.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>int</em><em> or </em><em>float :term:</em><em>(</em><em>..</em><em>,</em><em>4</em><em>,</em><em>4</em><em>)</em>) – Array containing one or more (4,4) square matrices.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int or float number or array(…)</em> – The determinant(s) of the matrices. The result has the same type
 as the input array.</td>
@@ -3667,8 +3728,8 @@ values is lower or equal than the value.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>values</strong> (<em>1-dim int</em><em> or </em><em>float array-like</em>) – The set of values for which to compute the percentiles.</li>
-<li><strong>perc</strong> (<em>1-dim int</em><em> or </em><em>float array-like</em>) – One or multiple percentile values to compute. All values should be
+<li><strong>values</strong> (<em>1-dim int</em><em> or </em><em>float :term:</em>) – The set of values for which to compute the percentiles.</li>
+<li><strong>perc</strong> (<em>1-dim int</em><em> or </em><em>float :term:</em>) – One or multiple percentile values to compute. All values should be
 in the range [0,100]. By default, the quartiles are computed.</li>
 <li><strong>wts</strong> (<em>1-dim array</em>) – Array with same shape as values and all positive values. These are
 weights to be assigned to the values.</li>
@@ -3702,7 +3763,7 @@ the bin index for each individual entry in the data set.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array_like.</em>) – Input data. The histogram is computed over the flattened array.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>.) – Input data. The histogram is computed over the flattened array.</li>
 <li><strong>bins</strong> (<em>int</em><em> or </em><em>sequence of scalars.</em>) – If <cite>bins</cite> is an int, it defines the number of equal-width bins
 in the given range (nbins).
 If <cite>bins</cite> is a sequence, it defines the bin edges, including the
@@ -3767,7 +3828,7 @@ shifts one position down along the 0 axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array_like</em>) – Array for which to create a moving view.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array for which to create a moving view.</li>
 <li><strong>size</strong> (<em>int</em>) – Size of the moving view: this is the number of rows to include
 in the subarray.</li>
 </ul>
@@ -3832,7 +3893,7 @@ using swapaxes(0,axis) allows to create moving views over any axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>array_like</em>) – The array to be averaged.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array to be averaged.</li>
 <li><strong>n</strong> (<em>int</em>) – Sample length along axis 0 over which to compute the average.</li>
 <li><strong>m0</strong> (<em>int</em><em>, </em><em>optional</em>) – If provided, the first data row of <code class="docutils literal notranslate"><span class="pre">a</span></code> will be prepended to <code class="docutils literal notranslate"><span class="pre">a</span></code>
 this number of times.</li>
@@ -3912,8 +3973,29 @@ in the specified range.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="arraytools.stuur">
+<code class="descclassname">arraytools.</code><code class="descname">stuur</code><span class="sig-paren">(</span><em>x</em>, <em>xval</em>, <em>yval</em>, <em>exp=2.5</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#stuur"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.stuur" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns a (non)linear response on the input x.</p>
+<p>xval and yval should be lists of 3 values:
+<code class="docutils literal notranslate"><span class="pre">[xmin,x0,xmax],</span> <span class="pre">[ymin,y0,ymax]</span></code>.
+Together with the exponent exp, they define the response curve
+as function of x. With an exponent &gt; 0, the variation will be
+slow in the neighbourhood of (x0,y0).
+For values x &lt; xmin or x &gt; xmax, the limit value ymin or ymax
+is returned.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">array</span><span class="p">([</span><span class="n">stuur</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.0</span><span class="p">)</span> <span class="p">)</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">])</span>
+<span class="go">array([ 0.  ,  0.41,  0.5 ,  0.59,  1.  ])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="arraytools.unitDivisor">
-<code class="descclassname">arraytools.</code><code class="descname">unitDivisor</code><span class="sig-paren">(</span><em>div</em>, <em>start=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#unitDivisor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.unitDivisor" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">unitDivisor</code><span class="sig-paren">(</span><em>div</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#unitDivisor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.unitDivisor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Divide a unit interval in equal parts.</p>
 <p>This function is intended to be used by interpolation functions
 that accept an input as either an int or a list of floats.</p>
@@ -3921,22 +4003,17 @@ that accept an input as either an int or a list of floats.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>div</strong> (<em>int</em><em>, or </em><em>list of floats in the range</em><em> [</em><em>0.0</em><em>, </em><em>1.0</em><em>]</em><em></em>) – If it is an integer, it specifies the number of equal sized parts
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>div</strong> (<em>int</em><em>, or </em><em>list of floats in the range</em><em> [</em><em>0.0</em><em>, </em><em>1.0</em><em>]</em><em></em>) – If it is an integer, it specifies the number of equal sized parts
 in which the interval [0.0, 1.0] is to be divided.
 If a list of floats, its values should be monotonuously increasing
-from 0.0 to 1.0. The values are returned unchanged.</li>
-<li><strong>start</strong> (<em>0</em><em> or </em><em>1</em>) – Set to 1 to omit the first value (0.0) of the interval in the output.</li>
-</ul>
-</td>
+from 0.0 to 1.0. The values are returned unchanged.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><em>1-dim float array</em> – The float values that border the parts of the interval.
 If <cite>div</cite> is a an integer, returns the floating point values</li>
 <li>dividing the unit interval in div equal parts. If <cite>div</cite> is a list,</li>
 <li>just returns <cite>div</cite> as a 1D array.</li>
 </ul>
-</p>
 </td>
 </tr>
 </tbody>
@@ -3944,8 +4021,6 @@ If <cite>div</cite> is a an integer, returns the floating point values</li>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="go">array([ 0.  , 0.25, 0.5 , 0.75, 1.  ])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="go">array([ 0.25, 0.5 , 0.75, 1.  ])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">unitDivisor</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
 <span class="go">array([ 0. ,  0.3,  0.7,  1. ])</span>
 </pre></div>
@@ -3985,6 +4060,223 @@ empty array is returned.</p>
 <span class="go">[]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uniformParamValues</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">2.5</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[1.5, 2.0, 2.5]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.unitAttractor">
+<code class="descclassname">arraytools.</code><code class="descname">unitAttractor</code><span class="sig-paren">(</span><em>x</em>, <em>e0=0.0</em>, <em>e1=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#unitAttractor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.unitAttractor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Moves values in the range 0..1 closer to or away from the limits.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>x</strong> (<em>float :term:</em>) – Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.</li>
+<li><strong>e0</strong> (<em>float</em>) – Attractor force to the start of the interval (0.0). A negative
+value will push the values away from this point.</li>
+<li><strong>e1</strong> (<em>float</em>) – Attractor force to the end of the interval (1.0). A negative
+value will push the values away from this point.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This function is usually called from the <a class="reference internal" href="#arraytools.seed" title="arraytools.seed"><code class="xref py py-func docutils literal notranslate"><span class="pre">seed()</span></code></a> function,
+passing an initially uniformly distributed set of points.</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">unitAttractor</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.75</span><span class="p">,</span><span class="mf">1.0</span><span class="p">],</span> <span class="mf">2.</span><span class="p">))</span>
+<span class="go">[ 0.     0.0039 0.0625 0.3164 1.    ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unitAttractor</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.75</span><span class="p">,</span><span class="mf">1.0</span><span class="p">])</span>
+<span class="go">array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.seed">
+<code class="descclassname">arraytools.</code><code class="descname">seed</code><span class="sig-paren">(</span><em>n</em>, <em>e0=0.0</em>, <em>e1=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#seed"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.seed" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a list of seed values.</p>
+<p>A seed list is a list of float values in the range 0.0 to 1.0.
+It can be used to subdivide a line segment or to seed nodes
+along lines for meshing purposes.</p>
+<p>This function divides the unit interval in <cite>n</cite> parts, resulting
+in <cite>n+1</cite> seed values. While the intervals are by default of equal
+length, the <cite>e0</cite> and <cite>e1</cite> can be used to create unevenly spaced
+seed values.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<em>int</em>) – Positive integer: the number of elements (yielding <cite>n+1</cite>
+parameter values).</li>
+<li><strong>e0</strong> (<em>float</em>) – Attractor force at the start of the interval. A value larger
+than zero will attract the points closer to 0.0, while
+a negative value will repulse them.</li>
+<li><strong>e1</strong> (<em>float</em>) – Attractor force at the end of the interval. A value larger
+than zero will attract the points closer to 1.0, while
+a negative value will repulse them.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li>float arraya list of <cite>n+1</cite> float values in the range 0.0 to 1.0.</li>
+<li><em>The values are in ascending order, starting with 0.0 and ending with 1.0.</em></li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#arraytools.seed1" title="arraytools.seed1"><code class="xref py py-func docutils literal notranslate"><span class="pre">seed1()</span></code></a></dt>
+<dd>attractor at one end and equidistant points at the other.</dd>
+<dt><a class="reference internal" href="#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a></dt>
+<dd>similar function accepting a variety of input.</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">))</span>
+<span class="go">[ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">e0</span> <span class="ow">in</span> <span class="p">[</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]:</span> <span class="nb">print</span><span class="p">(</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="n">e0</span><span class="p">))</span>
+<span class="go">[ 0.    0.2   0.4   0.6   0.8   1. ]</span>
+<span class="go">[ 0.    0.18  0.37  0.58  0.79  1.  ]</span>
+<span class="go">[ 0.    0.16  0.35  0.56  0.77  1.  ]</span>
+<span class="go">[ 0.    0.1   0.27  0.49  0.73  1.  ]</span>
+<span class="go">[ 0.    0.04  0.16  0.36  0.64  1.  ]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.seed1">
+<code class="descclassname">arraytools.</code><code class="descname">seed1</code><span class="sig-paren">(</span><em>n</em>, <em>nuni=0</em>, <em>e0=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#seed1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.seed1" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a list of seed values.</p>
+<p>A seed list is a list of float values in the range 0.0 to 1.0.
+It can be used to subdivide a line segment or to seed nodes
+along lines for meshing purposes.</p>
+<p>This function divides the unit interval in <cite>n</cite> parts, resulting
+in <cite>n+1</cite> seed values. While the intervals are by default of equal
+length, the <cite>nuni</cite> and <cite>e0</cite> can be used to create unevenly spaced
+seed values.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>n</cite>: positive integer: the number of elements (yielding <cite>n+1</cite>
+parameter values).</li>
+<li><cite>nuni</cite>: 0..n-1: number of intervals at the end of the range that
+will have equal length. If n &lt; 2, this funnction is equivalent
+with seed(n,e0,0.0).</li>
+<li><cite>e0</cite> : float: attractor for the start of the range.
+A value larger than zero will attract the points closer to the
+startpoint, while a negative value will repulse them.</li>
+</ul>
+<p>Returns a list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
+The values are in ascending order, starting with 0.0 and ending with 1.0.</p>
+<p>See also :func: <cite>seed</cite> for an analogue function with attractors at
+both ends of the range.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">[ 0.   0.04 0.16 0.36 0.64 1.  ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">-</span><span class="n">S</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[ 0.04 0.12 0.2  0.28 0.36]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">[ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">-</span><span class="n">S</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[ 0.0435 0.1304 0.2174 0.3043 0.3043]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.smartSeed">
+<code class="descclassname">arraytools.</code><code class="descname">smartSeed</code><span class="sig-paren">(</span><em>n</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#smartSeed"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.smartSeed" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a list of seed values.</p>
+<p>Like the <a class="reference internal" href="#arraytools.seed" title="arraytools.seed"><code class="xref py py-func docutils literal notranslate"><span class="pre">seed()</span></code></a> function, this function creates a list of float
+values in the range 0.0 to 1.0. It accepts however a variety of inputs,
+making it the prefered choice when it is not known in advance how the
+user wants to control the seeds: automatically created or self specified.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<em>int</em><em>, </em><em>tuple</em><em> or </em><em>float :term:</em>) – <p>Action depends on the argument:</p>
+<ul class="simple">
+<li>if an int, returns <code class="docutils literal notranslate"><span class="pre">seed(n)</span></code>,</li>
+<li>if a tuple (n,), (n,e0) or (n,e0,e1): returns <code class="docutils literal notranslate"><span class="pre">seed(*n)</span></code>,</li>
+<li>if a float arra-like: returns the argument as array.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>float array</em> – The values created depending on the input argument.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">[ 0.  0.2 0.4 0.6 0.8 1. ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)))</span>
+<span class="go">[ 0.     0.01   0.1092 0.3701 0.7504 1.    ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">smartSeed</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.8</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]))</span>
+<span class="go">[ 0.  0.2  0.3  0.4  0.8  1. ]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.gridpoints">
+<code class="descclassname">arraytools.</code><code class="descname">gridpoints</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1=None</em>, <em>seed2=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#gridpoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.gridpoints" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create weights for 1D, 2D or 3D element coordinates.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>seed0</strong> (<em>int</em><em> or </em><em>list of floats</em>) – Subdivisions along the first parametric direction</li>
+<li><strong>seed1</strong> (<em>int</em><em> or </em><em>list of floats</em>) – Subdivisions along the second parametric direction</li>
+<li><strong>seed2</strong> (<em>int</em><em> or </em><em>list of floats</em>) – Subdivisions along the third parametric direction</li>
+<li><strong>these parameters are integer values the divisions will be equally</strong> (<em>If</em>) – </li>
+<li><strong>between 0 and 1.</strong> (<em>spaced</em>) – </li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gridpoints</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">gridpoints</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">array([[ 1.  ,  0.  ,  0.  ,  0.  ],</span>
+<span class="go">       [ 0.75,  0.25,  0.  ,  0.  ],</span>
+<span class="go">       [ 0.5 ,  0.5 ,  0.  ,  0.  ],</span>
+<span class="go">       [ 0.25,  0.75,  0.  ,  0.  ],</span>
+<span class="go">       [ 0.  ,  1.  ,  0.  ,  0.  ],</span>
+<span class="go">       [ 0.5 ,  0.  ,  0.  ,  0.5 ],</span>
+<span class="go">       [ 0.38,  0.12,  0.12,  0.38],</span>
+<span class="go">       [ 0.25,  0.25,  0.25,  0.25],</span>
+<span class="go">       [ 0.12,  0.38,  0.38,  0.12],</span>
+<span class="go">       [ 0.  ,  0.5 ,  0.5 ,  0.  ],</span>
+<span class="go">       [ 0.  ,  0.  ,  0.  ,  1.  ],</span>
+<span class="go">       [ 0.  ,  0.  ,  0.25,  0.75],</span>
+<span class="go">       [ 0.  ,  0.  ,  0.5 ,  0.5 ],</span>
+<span class="go">       [ 0.  ,  0.  ,  0.75,  0.25],</span>
+<span class="go">       [ 0.  ,  0.  ,  1.  ,  0.  ]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -4054,7 +4346,7 @@ appering in elems. The default will set it automatically to
 
 <dl class="function">
 <dt id="arraytools.fmtData1d">
-<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;type 'str'&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#fmtData1d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">fmtData1d</code><span class="sig-paren">(</span><em>data</em>, <em>npl=8</em>, <em>sep='</em>, <em>'</em>, <em>linesep='\n'</em>, <em>fmt=&lt;class 'str'&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#fmtData1d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.fmtData1d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Format data in lines with maximum npl items.</p>
 <p>Formats a list or array of data items in groups containing
 a maximum number of items. The data items are converted to
@@ -4123,7 +4415,7 @@ is the Python built-in string converter.</li>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4131,9 +4423,9 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

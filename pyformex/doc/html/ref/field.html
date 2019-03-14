@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>13. field — Field data in pyFormex. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>13. field — Field data in pyFormex. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="elements.html" title="12. elements — Definition of elements."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -190,21 +190,21 @@ stored in a Geometry object can be retrieved using this name. See
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">distanceFromPlane</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f1</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="s1">&#39;node&#39;</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span>
-<span class="go">Field &#39;Field-0&#39;, type &#39;node&#39;, shape (6,), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-0&#39;, type &#39;node&#39;, shape (6,), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[ 0. 0. 1. 1. 2. 2.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f2</span> <span class="o">=</span> <span class="n">f1</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemn&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f2</span><span class="p">)</span>
-<span class="go">Field &#39;Field-1&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-1&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[ 0. 1. 1. 0.]</span>
 <span class="go"> [ 1. 2. 2. 1.]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f3</span> <span class="o">=</span> <span class="n">f2</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemc&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f3</span><span class="p">)</span>
-<span class="go">Field &#39;Field-2&#39;, type &#39;elemc&#39;, shape (2,), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-2&#39;, type &#39;elemc&#39;, shape (2,), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[ 0.5 1.5]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d1</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">distanceFromPlane</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f4</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="s1">&#39;node&#39;</span><span class="p">,</span><span class="n">at</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">d</span><span class="p">,</span><span class="n">d1</span><span class="p">]))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f4</span><span class="p">)</span>
-<span class="go">Field &#39;Field-3&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-3&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[ 0. 0.]</span>
 <span class="go"> [ 0. 1.]</span>
 <span class="go"> [ 1. 0.]</span>
@@ -213,7 +213,7 @@ stored in a Geometry object can be retrieved using this name. See
 <span class="go"> [ 2. 1.]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f5</span> <span class="o">=</span> <span class="n">f4</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemn&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f5</span><span class="p">)</span>
-<span class="go">Field &#39;Field-4&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-4&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[[ 0. 0.]</span>
 <span class="go">  [ 1. 0.]</span>
 <span class="go">  [ 1. 1.]</span>
@@ -225,15 +225,15 @@ stored in a Geometry object can be retrieved using this name. See
 <span class="go">  [ 1. 1.]]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f6</span> <span class="o">=</span> <span class="n">f5</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemc&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f6</span><span class="p">)</span>
-<span class="go">Field &#39;Field-5&#39;, type &#39;elemc&#39;, shape (2, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-5&#39;, type &#39;elemc&#39;, shape (2, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[ 0.5 0.5]</span>
 <span class="go"> [ 1.5 0.5]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f3</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemn&#39;</span><span class="p">))</span>
-<span class="go">Field &#39;Field-6&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-6&#39;, type &#39;elemn&#39;, shape (2, 4), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[ 0.5 0.5 0.5 0.5]</span>
 <span class="go"> [ 1.5 1.5 1.5 1.5]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f3</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;node&#39;</span><span class="p">))</span>
-<span class="go">Field &#39;Field-8&#39;, type &#39;node&#39;, shape (6, 1), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-8&#39;, type &#39;node&#39;, shape (6, 1), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[ 0.5]</span>
 <span class="go"> [ 0.5]</span>
 <span class="go"> [ 1. ]</span>
@@ -241,7 +241,7 @@ stored in a Geometry object can be retrieved using this name. See
 <span class="go"> [ 1.5]</span>
 <span class="go"> [ 1.5]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f6</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;elemn&#39;</span><span class="p">))</span>
-<span class="go">Field &#39;Field-9&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-9&#39;, type &#39;elemn&#39;, shape (2, 4, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[[ 0.5 0.5]</span>
 <span class="go">  [ 0.5 0.5]</span>
 <span class="go">  [ 0.5 0.5]</span>
@@ -252,7 +252,7 @@ stored in a Geometry object can be retrieved using this name. See
 <span class="go">  [ 1.5 0.5]</span>
 <span class="go">  [ 1.5 0.5]]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f6</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;node&#39;</span><span class="p">))</span>
-<span class="go">Field &#39;Field-11&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
+<span class="go">Field &#39;field-11&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="go">[[ 0.5 0.5]</span>
 <span class="go"> [ 0.5 0.5]</span>
 <span class="go"> [ 1.  0.5]</span>
@@ -316,7 +316,7 @@ a autoname is generated.</li>
         <li class="right" >
           <a href="elements.html" title="12. elements — Definition of elements."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -324,9 +324,9 @@ a autoname is generated.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -592,14 +592,14 @@ On RELEASE, add the line to the drawing.</p>
 </dd></dl>
 
 <dl class="class">
-<dt id="gui.viewport.NewMultiCanvas">
-<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">NewMultiCanvas</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas" title="Permalink to this definition">¶</a></dt>
+<dt id="gui.viewport.MultiCanvas">
+<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">MultiCanvas</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas" title="Permalink to this definition">¶</a></dt>
 <dd><p>An OpenGL canvas with multiple viewports and QT interaction.</p>
 <p>The MultiCanvas implements a central QT widget containing one or more
 QtCanvas widgets.</p>
 <dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.changeLayout">
-<code class="descname">changeLayout</code><span class="sig-paren">(</span><em>nvps=None</em>, <em>ncols=None</em>, <em>nrows=None</em>, <em>pos=None</em>, <em>rstretch=None</em>, <em>cstretch=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.changeLayout"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.changeLayout" title="Permalink to this definition">¶</a></dt>
+<dt id="gui.viewport.MultiCanvas.changeLayout">
+<code class="descname">changeLayout</code><span class="sig-paren">(</span><em>nvps=None</em>, <em>ncols=None</em>, <em>nrows=None</em>, <em>pos=None</em>, <em>rstretch=None</em>, <em>cstretch=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.changeLayout"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.changeLayout" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the lay-out of the viewports on the OpenGL widget.</p>
 <p>nvps: number of viewports
 ncols: number of columns
@@ -611,80 +611,15 @@ cstretch: list holding the stretch factor for each column
 (rows/columns with a higher stretch factor take more of the
 available space)
 Each of this parameters is optional.</p>
-<p>If pos is given, it specifies all viewports and nvps, nrows and ncols
-are disregarded.</p>
-<p>Else:</p>
-<p>If nvps is given, it specifies the number of viewports in the layout.
-Else, nvps will be set to the current number of viewports.</p>
+<p>If a number of viewports is given, viewports will be added
+or removed to match the requested number.
+By default they are laid out rowwise over two columns.</p>
 <p>If ncols is an int, viewports are laid out rowwise over ncols
 columns and nrows is ignored. If ncols is None and nrows is an int,
-viewports are laid out columnwise over nrows rows.</p>
-<p>If nvps is not equal to the current number of viewports, viewports
-will be added or removed to match the requested number.</p>
-<p>By default they are laid out rowwise over two columns.</p>
+viewports are laid out columnwise over nrows rows. Alternatively,
+the pos argument can be used to specify the layout of the viewports.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.createView">
-<code class="descname">createView</code><span class="sig-paren">(</span><em>shared=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.createView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.createView" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a new viewport</p>
-<p>If another QtCanvas instance is passed, both will share the same
-display lists and textures.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.addView">
-<code class="descname">addView</code><span class="sig-paren">(</span><em>view</em>, <em>row</em>, <em>col</em>, <em>rowspan=1</em>, <em>colspan=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.addView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.addView" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add a new viewport and make it visible</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.removeView">
-<code class="descname">removeView</code><span class="sig-paren">(</span><em>view=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.removeView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.removeView" title="Permalink to this definition">¶</a></dt>
-<dd><p>Remove a view from the canvas</p>
-<p>If view is None, the last one is removed.
-You can not remove a view when there is only one left.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.setCurrent">
-<code class="descname">setCurrent</code><span class="sig-paren">(</span><em>view</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.setCurrent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.setCurrent" title="Permalink to this definition">¶</a></dt>
-<dd><p>Make the specified viewport the current one.</p>
-<p>view can be either a viewport or viewport number.
-The current viewport is the one that will be used for drawing
-operations. This may be different from the viewport having GUI
-focus (pf.canvas).</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.setStretch">
-<code class="descname">setStretch</code><span class="sig-paren">(</span><em>rowstretch</em>, <em>colstretch</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.setStretch"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.setStretch" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the row and column stretch factors.</p>
-<p>rowstretch and colstretch are lists of stretch factors to be applied
-on the subsequent rows/columns. If the lists are shorter than the
-number of rows/columns, the</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.NewMultiCanvas.link">
-<code class="descname">link</code><span class="sig-paren">(</span><em>vp</em>, <em>to</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#NewMultiCanvas.link"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.NewMultiCanvas.link" title="Permalink to this definition">¶</a></dt>
-<dd><p>Link viewport vp to to</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="gui.viewport.FramedGridLayout">
-<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">FramedGridLayout</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#FramedGridLayout"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.FramedGridLayout" title="Permalink to this definition">¶</a></dt>
-<dd><p>A QtWidgets.QGridLayout where each added widget is framed.</p>
-</dd></dl>
-
-<dl class="class">
-<dt id="gui.viewport.MultiCanvas">
-<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">MultiCanvas</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas" title="Permalink to this definition">¶</a></dt>
-<dd><p>An OpenGL canvas with multiple viewports and QT interaction.</p>
-<p>The MultiCanvas implements a central QT widget containing one or more
-QtCanvas widgets.</p>
 <dl class="method">
 <dt id="gui.viewport.MultiCanvas.newView">
 <code class="descname">newView</code><span class="sig-paren">(</span><em>shared=True</em>, <em>settings=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.newView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.newView" title="Permalink to this definition">¶</a></dt>
@@ -724,38 +659,53 @@ Default is to copy settings of the current viewport.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="gui.viewport.MultiCanvas.currentView">
+<code class="descname">currentView</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.currentView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.currentView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the index of the current view</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="gui.viewport.MultiCanvas.showWidget">
 <code class="descname">showWidget</code><span class="sig-paren">(</span><em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.showWidget"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.showWidget" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show the view w.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="gui.viewport.MultiCanvas.changeLayout">
-<code class="descname">changeLayout</code><span class="sig-paren">(</span><em>nvps=None</em>, <em>ncols=None</em>, <em>nrows=None</em>, <em>pos=None</em>, <em>rstretch=None</em>, <em>cstretch=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.changeLayout"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.changeLayout" title="Permalink to this definition">¶</a></dt>
-<dd><p>Change the lay-out of the viewports on the OpenGL widget.</p>
-<p>nvps: number of viewports
-ncols: number of columns
-nrows: number of rows
-pos: list holding the position and span of each viewport
-[[row,col,rowspan,colspan],…]
-rstretch: list holding the stretch factor for each row
-cstretch: list holding the stretch factor for each column
-(rows/columns with a higher stretch factor take more of the
-available space)
-Each of this parameters is optional.</p>
-<p>If a number of viewports is given, viewports will be added
-or removed to match the requested number.
-By default they are laid out rowwise over two columns.</p>
-<p>If ncols is an int, viewports are laid out rowwise over ncols
-columns and nrows is ignored. If ncols is None and nrows is an int,
-viewports are laid out columnwise over nrows rows. Alternatively,
-the pos argument can be used to specify the layout of the viewports.</p>
+<dt id="gui.viewport.MultiCanvas.removeView">
+<code class="descname">removeView</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.removeView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.removeView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove the last view</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.viewport.MultiCanvas.link">
 <code class="descname">link</code><span class="sig-paren">(</span><em>vp</em>, <em>to</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.link"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.link" title="Permalink to this definition">¶</a></dt>
 <dd><p>Link viewport vp to to</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.viewport.MultiCanvas.config">
+<code class="descname">config</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.config"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.config" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the full configuration needed to restore this MultiCanvas.</p>
+<p>Currently only works on single viewport.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.viewport.MultiCanvas.save">
+<code class="descname">save</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.save"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.save" title="Permalink to this definition">¶</a></dt>
+<dd><p>Save the canvas settings to file</p>
+<p>Currently only works on single viewport.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.viewport.MultiCanvas.loadConfig">
+<code class="descname">loadConfig</code><span class="sig-paren">(</span><em>config</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.loadConfig"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.loadConfig" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reset the viewports size, layout and cameras from a Config dict</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.viewport.MultiCanvas.load">
+<code class="descname">load</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas.load"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas.load" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load the canvas settings from file</p>
 </dd></dl>
 
 </dd></dl>
@@ -863,7 +813,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
         <li class="right" >
           <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -871,9 +821,9 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

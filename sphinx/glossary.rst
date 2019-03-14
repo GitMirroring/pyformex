@@ -1,0 +1,60 @@
+..   -*- rst -*-
+
+..
+  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
+  pyFormex is a tool for generating, manipulating and transforming 3D
+  geometrical models by sequences of mathematical operations.
+  Home page: http://pyformex.org
+  Project page:  http://savannah.nongnu.org/projects/pyformex/
+  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+  Distributed under the GNU General Public License version 3 or later.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see http://www.gnu.org/licenses/.
+
+
+.. pyFormex documentation reference manual master file
+
+.. include:: defines.inc
+.. include:: links.inc
+
+
+
+.. _glossary:
+
+########
+Glossary
+########
+
+.. topic:: Abstract
+
+   This glossary contains the description of terms used throughout the
+   pyFormex documentation and that might not be immediately clear to
+   first time users. Since it is expected that users will have at least
+   a basic knowledge of Python, typical Python terms will not be explained
+   here. Some NumPy terms are included.
+
+
+.. glossary::
+
+   array_like
+       Any sequence that can be interpreted as an ndarray. This includes
+       nested lists, tuples, scalars and existing arrays.
+
+   path_like
+       An object that holds the path name of a file or directory.
+       This includes str and pathlib.Path.
+
+
+
+.. End

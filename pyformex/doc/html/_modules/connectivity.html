@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>connectivity &#8212; pyFormex 1.0.5 documentation</title>
+    <title>connectivity &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -178,7 +178,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    data: int array-like</span>
+<span class="sd">    data: int :term:</span>
 <span class="sd">        Data to initialize the Connectivity. The data should be 2-dim with</span>
 <span class="sd">        shape ``(nelems,nplex)``, where ``nelems`` is the number of elements and</span>
 <span class="sd">        ``nplex`` is the plexitude of the elements.</span>
@@ -275,6 +275,8 @@
         <span class="c1">## # Other data</span>
         <span class="n">ar</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="n">eltype</span>  <span class="c1"># ! this may be a string!!!!!!!!!!!</span>
         <span class="n">ar</span><span class="o">.</span><span class="n">inv</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># inverse index</span>
+        <span class="n">ar</span><span class="o">.</span><span class="n">eadj</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># element adjacency</span>
+        <span class="n">ar</span><span class="o">.</span><span class="n">nadj</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># node adjacency</span>
         <span class="k">return</span> <span class="n">ar</span>
 
 
@@ -283,6 +285,8 @@
         <span class="c1"># all extra attributes added in __new__ should be reset here</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">&#39;eltype&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">inv</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">&#39;inv&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eadj</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">&#39;eadj&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nadj</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">&#39;nadj&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 
     <span class="k">def</span> <span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -326,6 +330,8 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="c1"># This is not needed for doctests, but is needed for</span>
+        <span class="c1"># normal output</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">:</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;, dtype=int32&#39;</span><span class="p">,</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -421,7 +427,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1,2],[0,1,1],[0,3,2]]).testDegenerate()</span>
-<span class="sd">        array([False,  True, False], dtype=bool)</span>
+<span class="sd">        array([False,  True, False])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">srt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
@@ -899,7 +905,7 @@
 <span class="sd">               [-1,  0,  1],</span>
 <span class="sd">               [-1,  0,  2],</span>
 <span class="sd">               [-1, -1, -1],</span>
-<span class="sd">               [-1,  1,  2]], dtype=int32)</span>
+<span class="sd">               [-1,  1,  2]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=False)</span>
 <span class="sd">        Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -908,6 +914,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">inv</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">inverseIndex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">expand</span><span class="o">=</span><span class="n">expand</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">inv</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inv</span></div>
 
 
@@ -935,7 +942,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        nodes: int or int array-like</span>
+<span class="sd">        nodes: int or int :term:</span>
 <span class="sd">            One or more node numbers to check for connections in the table.</span>
 <span class="sd">        return_ncon: bool, optional</span>
 <span class="sd">            If True, also return the number of connections for each element.</span>
@@ -955,7 +962,7 @@
 <span class="sd">        &gt;&gt;&gt; print(A.connectedTo(2))</span>
 <span class="sd">        [0 2 3]</span>
 <span class="sd">        &gt;&gt;&gt; A.connectedTo([0,1,3],True)</span>
-<span class="sd">        (array([0, 1, 2, 3], dtype=int32), array([2, 3, 2, 2]))</span>
+<span class="sd">        (array([0, 1, 2, 3]), array([2, 3, 2, 2]))</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">nodes</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray1D</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
@@ -1044,12 +1051,12 @@
 <span class="sd">        Adjacency([[ 1,  2,  3],</span>
 <span class="sd">                   [-1,  0,  3],</span>
 <span class="sd">                   [-1, -1,  0],</span>
-<span class="sd">                   [-1,  0,  1]], dtype=int32)</span>
+<span class="sd">                   [-1,  0,  1]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency(&#39;e&#39;,mask=[1,2,3,5])</span>
 <span class="sd">        Adjacency([[ 2],</span>
 <span class="sd">                   [-1],</span>
 <span class="sd">                   [ 0],</span>
-<span class="sd">                   [-1]], dtype=int32)</span>
+<span class="sd">                   [-1]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency(&#39;n&#39;)</span>
 <span class="sd">        Adjacency([[ 1,  2,  5],</span>
 <span class="sd">                   [-1,  0,  3],</span>
@@ -1072,6 +1079,12 @@
 <span class="sd">                   [-1, -1,  2,  5],</span>
 <span class="sd">                   [-1, -1,  2,  4]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">adj</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">kind</span><span class="o">+</span><span class="s1">&#39;adj&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">adj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># We already computed it</span>
+            <span class="k">return</span> <span class="n">adj</span>
+
+
         <span class="n">inv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;e&#39;</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1082,28 +1095,31 @@
                 <span class="n">adj</span> <span class="o">=</span> <span class="n">_elem_adj</span><span class="p">(</span><span class="n">inv</span><span class="p">,</span><span class="bp">self</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="c1"># use multiprocessing</span>
-                <span class="c1"># it saves a bit of memory, but not too much</span>
-                <span class="c1"># as we process in parallel</span>
                 <span class="n">adj</span> <span class="o">=</span> <span class="n">_elem_adj_multi</span><span class="p">(</span><span class="n">inv</span><span class="p">,</span><span class="bp">self</span><span class="p">,</span><span class="n">nproc</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
                 <span class="n">maxcols</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">])</span>
                 <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span><span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">maxcols</span><span class="o">-</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">fill</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
                        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">]</span>
                 <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-                <span class="n">adj</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
 
         <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;n&#39;</span><span class="p">:</span>
             <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">inv</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="p">[:,</span> <span class="n">i</span><span class="p">][</span><span class="n">inv</span><span class="p">],</span> <span class="n">inv</span><span class="p">)</span>
                                   <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">())],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">adj</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;kind should be &#39;e&#39; or &#39;n&#39;, got </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">kind</span><span class="p">))</span>
+
+        <span class="n">adj</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+        <span class="c1"># Store the adjacency, because it is expensive to compute</span>
+        <span class="c1"># True for eadj, don&#39;tknow for nadj</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">kind</span><span class="o">+</span><span class="s1">&#39;adj&#39;</span><span class="p">,</span><span class="n">adj</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">return</span> <span class="n">adj</span></div>
 
 
 <div class="viewcode-block" id="Connectivity.adjacentElements"><a class="viewcode-back" href="../ref/connectivity.html#connectivity.Connectivity.adjacentElements">[docs]</a>    <span class="k">def</span> <span class="nf">adjacentElements</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">els</span><span class="p">,</span><span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Compute adjacent elements.</span>
 
-<span class="sd">        This creates an element adjacency table or node adjacency table</span>
+<span class="sd">        This creates an element adjacency table or node adjacency table.</span>
 <span class="sd">        An element `i` is said to be adjacent to element `j`, if the two</span>
 <span class="sd">        elements have at least one common node.</span>
 <span class="sd">        A node `i` is said to be adjacent to node `j`, if there is at least</span>
@@ -1136,22 +1152,22 @@
 <span class="sd">        array([[ 1,  2,  3],</span>
 <span class="sd">               [-1,  0,  3],</span>
 <span class="sd">               [-1, -1,  0],</span>
-<span class="sd">               [-1,  0,  1]], dtype=int32)</span>
+<span class="sd">               [-1,  0,  1]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([0,1,2])</span>
 <span class="sd">        array([[ 1,  2,  3],</span>
 <span class="sd">               [-1,  0,  3],</span>
-<span class="sd">               [-1, -1,  0]], dtype=int32)</span>
+<span class="sd">               [-1, -1,  0]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([1,2,3])</span>
 <span class="sd">        array([[ 0,  3],</span>
 <span class="sd">               [-1,  0],</span>
-<span class="sd">               [ 0,  1]], dtype=int32)</span>
+<span class="sd">               [ 0,  1]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([0,2])</span>
 <span class="sd">        array([[ 1,  2,  3],</span>
-<span class="sd">               [-1, -1,  0]], dtype=int32)</span>
+<span class="sd">               [-1, -1,  0]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements([2])</span>
-<span class="sd">        array([[0]], dtype=int32)</span>
+<span class="sd">        array([[0]])</span>
 <span class="sd">        &gt;&gt;&gt; Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements(1)</span>
-<span class="sd">        array([[0, 3]], dtype=int32)</span>
+<span class="sd">        array([[0, 3]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">els</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray1D</span><span class="p">(</span><span class="n">els</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
         <span class="n">nels</span> <span class="o">=</span> <span class="n">els</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -1203,7 +1219,7 @@
 <span class="sd">        &gt;&gt;&gt; C = Connectivity([[2,8,7],[2,3,8],[3,9,8],[4,10,9],[5,6,11],</span>
 <span class="sd">        ...                   [6,12,11]])</span>
 <span class="sd">        &gt;&gt;&gt; C.adjacentElements([0])</span>
-<span class="sd">        array([[1, 2]], dtype=int32)</span>
+<span class="sd">        array([[1, 2]])</span>
 <span class="sd">        &gt;&gt;&gt; for p in C.frontGenerator(): print(p)</span>
 <span class="sd">        [ 0 -1 -1 -1 -1 -1]</span>
 <span class="sd">        [ 0  1  1 -1 -1 -1]</span>
@@ -1226,7 +1242,6 @@
 
         <span class="c1"># Compute inverse once, then lock array</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">inv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="c1"># Remember current elements front</span>
         <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">startat</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())</span>
@@ -1255,11 +1270,7 @@
             <span class="k">if</span> <span class="n">elems</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="c1"># Start a new part</span>
                 <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[[</span><span class="mi">0</span><span class="p">]]</span>
-                <span class="n">prop</span> <span class="o">+=</span> <span class="n">partinc</span>
-
-        <span class="c1"># Free array</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">inv</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">True</span></div>
+                <span class="n">prop</span> <span class="o">+=</span> <span class="n">partinc</span></div>
 
 
 <div class="viewcode-block" id="Connectivity.frontWalk"><a class="viewcode-back" href="../ref/connectivity.html#connectivity.Connectivity.frontWalk">[docs]</a>    <span class="k">def</span> <span class="nf">frontWalk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">startat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">frontinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">partinc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">maxval</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
@@ -1355,7 +1366,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        selector: int array-like</span>
+<span class="sd">        selector: int :term:</span>
 <span class="sd">            An object that can be converted to a 1-dim or 2-dim</span>
 <span class="sd">            int array. Examples are a tuple of local node numbers, or a list</span>
 <span class="sd">            of such tuples all having the same length.</span>
@@ -1411,7 +1422,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        selector: int array-like</span>
+<span class="sd">        selector: int :term:</span>
 <span class="sd">            An object that can be converted to a 1-dim or 2-dim</span>
 <span class="sd">            int array. Examples are a tuple of local node numbers, or a list</span>
 <span class="sd">            of such tuples all having the same length.</span>
@@ -1640,7 +1651,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        elist: int array-like</span>
+<span class="sd">        elist: int :term:</span>
 <span class="sd">            List of element numbers. If not specified,</span>
 <span class="sd">            all elements are considered.</span>
 
@@ -1768,10 +1779,10 @@
 <span class="sd">        ----------</span>
 <span class="sd">        clist: list of Connectivity objects</span>
 <span class="sd">            The Connectivities to connect.</span>
-<span class="sd">        nodid: int array-like, optional</span>
+<span class="sd">        nodid: int :term:`array_like`, optional</span>
 <span class="sd">            List of node indices, same length as ``clist``. This specifies</span>
 <span class="sd">            which node of the elements will be used in the connect operation.</span>
-<span class="sd">        bias: int array-like, optional</span>
+<span class="sd">        bias: int :term:`array_like`, optional</span>
 <span class="sd">            List of element bias values, same length as ``clist``. If provided,</span>
 <span class="sd">            then element looping will start at this number instead of at zero.</span>
 <span class="sd">        loop: bool</span>
@@ -2005,7 +2016,7 @@
 <span class="sd">        single line segment. This can e.g.be the ``elems`` Connectivity</span>
 <span class="sd">        table of a :class:`~mesh.Mesh` with eltype &#39;line2&#39; (nplex=2).</span>
 <span class="sd">        But it will work as well for higher order elements like &#39;line3&#39;</span>
-<span class="sd">    disconnect: int array-like, optional</span>
+<span class="sd">    disconnect: int :term:`array_like`, optional</span>
 <span class="sd">        List of vertex numbers where the resulting polylines should be split.</span>
 <span class="sd">        None of the resulting polylines will have any of the listed vertex</span>
 <span class="sd">        numbers as an interior vertex. A polyline may start and end</span>
@@ -2082,8 +2093,8 @@
 <span class="sd">                  [0, 2]]), \</span>
 <span class="sd">    Connectivity([[4, 5]]), Connectivity([[0, 3]])], \</span>
 <span class="sd">    [array([[ 0, -1],</span>
-<span class="sd">           [ 1,  1]], dtype=int32), array([[3, 1]], dtype=int32), \</span>
-<span class="sd">    array([[2, 1]], dtype=int32)])</span>
+<span class="sd">           [ 1,  1]]), array([[3, 1]]), \</span>
+<span class="sd">    array([[2, 1]])])</span>
 <span class="sd">    &gt;&gt;&gt; connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]])</span>
 <span class="sd">    [Connectivity([[3, 0, 2],</span>
 <span class="sd">                  [2, 1, 0],</span>
@@ -2149,7 +2160,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2157,9 +2168,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

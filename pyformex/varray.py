@@ -111,7 +111,7 @@ class Varray(object):
           the rows obtained by prepending each row with the row length.
           The caller should make sure these 1D data are consistent.
 
-    ind: 1-dim int array-like, optional
+    ind: 1-dim int :term:`array_like`, optional
         This is only used when `data` is a pure concatenation of all rows.
         It holds the position in `data` of the first element of each row.
         Its length is equal to the number of rows (`nrows`) or `nrows+1`.
@@ -551,7 +551,7 @@ class Varray(object):
 
         Parameters
         ----------
-        ind: int or int array-like
+        ind: int or int :term:
             Index in the flat data of the element(s) to remove.
 
         Returns

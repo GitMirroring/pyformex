@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.curve &#8212; pyFormex 1.0.5 documentation</title>
+    <title>plugins.curve &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -129,17 +129,21 @@
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">math</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="o">*</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
+<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.coordsys</span> <span class="k">import</span> <span class="n">CoordSys</span>
 <span class="kn">from</span> <span class="nn">pyformex.geometry</span> <span class="k">import</span> <span class="n">Geometry</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span> <span class="n">connect</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomtools</span> <span class="k">as</span> <span class="n">gt</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.varray</span> <span class="k">import</span> <span class="n">Varray</span>
+
+<span class="c1"># TODO: Remove this</span>
+<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="o">*</span>
 
 <span class="c1">##############################################################################</span>
 
@@ -369,7 +373,7 @@
         <span class="k">if</span> <span class="n">split</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">split</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nparts</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">arraytools</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">split</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">split</span><span class="p">):</span>
                 <span class="n">split</span> <span class="o">=</span> <span class="p">[</span><span class="n">split</span><span class="p">]</span>
             <span class="n">split</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="n">split</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">split</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -417,6 +421,18 @@
 <span class="sd">          pre-approximation. This pre-approximation is currently</span>
 <span class="sd">          required to compute curve lengths.</span>
 
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; PL = PolyLine([[0,0,0],[1,0,0],[1,1,0]])</span>
+<span class="sd">        &gt;&gt;&gt; print(PL.atApproximate(nseg=6))</span>
+<span class="sd">        [ 0.    0.33  0.67  1.    1.33  1.67  2.  ]</span>
+<span class="sd">        &gt;&gt;&gt; print(PL.atApproximate(ndiv=3))</span>
+<span class="sd">        [ 0.    0.33  0.67  1.    1.33  1.67  2.  ]</span>
+<span class="sd">        &gt;&gt;&gt; print(PL.atApproximate(ndiv=(2,4)))</span>
+<span class="sd">        [ 0.    0.5   1.    1.25  1.5   1.75  2.  ]</span>
+<span class="sd">        &gt;&gt;&gt; print(PL.atApproximate(ndiv=(2,)))</span>
+<span class="sd">        [ 0.   0.5  1. ]</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">ndiv</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">ndiv</span><span class="p">):</span>
@@ -430,7 +446,7 @@
             <span class="n">at</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">atLength</span><span class="p">(</span><span class="n">nseg</span><span class="p">)</span> <span class="o">/</span> <span class="n">npre</span>
 
         <span class="k">elif</span> <span class="n">ndiv</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">at</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([[</span> <span class="mf">0.</span> <span class="p">]]</span> <span class="o">+</span> <span class="p">[</span> <span class="n">i</span> <span class="o">+</span> <span class="n">unitDivisor</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ndiv</span><span class="p">)</span> <span class="p">])</span>
+            <span class="n">at</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([[</span> <span class="mf">0.</span> <span class="p">]]</span> <span class="o">+</span> <span class="p">[</span> <span class="n">i</span> <span class="o">+</span> <span class="n">unitDivisor</span><span class="p">(</span><span class="n">n</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ndiv</span><span class="p">)</span> <span class="p">])</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">nseg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -669,11 +685,11 @@
 <span class="sd">        coords: Coords object</span>
 <span class="sd">            The Coords object to be copied, possibly scaled and positioned</span>
 <span class="sd">            at each point of the curve.</span>
-<span class="sd">        origin: float array-like (3,)</span>
+<span class="sd">        origin: float :term:`array_like` (3,)</span>
 <span class="sd">            The local origin in the Coords. This is the point that will</span>
 <span class="sd">            be positioned at the curve&#39;s points. It is also the center of</span>
 <span class="sd">            scaling if `scale` is provided.</span>
-<span class="sd">        scale: float array-like, optional</span>
+<span class="sd">        scale: float :term:`array_like`, optional</span>
 <span class="sd">            If provided, it should have the shape (npts,3). For each point</span>
 <span class="sd">            of the curve, it specifies the three scaling factors to be used</span>
 <span class="sd">            in the three coordinate directions on the `coords` for the copy</span>
@@ -824,7 +840,7 @@
 <span class="sd">        .. warning:: This method changes the PolyLine inplace.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
-            <span class="n">d</span> <span class="o">=</span> <span class="n">arraytools</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="n">atol</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
                 <span class="n">ret</span> <span class="o">=</span> <span class="kc">True</span>
@@ -1601,12 +1617,12 @@
 
 <span class="sd">    Parameters:</span>
 
-<span class="sd">    - `coords` : array_like (npoints,3)</span>
+<span class="sd">    - `coords` : :term:`array_like` (npoints,3)</span>
 <span class="sd">      The points that are on the curve. For an open curve, npoints=nparts+1,</span>
 <span class="sd">      for a closed curve, npoints = nparts.</span>
 <span class="sd">      If not specified, the on-curve points should be included in the</span>
 <span class="sd">      `control` argument.</span>
-<span class="sd">    - `deriv` : array_like (npoints,3) or (2,3) or a list of 2 values</span>
+<span class="sd">    - `deriv` : :term:`array_like` (npoints,3) or (2,3) or a list of 2 values</span>
 <span class="sd">      one of which can be None and the other is a shape(3,) arraylike.</span>
 <span class="sd">      If specified, it gives the direction of the curve at all points or at</span>
 <span class="sd">      the endpoints only for a shape (2,3) array or only at one of the</span>
@@ -2110,12 +2126,13 @@
 <div class="viewcode-block" id="Contour"><a class="viewcode-back" href="../../ref/plugins.curve.html#plugins.curve.Contour">[docs]</a><span class="k">class</span> <span class="nc">Contour</span><span class="p">(</span><span class="n">Curve</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A class for storing a contour.</span>
 
-<span class="sd">    The contour class stores a continuous (usually closed) curve which consists of</span>
-<span class="sd">    a sequence of strokes, each stroke either being a straight segment or a quadratic</span>
-<span class="sd">    or cubic Bezier curve. A stroke is thus defined by 2, 3 or 4 points.</span>
-<span class="sd">    The contour is defined by a list of points and a Varray of element connectivity.</span>
-<span class="sd">    This format is well suited to store contours of scalable fonts. The contours are</span>
-<span class="sd">    in that case usually 2D.</span>
+<span class="sd">    The contour class stores a continuous (usually closed) curve which consists</span>
+<span class="sd">    of a sequence of strokes, each stroke either being a straight segment or a</span>
+<span class="sd">    quadratic or cubic Bezier curve. A stroke is thus defined by 2, 3 or 4</span>
+<span class="sd">    points.</span>
+<span class="sd">    The contour is defined by a list of points and a Varray of element</span>
+<span class="sd">    connectivity. This format is well suited to store contours of scalable</span>
+<span class="sd">    fonts. The contours are in that case usually 2D.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">):</span>
         <span class="n">Geometry</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -2776,7 +2793,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2784,9 +2801,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

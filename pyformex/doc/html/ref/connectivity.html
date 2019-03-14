@@ -152,7 +152,7 @@ are called duplicates.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>data</strong> (<em>int array-like</em>) – Data to initialize the Connectivity. The data should be 2-dim with
+<li><strong>data</strong> (<em>int :term:</em>) – Data to initialize the Connectivity. The data should be 2-dim with
 shape <code class="docutils literal notranslate"><span class="pre">(nelems,nplex)</span></code>, where <code class="docutils literal notranslate"><span class="pre">nelems</span></code> is the number of elements and
 <code class="docutils literal notranslate"><span class="pre">nplex</span></code> is the plexitude of the elements.</li>
 <li><strong>dtyp</strong> (<em>float datatype</em><em>, </em><em>optional</em>) – It not provided, the datatype of <code class="docutils literal notranslate"><span class="pre">data</span></code> is used.</li>
@@ -729,7 +729,7 @@ Unused node numbers will have a count of zero.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>nodes</strong> (<em>int</em><em> or </em><em>int array-like</em>) – One or more node numbers to check for connections in the table.</li>
+<li><strong>nodes</strong> (<em>int</em><em> or </em><em>int :term:</em>) – One or more node numbers to check for connections in the table.</li>
 <li><strong>return_ncon</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, also return the number of connections for each element.</li>
 </ul>
 </td>
@@ -1043,7 +1043,7 @@ returned by frontWalk.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>selector</strong> (<em>int array-like</em>) – An object that can be converted to a 1-dim or 2-dim
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>selector</strong> (<em>int :term:</em>) – An object that can be converted to a 1-dim or 2-dim
 int array. Examples are a tuple of local node numbers, or a list
 of such tuples all having the same length.
 Each row of <cite>selector</cite> holds a list of the local node numbers that
@@ -1088,7 +1088,7 @@ element.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>selector</strong> (<em>int array-like</em>) – <p>An object that can be converted to a 1-dim or 2-dim
+<li><strong>selector</strong> (<em>int :term:</em>) – <p>An object that can be converted to a 1-dim or 2-dim
 int array. Examples are a tuple of local node numbers, or a list
 of such tuples all having the same length.
 Each row of <cite>selector</cite> holds a list of the local node numbers that
@@ -1215,7 +1215,7 @@ pairs. In each element the nodes are sorted.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elist</strong> (<em>int array-like</em>) – List of element numbers. If not specified,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>elist</strong> (<em>int :term:</em>) – List of element numbers. If not specified,
 all elements are considered.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – A 1-dim int array with the list of nodes that are
@@ -1321,9 +1321,9 @@ the extrusion. Currently it is limited to 1 or 2.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>clist</strong> (<em>list of Connectivity objects</em>) – The Connectivities to connect.</li>
-<li><strong>nodid</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – List of node indices, same length as <code class="docutils literal notranslate"><span class="pre">clist</span></code>. This specifies
+<li><strong>nodid</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – List of node indices, same length as <code class="docutils literal notranslate"><span class="pre">clist</span></code>. This specifies
 which node of the elements will be used in the connect operation.</li>
-<li><strong>bias</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – List of element bias values, same length as <code class="docutils literal notranslate"><span class="pre">clist</span></code>. If provided,
+<li><strong>bias</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – List of element bias values, same length as <code class="docutils literal notranslate"><span class="pre">clist</span></code>. If provided,
 then element looping will start at this number instead of at zero.</li>
 <li><strong>loop</strong> (<em>bool</em>) – If False (default), new element generation will stop as soon as
 the shortest Connectivity runs out of elements. If set to True,
@@ -1386,7 +1386,7 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
 single line segment. This can e.g.be the <code class="docutils literal notranslate"><span class="pre">elems</span></code> Connectivity
 table of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> with eltype ‘line2’ (nplex=2).
 But it will work as well for higher order elements like ‘line3’</li>
-<li><strong>disconnect</strong> (<em>int array-like</em><em>, </em><em>optional</em>) – List of vertex numbers where the resulting polylines should be split.
+<li><strong>disconnect</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – List of vertex numbers where the resulting polylines should be split.
 None of the resulting polylines will have any of the listed vertex
 numbers as an interior vertex. A polyline may start and end
 at such a vertex.</li>
@@ -1508,9 +1508,9 @@ it is returned anyway.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 19, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

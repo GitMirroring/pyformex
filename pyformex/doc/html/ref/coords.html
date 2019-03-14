@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -171,7 +171,7 @@ object X.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>data</strong> (<em>float array-like</em><em>, or </em><em>string</em>) – <p>Data to initialize the Coords. The last axis should have a length
+<li><strong>data</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, or string) – <p>Data to initialize the Coords. The last axis should have a length
 of 1, 2 or 3, but will be expanded to 3 if it is less, filling the
 missing coordinates with zeros. Thus, if you only specify two
 coordinates, all points are lying in the z=0 plane. Specifying only
@@ -691,7 +691,7 @@ Weights can be specified to get a weighted average.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>wts</strong> (<em>float array-like</em><em>, </em><em>optional</em>) – Weight to be attributed to the points. If provided, and <cite>axis</cite> is
+<li><strong>wts</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – Weight to be attributed to the points. If provided, and <cite>axis</cite> is
 an int, <cite>wts</cite> should be 1-dim with the same length as the
 specified axis. Else, it has a shape equal to self.shape or
 self.shape[:-1].</li>
@@ -943,7 +943,7 @@ along that axis.</td>
 
 <dl class="method">
 <dt id="coords.Coords.inertia">
-<code class="descname">inertia</code><span class="sig-paren">(</span><em>**_kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
+<code class="descname">inertia</code><span class="sig-paren">(</span><em>mass=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.inertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return inertia related quantities of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1084,7 +1084,7 @@ Coords and axes parallel to the global axes.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>p</strong> (<em>float array-like with shape</em><em> (</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>1</em><em>,</em><em>3</em><em>)</em>) – Coordinates of a single point in space</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>p</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (3,) or (1,3)) – Coordinates of a single point in space</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>float array</em> – Array with shape <a class="reference internal" href="#coords.Coords.pshape" title="coords.Coords.pshape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pshape()</span></code></a> holding the distance of
 each point to point p. All values are positive or zero.</td>
@@ -1115,8 +1115,8 @@ each point to point p. All values are positive or zero.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>p</strong> (<em>float array-like with shape</em><em> (</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>1</em><em>,</em><em>3</em><em>)</em>) – Coordinates of some point on the line.</li>
-<li><strong>n</strong> (<em>float array-like with shape</em><em> (</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>1</em><em>,</em><em>3</em><em>)</em>) – Vector specifying the direction of the line.</li>
+<li><strong>p</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (3,) or (1,3)) – Coordinates of some point on the line.</li>
+<li><strong>n</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (3,) or (1,3)) – Vector specifying the direction of the line.</li>
 </ul>
 </td>
 </tr>
@@ -1144,8 +1144,8 @@ All values are positive or zero.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>p</strong> (<em>float array-like with shape</em><em> (</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>1</em><em>,</em><em>3</em><em>)</em>) – Coordinates of some point in the plane.</li>
-<li><strong>n</strong> (<em>float array-like with shape</em><em> (</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>1</em><em>,</em><em>3</em><em>)</em>) – The normal vector to the plane.</li>
+<li><strong>p</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (3,) or (1,3)) – Coordinates of some point in the plane.</li>
+<li><strong>n</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with shape (3,) or (1,3)) – The normal vector to the plane.</li>
 </ul>
 </td>
 </tr>
@@ -1180,7 +1180,7 @@ plane indicated by the positive normal.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>p</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Coordinates of a single point in space</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – Coordinates of a single point in space</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – Index of the point in the Coords that has the
 minimal Euclidean distance to the point <cite>p</cite>.
@@ -1208,9 +1208,9 @@ coordinates of that point.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<em>a single int</em><em> or </em><em>a float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction of the normal to the plane. If an int, it is the
+<li><strong>n</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the normal to the plane. If an int, it is the
 number of a global axis. Else it is a vector with 3 components.</li>
-<li><strong>p</strong> (<em>array-like</em><em> (</em><em>3</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – Coordinates of a point in the plane. If not provided,
+<li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – Coordinates of a point in the plane. If not provided,
 the <a class="reference internal" href="#coords.Coords.center" title="coords.Coords.center"><code class="xref py py-meth docutils literal notranslate"><span class="pre">center()</span></code></a> of the Coords is used.</li>
 <li><strong>return_points</strong> (<em>bool</em>) – If True, also return a Coords with two points along the line
 (p,n) and at the extreme distances from the plane(p,n).</li>
@@ -1347,7 +1347,7 @@ or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<em>a single int</em><em> or </em><em>a float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction in which to measure distances. If an int, it is
+<li><strong>dir</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction in which to measure distances. If an int, it is
 one of the global axes (0,1,2). Else it is a vector with 3
 components. The default direction is the global x-axis.</li>
 <li><strong>min</strong> (<em>float</em><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
@@ -1406,7 +1406,7 @@ the test (or not).</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>f</strong> (<em>float array-like</em><em>, </em><em>broadcastable to self.shape.</em>) – The coordinates to replace the current ones. This can not
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>f</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, broadcastable to self.shape.) – The coordinates to replace the current ones. This can not
 be used to chage the shape of the Coords.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body">ValueError: – If the shape of <cite>f</cite> does not allow broadcasting to <cite>self.shape</cite>.</td>
@@ -1483,9 +1483,9 @@ The default is the global origin.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>..</em><em>,</em><em>3</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (…,3)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.
-If an array-like, it specifies one or more translation vectors.
+If an <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, it specifies one or more translation vectors.
 If more than one, the array should be broadcastable to the Coords
 shape: this allows to translate different parts of the Coords over
 different vectors, all in one operation.</li>
@@ -1630,19 +1630,19 @@ This can however be used for centering around any point.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>angle</strong> (<em>float</em><em> or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – If a float, it is the rotation angle, by default in degrees,
+<li><strong>angle</strong> (float or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – If a float, it is the rotation angle, by default in degrees,
 and the parameters (angle, axis, angel_spec) are passed to
 <a class="reference internal" href="arraytools.html#arraytools.rotationMatrix" title="arraytools.rotationMatrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">rotationMatrix()</span></code></a> to produce a (3,3) rotation
 matrix.
 Alternatively, the rotation matrix may be directly provided
 in the <cite>angle</cite> parameter. The <cite>axis</cite> and <cite>angle_spec</cite> are then
 ignored.</li>
-<li><strong>axis</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Only used if <cite>angle</cite> is a float.
+<li><strong>axis</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – Only used if <cite>angle</cite> is a float.
 If provided, it specifies the direction of the rotation axis:
 either one of 0,1,2 for a global axis, or a vector with
 3 components for a general direction. The default (axis 2)
 is convenient for working with 2D-structures in the x-y plane.</li>
-<li><strong>around</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – If provided, it species a point on the rotation axis. If not,
+<li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it species a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
 <li><strong>angle_spec</strong> (<em>float</em><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Only used if <cite>angle</cite> is a float.
 The default (DEG) interpretes the angle in degrees. Use RAD to
@@ -1788,10 +1788,10 @@ and placed at coordinate <cite>pos</cite> along the <cite>dir</cite> axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>mat</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Matrix used in post-multiplication on a row vector to produce
+<li><strong>mat</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – Matrix used in post-multiplication on a row vector to produce
 a new vector. The matrix can express scaling and/or rotation
 or a more general (affine) transformation.</li>
-<li><strong>vec</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Translation vector to add after the transformation with <cite>mat</cite>.</li>
+<li><strong>vec</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – Translation vector to add after the transformation with <cite>mat</cite>.</li>
 </ul>
 </td>
 </tr>
@@ -1957,9 +1957,9 @@ translation in such way that</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>x</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Original coordinates of three non-collinear points. These points
+<li><strong>x</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – Original coordinates of three non-collinear points. These points
 can be be part of the Coords or not.</li>
-<li><strong>y</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Final coordinates of the three points.</li>
+<li><strong>y</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – Final coordinates of the three points.</li>
 </ul>
 </td>
 </tr>
@@ -2661,7 +2661,7 @@ numpy module.</p>
 <p>Often an inline lambda function is used, but a normally defined
 function will work as well.</p>
 </li>
-<li><strong>point</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The point to where the distance is computed.</li>
+<li><strong>point</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The point to where the distance is computed.</li>
 <li><strong>dist</strong> (<em>int</em><em> or </em><em>tuple of ints</em><em> (</em><em>0</em><em>, </em><em>1</em><em>, </em><em>2</em><em>)</em>) – The coordinate directions that are used to compute the distance
 to <cite>point</cite>. The default is to use 3-D distances.</li>
 </ul>
@@ -2784,7 +2784,7 @@ against the bisector plane between the two axes.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
 <span class="go">array([[ 0.,  3.],</span>
 <span class="go">       [ 1.,  4.],</span>
-<span class="go">       [ 2.,  5.]], dtype=float32)</span>
+<span class="go">       [ 2.,  5.]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2841,9 +2841,9 @@ quadrant.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The normal direction to the plane on which to project the Coords.
+<li><strong>n</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The normal direction to the plane on which to project the Coords.
 If an int, it is a global axis.</li>
-<li><strong>P</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – A point in the projection plane, by default the global origin.</li>
+<li><strong>P</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – A point in the projection plane, by default the global origin.</li>
 </ul>
 </td>
 </tr>
@@ -2883,7 +2883,7 @@ This will project each point on its individual plane.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>radius</strong> (<em>float</em><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
-<li><strong>center</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – The center of the sphere. This point should not be part
+<li><strong>center</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – The center of the sphere. This point should not be part
 the the Coords. The default is the origin of the global axes.</li>
 </ul>
 </td>
@@ -2927,7 +2927,7 @@ No points of the <a class="reference internal" href="#coords.Coords" title="coor
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>radius</strong> (<em>float</em><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
 <li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – The global axis parallel to the cylinder’s axis.</li>
-<li><strong>center</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – A point on the axis of the cylinder. Default is the origin of
+<li><strong>center</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – A point on the axis of the cylinder. Default is the origin of
 the global axes.</li>
 </ul>
 </td>
@@ -2968,7 +2968,7 @@ the one nearest to the original is returned.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>S</strong> (<a class="reference internal" href="trisurface.html#trisurface.TriSurface" title="trisurface.TriSurface"><code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code></a>) – A triangulated surface</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The direction of the projection, either a global axis direction
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the projection, either a global axis direction
 or specified as a vector with three components.</li>
 <li><strong>missing</strong> (<em>'o'</em><em>, </em><em>'r'</em><em> or </em><em>'e'</em>) – <p>Specifies how to treat cases where the projective line does not
 intersect the surface:</p>
@@ -3075,7 +3075,7 @@ of the input Coords.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>int</em>) – Number of times to replicate the Coords.</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
 <li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
@@ -3714,19 +3714,19 @@ SciPy version 0.12.0 or higher.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>angle</strong> (<em>float</em><em> or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>3</em><em>)</em>) – If a float, it is the rotation angle, by default in degrees,
+<li><strong>angle</strong> (float or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,3)) – If a float, it is the rotation angle, by default in degrees,
 and the parameters (angle, axis, angel_spec) are passed to
 <a class="reference internal" href="arraytools.html#arraytools.rotationMatrix" title="arraytools.rotationMatrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">rotationMatrix()</span></code></a> to produce a (3,3) rotation
 matrix.
 Alternatively, the rotation matrix may be directly provided
 in the <cite>angle</cite> parameter. The <cite>axis</cite> and <cite>angle_spec</cite> are then
 ignored.</li>
-<li><strong>axis</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Only used if <cite>angle</cite> is a float.
+<li><strong>axis</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – Only used if <cite>angle</cite> is a float.
 If provided, it specifies the direction of the rotation axis:
 either one of 0,1,2 for a global axis, or a vector with
 3 components for a general direction. The default (axis 2)
 is convenient for working with 2D-structures in the x-y plane.</li>
-<li><strong>around</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – If provided, it species a point on the rotation axis. If not,
+<li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it species a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
 <li><strong>angle_spec</strong> (<em>float</em><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Only used if <cite>angle</cite> is a float.
 The default (DEG) interpretes the angle in degrees. Use RAD to
@@ -3792,9 +3792,9 @@ specify the angle in radians.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>..</em><em>,</em><em>3</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (…,3)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.
-If an array-like, it specifies one or more translation vectors.
+If an <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, it specifies one or more translation vectors.
 If more than one, the array should be broadcastable to the Coords
 shape: this allows to translate different parts of the Coords over
 different vectors, all in one operation.</li>
@@ -3859,7 +3859,7 @@ applying the translation.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>n</strong> (<em>int</em>) – Number of times to replicate the Coords.</li>
-<li><strong>dir</strong> (<em>int</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The translation vector. If an int, it specifies a global axis
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
 <li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
@@ -4177,7 +4177,7 @@ the global axis directions:</p>
 while aligning them on their minimal coordinates in the y- and
 z- direction.</p>
 </li>
-<li><strong>offset</strong> (<em>float array-like</em><em> (</em><em>3</em><em>,</em><em>)</em><em>, </em><em>optional</em>) – An extra translation to be given to each subsequent object. This can
+<li><strong>offset</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – An extra translation to be given to each subsequent object. This can
 be used to create a space between the objects, instead of
 juxtaposing them.</li>
 </ul>
@@ -4224,7 +4224,7 @@ juxtaposing them.</li>
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4232,9 +4232,9 @@ juxtaposing them.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

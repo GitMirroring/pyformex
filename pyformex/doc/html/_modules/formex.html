@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>formex &#8212; pyFormex 1.0.5 documentation</title>
+    <title>formex &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -202,10 +202,10 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    data: Formex, Coords, array-like or string</span>
+<span class="sd">    data: Formex, Coords, :term:`array_like` or string</span>
 <span class="sd">        Data to initalize the coordinates attribute ``coords`` in the Formex.</span>
 <span class="sd">        See more details below.</span>
-<span class="sd">    prop: int array-like, optional</span>
+<span class="sd">    prop: int :term:`array_like`, optional</span>
 <span class="sd">        1-dim int array with non-negative element property numbers.</span>
 <span class="sd">        If provided, :meth:`setProp` will be called to assign the</span>
 <span class="sd">        specified properties.</span>
@@ -219,7 +219,7 @@
 
 
 <span class="sd">    The Formex coordinate data can be initialized by another :class:`Formex`,</span>
-<span class="sd">    by a :class:`Coords`, by a 1D, 2D or 3D array-like, or by a string</span>
+<span class="sd">    by a :class:`Coords`, by a 1D, 2D or 3D :term:`array_like`, or by a string</span>
 <span class="sd">    to be used in one of the</span>
 <span class="sd">    pattern functions to create a coordinate list.</span>
 <span class="sd">    If 2D coordinates are given, a 3-rd coordinate 0.0 is added.</span>
@@ -370,7 +370,7 @@
 <span class="sd">    array([[ 0.,  1.],</span>
 <span class="sd">           [ 1.,  1.],</span>
 <span class="sd">           [ 1.,  0.],</span>
-<span class="sd">           [ 0.,  0.]], dtype=float32)</span>
+<span class="sd">           [ 0.,  0.]])</span>
 <span class="sd">    &gt;&gt;&gt; F.center()</span>
 <span class="sd">    Coords([ 0.5,  0.5,  0. ])</span>
 <span class="sd">    &gt;&gt;&gt; F.bboxPoint(&#39;+++&#39;)</span>
@@ -970,7 +970,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        elem: float array-like (3,)</span>
+<span class="sd">        elem: float :term:`array_like` (3,)</span>
 <span class="sd">            The coordinates of athe point to return as a string.</span>
 
 <span class="sd">        Returns</span>
@@ -992,7 +992,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        elem: float array-like (nplex,3)</span>
+<span class="sd">        elem: float :term:`array_like` (nplex,3)</span>
 <span class="sd">            The element to return as a string.</span>
 
 <span class="sd">        Returns</span>
@@ -1530,7 +1530,7 @@
 <span class="sd">            The default (&#39;all&#39;) will flag the elements that have all their</span>
 <span class="sd">            nodes between the planes x=min and x=max, i.e. the elements that</span>
 <span class="sd">            fall completely between these planes.</span>
-<span class="sd">        dir: a single int or a float array-like (3,)</span>
+<span class="sd">        dir: a single int or a float :term:`array_like` (3,)</span>
 <span class="sd">            The direction in which to measure distances. If an int, it is</span>
 <span class="sd">            one of the global axes (0,1,2). Else it is a vector with 3</span>
 <span class="sd">            components. The default direction is the global x-axis.</span>
@@ -1583,13 +1583,13 @@
 <span class="sd">        {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], \</span>
 <span class="sd">        [2.0,0.0,0.0; 2.0,1.0,0.0], [2.0,1.0,0.0; 2.0,2.0,0.0]}</span>
 <span class="sd">        &gt;&gt;&gt; F.test(min=0.0,max=1.0)</span>
-<span class="sd">        array([ True, False, False, False], dtype=bool)</span>
+<span class="sd">        array([ True, False, False, False])</span>
 <span class="sd">        &gt;&gt;&gt; F.test(nodes=[0],min=0.0,max=1.0)</span>
-<span class="sd">        array([ True,  True, False, False], dtype=bool)</span>
+<span class="sd">        array([ True,  True, False, False])</span>
 <span class="sd">        &gt;&gt;&gt; F.test(dir=[1.,-1.,0.],min=[1.,1.,0.])</span>
-<span class="sd">        array([False,  True,  True, False], dtype=bool)</span>
+<span class="sd">        array([False,  True,  True, False])</span>
 <span class="sd">        &gt;&gt;&gt; F.test(nodes=&#39;any&#39;,dir=[1.,-1.,0.],min=[1.,1.,0.])</span>
-<span class="sd">        array([ True,  True,  True,  True], dtype=bool)</span>
+<span class="sd">        array([ True,  True,  True,  True])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">min</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">max</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1808,7 +1808,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        n: int</span>
 <span class="sd">            Number of copies to create</span>
-<span class="sd">        dir: int (0,1,2) or float array-like (3,)</span>
+<span class="sd">        dir: int (0,1,2) or float :term:`array_like` (3,)</span>
 <span class="sd">            The translation vector. If an int, it specifies a global axis</span>
 <span class="sd">            and the translation is in the direction of that axis.</span>
 <span class="sd">        step: float</span>
@@ -1861,7 +1861,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        n: list of int</span>
 <span class="sd">            Number of copies to create in the subsequent replications.</span>
-<span class="sd">        dir: list of int (0,1,2) or list of float array-like (3,)</span>
+<span class="sd">        dir: list of int (0,1,2) or list of float :term:`array_like` (3,)</span>
 <span class="sd">            Subsequent translation vectors. See :meth:`replicate`.</span>
 <span class="sd">        step: list of floats</span>
 <span class="sd">            The step for the subsequent replications.</span>
@@ -2003,11 +2003,11 @@
 <span class="sd">            Number of copies to create</span>
 <span class="sd">        angle: float</span>
 <span class="sd">            Angle between successive copies.</span>
-<span class="sd">        axis: int or (3,) float array-like</span>
+<span class="sd">        axis: int or (3,) float :term:</span>
 <span class="sd">            The rotation axis. If an int</span>
 <span class="sd">            one of 0,1,2, specifying a global axis, or a vector with 3 components</span>
 <span class="sd">            specifying an axis through the origin. The returned matrix is 3D.</span>
-<span class="sd">        around: float array-like (3,)</span>
+<span class="sd">        around: float :term:`array_like` (3,)</span>
 <span class="sd">            If provided, it species a point on the rotation axis. If not,</span>
 <span class="sd">            the rotation axis goes through the origin of the global axes.</span>
 <span class="sd">        angle_spec: float, DEG or RAD, optional</span>
@@ -2291,9 +2291,9 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        p: array-like (3,)</span>
+<span class="sd">        p: :term:`array_like` (3,)</span>
 <span class="sd">            A point in the plane</span>
-<span class="sd">        n: array-like (3,)</span>
+<span class="sd">        n: :term:`array_like` (3,)</span>
 <span class="sd">            The normal vector on the plane.</span>
 <span class="sd">        atol: float</span>
 <span class="sd">            A tolerance value: points whose distance from the plane is less</span>
@@ -2362,9 +2362,9 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        p: array-like (3,)</span>
+<span class="sd">        p: :term:`array_like` (3,)</span>
 <span class="sd">            A point in the cutting plane.</span>
-<span class="sd">        n: array-like (3,)</span>
+<span class="sd">        n: :term:`array_like` (3,)</span>
 <span class="sd">            The normal vector to the cutting plane.</span>
 <span class="sd">        side: str, one of &#39;&#39;, &#39;+&#39; or &#39;-&#39;</span>
 <span class="sd">            Specifies which side of the plane should be returned.</span>
@@ -2423,7 +2423,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; Formex(&#39;l:127&#39;).lengths()</span>
-<span class="sd">        array([ 1.  ,  1.  ,  1.41], dtype=float32)</span>
+<span class="sd">        array([ 1.  ,  1.  ,  1.41])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
@@ -2451,7 +2451,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; Formex(&#39;3:.12.34&#39;).areas()</span>
-<span class="sd">        array([ 0.5,  0.5], dtype=float32)</span>
+<span class="sd">        array([ 0.5,  0.5])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
@@ -2479,7 +2479,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; Formex(&#39;4:164I&#39;).volumes()</span>
-<span class="sd">        array([ 0.17], dtype=float32)</span>
+<span class="sd">        array([ 0.17])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
@@ -3149,7 +3149,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3157,9 +3157,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

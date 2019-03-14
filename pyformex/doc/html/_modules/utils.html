@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>utils &#8212; pyFormex 1.0.5 documentation</title>
+    <title>utils &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -120,6 +120,13 @@
 <span class="c1">##</span>
 <span class="sd">&quot;&quot;&quot;A collection of miscellaneous utility functions.</span>
 
+<span class="sd">The pyformex.utils module contains a wide variety of utilitary functions.</span>
+<span class="sd">Because there are so many and they are so widely used, the utils module</span>
+<span class="sd">is imported in the environment where scripts and apps are executed, so</span>
+<span class="sd">that users can always call the utils functions without explicitely</span>
+<span class="sd">importing the module.</span>
+
+
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
@@ -132,16 +139,22 @@
 
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.process</span> <span class="k">import</span> <span class="n">Process</span>
 <span class="c1"># These are here to re-export them as utils functions</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="p">(</span><span class="nb">zip</span><span class="p">,</span> <span class="nb">round</span><span class="p">,</span> <span class="n">isFile</span><span class="p">,</span> <span class="n">isString</span><span class="p">)</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="p">(</span><span class="nb">round</span><span class="p">,</span> <span class="n">isFile</span><span class="p">,</span> <span class="n">isString</span><span class="p">)</span>
 <span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="p">(</span><span class="n">hasModule</span><span class="p">,</span> <span class="n">checkModule</span><span class="p">,</span> <span class="n">requireModule</span><span class="p">,</span>
                                <span class="n">hasExternal</span><span class="p">,</span> <span class="n">checkExternal</span><span class="p">,</span> <span class="n">requireExternal</span><span class="p">,</span>
                                <span class="n">checkVersion</span><span class="p">)</span>
 <span class="kn">from</span> <span class="nn">pyformex.odict</span> <span class="k">import</span> <span class="n">OrderedDict</span>
 <span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">formatDict</span>
 
+<span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;runCommand&#39;</span> <span class="p">]</span>
+
+
 <span class="n">shuffle</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span>
+
+
 
 
 <span class="c1"># Some regular expressions</span>
@@ -254,44 +267,64 @@
 <div class="viewcode-block" id="system"><a class="viewcode-back" href="../ref/utils.html#utils.system">[docs]</a><span class="k">def</span> <span class="nf">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">raise_error</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Execute an external command.</span>
 
-<span class="sd">    This (and the more user oriented :func:`utils.command`) are the</span>
-<span class="sd">    prefered way to execute external commands from inside pyFormex.</span>
+<span class="sd">    This and the more user oriented :func:`command` are the</span>
+<span class="sd">    prefered ways to execute external commands from inside pyFormex.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cmd: str</span>
+<span class="sd">        The command to be executed</span>
+<span class="sd">    timeout: float, optional</span>
+<span class="sd">        If specified and &gt; 0.0, the command will time out and be terminated</span>
+<span class="sd">        or killed after the specified number of seconds.</span>
+<span class="sd">    wait: bool</span>
+<span class="sd">        If True (default), the caller waits for the process to terminate.</span>
+<span class="sd">        Setting this value to False will allow the caller to continue</span>
+<span class="sd">        immediately, but it will not be able to retrieve the standard output</span>
+<span class="sd">        and standard error of the process.</span>
+<span class="sd">    verbose: bool</span>
+<span class="sd">        If True, some extra informative messages are printed:</span>
 
-<span class="sd">    - `cmd`: a string with the command to be executed</span>
-<span class="sd">    - `timeout`: float. If specified and &gt; 0.0, the command will time out</span>
-<span class="sd">      and be terminated or killed after the specified number of seconds.</span>
-<span class="sd">    - `wait`: bool. If True (default), the caller waits for the Process</span>
-<span class="sd">      to terminate. Setting this value to False will allow the caller to</span>
-<span class="sd">      continue, but it will not be able to retrieve the standard output</span>
-<span class="sd">      and standard error of the process.</span>
-<span class="sd">    - `verbose`: bool. If True, some extra informative message are printed:</span>
-<span class="sd">      - the command that will be run</span>
-<span class="sd">      - an occurring timeout condition,</span>
-<span class="sd">      - in case of a nonzero exit, the full stdout, exit status and stderr</span>
+<span class="sd">        - the command that will be run,</span>
+<span class="sd">        - an occurring timeout condition,</span>
+<span class="sd">        - in case of a nonzero exit, the full stdout, exit status and stderr.</span>
 
-<span class="sd">    - `raise_error`: bool. If True, and verbose is True, and the command</span>
-<span class="sd">      fails to execute or returns with a nonzero return code other than</span>
-<span class="sd">      one cause by a timeout, an error is raised.</span>
+<span class="sd">    raise_error: bool.</span>
+<span class="sd">        If True, and verbose is True, and the command fails to execute or</span>
+<span class="sd">        returns with a nonzero return code other than one cause by a timeout,</span>
+<span class="sd">        an error is raised.</span>
 
-<span class="sd">    Additional parameters can be specified and will be passed to the Popen</span>
-<span class="sd">    constructor. See the Python documentation for full info.</span>
-<span class="sd">    Some typical examples:</span>
+<span class="sd">    kargs: optional keyword parameters</span>
+<span class="sd">        Additional parameters that are passed to the Popen constructor.</span>
+<span class="sd">        See the Python documentation for full info.</span>
+<span class="sd">        Some often used parameters are below.</span>
+<span class="sd">    shell: bool</span>
+<span class="sd">        The default (False) is to run the command as a subprocess. This</span>
+<span class="sd">        has limitations however, as it will only accept parameters that</span>
+<span class="sd">        are processed by that command. Typically, you can not use</span>
+<span class="sd">        composite commands, I/O redirection, glob expansions.</span>
 
-<span class="sd">    - `shell`: bool: default False. If True, the command is run in a new shell.</span>
-<span class="sd">      The `cmd` should then be specified exactly as it would be entered in a</span>
-<span class="sd">      shell.</span>
-<span class="sd">    - `stdout`: an open file object. The standard output of the command will</span>
-<span class="sd">      be written to that file.</span>
-<span class="sd">    - `stdin`: an open file object. The standard input of the command will</span>
-<span class="sd">      be read from that file.</span>
+<span class="sd">        With ``shell=True``, the command is run in a new shell.</span>
+<span class="sd">        The ``cmd`` should then be specified exactly as it would be</span>
+<span class="sd">        entered in a shell, and can contain anything the shell will accept.</span>
+<span class="sd">    stdout: open file object</span>
+<span class="sd">        If specified, the standard output of the command will</span>
+<span class="sd">        be written to that file.</span>
+<span class="sd">    stdin: open file object</span>
+<span class="sd">        If specified, the standard input of the command will</span>
+<span class="sd">        be read from that file.</span>
 
-<span class="sd">    Returns the Process used to run the command. This gives access to all</span>
-<span class="sd">    its info, like the exit code, stdout and stderr, and whether the command</span>
-<span class="sd">    timed out or not. See :class:`Process` for more info.</span>
-<span class="sd">    This Process is also saved as the global variable</span>
-<span class="sd">    :attr:`utils.last_command` to allow checking the outcome of the command</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    :class:`Process` object.</span>
+<span class="sd">        The Process used to run the command. This gives access to all</span>
+<span class="sd">        its info, like the exit code, stdout and stderr, and whether the command</span>
+<span class="sd">        timed out or not. See :class:`Process` for more info.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The returned Process is also saved as the global variable</span>
+<span class="sd">    :attr:`last_command` to allow checking the outcome of the command</span>
 <span class="sd">    from other places but the caller.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">global</span> <span class="n">last_command</span>
@@ -320,16 +353,24 @@
 <div class="viewcode-block" id="command"><a class="viewcode-back" href="../ref/utils.html#utils.command">[docs]</a><span class="k">def</span> <span class="nf">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">raise_error</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Run an external command in a user friendly way.</span>
 
-<span class="sd">    This is equivalent with the :func:`system` function but having</span>
-<span class="sd">    verbose=True and raise_error=True by default.</span>
+<span class="sd">    This is equivalent with the :func:`system` function but has</span>
+<span class="sd">    verbose=True and raise_error=True options on by default.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Command: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span><span class="n">raise_error</span><span class="o">=</span><span class="n">raise_error</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="lastCommandReport"><a class="viewcode-back" href="../ref/utils.html#utils.lastCommandReport">[docs]</a><span class="k">def</span> <span class="nf">lastCommandReport</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;Produce a report about the last command.</span>
+    <span class="sd">&quot;&quot;&quot;Produce a report about the last run external command.</span>
 
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        An extensive report about the last run command, including</span>
+<span class="sd">        output and error messages.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
 <span class="sd">    This is mostly useful in interactive work, to find out</span>
 <span class="sd">    why a command failed.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -364,23 +405,17 @@
     <span class="k">return</span> <span class="n">s</span></div>
 
 
-<span class="nd">@deprecated_by</span><span class="p">(</span><span class="s1">&#39;utils.runCommand&#39;</span><span class="p">,</span><span class="s1">&#39;utils.command&#39;</span><span class="p">)</span>
-<span class="k">def</span> <span class="nf">runCommand</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Run an external command in a user friendly way.</span>
-
-<span class="sd">    This is like with the utils.command, but with shell=True by default,</span>
-<span class="sd">    and the return value is a tuple (P.sta,P.out) instead of the Process P.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">P</span> <span class="o">=</span> <span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-
-
 <div class="viewcode-block" id="killProcesses"><a class="viewcode-back" href="../ref/utils.html#utils.killProcesses">[docs]</a><span class="k">def</span> <span class="nf">killProcesses</span><span class="p">(</span><span class="n">pids</span><span class="p">,</span><span class="n">signal</span><span class="o">=</span><span class="mi">15</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Send the specified signal to the processes in list</span>
 
-<span class="sd">    - `pids`: a list of process ids.</span>
-<span class="sd">    - `signal`: the signal to send to the processes. The default (15) will</span>
-<span class="sd">      try to terminate the process. See &#39;man kill&#39; for more values.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    pids: list of int</span>
+<span class="sd">        List of process ids to be killed.</span>
+<span class="sd">    signal: int</span>
+<span class="sd">        Signal to be send to the processes. The default (15) will</span>
+<span class="sd">        try to terminate the process in a friendly way.</span>
+<span class="sd">        See ``man kill`` for more values.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">for</span> <span class="n">pid</span> <span class="ow">in</span> <span class="n">pids</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
@@ -392,9 +427,13 @@
 <div class="viewcode-block" id="execSource"><a class="viewcode-back" href="../ref/utils.html#utils.execSource">[docs]</a><span class="k">def</span> <span class="nf">execSource</span><span class="p">(</span><span class="n">script</span><span class="p">,</span><span class="n">glob</span><span class="o">=</span><span class="p">{}):</span>
     <span class="sd">&quot;&quot;&quot;Execute Python code in another thread.</span>
 
-<span class="sd">    - `script`: a string with executable Python code</span>
-<span class="sd">    - `glob`: an optional gloabls dict specifying the environment in</span>
-<span class="sd">      which the source code is executed.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    script: str</span>
+<span class="sd">        A string containing some executable Python/pyFormex code.</span>
+<span class="sd">    glob: dict, optional</span>
+<span class="sd">        A dict with globals specifying the environment in which the</span>
+<span class="sd">        source code is executed.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">locals</span> <span class="o">=</span> <span class="n">glob</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">runsource</span><span class="p">(</span><span class="n">script</span><span class="p">,</span> <span class="s1">&#39;&lt;input&gt;&#39;</span><span class="p">,</span> <span class="s1">&#39;exec&#39;</span><span class="p">)</span></div>
@@ -404,21 +443,19 @@
 <span class="c1">## File types ##</span>
 <span class="c1">################</span>
 
-<span class="c1">#def all_image_extensions():</span>
-<span class="c1">#    &quot;&quot;&quot;Return a list with all known image extensions.&quot;&quot;&quot;</span>
-<span class="c1">#    imgfmt = []</span>
-
+<span class="c1"># The pyFormex database of known file types.</span>
+<span class="c1"># Only add file types here if they are relevan for pyFormex</span>
 
 <span class="n">file_description</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">([</span>
     <span class="p">(</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;All files (*)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;ccx&#39;</span><span class="p">,</span> <span class="s1">&#39;CalCuliX files (*.dat *.inp)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;gz&#39;</span><span class="p">,</span>  <span class="s1">&#39;Compressed files (*.gz *.bz2)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;dcm&#39;</span><span class="p">,</span> <span class="s1">&#39;DICOM images (*.dcm)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;dxf&#39;</span><span class="p">,</span> <span class="s1">&#39;AutoCAD .dxf files (*.dxf)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;dxfall&#39;</span><span class="p">,</span> <span class="s1">&#39;AutoCAD .dxf or converted(*.dxf *.dxftext)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;dxftext&#39;</span><span class="p">,</span> <span class="s1">&#39;Converted AutoCAD files (*.dxftext)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;flavia&#39;</span><span class="p">,</span> <span class="s1">&#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="s1">&#39;GTS files (*.gts)&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;gz&#39;</span><span class="p">,</span>  <span class="s1">&#39;Compressed files (*.gz *.bz2)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="s1">&#39;Web pages (*.html)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;icon&#39;</span><span class="p">,</span> <span class="s1">&#39;Icons (*.xpm)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span><span class="p">),</span>
@@ -432,6 +469,7 @@
     <span class="p">(</span><span class="s1">&#39;postproc&#39;</span><span class="p">,</span> <span class="s1">&#39;Postproc scripts (*_post.py *.post)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;pyformex&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex scripts (*.py *.pye)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;pyf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex projects (*.pyf)&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;pzf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex zip files (*.pzf)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen surface mesh files (*.smesh)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;STL files (*.stl)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;stlb&#39;</span><span class="p">,</span> <span class="s1">&#39;Binary STL files (*.stl)&#39;</span><span class="p">),</span>  <span class="c1"># Use only for output</span>
@@ -442,131 +480,61 @@
 <span class="p">])</span>
 
 
-<div class="viewcode-block" id="splitFileDescription"><a class="viewcode-back" href="../ref/utils.html#utils.splitFileDescription">[docs]</a><span class="k">def</span> <span class="nf">splitFileDescription</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Split a file descriptor.</span>
-
-<span class="sd">    A file descriptor is a string consisting of an initial part followed</span>
-<span class="sd">    by a second part enclosed in parentheses.</span>
-<span class="sd">    The second part is a space separated list of glob patterns. An example</span>
-<span class="sd">    file descriptor is &#39;file type text (\*.ext1 \*.ext2)&#39;.</span>
-<span class="sd">    The values of :attr:`utils.file_description` all have this format.</span>
-
-<span class="sd">    This function splits the file descriptor in two parts: the leading text</span>
-<span class="sd">    and a list of global patterns.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `ftype`: a file descriptor string.</span>
-<span class="sd">    - `compr`: bool. If True, the compressed file types are automatically</span>
-<span class="sd">      added.</span>
-
-<span class="sd">    Returns a tuple:</span>
-
-<span class="sd">    - `desc`: the file type description text</span>
-<span class="sd">    - `ext`: a list of strings each starting with a &#39;.&#39;.</span>
-
-<span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;img&#39;])</span>
-<span class="sd">    (&#39;Images &#39;, [&#39;.png&#39;, &#39;.jpg&#39;, &#39;.jpeg&#39;, &#39;.eps&#39;, &#39;.gif&#39;, &#39;.bmp&#39;])</span>
-<span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;pgf&#39;],compr=True)</span>
-<span class="sd">    (&#39;pyFormex geometry files &#39;, [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">import</span> <span class="nn">re</span>
-    <span class="n">desc</span><span class="p">,</span><span class="n">ext</span><span class="p">,</span><span class="n">dummy</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;[()]&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">fdesc</span><span class="p">)</span>
-    <span class="n">ext</span> <span class="o">=</span> <span class="p">[</span> <span class="n">e</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span> <span class="p">]</span>
-    <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
-        <span class="n">ext</span> <span class="o">=</span> <span class="n">addCompressedTypes</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">desc</span><span class="p">,</span><span class="n">ext</span></div>
-
-
-<div class="viewcode-block" id="fileExtensionsFromFilter"><a class="viewcode-back" href="../ref/utils.html#utils.fileExtensionsFromFilter">[docs]</a><span class="k">def</span> <span class="nf">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the list of file extensions from a given filter.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `fdesc`: one of the values in :attr:`utils.file_description`.</span>
-
-<span class="sd">    Returns a list of strings starting with a &#39;.&#39;.</span>
-
-<span class="sd">    &gt;&gt;&gt; fileExtensionsFromFilter(file_description[&#39;ccx&#39;])</span>
-<span class="sd">    [&#39;.dat&#39;, &#39;.inp&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; fileExtensionsFromFilter(file_description[&#39;ccx&#39;],compr=True)</span>
-<span class="sd">    [&#39;.dat&#39;, &#39;.dat.gz&#39;, &#39;.dat.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">splitFileDescription</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span><span class="n">compr</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="fileExtensions"><a class="viewcode-back" href="../ref/utils.html#utils.fileExtensions">[docs]</a><span class="k">def</span> <span class="nf">fileExtensions</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the list of file extensions from a given type.</span>
-
-<span class="sd">    ftype is one of the keys in :attr:`utils.file_description`.</span>
-
-<span class="sd">    Returns a list of strings starting with a &#39;.&#39;.</span>
-
-<span class="sd">    &gt;&gt;&gt; fileExtensions(&#39;pgf&#39;)</span>
-<span class="sd">    [&#39;.pgf&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; fileExtensions(&#39;pgf&#39;,compr=True)</span>
-<span class="sd">    [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">file_description</span><span class="p">[</span><span class="n">ftype</span><span class="p">],</span><span class="n">compr</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="fileTypes"><a class="viewcode-back" href="../ref/utils.html#utils.fileTypes">[docs]</a><span class="k">def</span> <span class="nf">fileTypes</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the list of file extension types for a given type.</span>
-
-<span class="sd">    This is like fileExtensions, but the strings do not have the</span>
-<span class="sd">    leading dot and are guaranteed to be lower case.</span>
-
-<span class="sd">    Returns a list of normalized file types.</span>
-
-<span class="sd">    &gt;&gt;&gt; fileTypes(&#39;pgf&#39;)</span>
-<span class="sd">    [&#39;pgf&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; fileTypes(&#39;pgf&#39;,compr=True)</span>
-<span class="sd">    [&#39;pgf&#39;, &#39;pgf.gz&#39;, &#39;pgf.bz2&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">[</span> <span class="n">normalizeFileType</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">fileExtensions</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="p">)</span> <span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="addCompressedTypes"><a class="viewcode-back" href="../ref/utils.html#utils.addCompressedTypes">[docs]</a><span class="k">def</span> <span class="nf">addCompressedTypes</span><span class="p">(</span><span class="n">ext</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Add the defined compress types to a list of extensions</span>
-
-<span class="sd">    &gt;&gt;&gt; addCompressedTypes([&#39;.ccx&#39;,&#39;.inp&#39;])</span>
-<span class="sd">    [&#39;.ccx&#39;, &#39;.ccx.gz&#39;, &#39;.ccx.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">.</span> <span class="k">import</span> <span class="n">olist</span>
-    <span class="n">ext</span> <span class="o">=</span>  <span class="p">[</span> <span class="p">[</span><span class="n">e</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span> <span class="n">e</span><span class="o">+</span><span class="n">ec</span> <span class="k">for</span> <span class="n">ec</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.gz&#39;</span><span class="p">,</span><span class="s1">&#39;.bz2&#39;</span><span class="p">]</span> <span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span> <span class="p">]</span>
-    <span class="k">return</span> <span class="n">olist</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="fileDescription"><a class="viewcode-back" href="../ref/utils.html#utils.fileDescription">[docs]</a><span class="k">def</span> <span class="nf">fileDescription</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return a description of the specified file type(s).</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ftype: str or list of str</span>
+<span class="sd">        The file type (or types) for which a description is requested.</span>
+<span class="sd">        The case of the string(s) is ignored: it is converted to lower case.</span>
 
-<span class="sd">    - `ftype`: a string or a list of strings. If it is a list, the return</span>
-<span class="sd">      value will be a list of the corresponding return values for each of</span>
-<span class="sd">      the strings in it. Each input string is converted to lower case</span>
-<span class="sd">      and represents a file type. It can be one of the following:</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str of list of str</span>
+<span class="sd">        The file description(s) corresponding with the specified file type(s).</span>
+<span class="sd">        The return value(s) depend(s) on the value of the input string(s) in the</span>
+<span class="sd">        the following way (see Examples below):</span>
 
-<span class="sd">      - a key in the :attr:`file_description` dict: the corresponding value</span>
-<span class="sd">        will be returned (see Examples below).</span>
-<span class="sd">      - a string of only alphanumerical characters: it will be interpreted</span>
-<span class="sd">        as a file extension and the corresponding return value is</span>
-<span class="sd">        ``FTYPE files (*.ftype)``</span>
-<span class="sd">      - any other string is returned as as: this allows the user to compose</span>
-<span class="sd">        his filters himself.</span>
+<span class="sd">        - if it is a key in the :attr:`file_description` dict, the</span>
+<span class="sd">          corresponding value is returned;</span>
+<span class="sd">        - if it is a string of only alphanumerical characters: it is interpreted</span>
+<span class="sd">          as a file extension and the corresponding return value is</span>
+<span class="sd">          ``FTYPE files (*.ftype)``;</span>
+<span class="sd">        - any other string is returned as as: this allows the user to compose</span>
+<span class="sd">          his filters himself.</span>
 
-<span class="sd">    Examples:</span>
+<span class="sd">    See also</span>
+<span class="sd">    --------</span>
+<span class="sd">    splitFileDescription</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;img&#39;)</span>
+<span class="sd">    &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription([&#39;stl&#39;,&#39;all&#39;])</span>
+<span class="sd">    [&#39;STL files (*.stl)&#39;, &#39;All files (*)&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;inp&#39;)</span>
+<span class="sd">    &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;doc&#39;)</span>
+<span class="sd">    &#39;DOC files (*.doc)&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;*.inp&#39;)</span>
+<span class="sd">    &#39;*.inp&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;pgf&#39;,compr=True)</span>
+<span class="sd">    &#39;pyFormex geometry files  (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
+
+<span class="sd">    This lists all known types in pyFormex:</span>
 
 <span class="sd">    &gt;&gt;&gt; print(formatDict(file_description))</span>
 <span class="sd">    all = &#39;All files (*)&#39;</span>
 <span class="sd">    ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
-<span class="sd">    gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
 <span class="sd">    dcm = &#39;DICOM images (*.dcm)&#39;</span>
 <span class="sd">    dxf = &#39;AutoCAD .dxf files (*.dxf)&#39;</span>
 <span class="sd">    dxfall = &#39;AutoCAD .dxf or converted(*.dxf *.dxftext)&#39;</span>
 <span class="sd">    dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
 <span class="sd">    flavia = &#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span>
 <span class="sd">    gts = &#39;GTS files (*.gts)&#39;</span>
+<span class="sd">    gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
 <span class="sd">    html = &#39;Web pages (*.html)&#39;</span>
 <span class="sd">    icon = &#39;Icons (*.xpm)&#39;</span>
 <span class="sd">    img = &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
@@ -580,6 +548,7 @@
 <span class="sd">    postproc = &#39;Postproc scripts (*_post.py *.post)&#39;</span>
 <span class="sd">    pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
 <span class="sd">    pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
+<span class="sd">    pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
 <span class="sd">    smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
 <span class="sd">    stl = &#39;STL files (*.stl)&#39;</span>
 <span class="sd">    stlb = &#39;Binary STL files (*.stl)&#39;</span>
@@ -588,18 +557,6 @@
 <span class="sd">    vtk = &#39;All VTK types (*.vtk *.vtp)&#39;</span>
 <span class="sd">    vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;img&#39;)</span>
-<span class="sd">    &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription([&#39;stl&#39;,&#39;all&#39;])</span>
-<span class="sd">    [&#39;STL files (*.stl)&#39;, &#39;All files (*)&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;doc&#39;)</span>
-<span class="sd">    &#39;DOC files (*.doc)&#39;</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;inp&#39;)</span>
-<span class="sd">    &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;*.inp&#39;)</span>
-<span class="sd">    &#39;*.inp&#39;</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription([&#39;stl&#39;,&#39;all&#39;],compr=True)</span>
-<span class="sd">    [&#39;STL files  (*.stl *.stl.gz *.stl.bz2)&#39;, &#39;All files  (* *.gz *.bz2)&#39;]</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
@@ -618,77 +575,245 @@
     <span class="k">return</span> <span class="n">ret</span></div>
 
 
+<div class="viewcode-block" id="splitFileDescription"><a class="viewcode-back" href="../ref/utils.html#utils.splitFileDescription">[docs]</a><span class="k">def</span> <span class="nf">splitFileDescription</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Split a file descriptor.</span>
+
+<span class="sd">    A file descriptor is a string consisting of an initial part followed</span>
+<span class="sd">    by a second part enclosed in parentheses.</span>
+<span class="sd">    The second part is a space separated list of glob patterns. An example</span>
+<span class="sd">    file descriptor is &#39;file type text (\*.ext1 \*.ext2)&#39;.</span>
+<span class="sd">    The values of :attr:`file_description` all have this format.</span>
+
+<span class="sd">    This function splits the file descriptor in two parts: the leading text</span>
+<span class="sd">    and a list of global patterns.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fdesc: str</span>
+<span class="sd">        A file descriptor string.</span>
+<span class="sd">    compr: bool,optional</span>
+<span class="sd">        If True, the compressed file types are automatically added.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    desc: str</span>
+<span class="sd">        The file type description text.</span>
+<span class="sd">    ext: list of str</span>
+<span class="sd">        A list of the matching extensions for this type. Each string</span>
+<span class="sd">        starts with a &#39;.&#39;.</span>
+
+<span class="sd">    See also</span>
+<span class="sd">    --------</span>
+<span class="sd">    fileDescription: return the file descriptor from file type</span>
+<span class="sd">    fileExtensionsFromFilter: return only the list of extensions</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;img&#39;])</span>
+<span class="sd">    (&#39;Images &#39;, [&#39;.png&#39;, &#39;.jpg&#39;, &#39;.jpeg&#39;, &#39;.eps&#39;, &#39;.gif&#39;, &#39;.bmp&#39;])</span>
+<span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;pgf&#39;],compr=True)</span>
+<span class="sd">    (&#39;pyFormex geometry files &#39;, [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;])</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span> <span class="nn">re</span>
+    <span class="n">desc</span><span class="p">,</span><span class="n">ext</span><span class="p">,</span><span class="n">dummy</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;[()]&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">fdesc</span><span class="p">)</span>
+    <span class="n">ext</span> <span class="o">=</span> <span class="p">[</span> <span class="n">e</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span> <span class="p">]</span>
+    <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="n">addCompressedTypes</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">desc</span><span class="p">,</span><span class="n">ext</span></div>
+
+
+<div class="viewcode-block" id="fileExtensionsFromFilter"><a class="viewcode-back" href="../ref/utils.html#utils.fileExtensionsFromFilter">[docs]</a><span class="k">def</span> <span class="nf">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return the list of file extensions for a given file type.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fdesc: str</span>
+<span class="sd">        A file descriptor string.</span>
+<span class="sd">    compr: bool,optional</span>
+<span class="sd">        If True, the compressed file types are automatically added.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of str</span>
+<span class="sd">        A list of the matching extensions for this type. Each string</span>
+<span class="sd">        starts with a &#39;.&#39;.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fileExtensionsFromFilter(file_description[&#39;ccx&#39;])</span>
+<span class="sd">    [&#39;.dat&#39;, &#39;.inp&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; fileExtensionsFromFilter(file_description[&#39;ccx&#39;],compr=True)</span>
+<span class="sd">    [&#39;.dat&#39;, &#39;.dat.gz&#39;, &#39;.dat.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">splitFileDescription</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span><span class="n">compr</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="fileExtensions"><a class="viewcode-back" href="../ref/utils.html#utils.fileExtensions">[docs]</a><span class="k">def</span> <span class="nf">fileExtensions</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return the list of file extensions from a given type.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ftype: str</span>
+<span class="sd">        The file type (see :func:`fileDescription`.</span>
+<span class="sd">    compr: bool,optional</span>
+<span class="sd">        If True, the compressed file types are automatically added.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of str</span>
+<span class="sd">        A list of the matching extensions for this type. Each string</span>
+<span class="sd">        starts with a &#39;.&#39;.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fileExtensions(&#39;pgf&#39;)</span>
+<span class="sd">    [&#39;.pgf&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; fileExtensions(&#39;pgf&#39;,compr=True)</span>
+<span class="sd">    [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">file_description</span><span class="p">[</span><span class="n">ftype</span><span class="p">],</span><span class="n">compr</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="fileTypes"><a class="viewcode-back" href="../ref/utils.html#utils.fileTypes">[docs]</a><span class="k">def</span> <span class="nf">fileTypes</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return the list of file extension types for a given type.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ftype: str</span>
+<span class="sd">        The file type (see :func:`fileDescription`.</span>
+<span class="sd">    compr: bool,optional</span>
+<span class="sd">        If True, the compressed file types are automatically added.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of str</span>
+<span class="sd">        A list of the normalized matching extensions for this type.</span>
+<span class="sd">        Normalized extension do not have the leading dot and are</span>
+<span class="sd">        lower case only.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fileTypes(&#39;pgf&#39;)</span>
+<span class="sd">    [&#39;pgf&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; fileTypes(&#39;pgf&#39;,compr=True)</span>
+<span class="sd">    [&#39;pgf&#39;, &#39;pgf.gz&#39;, &#39;pgf.bz2&#39;]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">[</span> <span class="n">normalizeFileType</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">fileExtensions</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span><span class="n">compr</span><span class="p">)</span> <span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="addCompressedTypes"><a class="viewcode-back" href="../ref/utils.html#utils.addCompressedTypes">[docs]</a><span class="k">def</span> <span class="nf">addCompressedTypes</span><span class="p">(</span><span class="n">ext</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Add the defined compress types to a list of extensions</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ext: list of str</span>
+<span class="sd">        A list a filename extensions</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of str</span>
+<span class="sd">        The list of filename extensions echo extended with the</span>
+<span class="sd">        corresponding compressed types.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; addCompressedTypes([&#39;.ccx&#39;,&#39;.inp&#39;])</span>
+<span class="sd">    [&#39;.ccx&#39;, &#39;.ccx.gz&#39;, &#39;.ccx.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">.</span> <span class="k">import</span> <span class="n">olist</span>
+    <span class="n">ext</span> <span class="o">=</span>  <span class="p">[</span> <span class="p">[</span><span class="n">e</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span> <span class="n">e</span><span class="o">+</span><span class="n">ec</span> <span class="k">for</span> <span class="n">ec</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.gz&#39;</span><span class="p">,</span><span class="s1">&#39;.bz2&#39;</span><span class="p">]</span> <span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span> <span class="p">]</span>
+    <span class="k">return</span> <span class="n">olist</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span></div>
+
+
 <span class="c1">##########################################################################</span>
 <span class="c1">## Filenames ##</span>
 <span class="c1">###############</span>
 
+<div class="viewcode-block" id="splitFilename"><a class="viewcode-back" href="../ref/utils.html#utils.splitFilename">[docs]</a><span class="k">def</span> <span class="nf">splitFilename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">accept_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">reject_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Split a path in a tuple parent, stem, ext.</span>
 
-<div class="viewcode-block" id="splitFilename"><a class="viewcode-back" href="../ref/utils.html#utils.splitFilename">[docs]</a><span class="k">def</span> <span class="nf">splitFilename</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">accept_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">reject_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Split a file name in dir,base,ext tuple.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path: :term:`path_like`</span>
+<span class="sd">        File or directory path.</span>
+<span class="sd">    accept_ext: list of str, optional</span>
+<span class="sd">        List of acceptable extension strings. If specified, only extensions</span>
+<span class="sd">        appearing in this list will be recognized as such, while other ones</span>
+<span class="sd">        will be made part of the stem.</span>
+<span class="sd">    reject_ext: list of str, optional</span>
+<span class="sd">        List of unacceptable extension strings. If specified, extensions</span>
+<span class="sd">        appearing in this list will not be recognized as such, and be made</span>
+<span class="sd">        part of the stem.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    parent: str</span>
+<span class="sd">        The parent path, not including the final path separator (unless</span>
+<span class="sd">        it is the only one). If the path starts with the only path</span>
+<span class="sd">        separator, ``parent`` consists of that single separator.</span>
+<span class="sd">        If the filename does not contain a path separator, ``parent`` is a</span>
+<span class="sd">        single dot &#39;.&#39;.</span>
+<span class="sd">    stem: str</span>
+<span class="sd">        Last component of the path without the extension. It is only empty</span>
+<span class="sd">        if the input path is an empty string or a single dot.</span>
+<span class="sd">    ext: str</span>
+<span class="sd">        File extension: this is the part of the last path component</span>
+<span class="sd">        starting from the last &#39;.&#39; character that is not the first nor</span>
+<span class="sd">        the last character of the last path component.</span>
+<span class="sd">        If the last component does not contain a &#39;.&#39; character or the only &#39;.&#39;</span>
+<span class="sd">        character is also the first or the last character of the component</span>
+<span class="sd">        (after the last path separator), the extension is an empty string.</span>
+<span class="sd">        If not empty, it always starts with a &#39;.&#39;.</span>
 
-<span class="sd">    - `filename`: a filename, possibly including a directory path</span>
-<span class="sd">    - `accept_ext`: optional list of acceptable extension strings.</span>
-<span class="sd">      If specified, only extensions appearing in this list will be</span>
-<span class="sd">      recognized as such, while other ones will be made part of the</span>
-<span class="sd">      base name.</span>
-<span class="sd">    - `reject_ext`: optional list of unacceptable extension strings.</span>
-<span class="sd">      If specified, extensions appearing in this list will not be</span>
-<span class="sd">      recognized as such, and be made part of the base name.</span>
-
-<span class="sd">    Returns a tuple dir,base,ext:</span>
-
-<span class="sd">    - `dir`: the directory path, not including the final path separator (unless</span>
-<span class="sd">      it is the only one). If the filename starts with a single path separator,</span>
-<span class="sd">      `dir` will consist of that single separator. If the filename does not</span>
-<span class="sd">      contain a path separator, `dir` will be an empty string.</span>
-<span class="sd">    - `base`: filename without the extension. It can only be empty if the</span>
-<span class="sd">      input is an empty string.</span>
-<span class="sd">    - `ext`: file extension: This is the part of the filename starting from</span>
-<span class="sd">      the last &#39;.&#39; character that is not the first character of the filename.</span>
-<span class="sd">      If the filename does not contain a &#39;.&#39; character or the only &#39;.&#39;</span>
-<span class="sd">      character is also the first character of the filename (after the last</span>
-<span class="sd">      path separator), the extension is an empty string. If not empty, it</span>
-<span class="sd">      always starts with a &#39;.&#39;. A filename with</span>
-
-<span class="sd">    Examples:</span>
-
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;)</span>
-<span class="sd">      (&#39;cc/dd&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.&quot;)</span>
-<span class="sd">      (&#39;cc/dd&#39;, &#39;aa&#39;, &#39;.&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;..//aa.bb&quot;)</span>
-<span class="sd">      (&#39;..&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;aa.bb&quot;)</span>
-<span class="sd">      (&#39;&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;aa/bb&quot;)</span>
-<span class="sd">      (&#39;aa&#39;, &#39;bb&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;aa/bb/&quot;)</span>
-<span class="sd">      (&#39;aa/bb&#39;, &#39;&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;/aa/bb&quot;)</span>
-<span class="sd">      (&#39;/aa&#39;, &#39;bb&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;.bb&quot;)</span>
-<span class="sd">      (&#39;&#39;, &#39;.bb&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;/&quot;)</span>
-<span class="sd">      (&#39;/&#39;, &#39;&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;.&quot;)</span>
-<span class="sd">      (&#39;&#39;, &#39;.&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;&quot;)</span>
-<span class="sd">      (&#39;&#39;, &#39;&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;,accept_ext=[&#39;.aa&#39;,&#39;.cc&#39;])</span>
-<span class="sd">      (&#39;cc/dd&#39;, &#39;aa.bb&#39;, &#39;&#39;)</span>
-<span class="sd">      &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;,reject_ext=[&#39;.bb&#39;])</span>
-<span class="sd">      (&#39;cc/dd&#39;, &#39;aa.bb&#39;, &#39;&#39;)</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;)</span>
+<span class="sd">    (&#39;cc/dd&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.&quot;)</span>
+<span class="sd">    (&#39;cc/dd&#39;, &#39;aa.&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;..//aa.bb&quot;)</span>
+<span class="sd">    (&#39;..&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;/aa.bb&quot;)</span>
+<span class="sd">    (&#39;/&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;aa.bb&quot;)</span>
+<span class="sd">    (&#39;.&#39;, &#39;aa&#39;, &#39;.bb&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;aa/bb&quot;)</span>
+<span class="sd">    (&#39;aa&#39;, &#39;bb&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;aa/bb/&quot;)</span>
+<span class="sd">    (&#39;aa&#39;, &#39;bb&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;/aa/bb&quot;)</span>
+<span class="sd">    (&#39;/aa&#39;, &#39;bb&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;.bb&quot;)</span>
+<span class="sd">    (&#39;.&#39;, &#39;.bb&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;/&quot;)</span>
+<span class="sd">    (&#39;/&#39;, &#39;&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;.&quot;)</span>
+<span class="sd">    (&#39;.&#39;, &#39;&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;&quot;)</span>
+<span class="sd">    (&#39;.&#39;, &#39;&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;,accept_ext=[&#39;.aa&#39;,&#39;.cc&#39;])</span>
+<span class="sd">    (&#39;cc/dd&#39;, &#39;aa.bb&#39;, &#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;,reject_ext=[&#39;.bb&#39;])</span>
+<span class="sd">    (&#39;cc/dd&#39;, &#39;aa.bb&#39;, &#39;&#39;)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
-    <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">basename</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">ext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> \
-       <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">reject_ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">reject_ext</span> <span class="o">=</span>  <span class="p">[</span><span class="s1">&#39;.&#39;</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">reject_ext</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+        <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">basename</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dirname</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
+            <span class="n">dirname</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span>
+    <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">ext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
         <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">basename</span><span class="o">+</span><span class="n">ext</span><span class="p">,</span> <span class="s1">&#39;&#39;</span>
     <span class="k">return</span> <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span></div>
 
 
+<span class="c1"># TODO: remove after full conversion to pathlib</span>
 <div class="viewcode-block" id="buildFilename"><a class="viewcode-back" href="../ref/utils.html#utils.buildFilename">[docs]</a><span class="k">def</span> <span class="nf">buildFilename</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span><span class="n">basename</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Build a filename from a directory path, filename and optional extension.</span>
 
@@ -702,72 +827,96 @@
 
 <span class="sd">      os.path.join(dirname,basename) + ext</span>
 
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; buildFilename(&#39;/home/user/.config&#39;,&#39;pyformex.conf&#39;)</span>
+<span class="sd">    &#39;/home/user/.config/pyformex.conf&#39;</span>
+<span class="sd">    &gt;&gt;&gt; buildFilename(&#39;/home/user/.config&#39;,&#39;pyformex&#39;,&#39;.conf&#39;)</span>
+<span class="sd">    &#39;/home/user/.config/pyformex.conf&#39;</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span></div>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="o">+</span><span class="n">ext</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span></div>
 
 
-<div class="viewcode-block" id="changeExt"><a class="viewcode-back" href="../ref/utils.html#utils.changeExt">[docs]</a><span class="k">def</span> <span class="nf">changeExt</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">ext</span><span class="p">,</span><span class="n">accept_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">reject_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Change the extension of a file name.</span>
+<div class="viewcode-block" id="changeExt"><a class="viewcode-back" href="../ref/utils.html#utils.changeExt">[docs]</a><span class="k">def</span> <span class="nf">changeExt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">ext</span><span class="p">,</span><span class="n">accept_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">reject_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Change the extension of a file path.</span>
 
-<span class="sd">    This function splits the specified file name in a base name and an</span>
-<span class="sd">    extension, replaces the extension with the specified one, and returns</span>
-<span class="sd">    the reassembled file name.</span>
 <span class="sd">    If the filename has no extension part, the specified extension is just</span>
 <span class="sd">    appended.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path: :term:`path_like`</span>
+<span class="sd">        The file path, possibly including a directory path and extension</span>
+<span class="sd">    ext: str</span>
+<span class="sd">        The required extension of the output file name. The string</span>
+<span class="sd">        should start with a &#39;.&#39;.</span>
+<span class="sd">    accept_ext: list of str, optional</span>
+<span class="sd">        List of acceptable extension strings. If specified, only extensions</span>
+<span class="sd">        appearing in this list will be recognized as such, while other ones</span>
+<span class="sd">        will be kept as part of the stem.</span>
+<span class="sd">    reject_ext: list of str, optional</span>
+<span class="sd">        List of unacceptable extension strings. If specified, extensions</span>
+<span class="sd">        appearing in this list will not be recognized as such, and be kept as</span>
+<span class="sd">        part of the stem.</span>
 
-<span class="sd">    - `fn`: file name, possibly including a directory path and extension</span>
-<span class="sd">    - `ext`: string: required extension of the output file name. The string</span>
-<span class="sd">      should start with a &#39;.&#39;.</span>
-<span class="sd">    - `accept_ext`, `reject_ext`: lists of strings starting with a &#39;.&#39;.</span>
-<span class="sd">      These have the same meaning as in :func:`splitFilename`.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The file name with the specified extension.</span>
 
-<span class="sd">    Returns a file name with the specified extension.</span>
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError: if the specified extension does not start with a dot.</span>
 
-<span class="sd">    .. note: If the specified extension does not start with a &#39;.&#39;, a dot</span>
-<span class="sd">       is prepended. This feature is retained for compatibility reasons</span>
-<span class="sd">       but may be removed in future. New code should only use extensions</span>
-<span class="sd">       starting with a dot.</span>
-
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; changeExt(&#39;image.png&#39;,&#39;.jpg&#39;)</span>
 <span class="sd">    &#39;image.jpg&#39;</span>
 <span class="sd">    &gt;&gt;&gt; changeExt(&#39;image&#39;,&#39;.jpg&#39;)</span>
-<span class="sd">    &#39;image.jpg&#39;</span>
-<span class="sd">    &gt;&gt;&gt; changeExt(&#39;image&#39;,&#39;jpg&#39;) # Deprecated</span>
 <span class="sd">    &#39;image.jpg&#39;</span>
 <span class="sd">    &gt;&gt;&gt; changeExt(&#39;image.1&#39;,&#39;.jpg&#39;)</span>
 <span class="sd">    &#39;image.jpg&#39;</span>
 <span class="sd">    &gt;&gt;&gt; changeExt(&#39;image.1&#39;,&#39;.jpg&#39;,reject_ext=[&#39;.1&#39;])</span>
 <span class="sd">    &#39;image.1.jpg&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">ext</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
-        <span class="n">ext</span> <span class="o">=</span> <span class="s2">&quot;.</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">ext</span>
-    <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">oldext</span> <span class="o">=</span> <span class="n">splitFilename</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">accept_ext</span><span class="p">,</span> <span class="n">reject_ext</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">buildFilename</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="tildeExpand"><a class="viewcode-back" href="../ref/utils.html#utils.tildeExpand">[docs]</a><span class="k">def</span> <span class="nf">tildeExpand</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Perform tilde expansion on a filename.</span>
-
-<span class="sd">    Bash, the most used command shell in Linux, expands a &#39;~&#39; in arguments</span>
-<span class="sd">    to the users home direction.</span>
-<span class="sd">    This function can be used to do the same for strings that did not receive</span>
-<span class="sd">    the bash tilde expansion, such as strings in the configuration file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">fn</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;~&#39;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">&#39;HOME&#39;</span><span class="p">])</span></div>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">oldext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
+        <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">ext</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Ext should  start wit a dot&quot;</span><span class="p">)</span>
+        <span class="n">filename</span><span class="p">,</span> <span class="n">oldext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
+            <span class="n">filename</span> <span class="o">+=</span> <span class="n">oldext</span>
+        <span class="k">return</span> <span class="n">filename</span> <span class="o">+</span> <span class="n">ext</span></div>
 
 
 <div class="viewcode-block" id="normalizeFileType"><a class="viewcode-back" href="../ref/utils.html#utils.normalizeFileType">[docs]</a><span class="k">def</span> <span class="nf">normalizeFileType</span><span class="p">(</span><span class="n">ftype</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Normalize a filetype string.</span>
 
-<span class="sd">    The string is converted to lower case and a leading dot is removed.</span>
-<span class="sd">    This makes it fit for use with a filename extension.</span>
+<span class="sd">    This converts a string to lower case and removes a leading dot.</span>
 
-<span class="sd">    Example:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ftype: str</span>
+<span class="sd">        A string, usually a file type or filename suffix.</span>
 
+<span class="sd">    Result</span>
+<span class="sd">    ------</span>
+<span class="sd">    str</span>
+<span class="sd">        The input string converted to lower case and with a leading</span>
+<span class="sd">        dot removed.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; normalizeFileType(&#39;pdf&#39;)</span>
 <span class="sd">    &#39;pdf&#39;</span>
 <span class="sd">    &gt;&gt;&gt; normalizeFileType(&#39;.pdf&#39;)</span>
@@ -784,44 +933,75 @@
     <span class="k">return</span> <span class="n">ftype</span></div>
 
 
-<div class="viewcode-block" id="splitExt"><a class="viewcode-back" href="../ref/utils.html#utils.splitExt">[docs]</a><span class="k">def</span> <span class="nf">splitExt</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Split a file name in a=name and extension.</span>
+<div class="viewcode-block" id="fileSuffix"><a class="viewcode-back" href="../ref/utils.html#utils.fileSuffix">[docs]</a><span class="k">def</span> <span class="nf">fileSuffix</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return a filename suffix.</span>
 
-<span class="sd">    The extension is the part of the file name starting from the last dot.</span>
-<span class="sd">    However, if the file extension is &#39;.gz&#39; or &#39;.bz2&#39;, and the filename</span>
-<span class="sd">    contains another dot, the extension is set to the filename part after</span>
-<span class="sd">    starting at the penultimate dot.</span>
+<span class="sd">    The returned suffix is in most cases the part of the filename starting</span>
+<span class="sd">    at the last dot. If however the thus obtained suffix is a common</span>
+<span class="sd">    compression type (.gz or .bz2) and the file contains another dot that</span>
+<span class="sd">    is not at the start of the filename), the returned suffix starts at</span>
+<span class="sd">    the penultimate dot.</span>
 <span class="sd">    This allows for transparent handling of compressed files.</span>
 
-<span class="sd">    Returns a tuple (name,ext).</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fname: :term:`path_like`</span>
+<span class="sd">        A filename possibly containing a suffix and directory path.</span>
 
-<span class="sd">    Example:</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The filename suffix. If the suffix is a compressed type (.gz or .bz2)</span>
+<span class="sd">        the returned suffix also includes the preceding suffix part, if any.</span>
 
-<span class="sd">    &gt;&gt;&gt; splitExt(&#39;pyformex&#39;)</span>
-<span class="sd">    (&#39;pyformex&#39;, &#39;&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; splitExt(&#39;pyformex.pgf&#39;)</span>
-<span class="sd">    (&#39;pyformex&#39;, &#39;.pgf&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; splitExt(&#39;pyformex.pgf.gz&#39;)</span>
-<span class="sd">    (&#39;pyformex&#39;, &#39;.pgf.gz&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; splitExt(&#39;pyformex.gz&#39;)</span>
-<span class="sd">    (&#39;pyformex&#39;, &#39;.gz&#39;)</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fileSuffix(&#39;pyformex&#39;)</span>
+<span class="sd">    &#39;&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileSuffix(&#39;pyformex.pgf&#39;)</span>
+<span class="sd">    &#39;.pgf&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileSuffix(&#39;pyformex.pgf.gz&#39;)</span>
+<span class="sd">    &#39;.pgf.gz&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileSuffix(&#39;pyformex.gz&#39;)</span>
+<span class="sd">    &#39;.gz&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileSuffix(&#39;abcd/pyformex.gz&#39;)</span>
+<span class="sd">    &#39;.gz&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span> <span class="p">]:</span>
-        <span class="n">name</span><span class="p">,</span><span class="n">ext1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">ext1</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
+        <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span> <span class="p">]:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">name</span><span class="p">,</span> <span class="n">ext1</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
             <span class="n">ext</span> <span class="o">=</span> <span class="n">ext1</span> <span class="o">+</span> <span class="n">ext</span>
-    <span class="k">return</span> <span class="n">name</span><span class="p">,</span> <span class="n">ext</span></div>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span> <span class="p">]:</span>
+            <span class="n">name</span><span class="p">,</span><span class="n">ext1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">ext1</span><span class="p">:</span>
+                <span class="n">ext</span> <span class="o">=</span> <span class="n">ext1</span> <span class="o">+</span> <span class="n">ext</span>
+    <span class="k">return</span> <span class="n">ext</span></div>
 
 
 <div class="viewcode-block" id="fileTypeFromExt"><a class="viewcode-back" href="../ref/utils.html#utils.fileTypeFromExt">[docs]</a><span class="k">def</span> <span class="nf">fileTypeFromExt</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Derive the file type from the file name.</span>
 
 <span class="sd">    The derived file type is the file extension part as obtained by</span>
-<span class="sd">    :func:`splitExt` without the leading dot and in lower case.</span>
+<span class="sd">    :func:`fileSuffix` without the leading dot and in lower case.</span>
 
-<span class="sd">    Example:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fname: :term:`path_like`</span>
+<span class="sd">        A filename possibly containing a suffix and directory path.</span>
 
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str:</span>
+<span class="sd">        The normalized file type as derived from the file suffix.</span>
+<span class="sd">        The string is all lower case and does not have a leading dot.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; fileTypeFromExt(&#39;pyformex&#39;)</span>
 <span class="sd">    &#39;&#39;</span>
 <span class="sd">    &gt;&gt;&gt; fileTypeFromExt(&#39;pyformex.pgf&#39;)</span>
@@ -831,26 +1011,30 @@
 <span class="sd">    &gt;&gt;&gt; fileTypeFromExt(&#39;pyformex.gz&#39;)</span>
 <span class="sd">    &#39;gz&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">normalizeFileType</span><span class="p">(</span><span class="n">splitExt</span><span class="p">(</span><span class="n">fname</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span></div>
+    <span class="k">return</span> <span class="n">normalizeFileType</span><span class="p">(</span><span class="n">fileSuffix</span><span class="p">(</span><span class="n">fname</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="fileTypeComprFromExt"><a class="viewcode-back" href="../ref/utils.html#utils.fileTypeComprFromExt">[docs]</a><span class="k">def</span> <span class="nf">fileTypeComprFromExt</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Derive the file type and compression from the file name.</span>
 
 <span class="sd">    This derives the uncompressed file type and the compression type</span>
-<span class="sd">    from the file name extension.</span>
+<span class="sd">    from the file name suffix.</span>
 
-<span class="sd">    It first computes fileTypeFromExt(fname) and then splits it in the</span>
-<span class="sd">    pure filetype and the compression type.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fname: :term:`path_like`</span>
+<span class="sd">        A filename possibly containing a suffix and directory path.</span>
 
-<span class="sd">    Returns a tuple:</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    filetype: str</span>
+<span class="sd">        The file type of the uncompressed file</span>
+<span class="sd">    compressed: str</span>
+<span class="sd">        The compression type: either &#39;&#39;, &#39;gz&#39; or &#39;bz2&#39;.</span>
+<span class="sd">        If the file was uncompressed, this is an empty string.</span>
 
-<span class="sd">    - `filetype`: the file type of the uncompressed file</span>
-<span class="sd">    - `compressed`: the compression type: either &#39;&#39;, &#39;.gz&#39; or &#39;.bz2&#39;.</span>
-<span class="sd">      If the file was uncompressed, this is an empty string.</span>
-
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; fileTypeComprFromExt(&#39;pyformex&#39;)</span>
 <span class="sd">    (&#39;&#39;, &#39;&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; fileTypeComprFromExt(&#39;pyformex.pgf&#39;)</span>
@@ -860,11 +1044,11 @@
 <span class="sd">    &gt;&gt;&gt; fileTypeComprFromExt(&#39;pyformex.gz&#39;)</span>
 <span class="sd">    (&#39;gz&#39;, &#39;&#39;)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">ext</span> <span class="o">=</span> <span class="n">fileTypeFromExt</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
-    <span class="n">ext</span><span class="p">,</span><span class="n">gz</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">gz</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
-        <span class="n">gz</span> <span class="o">=</span> <span class="n">gz</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-    <span class="k">return</span> <span class="n">ext</span><span class="p">,</span><span class="n">gz</span></div>
+    <span class="n">exts</span> <span class="o">=</span> <span class="n">fileTypeFromExt</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">exts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">exts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">exts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">exts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;&#39;</span></div>
 
 
 <div class="viewcode-block" id="projectName"><a class="viewcode-back" href="../ref/utils.html#utils.projectName">[docs]</a><span class="k">def</span> <span class="nf">projectName</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
@@ -872,40 +1056,100 @@
 
 <span class="sd">    The project name is the basename of the file without the extension.</span>
 <span class="sd">    It is equivalent with splitFilename(fn)[1]</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; projectName(&#39;aa/bb/cc.dd&#39;)</span>
+<span class="sd">    &#39;cc&#39;</span>
+<span class="sd">    &gt;&gt;&gt; projectName(&#39;cc.dd&#39;)</span>
+<span class="sd">    &#39;cc&#39;</span>
+<span class="sd">    &gt;&gt;&gt; projectName(&#39;cc&#39;)</span>
+<span class="sd">    &#39;cc&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">splitExt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">fn</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span></div>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">splitFilename</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="fileSize"><a class="viewcode-back" href="../ref/utils.html#utils.fileSize">[docs]</a><span class="k">def</span> <span class="nf">fileSize</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the size in bytes of the file fn&quot;&quot;&quot;</span>
+    <span class="sd">&quot;&quot;&quot;Return the size in bytes of a file</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: :term:`path_like`</span>
+<span class="sd">        The filename</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The number of bytes in the file</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    &gt;&gt;&gt; fileSize(pf.cfg[&#39;datadir&#39;]+&#39;/horse.off&#39;)</span>
+<span class="sd">    39502</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="findIcon"><a class="viewcode-back" href="../ref/utils.html#utils.findIcon">[docs]</a><span class="k">def</span> <span class="nf">findIcon</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the file name for an icon with given name.</span>
 
-<span class="sd">    If no icon file is found, returns the question mark icon.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name: str</span>
+<span class="sd">        Name of the icon: this is the stem fof the filename.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The full path name of an icon file with the specified name, found</span>
+<span class="sd">        in the pyFormex icon folder, or the question mark icon file, if</span>
+<span class="sd">        no match was found.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; findIcon(&#39;view-xr-yu&#39;).replace(pf.cfg[&#39;pyformexdir&#39;],&#39;&#39;)</span>
+<span class="sd">    &#39;/icons/view-xr-yu.xpm&#39;</span>
+<span class="sd">    &gt;&gt;&gt; findIcon(&#39;right&#39;).replace(pf.cfg[&#39;pyformexdir&#39;],&#39;&#39;)</span>
+<span class="sd">    &#39;/icons/64x64/right.png&#39;</span>
+<span class="sd">    &gt;&gt;&gt; findIcon(&#39;xyz&#39;).replace(pf.cfg[&#39;pyformexdir&#39;],&#39;&#39;)</span>
+<span class="sd">    &#39;/icons/question.xpm&#39;</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1">#print(&quot;Looking for icon %s&quot; % name)</span>
     <span class="k">for</span> <span class="n">icondir</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/icondirs&#39;</span><span class="p">]:</span>
         <span class="k">for</span> <span class="n">icontype</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/icontypes&#39;</span><span class="p">]:</span>
             <span class="n">fname</span> <span class="o">=</span> <span class="n">buildFilename</span><span class="p">(</span><span class="n">icondir</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">icontype</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
-                <span class="c1">#print(&quot;Found icon %s&quot; % fname)</span>
                 <span class="k">return</span> <span class="n">fname</span>
 
-    <span class="c1">#print(&quot;NOT FOUND: use default&quot;)</span>
     <span class="k">return</span> <span class="n">buildFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;icondir&#39;</span><span class="p">],</span> <span class="s1">&#39;question.xpm&#39;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="listIconNames"><a class="viewcode-back" href="../ref/utils.html#utils.listIconNames">[docs]</a><span class="k">def</span> <span class="nf">listIconNames</span><span class="p">(</span><span class="n">dirs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">types</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the list of available icons by their name.</span>
 
-<span class="sd">    - `dirs`: list of paths. If specified, only return names from these</span>
-<span class="sd">      directories.</span>
-<span class="sd">    - `types`: list of strings, each starting with a dot.</span>
-<span class="sd">      If specified, only return names of icons matching any of</span>
-<span class="sd">      these file types.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dirs: list of paths, optional</span>
+<span class="sd">        If specified, only return icons names from these directories.</span>
+<span class="sd">    types: list of strings, optional</span>
+<span class="sd">        List of file suffixes, each starting with a dot. If specified,</span>
+<span class="sd">        Only names of icons having one of these suffixes are returned.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of str</span>
+<span class="sd">        A sorted list of the icon names available in the pyFormex icons folder.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; listIconNames()[:4]</span>
+<span class="sd">    [&#39;clock&#39;, &#39;dist-angle&#39;, &#39;down&#39;, &#39;down&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; listIconNames([pf.cfg[&#39;icondir&#39;]+&#39;/64x64&#39;])[:4]</span>
+<span class="sd">    [&#39;down&#39;, &#39;ff&#39;, &#39;info&#39;, &#39;lamp&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; listIconNames(types=[&#39;.xpm&#39;])[:4]</span>
+<span class="sd">    [&#39;clock&#39;, &#39;dist-angle&#39;, &#39;down&#39;, &#39;far&#39;]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">dirs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">dirs</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/icondirs&#39;</span><span class="p">]</span>
@@ -917,7 +1161,7 @@
         <span class="n">files</span> <span class="o">=</span> <span class="n">listFiles</span><span class="p">(</span><span class="n">icondir</span><span class="p">)</span>
         <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">projectName</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">matchAny</span><span class="p">(</span><span class="n">types</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="p">]</span>
         <span class="n">icons</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">icons</span></div>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">icons</span><span class="p">)</span></div>
 
 
 <span class="c1">##########################################################################</span>
@@ -925,8 +1169,32 @@
 <span class="c1">################</span>
 
 <div class="viewcode-block" id="prefixFiles"><a class="viewcode-back" href="../ref/utils.html#utils.prefixFiles">[docs]</a><span class="k">def</span> <span class="nf">prefixFiles</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">files</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Prepend a prefix path to a list of filenames.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">[</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span></div>
+    <span class="sd">&quot;&quot;&quot;Prepend a prefix path to a list of filenames.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    prefix: :term:`path_like`</span>
+<span class="sd">        Prefix to add at the start of all filenames.</span>
+<span class="sd">    files: list of :term:`path_like`</span>
+<span class="sd">        List of file names to be prepended with ``prefix``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of Paths</span>
+<span class="sd">        The filenames with the prefix prepended.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; for f in prefixFiles(&#39;/var/tmp&#39;,[&#39;file1&#39;,&#39;file2.jpg&#39;]):</span>
+<span class="sd">    ...     print(f)</span>
+<span class="sd">    /var/tmp/file1</span>
+<span class="sd">    /var/tmp/file2.jpg</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span> <span class="n">Path</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="unPrefixFiles"><a class="viewcode-back" href="../ref/utils.html#utils.unPrefixFiles">[docs]</a><span class="k">def</span> <span class="nf">unPrefixFiles</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">files</span><span class="p">):</span>
@@ -1136,7 +1404,7 @@
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
         <span class="k">if</span> <span class="s1">&#39;compat_2k&#39;</span> <span class="ow">in</span> <span class="n">modules</span><span class="p">:</span>
             <span class="n">modules</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">&#39;compat_2k&#39;</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
         <span class="k">if</span> <span class="s1">&#39;compat_3k&#39;</span> <span class="ow">in</span> <span class="n">modules</span><span class="p">:</span>
             <span class="n">modules</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">&#39;compat_3k&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">package</span> <span class="o">==</span> <span class="s1">&#39;core&#39;</span><span class="p">:</span>
@@ -1922,7 +2190,7 @@
 <span class="sd">    If the name starts with a non-numeric part, it is taken as a constant</span>
 <span class="sd">    part.</span>
 <span class="sd">    If the name ends with a numeric part, the next generated names will</span>
-<span class="sd">    be obtained by incrementing this part. If not, a string &#39;-000&#39; will</span>
+<span class="sd">    be obtained by incrementing this part. If not, a string &#39;-0&#39; will</span>
 <span class="sd">    be appended and names will be generated by incrementing this part.</span>
 
 <span class="sd">    If an extension is given, it will be appended as is to the names.</span>
@@ -1938,7 +2206,7 @@
 <span class="sd">    &gt;&gt;&gt; [ next(N) for i in range(3) ]</span>
 <span class="sd">    [&#39;abc-8x.png&#39;, &#39;abc-9x.png&#39;, &#39;abc-10x.png&#39;]</span>
 <span class="sd">    &gt;&gt;&gt; next(NameSequence(&#39;abc&#39;,&#39;.png&#39;))</span>
-<span class="sd">    &#39;abc-000.png&#39;</span>
+<span class="sd">    &#39;abc-0.png&#39;</span>
 <span class="sd">    &gt;&gt;&gt; N = NameSequence(&#39;/home/user/abc23&#39;,&#39;5.png&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; [ next(N) for i in range(2) ]</span>
 <span class="sd">    [&#39;/home/user/abc235.png&#39;, &#39;/home/user/abc245.png&#39;]</span>
@@ -1952,7 +2220,7 @@
             <span class="nb">format</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%%</span><span class="s2">0</span><span class="si">%d</span><span class="s2">d&quot;</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">nr</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="nb">format</span> <span class="o">=</span> <span class="s2">&quot;-</span><span class="si">%03d</span><span class="s2">&quot;</span>
+            <span class="nb">format</span> <span class="o">=</span> <span class="s2">&quot;-</span><span class="si">%d</span><span class="s2">&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">prefix</span><span class="o">+</span><span class="nb">format</span><span class="o">+</span><span class="n">suffix</span><span class="o">+</span><span class="n">ext</span>
 
     <span class="k">def</span> <span class="nf">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1990,6 +2258,57 @@
         <span class="k">if</span> <span class="n">callable</span><span class="p">(</span><span class="n">sort</span><span class="p">):</span>
             <span class="n">files</span> <span class="o">=</span> <span class="n">sort</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">files</span></div></div>
+
+<span class="c1">################### automatic naming of objects ##########################</span>
+
+<span class="n">_autoname</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="autoName"><a class="viewcode-back" href="../ref/utils.html#utils.autoName">[docs]</a><span class="k">def</span> <span class="nf">autoName</span><span class="p">(</span><span class="n">clas</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return the autoname class instance for objects of type clas.</span>
+
+<span class="sd">    This allows for objects of a certain class to be automatically</span>
+<span class="sd">    named throughout pyFormex.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    clas: str or class or object</span>
+<span class="sd">        The object class name. If a str, it is the class name. If a class,</span>
+<span class="sd">        the name is found from it. If an object, the name is taken from</span>
+<span class="sd">        the object&#39;s class. In all cases the name is converted to lower</span>
+<span class="sd">        case</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    NameSequence instance</span>
+<span class="sd">        A NameSequence that will generate subsequent names corresponding</span>
+<span class="sd">        with the specified class.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from pyformex.formex import Formex</span>
+<span class="sd">    &gt;&gt;&gt; F = Formex()</span>
+<span class="sd">    &gt;&gt;&gt; print(next(autoName(Formex)))</span>
+<span class="sd">    formex-0</span>
+<span class="sd">    &gt;&gt;&gt; print(next(autoName(F)))</span>
+<span class="sd">    formex-1</span>
+<span class="sd">    &gt;&gt;&gt; print(next(autoName(&#39;Formex&#39;)))</span>
+<span class="sd">    formex-2</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">clas</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">clas</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">clas</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an instance, class or string&quot;</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_autoname</span><span class="p">:</span>
+        <span class="n">_autoname</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">NameSequence</span><span class="p">(</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;-0&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_autoname</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="prefixDict"><a class="viewcode-back" href="../ref/utils.html#utils.prefixDict">[docs]</a><span class="k">def</span> <span class="nf">prefixDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
@@ -2198,31 +2517,6 @@
 <span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">added</span><span class="p">()),</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">removed</span><span class="p">()),</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">changed</span><span class="p">()),</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unchanged</span><span class="p">()))</span></div>
 
 
-<div class="viewcode-block" id="stuur"><a class="viewcode-back" href="../ref/utils.html#utils.stuur">[docs]</a><span class="k">def</span> <span class="nf">stuur</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">exp</span><span class="o">=</span><span class="mf">2.5</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Returns a (non)linear response on the input x.</span>
-
-<span class="sd">    xval and yval should be lists of 3 values:</span>
-<span class="sd">    ``[xmin,x0,xmax], [ymin,y0,ymax]``.</span>
-<span class="sd">    Together with the exponent exp, they define the response curve</span>
-<span class="sd">    as function of x. With an exponent &gt; 0, the variation will be</span>
-<span class="sd">    slow in the neighbourhood of (x0,y0).</span>
-<span class="sd">    For values x &lt; xmin or x &gt; xmax, the limit value ymin or ymax</span>
-<span class="sd">    is returned.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">xmin</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">xmax</span> <span class="o">=</span> <span class="n">xval</span>
-    <span class="n">ymin</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">=</span> <span class="n">yval</span>
-    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">xmin</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">ymin</span>
-    <span class="k">elif</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">x0</span><span class="p">:</span>
-        <span class="n">xr</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">xmin</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">y0</span> <span class="o">+</span> <span class="p">(</span><span class="n">ymin</span><span class="o">-</span><span class="n">y0</span><span class="p">)</span> <span class="o">*</span> <span class="n">xr</span><span class="o">**</span><span class="n">exp</span>
-    <span class="k">elif</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">xmax</span><span class="p">:</span>
-        <span class="n">xr</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">xmax</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">y0</span> <span class="o">+</span> <span class="p">(</span><span class="n">ymax</span><span class="o">-</span><span class="n">y0</span><span class="p">)</span> <span class="o">*</span> <span class="n">xr</span><span class="o">**</span><span class="n">exp</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">ymax</span></div>
-
-
 <div class="viewcode-block" id="listAllFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listAllFonts">[docs]</a><span class="k">def</span> <span class="nf">listAllFonts</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;List all fonts known to the system.</span>
 
@@ -2406,6 +2700,27 @@
     <span class="k">return</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">o</span><span class="p">)</span></div>
 
 
+<span class="c1">###########################################################################</span>
+<span class="c1">####  Deprecated  #####</span>
+
+<span class="nd">@deprecated_by</span><span class="p">(</span><span class="s1">&#39;utils.runCommand&#39;</span><span class="p">,</span><span class="s1">&#39;utils.command&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">runCommand</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Run an external command in a user friendly way.</span>
+
+<span class="sd">    This is like with the utils.command, but with shell=True by default,</span>
+<span class="sd">    and the return value is a tuple (P.sta,P.out) instead of the Process P.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+
+
+<span class="c1">####  Removed  ####</span>
+
+<span class="c1"># tildeExpand = os.path.expanduser</span>
+
+<span class="c1"># splitExt: replaced with fileSuffix</span>
+
+
 <span class="c1">### End</span>
 </pre></div>
 
@@ -2424,7 +2739,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2432,9 +2747,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

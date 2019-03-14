@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.colorscale &#8212; pyFormex 1.0.5 documentation</title>
+    <title>gui.colorscale &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -95,7 +95,7 @@
           <div class="body" role="main">
             
   <h1>Source code for gui.colorscale</h1><div class="highlight"><pre>
-<span></span><span class="c1"># $Id$</span>
+<span></span><span class="c1">#</span>
 <span class="c1">##</span>
 <span class="c1">##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
@@ -144,7 +144,7 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.opengl.colors</span> <span class="k">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">pyformex.utils</span> <span class="k">import</span> <span class="n">stuur</span>
+<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">stuur</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="c1"># predefined color palettes</span>
@@ -220,7 +220,8 @@
 <span class="sd">      user wants a nonlinear mapping, e.g. to have more visual accuracy in the</span>
 <span class="sd">      higher or lower (absolute) values of the (sub)range(s). Therefore, the</span>
 <span class="sd">      values are first linearly scaled to the -1..1 range, and then mapped</span>
-<span class="sd">      through the nonlinear function `util.stuur`. The effect is that with</span>
+<span class="sd">      through the nonlinear function :func:`arraytools.stuur`.</span>
+<span class="sd">      The effect is that with</span>
 <span class="sd">      both exp &gt; 1.0, more colors are used in the neighbourhood of the lowest</span>
 <span class="sd">      value, while with exp &lt; 1.0, more colors are use around the highest</span>
 <span class="sd">      value. When both `exp` and `exp2`, the first one holds for the upper</span>
@@ -406,7 +407,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -414,9 +415,9 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>

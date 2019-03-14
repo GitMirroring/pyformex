@@ -81,7 +81,7 @@ class Connectivity(np.ndarray):
 
     Parameters
     ----------
-    data: int array-like
+    data: int :term:
         Data to initialize the Connectivity. The data should be 2-dim with
         shape ``(nelems,nplex)``, where ``nelems`` is the number of elements and
         ``nplex`` is the plexitude of the elements.
@@ -845,7 +845,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        nodes: int or int array-like
+        nodes: int or int :term:
             One or more node numbers to check for connections in the table.
         return_ncon: bool, optional
             If True, also return the number of connections for each element.
@@ -1269,7 +1269,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        selector: int array-like
+        selector: int :term:
             An object that can be converted to a 1-dim or 2-dim
             int array. Examples are a tuple of local node numbers, or a list
             of such tuples all having the same length.
@@ -1325,7 +1325,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        selector: int array-like
+        selector: int :term:
             An object that can be converted to a 1-dim or 2-dim
             int array. Examples are a tuple of local node numbers, or a list
             of such tuples all having the same length.
@@ -1554,7 +1554,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        elist: int array-like
+        elist: int :term:
             List of element numbers. If not specified,
             all elements are considered.
 
@@ -1682,10 +1682,10 @@ class Connectivity(np.ndarray):
         ----------
         clist: list of Connectivity objects
             The Connectivities to connect.
-        nodid: int array-like, optional
+        nodid: int :term:`array_like`, optional
             List of node indices, same length as ``clist``. This specifies
             which node of the elements will be used in the connect operation.
-        bias: int array-like, optional
+        bias: int :term:`array_like`, optional
             List of element bias values, same length as ``clist``. If provided,
             then element looping will start at this number instead of at zero.
         loop: bool
@@ -1919,7 +1919,7 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
         single line segment. This can e.g.be the ``elems`` Connectivity
         table of a :class:`~mesh.Mesh` with eltype 'line2' (nplex=2).
         But it will work as well for higher order elements like 'line3'
-    disconnect: int array-like, optional
+    disconnect: int :term:`array_like`, optional
         List of vertex numbers where the resulting polylines should be split.
         None of the resulting polylines will have any of the listed vertex
         numbers as an interior vertex. A polyline may start and end

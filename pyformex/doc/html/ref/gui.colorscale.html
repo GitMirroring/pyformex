@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>28. gui.colorscale — Mapping numerical values into colors. &#8212; pyFormex 1.0.5 documentation</title>
+    <title>28. gui.colorscale — Mapping numerical values into colors. &#8212; pyFormex 1.0.5-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.menu.html" title="27. gui.menu — Menus for the pyFormex GUI."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -181,7 +181,8 @@ combination of the endpoint mappings. Still, there are cases where the
 user wants a nonlinear mapping, e.g. to have more visual accuracy in the
 higher or lower (absolute) values of the (sub)range(s). Therefore, the
 values are first linearly scaled to the -1..1 range, and then mapped
-through the nonlinear function <cite>util.stuur</cite>. The effect is that with
+through the nonlinear function <a class="reference internal" href="arraytools.html#arraytools.stuur" title="arraytools.stuur"><code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.stuur()</span></code></a>.
+The effect is that with
 both exp &gt; 1.0, more colors are used in the neighbourhood of the lowest
 value, while with exp &lt; 1.0, more colors are use around the highest
 value. When both <cite>exp</cite> and <cite>exp2</cite>, the first one holds for the upper
@@ -285,7 +286,7 @@ The returned color is a tuple of three RGB values in the range 0-1.</p>
         <li class="right" >
           <a href="gui.menu.html" title="27. gui.menu — Menus for the pyFormex GUI."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -293,9 +294,9 @@ The returned color is a tuple of three RGB values in the range 0-1.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Feb 16, 2019.
+      Last updated on Mar 14, 2019.
     <span class="right">
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.3.
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
     </div>
   </body>
