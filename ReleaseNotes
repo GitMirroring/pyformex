@@ -33,6 +33,7 @@ pyFormex 1.0.5-r1 Releasenotes
 - New PZF file format for storing Geometry and a lot more. This format
   can not only store geometry, but also the camera settings and
   canvas layout.
+- Improved Settings dialog thanks to scrollbar option on dialogs.
 - Improved performance of Mesh.frontWalk and Mesh.adjacentTo
 - New example Seed
 - Improved documentation (reference manual)

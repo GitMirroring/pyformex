@@ -49,6 +49,7 @@ from pyformex.opengl import colors, actors, decors
 Dialog = widgets.InputDialog
 _I = widgets.simpleInputItem
 _G = widgets.groupInputItem
+_H = widgets.hboxInputItem
 _T = widgets.tabInputItem
 from pyformex.script import *
 from pyformex.opengl.colors import *

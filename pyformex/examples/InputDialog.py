@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -79,6 +79,16 @@ input_special = [
     _I('color', colors.pyformex_pink, itemtype='color', text="Color", tooltip="An inputfield allowing to select a color. The current color is pyFormex pink."),
     _I('font', '', itemtype='font'),
     _I('point', [0., 0., 0.], itemtype='point'),
+    _H('column1', [
+        _I('point1', [0., 0., 0.], itemtype='point'),
+        _I('point2', [0., 0., 0.], itemtype='point'),
+        _I('point3', [0., 0., 0.], itemtype='point'),
+       ]),
+    _H('column2', [
+        _I('point4', [0., 0., 0.], itemtype='point'),
+        _I('point5', [0., 0., 0.], itemtype='point'),
+       ]),
+    _I('final text',''),
     ]
 
 input_tabgroup = [
@@ -142,7 +152,12 @@ def run():
         pass
 
     # Create the modeless dialog widget
-    dialog = Dialog(input_data, enablers=input_enablers, autoprefix=True, caption='InputDialog', actions = [('Close', close), ('Show', show)], default='Show')
+    dialog = Dialog(input_data, enablers=input_enablers, autoprefix=True,
+                    caption='InputDialog',
+                    actions = [('Close', close), ('Show', show)],
+                    default='Show',
+                    scroll=True, size=(0.75,0.85)
+    )
 
     # Examples style requires a timeout action
     dialog.timeout = timeOut

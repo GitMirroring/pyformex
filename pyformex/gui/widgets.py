@@ -1440,6 +1440,21 @@ class InputGroup(QtWidgets.QGroupBox):
             self.setChecked(val)
 
 
+class InputHBox(QtWidgets.QWidget):
+    """A tab page in an input form."""
+
+    def __init__(self,name,hbox,*args,**kargs):
+        """Initialize the input item."""
+        QtWidgets.QWidget.__init__(self,*args)
+        self.key = name
+        self.form = InputForm()
+        self.setLayout(self.form)
+        hbox.addWidget(self)
+
+    def name(self):
+        return self.key
+
+
 class InputTab(QtWidgets.QWidget):
     """A tab page in an input form."""
 
@@ -1480,6 +1495,13 @@ def groupInputItem(name,items=[],**kargs):
     kargs['name'] = name
     kargs['items'] = items
     kargs['itemtype'] = 'group'
+    return kargs
+
+def hboxInputItem(name,items=[],**kargs):
+    """A convenience function to create an InputItem dictionary"""
+    kargs['name'] = name
+    kargs['items'] = items
+    kargs['itemtype'] = 'hbox'
     return kargs
 
 def tabInputItem(name,items=[],**kargs):
@@ -1551,6 +1573,7 @@ class InputForm(QtWidgets.QVBoxLayout):
         """Initialize the InputForm."""
         QtWidgets.QVBoxLayout.__init__(self)
         self.tabs = []      # list of tab widgets in this form
+        self.hboxes = []    # list of hbox widgets in this form
         self.last = None    # last added itemtype
 
 
@@ -1744,7 +1767,6 @@ class InputDialog(QtWidgets.QDialog):
         for item in items:
 
             if isinstance(item, dict):
-
                 itemtype = item.get('itemtype', None)
 
                 if itemtype == 'tab':
@@ -1752,6 +1774,9 @@ class InputDialog(QtWidgets.QDialog):
 
                 elif itemtype == 'group':
                     self.add_group(form,prefix=prefix,**item)
+
+                elif itemtype == 'hbox':
+                    self.add_hbox(form,prefix=prefix,**item)
 
                 else:
                     self.add_input(form,prefix=prefix,**item)
@@ -1766,6 +1791,38 @@ class InputDialog(QtWidgets.QDialog):
 
             else:
                 raise ValueError("Invalid input item (type %s). Expected a dict or a QWidget." % type(item))
+
+
+    def add_group(self,form,prefix,name,items,**extra):
+        """Add a group of input items."""
+        w = InputGroup(prefix+name,**extra)
+        form.addWidget(w)
+        if w.isCheckable:
+            self.fields.append(w)
+
+        if self.autoprefix:
+            prefix += name+'/'
+        self.add_items(items, w.form, prefix=prefix)
+
+
+    def add_hbox(self,form,prefix,name,items,**extra):
+        """Add a hbox of input items."""
+        if form.last == 'hbox':
+            # Add to previous hbox widget
+            hbox = form.hboxes[-1]
+        else:
+            # Create a new hbox widget
+            w = QtWidgets.QWidget()
+            hbox = QtWidgets.QHBoxLayout()
+            w.setLayout(hbox)
+            form.addWidget(w)
+            form.hboxes.append(hbox)
+
+        w = InputHBox(prefix+name,hbox,**extra)
+        if self.autoprefix:
+            prefix += name+'/'
+        self.add_items(items, w.form, prefix=prefix)
+        w.form.addStretch() # makes items in hbox align to top
 
 
     def add_tab(self,form,prefix,name,items,**extra):
@@ -1784,18 +1841,6 @@ class InputDialog(QtWidgets.QDialog):
             prefix += name+'/'
         self.add_items(items, w.form, prefix=prefix)
         w.form.addStretch() # makes items in tab align to top
-
-
-    def add_group(self,form,prefix,name,items,**extra):
-        """Add a group of input items."""
-        w = InputGroup(prefix+name,**extra)
-        form.addWidget(w)
-        if w.isCheckable:
-            self.fields.append(w)
-
-        if self.autoprefix:
-            prefix += name+'/'
-        self.add_items(items, w.form, prefix=prefix)
 
 
     def add_input(self,form,prefix,**item):
