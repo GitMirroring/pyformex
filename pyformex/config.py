@@ -50,6 +50,7 @@ What
 from __future__ import absolute_import, division, print_function
 
 from pyformex.mydict import Dict
+from pathlib import Path
 
 
 def formatDict(d):
@@ -71,9 +72,11 @@ def formatDict(d):
     if isinstance(d, dict):
         for k, v in d.items():
             if isString(v):
-                s += '%s = %r\n' % (k, v)
+                s += "%s = %r\n" % (k, v)
+            elif isinstance(v,Path):
+                s += "%s = Path('%s')\n" % (k,v)
             else:
-                s += '%s = %s\n' % (k, v)
+                s += "%s = %s\n" % (k, v)
     return s
 
 
@@ -213,6 +216,7 @@ class Config(Dict):
 
         The function returns self, so that you can write: cfg = Config().
         """
+        globals().update(self)
         filename = None
         if isinstance(fil, str):
             if fil.find('\n') >= 0:

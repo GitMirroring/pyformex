@@ -699,49 +699,11 @@ def splitFilename(path,accept_ext=None,reject_ext=None):
     >>> splitFilename("cc/dd/aa.bb",reject_ext=['.bb'])
     ('cc/dd', 'aa.bb', '')
     """
-    if Path:
-        p = Path(path)
-        dirname, basename, ext = str(p.parent), p.stem, p.suffix
-    else:
-        if reject_ext is None:
-            reject_ext =  ['.']
-        else:
-            reject_ext.append('.')
-        dirname, basename = os.path.split(path)
-        basename, ext = os.path.splitext(basename)
-        if dirname == '':
-            dirname = '.'
+    p = Path(path)
+    dirname, basename, ext = str(p.parent), p.stem, p.suffix
     if accept_ext and ext not in accept_ext or reject_ext and ext in reject_ext:
         basename, ext = basename+ext, ''
     return dirname, basename, ext
-
-
-# TODO: remove after full conversion to pathlib
-def buildFilename(dirname,basename,ext=''):
-    """Build a filename from a directory path, filename and optional extension.
-
-    The dirname and basename are joined using the system path separator,
-    and the extension is added at the end. Note that no '.' is added between
-    the basename and the extension. While the extension will normally
-    start with a '.', this function can also be used to add another tail
-    to the filename.
-
-    This is a convenience function equivalent with::
-
-      os.path.join(dirname,basename) + ext
-
-    Examples
-    --------
-    >>> buildFilename('/home/user/.config','pyformex.conf')
-    '/home/user/.config/pyformex.conf'
-    >>> buildFilename('/home/user/.config','pyformex','.conf')
-    '/home/user/.config/pyformex.conf'
-
-    """
-    if Path:
-        return str(Path(dirname, basename+ext))
-    else:
-        return os.path.join(dirname, basename) + ext
 
 
 def changeExt(path,ext,accept_ext=None,reject_ext=None):
@@ -788,20 +750,12 @@ def changeExt(path,ext,accept_ext=None,reject_ext=None):
     >>> changeExt('calix.dat','.flavia.msh')
     'calix.flavia.msh'
     """
-    if Path:
-        p = Path(path)
-        oldext = p.suffix
-        if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
-            return str(p) + ext
-        else:
-            return str(p.with_suffix(ext))
+    p = Path(path)
+    oldext = p.suffix
+    if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
+        return str(p) + ext
     else:
-        if not ext.startswith('.'):
-            raise ValueError("Ext should  start wit a dot")
-        filename, oldext = os.path.splitext(path)
-        if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
-            filename += oldext
-        return filename + ext
+        return str(p.with_suffix(ext))
 
 
 def normalizeFileType(ftype):
@@ -872,19 +826,12 @@ def fileSuffix(fname):
     >>> fileSuffix('abcd/pyformex.gz')
     '.gz'
     """
-    if Path:
-        p = Path(fname)
-        name, ext = p.stem, p.suffix
-        if ext in [ '.gz', '.bz2' ]:
-            p = Path(name)
-            name, ext1 = p.stem, p.suffix
-            ext = ext1 + ext
-    else:
-        name, ext = os.path.splitext(fname)
-        if ext in [ '.gz', '.bz2' ]:
-            name,ext1 = os.path.splitext(name)
-            if ext1:
-                ext = ext1 + ext
+    p = Path(fname)
+    name, ext = p.stem, p.suffix
+    if ext in [ '.gz', '.bz2' ]:
+        p = Path(name)
+        name, ext1 = p.stem, p.suffix
+        ext = ext1 + ext
     return ext
 
 
@@ -971,10 +918,7 @@ def projectName(fn):
     >>> projectName('cc')
     'cc'
     """
-    if Path:
-        return Path(fn).stem
-    else:
-        return splitFilename(fn)[1]
+    return Path(fn).stem
 
 
 def fileSize(fn):
@@ -991,7 +935,7 @@ def fileSize(fn):
         The number of bytes in the file
 
     Examples
-    >>> fileSize(pf.cfg['datadir']+'/horse.off')
+    >>> fileSize(pf.cfg['datadir'] / 'horse.off')
     39502
     """
     return os.path.getsize(fn)
@@ -1014,21 +958,21 @@ def findIcon(name):
 
     Examples
     --------
-    >>> findIcon('view-xr-yu').replace(pf.cfg['pyformexdir'],'')
-    '/icons/view-xr-yu.xpm'
-    >>> findIcon('right').replace(pf.cfg['pyformexdir'],'')
-    '/icons/64x64/right.png'
-    >>> findIcon('xyz').replace(pf.cfg['pyformexdir'],'')
-    '/icons/question.xpm'
+    >>> print(findIcon('view-xr-yu').relative_to(pf.cfg['pyformexdir']))
+    icons/view-xr-yu.xpm
+    >>> print(findIcon('right').relative_to(pf.cfg['pyformexdir']))
+    icons/64x64/right.png
+    >>> print(findIcon('xyz').relative_to(pf.cfg['pyformexdir']))
+    icons/question.xpm
 
     """
     for icondir in pf.cfg['gui/icondirs']:
         for icontype in pf.cfg['gui/icontypes']:
-            fname = buildFilename(icondir, name, icontype)
-            if os.path.exists(fname):
+            fname = icondir / (name+icontype)
+            if fname.exists():
                 return fname
 
-    return buildFilename(pf.cfg['icondir'], 'question.xpm')
+    return pf.cfg['icondir'] / 'question.xpm'
 
 
 def listIconNames(dirs=None,types=None):
@@ -1051,7 +995,7 @@ def listIconNames(dirs=None,types=None):
     --------
     >>> listIconNames()[:4]
     ['clock', 'dist-angle', 'down', 'down']
-    >>> listIconNames([pf.cfg['icondir']+'/64x64'])[:4]
+    >>> listIconNames([pf.cfg['icondir'] / '64x64'])[:4]
     ['down', 'ff', 'info', 'lamp']
     >>> listIconNames(types=['.xpm'])[:4]
     ['clock', 'dist-angle', 'down', 'far']
@@ -1063,7 +1007,7 @@ def listIconNames(dirs=None,types=None):
     types = [ '.+\\'+t for t in types]
     icons = []
     for icondir in dirs:
-        files = listFiles(icondir)
+        files = listFiles(str(icondir))
         files = [ projectName(f) for f in files if matchAny(types, f) ]
         icons.extend(files)
     return sorted(icons)
@@ -1096,10 +1040,7 @@ def prefixFiles(prefix, files):
     /var/tmp/file2.jpg
 
     """
-    if Path:
-        return [ Path(prefix, f) for f in files ]
-    else:
-        return [ os.path.join(prefix, f) for f in files ]
+    return [ Path(prefix, f) for f in files ]
 
 
 def unPrefixFiles(prefix, files):
