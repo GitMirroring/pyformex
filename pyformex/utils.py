@@ -2603,6 +2603,21 @@ def totalMemSize(o, handlers={}, verbose=False):
     return sizeof(o)
 
 
+# THis is not a good way of computing memory usage
+def vmSize():
+    import os
+    return int(os.popen('ps h o vsize %s'%os.getpid()).read().strip())
+
+def memUsed():
+    return memory_report()['MemUsed']
+
+def memory_used():
+    import re
+    rsskb = int(re.search(r'^VmRSS:\s+(\d+) kb$',
+                          open('/proc/self/status','r').read(),
+                          flags=re.IGNORECASE|re.MULTILINE).group(1))
+    return rsskb
+
 ###########################################################################
 ####  Deprecated  #####
 

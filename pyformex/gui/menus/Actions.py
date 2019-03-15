@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -33,7 +33,7 @@ from gettext import gettext as _
 
 import pyformex as pf
 from pyformex import (
-    zip, utils, script,
+    utils, script,
     )
 from pyformex.gui import (
     QtGui, QtCore, Signal,
@@ -41,18 +41,6 @@ from pyformex.gui import (
     )
 
 from pyformex.odict import OrderedDict
-
-
-#save = NotImplemented
-#saveAs = NotImplemented
-
-## def editor():
-##     if pf.GUI.editor:
-##         print("Close editor")
-##         pf.GUI.closeEditor()
-##     else:
-##         print("Open editor")
-##         pf.GUI.showEditor()
 
 
 def resetWarnings():
@@ -142,17 +130,13 @@ MenuData = (_('&Actions'),[
     (_('&Save Message Board'), saveBoard),
     (_('&Open Log File'), openLogFile),
     (_('&Close Log File'), closeLogFile),
-    (_('&Print Global Names'), script.printglobalnames),
-    (_('&Print Globals'), script.printglobals),
-    (_('&Print Config'), script.printconfig),
+    (_('&Print Config'), script.printConfig),
     (_('&Print Last Command'), printLastCommand),
-    (_('&Print Detected Software'), script.printdetected),
     (_('&Print Loaded Apps'), script.printLoadedApps),
     (_('&Print sys.path'), printSysPath),
     (_('&Print loaded modules'), printModules),
-    (_('&Print Used Memory'), script.printVMem),
-    (_('&Print Environment'), script.printEnv),
-    (_('&PrintBbox'), draw.printbbox),
+    #(_('&Print Used Memory'), script.printVMem),
+    (_('&Print Bbox'), draw.printbbox),
     (_('&Print Viewport Settings'), draw.printviewportsettings),
     (_('&Print Window Geometry'), printwindow),
     (_('&Correct the Qt4 Geometry'), moveCorrect),

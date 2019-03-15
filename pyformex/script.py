@@ -48,7 +48,6 @@ import shutil
 ################ pyFormex modules
 
 import pyformex as pf
-from pyformex import zip
 from pyformex import formex
 from pyformex import geomfile
 from pyformex import utils
@@ -352,8 +351,8 @@ def playScript(scr,name=None,filename=None,argv=[],pye=False):
     exitall = False
 
     if pf.DEBUG.MEM:
-        memu = memUsed()
-        vmsiz = vmSize()
+        memu = utils.memUsed()
+        vmsiz = utils.vmSize()
         pf.debug("MemUsed = %s; vmSize = %s" % (memu, vmsiz), pf.DEBUG.MEM)
 
     if filename is None:
@@ -385,8 +384,8 @@ def playScript(scr,name=None,filename=None,argv=[],pye=False):
         if pf.GUI:
             pf.GUI.stopRun()
 
-    pf.debug("MemUsed = %s; vmSize = %s" % (memUsed(), vmSize()), pf.DEBUG.MEM)
-    pf.debug("Diff MemUsed = %s; diff vmSize = %s" % (memUsed()-memu, vmSize()-vmsiz), pf.DEBUG.MEM)
+    pf.debug("MemUsed = %s; vmSize = %s" % (utils.memUsed(), utils.vmSize()), pf.DEBUG.MEM)
+    pf.debug("Diff MemUsed = %s; diff vmSize = %s" % (utils.memUsed()-memu, utils.vmSize()-vmsiz), pf.DEBUG.MEM)
 
     if exitall:
         pf.debug("Calling quit() from playscript", pf.DEBUG.SCRIPT)
@@ -624,7 +623,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
         pf.GUI.board.write(msg, color='green')
     else:
         print(msg)
-    pf.debug("Memory: %s" % vmSize(), pf.DEBUG.MEM)
+    pf.debug("Memory: %s" % utils.vmSize(), pf.DEBUG.MEM)
     return res
 
 
@@ -731,27 +730,10 @@ def setPrefs(res,save=False):
 ########################## print information ################################
 
 
-def printall():
-    """Print all Formices in globals()"""
-    print("Formices currently in globals():\n%s" % listAll(clas=formex.Formex))
-
-
-def printglobals():
-    print(Globals())
-
-
-def printglobalnames():
-    print(sorted(Globals().keys()))
-
-
-def printconfig():
+def printConfig():
     print("Reference Configuration: " + str(pf.refcfg))
     print("Preference Configuration: " + str(pf.prefcfg))
     print("User Configuration: " + str(pf.cfg))
-
-
-def printdetected():
-    print(utils.reportSoftware())
 
 
 def printLoadedApps():
@@ -759,23 +741,6 @@ def printLoadedApps():
     loaded = apps.listLoaded()
     refcnt = [ sys.getrefcount(sys.modules[k]) for k in loaded ]
     print(', '.join([ "%s (%s)" % (k, r) for k, r in zip(loaded, refcnt)]))
-
-
-def printEnv():
-    """Print the environment."""
-    print(utils.formatDict(os.environ.data))
-
-
-# THis is not a good way of computing memory usage
-def vmSize():
-    import os
-    return int(os.popen('ps h o vsize %s'%os.getpid()).read().strip())
-
-def memUsed():
-    return utils.memory_report()['MemUsed']
-
-def printVMem(msg='MEMORY'):
-    print('%s: VmSize=%skB'%(msg, vmSize()))
 
 
 ### Utilities
@@ -910,43 +875,6 @@ def startGui(args=[]):
         from pyformex.gui import guimain
         if guimain.startGUI(args) == 0:
             guimain.runGUI()
-
-
-#
-# OBSOLETE : we do not have a revision number anymore
-#
-## def checkRevision(rev,comp='>='):
-##     """Check the pyFormex revision number.
-
-##     - rev: a positive integer.
-##     - comp: a string specifying a comparison operator.
-
-##     By default, this function returns True if the pyFormex revision
-##     number is equal or larger than the specified number.
-
-##     The comp argument may specify another comparison operator.
-
-##     If pyFormex is unable to find its revision number (this is the
-##     case on very old versions) the test returns False.
-##     """
-##     try:
-##         cur = int(utils.splitStartDigits(pf.__revision__)[0])
-##         return eval("%s %s %s" % (cur, comp, rev))
-##     except:
-##         return False
-
-
-## def requireRevision(rev,comp='>='):
-##     """Require a specified pyFormex revision number.
-
-##     The arguments are like checkRevision. However, this function will
-##     raise an error if the requirement fails.
-##     """
-##     if not checkRevision(rev, comp):
-##         raise RuntimeError("Your current pyFormex revision (%s) does not pass the test %s %s" % (pf.__revision__, comp, rev))
-
-
-## print("REVISION: %s" % pf.__revision__)
 
 
 ################### read and write files #################################
