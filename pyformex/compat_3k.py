@@ -71,8 +71,6 @@ def to_str(s):
         raise valueError("Input should be str or bytes")
 
 
-from pathlib import Path
-
 import pickle
 
 

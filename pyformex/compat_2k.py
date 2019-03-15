@@ -81,9 +81,17 @@ def round(number, ndigits=None):
         return retAmount
 
 try:
-    from pathlib2 import Path
+    import pathlib2 as pathlib
 except:
-    Path = None
+    raise RuntimeError("""################
+##############################
+## Missing pathlib!
+## Please install python-pathlib2, as this is now a required dependency.
+##
+## Or use the Python3 version: pathlib is part of its standard library.
+##############################
+""")
+
 
 
 import cPickle as pickle

@@ -1,4 +1,4 @@
-  #
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -37,7 +37,7 @@ from pyformex import mydict, olist
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import gui
-from pyformex.gui import QtCore, QtGui, QtWidgets
+from pyformex.gui import QtCore, QtGui, QtWidgets, Pixmap
 from pyformex.opengl import colors
 from pyformex.odict import OrderedDict
 
@@ -86,7 +86,7 @@ def pyformexIcon(icon):
     Returns a QIcon with an image taken from the pyFormex icons
     directory. `icon` is the basename of the image file (.xpm or .png).
     """
-    return QtGui.QIcon(QtGui.QPixmap(utils.findIcon(icon)))
+    return QtGui.QIcon(Pixmap(utils.findIcon(icon)))
 
 
 def objSize(object):
@@ -197,7 +197,7 @@ class InputItem(QtWidgets.QWidget):
       `text` can be set to an empty string to suppress the creation of a label
       in front of the input field. This is useful if the input field
       widget itself already provides a label (see e.g. InputBool).
-      `text` can also be a QtGui.QPixmap, allowing for icons to be used
+      `text` can also be a Pixmap, allowing for icons to be used
       as labels.
     - `buttons`: a list of (label,function) tuples. For each tuple a button
       will be added after the input field. The button displays the text and
@@ -273,7 +273,7 @@ class InputItem(QtWidgets.QWidget):
         if text:
             self.label = QtWidgets.QLabel()
             #text = standardIcon(text)
-            if isinstance(text, QtGui.QPixmap):
+            if isinstance(text, Pixmap):
                 self.label.setPixmap(text)
             else:
                 self.label.setText(text)
@@ -3526,7 +3526,7 @@ class ImageView(QtWidgets.QLabel):
             if maxheight:
                 image = image.scaledToHeight(maxheight)
         print("Size %sx%s" % (image.width(),image.height()))
-        self.setPixmap(QtGui.QPixmap.fromImage(image))
+        self.setPixmap(Pixmap.fromImage(image))
         self.filename = filename
         self.image = image
         self.zoom = 1.0

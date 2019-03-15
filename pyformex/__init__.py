@@ -152,9 +152,14 @@ else:
 
 installtype = 'R'
 
-pyformexdir = os.path.dirname(__file__)
-parentdir = os.path.dirname(pyformexdir)
-if os.path.exists(os.path.join(parentdir, '.git')):
+if PY3:
+    from pathlib import Path
+else:
+    from pathlib2 import Path
+
+pyformexdir = Path(__file__).parent
+parentdir = pyformexdir.parent
+if (parentdir / '.git').exists():
     installtype = 'G'
 
 ########## acceleration libraries ##############
@@ -371,19 +376,18 @@ preffile = None    # the file where the preferenced configuration will be saved
 
 # Fill in the pyformexdir, homedir variables
 # (use a read, not an update)
-if os.name == 'posix':
-    homedir = os.environ['HOME']
-elif os.name == 'nt':
-    homedir = os.environ['HOMEDRIVE']+os.environ['HOMEPATH']
-cfg.read("pyformexdir = '%s'\n" % pyformexdir)
-cfg.read("homedir = '%s'\n" % homedir)
+homedir = Path.home()
+# cfg.read("pyformexdir = '%s'\n" % pyformexdir)
+# cfg.read("homedir = '%s'\n" % homedir)
+cfg['pyformexdir'] = pyformexdir
+cfg['homedir'] = homedir
 
 # Read the defaults (before the options)
-defaults = os.path.join(pyformexdir, "pyformexrc")
-cfg.read(defaults)
+defaults = pyformexdir / 'pyformexrc'
+cfg.read(str(defaults))
 
 # The default user config path (do not change!)
-cfg['userprefs'] = os.path.join(cfg['userconfdir'], 'pyformex.conf')
+cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
 
 from .main import run
 

@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -30,7 +30,7 @@ import os, random
 from gettext import gettext as _
 
 import pyformex as pf
-from pyformex import zip
+from pyformex import Path
 from pyformex import apps
 from pyformex import utils
 from pyformex import olist
@@ -707,10 +707,10 @@ def createAppMenu(mode='app',parent=None,before=None):
 
     # Fill in missing default locations : this enables the user
     # to keep the pyFormex installed examples in his config
-    guessName = lambda n, s: s if len(s) > 0 else pf.cfg['%sdir' % n.lower()]
+    guessName = lambda n, s: Path(s) if len(s) > 0 else pf.cfg['%sdir' % n.lower()]
     appdirs = [ (d[0], guessName(*d)) for d in appdirs ]
-    appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) > 0 ] # may be removed?
-    appdirs = [ d for d in appdirs if os.path.exists(d[1]) ]
+    #appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) > 0 ] # may be removed?
+    appdirs = [ d for d in appdirs if d[1].exists() and d[1].is_dir() ]
     for name, path in appdirs:
         pf.debug("Loading menu %s from %s" % (name, path), pf.DEBUG.MENU)
         m = AppMenu(name, path, mode=mode, autoplay=True, parent=appmenu, runall=True)

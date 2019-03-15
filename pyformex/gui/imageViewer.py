@@ -30,7 +30,7 @@ from __future__ import absolute_import, division, print_function
 
 caption = "pyFormex Image Viewer"
 
-from pyformex.gui import QtCore, QtGui, QtWidgets
+from pyformex.gui import QtCore, QtGui, QtWidgets, Pixmap
 
 
 def tr(s):
@@ -96,7 +96,7 @@ class ImageViewer(QtWidgets.QMainWindow):
 
         #print("Size %sx%s" % (image.width(),image.height()))
         self.filename = str(filename)
-        self.image.setPixmap(QtGui.QPixmap.fromImage(image))
+        self.image.setPixmap(Pixmap.fromImage(image))
         self.scaleFactor = 1.0
 
         self.printAct.setEnabled(True)

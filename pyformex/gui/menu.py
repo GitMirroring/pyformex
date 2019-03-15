@@ -36,7 +36,7 @@ from pyformex import utils
 from pyformex import script
 from pyformex.odict import OrderedDict
 
-from pyformex.gui import QtGui, QtCore, QtWidgets, Signal
+from pyformex.gui import QtGui, QtCore, QtWidgets, Signal, Pixmap
 
 # TODO: this should be removed!
 from pyformex.gui import *
@@ -278,7 +278,7 @@ class BaseMenu(object):
                     a = self.create_insert_action(txt, val, before)
                 for k, v in options.items():
                     if k == 'icon':
-                        a.setIcon(QtGui.QIcon(QtGui.QPixmap(utils.findIcon(v))))
+                        a.setIcon(QtGui.QIcon(Pixmap(utils.findIcon(v))))
                     elif k == 'shortcut':
                         a.setShortcut(v)
                     elif k == 'tooltip':
@@ -456,11 +456,11 @@ class ActionList(object):
         The icon is either a filename or a QIcon object.
         If text is specified, it is displayed instead of the action's name.
         """
-        if isinstance(icon, str):
-            if os.path.exists(icon):
-                icon = QtGui.QIcon(QtGui.QPixmap(icon))
-            else:
-                raise RuntimeError('Icons not installed properly')
+        if icon:
+            icon = Path(icon)
+            if not icon.exists():
+                raise ValueError('Icon %s not found' % icon)
+            icon = QtGui.QIcon(Pixmap(icon))
         if text is None:
             text = name
         a = DAction(text, icon, name)

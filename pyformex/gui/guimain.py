@@ -41,7 +41,7 @@ from pyformex import software
 software.checkModule('pyopengl', fatal=True)
 
 from pyformex.gui import (
-    signals, QtCore, QtGui, QtWidgets,
+    signals, QtCore, QtGui, QtWidgets, Pixmap,
     menu, appMenu,
     toolbar, viewport, guifunc, draw, widgets, drawlock, views,
     )
@@ -745,7 +745,7 @@ class Gui(QtWidgets.QMainWindow):
         self.enableButtons(self.actions, ['Step', 'Continue'], False)
         icon = 'ok' if self.canPlay else 'notok'
         iconpath = utils.findIcon(icon)
-        self.curfile.setIcon(QtGui.QIcon(QtGui.QPixmap(iconpath)), 1)
+        self.curfile.setIcon(QtGui.QIcon(Pixmap(iconpath)), 1)
 
 
     def setcurdir(self):
@@ -1385,7 +1385,7 @@ You should seriously consider to bail out now!!!
     splash = None
     if os.path.exists(pf.cfg['gui/splash']):
         pf.debug('Loading splash %s' % pf.cfg['gui/splash'], pf.DEBUG.GUI)
-        splashimage = QtGui.QPixmap(pf.cfg['gui/splash'])
+        splashimage = Pixmap(pf.cfg['gui/splash'])
         splash = QtWidgets.QSplashScreen(splashimage)
         splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
         splash.setFont(QtGui.QFont("Helvetica", 20))
@@ -1630,8 +1630,6 @@ def runGUI():
             pass
 
     pf.debug("Start main loop", pf.DEBUG.INFO)
-    if pf.Path is None:
-        pf.warning("I could not import pathlib!\nPlease install python-pathlib2, as this will become a required dependency in the near future.\nOr use the Python3 version: pathlib is part of its standard library.")
     res = pf.app.exec_()
     pf.debug("Exit main loop with value %s" % res, pf.DEBUG.INFO)
     return res

@@ -37,8 +37,8 @@ For other systems, a warning will be printed that some things may not work.
 """
 from __future__ import absolute_import, division, print_function
 
-
 import pyformex as pf
+from pyformex import Path
 from pyformex import utils
 
 BINDINGS = ('pyside', 'pyside2', 'pyqt4', 'pyqt5')
@@ -101,6 +101,17 @@ if pf.PY2:
         """Convert a QByteArray to a Python2 str"""
         return str(self)
 QtCore.QByteArray.toStr = QByteArrayToStr
+
+
+# Some Qt wrappers
+
+class Pixmap(QtGui.QPixmap):
+    def __init__(self,*args):
+        if isinstance(args[0],Path):
+            args = (str(args[0]),) + args[1:]
+        QtGui.QPixmap.__init__(self,*args)
+
+
 
 
 # Load X11 color names
