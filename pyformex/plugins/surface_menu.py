@@ -604,7 +604,11 @@ def _show_dist():
 def _close_stats_dia():
     global _stat_dia
     if _stat_dia:
-        _stat_dia.close()
+        try:
+            _stat_dia.close()
+            # this may fail if fialog closed by window manager
+        except:
+            pass
         _stat_dia = None
 
 
@@ -614,21 +618,24 @@ def showStatisticsDialog():
         _close_stats_dia()
 
     dispmodes = ['On Domain', 'Histogram', 'Cumulative Histogram']
-    keys = SelectableStatsValues.keys()
+    keys = list(SelectableStatsValues.keys())
     _stat_dia = widgets.InputDialog(
         caption='Surface Statistics', items=[
-            _I('Value', itemtype='vradio', choices=keys),
-            _I('neighbours', text='Curvature Neighbourhood', value=1),
-            _I('curval', text='Curvature Value', itemtype='vradio', choices=CurvatureValues),
-            _I('clip', itemtype='hradio', choices=['None', 'Top', 'Bottom', 'Both']),
-            _I('Clip Mode', itemtype='hradio', choices=['Range', 'Percentile']),
-            _G('Clip Values', checkable=True, items=[
-                _I('Top', 1.0),
-                _I('Bottom', 0.0),
-                ],
-              ),
-            _I('Cumulative Distribution', False),
-            ],
+            _H('',[
+                _I('Value', itemtype='vradio', choices=keys),
+                _I('neighbours', text='Curvature Neighbourhood', value=1),
+                _I('curval', text='Curvature Value', itemtype='vradio', choices=CurvatureValues),
+            ]),
+            _H('',[
+                _I('clip', itemtype='hradio', choices=['None', 'Top', 'Bottom', 'Both']),
+                _I('Clip Mode', itemtype='hradio', choices=['Range', 'Percentile']),
+                _G('Clip Values', checkable=True, items=[
+                    _I('Top', 1.0),
+                    _I('Bottom', 0.0),
+                ]),
+                _I('Cumulative Distribution', False),
+            ]),
+        ],
         actions=[
             ('Close', _close_stats_dia),
             ('Distribution', _show_dist),

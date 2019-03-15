@@ -2598,9 +2598,9 @@ def loadCanvas(fn=None):
 
 
 ###########################################################################
-# Make _I, _G and _T be included when doing 'from gui.draw import *'
+# Make _I, _G, _H, _T be included when doing 'from gui.draw import *'
 #
 
-__all__ = [ n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_T']
+__all__ = [ n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_H', '_T' ]
 
 ## End

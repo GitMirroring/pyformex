@@ -1,4 +1,4 @@
-#
+  #
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -255,6 +255,7 @@ class InputItem(QtWidgets.QWidget):
     def __init__(self,name,*args,**kargs):
         """Create a widget with a horizontal box layout"""
         QtWidgets.QWidget.__init__(self,*args)
+        #setExpanding(self)
         #addStyle(self,bgcolor='red')
         layout = QtWidgets.QHBoxLayout()
         s = pf.cfg['gui/spacing']
@@ -1441,7 +1442,7 @@ class InputGroup(QtWidgets.QGroupBox):
 
 
 class InputHBox(QtWidgets.QWidget):
-    """A tab page in an input form."""
+    """A column in a hbox input form."""
 
     def __init__(self,name,hbox,*args,**kargs):
         """Initialize the input item."""
@@ -1449,6 +1450,8 @@ class InputHBox(QtWidgets.QWidget):
         self.key = name
         self.form = InputForm()
         self.setLayout(self.form)
+        if 'maxwidth' in kargs:
+            self.setMaximumWidth(kargs['maxwidth'])
         hbox.addWidget(self)
 
     def name(self):
@@ -1670,6 +1673,8 @@ class InputDialog(QtWidgets.QDialog):
             self.resize(w, h)
 
         self.inputarea = QtWidgets.QWidget()
+        #self.inputarea.resize(1000,800)
+        #self.inputarea.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
 
         if scroll:
             self.scroll = QtWidgets.QScrollArea(parent=self)
@@ -1819,6 +1824,7 @@ class InputDialog(QtWidgets.QDialog):
             form.hboxes.append(hbox)
 
         w = InputHBox(prefix+name,hbox,**extra)
+        #w.resize(1000,w.height())
         if self.autoprefix:
             prefix += name+'/'
         self.add_items(items, w.form, prefix=prefix)
