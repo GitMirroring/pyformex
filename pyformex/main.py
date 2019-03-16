@@ -100,6 +100,27 @@ def remove_pyFormex(pyformexdir, executable):
     egginfo = glob.glob(egginfo)
     #print("egginfo = %s" % egginfo)
     script = os.path.join(bindir, 'pyformex')
+
+    #
+    # TEST FOR OTHER PYTHON VERSION
+    if pf.PY2:
+        this = '2'
+        other = '3'
+    if pf.PY3:
+        this = '3'
+        other = '2'
+    cmd = '%s -%s --whereami' % (script,other)
+    P = utils.system(cmd)
+    if P.sta==0:
+        out = P.out.split('\n')
+        if out[0]==pf.fullVersion() and '(R)' in out[2]:
+            # Also remove other?
+            pass
+        else:
+            other = ''
+    else:
+        other = ''
+
     scripts = [ script ] + glob.glob(script+'-*')
     gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth' ]
     scripts += [ os.path.join(bindir, g) for g in gtsexe ]
@@ -118,37 +139,53 @@ def remove_pyFormex(pyformexdir, executable):
     data = [ p for p in data if os.path.exists(p) ]
     other_files = scripts + egginfo + data
     #print(other_files)
+
+    if other:
+        print("""
+############ NOTE!
+I found a Python2 and a Python3 installation of %s
+If you continue with the removal, I will only remove the Python%s version.
+Afterwards, your Python%s version will still run. You can remove that
+with the command 'pyformex -%s --remove'.
+""" % (pf.fullVersion(),this,other,other))
+        do_other = 'KEEP'
+    else:
+        do_other = 'REMOVE'
+
     print("""
-BEWARE!
-This procedure will remove:
-- the complete pyFormex installation in %s,
-- the pyFormex executable(s) (%s) in %s,
-- some pyFormex data files (%s) in %s.
+############ BEWARE!
+This procedure will:
+- %s the complete Python%s pyFormex installation in %s,
+- %s the pyFormex executable(s) (%s) in %s,
+- %s some pyFormex data files (%s) in %s.
+
 You should only use this on a pyFormex installed from a source .tar.gz release
-with the command 'python setup.py install'.
+with the command 'python(2/3) setup.py install'.
 You need proper permissions to actually delete the files.
 After succesful removal, you will not be able to run this pyFormex again,
 unless you re-install it.
 """ % (
-    pyformexdir,
-    ', '.join([ os.path.basename(p) for p in scripts ]), bindir,
-    ', '.join([ os.path.basename(p) for p in data ]), datadir
+    'REMOVE', this, pyformexdir,
+    do_other, ', '.join([ os.path.basename(p) for p in scripts ]), bindir,
+    do_other, ', '.join([ os.path.basename(p) for p in data ]), datadir
     ))
 
     s = pf.userInput("Are you sure you want to remove pyFormex? yes/NO: ")
     if s == 'yes':
         print("Removing pyformex tree: %s" % pyformexdir)
-        print("Removing other files: %s" % other_files)
         utils.removeTree(pyformexdir)
-        for f in other_files:
-            if os.path.exists(f):
-                print("Removing %s" % f)
-                try:
-                    os.remove(f)
-                except:
-                    print("Could not remove %s" % f)
-            else:
-                print("No such file: %s" % f)
+
+        if other == '':
+            print("Removing other files: %s" % other_files)
+            for f in other_files:
+                if os.path.exists(f):
+                    print("Removing %s" % f)
+                    try:
+                        os.remove(f)
+                    except:
+                        print("Could not remove %s" % f)
+                else:
+                    print("No such file: %s" % f)
 
         print("\nBye, bye! I won't be back until you reinstall me!")
     elif s.startswith('y') or s.startswith('Y'):
