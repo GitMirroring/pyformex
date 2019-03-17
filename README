@@ -88,8 +88,6 @@ an install script is provided in this distribution.
 - gts apps
 
 
-
-
 Easy way to install prerequisites on Debian GNU/Linux or Ubuntu
 ---------------------------------------------------------------
 On Debian systems (and Debian-derivatives like Ubuntu) you can install
@@ -104,6 +102,7 @@ If you want to compile the acceleration library (which is highly recommended) yo
 Install the extras::
 
   apt-get install python-gnuplot python-doc python-scipy units imagemagick admesh
+
 
 Howto install pyFormex:
 -----------------------
@@ -169,6 +168,28 @@ A pyFormex installation of version 0.5 or later can be removed with the command 
 and then answering 'yes' to the question.
 
 
+Install and run the Python3 version of pyFormex
+-----------------------------------------------
+As of pyFormex 1.0.6, Python3 is supported and provides nearly full
+functionality. See the file 'p3.rst' for details about the required
+packages. Installing the Python3 version is done just like for the
+Python2 installation, only use the 'python3' command in place of 'python'::
+
+  python3 setup.py install
+
+To run the Python3 version of pyFormex, add '-3' as first option to the
+'pyformex' command::
+
+  pyformex -3
+
+You can also set an environment variable::
+
+  PYFORMEX_PYTHON=3
+
+This will make the Python3 version the default. You can then still execute
+the Python2 version with, surprise::
+
+  pyformex -2
 
 Howto install the extra packages
 --------------------------------

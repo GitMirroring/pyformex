@@ -114,6 +114,7 @@ DOC_FILES = listTree(
         'Description',
         'COPYING',
         'ReleaseNotes',
+        'p3.rst',
         ],
     )
 
@@ -202,6 +203,7 @@ DIST_FILES = [
 #    'Makefile',
     'ReleaseNotes',
     'manifest.py',
+    'p3.rst',
     'setup.py',
     'setup.cfg',
     ] + \
