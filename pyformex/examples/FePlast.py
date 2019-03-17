@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -30,7 +30,6 @@ and how to export the resulting model as an input file for Abaqus(tm) or
 Calculix.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 _status = 'checked'
 _level = 'advanced'

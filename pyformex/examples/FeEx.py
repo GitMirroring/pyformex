@@ -749,15 +749,15 @@ stop
 
     if ack("Shall I run the Calix analysis?"):
         # Run the analysis
-        outfile = utils.changeExt(filnam, 'res')
+        outfile = utils.changeExt(filnam, '.res')
         cmd = "calix %s %s" % (filnam, outfile)
         utils.command(cmd)
         showFile(outfile, mono=True)
 
         if ack("Shall I read the results for postprocessing?"):
             from pyformex.plugins import flavia
-            meshfile = utils.changeExt(filnam, 'flavia.msh')
-            resfile = utils.changeExt(filnam, 'flavia.res')
+            meshfile = utils.changeExt(filnam, '.flavia.msh')
+            resfile = utils.changeExt(filnam, '.flavia.res')
             DB = flavia.readFlavia(meshfile, resfile)
             postproc_menu.setDB(DB)
             export({name:DB})

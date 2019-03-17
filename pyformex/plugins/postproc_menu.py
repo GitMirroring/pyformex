@@ -605,10 +605,10 @@ def importCalculix(fn=None):
         chdir(fn)
         if fn.endswith('.inp'):
             meshfile = fn
-            resfile = utils.changeExt(fn, 'dat')
+            resfile = utils.changeExt(fn, '.dat')
         else:
             resfile = fn
-            meshfile = utils.changeExt(fn, 'inp')
+            meshfile = utils.changeExt(fn, '.inp')
 
         parts = readInpFile(meshfile)
         print(type(parts))
@@ -646,10 +646,10 @@ def importFlavia(fn=None):
         chdir(fn)
         if fn.endswith('.msh'):
             meshfile = fn
-            resfile = utils.changeExt(fn, 'res')
+            resfile = utils.changeExt(fn, '.res')
         else:
             resfile = fn
-            meshfile = utils.changeExt(fn, 'msh')
+            meshfile = utils.changeExt(fn, '.msh')
 
         db = readFlavia(meshfile, resfile)
         if not isinstance(db, FeResult):

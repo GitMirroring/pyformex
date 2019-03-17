@@ -785,6 +785,8 @@ def changeExt(path,ext,accept_ext=None,reject_ext=None):
     'image.jpg'
     >>> changeExt('image.1','.jpg',reject_ext=['.1'])
     'image.1.jpg'
+    >>> changeExt('calix.dat','.flavia.msh')
+    'calix.flavia.msh'
     """
     if Path:
         p = Path(path)
