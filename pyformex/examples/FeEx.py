@@ -1197,6 +1197,7 @@ def run():
     resetData()
     reset()
     reload_menu()
+    showInfo("You can now use the FeEx menu")
 
 if __name__ == '__draw__':
     run()

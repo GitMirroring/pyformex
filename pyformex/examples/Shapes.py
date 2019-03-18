@@ -122,11 +122,12 @@ def run():
     n = 100
     delay(10./n)
     setDrawOptions({'bbox':None})
-    sun.hide()
-    for y in range(n):
-        sun.move(0, sqrt(0.4*(n-y)/n))
-        sun.move(1, -100./n)
-        sun.redraw()
+    with busyCursor():
+        sun.hide()
+        for y in range(n):
+            sun.move(0, sqrt(0.4*(n-y)/n))
+            sun.move(1, -100./n)
+            sun.redraw()
 
 
     sun.hide()

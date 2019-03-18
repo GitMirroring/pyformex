@@ -42,10 +42,9 @@ from pyformex.examples.Spirals import createSpiral
 
 
 def run():
-    pf.GUI.setViewButtons('xz')
     clear()
     smoothwire()
-    view('front')
+    view('xz')
 
     F = cylinder(3, 4, 12, 2)
     M = rectangleWithHole(10,10,3,6,3)
@@ -118,6 +117,7 @@ from the saved file, and display it again.
     if '_camera' in d:
         pf.canvas.camera.apply(d['_camera'])
         pf.canvas.update()
+
 
 if __name__ == '__draw__':
     run()

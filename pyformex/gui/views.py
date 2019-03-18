@@ -84,6 +84,7 @@ class ViewAngles(dict):
         }
 
     built_in_rel_views = {
+        'iso'  : (  45., 35.2644, 0.),
         'iso0' : (  45., 35.2644, 0.),
         'iso1' : ( 135., 35.2644, 0.),
         'iso2' : ( 225., 35.2644, 0.),
@@ -96,11 +97,11 @@ class ViewAngles(dict):
 
     aliases = [ 'front', 'back', 'right', 'left', 'top', 'bottom' ]
 
-    buttons = aliases + ['iso0', 'iso3' ]
+    buttons = aliases + [ 'iso0', 'iso3' ]
 
     defviews = {
-        'xy': [ 'xy', '-xy', '-zy', 'zy', 'x-z', 'xz', 'iso0', 'iso3' ],
-        'xz': [ 'xz', '-xz', 'yz', '-yz', 'xy', 'x-y', 'iso0', 'iso3' ],
+        'xy': [ 'xy', '-xy', '-zy', 'zy', 'x-z', 'xz', 'iso0' ],
+        'xz': [ 'xz', '-xz', 'yz', '-yz', 'xy', 'x-y', 'iso0' ],
     }
     defaxes = {
         'xy': ((0.,-1., 0.), (1., 0., 0.), (0., 0.,-1.)),
@@ -175,9 +176,9 @@ def setAngles(name,angles):
     """Define new or redefine old view"""
     view_angles[name] = angles
 
-def viewNames(names):
+def viewNames():
     """Return a list of all view names"""
-    return sorted(list(built_in_abs_views.keys()) + list(view_angles.keys()))
+    return sorted(list(view_angles.built_in_abs_views.keys()) + list(view_angles.keys()))
 
 def setOrientation(orient):
     return view_angles.setOrientation(orient)

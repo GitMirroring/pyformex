@@ -1498,7 +1498,8 @@ def globalInterpolationCurve(Q,degree=3,strategy=0.5):
     d = PolyLine(Q).lengths()
     if (d==0.0).any():
         utils.warn("warn_nurbs_gic")
-        Q = np.concatenate([Q[d!=0.0], Q[-1:]], axis=0)
+        w = np.where(d!=0)[0]
+        Q = np.concatenate([Q[w], Q[-1:]], axis=0)
         d = PolyLine(Q).lengths()
         if (d==0.0).any():
             raise ValueError("Double points in the data set are not allowed")

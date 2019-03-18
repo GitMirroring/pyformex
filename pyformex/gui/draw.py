@@ -964,44 +964,54 @@ def removeHighlight():
 def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=None):
     """Enter interactive picking mode and return selection.
 
-    See :func:`Canvas.pick` for more details.
+    See :func:`canvas.Canvas.pick` for more details.
     This function differs in that it provides default highlighting
-    during the picking operation and a OK/Cancel buttons to stop
+    during the picking operation and OK/Cancel buttons to stop
     the picking operation.
 
-    Parameters:
+    Parameters
+    ----------
+    mode: str
+        Defines what to pick : one of 'actor', 'element', 'face',
+        'edge', 'point' or 'prop'.
+        'actor' picks complete actors. 'element' picks elements from one or
+        more actor(s). 'face' and 'edge' pick faces, resp. edges of elements
+        (only available for Mesh objects). 'point' picks points of Formices
+        or nodes of Meshes. 'prop' is like 'element', but returns the property
+        numbers of the picked elements instead of the element numbers.
+    filter: str
+        The picking filter that is activated on entering the pick mode.
+        It should be one of the Canvas.selection_filters: 'none', 'single',
+        'closest', 'connected', 'closest-connected'
+        The active filter can be changed from a combobox in the statusbar.
+    oneshot: bool.
+        If True, the function returns as soon as the user ends
+        a picking operation. The default is to let the user
+        modify his selection and to return only after an explicit
+        cancel (ESC or right mouse button).
+    func: callable, optional
+        If specified, this function will be called after each
+        atomic pick operation. The Collection with the currently selected
+        objects is passed as an argument. This can e.g. be used to highlight
+        the selected objects during picking.
+    pickable: list of Actors, optional
+        List of Actors from which can be picked. The default is to use
+        a list with all Actors having the pickable=True attribute (which is
+        the default for newly constructed Actors).
+    prompt: str
+        The text printed to prompt the user to start picking. If None,
+        a default prompt is printed. Specify an empty string to avoid printing
+        a prompt.
 
-    - `mode`: defines what to pick : one of 'actor', 'element', 'face',
-      'edge', 'point' or 'prop'.
-      'actor' picks complete actors. 'element' picks elements from one or
-      more actor(s). 'face' and 'edge' pick faces, resp. edges of elements
-      (only available for Mesh objects). 'point' picks points of Formices
-      or nodes of Meshes. 'prop' is like 'element', but returns the property
-      numbers of the picked elements instead of the element numbers.
-    - `filter`: one of the `selection_filters`. The default picking filter is
-      activated on entering the pick mode. All available filters are
-      presented in a combobox.
-    - `oneshot`: if True, the function returns as soon as the user ends
-      a picking operation. The default is to let the user
-      modify his selection and only to return after an explicit
-      cancel (ESC or right mouse button).
-    - `func`: if specified, this function will be called after each
-      atomic pick operation. The Collection with the currently selected
-      objects is passed as an argument. This can e.g. be used to highlight
-      the selected objects during picking.
-    - `pickable`: a list of Actors to pick from. The default is to use
-      a list with all Actors having the pickable=True attribute (which is
-      the default for newly constructed Actors).
-    - `prompt`: the text printed to prompt the user to start picking. If None,
-      a default prompt is printed. Specify an empty string to avoid printing
-      a prompt.
-
-    Returns a (possibly empty) Collection with the picked items.
-    After return, the value of the pf.canvas.selection_accepted variable
-    can be tested to find how the picking operation was exited:
-    True means accepted (right mouse click, ENTER key, or OK button),
-    False means canceled (ESC key, or Cancel button). In the latter case,
-    the returned Collection is always empty
+    Returns
+    -------
+    Collection
+        A (possibly empty) Collection with the picked items.
+        After return, the value of the pf.canvas.selection_accepted variable
+        can be tested to find how the picking operation was exited:
+        True means accepted (right mouse click, ENTER key, or OK button),
+        False means canceled (ESC key, or Cancel button). In the latter case,
+        the returned Collection is always empty.
     """
     if mode == 'prop':
         return pickProps(filter,oneshot,func,pickable,prompt)
@@ -1302,6 +1312,7 @@ def resetGUI():
     pf.GUI.resetCursor()
     pf.GUI.enableButtons(pf.GUI.actions, ['Play', 'Step'], True)
     pf.GUI.enableButtons(pf.GUI.actions, ['Continue', 'Stop'], False)
+    pf.GUI.setViewButtons(pf.cfg['gui/defviews'])
 
 
 ############################## drawing functions ########################

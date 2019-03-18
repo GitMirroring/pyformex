@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -36,11 +36,15 @@ import numpy as np
 class Texture(object):
     """An OpenGL 2D Texture.
 
-    Parameters:
-
-    - `image`: raw image data (unsigned byte RGBA data) or image file name
-    - `format`: format of the image data
-    - `texformat`: format of the texture data
+    Parameters
+    ----------
+    image: :term:`array_like` or :term:`path_like`
+        Image data: either raw image data (unsigned byte RGBA data) or
+        the name of an image file.
+    format:
+        Format of the image data.
+    texformat:
+        Format of the texture data.
 
     """
     # This fails on mesa: probably too early
