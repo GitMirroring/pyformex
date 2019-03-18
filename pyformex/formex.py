@@ -1754,6 +1754,10 @@ maxprop  = %s
         return Formex(f, self.prop, self.eltype)
 
 
+    # Easy to use alias
+    rep = replicate
+
+
     def repm(self,n,dir=(0,1,2),step=(1.,1.,1.)):
         """Repeatedly replication in different directions
 
