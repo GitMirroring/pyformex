@@ -728,7 +728,12 @@ class Gui(QtWidgets.QMainWindow):
                     self.canEdit = False
             else:
                 self.canPlay = hasattr(app, 'run')
-                self.canEdit = os.path.exists(apps.findAppSource(app))
+                appsource = apps.findAppSource(app)
+                if appsource:
+                    self.canEdit = os.path.exists(apps.findAppSource(app))
+                else:
+                    print("Could not find source of app '%s'" % app)
+                    self.canEdit = False
         else:
             # script file
             label = 'Script:'

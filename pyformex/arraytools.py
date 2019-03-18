@@ -366,8 +366,11 @@ def checkArray(a,shape=None,kind=None,allow=None,size=None,ndim=None,bcast=None)
                 raise ValueError
         if kind is not None:
             if a.dtype.kind != kind:
-                if allow is not None and kind == 'f' and a.dtype.kind in allow:
-                    a = a.astype(Float)
+                if allow is not None and a.dtype.kind in allow:
+                    if kind == 'f':
+                        a = a.astype(Float)
+                    elif kind == 'i':
+                        a = a.astype(Int)
                 else:
                     raise ValueError
             if kind == 'f':

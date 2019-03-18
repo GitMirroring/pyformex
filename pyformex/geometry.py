@@ -608,8 +608,6 @@ class Geometry(abstractbaseclass):
 
     rot = rotate
     trl = translate
-    # TODO: activate later? since we have renamed Formex.rep to repm
-    #rep = replicate
 
 
     ##########################################################################

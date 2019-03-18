@@ -1,4 +1,4 @@
-# $Id$
+#
 ##
 ##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -145,7 +145,7 @@ def run():
         clear()
         print("Drawing Colored grid")
         draw(G, color=color, colormap=colortable)
-        drawText('Created with pyFormex', (20, 20), size=24)
+        drawText('Created with pyFormex', (20, 40), size=24)
 
     drawTransform(transform)
     zoomAll()
