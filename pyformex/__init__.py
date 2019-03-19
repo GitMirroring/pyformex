@@ -377,17 +377,12 @@ prefcfg = None     # the preferenced configuration
 refcfg = None      # the reference configuration
 preffile = None    # the file where the preferenced configuration will be saved
 
-# Fill in the pyformexdir, homedir variables
-# (use a read, not an update)
-homedir = Path.home()
-# cfg.read("pyformexdir = '%s'\n" % pyformexdir)
-# cfg.read("homedir = '%s'\n" % homedir)
+# set pyformexdir in the cfg
 cfg['pyformexdir'] = pyformexdir
-cfg['homedir'] = homedir
 
-# Read the defaults (before the options)
+# load the factory defaults
 defaults = pyformexdir / 'pyformexrc'
-cfg.read(str(defaults))
+cfg.load(defaults)
 
 # The default user config path (do not change!)
 cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'

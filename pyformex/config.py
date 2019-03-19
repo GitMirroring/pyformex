@@ -50,7 +50,7 @@ What
 from __future__ import absolute_import, division, print_function
 
 from pyformex.mydict import Dict
-from pyformex import Path
+from pyformex import Path, PY3
 
 
 def formatDict(d):
@@ -159,6 +159,7 @@ class Config(Dict):
             self.update(data)
         elif data:
             self.read(data)
+        self.filename = None
 
 
     def update(self,data={},name=None,removeLocals=False):
@@ -191,12 +192,31 @@ class Config(Dict):
             Dict.update(self, data)
 
 
-    def _read_error(self, filename, lineno, line):
-        if filename:
+    def _read_error(self, lineno, line):
+        if self.filename:
             where = 'config file %s,' % filename
         else:
             where = ''
         raise RuntimeError('Error in %s line %d:\n%s' % (where, lineno, line))
+
+
+    def load(self,filename,debug=False):
+        """Read a configuration from a file in Config format.
+
+        Parameters
+        ----------
+        filename: :ter:`path_like
+            Path of a text file in Config format.
+
+        Returns
+        -------
+        Config
+            Returns the Config self, update with the settings read from
+            the specified file.
+        """
+        self.filename = Path(filename)
+        with self.filename.open('r') as fil:
+            return self.read(fil,debug=debug)
 
 
     def read(self,fil,debug=False):
@@ -217,13 +237,16 @@ class Config(Dict):
         The function returns self, so that you can write: cfg = Config().
         """
         globals().update(self)
-        filename = None
-        if isinstance(fil, str):
-            if fil.find('\n') >= 0:
-                fil = fil.split('\n')
-            else:
-                filename = fil
-                fil = open(fil, 'r')
+        PosixPath = Path
+        if isinstance(fil, str) and '\n' in fil:
+            # It is a multiline string: config text
+            # Convert to list of strings
+            filename = None
+            fil = fil.split('\n')
+        else:
+            # It is an open file or list of strings
+            pass
+
         section = None
         contents = {}
         lineno = 0
@@ -259,7 +282,7 @@ class Config(Dict):
                     contents = {}
                 i = s.find(']')
                 if i<0:
-                    self.read_error(filename, lineno, line)
+                    self.read_error(lineno, line)
                 section = s[1:i]
                 if debug:
                     print("Starting new section '%s'" % section)
@@ -271,7 +294,7 @@ class Config(Dict):
             if i >= 0:
                 key = s[:i].strip()
                 if len(key) == 0:
-                    self.read_error(filename, lineno, line)
+                    self.read_error(lineno, line)
                 contents[key] = eval(s[i+1:].strip())
                 globals().update(contents)
             else:
@@ -346,7 +369,9 @@ class Config(Dict):
         return s
 
 
-    def write(self,filename,header="# Config written by pyFormex    -*- PYTHON -*-\n\n",trailer="\n# End of config\n"):
+    def write(self,filename,
+              header="# Config written by pyFormex    -*- PYTHON -*-\n\n",
+              trailer="\n# End of config\n"):
         """Write the config to the given file
 
         The configuration data will be written to the file with the given name
@@ -358,11 +383,13 @@ class Config(Dict):
         Python statements (or comments) and that they contain the needed
         line separators, if you want to be able to read it back.
         """
-        fil = open(filename, 'w')
-        fil.write(header)
-        fil.write("%s" % self)
-        fil.write(trailer)
-        fil.close()
+        print("DEBUG: config.write to filename %s" % filename)
+        filename = Path(filename)
+        with filename.open('w' if PY3 else 'wb') as fil:
+            fil.write(header)
+            fil.write("%s" % self)
+            fil.write(trailer)
+        return filename
 
 
     def keys(self,descend=True):

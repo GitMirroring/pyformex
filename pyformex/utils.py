@@ -938,7 +938,7 @@ def fileSize(fn):
     >>> fileSize(pf.cfg['datadir'] / 'horse.off')
     39502
     """
-    return os.path.getsize(fn)
+    return Path(fn).stat().st_size
 
 
 def findIcon(name):
@@ -1011,6 +1011,24 @@ def listIconNames(dirs=None,types=None):
         files = [ projectName(f) for f in files if matchAny(types, f) ]
         icons.extend(files)
     return sorted(icons)
+
+
+def fileName(dir,name,ext=''):
+    """Construct a path from dir, name ext
+
+    >>> fileName('.','aaa')
+    PosixPath('aaa')
+    >>> fileName('.','aaa','.py')
+    PosixPath('aaa.py')
+    >>> fileName('.','aaa.cfg','.py')
+    PosixPath('aaa.py')
+    >>> fileName('.','aaa.cfg')
+    PosixPath('aaa')
+    >>> fileName('etc','aaa')
+    PosixPath('etc/aaa')
+    """
+    return (Path(dir) / name).with_suffix(ext)
+
 
 
 ##########################################################################
@@ -1089,6 +1107,30 @@ def matchAll(regexps, target):
     return matchCount(regexps, target) == len(regexps)
 
 
+def pathWalk(top, topdown=False, followlinks=False):
+    """Walk a directory path, returning files and subdirs
+
+    This works like Python os.walk, but yields Path() instances instead
+    of str.
+    """
+    names = list(top.iterdir())
+
+    dirs = (node for node in names if node.is_dir())
+    nondirs =(node for node in names if not node.is_dir())
+
+    if topdown:
+        yield top, dirs, nondirs
+
+    for name in dirs:
+        if followlinks or not name.is_symlink():
+            for x in path_walk(name, topdown, followlinks):
+                yield x
+
+    if not topdown:
+        yield top, dirs, nondirs
+
+
+
 def listDir(path):
     """List the contents of the specified directory path.
 
@@ -1144,6 +1186,8 @@ def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],exclude
 
     If `symlinks` is set False, symbolic links are removed from the list.
     """
+    if pf.PY2:
+        path = str(path)
     filelist = []
     if excludedirs or includedirs:
         topdown = True
@@ -1170,13 +1214,16 @@ def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],exclude
             filelist.append(root)
     if not symlinks:
         filelist = [ f for f in filelist if not os.path.islink(f) ]
+    if pf.PY2:
+        filelist = [ Path(f) for f in filelist ]
     return filelist
 
 
 def removeFile(filename):
     """Remove a file, ignoring error when it does not exist."""
-    if os.path.exists(filename):
-        os.remove(filename)
+    filename = Path(filename)
+    if filename.exists():
+        filename.unlink()
 
 
 def removeTree(path,top=True):
@@ -1910,7 +1957,7 @@ def userName():
 
 def is_script(appname):
     """Checks whether an application name is rather a script name"""
-    return appname.endswith('.py') or appname.endswith('.pye')
+    return str(appname).endswith('.py') or str(appname).endswith('.pye')
 
 
 def is_app(appname):

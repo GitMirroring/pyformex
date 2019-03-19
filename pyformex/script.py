@@ -508,7 +508,7 @@ def runScript(fn,argv=[]):
     else:
         print(msg)
     pf.debug("  Executing with arguments: %s" % argv, pf.DEBUG.SCRIPT)
-    pye = fn.endswith('.pye')
+    pye = fn.suffix == '.pye'
     if pf.GUI and getcfg('check_print'):
         pf.debug("Testing script for use of print function", pf.DEBUG.SCRIPT)
         scr = checkPrintSyntax(fn)

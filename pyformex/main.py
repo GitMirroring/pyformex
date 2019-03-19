@@ -206,6 +206,7 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
+    print("DEBUG: pf.preffile: %s" % pf.preffile)
     if pf.preffile is None:
         return
 
@@ -216,13 +217,13 @@ def savePreferences():
         print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
         return
 
-    print("""
-############################
-## Currently I can not save the preferences in the new format!
-## After all, this is a development version ;)
-###############################################################
-""")
-    return
+#     print("""
+# ############################
+# ## Currently I can not save the preferences in the new format!
+# ## After all, this is a development version ;)
+# ###############################################################
+# """)
+#     return
 
 
     # Cleanup up the prefcfg
@@ -238,10 +239,12 @@ def savePreferences():
     pf.debug("!!!Saving config:\n%s" % pf.prefcfg, pf.DEBUG.CONFIG)
 
     try:
+        pf.debug("Saving preferences to file %s" % pf.preffile, pf.DEBUG.CONFIG)
         pf.prefcfg.write(pf.preffile)
         res = "Saved"
     except:
         res = "Could not save"
+        raise
     pf.debug("%s preferences to file %s" % (res, pf.preffile), pf.DEBUG.CONFIG)
     return res=="Saved"
 
@@ -434,13 +437,12 @@ def migrateUserConfig():
     but is not implemented yet.
     """
     if pf.cfg['userprefs'].exists():
-        raise RuntimeError("""
+        print("""
 ######################
 ## You already have a pyFormex user preferences file at
 ## %s
 ## Currently I can not check or convert this file (yet).
-## Please move the file out of the way.
-## Then restart me :)
+## I will try to load it and hope for the best.
 #######################################################
 """ % pf.cfg['userprefs'])
 
@@ -480,7 +482,7 @@ def loadUserConfig():
     # Read sysprefs as reference
     for f in sysprefs:
         pf.debug("Reading config file %s" % f, pf.DEBUG.CONFIG)
-        pf.cfg.read(f)
+        pf.cfg.load(f)
 
     # Set this as reference config
     pf.refcfg = pf.cfg
@@ -492,12 +494,12 @@ def loadUserConfig():
     for f in userprefs:
         if f.exists():
             pf.debug("Reading config file %s" % f, pf.DEBUG.CONFIG)
-            pf.cfg.read(f)
+            pf.cfg.load(f)
         else:
             pf.debug("Skip non-existing config file %s" % f, pf.DEBUG.CONFIG)
     if pf.preffile.exists():
         pf.debug("Reading config file %s" % pf.preffile, pf.DEBUG.CONFIG)
-        pf.cfg.read(pf.preffile)
+        pf.cfg.load(pf.preffile)
     else:
         # Create the config file
         pf.debug("Creating config file %s" % pf.preffile, pf.DEBUG.CONFIG)

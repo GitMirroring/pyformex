@@ -273,12 +273,15 @@ class AppMenu(menu.Menu):
     when you created a new script file.
     """
 
-    def __init__(self,title,dir='',files=[],mode='app',ext=None,recursive=None,max=0,autoplay=False,toplevel=True,parent=None,before=None,runall=True):
+    def __init__(self,title,dir=None,files=None,mode='app',ext=None,recursive=None,max=0,autoplay=False,toplevel=True,parent=None,before=None,runall=True):
         """Create a menu with pyFormex apps/scripts to play."""
+        pf.debug("New AppMenu %s: dir=%s; files=%s" % (title,dir,files),pf.DEBUG.APPS)
         menu.Menu.__init__(self, title, parent=parent, before=before)
         if dir is None and files is None:
             raise ValueError("At least one of 'dir' or 'files' must be set.")
-        self.dir = Path(dir)
+        if dir is not None:
+            dir = Path(dir)
+        self.dir = dir
         self.files = files
         self.my_actions = []
         self.mode = mode
@@ -378,7 +381,9 @@ class AppMenu(menu.Menu):
                 files = self.getFiles()
 
         if self.mode != 'app':
+            print("DEBUG: loadFiles %s" % files)
             files = self.filterFiles(files)
+            print("DEBUG: loadFiles %s" % files)
 
         if self.max > 0 and len(files) > self.max:
             files = files[:self.max]
@@ -387,7 +392,7 @@ class AppMenu(menu.Menu):
 
         pf.debug("Found %ss in %s\n%s" % (self.mode.capitalize(), self.dir, self.files), pf.DEBUG.INFO)
 
-        self.my_actions = [ self.insert_action(f) for f in self.files ]
+        self.my_actions = [ self.insert_action(str(f)) for f in self.files ]
         self.triggered.connect(self.run)
 
         self.current = ""
@@ -427,11 +432,13 @@ class AppMenu(menu.Menu):
 
     def fileName(self, script):
         """Return the full pathname for a script."""
-        fn = script + self.ext
+        print("filename %s %s %s" % (script,self.ext,self.dir))
+        fn = Path(script)
+        if self.ext:
+            fn = fn.with_suffix(self.ext)
         if self.dir:
-            return self.dir / fn
-        else:
-            return fn
+            fn = self.dir / fn
+        return fn
 
 
     def fullAppName(self, app):
@@ -641,9 +648,9 @@ class AppMenu(menu.Menu):
         if self.max > 0 and len(files) > self.max:
             files = files[:self.max]
         while len(self.my_actions) < len(files):
-            self.my_actions.append(self.addAction(name))
+            self.my_actions.append(self.addAction(str(name)))
         for a, f in zip(self.my_actions, self.files):
-            a.setText(f)
+            a.setText(str(f))
 
 
     def _classify(self,nmax=20):

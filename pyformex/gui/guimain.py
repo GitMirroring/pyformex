@@ -148,14 +148,12 @@ class Board(QtWidgets.QTextEdit):
 def toggleAppScript():
     pf.debug("Toggle between app and script",pf.DEBUG.APPS)
     from pyformex import apps
-    appname = pf.cfg['curfile']
+    appname = Path(pf.cfg['curfile'])
     if utils.is_script(appname):
-        path = os.path.dirname(appname)
+        path = appname.parent
         appdir = apps.findAppDir(path)
         if appdir:
-            appname = os.path.basename(appname)
-            if appname.endswith('.py'):
-                appname = appname[:-3]
+            appname = appname.stem
             pkgname = appdir.pkg
             appname = "%s.%s" % (pkgname, appname)
             pf.GUI.setcurfile(appname)
@@ -168,7 +166,7 @@ def toggleAppScript():
 
     else:
         fn = apps.findAppSource(appname)
-        if os.path.exists(fn):
+        if fn.exists():
             pf.GUI.setcurfile(fn)
         else:
             pf.warning("I can not find the source file for this application.")
@@ -705,9 +703,7 @@ class Gui(QtWidgets.QMainWindow):
 
     def setcurproj(self,project=''):
         """Show the current project name."""
-        if project:
-            project = os.path.basename(project)
-        self.curproj.setText(str(project))
+        self.curproj.setText(Path(project).name)
 
 
     def setcurfile(self, appname):
@@ -730,14 +726,14 @@ class Gui(QtWidgets.QMainWindow):
                 self.canPlay = False
                 try:
                     print("DEBUG: setcurfile %s" % appname)
-                    self.canEdit = os.path.exists(apps.findAppSource(appname))
+                    self.canEdit = apps.findAppSource(appname).exists()
                 except:
                     self.canEdit = False
             else:
                 self.canPlay = hasattr(app, 'run')
                 appsource = apps.findAppSource(app)
                 if appsource:
-                    self.canEdit = os.path.exists(apps.findAppSource(app))
+                    self.canEdit = apps.findAppSource(app).exists()
                 else:
                     print("Could not find source of app '%s'" % app)
                     self.canEdit = False
@@ -745,7 +741,7 @@ class Gui(QtWidgets.QMainWindow):
             print("DEBUG: check script %s: %s" % (appname, is_app))
             # script file
             label = 'Script:'
-            name = os.path.basename(appname)
+            name = appname.name
             self.canPlay = self.canEdit = utils.is_pyFormex(appname) or appname.endswith('.pye')
 
         pf.prefcfg['curfile'] = appname
