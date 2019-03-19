@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>arraytools &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>arraytools &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for arraytools</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -463,8 +463,11 @@
                 <span class="k">raise</span> <span class="ne">ValueError</span>
         <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="n">kind</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">allow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="n">allow</span><span class="p">:</span>
-                    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">allow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="n">allow</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+                        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
+                        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span>
             <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
@@ -4912,7 +4915,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -4920,7 +4923,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

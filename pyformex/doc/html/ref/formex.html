@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1512,6 +1512,58 @@ the copies is equal to the original.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="formex.Formex.rep">
+<code class="descname">rep</code><span class="sig-paren">(</span><em>n</em>, <em>dir=0</em>, <em>step=1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#formex.Formex.rep" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create copies at regular distances along a straight line.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<em>int</em>) – Number of copies to create</li>
+<li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
+and the translation is in the direction of that axis.</li>
+<li><strong>step</strong> (<em>float</em>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+Else, it is a multiplying factor applied to the translation
+vector.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Formex</em> – A Formex with the concatenation of n copies of the original. Each
+copy is equal to the previous one translated over a distance
+<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">*</span> <span class="pre">length(dir)</span></code> in the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>. The first of
+the copies is equal to the original.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#formex.Formex.repm" title="formex.Formex.repm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repm()</span></code></a></dt>
+<dd>replicate in multiple directions</dd>
+<dt><a class="reference internal" href="#formex.Formex.replic2" title="formex.Formex.replic2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replic2()</span></code></a></dt>
+<dd>replicate in two directions with bias and taper</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replicate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="go"> Formex([[[ 0.,  0.,  0.],</span>
+<span class="go">         [ 1.,  0.,  0.]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.,  1.,  0.],</span>
+<span class="go">         [ 1.,  1.,  0.]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.,  2.,  0.],</span>
+<span class="go">         [ 1.,  2.,  0.]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.,  3.,  0.],</span>
+<span class="go">         [ 1.,  3.,  0.]]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="formex.Formex.repm">
 <code class="descname">repm</code><span class="sig-paren">(</span><em>n</em>, <em>dir=(0</em>, <em>1</em>, <em>2)</em>, <em>step=(1.0</em>, <em>1.0</em>, <em>1.0)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/formex.html#Formex.repm"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#formex.Formex.repm" title="Permalink to this definition">¶</a></dt>
 <dd><p>Repeatedly replication in different directions</p>
@@ -2371,7 +2423,7 @@ The Formex has the same eltype as self, if it is set.</p>
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2379,7 +2431,7 @@ The Formex has the same eltype as self, if it is set.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

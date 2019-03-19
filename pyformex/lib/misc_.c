@@ -1,6 +1,6 @@
-/* $Id$ */
+/* */
 //
-//  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
+//  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
 //  pyFormex is a tool for generating, manipulating and transforming 3D
 //  geometrical models by sequences of mathematical operations.
 //  Home page: http://pyformex.org
@@ -35,7 +35,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "1.0.5-r1";
+static char *__version__ = "1.0.6-r1";
 static char *__doc__ = "pyformex.lib.misc_\n\
 \n\
 This module provides accelerated versions of miscellaneous pyFormex functions.\n\

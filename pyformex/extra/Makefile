@@ -1,4 +1,4 @@
-# $Id$
+#
 
 # Makefile for pyFormex extras
 

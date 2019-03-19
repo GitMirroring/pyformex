@@ -1,4 +1,4 @@
-.. $Id$   *- rst -*-
+..   *- rst -*-
 
 .. |date| date::
 

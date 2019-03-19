@@ -1,4 +1,4 @@
-.. $Id$  -*- rst -*-
+..  -*- rst -*-
 
 ..
   This file is part of the pyFormex project.

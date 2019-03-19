@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.textext &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>opengl.textext &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for opengl.textext</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -125,6 +125,10 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">freetype</span> <span class="k">as</span> <span class="n">ft</span>
@@ -133,11 +137,7 @@
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl.drawable</span> <span class="k">import</span> <span class="n">Actor</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl.texture</span> <span class="k">import</span> <span class="n">Texture</span>
-
-<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
-
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-
+<span class="kn">from</span> <span class="nn">pyformex.plugins.imagearray</span> <span class="k">import</span> <span class="n">numpy2qimage</span>
 
 <div class="viewcode-block" id="FontTexture"><a class="viewcode-back" href="../../ref/opengl.textext.html#opengl.textext.FontTexture">[docs]</a><span class="k">class</span> <span class="nc">FontTexture</span><span class="p">(</span><span class="n">Texture</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A Texture class for text rendering.</span>
@@ -147,15 +147,21 @@
 <span class="sd">    on geometry. In the current implementation only the characters with</span>
 <span class="sd">    ASCII ordinal in the range 32..127 are put in the texture.</span>
 
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `filename`: path string. The font to be used. It should be the</span>
-<span class="sd">      full file path of an existing monospace font on the system.</span>
-<span class="sd">    - `size`: float: intended font heigth. The actual height might</span>
-<span class="sd">      differ a bit.</span>
-
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: str or Path</span>
+<span class="sd">        The name of the font file to be used. It should be the</span>
+<span class="sd">        full path of an existing monospace font on the system.</span>
+<span class="sd">    size: float</span>
+<span class="sd">        Intended font height. The actual height might differ a bit.</span>
+<span class="sd">    saveas: str or Path, optional</span>
+<span class="sd">        The name of an image file. If specified, the texture will</span>
+<span class="sd">        be saved as an image on this file.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">size</span><span class="p">):</span>
+    <span class="c1"># This is how we store the 96 character textures</span>
+    <span class="n">layout</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">32</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">size</span><span class="p">,</span><span class="n">save</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize a FontTexture&quot;&quot;&quot;</span>
 
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Creating FontTexture(</span><span class="si">%s</span><span class="s2">) in size </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">size</span><span class="p">),</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">FONT</span><span class="p">)</span>
@@ -176,18 +182,33 @@
             <span class="n">width</span>     <span class="o">=</span> <span class="nb">max</span><span class="p">(</span> <span class="n">width</span><span class="p">,</span> <span class="n">bitmap</span><span class="o">.</span><span class="n">width</span> <span class="p">)</span>
             <span class="n">ascender</span>  <span class="o">=</span> <span class="nb">max</span><span class="p">(</span> <span class="n">ascender</span><span class="p">,</span> <span class="n">face</span><span class="o">.</span><span class="n">glyph</span><span class="o">.</span><span class="n">bitmap_top</span> <span class="p">)</span>
             <span class="n">descender</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span> <span class="n">descender</span><span class="p">,</span> <span class="n">bitmap</span><span class="o">.</span><span class="n">rows</span><span class="o">-</span><span class="n">face</span><span class="o">.</span><span class="n">glyph</span><span class="o">.</span><span class="n">bitmap_top</span> <span class="p">)</span>
+            <span class="c1">#print(&quot;chr %s; ord %s; width %s, ascender %s, descender %s&quot; % (</span>
+            <span class="c1">#    chr(c), c, bitmap.width, face.glyph.bitmap_top, bitmap.rows-face.glyph.bitmap_top))</span>
         <span class="n">height</span> <span class="o">=</span> <span class="n">ascender</span><span class="o">+</span><span class="n">descender</span>
+        <span class="c1">#print(&quot;width %s, ascender %s, descender %s, height %s&quot; % (</span>
+        <span class="c1">#    width, ascender, descender, height ))</span>
 
         <span class="c1"># Generate texture data</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">width</span><span class="p">,</span><span class="n">height</span>
-        <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">height</span><span class="o">*</span><span class="mi">6</span><span class="p">,</span> <span class="n">width</span><span class="o">*</span><span class="mi">16</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ubyte</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">):</span>
-                <span class="n">face</span><span class="o">.</span><span class="n">load_char</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">32</span><span class="o">+</span><span class="n">j</span><span class="o">*</span><span class="mi">16</span><span class="o">+</span><span class="n">i</span><span class="p">),</span> <span class="n">ft</span><span class="o">.</span><span class="n">FT_LOAD_RENDER</span> <span class="o">|</span> <span class="n">ft</span><span class="o">.</span><span class="n">FT_LOAD_FORCE_AUTOHINT</span> <span class="p">)</span>
+        <span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span> <span class="o">=</span> <span class="n">FontTexture</span><span class="o">.</span><span class="n">layout</span>
+        <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">height</span><span class="o">*</span><span class="n">nrows</span><span class="p">,</span> <span class="n">width</span><span class="o">*</span><span class="n">ncols</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ubyte</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nrows</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ncols</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="mi">32</span><span class="o">+</span><span class="n">j</span><span class="o">*</span><span class="n">ncols</span><span class="o">+</span><span class="n">i</span>
+                <span class="n">face</span><span class="o">.</span><span class="n">load_char</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">ft</span><span class="o">.</span><span class="n">FT_LOAD_RENDER</span> <span class="o">|</span> <span class="n">ft</span><span class="o">.</span><span class="n">FT_LOAD_FORCE_AUTOHINT</span> <span class="p">)</span>
                 <span class="n">bitmap</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">glyph</span><span class="o">.</span><span class="n">bitmap</span>
                 <span class="n">x</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">width</span>  <span class="o">+</span> <span class="n">face</span><span class="o">.</span><span class="n">glyph</span><span class="o">.</span><span class="n">bitmap_left</span>
                 <span class="n">y</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">height</span> <span class="o">+</span> <span class="n">ascender</span> <span class="o">-</span> <span class="n">face</span><span class="o">.</span><span class="n">glyph</span><span class="o">.</span><span class="n">bitmap_top</span>
+                <span class="c1">#print(&quot;%s %s:  %s  %s, %s&quot; % (k,chr(k),face.glyph.bitmap_left,x,y))</span>
                 <span class="n">image</span><span class="p">[</span><span class="n">y</span><span class="p">:</span><span class="n">y</span><span class="o">+</span><span class="n">bitmap</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span><span class="n">x</span><span class="p">:</span><span class="n">x</span><span class="o">+</span><span class="n">bitmap</span><span class="o">.</span><span class="n">width</span><span class="p">]</span><span class="o">.</span><span class="n">flat</span> <span class="o">=</span> <span class="n">bitmap</span><span class="o">.</span><span class="n">buffer</span>
+
+        <span class="k">if</span> <span class="n">save</span> <span class="ow">and</span> <span class="n">Path</span><span class="p">:</span>
+            <span class="n">stem</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span>
+            <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">])</span> <span class="o">/</span> <span class="s1">&#39;fonts&#39;</span> <span class="o">/</span> <span class="p">(</span><span class="n">stem</span><span class="o">+</span><span class="s1">&#39;.</span><span class="si">%s</span><span class="s1">x</span><span class="si">%s</span><span class="s1">.png&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span><span class="n">ncols</span><span class="p">))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="n">im</span> <span class="o">=</span> <span class="n">numpy2qimage</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saving Font Texture: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
+                <span class="n">im</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span>
 
         <span class="c1">#print(image.shape,image.dtype)</span>
         <span class="n">Texture</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">image</span><span class="p">,</span><span class="nb">format</span><span class="o">=</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_ALPHA</span><span class="p">,</span><span class="n">texformat</span><span class="o">=</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_ALPHA</span><span class="p">)</span>
@@ -224,10 +245,11 @@
 <span class="sd">        (ntext,4,2) holding the texture coordinates needed to display</span>
 <span class="sd">        the given text on a grid of quad4 elements.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">nrows</span><span class="p">,</span><span class="n">ncols</span> <span class="o">=</span> <span class="n">FontTexture</span><span class="o">.</span><span class="n">layout</span>
         <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">char</span><span class="p">):</span>
-            <span class="n">dx</span><span class="p">,</span><span class="n">dy</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">/</span><span class="mi">16</span><span class="p">,</span><span class="mf">1.</span><span class="o">/</span><span class="mi">6</span>
+            <span class="n">dx</span><span class="p">,</span><span class="n">dy</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">/</span><span class="n">ncols</span><span class="p">,</span> <span class="mf">1.</span><span class="o">/</span><span class="n">nrows</span>
             <span class="n">k</span> <span class="o">=</span> <span class="n">char</span><span class="o">-</span><span class="mi">32</span>
-            <span class="n">x0</span><span class="p">,</span><span class="n">y0</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span><span class="o">%</span><span class="mi">16</span><span class="p">)</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="p">(</span><span class="n">k</span><span class="o">//</span><span class="mi">16</span><span class="p">)</span><span class="o">*</span><span class="n">dy</span>
+            <span class="n">x0</span><span class="p">,</span><span class="n">y0</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span><span class="o">%</span><span class="n">ncols</span><span class="p">)</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="p">(</span><span class="n">k</span><span class="o">//</span><span class="n">ncols</span><span class="p">)</span><span class="o">*</span><span class="n">dy</span>
             <span class="k">return</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="o">+</span><span class="n">dy</span><span class="p">),</span> <span class="p">(</span><span class="n">x0</span><span class="o">+</span><span class="n">dx</span><span class="p">,</span><span class="n">y0</span><span class="o">+</span><span class="n">dy</span><span class="p">),</span> <span class="p">(</span><span class="n">x0</span><span class="o">+</span><span class="n">dx</span><span class="p">,</span><span class="n">y0</span><span class="p">),</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
@@ -438,7 +460,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -446,7 +468,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

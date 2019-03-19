@@ -1,7 +1,7 @@
 ..   -*- rst -*-
 
 ..
-  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
+  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: http://pyformex.org
@@ -23,12 +23,12 @@
   along with this program.  If not, see http://www.gnu.org/licenses/.
 
 
-pyFormex 1.0.5-r1 Releasenotes
-=============================
+pyFormex 1.0.6 Releasenotes
+===========================
 
 - Start phasing out Python2 version. An environment variable
   PYFORMEX_PYTHON can be set to the default Python version to be used.
-- Start using pathlib library. This is the last version that does not
+- Start using pathlib library. This is probably the last version that does not
   require pathlib.
 - New PZF file format for storing Geometry and a lot more. This format
   can not only store geometry, but also the camera settings and
@@ -39,6 +39,7 @@ pyFormex 1.0.5-r1 Releasenotes
 - Improved performance of Mesh.frontWalk and Mesh.adjacentTo
 - New example Seed
 - Improved documentation (reference manual)
+- Fixed rendering of italic fonts
 
 
 pyFormex 1.0.5  Releasenotes

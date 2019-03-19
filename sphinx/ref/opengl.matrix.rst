@@ -1,4 +1,4 @@
-.. $Id$  -*- rst -*-
+..  -*- rst -*-
 .. pyformex reference manual --- opengl.matrix
 .. CREATED WITH pyformex --docmodule: DO NOT EDIT
 
