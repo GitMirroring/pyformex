@@ -1406,7 +1406,6 @@ version is not enough. Proceed only when everything works fine.
 
 - Put the release files on Savannah::
 
-   make pubrelease    # requires signing!!!
    make pubpdf
    make pubn
    make pub
