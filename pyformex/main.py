@@ -651,6 +651,10 @@ def parseArguments(args):
        action="store_true", dest="fastnurbs", default=False,
        help="Test C library nurbs drawing: only for developers!",
        )
+    MO("--pathlib",
+       action="store_true", dest="pathlib", default=False,
+       help="In Python2 version, use pathlib2 library if installed. This is only for development and testing purposes.",
+       )
     MO("--bindings",
        action="store", dest="bindings", default=None,
        help="Override the configuration setting for the Qt bindings to be used. Available bindings are 'pyside', 'pyside2', 'pyqt4', 'pyqt5'. A value 'any' may be given to let pyFormex find out which are available and use one of these.",
@@ -922,6 +926,12 @@ def run(args=[]):
     ## Process special options which do not start pyFormex ##
     if processReportOptions2():
         return
+
+    if pf.options.pathlib and pf.PY2:
+        import pathlib2 as pathlib
+        from pathlib2 import Path
+        pf.Path = Path
+        print(pf.Path)
 
     ## Process options that override the config ##
 
