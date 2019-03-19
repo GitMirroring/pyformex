@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)
+##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -74,8 +74,8 @@ def run():
 
     # draw a string using the default_font texture
     # pos is 2D, therefore values are pixel coordinates
-    decorate(Text("Hegemony!",pos=(40,100),size=30,offset=(0.0,0.0,1)))
-    decorate(Text("Hegemony!",(0,10),size=20,color=red))
+    decorate(Text("Hegemony!",pos=(40,60),size=30,offset=(0.0,0.0,1)))
+    decorate(Text("Hegemony!",(0,0),size=20,color=red,gravity='NE'))
     decorate(Text("Hegemony!",(10,30),size=20,color=red))
 
     # use a TextArray to draw text at the corners of the square

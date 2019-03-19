@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.draw &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>gui.draw &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for gui.draw</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.5  (Sat Feb 16 10:40:32 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -1058,47 +1058,57 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="pick"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pick">[docs]</a><span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">prompt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="pick"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pick">[docs]</a><span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">prompt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_rect</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Enter interactive picking mode and return selection.</span>
 
-<span class="sd">    See :func:`Canvas.pick` for more details.</span>
+<span class="sd">    See :func:`canvas.Canvas.pick` for more details.</span>
 <span class="sd">    This function differs in that it provides default highlighting</span>
-<span class="sd">    during the picking operation and a OK/Cancel buttons to stop</span>
+<span class="sd">    during the picking operation and OK/Cancel buttons to stop</span>
 <span class="sd">    the picking operation.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mode: str</span>
+<span class="sd">        Defines what to pick : one of &#39;actor&#39;, &#39;element&#39;, &#39;face&#39;,</span>
+<span class="sd">        &#39;edge&#39;, &#39;point&#39; or &#39;prop&#39;.</span>
+<span class="sd">        &#39;actor&#39; picks complete actors. &#39;element&#39; picks elements from one or</span>
+<span class="sd">        more actor(s). &#39;face&#39; and &#39;edge&#39; pick faces, resp. edges of elements</span>
+<span class="sd">        (only available for Mesh objects). &#39;point&#39; picks points of Formices</span>
+<span class="sd">        or nodes of Meshes. &#39;prop&#39; is like &#39;element&#39;, but returns the property</span>
+<span class="sd">        numbers of the picked elements instead of the element numbers.</span>
+<span class="sd">    filter: str</span>
+<span class="sd">        The picking filter that is activated on entering the pick mode.</span>
+<span class="sd">        It should be one of the Canvas.selection_filters: &#39;none&#39;, &#39;single&#39;,</span>
+<span class="sd">        &#39;closest&#39;, &#39;connected&#39;, &#39;closest-connected&#39;</span>
+<span class="sd">        The active filter can be changed from a combobox in the statusbar.</span>
+<span class="sd">    oneshot: bool.</span>
+<span class="sd">        If True, the function returns as soon as the user ends</span>
+<span class="sd">        a picking operation. The default is to let the user</span>
+<span class="sd">        modify his selection and to return only after an explicit</span>
+<span class="sd">        cancel (ESC or right mouse button).</span>
+<span class="sd">    func: callable, optional</span>
+<span class="sd">        If specified, this function will be called after each</span>
+<span class="sd">        atomic pick operation. The Collection with the currently selected</span>
+<span class="sd">        objects is passed as an argument. This can e.g. be used to highlight</span>
+<span class="sd">        the selected objects during picking.</span>
+<span class="sd">    pickable: list of Actors, optional</span>
+<span class="sd">        List of Actors from which can be picked. The default is to use</span>
+<span class="sd">        a list with all Actors having the pickable=True attribute (which is</span>
+<span class="sd">        the default for newly constructed Actors).</span>
+<span class="sd">    prompt: str</span>
+<span class="sd">        The text printed to prompt the user to start picking. If None,</span>
+<span class="sd">        a default prompt is printed. Specify an empty string to avoid printing</span>
+<span class="sd">        a prompt.</span>
 
-<span class="sd">    - `mode`: defines what to pick : one of &#39;actor&#39;, &#39;element&#39;, &#39;face&#39;,</span>
-<span class="sd">      &#39;edge&#39;, &#39;point&#39; or &#39;prop&#39;.</span>
-<span class="sd">      &#39;actor&#39; picks complete actors. &#39;element&#39; picks elements from one or</span>
-<span class="sd">      more actor(s). &#39;face&#39; and &#39;edge&#39; pick faces, resp. edges of elements</span>
-<span class="sd">      (only available for Mesh objects). &#39;point&#39; picks points of Formices</span>
-<span class="sd">      or nodes of Meshes. &#39;prop&#39; is like &#39;element&#39;, but returns the property</span>
-<span class="sd">      numbers of the picked elements instead of the element numbers.</span>
-<span class="sd">    - `filter`: one of the `selection_filters`. The default picking filter is</span>
-<span class="sd">      activated on entering the pick mode. All available filters are</span>
-<span class="sd">      presented in a combobox.</span>
-<span class="sd">    - `oneshot`: if True, the function returns as soon as the user ends</span>
-<span class="sd">      a picking operation. The default is to let the user</span>
-<span class="sd">      modify his selection and only to return after an explicit</span>
-<span class="sd">      cancel (ESC or right mouse button).</span>
-<span class="sd">    - `func`: if specified, this function will be called after each</span>
-<span class="sd">      atomic pick operation. The Collection with the currently selected</span>
-<span class="sd">      objects is passed as an argument. This can e.g. be used to highlight</span>
-<span class="sd">      the selected objects during picking.</span>
-<span class="sd">    - `pickable`: a list of Actors to pick from. The default is to use</span>
-<span class="sd">      a list with all Actors having the pickable=True attribute (which is</span>
-<span class="sd">      the default for newly constructed Actors).</span>
-<span class="sd">    - `prompt`: the text printed to prompt the user to start picking. If None,</span>
-<span class="sd">      a default prompt is printed. Specify an empty string to avoid printing</span>
-<span class="sd">      a prompt.</span>
-
-<span class="sd">    Returns a (possibly empty) Collection with the picked items.</span>
-<span class="sd">    After return, the value of the pf.canvas.selection_accepted variable</span>
-<span class="sd">    can be tested to find how the picking operation was exited:</span>
-<span class="sd">    True means accepted (right mouse click, ENTER key, or OK button),</span>
-<span class="sd">    False means canceled (ESC key, or Cancel button). In the latter case,</span>
-<span class="sd">    the returned Collection is always empty</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Collection</span>
+<span class="sd">        A (possibly empty) Collection with the picked items.</span>
+<span class="sd">        After return, the value of the pf.canvas.selection_accepted variable</span>
+<span class="sd">        can be tested to find how the picking operation was exited:</span>
+<span class="sd">        True means accepted (right mouse click, ENTER key, or OK button),</span>
+<span class="sd">        False means canceled (ESC key, or Cancel button). In the latter case,</span>
+<span class="sd">        the returned Collection is always empty.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;prop&#39;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">pickProps</span><span class="p">(</span><span class="nb">filter</span><span class="p">,</span><span class="n">oneshot</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">pickable</span><span class="p">,</span><span class="n">prompt</span><span class="p">)</span>
@@ -1160,7 +1170,7 @@
     <span class="k">if</span> <span class="n">subsel_button</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">subsel_button</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">sel</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">pickable</span><span class="p">)</span>
+        <span class="n">sel</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">pickable</span><span class="p">,</span> <span class="n">_rect</span><span class="p">)</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="c1"># cleanup</span>
         <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1398,7 +1408,8 @@
     <span class="c1">## resetPick()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">resetCursor</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">enableButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">actions</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Play&#39;</span><span class="p">,</span> <span class="s1">&#39;Step&#39;</span><span class="p">],</span> <span class="kc">True</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">enableButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">actions</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Continue&#39;</span><span class="p">,</span> <span class="s1">&#39;Stop&#39;</span><span class="p">],</span> <span class="kc">False</span><span class="p">)</span></div>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">enableButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">actions</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Continue&#39;</span><span class="p">,</span> <span class="s1">&#39;Stop&#39;</span><span class="p">],</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">setViewButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/defviews&#39;</span><span class="p">])</span></div>
 
 
 <span class="c1">############################## drawing functions ########################</span>
@@ -2695,10 +2706,10 @@
 
 
 <span class="c1">###########################################################################</span>
-<span class="c1"># Make _I, _G and _T be included when doing &#39;from gui.draw import *&#39;</span>
+<span class="c1"># Make _I, _G, _H, _T be included when doing &#39;from gui.draw import *&#39;</span>
 <span class="c1">#</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;_I&#39;</span><span class="p">,</span> <span class="s1">&#39;_G&#39;</span><span class="p">,</span> <span class="s1">&#39;_T&#39;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;_I&#39;</span><span class="p">,</span> <span class="s1">&#39;_G&#39;</span><span class="p">,</span> <span class="s1">&#39;_H&#39;</span><span class="p">,</span> <span class="s1">&#39;_T&#39;</span> <span class="p">]</span>
 
 <span class="c1">## End</span>
 </pre></div>
@@ -2718,7 +2729,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2726,7 +2737,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -296,7 +296,7 @@ this can be used to change the filter method.</p>
 
 <dl class="method">
 <dt id="gui.viewport.QtCanvas.wait_selection">
-<code class="descname">wait_selection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wait_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wait_selection" title="Permalink to this definition">¶</a></dt>
+<code class="descname">wait_selection</code><span class="sig-paren">(</span><em>events=[]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wait_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wait_selection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Wait for the user to interactively make a selection.</p>
 </dd></dl>
 
@@ -321,7 +321,7 @@ this can be used to change the filter method.</p>
 
 <dl class="method">
 <dt id="gui.viewport.QtCanvas.pick">
-<code class="descname">pick</code><span class="sig-paren">(</span><em>mode='actor'</em>, <em>oneshot=False</em>, <em>func=None</em>, <em>filter=None</em>, <em>pickable=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.pick" title="Permalink to this definition">¶</a></dt>
+<code class="descname">pick</code><span class="sig-paren">(</span><em>mode='actor'</em>, <em>oneshot=False</em>, <em>func=None</em>, <em>filter=None</em>, <em>pickable=None</em>, <em>_rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.pick" title="Permalink to this definition">¶</a></dt>
 <dd><p>Interactively pick objects from the viewport.</p>
 <ul>
 <li><p class="first"><cite>mode</cite>: defines what to pick : one of
@@ -367,6 +367,12 @@ the returned Collection is always empty.</p>
 <dt id="gui.viewport.QtCanvas.pickNumbers">
 <code class="descname">pickNumbers</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.pickNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.pickNumbers" title="Permalink to this definition">¶</a></dt>
 <dd><p>Go into number picking mode and return the selection.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.viewport.QtCanvas.mouse_pick_simulate">
+<code class="descname">mouse_pick_simulate</code><span class="sig-paren">(</span><em>x0</em>, <em>y0</em>, <em>x1</em>, <em>y1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_pick_simulate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_pick_simulate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Emit the mouse button events to simulate picking rectangle</p>
 </dd></dl>
 
 <dl class="method">
@@ -813,7 +819,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
         <li class="right" >
           <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -821,7 +827,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

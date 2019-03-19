@@ -1,4 +1,4 @@
-.. $Id$   -*- rst -*-
+..   -*- rst -*-
 
 Overzicht van de pyFormex software
 ==================================

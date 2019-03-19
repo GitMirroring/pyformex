@@ -263,17 +263,6 @@ Quick overview
   where you can set configuration items special for this git repository.
   The above mentioned ~/.gitconfig holds for all your git repositories.
 
-  Add the following section to your .git/config::
-
-    [filter "idexpansion"]
-	clean = id_clean
-	smudge = id_smudge
-    [filter "idnoexpansion"]
-	clean = id_clean
-
-  This will take care of transformation of `$Id$` fields (see further)
-  in the source code on checkout and commit.
-
 
 - See a status of what has changed (use it often!)::
 
@@ -783,27 +772,19 @@ General guidelines
 - All new (Python, C) source and other text files in the pyFormex repository
   should be created with the following line as the first line::
 
-    # $Id$
+    #
 
   If the file is an executable Python script, it should be started
   with the following two lines::
 
     #!/usr/bin/env python
-    # $Id$
+    #
 
   Start reStructuredText with the following two lines (the second being
   an empty line)::
 
-    .. $Id$
+    ..
 
-  On your next ``git checkout`` the ``$Id$`` fields will be sustituted
-  by the date, time and developer name of the last push operation.
-  Never edit this ``$Id$`` field information directly.
-
-  This feature has to be activated by defining the 'idexpansion' filter
-  in your .git/config file (see above).
-  Files that have the idexpansion filter set (in .gitattributes) will see
-  translation of the `$Id$` field.
 
 - Python source files should end with a line::
 
@@ -1377,7 +1358,7 @@ version is not enough. Proceed only when everything works fine.
 
 - Set the final version in RELEASE (RELEASE==VERSION = new number) ::
 
-   make bumpversion  # Create new number without tail
+   make bumpversion  # Create new number and then remove the tail
    make version
 
 - Stamp the files with the version ::

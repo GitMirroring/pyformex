@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>78. opengl.textext — Text rendering on the OpenGL canvas. &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>78. opengl.textext — Text rendering on the OpenGL canvas. &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="opengl.shader.html" title="77. opengl.shader — OpenGL shader programs"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -124,19 +124,27 @@ It is dependent on freetype and the Python bindings freetype-py.</p>
 <h2>78.1. Classes defined in module opengl.textext<a class="headerlink" href="#classes-defined-in-module-opengl-textext" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.textext.FontTexture">
-<em class="property">class </em><code class="descclassname">opengl.textext.</code><code class="descname">FontTexture</code><span class="sig-paren">(</span><em>filename</em>, <em>size</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">opengl.textext.</code><code class="descname">FontTexture</code><span class="sig-paren">(</span><em>filename</em>, <em>size</em>, <em>save=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture" title="Permalink to this definition">¶</a></dt>
 <dd><p>A Texture class for text rendering.</p>
 <p>The FontTexture class is a texture containing the most important
 characters of a font. This texture can then be used to draw text
 on geometry. In the current implementation only the characters with
 ASCII ordinal in the range 32..127 are put in the texture.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>filename</cite>: path string. The font to be used. It should be the
-full file path of an existing monospace font on the system.</li>
-<li><cite>size</cite>: float: intended font heigth. The actual height might
-differ a bit.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>filename</strong> (<em>str</em><em> or </em><em>Path</em>) – The name of the font file to be used. It should be the
+full path of an existing monospace font on the system.</li>
+<li><strong>size</strong> (<em>float</em>) – Intended font height. The actual height might differ a bit.</li>
+<li><strong>saveas</strong> (<em>str</em><em> or </em><em>Path</em><em>, </em><em>optional</em>) – The name of an image file. If specified, the texture will
+be saved as an image on this file.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 <dl class="method">
 <dt id="opengl.textext.FontTexture.activate">
 <code class="descname">activate</code><span class="sig-paren">(</span><em>mode=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture.activate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture.activate" title="Permalink to this definition">¶</a></dt>
@@ -267,7 +275,7 @@ global 3D space.</li>
         <li class="right" >
           <a href="opengl.shader.html" title="77. opengl.shader — OpenGL shader programs"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -275,7 +283,7 @@ global 3D space.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

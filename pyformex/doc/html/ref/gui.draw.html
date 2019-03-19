@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.5-r1 documentation</title>
+    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.6 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -609,45 +609,55 @@ or is one of the viewport objects in pyformex.GUI.viewports</p>
 
 <dl class="function">
 <dt id="gui.draw.pick">
-<code class="descclassname">gui.draw.</code><code class="descname">pick</code><span class="sig-paren">(</span><em>mode='actor'</em>, <em>filter=None</em>, <em>oneshot=False</em>, <em>func=None</em>, <em>pickable=None</em>, <em>prompt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.pick" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">pick</code><span class="sig-paren">(</span><em>mode='actor'</em>, <em>filter=None</em>, <em>oneshot=False</em>, <em>func=None</em>, <em>pickable=None</em>, <em>prompt=None</em>, <em>_rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.pick" title="Permalink to this definition">¶</a></dt>
 <dd><p>Enter interactive picking mode and return selection.</p>
-<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">Canvas.pick()</span></code> for more details.
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">canvas.Canvas.pick()</span></code> for more details.
 This function differs in that it provides default highlighting
-during the picking operation and a OK/Cancel buttons to stop
+during the picking operation and OK/Cancel buttons to stop
 the picking operation.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>mode</cite>: defines what to pick : one of ‘actor’, ‘element’, ‘face’,
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>mode</strong> (<em>str</em>) – Defines what to pick : one of ‘actor’, ‘element’, ‘face’,
 ‘edge’, ‘point’ or ‘prop’.
 ‘actor’ picks complete actors. ‘element’ picks elements from one or
 more actor(s). ‘face’ and ‘edge’ pick faces, resp. edges of elements
 (only available for Mesh objects). ‘point’ picks points of Formices
 or nodes of Meshes. ‘prop’ is like ‘element’, but returns the property
 numbers of the picked elements instead of the element numbers.</li>
-<li><cite>filter</cite>: one of the <cite>selection_filters</cite>. The default picking filter is
-activated on entering the pick mode. All available filters are
-presented in a combobox.</li>
-<li><cite>oneshot</cite>: if True, the function returns as soon as the user ends
+<li><strong>filter</strong> (<em>str</em>) – The picking filter that is activated on entering the pick mode.
+It should be one of the Canvas.selection_filters: ‘none’, ‘single’,
+‘closest’, ‘connected’, ‘closest-connected’
+The active filter can be changed from a combobox in the statusbar.</li>
+<li><strong>oneshot</strong> (<em>bool.</em>) – If True, the function returns as soon as the user ends
 a picking operation. The default is to let the user
-modify his selection and only to return after an explicit
+modify his selection and to return only after an explicit
 cancel (ESC or right mouse button).</li>
-<li><cite>func</cite>: if specified, this function will be called after each
+<li><strong>func</strong> (<em>callable</em><em>, </em><em>optional</em>) – If specified, this function will be called after each
 atomic pick operation. The Collection with the currently selected
 objects is passed as an argument. This can e.g. be used to highlight
 the selected objects during picking.</li>
-<li><cite>pickable</cite>: a list of Actors to pick from. The default is to use
+<li><strong>pickable</strong> (<em>list of Actors</em><em>, </em><em>optional</em>) – List of Actors from which can be picked. The default is to use
 a list with all Actors having the pickable=True attribute (which is
 the default for newly constructed Actors).</li>
-<li><cite>prompt</cite>: the text printed to prompt the user to start picking. If None,
+<li><strong>prompt</strong> (<em>str</em>) – The text printed to prompt the user to start picking. If None,
 a default prompt is printed. Specify an empty string to avoid printing
 a prompt.</li>
 </ul>
-<p>Returns a (possibly empty) Collection with the picked items.
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Collection</em> – A (possibly empty) Collection with the picked items.
 After return, the value of the pf.canvas.selection_accepted variable
 can be tested to find how the picking operation was exited:
 True means accepted (right mouse click, ENTER key, or OK button),
 False means canceled (ESC key, or Cancel button). In the latter case,
-the returned Collection is always empty</p>
+the returned Collection is always empty.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -1513,7 +1523,7 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.5-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1521,7 +1531,7 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 14, 2019.
+      Last updated on Mar 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
