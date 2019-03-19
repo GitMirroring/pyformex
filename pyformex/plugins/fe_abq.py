@@ -214,9 +214,10 @@ def fmtOptions(**kargs):
     by case, both will appear in the output with the same keyword.
     Also note that the order in which the options appear is unspecified.
 
-    Examples:
-      >>> print(fmtOptions(var_a = 123., var_B = '123.', Var_C = ''))
-      , VAR C, VAR B=123., VAR A=123.0
+    Examples
+    --------
+    >>> print(fmtOptions(var_a = 123., var_B = '123.', Var_C = ''))
+    , VAR A=123.0, VAR B=123., VAR C
 
     """
     return ''.join([ fmtOption(k,v) for k,v in kargs.items() ])
@@ -344,7 +345,7 @@ def fmtWatermark():
     This should always be the first line of the output file.
 
     >>> print(fmtWatermark())
-    ** Abaqus input file created by pyFormex 1.0.6 (http://pyformex.org)
+    ** Abaqus input file created by pyFormex 1.0.6-r1 (http://pyformex.org)
     **
     <BLANKLINE>
 
@@ -579,7 +580,7 @@ def fmtMaterial(mat):
         order = mat.order
 
         if mat.constants is not None:
-            nconst = len(constants)        
+            nconst = len(constants)
             if order is None:
                 if model == 'ogden':
                     order = nconst // 3
@@ -597,7 +598,7 @@ def fmtMaterial(mat):
             else:
                 mconst = nconst
                 print('For hyperelastic material, %s model, the number of constants is not checked' % model)
-            
+
             if mconst != nconst:
                 raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
 
@@ -628,10 +629,10 @@ def fmtMaterial(mat):
 
     if mat.options is not None:
         cmd.add(mat.options)
-    
+
     if constants is not None:
         cmd.add(data=constants)
-        
+
     out += cmd.out
 
     if elasticity == 'hyperelastic':
@@ -640,8 +641,8 @@ def fmtMaterial(mat):
             if len(mat.testdata) == 3:
                 cmd.add(SMOOTH=mat.testdata[2])
             out += cmd.out
-    
-     
+
+
     if mat.density is not None:
         out += Command('DENSITY',data=[float(mat.density)]).out
 
