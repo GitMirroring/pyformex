@@ -280,6 +280,7 @@ class AppMenu(menu.Menu):
             raise ValueError("At least one of 'dir' or 'files' must be set.")
         self.dir = Path(dir)
         self.files = files
+        self.my_actions = []
         self.mode = mode
         if ext is None and self.mode != 'app':
             if self.dir is None:
@@ -632,7 +633,7 @@ class AppMenu(menu.Menu):
                     return
                 if skipconfig:
                     # This is here to skip the startup script
-                    if Path.resolve(name).parent == pf.cfg['userconfdir']:
+                    if Path(name).resolve().parent == pf.cfg['userconfdir']:
                         return
 
         files = self.files
@@ -672,7 +673,7 @@ col = %r
         if self.dir:
             f = self.dir / catname
             if f.exists():
-                Path.unlink(f)
+                f.unlink()
                 self.reload()
 
 

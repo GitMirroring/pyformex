@@ -146,6 +146,7 @@ class Board(QtWidgets.QTextEdit):
 
 
 def toggleAppScript():
+    pf.debug("Toggle between app and script",pf.DEBUG.APPS)
     from pyformex import apps
     appname = pf.cfg['curfile']
     if utils.is_script(appname):
@@ -706,7 +707,7 @@ class Gui(QtWidgets.QMainWindow):
         """Show the current project name."""
         if project:
             project = os.path.basename(project)
-        self.curproj.setText(project)
+        self.curproj.setText(str(project))
 
 
     def setcurfile(self, appname):
@@ -714,16 +715,21 @@ class Gui(QtWidgets.QMainWindow):
 
         appname is either an application module name or a script file.
         """
-        is_app = not utils.is_script(appname)
+        print(type(appname))
+        is_app = appname != '' and not utils.is_script(appname)
+        print("DEBUG: is_app %s: %s" % (appname, is_app))
         if is_app:
+            print("DEBUG: check app %s: %s" % (appname, is_app))
             # application
             label = 'App:'
             name = appname
             from pyformex import apps
             app = apps.load(appname)
+            print("DEBUG: setcurfile %s" % app)
             if app is None:
                 self.canPlay = False
                 try:
+                    print("DEBUG: setcurfile %s" % appname)
                     self.canEdit = os.path.exists(apps.findAppSource(appname))
                 except:
                     self.canEdit = False
@@ -736,6 +742,7 @@ class Gui(QtWidgets.QMainWindow):
                     print("Could not find source of app '%s'" % app)
                     self.canEdit = False
         else:
+            print("DEBUG: check script %s: %s" % (appname, is_app))
             # script file
             label = 'Script:'
             name = os.path.basename(appname)

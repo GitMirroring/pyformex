@@ -544,6 +544,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
     Returns the exit value of the run function. A zero value is supposed
     to mean a normal exit.
     """
+    pf.debug("runApp '%s'" % appname,pf.DEBUG.APPS)
     global exitrequested
     if check and len(pf.scriptlock) > 0:
         print("!!Not executing because a script lock has been set: %s" % pf.scriptlock)

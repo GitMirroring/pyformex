@@ -72,7 +72,7 @@ class AppDir(object):
             self.name = self.pkg.capitalize()
         else:
             self.name = name
-        pf.debug("Created %s" % self, pf.DEBUG.CONFIG)
+        pf.debug("Created %s" % self, pf.DEBUG.APPS)
 
     def __repr__(self):
         return "AppDir %s at %s (%s)" % (self.name, self.path, self.pkg)
@@ -92,18 +92,6 @@ def setAppDirs():
     pf.appdirs = [ AppDir(i[1], i[0]) for i in pf.cfg['appdirs'] ]
     for p in pf.appdirs:
         pf.debug(str(p), pf.DEBUG.CONFIG)
-
-
-#def addAppDir(d):
-#    """Add the application directory d to the sys.path
-#
-#    d should be a valid path, chacked with checkAppdir
-#    """
-#
-#    adddirs = [ a for a in adddirs if not a in sys.path ]
-#    #print "appdir parents to add",adddirs
-#    sys.path[1:1] = adddirs
-#    return pf.appdirs
 
 
 def checkAppdir(d):
@@ -159,6 +147,8 @@ def load(appname,refresh=False,strict=False):
     traceback is store in a module variable _traceback.
     """
     global _traceback
+    if not appname:
+        raise RuntimeError("No appname specified!")
     pf.debug("Loading %s with refresh=%s" % (appname, refresh), pf.DEBUG.APPS)
     print("Loading application %s " % appname)
     try:
@@ -187,8 +177,9 @@ def findAppSource(app):
     would be loaded from, without actually loading the module. This can
     be used to load the source file when the application can not be loaded.
     """
-    import types
-    if isinstance(app, (str,types.ModuleType)):
+    print("DEBUG: findAppSource %s" % app)
+    from types import ModuleType
+    if isinstance(app, (str,ModuleType)):
         return pf.findModuleSource(app)
     else:
         raise ValueError("app shouold be a module or a module name")
@@ -234,6 +225,7 @@ def detect(appdir):
     contents of that file. Otherwise the list contains all '.py' files
     in the directory, without the '.py' extension and sorted.
     """
+    pf.debug("Detect apps in %s" % appdir, pf.DEBUG.APPS)
     # Detect, but do not load!!!!
     # because we are using this on import (before some applications can load)
     appdir = Path(appdir)
@@ -245,7 +237,9 @@ def detect(appdir):
     else:
         files = utils.listTree(appdir, listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
         apps = [ f.stem for f in files if f.stem[0] not in '._' ]
-        return sorted(apps)
+        apps = sorted(apps)
+        pf.debug("%s" % apps, pf.DEBUG.APPS)
+        return apps
 
 
 #_available_apps = detect(os.path.dirname(__file__))

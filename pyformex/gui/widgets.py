@@ -33,6 +33,7 @@ from __future__ import absolute_import, division, print_function
 import os
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import mydict, olist
 from pyformex import utils
 from pyformex import arraytools as at
@@ -2569,7 +2570,7 @@ class Table(QtWidgets.QTableView):
 
 def fileUrls(files):
     """Transform a list of local file names to urls"""
-    return [ QtCore.QUrl.fromLocalFile(f) for f in files ]
+    return [ QtCore.QUrl.fromLocalFile(str(f)) for f in files ]
 
 
 class FileDialog(QtWidgets.QFileDialog):
