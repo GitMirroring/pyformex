@@ -368,7 +368,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         QtOpenGL.QGLWidget.__init__(self,*args)
         if pf.options.debuglevel & pf.DEBUG.OPENGL:
             pf.debug("QtCanvas.__init__:\n"+OpenGLFormat(self.format()),pf.DEBUG.OPENGL)
-        # Define our privatee signals
+        # Define our private signals
         self.signals = self.Communicate()
         self.CANCEL = self.signals.CANCEL
         self.DONE   = self.signals.DONE
@@ -756,11 +756,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         pf.debug("START SELECTION DONE", pf.DEBUG.GUI)
 
 
-    def wait_selection(self):
+    def wait_selection(self,events=[]):
         """Wait for the user to interactively make a selection."""
         pf.debug("WAIT SELECTION", pf.DEBUG.GUI)
         self.selection_timer = QtCore.QThread
         self.selection_busy = True
+        for event in events:
+            pf.app.sendEvent(self,event)
         while self.selection_busy:
             self.selection_timer.msleep(20)
             pf.app.processEvents()
@@ -799,7 +801,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.accept_selection(clear=True)
 
 
-    def pick(self,mode='actor',oneshot=False,func=None,filter=None,pickable=None):
+    def pick(self,mode='actor',oneshot=False,func=None,filter=None,pickable=None,_rect=None):
         """Interactively pick objects from the viewport.
 
         - `mode`: defines what to pick : one of
@@ -836,8 +838,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.setFocus()
         self.selection_canceled = False
         self.start_selection(mode, filter, pickable)
+        if _rect:
+            events = self.mouse_pick_simulate(*_rect)
+        else:
+            events = []
         while not self.selection_canceled:
-            self.wait_selection()
+            if events:
+                self.wait_selection(events.pop(0))
+            else:
+                self.wait_selection()
             if not self.selection_canceled:
                 # selection by mouse_picking
                 self.pick_func[self.pick_mode]()
@@ -897,6 +906,17 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def pickNumbers(self,*args,**kargs):
         """Go into number picking mode and return the selection."""
         return self.pick('numbers',*args,**kargs)
+
+
+    def mouse_pick_simulate(self,x0,y0,x1,y1):
+        """Emit the mouse button events to simulate picking rectangle"""
+        event1 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress,QtCore.QPoint(x0,y0),QtCore.Qt.LeftButton,QtCore.Qt.LeftButton,QtCore.Qt.NoModifier)
+        event2 = QtGui.QMouseEvent(QtCore.QEvent.MouseMove,QtCore.QPoint(x1,y1),QtCore.Qt.NoButton,QtCore.Qt.LeftButton,QtCore.Qt.NoModifier)
+        event3 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease,QtCore.QPoint(x1,y1),QtCore.Qt.LeftButton,QtCore.Qt.NoButton,QtCore.Qt.NoModifier)
+        event4 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress,QtCore.QPoint(x1,y1),QtCore.Qt.RightButton,QtCore.Qt.RightButton,QtCore.Qt.NoModifier)
+        event5 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease,QtCore.QPoint(x1,y1),QtCore.Qt.RightButton,QtCore.Qt.NoButton,QtCore.Qt.NoModifier)
+        return [ [event1,event2,event3], [ event4, event5] ]
+
 
 #################### Interactive drawing ####################################
 
