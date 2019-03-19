@@ -80,11 +80,12 @@ def round(number, ndigits=None):
     else:
         return retAmount
 
-try:
-    from pathlib2 import Path
-except:
-    Path = None
-
+# try:
+#     from pathlib2 import Path
+# except:
+#     Path = None
+#  pyFormex is not ready for pathlib on Python2 (os.path!)
+Path=None
 
 import cPickle as pickle
 

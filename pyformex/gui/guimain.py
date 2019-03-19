@@ -1635,8 +1635,8 @@ def runGUI():
             pass
 
     pf.debug("Start main loop", pf.DEBUG.INFO)
-    if pf.Path is None:
-        utils.warn("I could not import pathlib!\nPlease install python-pathlib2, as this will become a required dependency in the near future.\nOr use the Python3 version: pathlib is part of its standard library.")
+    # if pf.Path is None:
+    #     utils.warn("I could not import pathlib!\nPlease install python-pathlib2, as this will become a required dependency in the near future.\nOr use the Python3 version: pathlib is part of its standard library.")
     res = pf.app.exec_()
     pf.debug("Exit main loop with value %s" % res, pf.DEBUG.INFO)
     return res
