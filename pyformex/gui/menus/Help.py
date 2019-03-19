@@ -26,7 +26,7 @@
 """
 from __future__ import absolute_import, division, print_function
 
-import os, sys
+import sys
 from gettext import gettext as _
 
 import pyformex as pf
@@ -254,13 +254,12 @@ MenuData = (_('&Help'),[
 def DevLinksMenuData():
     """Define extra help items for developer version"""
     pyformexdir = pf.cfg['pyformexdir']
-    dev2to3 = os.path.join(pyformexdir, "..", "p3.rst")
-    devtodo = os.path.join(pyformexdir, "..", "TODO")
-    devhowto = os.path.join(pyformexdir, "..", "HOWTO-dev.rst")
-    devapp = os.path.join(pyformexdir, "..", "scripts-apps.rst")
-    devextra = os.path.join(pyformexdir, "..", "install-extra.rst")
-    #devopengl = os.path.join(pyformexdir, "..", "OPENGL-dev.rst")
-    #print pf.refcfg.help['developer']
+    devdir = pyformexdir / ".."
+    dev2to3 = devdir / "p3.rst"
+    devtodo = devdir / "TODO"
+    devhowto = devdir / "HOWTO-dev.rst"
+    devapp = devdir / "scripts-apps.rst"
+    devextra = devdir / "install-extra.rst"
     developer = [
         ('Developer HOWTO', devhowto),
         ('Migration to Python3', dev2to3),
@@ -277,8 +276,8 @@ def DevLinksMenuData():
 ################### extra software installers ##################
 
 def install_external(pkgdir, prgname):
-    extdir = os.path.join(pf.cfg['pyformexdir'], 'extra', pkgdir)
-    P = utils.system("cd %s; make && gksu make install" % extdir, shell=True)
+    extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
+    P = utils.system("cd %s; make && gksu make install" % str(extdir), shell=True)
     if P.sta:
         info = P.out
     else:

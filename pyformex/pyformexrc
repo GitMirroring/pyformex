@@ -22,7 +22,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""pyformex.conf
+"""pyformexrc
 
 This is the global configuration file for pyFormex. It should always
 be present in the installation path and never be changed from the
@@ -45,9 +45,9 @@ Two config variables are already set on entry: `pyformexdir`, `homedir`
 """
 
 import os
-from pathlib import Path
 
 # files and directories
+homedir = Path.home()
 workdir = Path('.')
 icondir = pyformexdir / 'icons'
 examplesdir = pyformexdir / 'examples'
@@ -57,7 +57,7 @@ bindir = pyformexdir / 'bin'
 testdir = pyformexdir / 'test'
 userconfdir = homedir / '.config' / 'pyformex'
 siteprefs = Path('/etc/pyformex.conf')
-localprefs = 'pyformex.conf'
+localprefs = Path('pyformex.conf')
 autorun = userconfdir / 'startup.py'
 scripttemplate = datadir / 'template.py'
 curfile = ''
@@ -204,7 +204,7 @@ wireframe_mode = 'smart'    # set to 'gl' for old behavior
 
 # These files will be displayed in FileSelection sidebar
 sidebarfiles = [ \
-    os.environ['HOME'], \
+    Path.home(), \
     pyformexdir, \
     datadir, \
     examplesdir, \
@@ -305,17 +305,17 @@ experimental = False
 alphablend = 'trad' # One of 'trad', 'mult', 'add', 'sort', 'door'
 
 [help]
-htmldir = os.path.join(pyformexdir,'doc','html')
-localdoc = os.path.join(htmldir,"index.html")
-refman = os.path.join(htmldir,"refman.html")
-tutorial = os.path.join(htmldir,"tutorial.html")
-index = os.path.join(htmldir,"genindex.html")
-modindex = os.path.join(htmldir,"py-modindex.html")
-running = os.path.join(htmldir,"running.html")
-readme = os.path.join(pyformexdir,"doc","README")
-notes = os.path.join(pyformexdir,"doc","ReleaseNotes")
-license = os.path.join(pyformexdir,"doc","COPYING")
-style = os.path.join(pyformexdir,"doc","STYLE")
+htmldir = pyformexdir / 'doc' / 'html'
+localdoc = htmldir / "index.html"
+refman = htmldir / "refman.html"
+tutorial = htmldir / "tutorial.html"
+index = htmldir / "genindex.html"
+modindex = htmldir / "py-modindex.html"
+running = htmldir / "running.html"
+readme = pyformexdir / "doc" / "README"
+notes = pyformexdir / "doc" / "ReleaseNotes"
+license = pyformexdir / "doc" / "COPYING"
+style = pyformexdir / "doc" / "STYLE"
 website = "http://pyformex.org"
 webdoc = website+"/doc-1.0"
 projpage = "http://savannah.nongnu.org/projects/pyformex/"
@@ -349,8 +349,8 @@ abqver = [ '6.11', '6.12' ]
 
 
 [prop]
-matdb = os.path.join(datadir,'materials.db')
-secdb = os.path.join(datadir,'sections.db')
+matdb = datadir / 'materials.db'
+secdb = datadir / 'sections.db'
 
 
 [webgl]
@@ -358,7 +358,7 @@ script = "https://net.feops.com/public/webgl/fewgl-0.2.js"
 guiscript = "https://net.feops.com/public/webgl/xtk_xdat.gui.js"
 autogui = True
 devel = False
-devpath = os.path.join(pyformexdir,'opengl')
+devpath = pyformexdir / 'opengl'
 logo = 'http://pyformex.org/images/pyformex_createdby.png'
 logo_link = 'http://pyformex.org'
 avoid_fewgl_read_pgf_bug = True

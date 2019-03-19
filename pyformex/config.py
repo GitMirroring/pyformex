@@ -50,7 +50,7 @@ What
 from __future__ import absolute_import, division, print_function
 
 from pyformex.mydict import Dict
-from pathlib import Path
+from pyformex import Path
 
 
 def formatDict(d):

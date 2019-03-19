@@ -34,7 +34,6 @@ and its data onto the graphics system.
 """
 from __future__ import absolute_import, division, print_function
 
-import os
 from OpenGL import GL
 from OpenGL.GL import shaders
 import pyformex as pf
@@ -57,9 +56,9 @@ def defaultShaders():
     pf.debug("Vendor: %s; Renderer: %s; Available version: %s; Active version %s" % (vendor,renderer,availversion,activeversion),pf.DEBUG.OPENGL)
     #shortversion = "%s.%s" % (major,minor)
     # Default shaders
-    dirname = os.path.join(pf.pyformexdir,'glsl')
-    vertexshader = os.path.join(dirname, "vertex_shader")
-    fragmentshader = os.path.join(dirname, "fragment_shader")
+    dirname = pf.pyformexdir / 'glsl'
+    vertexshader = str(dirname / "vertex_shader")
+    fragmentshader = str(dirname / "fragment_shader")
     if not pf.options.shader:
 
         if pf.options.opengl is not None:

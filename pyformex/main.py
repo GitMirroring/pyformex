@@ -34,6 +34,7 @@ from __future__ import absolute_import, division, print_function
 import sys, os
 
 import pyformex as pf
+from pyformex import Path
 from pyformex.config import Config
 from pyformex import utils
 from pyformex import software
@@ -94,12 +95,12 @@ def remove_pyFormex(pyformexdir, executable):
     #print("pyformexdir = %s" % pyformexdir)
     prefixdir = os.path.commonprefix(['/usr/local', pyformexdir])
     #print(pyformexdir, prefixdir)
-    bindir = os.path.join(prefixdir,'bin')
+    bindir = prefixdir / 'bin'
     egginfo = "%s-%s*.egg-info" % (pyformexdir, pf.__version__.replace('-a', '_a'))
     #print(egginfo)
     egginfo = glob.glob(egginfo)
     #print("egginfo = %s" % egginfo)
-    script = os.path.join(bindir, 'pyformex')
+    script = bindir / 'pyformex'
 
     #
     # TEST FOR OTHER PYTHON VERSION
@@ -123,9 +124,9 @@ def remove_pyFormex(pyformexdir, executable):
 
     scripts = [ script ] + glob.glob(script+'-*')
     gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth' ]
-    scripts += [ os.path.join(bindir, g) for g in gtsexe ]
-    scripts = [ p for p in scripts if os.path.exists(p) ]
-    datadir = os.path.join(prefixdir, 'share')
+    scripts += [ bindir / g for g in gtsexe ]
+    scripts = [ p for p in scripts if p.exists() ]
+    datadir = prefixdir / 'share'
     #print("datadir = %s" % datadir)
     data = utils.prefixFiles(datadir+'/man/man1', [
         'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
@@ -136,7 +137,7 @@ def remove_pyFormex(pyformexdir, executable):
         'pixmaps/pyformex-64x64.png',
         'pixmaps/pyformex.xpm',
         ])
-    data = [ p for p in data if os.path.exists(p) ]
+    data = [ p for p in data if p.exists() ]
     other_files = scripts + egginfo + data
     #print(other_files)
 
@@ -166,8 +167,8 @@ After succesful removal, you will not be able to run this pyFormex again,
 unless you re-install it.
 """ % (
     'REMOVE', this, pyformexdir,
-    do_other, ', '.join([ os.path.basename(p) for p in scripts ]), bindir,
-    do_other, ', '.join([ os.path.basename(p) for p in data ]), datadir
+    do_other, ', '.join([ p.name for p in scripts ]), bindir,
+    do_other, ', '.join([ p.name for p in data ]), datadir
     ))
 
     s = pf.userInput("Are you sure you want to remove pyFormex? yes/NO: ")
@@ -178,10 +179,10 @@ unless you re-install it.
         if other == '':
             print("Removing other files: %s" % other_files)
             for f in other_files:
-                if os.path.exists(f):
+                if f.exists():
                     print("Removing %s" % f)
                     try:
-                        os.remove(f)
+                        Path.unlink(f)
                     except:
                         print("Could not remove %s" % f)
                 else:
@@ -209,13 +210,19 @@ def savePreferences():
         return
 
     # Create the user conf dir
-    prefdir = os.path.dirname(pf.preffile)
-    if not os.path.exists(prefdir):
-        try:
-            os.makedirs(prefdir)
-        except:
-            print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
-            return
+    try:
+        Path.mkdir(pf.preffile.parent,parents=True,exist_ok=True)
+    except:
+        print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
+        return
+
+    print("""
+############################
+## Currently I can not save the preferences in the new format!
+## After all, this is a development version ;)
+###############################################################
+""")
+    return
 
 
     # Cleanup up the prefcfg
@@ -421,48 +428,21 @@ def run_docmodule(module):
 
 
 def migrateUserConfig():
-    """Migrate the user preferences to $HOME/.config
+    """Migrate the user preferences in $HOME/.config
 
-    In older pyFormex versions, the user preferences were stored in
-    a directory $HOME/.pyformex/pyformexrc, while in newer versions
-    they are stored in $HOME/.config/pyformex/pyformex.conf.
-    Running this function will migrate an existing old configuration
-    to the new location, if the latter does not exist.
+    This should convert old style prefernces to new style (using Path)
+    but is not implemented yet.
     """
-    if not os.path.exists(pf.cfg['userprefs']):
-        # Check old place
-        olduserprefs = os.path.join(pf.cfg['homedir'], '.pyformex', 'pyformexrc')
-        if os.path.exists(olduserprefs):
-            print("Migrating your user preferences\n  from %s\n  to %s" % (olduserprefs, pf.cfg['userprefs']))
-            # We move the user config from HOME/.pyformex/.pyformexrc
-            # to HOME/.config/pyformex/pyformex.conf
-            # The directory change is because of changing standards in Linux
-            # The filename change is to no clash with the defaults file
-            # (which is ./pyformex/pyformexrc) when being executed from
-            # the pyformex directory.
-            # We link back the new config location to the old one, so that
-            # versions < 0.9.1 can still pick up the user config.
-            try:
-                import shutil
-                olddir = os.path.dirname(olduserprefs)
-                newdir = pf.cfg['userconfdir']
-                # Move old user conf file to new and link back
-                oldfile = os.path.join(olddir, 'pyformexrc')
-                newfile = os.path.join(olddir, 'pyformex.conf')
-                print("Moving %s to %s" % (oldfile, newfile))
-                shutil.move(oldfile, newfile)
-                newfile = 'pyformex.conf'
-                print("Symlinking %s to %s" % (newfile, oldfile))
-                os.symlink(newfile, oldfile)
-                # Move old config dir to new and link back to old
-                print("Moving %s to %s" % (olddir, newdir))
-                shutil.move(olddir, newdir)
-                print("Symlinking %s to %s" % (newdir, olddir))
-                os.symlink(newdir, olddir)
-
-            except:
-                raise RuntimeError("Error while trying to migrate your user configuration\nTry moving the config files yourself.\nYou may also remove the config directories %s\n and %s alltogether\n to get a fresh start with default config." % (olddir, newdir))
-
+    if pf.cfg['userprefs'].exists():
+        raise RuntimeError("""
+######################
+## You already have a pyFormex user preferences file at
+## %s
+## Currently I can not check or convert this file (yet).
+## Please move the file out of the way.
+## Then restart me :)
+#######################################################
+""" % pf.cfg['userprefs'])
 
 
 def loadUserConfig():
@@ -479,14 +459,14 @@ def loadUserConfig():
     else:
         sysprefs = [ pf.cfg['siteprefs'] ]
         userprefs = [ pf.cfg['userprefs'] ]
-        if os.path.exists(pf.cfg['localprefs']):
+        if pf.cfg['localprefs'].exists():
             userprefs.append(pf.cfg['localprefs'])
 
-    sysprefs = list(filter(os.path.exists, sysprefs))
-    userprefs = list(filter(os.path.exists, userprefs))
+    sysprefs = [ f for f in sysprefs if f.exists() ]
+    userprefs = [ f for f in userprefs if f.exists() ]
 
     if pf.options.config:
-        userprefs.append(os.path.expanduser(pf.options.config))
+        userprefs.append(Path.expanduser(pf.options.config))
 
     if len(userprefs) == 0:
         # We should always have a place to store the user preferences
@@ -495,7 +475,7 @@ def loadUserConfig():
     # Use last one to save preferences
     pf.debug("System Preference Files: %s" % sysprefs, pf.DEBUG.CONFIG)
     pf.debug("User Preference Files: %s" % userprefs, pf.DEBUG.CONFIG)
-    pf.preffile = os.path.abspath(userprefs.pop())
+    pf.preffile = Path.resolve(userprefs.pop())
 
     # Read sysprefs as reference
     for f in sysprefs:
@@ -510,22 +490,21 @@ def loadUserConfig():
 
     # Read userprefs as reference
     for f in userprefs:
-        if os.path.exists(f):
+        if f.exists():
             pf.debug("Reading config file %s" % f, pf.DEBUG.CONFIG)
             pf.cfg.read(f)
         else:
             pf.debug("Skip non-existing config file %s" % f, pf.DEBUG.CONFIG)
-    if os.path.exists(pf.preffile):
+    if pf.preffile.exists():
         pf.debug("Reading config file %s" % pf.preffile, pf.DEBUG.CONFIG)
         pf.cfg.read(pf.preffile)
     else:
         # Create the config file
         pf.debug("Creating config file %s" % pf.preffile, pf.DEBUG.CONFIG)
         try:
-            basedir = os.path.dirname(pf.preffile)
-            if not os.path.exists(basedir):
-                os.makedirs(basedir)
-            open(pf.preffile,'a').close()
+            Path.mkdir(pf.preffile.parent,parents=True,exist_ok=True)
+            print("Currently NOT creating the preffile!!")
+            #pf.preffile.open('r').close()
         except:
             pf.startup_warnings += "Could not create the user configuration file '%s'.\nUser preferences will not be saved.\n" % pf.preffile
             pf.preffile = None
@@ -1019,7 +998,7 @@ def run(args=[]):
 
     # Prepend the autorun script
     ar = pf.cfg.get('autorun', '')
-    if ar and os.path.exists(ar):
+    if ar and ar.exists():
         args[0:0] = [ ar ]
 
     # remaining args are interpreted as scripts/apps and their parameters

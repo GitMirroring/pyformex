@@ -179,15 +179,15 @@ if installtype in 'SG':
         return P.returncode,out,err
 
     # Clean the source tree
-    source_clean = os.path.join(pyformexdir, 'source_clean')
-    if os.path.exists(source_clean):
+    source_clean = pyformexdir / 'source_clean'
+    if source_clean.exists():
         try:
-            run_cmd(source_clean)
+            run_cmd(str(source_clean))
         except:
             print("Error while executing %s, ignore error and continue" % source_clean)
 
     # Running from source tree: make sure the compiled libraries are up-to-date
-    libdir = os.path.join(pyformexdir, 'lib')
+    libdir = pyformexdir / 'lib'
 
     def checkLibraries():
         # find extension used by compiled library (.so)
@@ -197,9 +197,9 @@ if installtype in 'SG':
             ext = '.so'
         msg = ''
         for lib in libraries:
-            src = os.path.join(libdir, lib+'.c')
-            obj = os.path.join(libdir, lib+ext)
-            if not os.path.exists(obj) or os.path.getmtime(obj) < os.path.getmtime(src):
+            src = libdir / (lib+'.c')
+            obj = src.with_suffix(ext)
+            if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
                 msg += "\nThe compiled library '%s' is not up to date!" % lib
         return msg
 
@@ -257,7 +257,10 @@ def Version():
 
 def fullVersion():
     """Return a string with the pyFormex name, version and revision"""
-    return "%s (%s)" % (Version(), __revision__)
+    if __revision__ == __version__:
+        return Version()
+    else:
+        return "%s (%s) DEVELOPMENT VERSION" % (Version(), __revision__)
 
 # The GUI parts
 app_started = False

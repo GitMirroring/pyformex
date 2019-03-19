@@ -33,6 +33,7 @@ import types
 import warnings
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import utils
 from pyformex import software
 
@@ -1278,6 +1279,23 @@ class Application(QtWidgets.QApplication):
         return [str(k) for k in QtWidgets.QStyleFactory().keys()]
 
 
+
+def showSplash():
+    """Show the splash screen"""
+    pf.debug("Loading the splash image", pf.DEBUG.GUI)
+    splash = None
+    splash_path = pf.cfg['gui/splash']
+    if splash_path.exists():
+        pf.debug('Loading splash %s' % splash_path, pf.DEBUG.GUI)
+        splashimage = Pixmap(splash_path)
+        splash = QtWidgets.QSplashScreen(splashimage)
+        splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
+        splash.setFont(QtGui.QFont("Helvetica", 20))
+        splash.showMessage(pf.Version(), QtCore.Qt.AlignHCenter|QtCore.Qt.AlignTop, QtCore.Qt.red)
+        splash.show()
+    return splash
+
+
 def startGUI(args):
     """Create the QT4 application and GUI.
 
@@ -1384,18 +1402,7 @@ You should seriously consider to bail out now!!!
         else:
             return -1 # I'm out of here!
 
-    #sys.exit()
-    # Load the splash image
-    pf.debug("Loading the splash image", pf.DEBUG.GUI)
-    splash = None
-    if os.path.exists(pf.cfg['gui/splash']):
-        pf.debug('Loading splash %s' % pf.cfg['gui/splash'], pf.DEBUG.GUI)
-        splashimage = Pixmap(pf.cfg['gui/splash'])
-        splash = QtWidgets.QSplashScreen(splashimage)
-        splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
-        splash.setFont(QtGui.QFont("Helvetica", 20))
-        splash.showMessage(pf.Version(), QtCore.Qt.AlignHCenter|QtCore.Qt.AlignTop, QtCore.Qt.red)
-        splash.show()
+    splash = showSplash()
 
     # create GUI, show it, run it
 

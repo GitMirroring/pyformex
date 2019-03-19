@@ -34,6 +34,7 @@ import pyformex as pf
 if pf.PY3:
     from importlib import reload
 from pyformex import utils
+from pyformex import Path
 
 
 # global variable used of tracing application load errors
@@ -61,12 +62,12 @@ class AppDir(object):
             raise ValueError("Invalid application path %s" % path)
 
         # Add the parent path to sys.path if it is not there
-        parent = os.path.dirname(self.path)
+        parent = self.path.parent
         self.added = parent not in sys.path
         if self.added:
             sys.path.insert(1, parent)
 
-        self.pkg = os.path.basename(self.path)
+        self.pkg = self.path.name
         if name is None:
             self.name = self.pkg.capitalize()
         else:
@@ -83,8 +84,7 @@ def setAppDirs():
     try:
         for p in pf.appdirs:
             if p.added:
-                parent = os.path.dirname(p.path)
-                sys.path.remove(parent)
+                sys.path.remove(p.path.parent)
         print('SYSPATH IS NOW:', sys.path)
     except:
         pass
@@ -115,22 +115,17 @@ def checkAppdir(d):
 
     If successful, returns the path, else None
     """
-    if not os.path.exists(d):
-        try:
-            os.makedirs(d)
-        except:
-            return None
-
-    if not os.path.isdir(d):
+    d = Path(d)
+    try:
+        Path.mkdir(d,parents=True,exist_ok=True)
+    except:
         return None
 
-    initfile = os.path.join(d, '__init__.py')
-    if os.path.exists(initfile):
-        return os.path.dirname(initfile)
-
-    try:
-        f = open(initfile, 'w')
-        f.write("""#
+    initfile = d / '__init__.py'
+    if not initfile.exists():
+        try:
+            with initfile.open('w') as f:
+                f.write("""#
 \"\"\"pyFormex application directory.
 
 Do not remove this file. It is used by pyFormex to flag the parent
@@ -138,9 +133,12 @@ directory as a pyFormex application path.
 \"\"\"
 # End
 """)
-        f.close()
-        return os.path.dirname(initfile)
-    except:
+        except:
+            pass
+    if initfile.exists():
+        return d
+    else:
+        print("Invalid appdir %s" % d)
         return None
 
 
@@ -238,19 +236,19 @@ def detect(appdir):
     """
     # Detect, but do not load!!!!
     # because we are using this on import (before some applications can load)
-    appsdir = os.path.join(appdir,'.apps.dir')
-    if os.path.exists(appsdir):
-        with open(appsdir,'r') as fil:
+    appdir = Path(appdir)
+    appsdirfile = appdir / '.apps.dir'
+    if appsdirfile.exists():
+        with appsdirfile.open('r') as fil:
             apps = fil.readlines()
             return [ a.strip('\n').strip() for a in apps ]
     else:
         files = utils.listTree(appdir, listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
-        apps = [ os.path.basename(f) for f in files ]
-        apps = [ os.path.splitext(f)[0] for f in apps if f[0] not in '._' ]
+        apps = [ f.stem for f in files if f.stem[0] not in '._' ]
         return sorted(apps)
 
 
-_available_apps = detect(os.path.dirname(__file__))
+#_available_apps = detect(os.path.dirname(__file__))
 
 
 # End
