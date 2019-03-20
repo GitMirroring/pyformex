@@ -282,7 +282,8 @@ def editFile(fn,exist=False):
     """
     print("Edit File: %s" % fn)
     if pf.cfg['editor']:
-        if exist and not os.path.exists(fn):
+        fn = Path(fn)
+        if exist and not fn.exists():
             return
         utils.system('%s %s' % (pf.cfg['editor'], fn),wait=False)
     else:
@@ -395,11 +396,12 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
     """
     if cur is None:
         cur = pf.cfg['workdir']
-    if os.path.isdir(cur):
+    cur = Path(cur)
+    if cur.is_dir():
         fn = ''
     else:
-        fn = os.path.basename(cur)
-        cur = os.path.dirname(cur)
+        fn = cur.name
+        cur = cur.parent
     if filter == 'pgf':
         w = widgets.GeometryFileDialog(cur, filter, exist, compr=compr, caption=caption,sidebar=sidebar,**kargs)
     else:
@@ -429,7 +431,6 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
                 cur = fn[0]
             else:
                 cur = fn
-            cur = os.path.dirname(cur)
             chdir(cur)
     pf.GUI.update()
     pf.app.processEvents()
@@ -447,6 +448,7 @@ def askFilename(*args,**kargs):
     """
     res = askFile(*args,**kargs)
     if res:
+        # TODO: this should return a Path
         return res['fn']
     else:
         return None
@@ -476,21 +478,24 @@ def askDirname(path=None,change=True,byfile=False,caption=None):
     """
     if path is None:
         path = pf.cfg['workdir']
-    if not os.path.isdir(path):
-        path = os.path.dirname(path)
+    path = Path(path)
+    if not path.is_dir():
+        path = path.parent
     if byfile:
         dirmode = 'auto'
     else:
         dirmode = True
     fn = widgets.FileDialog(path, '*', dir=dirmode,caption=caption).getFilename()
     if fn:
-        if not os.path.isdir(fn):
-            fn = os.path.dirname(fn)
+        fn = Path(fn)
+        if not fn.is_dir(fn):
+            fn = fn.parent
         if change:
             chdir(fn)
     pf.GUI.update()
     pf.app.processEvents()
-    return fn
+    # TODO: this should return a Path
+    return str(fn)
 
 
 def askImageFile(fn=None,compr=False):
@@ -504,12 +509,12 @@ def checkWorkdir():
 
     Returns True if the new workdir is writable.
     """
-    workdir = os.getcwd()
+    workdir = Path.cwd()
     ok = os.access(workdir, os.W_OK)
     if not ok:
         warning("Your current working directory (%s) is not writable. Change your working directory to a path where you have write permission." % workdir)
         askDirname()
-        ok = os.access(os.getcwd(), os.W_OK)
+        ok = os.access(Path.cwd(), os.W_OK)
     return ok
 
 
@@ -1216,15 +1221,16 @@ def exportWebGL(fn,createdby=50,**kargs):
     Returns the absolute pathname of the generated .html file.
     """
     from pyformex.plugins.webgl import WebGL
+    fn = Path(fn)
     print("Exporting current scene to %s" % fn)
+    curdir = Path.cwd()
     with busyCursor():
-        if os.path.isabs(fn):
-            chdir(os.path.dirname(fn))
-        fn = os.path.basename(fn)
-        name = utils.projectName(fn)
+        chdir(fn)
+        name = utils.projectName(fn.name)
         W = WebGL(name=name,**kargs)
         W.addScene(name)
         fn = W.export(createdby=createdby)
+    chdir(curdir)
     return fn
 
 
@@ -2270,7 +2276,7 @@ def setTriade(on=None,pos='lb',siz=50,triade=None):
             from pyformex import candy
             triade = candy.Axes(reverse=False)
         elif triade == 'man':
-            triade = Formex.read(os.path.join(pf.cfg['datadir'],'man.pgf'))
+            triade = Formex.read(pf.cfg['datadir'] / 'man.pgf')
         pf.canvas.setTriade(pos,siz,triade)
     else:
         pf.canvas.removeTriade()

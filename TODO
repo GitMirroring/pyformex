@@ -47,8 +47,14 @@ Each task can have the following keys:
 :rem(arks): Anything about the task that is worthwile sharing with others.
 
 
-Release 0.9
------------
+Release 1.1.0
+-------------
+
+**Remove all PY2 code**
+
+
+Release 1.2.0
+-------------
 
 **Add transparency to wires in smoothwire mode**
 
@@ -76,14 +82,6 @@ Release 0.9
     An unstructured quad mesher for more complex surface shapes could be
     based on subdivision.
 
-**Default focus**
-  :dev: bverheg
-  :sta: IDEA
-  :rem: Default focus should set camera distance based on the
-    largest cross dimension in the shortest viewport direction,
-    and use angle zooming to increase the image if the cross
-    section is not square and aligned with the viewport.
-
 **Export models to FEA/CFD simulation codes**
   :dev: bverheg, pmortier, francio
   :sta: There is already wide support for exporting to Abaqus input format.
@@ -102,35 +100,19 @@ Release 0.9
   :sta: PARTIAL
   :rem: These should be merged into a single Geometry menu.
 
-**Add a GRID option to the canvas**
-
 **Create PLANE objects**
   :dev: bverheg
   :sta: PARTIAL
 
-**Add an interactive command window to the GUI**
-  :dev: bverheg
-  :sta: PARTIAL
-  :rem: A single command line is available.
-
 **Replace the timeout functions with a TIMEOUT signal/slot**
 
-**Copy viewport defaults to newly added viewports**
-  :sta: TODO
 
-**Complete the Coords.fromfile and Formex.fromfile arguments**
-
-
-Release 0.9.1
+Release 1.3.0
 -------------
 
 **Finish the tutorial and user guide**
 
 **Set up procedures to follow up submitted bugs/questions**
 
-Release 1.0
------------
-
-**Conquer the world ;)**
 
 .. End

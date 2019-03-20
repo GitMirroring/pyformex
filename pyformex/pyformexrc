@@ -306,16 +306,16 @@ alphablend = 'trad' # One of 'trad', 'mult', 'add', 'sort', 'door'
 
 [help]
 htmldir = pyformexdir / 'doc' / 'html'
-localdoc = htmldir / "index.html"
-refman = htmldir / "refman.html"
-tutorial = htmldir / "tutorial.html"
-index = htmldir / "genindex.html"
-modindex = htmldir / "py-modindex.html"
-running = htmldir / "running.html"
-readme = pyformexdir / "doc" / "README"
-notes = pyformexdir / "doc" / "ReleaseNotes"
-license = pyformexdir / "doc" / "COPYING"
-style = pyformexdir / "doc" / "STYLE"
+localdoc = htmldir / 'index.html'
+refman = htmldir / 'refman.html'
+tutorial = htmldir / 'tutorial.html'
+index = htmldir / 'genindex.html'
+modindex = htmldir / 'py-modindex.html'
+running = htmldir / 'running.html'
+readme = pyformexdir / 'doc' / 'README'
+notes = pyformexdir / 'doc' / 'ReleaseNotes'
+license = pyformexdir / 'doc' / 'COPYING'
+style = pyformexdir / 'doc' / 'STYLE'
 website = "http://pyformex.org"
 webdoc = website+"/doc-1.0"
 projpage = "http://savannah.nongnu.org/projects/pyformex/"

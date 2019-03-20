@@ -47,6 +47,7 @@ def help(page=None):
     """
     if not page:
         page = pf.cfg['help/manual']
+    print("DEBUG: help %s" % page)
     if page.startswith('http:') or page.startswith('file:'):
         browser = pf.cfg['browser']
     else:
@@ -229,8 +230,8 @@ def searchIndex():
 
 
 
-DocsMenuData = [(k, help, {'data':v}) for k, v in pf.cfg['help/docs']]
-Docs2MenuData = [(k, draw.showFile, {'data':v}) for k, v in pf.cfg['help/docs2']]
+DocsMenuData = [(k, help, {'data':str(v)}) for k, v in pf.cfg['help/docs']]
+Docs2MenuData = [(k, draw.showFile, {'data':str(v)}) for k, v in pf.cfg['help/docs2']]
 LinksMenuData = [(k, showURL, {'data':v}) for k, v in pf.cfg['help/links']]
 
 MenuData = (_('&Help'),[
@@ -270,7 +271,7 @@ def DevLinksMenuData():
         ('re-structured text (reST)', 'http://docutils.sourceforge.net/rst.html')
         ]
     # Note : all option values are files or urls
-    return [(k, showFileOrURL, {'data':v}) for k, v in developer]
+    return [(k, showFileOrURL, {'data':str(v)}) for k, v in developer]
 
 
 ################### extra software installers ##################

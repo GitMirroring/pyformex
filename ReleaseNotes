@@ -55,6 +55,7 @@ could surprise the user, a warning hass been added. Conversion of your
 scripts from a 0.9.x version should therefore no be too difficult.
 
 Some of the most prominent changes:
+
 - a completely new rendering engine, making use of hardware graphics
   acceleration
 - graphic attributes on the geometric models, that allow for interactively
@@ -63,6 +64,7 @@ Some of the most prominent changes:
 - bug fixes, more input checking, performance improvements
 
 There are also some things still lacking:
+
 - most of the the user guide still needs to be written
 - the installation manual needs an update
 - the reference manual has already partly been revised but needs further work.
