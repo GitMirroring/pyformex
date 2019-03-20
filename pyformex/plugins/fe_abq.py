@@ -50,7 +50,7 @@ from pyformex import zip
 
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe import Model
-from pyformex.mydict import Dict, CDict
+from pyformex.mydict import Dict, CDict, returnNone
 import pyformex as pf
 from datetime import datetime
 import os, sys
@@ -1416,7 +1416,7 @@ def fmtSurfaceInteraction(prop):
         else: # changed on 040216, NOT yet working with all option (see example in fmtContactPair)
             # deepcopy of propertyDB with interaction fails
             out += "*Surface Interaction, name=%s\n" % (p.name)
-            if hasattr(p, 'cross_section') and p.cross_section is not None:
+            if p.cross_section is not None:
                 out += "%s\n" % p.cross_section
             if p.friction is not None:
                 if p.friction['data'][0] == 'rough':
@@ -1426,7 +1426,6 @@ def fmtSurfaceInteraction(prop):
 
         if p.surfacebehavior:
             out += "*Surface Behavior"
-            print("writing Surface Behavior")
             if p.noseparation == True:
                 out += ", no separation"
             if p.pressureoverclosure:
@@ -2103,6 +2102,7 @@ class Interaction(Dict):
     """
     def __init__(self, name, friction=None, surfacebehavior=None, surfaceinteraction=None, extra=None):
         utils.warn('warn_Interaction_changed')
+        Dict.__init__(self,default=returnNone)
 
         self.name = name
 
@@ -2119,6 +2119,7 @@ class Interaction(Dict):
         self.surfacebehavior = surfacebehavior
         self.surfaceinteraction=surfaceinteraction
         self.extra = extra
+
 
 def writeAmplitude(fil, prop):
     """Write Amplitude.

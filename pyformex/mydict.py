@@ -52,7 +52,7 @@ def cascade(d, key):
                     return cascade(v, key)
                 except KeyError:
                     pass
-        raise KeyError
+        raise
 
 
 
@@ -348,7 +348,7 @@ class CDict(Dict):
 
 if __name__ == '__main__':
 
-    from pyformex import pickle
+    import pickle
 
     global C, Cr, Cs
 
