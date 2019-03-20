@@ -505,7 +505,7 @@ def runScript(fn,argv=[]):
     t = Timer()
     msg = "Running script (%s)" % fn
     if pf.GUI:
-        pf.GUI.scripthistory.add(fn)
+        pf.GUI.scripthistory.add(str(fn))
         pf.GUI.board.write(msg, color='red')
     else:
         print(msg)

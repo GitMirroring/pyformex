@@ -148,9 +148,10 @@ class Board(QtWidgets.QTextEdit):
 def toggleAppScript():
     pf.debug("Toggle between app and script",pf.DEBUG.APPS)
     from pyformex import apps
-    appname = Path(pf.cfg['curfile'])
+    print("DEBUG: toggleAppScript: %s" % pf.cfg['curfile'])
+    appname = pf.cfg['curfile']
     if utils.is_script(appname):
-        path = appname.parent
+        path = Path(appname).parent
         appdir = apps.findAppDir(path)
         if appdir:
             appname = appname.stem

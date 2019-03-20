@@ -452,7 +452,9 @@ class AppMenu(menu.Menu):
 
         This function is executed when the menu item is selected.
         """
+        print("DEBUG: appMenu.run %s" % action)
         app = str(action.text())
+        print("%s in %s" % (app,self.files))
         if app in self.files:
             self.runApp(app, play=self.autoplay)
 
