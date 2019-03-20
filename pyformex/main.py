@@ -206,7 +206,7 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    print("DEBUG: pf.preffile: %s" % pf.preffile)
+    pf.debug("savePreferences to: %s" % pf.preffile,pf.DEBUG.CONFIG)
     if pf.preffile is None:
         return
 
@@ -468,7 +468,7 @@ def loadUserConfig():
     userprefs = [ f for f in userprefs if f.exists() ]
 
     if pf.options.config:
-        userprefs.append(Path.expanduser(pf.options.config))
+        userprefs.append(Path(pf.options.config).expanduser())
 
     if len(userprefs) == 0:
         # We should always have a place to store the user preferences
@@ -735,7 +735,7 @@ def processReportOptions():
         return True
 
     if pf.options.experimental:
-        sys.path.insert(1,os.path.join(pf.pyformexdir,'experimental'))
+        sys.path.insert(1,str(pf.pyformexdir / 'experimental'))
         showWhereIAm()
 
     if pf.options.whereami:

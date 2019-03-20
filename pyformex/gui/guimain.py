@@ -711,21 +711,16 @@ class Gui(QtWidgets.QMainWindow):
 
         appname is either an application module name or a script file.
         """
-        print(type(appname))
         is_app = appname != '' and not utils.is_script(appname)
-        print("DEBUG: is_app %s: %s" % (appname, is_app))
         if is_app:
-            print("DEBUG: check app %s: %s" % (appname, is_app))
             # application
             label = 'App:'
             name = appname
             from pyformex import apps
             app = apps.load(appname)
-            print("DEBUG: setcurfile %s" % app)
             if app is None:
                 self.canPlay = False
                 try:
-                    print("DEBUG: setcurfile %s" % appname)
                     self.canEdit = apps.findAppSource(appname).exists()
                 except:
                     self.canEdit = False
@@ -738,10 +733,9 @@ class Gui(QtWidgets.QMainWindow):
                     print("Could not find source of app '%s'" % app)
                     self.canEdit = False
         else:
-            print("DEBUG: check script %s: %s" % (appname, is_app))
             # script file
             label = 'Script:'
-            name = appname.name
+            name = Path(appname).name
             self.canPlay = self.canEdit = utils.is_pyFormex(appname) or appname.endswith('.pye')
 
         pf.prefcfg['curfile'] = appname
@@ -1500,22 +1494,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
 
     # Script/App menu
     if splash is not None:
-        splash.showMessage("Loading script/app menu");
+        splash.showMessage("Loading script/app menu")
     pf.GUI.scriptmenu = appMenu.createAppMenu(mode='script', parent=pf.GUI.menu, before='help')
     pf.GUI.appmenu = appMenu.createAppMenu(parent=pf.GUI.menu, before='help')
-
-
-    # BV: removed, because they are in the script/app menus,
-    # and the file menu is alredy very loaded
-
-    ## # Link History Menus also in the File menu
-    ## parent = pf.GUI.menu.item('file')
-    ## before = parent.item('---1')
-    ## if pf.GUI.apphistory:
-    ##     parent.insert_menu(pf.GUI.apphistory,before)
-
-    ## if pf.GUI.scripthistory:
-    ##     parent.insert_menu(pf.GUI.scripthistory,before)
 
     # Create databases
     createDatabases()

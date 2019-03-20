@@ -1233,43 +1233,6 @@ class InputButton(InputItem):
             self.setValue(val)
 
 
-class InputFilename(InputButton):
-    """A filename input item.
-
-    This is a button input field displaying a file name.
-    Clicking on the button pops up a file dialog.
-
-    Extra parameters:
-
-    - `filter`: the filter for the filenames to accept.
-      See askFilename.
-    - `exist`: boolean. Specifies whether the file should exist,
-      or a new one can be created (default).
-    - `preview`: an :class:`ImageView` widget, or another widget having
-      a `showImage` method. This can be used with image files to show a
-      preview of the selected file. In most cases the preview widget is
-      inserted in a dialog directly below the `InputFilename` field.
-
-    """
-    def __init__(self,name,value,filter='*',exist=False,preview=None,**kargs):
-        """Initialize the input item."""
-        kargs['func'] = InputFilename.changeFilename
-        self._filter = filter
-        self._exist = exist
-        self._preview = preview
-        InputButton.__init__(self,name,value,**kargs)
-
-
-    def changeFilename(self):
-        """Pop up a FileDialog to change the filename"""
-        from pyformex.gui.draw import askFilename
-        fn = askFilename(self.value(), filter=self._filter, exist=self._exist)
-        if fn:
-            self.setValue(fn)
-            if self._preview:
-                self._preview.showImage(fn)
-
-
 class InputColor(InputItem):
     """A color input item.
     Creates a new color input field with a label in front.
@@ -1345,6 +1308,43 @@ class InputFont(InputItem):
         if font:
             self.setValue(font.toString())
             #pf.GUI.setFont(font)
+
+
+class InputFilename(InputButton):
+    """A filename input item.
+
+    This is a button input field displaying a file name.
+    Clicking on the button pops up a file dialog.
+
+    Extra parameters:
+
+    - `filter`: the filter for the filenames to accept.
+      See askFilename.
+    - `exist`: boolean. Specifies whether the file should exist,
+      or a new one can be created (default).
+    - `preview`: an :class:`ImageView` widget, or another widget having
+      a `showImage` method. This can be used with image files to show a
+      preview of the selected file. In most cases the preview widget is
+      inserted in a dialog directly below the `InputFilename` field.
+
+    """
+    def __init__(self,name,value,filter='*',exist=False,preview=None,**kargs):
+        """Initialize the input item."""
+        kargs['func'] = InputFilename.changeFilename
+        self._filter = filter
+        self._exist = exist
+        self._preview = preview
+        InputButton.__init__(self,name,value,**kargs)
+
+
+    def changeFilename(self):
+        """Pop up a FileDialog to change the filename"""
+        from pyformex.gui.draw import askFilename
+        fn = askFilename(self.value(), filter=self._filter, exist=self._exist)
+        if fn:
+            self.setValue(fn)
+            if self._preview:
+                self._preview.showImage(fn)
 
 
 class InputFile(InputItem):
@@ -2433,7 +2433,7 @@ class ArrayModel(QtCore.QAbstractTableModel):
                     value, ok = value.toDouble()
                 elif k == 'i':
                     #value,ok = value.toInt()
-                    print(type(value))
+                    #print(type(value))
                     value, ok = int(value), True
                 else:
                     ok = False
@@ -3539,8 +3539,8 @@ class ImageView(QtWidgets.QLabel):
 
 # Deprecated aliases
 
-FileSelection = FileDialog
-GeometryFileSelection = GeometryFileDialog
+#FileSelection = FileDialog
+#GeometryFileSelection = GeometryFileDialog
 
 # initialize custom colors in color dialog
 custom_colors = None

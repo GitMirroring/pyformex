@@ -65,7 +65,7 @@ class AppDir(object):
         parent = self.path.parent
         self.added = parent not in sys.path
         if self.added:
-            sys.path.insert(1, parent)
+            sys.path.insert(1, str(parent))
 
         self.pkg = self.path.name
         if name is None:
@@ -84,7 +84,7 @@ def setAppDirs():
     try:
         for p in pf.appdirs:
             if p.added:
-                sys.path.remove(p.path.parent)
+                sys.path.remove(str(p.path.parent))
         print('SYSPATH IS NOW:', sys.path)
     except:
         pass
@@ -177,12 +177,13 @@ def findAppSource(app):
     would be loaded from, without actually loading the module. This can
     be used to load the source file when the application can not be loaded.
     """
-    print("DEBUG: findAppSource %s" % app)
     from types import ModuleType
     if isinstance(app, (str,ModuleType)):
-        return pf.findModuleSource(app)
+        print("DEBUG: %s, %s" % (app,type(app)))
+        print("DEBUG: syspath=%s" % sys.path)
+        return Path(pf.findModuleSource(app))
     else:
-        raise ValueError("app shouold be a module or a module name")
+        raise ValueError("app should be a module or a module name")
 
 
 def unload(appname):
@@ -231,10 +232,13 @@ def detect(appdir):
     appdir = Path(appdir)
     appsdirfile = appdir / '.apps.dir'
     if appsdirfile.exists():
+        pf.debug("Detect apps: read %s" % appsdirfile,pf.DEBUG.APPS)
         with appsdirfile.open('r') as fil:
             apps = fil.readlines()
             return [ a.strip('\n').strip() for a in apps ]
     else:
+        pf.debug("Detect apps: scan %s" % appdir,pf.DEBUG.APPS)
+
         files = utils.listTree(appdir, listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
         apps = [ f.stem for f in files if f.stem[0] not in '._' ]
         apps = sorted(apps)

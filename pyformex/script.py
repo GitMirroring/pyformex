@@ -48,6 +48,7 @@ import shutil
 ################ pyFormex modules
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import formex
 from pyformex import geomfile
 from pyformex import utils
@@ -362,7 +363,7 @@ def playScript(scr,name=None,filename=None,argv=[],pye=False):
     #starttime = time.clock()
     try:
         pf.interpreter.locals.update(g)
-        pf.interpreter.runsource(scr, filename, 'exec')
+        pf.interpreter.runsource(scr, str(filename), 'exec')
 
     except SystemExit:
         print ("EXIT FROM SCRIPT")
@@ -449,10 +450,10 @@ def checkPrintSyntax(filename):
     attempted.
     Raises an exception if an error is found and no correction attempted.
     """
-    with open(filename, 'r') as f:
+    with Path(filename).open('r') as f:
         try:
             script = f.read()
-            scr = compile(script, filename, 'exec')
+            scr = compile(script, str(filename), 'exec')
             return scr
         except SyntaxError as err:
             if re.compile('.*print +[^ (]').match(err.text):
@@ -499,6 +500,7 @@ def runScript(fn,argv=[]):
     argv. This variable can be changed by the script and the resulting argv
     is returned to the caller.
     """
+    fn = Path(fn)
     from pyformex.timer import Timer
     t = Timer()
     msg = "Running script (%s)" % fn
@@ -516,7 +518,7 @@ def runScript(fn,argv=[]):
         # TODO: if scr is a compiled object, we could just execute it
         #
 
-    res = playScript(open(fn, 'r'), fn, fn, argv, pye)
+    res = playScript(Path(fn).open('r'), fn, fn, argv, pye)
     pf.debug("  Arguments left after execution: %s" % argv, pf.DEBUG.SCRIPT)
     msg = "Finished script %s in %s seconds" % (fn, t.seconds())
     if pf.GUI:
@@ -563,7 +565,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
 
             from pyformex.gui import draw
             fn = apps.findAppSource(appname)
-            if os.path.exists(fn):
+            if fn.exists():
                 errmsg += "\n\nYou may try executing the application as a script,\n  or you can load the source file in the editor."
                 res = draw.ask(errmsg, choices=['Run as script', 'Load in editor', "Don't bother"])
                 if res[0] in 'RL':
@@ -778,17 +780,17 @@ def chdir(path,create=False):
     for persistence between pyFormex invocations.
 
     """
-    path = os.path.expanduser(path)
-    if os.path.exists(path):
-        if not os.path.isdir(path):
-            path = os.path.dirname(os.path.abspath(path))
+    path = Path(path).expanduser()
+    if path.exists():
+        if not path.is_dir():
+            path = path.resolve().parent
     else:
         if create:
             mkdir(path)
         else:
             raise OsError("The path %s does not exist" % path)
     try:
-        os.chdir(path)
+        os.chdir(str(path))
         setPrefs({'workdir':path}, save=True)
     except:
         pass
@@ -801,7 +803,7 @@ def pwdir():
     """Print the current working directory.
 
     """
-    print("Current workdir is %s" % os.getcwd())
+    print("Current workdir is %s" % Path.cwd())
 
 
 def mkdir(path, clear=False, new=False):
@@ -838,21 +840,21 @@ def mkdir(path, clear=False, new=False):
     - `new` is True, and the path exists.
 
     """
-    path = os.path.expanduser(path)
-    if new and os.path.exists(path):
-        raise OsError("Path already exists: %s" % path)
-    if clear:
-        if os.path.isdir(path):
-            shutil.rmtree(path)
+    path = Path(path).expanduser()
+    if new and path.exists():
+        raise RuntimeError("Path already exists: %s" % path)
+    if clear and path.exists():
+        if path.is_dir():
+            shutil.rmtree(str(path))
         else:
-            os.remove(path)
+            path.unlink()
     if sys.hexversion >= 0x03040100:
         os.makedirs(path, exist_ok=not new)
     else:
         try:
-            os.makedirs(path)
+            path.mkdir(parents=True,exist_ok=False)
         except OSError:
-            if not os.path.isdir(path):
+            if not path.is_dir():
                 raise
 
 
@@ -860,7 +862,7 @@ def mkpdir(path):
     """Make sure the parent directory of path exists.
 
     """
-    return mkdir(os.path.dirname(path))
+    return mkdir(path.parent)
 
 
 

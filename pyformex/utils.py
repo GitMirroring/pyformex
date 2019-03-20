@@ -1107,30 +1107,6 @@ def matchAll(regexps, target):
     return matchCount(regexps, target) == len(regexps)
 
 
-def pathWalk(top, topdown=False, followlinks=False):
-    """Walk a directory path, returning files and subdirs
-
-    This works like Python os.walk, but yields Path() instances instead
-    of str.
-    """
-    names = list(top.iterdir())
-
-    dirs = (node for node in names if node.is_dir())
-    nondirs =(node for node in names if not node.is_dir())
-
-    if topdown:
-        yield top, dirs, nondirs
-
-    for name in dirs:
-        if followlinks or not name.is_symlink():
-            for x in path_walk(name, topdown, followlinks):
-                yield x
-
-    if not topdown:
-        yield top, dirs, nondirs
-
-
-
 def listDir(path):
     """List the contents of the specified directory path.
 
@@ -1138,7 +1114,17 @@ def listDir(path):
     in the path, and files is the list of files. Either of the lists can be
     empty. If the path does not exist or is not accessible, two empty
     lists are returned.
+
+    Examples
+    --------
+    >>> dirs, files = listDir(pf.pyformexdir)
+    >>> 'pyformex' in files
+    True
+    >>> 'gui' in dirs
+    True
     """
+    if pf.PY2:
+        path = str(path)
     try:
         return next(os.walk(path))[1:]
     except:

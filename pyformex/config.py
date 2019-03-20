@@ -74,7 +74,7 @@ def formatDict(d):
             if isString(v):
                 s += "%s = %r\n" % (k, v)
             elif isinstance(v,Path):
-                s += "%s = Path('%s')\n" % (k,v)
+                s += "%s = '%s'\n" % (k,v)
             else:
                 s += "%s = %s\n" % (k, v)
     return s
@@ -159,7 +159,7 @@ class Config(Dict):
             self.update(data)
         elif data:
             self.read(data)
-        self.filename = None
+        self._filename = None
 
 
     def update(self,data={},name=None,removeLocals=False):
@@ -193,8 +193,8 @@ class Config(Dict):
 
 
     def _read_error(self, lineno, line):
-        if self.filename:
-            where = 'config file %s,' % filename
+        if self._filename:
+            where = 'config file %s,' % self._filename
         else:
             where = ''
         raise RuntimeError('Error in %s line %d:\n%s' % (where, lineno, line))
@@ -214,17 +214,17 @@ class Config(Dict):
             Returns the Config self, update with the settings read from
             the specified file.
         """
-        self.filename = Path(filename)
-        with self.filename.open('r') as fil:
+        self._filename = Path(filename)
+        with self._filename.open('r') as fil:
             return self.read(fil,debug=debug)
 
 
-    def read(self,fil,debug=False):
+    def read(self,txt,debug=False):
         """Read a configuration from a file or text
 
-        `fil` is a sequence of strings. Any type that allows a loop like
-        ``for line in fil:``
-        to iterate over its text lines will do. This could be a file type, or
+        `txt` is a sequence of strings. Any type that allows a loop like
+        ``for line in txt:``
+        to iterate over its text lines will do. This could be an open file, or
         a multiline text after splitting on '\\n'.
 
         The function will try to react intelligently if a string is passed as
@@ -238,11 +238,11 @@ class Config(Dict):
         """
         globals().update(self)
         PosixPath = Path
-        if isinstance(fil, str) and '\n' in fil:
+        if isinstance(txt, str) and '\n' in txt:
             # It is a multiline string: config text
             # Convert to list of strings
-            filename = None
-            fil = fil.split('\n')
+            self._filename = None
+            txt = txt.split('\n')
         else:
             # It is an open file or list of strings
             pass
@@ -252,7 +252,7 @@ class Config(Dict):
         lineno = 0
         continuation = False
         comments = False
-        for line in fil:
+        for line in txt:
             lineno += 1
             ls = line.strip()
             if comments:
@@ -383,7 +383,6 @@ class Config(Dict):
         Python statements (or comments) and that they contain the needed
         line separators, if you want to be able to read it back.
         """
-        print("DEBUG: config.write to filename %s" % filename)
         filename = Path(filename)
         with filename.open('w' if PY3 else 'wb') as fil:
             fil.write(header)
