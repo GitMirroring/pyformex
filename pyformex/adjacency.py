@@ -122,12 +122,13 @@ def _reduceAdjacency(adj):
     """
     adj = at.checkArray(adj, ndim=2)
     n = adj.shape[0]
-    adj[adj == np.arange(n).reshape(n, -1)] = -1 # remove the item i
-    adj.sort(axis=1)
-    adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1 #remove duplicate items
-    adj.sort(axis=1)
-    maxc = adj.max(axis=0) # find maximum per column
-    adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
+    if n > 0:
+        adj[adj == np.arange(n).reshape(n, -1)] = -1 # remove the item i
+        adj.sort(axis=1)
+        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1 #remove duplicate items
+        adj.sort(axis=1)
+        maxc = adj.max(axis=0) # find maximum per column
+        adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
     return adj
 
 
@@ -156,7 +157,7 @@ class Adjacency(np.ndarray):
     # we have to put the signature of the object creation explicitely
     # in the first line of the docstring.
     #
-    """ Adjacency(data=[],dtyp=None,copy=False,ncon=0,normalize=True)
+    """ Adjacency(data=[],dtyp=None,copy=False,normalize=True)
 
     A class for storing and handling adjacency tables.
 
@@ -200,20 +201,11 @@ class Adjacency(np.ndarray):
         If True, the data are copied. The default setting will try to use
         the original data if possible, e.g. if ``data`` is a correctly shaped
         and typed :class:`numpy.ndarray`.
-    ncon: int, optional
-        Row length of the data. Can be specified to force a check on the
-        row length, or to set the row length for an empty Adjacency.
     normalize: bool, optional
         If True (default) the Adjacency will be normalized at creation time.
     allow_self: bool, optional
         If True, connections of elements with itself are allowed. The default
         (False) will remove self-connections when the table is normalized.
-
-    Raises
-    ------
-    ValueError
-        If ``ncon`` is provided and the specified ``data`` do not match the
-        specified row length.
 
     Warning
     -------
@@ -236,19 +228,15 @@ class Adjacency(np.ndarray):
     5
     >>> A.maxcon()
     3
+    >>> Adjacency([[]])
+    Adjacency([], shape=(1, 0))
     """
-    def __new__(clas,data=[],dtyp=None,copy=False,ncon=0,normalize=True,allow_self=False,bidirectional=False,check_max=True):
+    def __new__(clas,data=[],dtyp=None,copy=False,normalize=True,allow_self=False,bidirectional=False,check_max=True):
         """Create a new Adjacency table."""
 
         # Turn the data into an array, and copy if requested
         ar = np.array(data, dtype=dtyp, copy=copy)
-        if ar.ndim < 2:
-            if ncon > 0:
-                ar = ar.reshape(-1, ncon)
-            else:
-                ar = ar.reshape(-1, 1)
-
-        elif ar.ndim > 2:
+        if ar.ndim != 2:
             raise ValueError("Expected 2-dim data")
 
         # Make sure dtype is an int type
@@ -260,11 +248,8 @@ class Adjacency(np.ndarray):
             maxval = ar.max()
             if check_max and maxval > ar.shape[0]-1:
                 raise ValueError("Too large element number (%s) for number of rows(%s)" % (maxval, ar.shape[0]))
-            if ncon > 0 and ar.shape[1] != ncon:
-                raise ValueError("Expected data with %s columns" % ncon)
         else:
             maxval = -1
-            ar = ar.reshape(0, ncon)
 
         # Transform 'subarr' from an ndarray to our new subclass.
         ar = ar.view(clas)

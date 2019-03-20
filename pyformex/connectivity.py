@@ -981,6 +981,8 @@ class Connectivity(np.ndarray):
                    [-1, -1, -1, -1],
                    [-1, -1,  2,  5],
                    [-1, -1,  2,  4]])
+        >>> Connectivity([[0,1,],[2,3]]).adjacency('e')
+        Adjacency([], shape=(2, 0))
         """
         adj = getattr(self,kind+'adj')
         if adj is not None:

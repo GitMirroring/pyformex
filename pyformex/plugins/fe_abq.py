@@ -214,9 +214,10 @@ def fmtOptions(**kargs):
     by case, both will appear in the output with the same keyword.
     Also note that the order in which the options appear is unspecified.
 
-    Examples:
-      >>> print(fmtOptions(var_a = 123., var_B = '123.', Var_C = ''))
-      , VAR C, VAR B=123., VAR A=123.0
+    Examples
+    --------
+    >>> print(fmtOptions(var_a = 123., var_B = '123.', Var_C = ''))
+    , VAR A=123.0, VAR B=123., VAR C
 
     """
     return ''.join([ fmtOption(k,v) for k,v in kargs.items() ])
@@ -412,6 +413,7 @@ def fmtPart(name='Part-1'):
 #########################################################
 materialswritten=[]
 
+
 def fmtMaterial(mat):
     """Write a material section.
 
@@ -465,7 +467,10 @@ def fmtMaterial(mat):
       number of constants specified.
     - temp (opt): temperature at which these constants are valid. If omitted,
       temperature is set to 0.0 degrees.
-    - testdata:
+    - testdata (opt): list. The first item of the list is one of 'UNIFORM', 'PLANAR', BIAXIAL'.
+      The second item of the list is the array of values of the test data shaped as
+      they should be written in the input file. The third item is optional. It is a
+      an integer representing the smooth factor of the data (see Abaqus manual).
 
     'ANISOTROPIC HYPERELASTIC': has a required key 'model':
 
@@ -573,39 +578,43 @@ def fmtMaterial(mat):
     elif elasticity == 'hyperelastic':
         model = mat.model.lower()
         order = mat.order
-        nconst = len(constants)
-        if order is None:
-            if model == 'ogden':
-                order = nconst // 3
-            elif model == 'polynomial':
-                order = (isqrt(25+8*nconst)-5) // 2
-            elif model  == 'reduced polynomial':
-                order = nconst // 2
-        # required number of constants (not including the temp)
-        if model == 'ogden':
-            mconst = 3*order
-        elif model == 'polynomial':
-            mconst = ((order+1)*(order+2)) // 2 - 1 + order
-        elif model  == 'reduced polynomial':
-            mconst = 2*order
-        else:
-            mconst = nconst
-            print('For hyperelastic material, %s model, the number of constants is not checked' % model)
 
-        if mconst != nconst:
-            raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
+        if mat.constants is not None:
+            nconst = len(constants)
+            if order is None:
+                if model == 'ogden':
+                    order = nconst // 3
+                elif model == 'polynomial':
+                    order = (isqrt(25+8*nconst)-5) // 2
+                elif model  == 'reduced polynomial':
+                    order = nconst // 2
+            # required number of constants (not including the temp)
+            if model == 'ogden':
+                mconst = 3*order
+            elif model == 'polynomial':
+                mconst = ((order+1)*(order+2)) // 2 - 1 + order
+            elif model  == 'reduced polynomial':
+                mconst = 2*order
+            else:
+                mconst = nconst
+                print('For hyperelastic material, %s model, the number of constants is not checked' % model)
+
+            if mconst != nconst:
+                raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
 
         # add the temperature constant
 
-        if mat.temp is None:
-            temp = 0.0
-        else:
-            temp = float(mat.temp)
-        constants = np.concatenate([constants,[temp]])
+            if mat.temp is None:
+                temp = 0.0
+            else:
+                temp = float(mat.temp)
+            constants = np.concatenate([constants,[temp]])
 
         cmd = Command('HYPERELASTIC',mat.model)
         if order is not None:
             cmd.add(N=order)
+        if mat.testdata is not None:
+            cmd.add(TEST_DATA_INPUT='')
 
     elif elasticity == 'anisotropic hyperelastic':
         cmd = Command('ANISOTROPIC HYPERELASTIC',mat.model)
@@ -625,6 +634,14 @@ def fmtMaterial(mat):
         cmd.add(data=constants)
 
     out += cmd.out
+
+    if elasticity == 'hyperelastic':
+        if mat.testdata is not None:
+            cmd = Command('%s TEST DATA'%mat.testdata[0],data=mat.testdata[1])
+            if len(mat.testdata) == 3:
+                cmd.add(SMOOTH=mat.testdata[2])
+            out += cmd.out
+
 
     if mat.density is not None:
         out += Command('DENSITY',data=[float(mat.density)]).out
