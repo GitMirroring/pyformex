@@ -181,7 +181,11 @@ def findAppSource(app):
     #print("DEBUG: %s, %s" % (app,type(app)))
     if isinstance(app, (str,ModuleType)):
         #print("DEBUG: syspath=%s" % sys.path)
-        return Path(pf.findModuleSource(app))
+        path = pf.findModuleSource(app)
+        if path:
+            return Path(path)
+        else:
+            return None
     else:
         raise ValueError("app should be a module or a module name")
 

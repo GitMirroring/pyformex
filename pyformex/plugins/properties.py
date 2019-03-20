@@ -30,6 +30,7 @@ from __future__ import absolute_import, division, print_function
 
 
 import pyformex as pf
+from pyformex import Path
 from pyformex.flatkeydb import FlatDB
 from pyformex.mydict import Dict, CDict
 from pyformex.arraytools import *
@@ -88,7 +89,7 @@ class Database(Dict):
         FlatDB constructor.
         """
         mat = FlatDB(*args,**kargs)
-        mat.readFile(filename)
+        mat.readFile(str(filename))
         for k, v in mat.items():
             self[k] = Dict(v)
 
@@ -107,7 +108,7 @@ class MaterialDB(Database):
         Database.__init__(self, {})
         if data == '':
             data = pf.cfg.get('prop/matdb', {})
-        if isinstance(data, str):
+        if isinstance(data, (str,Path)):
             self.readDatabase(data, ['name'], beginrec='material', endrec='endmaterial')
         elif isinstance(data, dict):
             self.update(data)
@@ -129,7 +130,7 @@ class SectionDB(Database):
         Database.__init__(self, {})
         if data == '':
             data = pf.cfg.get('prop/secdb', {})
-        if isinstance(data, str):
+        if isinstance(data, (str,Path)):
             self.readDatabase(data, ['name'], beginrec='section', endrec='endsection')
         elif isinstance(data, dict):
             self.update(data)

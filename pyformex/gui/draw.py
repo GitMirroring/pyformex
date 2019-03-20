@@ -144,7 +144,7 @@ def ask(question,choices=None,**kargs):
 
 def ack(question,**kargs):
     """Show a Yes/No question and return True/False depending on answer."""
-    return ask(question,['No', 'Yes'],**kargs) == 'Yes'
+    return ask(question,['Yes', 'No'],**kargs) == 'Yes'
 
 
 def showText(text,itemtype='text',actions=[('OK', None)],modal=True,mono=False):
@@ -431,7 +431,7 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
                 cur = fn[0]
             else:
                 cur = fn
-            chdir(cur)
+            chdir(Path(cur).parent)
     pf.GUI.update()
     pf.app.processEvents()
     _dialog_result = res

@@ -780,6 +780,7 @@ def chdir(path,create=False):
     for persistence between pyFormex invocations.
 
     """
+    print("DEBUG: %s (%s)" % (path,type(path)))
     path = Path(path).expanduser()
     if path.exists():
         if not path.is_dir():
