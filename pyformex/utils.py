@@ -1639,6 +1639,7 @@ def gzip(filename,gzipped=None,remove=True,level=5,compr='gz'):
 
     Returns the name of the compressed file.
     """
+    filename = str(filename)
     if gzipped is None:
         gzipped = filename+'.'+compr
     if compr == 'gz':
@@ -1682,10 +1683,10 @@ def gunzip(filename,unzipped=None,remove=True,compr='gz'):
 
     Returns the name of the decompressed file.
     """
-    if filename.endswith('.gz'):
-        compr = 'gz'
-    if filename.endswith('.bz2'):
-        compr = 'bz2'
+    filename = Path(filename)
+    if filename.suffix in ['.gz', '.bz2']:
+        compr = filename.suffix[1:]
+    filename = str(filename)
     if compr == 'gz':
         import gzip
         gz = gzip.GzipFile(filename, 'rb')
@@ -1773,10 +1774,12 @@ class File(object):
     """
 
     def __init__(self,filename,mode,compr=None,level=5,delete_temp=True):
-        if filename.endswith('.gz') and compr is None:
-            compr = 'gz'
-        if filename.endswith('.bz2') and compr is None:
-            compr = 'bz2'
+        """Initialize the File instance"""
+        filename = Path(filename)
+        if compr is None:
+            if filename.suffix in ['.gz', '.bz2']:
+                # A recognized compression format
+                compr = filename.suffix[1:]
 
         self.name = filename
         self.tmpfile = None

@@ -1059,7 +1059,7 @@ def selectImage(extra_items=[]):
     from pyformex.plugins.imagearray import resizeImage
 
     # some default values
-    filename = getcfg('datadir')+'/butterfly.png'
+    filename = getcfg('datadir') / 'butterfly.png'
     w, h = 200, 200
     image = None # the loaded image
     diag = None # the image dialog

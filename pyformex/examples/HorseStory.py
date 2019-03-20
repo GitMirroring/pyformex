@@ -54,7 +54,7 @@ def run():
 
     say('A Horse Story...')
     y -= 10
-    F = Formex.read(getcfg('datadir')+'/horse.pgf')
+    F = Formex.read(getcfg('datadir') / 'horse.pgf')
     A = draw(F)
     pause()
 

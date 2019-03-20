@@ -87,7 +87,7 @@ def run():
     setDrawOptions({'bbox':None})
 
     # read the model of the horse
-    F = Formex.read(getcfg('datadir')+'/horse.pgf')
+    F = Formex.read(getcfg('datadir') / 'horse.pgf')
     # make sure it is centered
     F = F.centered()
     # scale it to unity size and head it in the x-direction

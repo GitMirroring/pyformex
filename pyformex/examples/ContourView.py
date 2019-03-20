@@ -58,7 +58,7 @@ def run():
     resetAll()
     smooth()
     clear()
-    S = TriSurface.read(getcfg('datadir')+'/horse.off')
+    S = TriSurface.read(getcfg('datadir') / 'horse.off')
     perspective(False)
     SA = draw(S)
     setDrawOptions(view='cur',bbox=None)

@@ -48,7 +48,7 @@ def run():
     smooth()
     lights(True)
 
-    S = TriSurface.read(getcfg('datadir')+'/horse.off')
+    S = TriSurface.read(getcfg('datadir') / 'horse.off')
     SA = draw(S)
 
     res = askItems([

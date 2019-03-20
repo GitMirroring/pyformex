@@ -83,13 +83,13 @@ def run():
     scaled_image = None
 
     # read the teapot surface
-    T = TriSurface.read(getcfg('datadir')+'/teapot.off')
+    T = TriSurface.read(getcfg('datadir') / 'teapot.off')
     xmin, xmax = T.bbox()
     T= T.trl(-T.center()).scale(4./(xmax[0]-xmin[0])).setProp(2)
     draw(T)
 
     # default image file
-    dfilename = getcfg('datadir')+'/benedict_6.jpg'
+    dfilename = getcfg('datadir') / 'benedict_6.jpg'
     viewer = ImageView(dfilename, maxheight=200)
 
     res = askItems([

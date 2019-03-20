@@ -102,7 +102,7 @@ class Axes(List):
 
 
 def Horse():
-    return TriSurface.read(getcfg('datadir')+'/horse.off')
+    return TriSurface.read(getcfg('datadir') / 'horse.off')
 
 
 # End

@@ -3514,6 +3514,7 @@ class ImageView(QtWidgets.QLabel):
         if isinstance(image, QImage):
             filename = None
         else:
+            filename = image
             image = QImage(filename)
             if image.isNull():
                 try:

@@ -128,7 +128,7 @@ def remove_pyFormex(pyformexdir, executable):
     scripts = [ p for p in scripts if p.exists() ]
     datadir = prefixdir / 'share'
     #print("datadir = %s" % datadir)
-    data = utils.prefixFiles(datadir+'/man/man1', [
+    data = utils.prefixFiles(datadir / 'man/man1', [
         'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
         'gtscoarsen.1', 'gtsinside.1', 'gtsrefine.1', 'gtsset.1',
         'gtssmooth.1'])

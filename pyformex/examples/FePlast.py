@@ -234,7 +234,7 @@ def run():
 
     data = AbqData(FEM, prop=P, steps=simsteps, res=result, initial=['init'])
 
-    fn = askNewFilename(pf.cfg['workdir']+'/feplast1.inp', filter='inp')
+    fn = askNewFilename(pf.cfg['workdir'] / 'feplast1.inp', filter='inp')
 
 
     if fn:
