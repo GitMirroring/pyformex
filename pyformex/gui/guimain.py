@@ -42,7 +42,7 @@ from pyformex import software
 software.checkModule('pyopengl', fatal=True)
 
 from pyformex.gui import (
-    signals, QtCore, QtGui, QtWidgets, Pixmap,
+    signals, QtCore, QtGui, QtWidgets, QPixmap,
     menu, appMenu,
     toolbar, viewport, guifunc, draw, widgets, drawlock, views,
     )
@@ -749,7 +749,7 @@ class Gui(QtWidgets.QMainWindow):
         self.enableButtons(self.actions, ['Step', 'Continue'], False)
         icon = 'ok' if self.canPlay else 'notok'
         iconpath = utils.findIcon(icon)
-        self.curfile.setIcon(QtGui.QIcon(Pixmap(iconpath)), 1)
+        self.curfile.setIcon(QtGui.QIcon(QPixmap(iconpath)), 1)
 
 
     def setcurdir(self):
@@ -1285,7 +1285,7 @@ def showSplash():
     splash_path = pf.cfg['gui/splash']
     if splash_path.exists():
         pf.debug('Loading splash %s' % splash_path, pf.DEBUG.GUI)
-        splashimage = Pixmap(splash_path)
+        splashimage = QPixmap(splash_path)
         splash = QtWidgets.QSplashScreen(splashimage)
         splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
         splash.setFont(QtGui.QFont("Helvetica", 20))

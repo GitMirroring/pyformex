@@ -509,12 +509,13 @@ def checkWorkdir():
 
     Returns True if the new workdir is writable.
     """
+    # TODO: it would be better to test this by creating/deleting a tempfile in it
     workdir = Path.cwd()
-    ok = os.access(workdir, os.W_OK)
+    ok = os.access(str(workdir), os.W_OK | os.X_OK)
     if not ok:
         warning("Your current working directory (%s) is not writable. Change your working directory to a path where you have write permission." % workdir)
         askDirname()
-        ok = os.access(Path.cwd(), os.W_OK)
+        ok = os.access(str(Path.cwd()), os.W_OK | os.X_OK)
     return ok
 
 

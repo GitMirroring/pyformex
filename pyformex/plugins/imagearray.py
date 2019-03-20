@@ -36,9 +36,8 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import gui
-from pyformex.gui import QtGui
+from pyformex.gui import QtGui, QImage
 
-QImage = QtGui.QImage
 QColor = QtGui.QColor
 
 if gui.bindings == 'pyside2':
@@ -332,10 +331,10 @@ def saveGreyImage(a, f, flip=True):
 
 if utils.checkModule('pil'):
 
-    from PIL import Image
-
     def imagefile2string(filename):
-        im = Image.open(filename)
+        # defer import for startup efficiency
+        import PIL
+        im = PIL.Image.open(filename)
         nx, ny = im.size[0], im.size[1]
         try:
             data = im.tostring("raw", "RGBA", 0, -1)
@@ -346,8 +345,6 @@ if utils.checkModule('pil'):
 
 
 if utils.checkModule('pydicom') or pf.sphinx:
-
-    import pydicom
 
     class DicomStack(object):
         """A stack of DICOM images.
@@ -377,6 +374,9 @@ if utils.checkModule('pydicom') or pf.sphinx:
         - `rejected`: list of rejected files.
 
         """
+        # defer import for startup efficiency
+        import pydicom
+
         class Object(object):
             """_A dummy object to allow attributes"""
             pass

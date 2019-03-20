@@ -65,9 +65,9 @@ def run():
     view('front')
 
     # read an image from pyFormex data
-    filename = os.path.join(getcfg('datadir'), 'butterfly')
+    filename = getcfg('datadir') / 'butterfly'
     print(filename)
-    im = QtGui.QImage(filename)
+    im = QImage(filename)
     if im.isNull():
         warning("Could not load image '%s'" % fn)
         return

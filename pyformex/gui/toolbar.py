@@ -29,7 +29,7 @@ from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex import utils
-from pyformex.gui import QtGui, Pixmap
+from pyformex.gui import QtGui, QPixmap
 from pyformex.gui import widgets
 
 
@@ -50,10 +50,10 @@ def addButton(toolbar,tooltip,icon,func,repeat=False,toggle=False,checked=False,
     - `icon1`: for a toggle button, icon to display when button is not checked.
     """
     iconset = QtGui.QIcon()
-    icon_on = Pixmap(utils.findIcon(icon))
+    icon_on = QPixmap(utils.findIcon(icon))
     iconset.addPixmap(icon_on, QtGui.QIcon.Normal, QtGui.QIcon.On)
     if toggle and icon0:
-        icon_off = Pixmap(utils.findIcon(icon0))
+        icon_off = QPixmap(utils.findIcon(icon0))
         iconset.addPixmap(icon_off, QtGui.QIcon.Normal, QtGui.QIcon.Off)
 
     a = toolbar.addAction(iconset, tooltip, func)

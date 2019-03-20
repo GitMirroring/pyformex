@@ -88,7 +88,7 @@ def run():
     view('front')
 
     # default image file
-    filename = getcfg('datadir')+'/butterfly.png'
+    filename = getcfg('datadir') / 'butterfly.png'
     image = None
     scaled_image = None
     w, h = 200, 200

@@ -30,7 +30,7 @@ from __future__ import absolute_import, division, print_function
 
 caption = "pyFormex Image Viewer"
 
-from pyformex.gui import QtCore, QtGui, QtWidgets, Pixmap
+from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 
 
 def tr(s):
@@ -89,7 +89,7 @@ class ImageViewer(QtWidgets.QMainWindow):
             if not filename:
                 return
 
-        image = QtGui.QImage(filename)
+        image = QImage(filename)
         if image.isNull():
             QtGui.QMessageBox.information(self, tr(caption), tr("Cannot load %1.").arg(filename))
             return

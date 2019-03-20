@@ -76,7 +76,7 @@ def run():
     #~ this is a workaround as the image array cannot be taken directly from the buffer
     tmpimg = utils.tempFile(suffix='.png').name
     saveImage(tmpimg)
-    im = QtGui.QImage(tmpimg)
+    im = QImage(tmpimg)
     imar = qimage2numpy(im, resize=(0, 0) ,order='RGB',flip=True,indexed=None,expand=None)[0]
 
     #~ Counting the number of pixels per color

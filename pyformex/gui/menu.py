@@ -36,7 +36,7 @@ from pyformex import utils
 from pyformex import script
 from pyformex.odict import OrderedDict
 
-from pyformex.gui import QtGui, QtCore, QtWidgets, Signal, Pixmap
+from pyformex.gui import QtGui, QtCore, QtWidgets, Signal, QPixmap
 
 # TODO: this should be removed!
 from pyformex.gui import *
@@ -278,7 +278,7 @@ class BaseMenu(object):
                     a = self.create_insert_action(txt, val, before)
                 for k, v in options.items():
                     if k == 'icon':
-                        a.setIcon(QtGui.QIcon(Pixmap(utils.findIcon(v))))
+                        a.setIcon(QtGui.QIcon(QPixmap(utils.findIcon(v))))
                     elif k == 'shortcut':
                         a.setShortcut(v)
                     elif k == 'tooltip':
@@ -460,7 +460,7 @@ class ActionList(object):
             icon = Path(icon)
             if not icon.exists():
                 raise ValueError('Icon %s not found' % icon)
-            icon = QtGui.QIcon(Pixmap(icon))
+            icon = QtGui.QIcon(QPixmap(icon))
         if text is None:
             text = name
         a = DAction(text, icon, name)

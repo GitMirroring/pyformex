@@ -63,7 +63,7 @@ def run():
     fn = res['fn']
     part = res['part']
 
-    im = QtGui.QImage(fn)
+    im = QImage(fn)
     if im.isNull():
         warning("Could not load image '%s'" % fn)
         return

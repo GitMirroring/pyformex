@@ -105,11 +105,18 @@ QtCore.QByteArray.toStr = QByteArrayToStr
 
 # Some Qt wrappers
 
-class Pixmap(QtGui.QPixmap):
+class QPixmap(QtGui.QPixmap):
     def __init__(self,*args):
         if isinstance(args[0],Path):
             args = (str(args[0]),) + args[1:]
         QtGui.QPixmap.__init__(self,*args)
+
+
+class QImage(QtGui.QImage):
+    def __init__(self,*args):
+        if isinstance(args[0],Path):
+            args = (str(args[0]),) + args[1:]
+        QtGui.QImage.__init__(self,*args)
 
 
 

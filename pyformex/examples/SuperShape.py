@@ -108,7 +108,7 @@ def drawSuperShape():
     smoothwire()
     if isinstance(color, str) and color.startswith('file:'):
         print("trying to convert color")
-        im = QtGui.QImage('Elevation-800.jpg')
+        im = QImage('Elevation-800.jpg')
         print(im)
         print(im.isNull())
         nx, ny = grid_size
