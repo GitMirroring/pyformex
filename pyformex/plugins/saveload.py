@@ -497,7 +497,7 @@ def split_PZF_keys(d):
                 if isinstance(d[k],np.ndarray) and d[k].size == 0:
                     d[k] = None
                 od[attr] = d[k]
-                if pf.PY3 and od[attr].dtype.kind == 'S':
+                if pf.PY3 and isinstance(od[attr],np.ndarray) and od[attr].dtype.kind == 'S':
                     # Convert bytes to unicode in Python3
                     od[attr] = od[attr].astype('U')
                 #print(type(od[attr]))
@@ -595,7 +595,14 @@ def loadPZF(fil):
         fields = dk.pop('fields',None)
         attrib = dk.pop('attrib',None)
         if clas == 'Config':
-            O = Config(str(dk['settings']))
+            print(dk['settings'])
+            print(type(dk['settings']))
+            if pf.PY3:
+                if isinstance(dk['settings'],bytes):
+                    dk['settings'] = dk['settings'].decode('latin1')
+            O = Config()
+            O.read(dk['settings'])
+            print("DEBUG: %s" % O)
         else:
             pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)
             Clas = globals().get(clas,None)

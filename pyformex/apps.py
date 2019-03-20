@@ -178,9 +178,9 @@ def findAppSource(app):
     be used to load the source file when the application can not be loaded.
     """
     from types import ModuleType
-    print("DEBUG: %s, %s" % (app,type(app)))
+    #print("DEBUG: %s, %s" % (app,type(app)))
     if isinstance(app, (str,ModuleType)):
-        print("DEBUG: syspath=%s" % sys.path)
+        #print("DEBUG: syspath=%s" % sys.path)
         return Path(pf.findModuleSource(app))
     else:
         raise ValueError("app should be a module or a module name")

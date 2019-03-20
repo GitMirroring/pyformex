@@ -146,6 +146,8 @@ class Config(Dict):
     method calls.
     """
 
+    _filename = None
+
     def __init__(self,data={},default=None):
         """Creates a new Config instance.
 
@@ -159,7 +161,7 @@ class Config(Dict):
             self.update(data)
         elif data:
             self.read(data)
-        self._filename = None
+        Config._filename = None
 
 
     def update(self,data={},name=None,removeLocals=False):
@@ -194,7 +196,7 @@ class Config(Dict):
 
     def _read_error(self, lineno, line):
         if self._filename:
-            where = 'config file %s,' % self._filename
+            where = 'config file %s,' % Config._filename
         else:
             where = ''
         raise RuntimeError('Error in %s line %d:\n%s' % (where, lineno, line))
@@ -214,9 +216,10 @@ class Config(Dict):
             Returns the Config self, update with the settings read from
             the specified file.
         """
-        self._filename = Path(filename)
+        Config._filename = Path(filename)
         with self._filename.open('r') as fil:
             return self.read(fil,debug=debug)
+        Config._filename = None
 
 
     def read(self,txt,debug=False):
@@ -236,17 +239,22 @@ class Config(Dict):
 
         The function returns self, so that you can write: cfg = Config().
         """
-        globals().update(self)
-        PosixPath = Path
+        #print("DEBUG: %s" % txt)
+        #print(type(txt))
+        #print(isinstance(txt, str))
+        #print('\n' in txt)
         if isinstance(txt, str) and '\n' in txt:
             # It is a multiline string: config text
             # Convert to list of strings
-            self._filename = None
+            Config._filename = None
             txt = txt.split('\n')
         else:
             # It is an open file or list of strings
             pass
 
+        #print("READY TO READ", txt)
+
+        globals().update(self)
         section = None
         contents = {}
         lineno = 0

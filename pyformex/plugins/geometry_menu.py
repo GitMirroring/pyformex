@@ -202,7 +202,7 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
             export(res)
         print("Items read: %s" % ', '.join([ "'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
-            selection.set(list(res.keys()))
+            selection.set([ k for k in res.keys() if not k.startswith('_')])
             pf.GUI.selection['surface'].set([n for n in selection.names if isinstance(named(n), TriSurface)])
 
             if draw:

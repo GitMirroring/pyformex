@@ -2630,11 +2630,12 @@ class FileDialog(QtWidgets.QFileDialog):
             # therefore we use non-native by default
             self.setOption(QtWidgets.QFileDialog.DontUseNativeDialog, True)
 
-        if os.path.isfile(path):
-            self.setDirectory(os.path.dirname(path))
-            self.selectFile(path)
+        path = Path(path)
+        if path.is_file():
+            self.setDirectory(str(path.parent))
+            self.selectFile(str(path))
         else:
-            self.setDirectory(path)
+            self.setDirectory(str(path))
         pattern = utils.fileDescription(pattern,compr)
         self.setFilters(pattern)
         if dir:

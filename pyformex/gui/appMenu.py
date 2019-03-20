@@ -310,7 +310,7 @@ class AppMenu(menu.Menu):
     def loadCatalog(self):
         catfile = self.dir / catname
         if catfile.exists():
-            pf.execFile(catfile, globals())
+            pf.execFile(str(catfile), globals())
             for k in kat:
                 if k == 'all_apps' and self.mode != 'app':
                     files = col[k]
@@ -452,9 +452,7 @@ class AppMenu(menu.Menu):
 
         This function is executed when the menu item is selected.
         """
-        print("DEBUG: appMenu.run %s" % action)
         app = str(action.text())
-        print("%s in %s" % (app,self.files))
         if app in self.files:
             self.runApp(app, play=self.autoplay)
 

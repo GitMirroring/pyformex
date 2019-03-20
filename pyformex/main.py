@@ -433,18 +433,10 @@ def run_docmodule(module):
 def migrateUserConfig():
     """Migrate the user preferences in $HOME/.config
 
-    This should convert old style prefernces to new style (using Path)
-    but is not implemented yet.
+    Conversion of old style has been abandoned.
+    Currently this doesn't do anything.
     """
-    if pf.cfg['userprefs'].exists():
-        print("""
-######################
-## You already have a pyFormex user preferences file at
-## %s
-## Currently I can not check or convert this file (yet).
-## I will try to load it and hope for the best.
-#######################################################
-""" % pf.cfg['userprefs'])
+    pass
 
 
 def loadUserConfig():
