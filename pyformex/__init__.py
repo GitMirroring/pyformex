@@ -380,7 +380,7 @@ cfg.read("homedir = '%s'\n" % homedir)
 
 # Read the defaults (before the options)
 defaults = os.path.join(pyformexdir, "pyformexrc")
-cfg.read(defaults)
+cfg.load(defaults)
 
 # The default user config path (do not change!)
 cfg['userprefs'] = os.path.join(cfg['userconfdir'], 'pyformex.conf')

@@ -36,7 +36,7 @@ _techniques = ['sweep', 'spiral']
 
 from pyformex.gui.draw import *
 from pyformex.plugins import curve
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 from pyformex import simple
 import re

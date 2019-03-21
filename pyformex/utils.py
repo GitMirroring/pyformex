@@ -39,7 +39,7 @@ import sys
 import tempfile
 import time
 import random
-
+from collections import OrderedDict
 
 import pyformex as pf
 from pyformex import Path
@@ -49,7 +49,6 @@ from pyformex import (round, isFile, isString)
 from pyformex.software import (hasModule, checkModule, requireModule,
                                hasExternal, checkExternal, requireExternal,
                                checkVersion)
-from pyformex.odict import OrderedDict
 from pyformex.config import formatDict
 
 _exclude_members_ = [ 'runCommand' ]
@@ -2492,7 +2491,7 @@ def procInfo(title):
 
 def interrogate(item):
     """Print useful information about item."""
-    from pyformex.odict import OrderedDict
+    from collections import OrderedDict
     info = OrderedDict()
     if hasattr(item, '__name__'):
         info["NAME:    "] =  item.__name__

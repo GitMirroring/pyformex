@@ -46,7 +46,7 @@ from pyformex.plugins.fe_post import FeResult
 from pyformex.plugins import postproc_menu
 from pyformex.plugins import geometry_menu
 from pyformex.plugins import isopar
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 # global data
 

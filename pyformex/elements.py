@@ -36,7 +36,7 @@ import numpy as np
 
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 
 e3 = 1./3.

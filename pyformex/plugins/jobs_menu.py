@@ -85,9 +85,9 @@ def configure():
         return [_I(k, pf.cfg[k]) for k in keylist]
 
     jobs_settings = [
-        _I('jobs/host', pf.cfg.get('jobs/host', 'localhost'), text="Host", tooltip="The host machine where your job input/output files are located.", choices=pf.cfg.get('jobs/hosts', ['localhost'])), #,buttons=[('Add Host',addHost)]),
-        _I('jobs/inputdir', pf.cfg.get('jobs/inputdir', 'bumper/requests'), text="Input directory"),
-        _I('jobs/outputdir', pf.cfg.get('jobs/outputdir', 'bumper/results'), text="Output directory"),
+        _I('jobs/host', pf.cfg['jobs/host'], text="Host", tooltip="The host machine where your job input/output files are located.", choices=pf.cfg['jobs/hosts']), #,buttons=[('Add Host',addHost)]),
+        _I('jobs/inputdir', pf.cfg['jobs/inputdir'], text="Input directory"),
+        _I('jobs/outputdir', pf.cfg['jobs/outputdir'], text="Output directory"),
         _I('_addhost_', '', text="New host", tooltip="To set a host name that is not yet in the list of hosts, you can simply fill it in here."),
         ]
 
@@ -305,8 +305,8 @@ def submitToCluster(filename=None):
             reqtxt += 'abqver=%s\n' % res['abqver']
             if res['postabq']:
                 reqtxt += 'postproc=postabq\n'
-            host = pf.cfg.get('jobs/host', 'bumpfs')
-            reqdir = pf.cfg.get('jobs/inputdir', 'bumper/requests')
+            host = pf.cfg['jobs/host']
+            reqdir = pf.cfg['jobs/inputdir']
 
             filereq = utils.changeExt(filename,'.request')
             with open(filereq,'w') as fil:
@@ -326,8 +326,8 @@ def killClusterJob(jobname=None):
     res = askItems([('jobname', '')])
     if res:
         jobname = res['jobname']
-        host = pf.cfg.get('jobs/host', 'mecaflix')
-        reqdir = pf.cfg.get('jobs/inputdir', 'bumper/requests')
+        host = pf.cfg['jobs/host']
+        reqdir = pf.cfg['jobs/inputdir']
         cmd = "touch %s/%s.kill" % (reqdir, jobname)
         print(host)
         print(cmd)

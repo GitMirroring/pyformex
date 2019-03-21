@@ -179,9 +179,13 @@ def named(name):
     return dic[name]
 
 
-def getcfg(name):
-    """Return a value from the configuration."""
-    return pf.cfg.get(name, None)
+# TODO: can we do this with a returnNone default_factory in pf.refcfg?
+def getcfg(name,default=None):
+    """Return a value from the configuration or None if nonexistent."""
+    try:
+        return pf.cfg[name]
+    except KeyError:
+        return default
 
 
 #################### Interacting with the user ###############################

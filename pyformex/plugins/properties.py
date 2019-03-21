@@ -90,7 +90,7 @@ class Database(Dict):
         mat = FlatDB(*args,**kargs)
         mat.readFile(filename)
         for k, v in mat.items():
-            self[k] = Dict(v)
+            self[k] = Dict(Dict.returnNone,v)
 
 
 class MaterialDB(Database):
@@ -106,7 +106,7 @@ class MaterialDB(Database):
         """
         Database.__init__(self, {})
         if data == '':
-            data = pf.cfg.get('prop/matdb', {})
+            data = pf.cfg['prop/matdb']
         if isinstance(data, str):
             self.readDatabase(data, ['name'], beginrec='material', endrec='endmaterial')
         elif isinstance(data, dict):
@@ -128,7 +128,7 @@ class SectionDB(Database):
         """
         Database.__init__(self, {})
         if data == '':
-            data = pf.cfg.get('prop/secdb', {})
+            data = pf.cfg['prop/secdb']
         if isinstance(data, str):
             self.readDatabase(data, ['name'], beginrec='section', endrec='endsection')
         elif isinstance(data, dict):
@@ -188,7 +188,7 @@ class ElemSection(CDict):
             setMaterialDB({})
         if _secDB is None:
             setSectionDB({})
-        CDict.__init__(self, kargs)
+        CDict.__init__(self, **kargs)
         self.addMaterial(material)
         self.addSection(section)
         if orientation is not None:
@@ -895,10 +895,12 @@ if __name__ == '__script__' or  __name__ == '__draw__':
     circ = ElemSection({'name':'circle','radius':10,'sectiontype':'circ'}, 'steel')
 
     print("Materials")
+    Mat = P.matDB()
     for m in Mat:
         print(Mat[m])
 
     print("Sections")
+    Sec = P.secDB()
     for s in Sec:
         print(Sec[s])
 

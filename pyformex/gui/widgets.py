@@ -39,7 +39,7 @@ from pyformex import arraytools as at
 from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets
 from pyformex.opengl import colors
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 
 # timeout value for all widgets providing timeout feature

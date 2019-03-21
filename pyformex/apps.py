@@ -46,7 +46,7 @@ class AppDir(object):
     When creating an AppDir, its path is added to sys.path
     """
     known_dirs = {
-        'examples': pf.cfg.get('examplesdir', {}),
+        'examples': pf.cfg['examplesdir'],
         }
 
     def __init__(self,path,name=None,create=True):

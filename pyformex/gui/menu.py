@@ -34,7 +34,7 @@ from gettext import gettext as _
 import pyformex as pf
 from pyformex import utils
 from pyformex import script
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 from pyformex.gui import QtGui, QtCore, QtWidgets, Signal
 

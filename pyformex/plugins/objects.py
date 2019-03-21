@@ -33,7 +33,7 @@ from pyformex import zip
 from pyformex import geomfile
 from pyformex.coords import bbox
 from pyformex.script import named
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 from copy import deepcopy
 

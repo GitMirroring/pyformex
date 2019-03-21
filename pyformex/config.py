@@ -23,7 +23,7 @@
 ##
 """A general yet simple configuration class.
 
-| (C) 2005 Benedict Verhegghe
+| (C) 2005, 2019 Benedict Verhegghe
 | Distributed under the GNU GPL version 3 or later
 
 Why
@@ -50,6 +50,7 @@ What
 from __future__ import absolute_import, division, print_function
 
 from pyformex.mydict import Dict
+from pyformex import Path, PY3
 
 
 def formatDict(d):
@@ -67,28 +68,69 @@ def formatDict(d):
     This format is the storage format of the Config class.
     """
     from pyformex import isString
+
+    Path = str
+
     s = ""
     if isinstance(d, dict):
         for k, v in d.items():
             if isString(v):
-                s += '%s = %r\n' % (k, v)
+                s += "%s = %r\n" % (k, v)
+            elif isinstance(v,Path):
+                s += "%s = Path('%s')\n" % (k,v)
             else:
-                s += '%s = %s\n' % (k, v)
+                s += "%s = %s\n" % (k, v)
     return s
 
 
 class Config(Dict):
     """A configuration class allowing Python expressions in the input.
 
-    The configuration settings are stored in the __dict__ of a Python
-    object.  An item 'foo' in the configuration 'config' can be accessed
-    either as dictionary lookup (``config['foo']``) or as object attribute
-    (``config.foo``).
+    The Config class is a subclass of the :class:`Dict` mapping, which
+    provides access to items by either dict-style key lookup
+    ``config['foo']``, attribute syntax ``config.foo`` or call syntax
+    ``config('foo')``. Furthermore, the Dict class allows a default_factory
+    function to lookup in another Dict. This allows a chain of Config
+    objects: session_prefs -> user_prefs -> factory_defaults.
 
-    The configuration object can be initialized from a multiline string or
-    a text file (or any other object that allows iterating over strings).
+    The Config class is different from its parent Dict class in two ways:
 
-    The format of the config file/text is described hereafter.
+    - Keys should only be strings that are valid Python variable names,
+      except that they can also contain a '/' character.
+      The '/' splits up the key in two parts: the first part becomes a
+      key in the Config, and its value is a dict where the values are stored
+      with the second part of the key. This allows for creating sections
+      in the configuration. Currently only one level of sectioning is
+      allowed (keys can obnly have a single '/' character.
+
+    - A Config instance can be initialized or updated with a text in
+      Python source style. This provides an easy way to store
+      configurations in files with Python style. The Config class also
+      provides a way to export its contents to such a Python source text:
+      updated configurations can thus be written back to a configuration
+      file. See Notes below for details.
+
+    Parameters
+    ----------
+    data: dict or multiline string, optional
+        Data to initialize the Config. If a dict, all keys should follow
+        the rules for valid config keys formulated above.
+        If a multiline string, it should be an executable Python source
+        text, with the limitations and exceptions outlined in the Notes
+        below.
+    default: :class:`Config` object, optional
+        If provided, this object will be used as default lookup for
+        missing keys.
+
+    Notes
+    -----
+    The configuration object can be initialized from a dict or from
+    a multiline string. Using a dict is obvious: one only has to obey
+    the restriction that keys should be valid Python variable names.
+
+    The format of the multiline config text is described hereafter.
+    This is also the format in which config files are written and
+    can be loaded.
 
     All config lines should have the format: key = value, where key is a
     string and value is a Python expression The first '=' character on the
@@ -97,40 +139,28 @@ class Config(Dict):
     Python expression and stored in a variable with name specified by the
     key. This variable is available for use in subsequent configuration
     lines. It is an error to use a variable before it is defined.  The
-    key,value pair is also stored in the config dictionary, unless the key
+    key,value pair is also stored in the Config dictionary, unless the key
     starts with an underscore ('_'): this provides for local variables.
 
     Lines starting with '#' are comments and are ignored, as are empty
     and blank lines.  Lines ending with '\' are continued on the next
     line.  A line starting with '[' starts a new section. A section is
-    nothing more than a Python dictionary inside the config
+    nothing more than a Python dictionary inside the Config
     dictionary. The section name is delimited by '['and ']'. All
     subsequent lines will be stored in the section dictionary instead
     of the toplevel dictionary.
 
-    All other lines are executed as python statements. This allows
+    All other lines are executed as Python statements. This allows
     e.g. for importing modules.
 
-    Whole dictionaries can be inserted at once in the config with the
+    Whole dictionaries can be inserted at once in the Config with the
     update() function.
 
     All defined variables while reading config files remain available
     for use in the config file statements, even over multiple calls to
     the read() function. Variables inserted with addSection() will not
-    be available as individual variables though, but can be access as
+    be available as individual variables though, but can be accessed as
     ``self['name']``.
-
-    As an example, if your config file looks like::
-
-       aa = 'bb'
-       bb = aa
-       [cc]
-       aa = 'aa'
-       _n = 3
-       rng = range(_n)
-
-    the resulting configuration dictionary is
-    ``{'aa': 'bb', 'bb': 'bb', 'cc': {'aa': 'aa', 'rng': [0, 1, 2]}}``
 
     As far as the resulting Config contents is concerned, the following are
     equivalent::
@@ -141,7 +171,73 @@ class Config(Dict):
     There is an important difference though: the second line will make a
     variable key (with value 'value') available in subsequent Config read()
     method calls.
+
+
+    Examples
+    --------
+    >>> C = Config('''# A simple config example
+    ...     aa = 'bb'
+    ...     bb = aa
+    ...     [cc]
+    ...     aa = 'aa'    # yes ! comments are allowed)
+    ...     _n = 3       # local: will get stripped
+    ...     rng = list(range(_n))
+    ...     ''')
+    >>> C
+    Dict({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
+    >>> C['aa']
+    'bb'
+    >>> C['cc']
+    Dict({'aa': 'aa', 'rng': [0, 1, 2]})
+    >>> C['cc/aa']
+    'aa'
+
+    Create a new Config with default lookup in C
+    >>> D = Config(default=C)
+    >>> D
+    Dict({})
+    >>> D['aa']       # Get from C
+    'bb'
+    >>> D['cc']       # Get from C
+    Dict({'aa': 'aa', 'rng': [0, 1, 2]})
+    >>> D['cc/aa']            # Get from C
+    'aa'
+    >>> D.get('cc/aa','zorro')      # but get method does not cascade!
+    'zorro'
+
+    Setting values in D will store them in D while C remains unchanged.
+    >>> D['aa'] = 'wel'
+    >>> D['dd'] = 'hoe'
+    >>> D['cc/aa'] = 'ziedewel'
+    >>> D
+    Dict({'aa': 'wel', 'dd': 'hoe', 'cc': Dict({'aa': 'ziedewel'})})
+    >>> C
+    Dict({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
+
+    >>> D['cc/aa']
+    'ziedewel'
+    >>> D['cc']
+    Dict({'aa': 'ziedewel'})
+    >>> D['cc/rng']
+    [0, 1, 2]
+    >>> 'ee' in D
+    False
+    >>> 'cc/ee' in D
+    False
+    >>> D['cc/bb'] = 'ok'
+    >>> list(D.keys())
+    ['aa', 'dd', 'cc', 'cc/aa', 'cc/bb']
+    >>> del D['aa']
+    >>> del D['cc/aa']
+    >>> list(D.keys())
+    ['dd', 'cc', 'cc/bb']
+    >>> del D['cc']
+    >>> list(D.keys())
+    ['dd']
+
     """
+
+    _filename = None
 
     def __init__(self,data={},default=None):
         """Creates a new Config instance.
@@ -151,11 +247,12 @@ class Config(Dict):
         The latter includes the name of a config file, or a multiline string
         holding the contents of a configuration file.
         """
-        Dict.__init__(self, default=default)
+        Dict.__init__(self, default_factory=default)
         if isinstance(data, dict):
             self.update(data)
         elif data:
             self.read(data)
+        Config._filename = None
 
 
     def update(self,data={},name=None,removeLocals=False):
@@ -188,20 +285,46 @@ class Config(Dict):
             Dict.update(self, data)
 
 
-    def _read_error(self, filename, lineno, line):
-        if filename:
-            where = 'config file %s,' % filename
+    def _read_error(self, lineno, line):
+        if self._filename:
+            where = 'config file %s,' % Config._filename
         else:
             where = ''
         raise RuntimeError('Error in %s line %d:\n%s' % (where, lineno, line))
 
 
-    def read(self,fil,debug=False):
+    def load(self,filename,debug=False):
+        """Read a configuration from a file in Config format.
+
+        Parameters
+        ----------
+        filename: :ter:`path_like
+            Path of a text file in Config format.
+
+        Returns
+        -------
+        Config
+            Returns the Config self, update with the settings read from
+            the specified file.
+        """
+        if Path:
+            Config._filename = Path(filename)
+            with Config._filename.open('r') as fil:
+                return self.read(fil,debug=debug)
+        else:
+            Config._filename = filename
+            with open(filename,'r') as fil:
+                return self.read(fil,debug=debug)
+
+        Config._filename = None
+
+
+    def read(self,txt,debug=False):
         """Read a configuration from a file or text
 
-        `fil` is a sequence of strings. Any type that allows a loop like
-        ``for line in fil:``
-        to iterate over its text lines will do. This could be a file type, or
+        `txt` is a sequence of strings. Any type that allows a loop like
+        ``for line in txt:``
+        to iterate over its text lines will do. This could be an open file, or
         a multiline text after splitting on '\\n'.
 
         The function will try to react intelligently if a string is passed as
@@ -213,19 +336,24 @@ class Config(Dict):
 
         The function returns self, so that you can write: cfg = Config().
         """
-        filename = None
-        if isinstance(fil, str):
-            if fil.find('\n') >= 0:
-                fil = fil.split('\n')
-            else:
-                filename = fil
-                fil = open(fil, 'r')
+        if isinstance(txt, str) and '\n' in txt:
+            # It is a multiline string: config text
+            # Convert to list of strings
+            Config._filename = None
+            txt = txt.split('\n')
+        else:
+            # It is an open file or list of strings
+            pass
+
+        Path = str
+
+        globals().update(self)
         section = None
         contents = {}
         lineno = 0
         continuation = False
         comments = False
-        for line in fil:
+        for line in txt:
             lineno += 1
             ls = line.strip()
             if comments:
@@ -255,7 +383,7 @@ class Config(Dict):
                     contents = {}
                 i = s.find(']')
                 if i<0:
-                    self.read_error(filename, lineno, line)
+                    self.read_error(lineno, line)
                 section = s[1:i]
                 if debug:
                     print("Starting new section '%s'" % section)
@@ -267,7 +395,7 @@ class Config(Dict):
             if i >= 0:
                 key = s[:i].strip()
                 if len(key) == 0:
-                    self.read_error(filename, lineno, line)
+                    self.read_error(lineno, line)
                 contents[key] = eval(s[i+1:].strip())
                 globals().update(contents)
             else:
@@ -306,7 +434,7 @@ class Config(Dict):
             try:
                 return self[key[:i]][key[i+1:]]
             except KeyError:
-                return self._default_(key)
+                return self.__missing__(key)
 
 
     def __delitem__(self, key):
@@ -315,9 +443,13 @@ class Config(Dict):
         """
         i = key.rfind('/')
         if i == -1:
-            Dict.__delitem__(self, key)
+            if key in self:
+                Dict.__delitem__(self, key)
         else:
-            del self[key[:i]][key[i+1:]]
+            try:
+                del self[key[:i]][key[i+1:]]
+            except:
+                pass
 
 
     def __str__(self):
@@ -342,7 +474,9 @@ class Config(Dict):
         return s
 
 
-    def write(self,filename,header="# Config written by pyFormex    -*- PYTHON -*-\n\n",trailer="\n# End of config\n"):
+    def write(self,filename,
+              header="# Config written by pyFormex    -*- PYTHON -*-\n\n",
+              trailer="\n# End of config\n"):
         """Write the config to the given file
 
         The configuration data will be written to the file with the given name
@@ -354,11 +488,19 @@ class Config(Dict):
         Python statements (or comments) and that they contain the needed
         line separators, if you want to be able to read it back.
         """
-        fil = open(filename, 'w')
-        fil.write(header)
-        fil.write("%s" % self)
-        fil.write(trailer)
-        fil.close()
+        if Path:
+            filename = Path(filename)
+            with filename.open('w' if PY3 else 'wb') as fil:
+                fil.write(header)
+                fil.write("%s" % self)
+                fil.write(trailer)
+        else:
+            with open(filename,'wb') as fil:
+                fil.write(header)
+                fil.write("%s" % self)
+                fil.write(trailer)
+
+        return filename
 
 
     def keys(self,descend=True):
@@ -377,62 +519,7 @@ class Config(Dict):
 
 if __name__ == '__main__':
 
-
-    def show(s):
-        try:
-            v = eval(s)
-            print("%s = %s" % (s, v))
-        except:
-            print("%s ! ERROR" % s)
-
-    C = Config("""# A simple config example
-aa = 'bb'
-bb = aa
-[cc]
-aa = 'aa'    # yes ! comments are allowed (they are stripped by eval())
-_n = 3       # local: will get stripped
-rng = range(_n)
-""")
-    show("C")
-    show("C['aa']")
-    show("C['cc']")
-    show("C['cc/aa']")
-    show("C['dd']")
-
-
-    def reflookup(key):
-        return C[key]
-
-    D = Config(default = reflookup)
-
-    show("D")
-    show("D['aa']")
-    show("D['cc']")
-    show("D['cc/aa']")
-    show("D['dd']")
-
-    D['aa'] = 'wel'
-    D['dd'] = 'hoe'
-    D['cc/aa'] = 'ziedewel'
-    show("D")
-    show("C")
-    show("D['cc/aa']")
-    show("D['cc/rng']")
-    print("BUT!!!!")
-    show("D['cc']")
-
-    # This should give an error
-    show("D['ee']")
-    show("D.get('ee','NO Error')")
-    show("D.get('cc/ee','NO Error')")
-
-    D['cc/bb'] = 'ok'
-    show("D.keys()")
-    del D['aa']
-    del D['cc/aa']
-    show("D.keys()")
-    del D['cc']
-    show("D.keys()")
-
+    import doctest
+    doctest.testmod()
 
 # End

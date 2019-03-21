@@ -381,7 +381,7 @@ def toggleTimeout(onoff=None):
     if onoff is None:
         onoff = widgets.input_timeout < 0
     if onoff:
-        timeout = pf.cfg.get('gui/timeoutvalue', -1)
+        timeout = pf.cfg['gui/timeoutvalue']
     else:
         timeout = -1
 

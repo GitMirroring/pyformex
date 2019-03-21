@@ -50,7 +50,7 @@ from pyformex import zip
 
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe import Model
-from pyformex.mydict import Dict, CDict
+from pyformex.mydict import Dict
 import pyformex as pf
 from datetime import datetime
 import os, sys
@@ -553,6 +553,9 @@ def fmtMaterial(mat):
 
     out = Command('MATERIAL',name=mat.name).out
 
+    print(type(mat))
+    print(mat.default_factory)
+    print('field' in mat)
     if mat.field is not None:
         out += Command('USER DEFINED FIELD').out
 
@@ -2102,6 +2105,7 @@ class Interaction(Dict):
 
     """
     def __init__(self, name, friction=None, surfacebehavior=None, surfaceinteraction=None, extra=None):
+        Dict.__init__(self)
         utils.warn('warn_Interaction_changed')
 
         self.name = name

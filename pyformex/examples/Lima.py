@@ -45,7 +45,7 @@ _techniques = ['dialog', 'lima']
 
 from pyformex.gui.draw import *
 from pyformex.plugins import lima, turtle
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 # return standard Turtle rules
 def turtlecmds(rules={}):

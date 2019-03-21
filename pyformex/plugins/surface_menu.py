@@ -33,7 +33,7 @@ from pyformex import zip, simple, timer
 from pyformex.gui import widgets, menu
 from pyformex.plugins import plot2d, fe_abq
 
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 from pyformex.arraytools import niceLogSize
 from pyformex.gui.colorscale import ColorScale
 from pyformex.gui.draw import *

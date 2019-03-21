@@ -37,7 +37,7 @@ _acknowledgements = ['Tomas Praet']
 from pyformex.gui.draw import *
 from pyformex.simple import *
 from pyformex.gui import widgets
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 ################# Illusion definitions #####################
 

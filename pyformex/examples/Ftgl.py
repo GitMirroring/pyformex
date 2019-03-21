@@ -52,7 +52,7 @@ warning("The Ftgl example is not usable with the current pyFormex version")
 
 ## from pyformex.opengl import colors
 ## from pyformex.gui import image
-## from pyformex.odict import OrderedDict
+## from collections import OrderedDict
 ## from pyformex.opengl.actors import Text3DActor
 
 

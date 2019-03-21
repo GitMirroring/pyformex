@@ -111,7 +111,7 @@ ignore = [ 'NotoColorEmoji.ttf' ]
 bindings = 'any'   # allows any binding
 # other options are 'pyside' 'pyside2' or 'pyqt4' to force one
 
-#imagesfromeps = True
+imagesfromeps = False
 fortune = False  # show a fortune cookie on startup
 redirect = False
 history = []
@@ -128,6 +128,8 @@ splash = os.path.join(icondir,'pyformex-splash.png')
 
 plugins = ['geometry_menu']
 style = "Plastique"
+fontfamily = "Sans"
+fontsize = 9
 spacing = 2         # defines spacing between items in input dialogs
 size=(800,600)
 bdsize=size
@@ -302,6 +304,8 @@ volume = True # if False, volumes are shown as their border surface
 # Experimental features: only use if you know what you are doing
 experimental = False
 alphablend = 'trad' # One of 'trad', 'mult', 'add', 'sort', 'door'
+textblend = 'oneminus' #
+transp_nocull = False
 
 [help]
 htmldir = os.path.join(pyformexdir,'doc','html')

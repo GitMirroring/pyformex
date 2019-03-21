@@ -42,7 +42,7 @@ import pyformex as pf
 from pyformex import utils
 
 BINDINGS = ('pyside', 'pyside2', 'pyqt4', 'pyqt5')
-bindings = pf.cfg.get('gui/bindings','any').lower()
+bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in BINDINGS:
     utils.requireModule(bindings)

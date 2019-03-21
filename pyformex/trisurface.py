@@ -148,7 +148,7 @@ def stlConvert(stlname,outname=None,binary=False,options='-d'):
     program (or a 'file is already uptodate' message).
     """
     if not outname:
-        outname = pf.cfg.get('surface/stlread', '.off')
+        outname = pf.cfg['surface/stlread'] # '.off'
     if outname.startswith('.'):
         outname = utils.changeExt(stlname, outname)
     if os.path.exists(outname) and utils.mtime(stlname) < utils.mtime(outname):

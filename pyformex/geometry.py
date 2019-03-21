@@ -43,7 +43,7 @@ if pf.PY3:
 from pyformex import utils
 from pyformex.coords import Coords, Int
 from pyformex.attributes import Attributes
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 from pyformex.olist import List
 import pyformex.arraytools as at
 

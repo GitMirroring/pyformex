@@ -31,7 +31,7 @@ from __future__ import absolute_import, division, print_function
 import pyformex as pf
 from pyformex.arraytools import *
 from pyformex.script import export
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 import re
 

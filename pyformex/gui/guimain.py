@@ -1404,16 +1404,16 @@ You should seriously consider to bail out now!!!
         splash.showMessage("Creating the GUI");
     desktop = pf.app.desktop()
     pf.maxsize = Size(desktop.availableGeometry())
-    size = pf.cfg.get('gui/size', (800, 600))
-    pos = pf.cfg.get('gui/pos', (0, 0))
-    bdsize = pf.cfg.get('gui/bdsize', (800, 600))
+    size = pf.cfg['gui/size']
+    pos = pf.cfg['gui/pos']
+    bdsize = pf.cfg['gui/bdsize']
     size = MinSize(size, pf.maxsize)
 
     # Create the GUI
     pf.GUI = Gui(windowname,
-                 pf.cfg.get('gui/size', (800, 600)),
-                 pf.cfg.get('gui/pos', (0, 0)),
-                 pf.cfg.get('gui/bdsize', (800, 600)),
+                 pf.cfg['gui/size'],
+                 pf.cfg['gui/pos'],
+                 pf.cfg['gui/bdsize'],
                  )
 
 
@@ -1485,7 +1485,7 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     pf.GUI.toggleInputBox(False)
     if pf.options.canvas:
         pf.GUI.addCoordsTracker()
-        pf.GUI.toggleCoordsTracker(pf.cfg.get('gui/coordsbox', False))
+        pf.GUI.toggleCoordsTracker(pf.cfg['gui/coordsbox'])
     pf.debug("Using window name %s" % pf.GUI.windowTitle(), pf.DEBUG.GUI)
 
     # Script/App menu
@@ -1494,24 +1494,10 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     pf.GUI.scriptmenu = appMenu.createAppMenu(mode='script', parent=pf.GUI.menu, before='help')
     pf.GUI.appmenu = appMenu.createAppMenu(parent=pf.GUI.menu, before='help')
 
-
-    # BV: removed, because they are in the script/app menus,
-    # and the file menu is alredy very loaded
-
-    ## # Link History Menus also in the File menu
-    ## parent = pf.GUI.menu.item('file')
-    ## before = parent.item('---1')
-    ## if pf.GUI.apphistory:
-    ##     parent.insert_menu(pf.GUI.apphistory,before)
-
-    ## if pf.GUI.scripthistory:
-    ##     parent.insert_menu(pf.GUI.scripthistory,before)
-
     # Create databases
     createDatabases()
     # Link them in Globals menu
     Globals._init_(pf.GUI.database,pf.GUI.selection['geometry'])
-
 
     # Plugin menus
     if splash is not None:
@@ -1627,7 +1613,7 @@ def runGUI():
 
     pf.interactive = True
 
-    if pf.cfg.get('gui/easter_egg', True) and False:
+    if pf.cfg['gui/easter_egg'] and False:
         pf.debug("Show easter egg", pf.DEBUG.INFO)
         try:
             draw.playScript(easter_egg.decode('base64'))

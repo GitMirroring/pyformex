@@ -29,84 +29,108 @@ other objects without cluttering the name space.
 from __future__ import absolute_import, division, print_function
 
 
-from pyformex.mydict import Dict, returnNone
+from pyformex.mydict import Dict
 from pyformex import utils
 
 
 class Attributes(Dict):
     """A general class for holding attributes.
 
-    This class is a versatile dict class for objects that need a customizable
-    set of attributes, while avoiding a wildly expanding name space.
+    This class is a versatile :term:`Mapping` class for objects that need
+    a customizable set of attributes, while avoiding a wildly expanding
+    name space.
 
-    The class has dict type and object/attribute type syntax.
-    Furthermore, an instance can be called as a function to populate
-    or update its contents.
-    Giving an attribute the value None removes it from the dict.
-    Any non-existing attribute returns None.
+    The class derives from :class:`Dict` and therefore has key lookup
+    via normal dict key mechanism or via attribute syntax or via
+    function call. It also provides a default_factory to lookup missing
+    keys.
 
-    Parameters:
+    The difference with the :class:`Dict` class are:
 
-    - `data`: a dict or any other object that can be used to initialize a
-      :class:`Dict`. This provides the data stored in the Attributes.
-    - `default`: either another Attributes instance, or None. If another
-      Attributes is specified, keys not existing in `self` will be looked up
-      in `default` and that value will be returned.
+    - The function call can also be used to populate or update the
+      contents of the Mapping.
+    - By default, a default_factory is set returning None for any
+      missing key.
+    - Giving an attribute the value None removes it from the Mapping.
 
-    Example:
+    Parameters
+    ----------
+    default_factory: callable, optional
+        If provided, missing keys will be looked up by a call to the
+        default_factory.
+    *args, **kargs: other arguments
+        Any other arguments are passed to the dict initialization.
 
+    Notes
+    -----
+    While setting a single item to None will remove the item from the
+    Attributes, None values can be entered using the update() method.
+
+    The parameter order is different from previous implementation of
+    this class. This was done for consistency with the Dict and CDict
+    classes.
+
+    Examples
+    --------
     >>> A = Attributes()
-    >>> print(A)
+    >>> A
     {}
     >>> A(color='red',alpha=0.7,ontop=True)
-    >>> print(A)
+    >>> A
     {'alpha': 0.7, 'color': 'red', 'ontop': True}
-    >>> A.ontop = None
-    >>> A.alpha = 0.8
-    >>> print(A)
-    {'alpha': 0.8, 'color': 'red'}
-    >>> B = Attributes({'color':'green'},default=A)
-    >>> print(B)
+    >>> A['alpha'] = 0.8
+    >>> A.color = 'blue'
+    >>> A.ontop = None       # remove 'ontop'
+    >>> A
+    {'alpha': 0.8, 'color': 'blue'}
+    >>> A = Attributes({'alpha': 0.8, 'color': 'blue'})
+    >>> A.ontop is None
+    True
+
+    Create another Attributes with A as default, override color:
+    >>> B = Attributes(default_factory=A, color='green')
+    >>> B
     {'color': 'green'}
-    >>> print(B.color,B.alpha)
-    green 0.8
+    >>> B.color, B.alpha      # alpha found in A
+    ('green', 0.8)
     >>> A.clear()
-    >>> print(A)
+    >>> A
     {}
-    >>> print(B.color,B.alpha)
-    green None
-    >>> B(color=None,alpha=1.0)
-    >>> print(B)
+    >>> A['alpha'], A.alpha, A('alpha')     # all mechanisms still working
+    (None, None, None)
+    >>> B['alpha'], B.alpha, B('alpha')
+    (None, None, None)
+    >>> B(color=None,alpha=1.0)            # remove and change in 1 operation
+    >>> B
     {'alpha': 1.0}
+    >>> B.update(color=None)     # update can be used to enter None values.
+    >>> B
+    {'alpha': 1.0, 'color': None}
     >>> B['alpha'] = None
-    >>> print(B)
-    {}
+    >>> B
+    {'color': None}
     """
 
-    def __init__(self,data={},default=None):
-        """Create a new Attributes dict"""
-        if isinstance(default, Attributes):
-            self._default_dict_ = default
-            default = self._return_default_
-        elif default is None:
-            default = returnNone
-        elif callable(default):
+    def __init__(self, default_factory=Dict.returnNone, *args, **kargs):
+        if default_factory is None or callable(default_factory):
             pass
+        elif len(args) == 0:
+            args = [default_factory]
+            default_factory = Dict.returnNone
+        Dict.__init__(self, default_factory, *args, **kargs)
+
+
+    # with args: key lookup
+    # with kargs: set values
+    def __call__(self,*args,**kargs):
+        if len(args) > 0:
+            return self[args[0]]
         else:
-            raise ValueError("The 'default' argument should be an Attributes instance or None; got %s:" % type(default))
-            default = returnNone
-
-        Dict.__init__(self, data, default)
+            for k in kargs:
+                setattr(self,k,kargs[k])
 
 
-    def __call__(self,**kargs):
-        for k in kargs:
-            setattr(self,k,kargs[k])
-
-
-#    update = __call__
-
-
+    # Remove items when value is set to None
     def __setitem__(self, key, value):
         if value is None:
             if key in self:
@@ -114,21 +138,7 @@ class Attributes(Dict):
         else:
             Dict.__setitem__(self, key, value)
 
-
     __setattr__ = __setitem__
-
-
-    def _return_default_(self, key):
-        return self._default_dict_[key]
-
-
-    def __repr__(self):
-        """Create a string representation of the Attributes.
-
-        This will print the Attributes in a format like a dict, but with
-        the keys sorted, and the _default_dict_ item is not printed.
-        """
-        return utils.dictStr(self,['_default_dict_' ])
 
 
 
