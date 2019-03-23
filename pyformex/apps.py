@@ -51,16 +51,14 @@ class AppDir(object):
         }
 
     def __init__(self,path,name=None,create=True):
-        print("NAME: %s PATH: %s" % (name,path))
         if not path:
             try:
                 path = AppDir.known_dirs[name.lower()]
             except:
                 raise ValueError("Expected a path to initialize AppDir")
-        print("NAME: %s PATH: %s" % (name,path))
         self.path = checkAppdir(path)
         if self.path is None:
-            raise ValueError("Invalid application path %s" % path)
+            raise ValueError("Invalid application path %s" % self.path)
 
         # Add the parent path to sys.path if it is not there
         parent = self.path.parent
@@ -73,6 +71,7 @@ class AppDir(object):
             self.name = self.pkg.capitalize()
         else:
             self.name = name
+        #print("DEBUG: %s %s" % (self.pkg,self.name))
         pf.debug("Created %s" % self, pf.DEBUG.APPS)
 
     def __repr__(self):
@@ -104,12 +103,9 @@ def checkAppdir(d):
 
     If successful, returns the path, else None
     """
-    print(d,type(d))
     d = Path(d)
-    try:
-        Path.mkdir(d,parents=True,exist_ok=True)
-    except:
-        return None
+    if not d.exists():
+        os.makedirs(str(d))
 
     initfile = d / '__init__.py'
     if not initfile.exists():

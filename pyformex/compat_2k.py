@@ -80,17 +80,18 @@ def round(number, ndigits=None):
     else:
         return retAmount
 
-try:
-    import pathlib2 as pathlib
-except:
-    raise RuntimeError("""################
-##############################
-## Missing pathlib!
-## Please install python-pathlib2, as this is now a required dependency.
-##
-## Or use the Python3 version: pathlib is part of its standard library.
-##############################
-""")
+# try:
+#     from pyformex.path import Path
+# #    from pathlib2 import Path
+# except:
+#     raise RuntimeError("""
+# ##############################
+# ## Missing pathlib!
+# ## Please install python-pathlib2, as this is now a required dependency.
+# ##
+# ## Or use the Python3 version: pathlib is part of its standard library.
+# ##############################
+# """)
 
 
 import cPickle as pickle

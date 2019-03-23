@@ -36,7 +36,6 @@ import time, datetime
 __prog__ = "pyformex"
 __version__ = "1.0.6-r1"
 __revision__ = __version__
-
 Copyright = 'Copyright (C) 2004-2019 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = "pyFormex is a tool for generating, manipulating and transforming large geometrical models of 3D structures by sequences of mathematical transformations."
@@ -128,7 +127,7 @@ if PY2:
 if PY2:
     from pyformex.compat_2k import *
     startup_messages += py2_warning
-else:
+if PY3:
     from pyformex.compat_3k import *
     startup_messages += py3_warning
 
@@ -152,13 +151,15 @@ else:
 
 installtype = 'R'
 
+if PY2:
+    from pyformex.path import Path
+    #from pathlib2 import Path
 if PY3:
     from pathlib import Path
-else:
-    from pathlib2 import Path
 
 pyformexdir = Path(__file__).parent
 parentdir = pyformexdir.parent
+gitdir = Path(parentdir) / 'git'
 if (parentdir / '.git').exists():
     installtype = 'G'
 

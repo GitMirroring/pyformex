@@ -200,6 +200,7 @@ class BaseMenu(object):
             raise RuntimeError("THIS CAN NOT WORK")
             return self.insertAction(before, name, val)
         else:
+            #print("DEBUG: %s(%s) %s(%s)" % (name,type(name),val,type(val)))
             return self.addAction(name, val)
 
 

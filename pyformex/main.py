@@ -197,11 +197,11 @@ def savePreferences():
         return
 
     # Create the user conf dir
-    try:
-        Path.mkdir(pf.preffile.parent,parents=True,exist_ok=True)
-    except:
-        print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
-        return
+    #try:
+    pf.preffile.parent.mkdir(parents=True,exist_ok=True)
+    #except:
+    #    print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
+    #    return
 
 #     print("""
 # ############################
@@ -883,11 +883,11 @@ def run(args=[]):
     if processReportOptions2():
         return
 
-    if pf.options.pathlib and pf.PY2:
-        import pathlib2 as pathlib
-        from pathlib2 import Path
-        pf.Path = Path
-        print(pf.Path)
+    # if pf.PY2:
+    #     if not pf.options.pathlib:
+    #         from pyformex.path import Path
+    #         pf.Path = Path
+    #         print(pf.Path)
 
     ## Process options that override the config ##
 
@@ -1003,7 +1003,8 @@ def run(args=[]):
         res = guimain.runGUI()
 
         #Save the preferences that have changed
-        savePreferences()
+        if not savePreferences():
+            print("!!! Preferences could not be saved !!!")
 
     # Exit
     return res

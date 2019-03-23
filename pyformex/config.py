@@ -305,16 +305,11 @@ class Config(Dict):
             Returns the Config self, update with the settings read from
             the specified file.
         """
-        if Path:
-            Config._filename = Path(filename)
-            with Config._filename.open('r') as fil:
-                return self.read(fil,debug=debug)
-        else:
-            Config._filename = filename
-            with open(filename,'r') as fil:
-                return self.read(fil,debug=debug)
-
+        Config._filename = Path(filename)
+        with Config._filename.open('r') as fil:
+            self.read(fil,debug=debug)
         Config._filename = None
+        return self
 
 
     def read(self,txt,debug=False):
