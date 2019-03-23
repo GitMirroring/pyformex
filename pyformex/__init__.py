@@ -155,7 +155,8 @@ if PY2:
     from pyformex.path import Path
     #from pathlib2 import Path
 if PY3:
-    from pathlib import Path
+    from pyformex.path import Path
+    #from pathlib import Path
 
 pyformexdir = Path(__file__).parent
 parentdir = pyformexdir.parent

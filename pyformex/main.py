@@ -39,7 +39,7 @@ from pyformex.config import Config
 from pyformex import utils
 from pyformex import software
 
-# Note: noe of the above import numpy
+# Note: none of the above import numpy
 
 ###########################  main  ################################
 
@@ -609,7 +609,7 @@ def parseArguments(args):
        )
     MO("--pathlib",
        action="store_true", dest="pathlib", default=False,
-       help="In Python2 version, use pathlib2 library if installed. This is only for development and testing purposes.",
+       help="In Python3 version, use pathlib library. This is only for development and testing purposes.",
        )
     MO("--bindings",
        action="store", dest="bindings", default=None,
@@ -883,11 +883,11 @@ def run(args=[]):
     if processReportOptions2():
         return
 
-    # if pf.PY2:
-    #     if not pf.options.pathlib:
-    #         from pyformex.path import Path
-    #         pf.Path = Path
-    #         print(pf.Path)
+    if pf.PY3:
+        if pf.options.pathlib:
+            from pathlib import Path
+            pf.Path = Path
+            print(pf.Path)
 
     ## Process options that override the config ##
 
