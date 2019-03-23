@@ -367,14 +367,15 @@ def save2zip(zipf, namedict, allow_pickle=True, pickle_kwargs=None):
                 fname = key + '.txt'
                 if not val.endswith('\n'):
                     val += '\n'
+                val = val.encode('latin1')
+                force_zip64 = len(val) > 0
+                with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
+                    fil.write(val)
             else:
                 fname = key + '.npy'
                 val = np.asanyarray(val)
-            force_zip64 = val.nbytes >= 2**30
-            with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
-                if isinstance(val,str):
-                    fil.write(val)
-                else:
+                force_zip64 = val.nbytes >= 2**30
+                with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
                     format.write_array(fil, val,
                                        allow_pickle=allow_pickle,
                                        pickle_kwargs=pickle_kwargs)
@@ -595,14 +596,13 @@ def loadPZF(fil):
         fields = dk.pop('fields',None)
         attrib = dk.pop('attrib',None)
         if clas == 'Config':
-            print(dk['settings'])
-            print(type(dk['settings']))
+            #print(dk['settings'])
+            #print(type(dk['settings']))
             if pf.PY3:
                 if isinstance(dk['settings'],bytes):
                     dk['settings'] = dk['settings'].decode('latin1')
             O = Config()
             O.read(dk['settings'])
-            print("DEBUG: %s" % O)
         else:
             pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)
             Clas = globals().get(clas,None)
@@ -610,7 +610,7 @@ def loadPZF(fil):
                 utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
             args = [ dk.pop(arg) for arg in getattr(Clas,'pzf_args',[]) ]
             pf.debug("Got %s args, kargs: %s" % (len(args),dk.keys()),pf.DEBUG.PGF)
-            if clas in ['NurbsCurve']:
+            if clas in []:
                 print(dk)
             O = Clas(*args,**dk)
 

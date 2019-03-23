@@ -112,7 +112,10 @@ from the saved file, and display it again.
 """)
 
     d = loadPZF(fn)
-    draw(d.values())
+    print(sorted(d.keys()))
+    L = drawable(d.values())
+    print(len(L))
+    draw(L)
     drawAxes(CS, size=0.5, psize=0.0)
     if '_camera' in d:
         pf.canvas.camera.apply(d['_camera'])

@@ -156,14 +156,14 @@ class Drawable(Attributes):
         'texture', 'texcoords',
         ]
 
-    def __init__(self,parent,**kargs):
+    def __init__(self, parent, **kargs):
         """Create a new drawable."""
 
         # Should we really restrict this????
         #kargs = utils.selectDict(kargs, Drawable.attributes)
-        Attributes.__init__(self, kargs, default=parent)
-        #print("ATTRIBUTES STORED IN DRAWABLE",self)
-        #print("ATTRIBUTES STORED IN PARENT",parent)
+        Attributes.__init__(self, parent, **kargs)
+        #print("ATTRIBUTES STORED IN DRAWABLE",self.keys())
+        #print("ATTRIBUTES STORED IN PARENT",parent.keys())
 
         # Default lighting parameter:
         # rendertype 0 (3D) follows canvas lighting
@@ -492,6 +492,8 @@ class BaseActor(Attributes):
 
     def __init__(self,**kargs):
         """Initialize the BaseActor class."""
+        # TODO: Check if we can make pf.canvas.drawoptions a Dict
+        # (and thus a default_factory)
         Attributes.__init__(self, pf.canvas.drawoptions if pf.canvas else {})
         if kargs:
             self.update(**kargs)

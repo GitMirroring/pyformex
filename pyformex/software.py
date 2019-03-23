@@ -35,9 +35,9 @@ import os
 import sys
 import re
 from distutils.version import LooseVersion as SaneVersion
+from collections import OrderedDict
 
 import pyformex as pf
-from pyformex.odict import OrderedDict
 
 # Python modules we know how to use
 # Do not include pyformex or python here: they are predefined

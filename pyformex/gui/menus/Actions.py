@@ -39,7 +39,7 @@ from pyformex.gui import (
     toolbar, image, draw,
     )
 
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 
 def resetWarnings():

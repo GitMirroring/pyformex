@@ -30,6 +30,7 @@ import os, shutil
 from gettext import gettext as _
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import utils, project
 
 from .Settings import updateSettings
@@ -165,7 +166,7 @@ def setProject(proj):
     if pf.PF.filename:
         updateSettings({
             'curproj': pf.PF.filename,
-            'workdir': os.path.dirname(pf.PF.filename),
+            'workdir': Path(pf.PF.filename).parent,
             }, save=True)
     pf.GUI.setcurproj(pf.PF.filename)
 
@@ -305,7 +306,7 @@ def saveAsProject():
     if pf.PF.filename is not None:
         updateSettings({
             'curproj': pf.PF.filename,
-            'workdir': os.path.dirname(pf.PF.filename),
+            'workdir': Path(pf.PF.filename).parent,
             }, save=True)
     pf.GUI.setcurproj(pf.PF.filename)
 
@@ -399,7 +400,7 @@ def openScript(fn=None,exist=True,create=False):
             template = pf.cfg['scripttemplate']
             if (os.path.exists(template)):
                 shutil.copyfile(template, fn)
-        updateSettings({'workdir':os.path.dirname(fn)}, save=True)
+        updateSettings({'workdir':Path(fn).parent}, save=True)
         pf.GUI.setcurfile(fn)
         pf.GUI.scripthistory.add(fn)
         if create:
@@ -462,7 +463,7 @@ def saveImage(multi=False):
             opt.fm = None
         if opt.qu < 0:
             opt.qu = -1
-        updateSettings({'workdir':os.path.dirname(opt.fn)}, save=True)
+        updateSettings({'workdir':Path(opt.fn).parent}, save=True)
         image.save(filename=opt.fn,
                    format=opt.fm,
                    quality=opt.qu,

@@ -36,7 +36,7 @@ from pyformex import utils, coords
 from pyformex import arraytools as at
 
 from pyformex.mydict import Dict
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 from pyformex.collection import Collection
 from pyformex.simple import cuboid2d
 from pyformex.opengl import decors
@@ -1297,7 +1297,7 @@ class Canvas(object):
             #pf.debug("FOVY: %s" % fovy,pf.DEBUG.DRAW)
             self.camera.setLens(fovy, self.aspect)
             # Default correction is sqrt(3)
-            correction = float(pf.cfg.get('gui/autozoomfactor', 1.732))
+            correction = float(pf.cfg['gui/autozoomfactor'])
             tf = coords.tand(fovy/2.)
 
             from pyformex import simple
@@ -1445,8 +1445,8 @@ class Canvas(object):
         from . import decors
         if self.cursor:
             self.removeAny(self.cursor)
-        w, h = pf.cfg.get('draw/picksize', (20, 20))
-        col = pf.cfg.get('pick/color', 'yellow')
+        w, h = pf.cfg['draw/picksize']
+        col = pf.cfg['pick/color']
         self.cursor = decors.Grid2D(x-w/2, y-h/2, x+w/2, y+h/2, color=col, linewidth=1)
         self.addAny(self.cursor)
 
@@ -1454,7 +1454,7 @@ class Canvas(object):
     def draw_rectangle(self, x, y):
         if self.cursor:
             self.removeAny(self.cursor)
-        col = pf.cfg.get('pick/color', 'yellow')
+        col = pf.cfg['pick/color']
         self.cursor = decors.Grid2D(self.statex, self.statey, x, y, color=col, linewidth=1)
         self.addAny(self.cursor)
 

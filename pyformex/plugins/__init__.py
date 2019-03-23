@@ -130,7 +130,7 @@ def loadConfiguredPlugins(ok_plugins=None):
 
 #################### EXPERIMENTAL STUFF BELOW !! ################
 
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 _registered_plugins = OrderedDict()
 

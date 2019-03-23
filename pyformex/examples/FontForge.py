@@ -39,7 +39,7 @@ _techniques = ['bezier', 'borderfill']
 import os, sys
 
 from pyformex.gui.draw import *
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 from pyformex.plugins.curve import BezierSpline, PolyLine
 from pyformex.simple import connectCurves
 from pyformex.trisurface import fillBorder

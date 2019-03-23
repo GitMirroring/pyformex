@@ -22,111 +22,206 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 """
-Extensions to Pythons built-in dictionary class:
+Extensions to Python built-in dictionary class:
 Dict is a dictionary with default values and alternate attribute syntax.
 CDict is a Dict with lookup cascading into the next level Dict's
 if the key is not found in the CDict itself.
 
-(C) 2005,2008 Benedict Verhegghe
+The classes have been largely reimplemented in 2019, because many of the
+reasons for choosing the old implementation are not valid anymore because
+of improved features of Python. And the migration to Python3 showed the
+shortcomings of an implementation that was too hackishly meddling with
+Python internals. Now we have a much cleaner and simpler implementation
+while still preserving the intended functionality.
+
+(C) 2005,2008,2019 Benedict Verhegghe
 Distributed under the GNU GPL version 3 or later
 """
 from __future__ import absolute_import, division, print_function
 
 
-import copy
+from collections import defaultdict
+try:
+    from collections.abc import Mapping
+except:
+    from collections import Mapping
 
 
-def cascade(d, key):
-    """Cascading lookup in a dictionary.
+def formatDict(d,indent=4):
+    """Format a dict in nicely formatted Python source representation.
 
-    This is equivalent to the dict lookup, except that when the key is
-    not found, a cascading lookup through lower level dict's is started
-    and the first matching key found is returned.
+    Each (key,value) pair is formatted on a line of the form::
+
+       key = value
+
+    If all the keys are strings containing only characters that are
+    allowed in Python variable names, the resulting text is a legal
+    Python script to define the items in the dict. It can be stored
+    on a file and executed.
     """
-    try:
-        return dict.__getitem__(d, key)
-    except KeyError:
-        for v in d.values():
-            if isinstance(v, dict):
-                try:
-                    return cascade(v, key)
-                except KeyError:
-                    pass
-        raise
+    s = "{\n"
+    for k, v in d.items():
+        s += "%s'%s' : " % (' '*indent,k)
+        if isinstance(v, Dict):
+            s += formatDict(v,indent+4)
+        else:
+            s += "%r" % v
+        s += ",\n"
+    s += "%s}" % (' '*indent)
+    return s
 
 
+class Dict(defaultdict):
+    """A dictionary with default lookup and attribute and call syntax.
 
-def returnNone(key):
-    """Always returns None."""
-    return None
+    :class:`Dict` is a dictionary class providing extended functionality
+    over the builtin Python :class:`dict` class::
 
-def raiseKeyError(key):
-    """Raise a KeyError."""
-    raise KeyError("Not found: %s" % key)
+    - Items can not only be accessed with dictionary key syntax, but also
+      with attribute and call syntax. Thus, if ``C`` is a :class:`Dict`,
+      an item with key 'foo' can be obtained in any of the following
+      equivalent ``C['foo']``, ``C.foo``, ``C('foo')``. The attribute syntax
+      can of course only be used if the key is a string that is valid as
+      Python variable.
+      The first two can also be used to set the value in the Dict:
+      ``C['foo'] = bar``, ``C.foo = bar``. The call syntax does not
+       allow setting a value. See however the :class:`Attributes` subclass
+      for a dict that does allow ``C(foo=bar)`` to set values.
+
+    - A default_factory function can be provided to handle missing keys.
+      The function is then passed the missing key and whatever it returns
+      is returned as the value for that key. Note that this is different
+      from Python's :class:`defaultdict`, where the default_factory does
+      not take an argument and can only return a constant value.
+      Without default_factory, the Dict will still produce a KeyError on
+      missing keys.
+
+    - Because the Dict accepts call syntax to lookup keys, another Dict
+      instance can perfectly well be used as default_factory. You can even
+      create a chain of Dict's to lookup missing keys.
+
+    - An example default_factory is provided which returns None for any
+      key. Using this default_factory will make the Dict accept any key
+      and just return None for the nonexistent keys.
+
+    Parameters
+    ----------
+    default_factory: callable, optional
+        If provided, missing keys will be looked up by a call to the
+        default_factory.
+    *args, **kargs: other arguments
+        Any other arguments are passed to the dict initialization.
+
+    Notes
+    -----
+    Watch for this syntax quirks when initializing a Dict:
+
+    - ``Dict()``: an empty Dict without default_factory
+    - ``Dict(callable)``: an empty Dict with callable as default_factory
+    - ``Dict(noncallable)``: a Dict without default_factory initialized with
+      data fron noncallable (e.g. a dict or a sequence of tuples)
+    - ``Dict(callable,noncallable)``: a Dict with callable as default_factory
+      and initialized with data fron noncallable.
+
+    And since a Dict is callable, but a dict is not, Dict(some_dict) will
+    initialize the data in the Dict, while Dict(some_Dict) will use
+    ``some_dict`` as defaults, but stay empty itself.
+
+    If a default_factory is provided, all lookup mechanisms (key, attribute,
+    call) will use it for missing keys. The proper way to test whether a key
+    actually exists in the Dict (and not in the default_factory) is using the
+    'key in Dict' operation.
 
 
-class Dict(dict):
-    """A Python dictionary with default values and attribute syntax.
+    Examples
+    --------
+    >>> A = Dict()
+    >>> A
+    Dict({})
+    >>> A['a'] = 0
+    >>> A.b = 1
+    >>> # A(c=2) # not allowed
+    >>> A
+    Dict({'a': 0, 'b': 1})
+    >>> sorted(A.keys())
+    ['a', 'b']
+    >>> 'c' in A
+    False
+    >>> A.default_factory is None   # A does have a default_factory attribute
+    True
 
-    :class:`Dict` is functionally nearly equivalent with the builtin Python
-    :class:`dict`, but provides the following extras:
+    Now a Dict with a default_factory.
 
-    - Items can be accessed with attribute syntax as well as dictionary
-      syntax. Thus, if ``C`` is a :class:`Dict`, ``C['foo']`` and ``C.foo``
-      are equivalent.
-      This works as well for accessing values as for setting values.
-      In the following, the terms *key* or *attribute* therefore have the
-      same meaning.
-    - Lookup of a nonexisting key/attribute does not automatically raise an
-      error, but calls a ``_default_`` lookup method which can be set by
-      the user.
-      The default is to raise a KeyError( but an alternative is to return
-      None or some other default value.
+    >>> B = Dict(Dict.returnNone,A)   # The dict is initialized with the values of A
+    >>> B
+    Dict({'a': 0, 'b': 1})
+    >>> sorted(B.keys())
+    ['a', 'b']
+    >>> 'c' in B
+    False
+    >>> B['c'] is None   # lookup nonexistent key returns None
+    True
+    >>> B.c is None
+    True
+    >>> B('c') is None
+    True
+    >>> B.get('c','Surprise?')  # get() does not use default_factory!
+    'Surprise?'
 
-    There are a few caveats though:
+    Using another Dict as default_factory
 
-    - Keys that are also attributes of the builtin dict type, can not be used
-      with the attribute syntax to get values from the Dict. You should use
-      the dictionary syntax to access these items. It is possible to set
-      such keys as attributes. Thus the following will work::
+    >>> C = Dict(A,{'b':5, 'c':6})   # Now A is used for missing keys
+    >>> C
+    Dict({'b': 5, 'c': 6})
+    >>> sorted(C.keys())
+    ['b', 'c']
+    >>> 'a' in C, 'b' in C, 'c' in C        # 'a' is not in C
+    (False, True, True)
+    >>> C['a'], C['b'], C['c']         # but still returns a value
+    (0, 5, 6)
+    >>> C('a'), C('b'), C('c')         # also with call syntax
+    (0, 5, 6)
+    >>> C.a, C.b, C.c                  # or as attributes
+    (0, 5, 6)
+    >>> hasattr(C,'a')           # hasattr uses default_factory
+    True
+    >>> getattr(C,'a',None)      # getattr too
+    0
+    >>> 'a' in C                 # the proper way to test if key exists in C
+    False
+    >>> C['b'], C.__missing__('b')  # masked entries of A can also be accessed
+    (5, 1)
 
-         C['get'] = 'foo'
-         C.get = 'foo'
-         print(C['get'])
-
-      but this will not::
-
-         print(C.get)
-
-      This is done so because we want all the dict attributes to be available
-      with their normal binding. Thus, ::
-
-         print(C.get('get'))
-
-      will print ``foo``
-
-    To avoid name clashes with user defines, many Python internal names start
-    and end with '__'. The user should avoid such names.
-    The Python dict has the following attributes not enclosed between '__',
-    so these are the ones to watch out for:
-    'clear', 'copy', 'fromkeys', 'get', 'items', 'iteritems',
-    'iterkeys', 'itervalues', 'keys', 'pop', 'popitem', 'setdefault',
-    'update', 'values', viewitems, viewkeys, viewvalues.
     """
 
-    def __init__(self,data={},default=None):
+    @staticmethod
+    def returnNone(*args,**kargs):
+        """Always returns None."""
+        return None
+
+
+    def __init__(self,default_factory=None,*args,**kargs):
         """Create a new Dict instance.
-
-        The Dict can be initialized with a Python dict or a Dict.
-        If defined, default is a function that is used for alternate key
-        lookup if the key was not found in the dict.
         """
-        dict.__init__(self, data)
-        if default is None:
-            default = raiseKeyError
-        if not callable(default):
-            raise ValueError("'default' should be a callable function")
-        self.__dict__['_default_'] = default
+        if default_factory is None or callable(default_factory):
+            pass
+        elif len(args) == 0:
+            args = [default_factory]
+            default_factory = None
+        defaultdict.__init__(self,default_factory,*args,**kargs)
+
+
+    def __missing__(self, key):
+        """What to do on a missing key
+
+        If the Dict has a default_factory, that is called with the key
+        as argument and the result returned.
+        Else, a KeyError for the given key is raised.
+        """
+        if self.default_factory is None:
+            raise KeyError(key)
+        else:
+            return self.default_factory(key)
 
 
     def __repr__(self):
@@ -138,35 +233,20 @@ class Dict(dict):
         return "Dict(%s)" % dict.__repr__(self)
 
 
-    ## def __str__(self):
-    ##     """Nicely format the Dict as a string.
+    def __str__(self):
+        """Nicely format the Dict as a string.
 
-    ##     Formats the dict in a human readanle way.
-    ##     """
-    ##     return formatDict(self)
-
-
-    def __getitem__(self, key):
-        """Allows items to be addressed as self[key].
-
-        This is equivalent to the dict lookup, except that we
-        provide a default value if the key does not exist.
+        Formats the dict in a human readable way.
         """
-        try:
-            return dict.__getitem__(self, key)
-        except KeyError:
-            return self._default_(key)
+        return formatDict(self)
 
 
-    def __delitem__(self, key):
-        """Allow items to be deleted using del self[key].
+    def __call__(self, key):
+        """Make the dict callable
 
-        Silently ignore if key is nonexistant.
+        This makes a Dict usable as default_factory in another Dict.
         """
-        try:
-            dict.__delitem__(self, key)
-        except KeyError:
-            pass
+        return self[key]
 
 
     def __getattr__(self, key):
@@ -178,31 +258,34 @@ class Dict(dict):
         """
         try:
             return dict.__getattribute__(self, key)
-        except AttributeError:
-            if key == '_default_':
-                return self.__dict__['_default_']
-            else:
+        except AttributeError as e:
+            try:
                 return self.__getitem__(key)
+            except:
+                raise e
 
 
     def __setattr__(self,key,value=None):
         """Allows items to be set as self.key=value.
 
-        This works even if the key is an existing attribute of the
-        builtin dict class: the key,value pair is stored in the dict,
-        leaving the dict's attributes unchanged.
+        >>> D = Dict()
+        >>> D.a = 5
+        >>> D
+        Dict({'a': 5})
         """
-        self.__setitem__(key, value)
+        self[key] = value
 
 
     def __delattr__(self, key):
         """Allow items to be deleted using del self.key.
 
-        This works even if the key is an existing attribute of the
-        builtin dict class: the item is deleted from the dict,
-        leaving the dict's attributes unchanged.
+        >>> D = Dict(a=5)
+        >>> del D.a
+        >>> D
+        Dict({})
         """
-        self.__delitem__(key)
+        if key in self:
+            del self[key]
 
 
     def update(self,data={},**kargs):
@@ -214,104 +297,84 @@ class Dict(dict):
         dict.update(self, kargs)
 
 
-    def get(self, key, default):
-        """Return the value for key or a default.
-
-        This is the equivalent of the dict get method, except that it
-        returns only the default value if the key was not found in self,
-        and there is no _default_ method or it raised a KeyError.
-        """
-        try:
-            return self[key]
-        except KeyError:
-            return default
-
-    # Added this to keep pydoc happy. Probably we should redefine
-    # this one instead of get?
-    #__get__ = get
-    ###   !!!!!!!!  We had to remove it to keep the functionality
-    ###   of the module!!!!!
-
-    def setdefault(self, key, default):
-        """Replaces the setdefault function of a normal dictionary.
-
-        This is the same as the get method, except that it also sets the
-        default value if get found a KeyError.
-        """
-        try:
-            return self[key]
-        except KeyError:
-            self[key] = default
-            return default
-
-
-    def __deepcopy__(self, memo):
-        """Create a deep copy of ourself."""
-        newdict = self.__class__(default=self._default_)
-        for k in self:
-            newdict[k] = copy.deepcopy(self[k], memo)
-        return newdict
-
-
-##    def __getstate__(self):
-##        d = copy.copy(self.__dict__)
-##        d.update(self)
-##        return d
-
-
-##    def __setstate__(self,d):
-##        self.__dict__['_default_'] = d.pop('_default_')
-##        self.update(d)
-
-
-    def __reduce__(self):
-        state = (dict(self), self.__dict__)
-        return (__newobj__, (self.__class__,), state)
-
-
-    def __setstate__(self, state):
-        if isinstance(state, tuple):
-            self.update(state[0])
-            self.__dict__.update(state[1])
-        elif isinstance(state, dict):
-            self.__dict__['_default_'] = state.pop('_default_')
-            self.update(state)
-
-
-def __newobj__(cls, *args):
-    return cls.__new__(cls, *args)
-
-
-_indent = 0  # number of spaces to indent in __str__ formatting
-             # incremented by 2 on each level
 
 class CDict(Dict):
-    """A cascading Dict: properties not in Dict are searched in all Dicts.
+    """A cascading Dict: missing keys are looked up in all dict values.
 
-    This is equivalent to the Dict class, except that if a key is not found
-    and the CDict has items with values that are themselves instances
-    of Dict or CDict, the key will be looked up in those Dicts as well.
+    This is a :class:`Dict` subclass with an extra lookup mechanism for
+    missing keys: any value in the Dict that implements the Mapping
+    mechanism (such as dict, Dict and their subclasses) will be tested
+    for the missing key, and the first one found will be returned.
+    If there is no Mapping value providing the key, and a default_factory
+    exists, the key will finally be looked up in the default_factory
+    as well.
 
-    As you expect, this will make the lookup cascade into all lower levels
-    of CDict's. The cascade will stop if you use a Dict.
-    There is no way to guarantee in which order the (Cascading)Dict's are
-    visited, so if multiple Dicts on the same level hold the same key,
-    you should know yourself what you are doing.
+    Parameters
+    ----------
+    default_factory: callable, optional
+        If provided, missing keys will be looked up by a call to the
+        default_factory.
+    *args, **kargs: other arguments
+        Any other arguments are passed to the dict initialization.
 
-    Example:
+    Notes
+    -----
+    If there are multiple Mapping values in the CDict containing the
+    missing key, it is undefined which one will be used to return a
+    value. CDict's are therefore usually used where the Mapping values
+    have themselves separate sets of keys.
 
-    >>> C = CDict({'a':'aa','d':{'a':'aaa','b':'bbb'}})
-    >>> print(C['a'])
-    aa
-    >>> print(C['d'])
-    {'a': 'aaa', 'b': 'bbb'}
-    >>> print(C['b'])
-    bbb
+    If any of the values in the CDict is also a CDict, the lookup of missing
+    keys will continue in the Mapping values of that CDict. This results
+    in a cascading lookup as long as the Mapping types in the values as
+    CDict (and not Dict or dict). This is another way of creating chained
+    lookup mechanisms (besides using a Dict as default_factory).
+
+    Examples
+    --------
+    >>> C = CDict(a=0, d={'a':1, 'b':2})
+    >>> C
+    CDict({'a': 0, 'd': {'a': 1, 'b': 2}})
+    >>> C['a']
+    0
+    >>> C['d']
+    {'a': 1, 'b': 2}
+    >>> C['b']           # looked up in C['d']
+    2
+    >>> 'b' in C
+    False
+
+    Now a CDict with a default_factory.
+
+    >>> C = CDict(CDict.returnNone,a=0, d={'a':1, 'b':2})
+    >>> C
+    CDict({'a': 0, 'd': {'a': 1, 'b': 2}})
+    >>> 'c' in C, C['c']      # No 'c', but returns None
+    (False, None)
 
     """
 
-    def __init__(self,data={},default=returnNone):
-        Dict.__init__(self, data, default)
+    def __init__(self, default_factory=Dict.returnNone, *args, **kargs):
+        if default_factory is None or callable(default_factory):
+            pass
+        elif len(args) == 0:
+            args = [default_factory]
+            default_factory = Dict.returnNone
+        Dict.__init__(self, default_factory, *args, **kargs)
+
+
+    def __missing__(self, key):
+        # First try to cascade
+        for k in self:
+            if isinstance(self[k], Mapping):
+                if key in self[k]:
+                    return self[k][key]
+        # Then try the default_factory
+        if self.default_factory is not None:
+            res = self.default_factory(key)
+            return res
+        # Out of options
+        raise KeyError(key)
 
 
     def __repr__(self):
@@ -323,112 +386,8 @@ class CDict(Dict):
         return "CDict(%s)" % dict.__repr__(self)
 
 
-    def __str__(self):
-        """Format a CDict into a string."""
-        global _indent
-        s = ""
-        _indent += 2
-        for k in self:
-            s += '\n' + (' '*_indent) + "%s = %s" % (k,self[k])
-        _indent -= 2
-        return s
-
-
-    def __getitem__(self, key):
-        """Allows items to be addressed as self[key].
-
-        This is equivalent to the dict lookup, except that we
-        cascade through lower level dict's.
-        """
-        try:
-            return cascade(self, key)
-        except KeyError:
-            return self._default_(key)
-
-
-if __name__ == '__main__':
-
-    import pickle
-
-    global C, Cr, Cs
-
-    def val(s,typ='s'):
-        """Returns a string assigning the value of s to the name s."""
-        try:
-            return ("%s = %"+typ) % (s, eval(s))
-        except:
-            return "Error in %s" % s
-
-    def show():
-        """Print C with '%r' and '%s' formatting."""
-        global C, Cr, Cs
-        Cr = val('C', 'r')
-        Cs = val('C', 's')
-        print(Cr)
-        print(Cs)
-        print(C.get('y', 'yorro'))
-        print(C.get('z', 'zorro'))
-        print(C.setdefault('w', 'worro'))
-        print("%s = %s" % (C['y']['c'], C.y.c))
-
-
-    def testpickle():
-        global C
-        print("Test (un)pickle")
-        with open('test.pickle', 'wb') as f:
-            pickle.dump(C, f)
-        C = None
-        print(C)
-        with open('test.pickle', 'rb') as f:
-            C = pickle.load(f)
-
-
-    C = Dict({'x':Dict({'a':1,'y':Dict({'b':5,'c':6})}),'y':Dict({'c':3,'d':4}),'d':0})
-    show()
-    testpickle()
-    show()
-
-    # now exec this to check if we get the same
-    exec(Cr)
-    show()
-
-    # now replace Dict with CDict
-    Cr = Cr.replace('Dict', 'CDict')
-    exec(Cr)
-    show()
-    testpickle()
-    show()
-
-    # show some items
-    print(val("C['a'],C['b'],C['c'],C['d'],C['x']['c']"))
-    print(val("C['e']"))
-    print(val("C.a,C.b,C.c,C.d,C.x.c"))
-    print(val("C.e"))
-
-
-    C = CDict({'a':'aa','d':{'a':'aaa','b':'bbb'}})
-    print(C)
-    print(C['a'])
-    print(C['d'])
-    print(C['b'])
-
-    D = copy.deepcopy(C)
-    print(D)
-    print(D.__dict__)
-    print("%s == %s" % (C['b'], D['b']) )
-
-    C = Dict({'a':'aa','d':{'a':'aaa','b':'bbb'}})
-    print(C)
-    print(C['a'])
-    print(C['d'])
-    try:
-        print(C['b'])
-        print("This should provoke a KeyError( so you should not see this text")
-    except:
-        print("Correctly received the intended KeyError")
-
-    D = copy.deepcopy(C)
-    print(D)
-    print(D.__dict__)
+if __name__ == "__main__":
+    import doctest
+    doctest.testmod()
 
 # End

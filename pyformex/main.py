@@ -52,20 +52,6 @@ def filterWarnings():
         pf.debug("Error while processing warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
 
 
-def refLookup(key):
-    """Lookup a key in the reference configuration."""
-    try:
-        return pf.refcfg[key]
-    except:
-        pf.debug("!There is no key '%s' in the reference config!"%key, pf.DEBUG.CONFIG)
-        return None
-
-
-def prefLookup(key):
-    """Lookup a key in the user's preferences configuration."""
-    return pf.prefcfg[key]
-
-
 def printcfg(key):
     try:
         print("!! refcfg[%s] = %s" % (key, pf.refcfg[key]))
@@ -226,14 +212,11 @@ def savePreferences():
 #     return
 
 
-    # Cleanup up the prefcfg
-    del pf.prefcfg['__ref__']
-
     # Currently erroroneously processed, therefore not saved
-    del pf.prefcfg['render']['light0']
-    del pf.prefcfg['render']['light1']
-    del pf.prefcfg['render']['light2']
-    del pf.prefcfg['render']['light3']
+    del pf.prefcfg['render/light0']
+    del pf.prefcfg['render/light1']
+    del pf.prefcfg['render/light2']
+    del pf.prefcfg['render/light3']
 
     pf.debug("="*60, pf.DEBUG.CONFIG)
     pf.debug("!!!Saving config:\n%s" % pf.prefcfg, pf.DEBUG.CONFIG)
@@ -480,7 +463,7 @@ def loadUserConfig():
     pf.refcfg = pf.cfg
     pf.debug("="*60, pf.DEBUG.CONFIG)
     pf.debug("RefConfig: %s" % pf.refcfg, pf.DEBUG.CONFIG)
-    pf.cfg = Config(default=refLookup)
+    pf.cfg = Config(default=pf.refcfg)
 
     # Read userprefs as reference
     for f in userprefs:
@@ -507,7 +490,7 @@ def loadUserConfig():
     pf.prefcfg = pf.cfg
     pf.debug("="*60, pf.DEBUG.CONFIG)
     pf.debug("Config: %s" % pf.prefcfg, pf.DEBUG.CONFIG)
-    pf.cfg = Config(default=prefLookup)
+    pf.cfg = Config(default=pf.prefcfg)
 
     # Fix incompatible changes in configuration
     apply_config_changes(pf.prefcfg)
@@ -991,7 +974,7 @@ def run(args=[]):
         args[0:0] = [ '-c', pf.options.script ]
 
     # Prepend the autorun script
-    ar = pf.cfg.get('autorun', '')
+    ar = pf.cfg['autorun']
     if ar and ar.exists():
         args[0:0] = [ ar ]
 

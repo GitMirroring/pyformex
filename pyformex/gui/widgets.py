@@ -38,7 +38,7 @@ from pyformex import arraytools as at
 from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.opengl import colors
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 
 
 # timeout value for all widgets providing timeout feature
@@ -3243,7 +3243,6 @@ class MessageBox(QtWidgets.QMessageBox):
     def addCheck(self, text):
         """Add a check field at the bottom of the layout."""
         grid = self.layout()
-        print("DEBUG: ",grid)
         nr = grid.rowCount()
         check = QtWidgets.QCheckBox(text)
         # Always use column 1: the icon is in column 0, the text in column 1

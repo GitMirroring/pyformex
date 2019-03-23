@@ -172,8 +172,8 @@ def settings():
     splashviewer = widgets.ImageView(cur, maxheight=200)
 
     mail_settings = [
-        _I('mail/sender', pf.cfg.get('mail/sender', sendmail.mail), text="My mail address"),
-        _I('mail/server', pf.cfg.get('mail/server', 'localhost'), text="Outgoing mail server")
+        _I('mail/sender', pf.cfg['mail/sender'], text="My mail address"),
+        _I('mail/server', pf.cfg['mail/server'], text="Outgoing mail server")
         ]
 
     scripts = [

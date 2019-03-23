@@ -32,7 +32,7 @@ import pyformex as pf
 
 #
 # Note: if you use pf.cfg in a message, get the value as
-#   pf.cfg.get(key)   instead of   pf.cfg[key]
+#   getcfg(key)   instead of   pf.cfg[key]
 # Because this file is also loaded when building sphinx docs, but the pf.cfg
 # is empty then.
 #

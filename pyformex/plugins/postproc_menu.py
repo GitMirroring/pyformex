@@ -31,7 +31,7 @@ from pyformex import zip, round
 from pyformex import utils
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 from pyformex.formex import *
 from pyformex.gui.colorscale import ColorScale
 from pyformex.opengl.decors import ColorLegend

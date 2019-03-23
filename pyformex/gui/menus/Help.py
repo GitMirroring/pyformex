@@ -47,7 +47,6 @@ def help(page=None):
     """
     if not page:
         page = pf.cfg['help/manual']
-    print("DEBUG: help %s" % page)
     if page.startswith('http:') or page.startswith('file:'):
         browser = pf.cfg['browser']
     else:

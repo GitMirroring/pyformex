@@ -47,16 +47,17 @@ class AppDir(object):
     When creating an AppDir, its path is added to sys.path
     """
     known_dirs = {
-        'examples': pf.cfg.get('examplesdir', {}),
+        'examples': pf.cfg['examplesdir'],
         }
 
     def __init__(self,path,name=None,create=True):
+        print("NAME: %s PATH: %s" % (name,path))
         if not path:
             try:
                 path = AppDir.known_dirs[name.lower()]
             except:
                 raise ValueError("Expected a path to initialize AppDir")
-
+        print("NAME: %s PATH: %s" % (name,path))
         self.path = checkAppdir(path)
         if self.path is None:
             raise ValueError("Invalid application path %s" % path)
@@ -103,6 +104,7 @@ def checkAppdir(d):
 
     If successful, returns the path, else None
     """
+    print(d,type(d))
     d = Path(d)
     try:
         Path.mkdir(d,parents=True,exist_ok=True)
@@ -178,9 +180,7 @@ def findAppSource(app):
     be used to load the source file when the application can not be loaded.
     """
     from types import ModuleType
-    #print("DEBUG: %s, %s" % (app,type(app)))
     if isinstance(app, (str,ModuleType)):
-        #print("DEBUG: syspath=%s" % sys.path)
         path = pf.findModuleSource(app)
         if path:
             return Path(path)

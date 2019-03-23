@@ -289,7 +289,7 @@ class WebGL(object):
 
         # add drawables
         for i, d in enumerate(actor.drawable):
-            attrib = Attributes(d, default=actor)
+            attrib = Attributes(actor,d)
             attrib.file = '%s_s%s_%s%s' % (self.name,len(self.scenes),actor.name,self.dataformat)
             # write the object to a .pgf file
             # we do not store the back faces, reuse the front faces file instead

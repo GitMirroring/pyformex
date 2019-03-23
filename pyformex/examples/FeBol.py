@@ -86,6 +86,7 @@ def run():
     except:
         return
     draw(Bol)
+    view('xz')
 
     # Create top and bottom plates
     plate = simple.rectangle(4, 4).toMesh().centered()

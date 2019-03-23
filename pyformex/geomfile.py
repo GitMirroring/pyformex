@@ -37,7 +37,7 @@ import numpy as np
 import pyformex as pf
 from pyformex import utils
 from pyformex import filewrite
-from pyformex.odict import OrderedDict
+from collections import OrderedDict
 from pyformex import arraytools as at
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh

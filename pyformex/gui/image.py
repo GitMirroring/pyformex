@@ -80,14 +80,14 @@ def initialize():
     pf.debug("Loading Image Formats", pf.DEBUG.IMAGE)
     image_formats_qt = [f.toStr() for f in QtGui.QImageWriter.supportedImageFormats()]
     image_formats_qtr = [f.toStr() for f in QtGui.QImageReader.supportedImageFormats()]
-    ## if pf.cfg.get('imagesfromeps',False):
-    ##     pf.image_formats_qt = []
+    if pf.cfg['gui/imagesfromeps']:
+        pf.image_formats_qt = []
 
     if utils.hasModule('gl2ps'):
 
         import gl2ps
 
-        _producer = pf.Version() + ' (%s)' % pf.cfg.get('help/website', '')
+        _producer = pf.Version() + ' (%s)' % pf.cfg['help/website', '']
         _gl2ps_types = {
             'ps': gl2ps.GL2PS_PS,
             'eps': gl2ps.GL2PS_EPS,
