@@ -2259,7 +2259,7 @@ def setTriade(on=None,pos='lb',siz=50,triade=None):
       If Geometry: use this to represent the axes. To be useful and properly
       displayed, the Geometry's bbox should be around [(-1,-1,-1),(1,1,1)].
       Drawing attributes may be set on the Geometry to influence
-      the appearence. This allows to fully customize the Triade.
+      the appearance. This allows to fully customize the Triade.
 
       If str: use one of the predefined Triade Geometries. Currently, the
       following are available:
@@ -2306,7 +2306,7 @@ def setGrid(on=None,d=None,s=None,**kargs):
         desktop screen size. This allows resizing the window while still
         seeing the grid on the full canvas.
     kargs: optional
-        Extra drawing parameters that influence the appearence of the
+        Extra drawing parameters that influence the appearance of the
         grid. Example::
 
             setGrid(d=200,linewidth=3,color=red,ontop=True)

@@ -881,10 +881,10 @@ class Gui(QtWidgets.QMainWindow):
         self.setFont(font)
 
 
-    def setAppearence(self):
-        """Set all the GUI appearence elements.
+    def setAppearance(self):
+        """Set all the GUI appearance elements.
 
-        Sets the GUI appearence from the current configuration values
+        Sets the GUI appearance from the current configuration values
         'gui/style', 'gui/font', 'gui/fontfamily', 'gui/fontsize'.
         """
         style = pf.cfg['gui/style']
@@ -1424,8 +1424,8 @@ You should seriously consider to bail out now!!!
 
 
     # set the appearance
-    pf.debug("Setting Appearence", pf.DEBUG.GUI)
-    pf.GUI.setAppearence()
+    pf.debug("Setting Appearance", pf.DEBUG.GUI)
+    pf.GUI.setAppearance()
 
 
     # setup the message board

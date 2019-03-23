@@ -897,7 +897,7 @@ class Canvas(object):
           If Geometry, use this to represent the axes. To be useful and properly
           displayed, the Geometry's bbox should be around [(-1,-1,-1),(1,1,1)].
           Drawing attributes may be set on the Geometry to influence
-          the appearence. This allows to fully customize the Triade.
+          the appearance. This allows to fully customize the Triade.
 
         """
         if self.triade:

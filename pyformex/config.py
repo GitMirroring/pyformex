@@ -237,7 +237,7 @@ class Config(Dict):
 
     _filename = None
 
-    def __init__(self,data={},default=None):
+    def __init__(self,data={},default=Dict.returnNone):
         """Creates a new Config instance.
 
         The configuration can be initialized with a dictionary, or
