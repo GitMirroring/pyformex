@@ -58,16 +58,14 @@ if _bindir.endswith('pyformex'):
 
 try:
     import pyformex
-    #print(pyformex.__file__)
 except:
     print("Could not import pyformex.")
     print("This probably means that pyFormex was not properly installed.")
     raise
 
-# Remember where we got started: save the executable inside pyformex
-pyformex.executable = sys.argv[1]
 
 if __name__ == "__main__":
-    sys.exit(pyformex.run(sys.argv[2:]))
+    from pyformex.main import run
+    sys.exit(run())
 
 # End

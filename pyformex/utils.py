@@ -29,7 +29,6 @@ is imported in the environment where scripts and apps are executed, so
 that users can always call the utils functions without explicitely
 importing the module.
 
-
 """
 from __future__ import absolute_import, division, print_function
 
@@ -1109,13 +1108,29 @@ def matchAll(regexps, target):
 def listDir(path):
     """List the contents of the specified directory path.
 
-    Returns a tuple (dirs,files), where dirs is the list of subdirectories
-    in the path, and files is the list of files. Either of the lists can be
-    empty. If the path does not exist or is not accessible, two empty
+    Parameters
+    ----------
+    path: :term`path_like`
+        The directory for which to return the contents.
+
+    Returns
+    -------
+    dirs: list of str
+        The subdirectories of path.
+    files: list of str
+        The files in the directory specified by path.
+
+    Notes
+    -----
+    If the path does not exist or is not accessible, two empty
     lists are returned.
 
     Examples
     --------
+    >>> listDir('emptydir')
+    ([], [])
+    >>> listDir('emptydi')
+    ([], [])
     >>> dirs, files = listDir(pf.pyformexdir)
     >>> 'pyformex' in files
     True
@@ -1124,10 +1139,12 @@ def listDir(path):
     """
     if pf.PY2:
         path = str(path)
+    # TODO: maybe better to just raise an exception in case the path
+    # is not accessible
     try:
         return next(os.walk(path))[1:]
     except:
-        return [],[]
+        return [], []
 
 
 def listDirs(path):

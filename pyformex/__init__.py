@@ -49,6 +49,7 @@ started = False
 
 # Placeholder for excutable, filled in by startup.py
 executable = sys.executable
+print(executable)
 
 #########  Check Python version #############
 
@@ -151,17 +152,10 @@ if PY3:
 
 installtype = 'R'
 
-if PY2:
-    from pyformex.path import Path
-    #from pathlib2 import Path
-if PY3:
-    from pyformex.path import Path
-    #from pathlib import Path
-
-pyformexdir = Path(__file__).parent
-parentdir = pyformexdir.parent
-gitdir = Path(parentdir) / 'git'
-if (parentdir / '.git').exists():
+# DO NOT USE Path here!!! We need to defer import of Path
+pyformexdir = os.path.dirname(__file__)
+parentdir = os.path.dirname(pyformexdir)
+if os.path.exists(os.path.join(parentdir,'.git')):
     installtype = 'G'
 
 ########## acceleration libraries ##############
@@ -181,15 +175,15 @@ if installtype in 'SG':
         return P.returncode,out,err
 
     # Clean the source tree
-    source_clean = pyformexdir / 'source_clean'
-    if source_clean.exists():
+    source_clean = os.path.join(pyformexdir,'source_clean')
+    if os.path.exists(source_clean):
         try:
             run_cmd(str(source_clean))
         except:
             print("Error while executing %s, ignore error and continue" % source_clean)
 
     # Running from source tree: make sure the compiled libraries are up-to-date
-    libdir = pyformexdir / 'lib'
+    libdir = os.path.join(pyformexdir,'lib')
 
     def checkLibraries():
         # find extension used by compiled library (.so)
@@ -199,9 +193,9 @@ if installtype in 'SG':
             ext = '.so'
         msg = ''
         for lib in libraries:
-            src = libdir / (lib+'.c')
-            obj = src.with_suffix(ext)
-            if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
+            src = os.path.join(libdir,lib)+'.c'
+            obj = os.path.join(libdir,lib)+ext
+            if not os.path.exists(obj) or os.stat(obj).st_mtime < os.stat(src).st_mtime:
                 msg += "\nThe compiled library '%s' is not up to date!" % lib
         return msg
 
@@ -287,8 +281,6 @@ class options:
 # Are we importing from Sphinx doc generator?
 sphinx = installtype == 'G' and 'sphinx' in sys.modules
 
-print_help = None  # the function to print(the pyformex help text (pyformex -h))
-
 PF = {}            # explicitely exported globals
 
 scriptName = None
@@ -312,6 +304,10 @@ def busy(state=True):
     else:
         _busy(state)
 
+
+######################################################################
+###  DEBUG levels
+################################
 
 class DebugLevels(object):
     """A class with debug levels.
@@ -369,26 +365,98 @@ def debugt(s, level):
     debug("%s: %s" % (time.time(), s))
 
 
-########## Load default configuration (pyFormex does not work if not loaded) ###########
+###########################################################################
+## parsing command line options
+###############################
+
+from pyformex.options import createParser
+parser = createParser(__prog__,Description,fullVersion())
+
+# Store the function to print the help
+print_help = parser.print_help
+
+#
+# We need some changes here in order to import pyFormex from python
+#
+# Remainder should be in functions, that are then called from startup
+#
+#   - process args
+#   - read config
+#   - start gui or run(args)
+#
+
+# Remember where we got started: save the executable inside pyformex
+#executable = sys.argv[1]
+#  this is already set from sys.execute
+# Parse the arguments: set options; options.args contains remaining arguments
+options = parser.parse_args(sys.argv[2:])
+
+#print(options)
+
+# Set debug level
+if options.debug and not options.debuglevel:
+    options.debuglevel = debugLevel(options.debug.split(','))
+
+# Check for invalid options
+if options.nodefaultconfig and not options.config:
+    print("\nInvalid options: --nodefaultconfig but no --config option\nDo pyformex --help for help on options.\n")
+    sys.exit()
+
+debug("Options: %s" % options, DEBUG.ALL)
+
+
+###################################################################
+## Load selected Path class
+###########################
+
+#print("PATHLIB: %s" % options.pathlib)
+
+if options.pathlib:
+
+    if PY2:
+        try:
+            #print("Importing Path from python-pathlib2")
+            from pathlib2 import Path
+        except:
+            raise RuntimeError("""
+        ##############################
+        ## Missing pathlib!
+        ## Please install python-pathlib2, if you want to use pathlib.
+        ## Or use the Python3 version: pathlib is part of its standard library.
+        ## pyFormex can however also run without the pathlib option.
+        ##############################
+        """)
+
+    if PY3:
+        #print("Importing Path from Python3.pathlib")
+        from pathlib import Path
+
+else:
+    #print("Importing Path from pyformex.path")
+    from pyformex.path import Path
+
+
+############################################################################
+###  Load default configuration
+### (pyFormex does not work if not loaded)
+##########################################
 
 from pyformex.config import Config
 # Create a config instance
+cfg = Config()
+# Make pyformexdir a Path and set in the cfg
+pyformexdir = Path(pyformexdir)
+cfg['pyformexdir'] = pyformexdir
+# load the factory defaults
+defaults = cfg['pyformexdir'] / 'pyformexrc'
+cfg.load(defaults)
+# The default user config path (do not change!)
+cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
 
-cfg = Config()     # the current session configuration
+# Set the current session configurations in pyformex module
 prefcfg = None     # the preferenced configuration
 refcfg = None      # the reference configuration
 preffile = None    # the file where the preferenced configuration will be saved
 
-# set pyformexdir in the cfg
-cfg['pyformexdir'] = pyformexdir
-
-# load the factory defaults
-defaults = pyformexdir / 'pyformexrc'
-cfg.load(defaults)
-
-# The default user config path (do not change!)
-cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
-
-from .main import run
 
 # End
