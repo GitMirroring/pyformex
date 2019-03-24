@@ -94,7 +94,7 @@ EXECUTABLE= ${PYFORMEXDIR}/pyformex ${PYFORMEXDIR}/sendmail.py \
 
 OTHERSTAMPABLE= README Makefile ReleaseNotes \
 	manifest.py setup.py \
-	${PYFORMEXDIR}/pyformex.conf \
+	${PYFORMEXDIR}/pyformexrc \
 	${EXAMPLEDATA} \
 	$(wildcard ${DOCDIR}/*.rst)
 

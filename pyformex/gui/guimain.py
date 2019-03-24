@@ -395,7 +395,7 @@ class Gui(QtWidgets.QMainWindow):
 
         # Save front orientation
         self.frontview = None
-        self.setViewButtons(pf.cfg['gui/defviews']
+        self.setViewButtons(pf.cfg['gui/frontview']
 )
         ## TESTING SAVE CURRENT VIEW ##
 

@@ -1,11 +1,11 @@
 # This is the default pyFormex config file. DO NOT CHANGE IT!  -*- Python -*-
 ##
-##  This file is part of pyFormex 1.0.2  (Thu Jun 18 15:35:31 CEST 2015)
+##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2015 (C) Benedict Verhegghe (benedict.verhegghe@feops.com)
+##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@feops.com)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -169,7 +169,7 @@ timeoutbutton = False # add timeout button to toolbar
 timeoutvalue = 2      # timeout after this number of seconds
 coordsbox = False     # add coords display widget to toolbar
 
-defviews = 'xy'       # If 'xy' or 'xz', standard views are set automatically
+frontview = 'xy'       # If 'xy' or 'xz', standard views are set automatically
 # defviews = [('front','view-xr-yu'),('back','view-xl-yu'),\
 #             ('right','view-zl-yu'),('left','view-zr-yu'),\
 #             ('top','view-xr-zd'),('bottom','view-xr-zu'),\

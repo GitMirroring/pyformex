@@ -1319,7 +1319,7 @@ def resetGUI():
     pf.GUI.resetCursor()
     pf.GUI.enableButtons(pf.GUI.actions, ['Play', 'Step'], True)
     pf.GUI.enableButtons(pf.GUI.actions, ['Continue', 'Stop'], False)
-    pf.GUI.setViewButtons(pf.cfg['gui/defviews'])
+    pf.GUI.setViewButtons(pf.cfg['gui/frontview'])
 
 
 ############################## drawing functions ########################
