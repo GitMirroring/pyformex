@@ -37,7 +37,8 @@ _techniques = []
 
 from pyformex.gui.draw import *
 from pyformex.plugins.section2d import *
-from pyformex import simple, connectivity, mydict
+from pyformex import simple, connectivity
+from pyformex.mydict import CDict
 
 
 def showaxes(C, angle, size, color):
@@ -98,7 +99,7 @@ def run():
         draw(F)
         S = sectionChar(F)
         S.update(extendedSectionChar(S))
-        print(mydict.CDict(S))
+        print(CDict(S))
         G = Formex([[[S['xG'], S['yG']]]])
         draw(G, bbox='last')
         showaxes([S['xG'], S['yG'], 0.], S['alpha'], F.dsize(), 'red')

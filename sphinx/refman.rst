@@ -279,6 +279,7 @@ elsewhere.
    ref/config
    ref/collection
    ref/olist
+   ref/path
    ref/flatkeydb
    ref/timer
 

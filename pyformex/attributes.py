@@ -58,7 +58,7 @@ class Attributes(Dict):
     default_factory: callable, optional
         If provided, missing keys will be looked up by a call to the
         default_factory.
-    *args, **kargs: other arguments
+    args, kargs: other positional and keyword arguments
         Any other arguments are passed to the dict initialization.
 
     Notes
@@ -88,6 +88,7 @@ class Attributes(Dict):
     True
 
     Create another Attributes with A as default, override color:
+
     >>> B = Attributes(default_factory=A, color='green')
     >>> B
     {'color': 'green'}

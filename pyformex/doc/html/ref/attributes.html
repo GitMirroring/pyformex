@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>83. attributes — Attributes &#8212; pyFormex 1.0.6 documentation</title>
+    <title>81. attributes — Attributes &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="84. collection — Tools for handling collections of elements belonging to multiple parts." href="collection.html" />
-    <link rel="prev" title="82. odict — Specialized dictionary types." href="odict.html" />
+    <link rel="next" title="82. config — A general yet simple configuration class." href="config.html" />
+    <link rel="prev" title="80. mydict — Extensions to Python’s built-in dict class." href="mydict.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="collection.html" title="84. collection — Tools for handling collections of elements belonging to multiple parts."
+          <a href="config.html" title="82. config — A general yet simple configuration class."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="odict.html" title="82. odict — Specialized dictionary types."
+          <a href="mydict.html" title="80. mydict — Extensions to Python’s built-in dict class."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -82,11 +82,11 @@
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="odict.html"
-                        title="previous chapter">82. <code class="docutils literal notranslate"><span class="pre">odict</span></code> — Specialized dictionary types.</a></p>
+  <p class="topless"><a href="mydict.html"
+                        title="previous chapter">80. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="collection.html"
-                        title="next chapter">84. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></p>
+  <p class="topless"><a href="config.html"
+                        title="next chapter">82. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -109,55 +109,86 @@
           <div class="body" role="main">
             
   <div class="section" id="module-attributes">
-<span id="attributes-attributes"></span><span id="sec-ref-attributes"></span><h1>83. <a class="reference internal" href="#module-attributes" title="attributes: Attributes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">attributes</span></code></a> — Attributes<a class="headerlink" href="#module-attributes" title="Permalink to this headline">¶</a></h1>
+<span id="attributes-attributes"></span><span id="sec-ref-attributes"></span><h1>81. <a class="reference internal" href="#module-attributes" title="attributes: Attributes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">attributes</span></code></a> — Attributes<a class="headerlink" href="#module-attributes" title="Permalink to this headline">¶</a></h1>
 <p>This module defines a general class for adding extra attributes to
 other objects without cluttering the name space.</p>
 <dl class="class">
 <dt id="attributes.Attributes">
-<em class="property">class </em><code class="descclassname">attributes.</code><code class="descname">Attributes</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/attributes.html#Attributes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#attributes.Attributes" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">attributes.</code><code class="descname">Attributes</code><span class="sig-paren">(</span><em>default_factory=&lt;function Dict.returnNone&gt;</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/attributes.html#Attributes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#attributes.Attributes" title="Permalink to this definition">¶</a></dt>
 <dd><p>A general class for holding attributes.</p>
-<p>This class is a versatile dict class for objects that need a customizable
-set of attributes, while avoiding a wildly expanding name space.</p>
-<p>The class has dict type and object/attribute type syntax.
-Furthermore, an instance can be called as a function to populate
-or update its contents.
-Giving an attribute the value None removes it from the dict.
-Any non-existing attribute returns None.</p>
-<p>Parameters:</p>
+<p>This class is a versatile <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">Mapping</span></a> class for objects that need
+a customizable set of attributes, while avoiding a wildly expanding
+name space.</p>
+<p>The class derives from <code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code> and therefore has key lookup
+via normal dict key mechanism or via attribute syntax or via
+function call. It also provides a default_factory to lookup missing
+keys.</p>
+<p>The difference with the <code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code> class are:</p>
 <ul class="simple">
-<li><cite>data</cite>: a dict or any other object that can be used to initialize a
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>. This provides the data stored in the Attributes.</li>
-<li><cite>default</cite>: either another Attributes instance, or None. If another
-Attributes is specified, keys not existing in <cite>self</cite> will be looked up
-in <cite>default</cite> and that value will be returned.</li>
+<li>The function call can also be used to populate or update the
+contents of the Mapping.</li>
+<li>By default, a default_factory is set returning None for any
+missing key.</li>
+<li>Giving an attribute the value None removes it from the Mapping.</li>
 </ul>
-<p>Example:</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>default_factory</strong> (<em>callable</em><em>, </em><em>optional</em>) – If provided, missing keys will be looked up by a call to the
+default_factory.</li>
+<li><strong>kargs</strong> (<em>args</em><em>,</em>) – Any other arguments are passed to the dict initialization.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>While setting a single item to None will remove the item from the
+Attributes, None values can be entered using the update() method.</p>
+<p>The parameter order is different from previous implementation of
+this class. This was done for consistency with the Dict and CDict
+classes.</p>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
 <span class="go">{}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
 <span class="go">{&#39;alpha&#39;: 0.7, &#39;color&#39;: &#39;red&#39;, &#39;ontop&#39;: True}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.8</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-<span class="go">{&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;red&#39;}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">({</span><span class="s1">&#39;color&#39;</span><span class="p">:</span><span class="s1">&#39;green&#39;</span><span class="p">},</span><span class="n">default</span><span class="o">=</span><span class="n">A</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="o">=</span> <span class="kc">None</span>       <span class="c1"># remove &#39;ontop&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
+<span class="go">{&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;blue&#39;}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">({</span><span class="s1">&#39;alpha&#39;</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;blue&#39;</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Create another Attributes with A as default, override color:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
 <span class="go">{&#39;color&#39;: &#39;green&#39;}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">color</span><span class="p">,</span><span class="n">B</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
-<span class="go">green 0.8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">alpha</span>      <span class="c1"># alpha found in A</span>
+<span class="go">(&#39;green&#39;, 0.8)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
 <span class="go">{}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">color</span><span class="p">,</span><span class="n">B</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
-<span class="go">green None</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">],</span> <span class="n">A</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">A</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">)</span>     <span class="c1"># all mechanisms still working</span>
+<span class="go">(None, None, None)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">],</span> <span class="n">B</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">B</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">)</span>
+<span class="go">(None, None, None)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>            <span class="c1"># remove and change in 1 operation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
 <span class="go">{&#39;alpha&#39;: 1.0}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>     <span class="c1"># update can be used to enter None values.</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
+<span class="go">{&#39;alpha&#39;: 1.0, &#39;color&#39;: None}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
-<span class="go">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
+<span class="go">{&#39;color&#39;: None}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -181,12 +212,12 @@ in <cite>default</cite> and that value will be returned.</li>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="collection.html" title="84. collection — Tools for handling collections of elements belonging to multiple parts."
+          <a href="config.html" title="82. config — A general yet simple configuration class."
              >next</a> |</li>
         <li class="right" >
-          <a href="odict.html" title="82. odict — Specialized dictionary types."
+          <a href="mydict.html" title="80. mydict — Extensions to Python’s built-in dict class."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -194,7 +225,7 @@ in <cite>default</cite> and that value will be returned.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

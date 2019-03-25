@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>14. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.6 documentation</title>
+    <title>14. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="field.html" title="13. field — Field data in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -828,28 +828,6 @@ If not empty, it always starts with a ‘.’.</li>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.buildFilename">
-<code class="descclassname">utils.</code><code class="descname">buildFilename</code><span class="sig-paren">(</span><em>dirname</em>, <em>basename</em>, <em>ext=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#buildFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.buildFilename" title="Permalink to this definition">¶</a></dt>
-<dd><p>Build a filename from a directory path, filename and optional extension.</p>
-<p>The dirname and basename are joined using the system path separator,
-and the extension is added at the end. Note that no ‘.’ is added between
-the basename and the extension. While the extension will normally
-start with a ‘.’, this function can also be used to add another tail
-to the filename.</p>
-<p>This is a convenience function equivalent with:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span><span class="n">basename</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span>
-</pre></div>
-</div>
-<p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">buildFilename</span><span class="p">(</span><span class="s1">&#39;/home/user/.config&#39;</span><span class="p">,</span><span class="s1">&#39;pyformex.conf&#39;</span><span class="p">)</span>
-<span class="go">&#39;/home/user/.config/pyformex.conf&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">buildFilename</span><span class="p">(</span><span class="s1">&#39;/home/user/.config&#39;</span><span class="p">,</span><span class="s1">&#39;pyformex&#39;</span><span class="p">,</span><span class="s1">&#39;.conf&#39;</span><span class="p">)</span>
-<span class="go">&#39;/home/user/.config/pyformex.conf&#39;</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
 <dt id="utils.changeExt">
 <code class="descclassname">utils.</code><code class="descname">changeExt</code><span class="sig-paren">(</span><em>path</em>, <em>ext</em>, <em>accept_ext=None</em>, <em>reject_ext=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#changeExt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.changeExt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the extension of a file path.</p>
@@ -1058,7 +1036,7 @@ It is equivalent with splitFilename(fn)[1]</p>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><em>int</em> – The number of bytes in the file</li>
 <li><em>Examples</em></li>
-<li><em>&gt;&gt;&gt; fileSize(pf.cfg[‘datadir’]+’/horse.off’)</em></li>
+<li><em>&gt;&gt;&gt; fileSize(pf.cfg[‘datadir’] / ‘horse.off’)</em></li>
 <li><em>39502</em></li>
 </ul>
 </td>
@@ -1084,12 +1062,12 @@ no match was found.</td>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;view-xr-yu&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">],</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
-<span class="go">&#39;/icons/view-xr-yu.xpm&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;right&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">],</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
-<span class="go">&#39;/icons/64x64/right.png&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;xyz&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">],</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
-<span class="go">&#39;/icons/question.xpm&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;view-xr-yu&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]))</span>
+<span class="go">icons/view-xr-yu.xpm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;right&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]))</span>
+<span class="go">icons/64x64/right.png</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;xyz&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]))</span>
+<span class="go">icons/question.xpm</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1117,10 +1095,28 @@ Only names of icons having one of these suffixes are returned.</li>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">listIconNames</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]</span>
 <span class="go">[&#39;clock&#39;, &#39;dist-angle&#39;, &#39;down&#39;, &#39;down&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">listIconNames</span><span class="p">([</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;icondir&#39;</span><span class="p">]</span><span class="o">+</span><span class="s1">&#39;/64x64&#39;</span><span class="p">])[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">listIconNames</span><span class="p">([</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;icondir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;64x64&#39;</span><span class="p">])[:</span><span class="mi">4</span><span class="p">]</span>
 <span class="go">[&#39;down&#39;, &#39;ff&#39;, &#39;info&#39;, &#39;lamp&#39;]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">listIconNames</span><span class="p">(</span><span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.xpm&#39;</span><span class="p">])[:</span><span class="mi">4</span><span class="p">]</span>
 <span class="go">[&#39;clock&#39;, &#39;dist-angle&#39;, &#39;down&#39;, &#39;far&#39;]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.fileName">
+<code class="descclassname">utils.</code><code class="descname">fileName</code><span class="sig-paren">(</span><em>dir</em>, <em>name</em>, <em>ext=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#fileName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.fileName" title="Permalink to this definition">¶</a></dt>
+<dd><p>Construct a path from dir, name ext</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fileName</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="s1">&#39;aaa&#39;</span><span class="p">)</span>
+<span class="go">PosixPath(&#39;aaa&#39;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fileName</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="s1">&#39;aaa&#39;</span><span class="p">,</span><span class="s1">&#39;.py&#39;</span><span class="p">)</span>
+<span class="go">PosixPath(&#39;aaa.py&#39;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fileName</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="s1">&#39;aaa.cfg&#39;</span><span class="p">,</span><span class="s1">&#39;.py&#39;</span><span class="p">)</span>
+<span class="go">PosixPath(&#39;aaa.py&#39;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fileName</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="s1">&#39;aaa.cfg&#39;</span><span class="p">)</span>
+<span class="go">PosixPath(&#39;aaa&#39;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fileName</span><span class="p">(</span><span class="s1">&#39;etc&#39;</span><span class="p">,</span><span class="s1">&#39;aaa&#39;</span><span class="p">)</span>
+<span class="go">PosixPath(&#39;etc/aaa&#39;)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1203,10 +1199,35 @@ The changed files are guaranteed not to start with a ‘/’.</p>
 <dt id="utils.listDir">
 <code class="descclassname">utils.</code><code class="descname">listDir</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listDir"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listDir" title="Permalink to this definition">¶</a></dt>
 <dd><p>List the contents of the specified directory path.</p>
-<p>Returns a tuple (dirs,files), where dirs is the list of subdirectories
-in the path, and files is the list of files. Either of the lists can be
-empty. If the path does not exist or is not accessible, two empty
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>path</strong> (<em>:term`path_like`</em>) – The directory for which to return the contents.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>dirs</strong> (<em>list of str</em>) – The subdirectories of path.</li>
+<li><strong>files</strong> (<em>list of str</em>) – The files in the directory specified by path.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If the path does not exist or is not accessible, two empty
 lists are returned.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">listDir</span><span class="p">(</span><span class="s1">&#39;emptydir&#39;</span><span class="p">)</span>
+<span class="go">([], [])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">listDir</span><span class="p">(</span><span class="s1">&#39;emptydi&#39;</span><span class="p">)</span>
+<span class="go">([], [])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="o">=</span> <span class="n">listDir</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">pyformexdir</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;pyformex&#39;</span> <span class="ow">in</span> <span class="n">files</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;gui&#39;</span> <span class="ow">in</span> <span class="n">dirs</span>
+<span class="go">True</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1924,7 +1945,7 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="field.html" title="13. field — Field data in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1932,7 +1953,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

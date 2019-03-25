@@ -32,7 +32,8 @@ from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import mydict, olist
+from pyformex.mydict import Dict
+from pyformex import olist
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import gui
@@ -2736,7 +2737,7 @@ class FileDialog(QtWidgets.QFileDialog):
         self.show(timeout, modal=True)
         self.exec_()
         if self.result() == ACCEPTED:
-            res = mydict.Dict()
+            res = Dict()
             res.fn = self.value()
         else:
             # user canceled
@@ -2871,7 +2872,7 @@ class ProjectSelection(FileDialog):
     def getResults(self):
         self.exec_()
         if self.result() == ACCEPTED:
-            opt = mydict.Dict()
+            opt = Dict()
             opt.fn = str(self.selectedFiles()[0])
             opt.acc = self.acc.value()
             opt.pro = opt.cpr = opt.cvt = None
@@ -2959,7 +2960,7 @@ class SaveImageDialog(FileDialog):
     def getResults(self):
         self.exec_()
         if self.result() == ACCEPTED:
-            opt = mydict.Dict()
+            opt = Dict()
             opt.fm = self.fmt.value()
             opt.qu = SaveImageDialog.default_size = self.qua.value()
             opt.al = self.alp.isChecked()

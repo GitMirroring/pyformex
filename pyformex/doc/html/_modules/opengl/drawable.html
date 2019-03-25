@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.drawable &#8212; pyFormex 1.0.6 documentation</title>
+    <title>opengl.drawable &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -253,14 +253,14 @@
         <span class="s1">&#39;texture&#39;</span><span class="p">,</span> <span class="s1">&#39;texcoords&#39;</span><span class="p">,</span>
         <span class="p">]</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">parent</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new drawable.&quot;&quot;&quot;</span>
 
         <span class="c1"># Should we really restrict this????</span>
         <span class="c1">#kargs = utils.selectDict(kargs, Drawable.attributes)</span>
-        <span class="n">Attributes</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kargs</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">parent</span><span class="p">)</span>
-        <span class="c1">#print(&quot;ATTRIBUTES STORED IN DRAWABLE&quot;,self)</span>
-        <span class="c1">#print(&quot;ATTRIBUTES STORED IN PARENT&quot;,parent)</span>
+        <span class="n">Attributes</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="c1">#print(&quot;ATTRIBUTES STORED IN DRAWABLE&quot;,self.keys())</span>
+        <span class="c1">#print(&quot;ATTRIBUTES STORED IN PARENT&quot;,parent.keys())</span>
 
         <span class="c1"># Default lighting parameter:</span>
         <span class="c1"># rendertype 0 (3D) follows canvas lighting</span>
@@ -589,6 +589,8 @@
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize the BaseActor class.&quot;&quot;&quot;</span>
+        <span class="c1"># TODO: Check if we can make pf.canvas.drawoptions a Dict</span>
+        <span class="c1"># (and thus a default_factory)</span>
         <span class="n">Attributes</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawoptions</span> <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span> <span class="k">else</span> <span class="p">{})</span>
         <span class="k">if</span> <span class="n">kargs</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
@@ -1394,7 +1396,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1402,7 +1404,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

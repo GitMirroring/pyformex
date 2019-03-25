@@ -35,7 +35,7 @@ COREMODULES= adjacency arraytools attributes \
   collection config connectivity coords coordsys \
   elements field fileread filewrite flatkeydb formex \
   geometry geomfile geomtools inertia \
-  mesh multi mydict odict olist project \
+  mesh multi mydict olist path project \
   script simple software timer trisurface utils varray
 # sendmail currently fails
 GUIMODULES= $(addprefix gui., \

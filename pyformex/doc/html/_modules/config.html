@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>config &#8212; pyFormex 1.0.6 documentation</title>
+    <title>config &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -120,7 +120,7 @@
 <span class="c1">##</span>
 <span class="sd">&quot;&quot;&quot;A general yet simple configuration class.</span>
 
-<span class="sd">| (C) 2005 Benedict Verhegghe</span>
+<span class="sd">| (C) 2005, 2019 Benedict Verhegghe</span>
 <span class="sd">| Distributed under the GNU GPL version 3 or later</span>
 
 <span class="sd">Why</span>
@@ -147,6 +147,7 @@
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">PY3</span>
 
 
 <div class="viewcode-block" id="formatDict"><a class="viewcode-back" href="../ref/config.html#config.formatDict">[docs]</a><span class="k">def</span> <span class="nf">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
@@ -164,28 +165,67 @@
 <span class="sd">    This format is the storage format of the Config class.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">isString</span>
+
     <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">isString</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
-                <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> = </span><span class="si">%r</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+                <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> = </span><span class="si">%r</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">Path</span><span class="p">):</span>
+                <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> = Path(&#39;</span><span class="si">%s</span><span class="s2">&#39;)</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="n">v</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> = </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+                <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> = </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">s</span></div>
 
 
 <div class="viewcode-block" id="Config"><a class="viewcode-back" href="../ref/config.html#config.Config">[docs]</a><span class="k">class</span> <span class="nc">Config</span><span class="p">(</span><span class="n">Dict</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A configuration class allowing Python expressions in the input.</span>
 
-<span class="sd">    The configuration settings are stored in the __dict__ of a Python</span>
-<span class="sd">    object.  An item &#39;foo&#39; in the configuration &#39;config&#39; can be accessed</span>
-<span class="sd">    either as dictionary lookup (``config[&#39;foo&#39;]``) or as object attribute</span>
-<span class="sd">    (``config.foo``).</span>
+<span class="sd">    The Config class is a subclass of the :class:`Dict` mapping, which</span>
+<span class="sd">    provides access to items by either dict-style key lookup</span>
+<span class="sd">    ``config[&#39;foo&#39;]``, attribute syntax ``config.foo`` or call syntax</span>
+<span class="sd">    ``config(&#39;foo&#39;)``. Furthermore, the Dict class allows a default_factory</span>
+<span class="sd">    function to lookup in another Dict. This allows a chain of Config</span>
+<span class="sd">    objects: session_prefs -&gt; user_prefs -&gt; factory_defaults.</span>
 
-<span class="sd">    The configuration object can be initialized from a multiline string or</span>
-<span class="sd">    a text file (or any other object that allows iterating over strings).</span>
+<span class="sd">    The Config class is different from its parent Dict class in two ways:</span>
 
-<span class="sd">    The format of the config file/text is described hereafter.</span>
+<span class="sd">    - Keys should only be strings that are valid Python variable names,</span>
+<span class="sd">      except that they can also contain a &#39;/&#39; character.</span>
+<span class="sd">      The &#39;/&#39; splits up the key in two parts: the first part becomes a</span>
+<span class="sd">      key in the Config, and its value is a dict where the values are stored</span>
+<span class="sd">      with the second part of the key. This allows for creating sections</span>
+<span class="sd">      in the configuration. Currently only one level of sectioning is</span>
+<span class="sd">      allowed (keys can obnly have a single &#39;/&#39; character.</span>
+
+<span class="sd">    - A Config instance can be initialized or updated with a text in</span>
+<span class="sd">      Python source style. This provides an easy way to store</span>
+<span class="sd">      configurations in files with Python style. The Config class also</span>
+<span class="sd">      provides a way to export its contents to such a Python source text:</span>
+<span class="sd">      updated configurations can thus be written back to a configuration</span>
+<span class="sd">      file. See Notes below for details.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data: dict or multiline string, optional</span>
+<span class="sd">        Data to initialize the Config. If a dict, all keys should follow</span>
+<span class="sd">        the rules for valid config keys formulated above.</span>
+<span class="sd">        If a multiline string, it should be an executable Python source</span>
+<span class="sd">        text, with the limitations and exceptions outlined in the Notes</span>
+<span class="sd">        below.</span>
+<span class="sd">    default: :class:`Config` object, optional</span>
+<span class="sd">        If provided, this object will be used as default lookup for</span>
+<span class="sd">        missing keys.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The configuration object can be initialized from a dict or from</span>
+<span class="sd">    a multiline string. Using a dict is obvious: one only has to obey</span>
+<span class="sd">    the restriction that keys should be valid Python variable names.</span>
+
+<span class="sd">    The format of the multiline config text is described hereafter.</span>
+<span class="sd">    This is also the format in which config files are written and</span>
+<span class="sd">    can be loaded.</span>
 
 <span class="sd">    All config lines should have the format: key = value, where key is a</span>
 <span class="sd">    string and value is a Python expression The first &#39;=&#39; character on the</span>
@@ -194,40 +234,28 @@
 <span class="sd">    Python expression and stored in a variable with name specified by the</span>
 <span class="sd">    key. This variable is available for use in subsequent configuration</span>
 <span class="sd">    lines. It is an error to use a variable before it is defined.  The</span>
-<span class="sd">    key,value pair is also stored in the config dictionary, unless the key</span>
+<span class="sd">    key,value pair is also stored in the Config dictionary, unless the key</span>
 <span class="sd">    starts with an underscore (&#39;_&#39;): this provides for local variables.</span>
 
 <span class="sd">    Lines starting with &#39;#&#39; are comments and are ignored, as are empty</span>
 <span class="sd">    and blank lines.  Lines ending with &#39;\&#39; are continued on the next</span>
 <span class="sd">    line.  A line starting with &#39;[&#39; starts a new section. A section is</span>
-<span class="sd">    nothing more than a Python dictionary inside the config</span>
+<span class="sd">    nothing more than a Python dictionary inside the Config</span>
 <span class="sd">    dictionary. The section name is delimited by &#39;[&#39;and &#39;]&#39;. All</span>
 <span class="sd">    subsequent lines will be stored in the section dictionary instead</span>
 <span class="sd">    of the toplevel dictionary.</span>
 
-<span class="sd">    All other lines are executed as python statements. This allows</span>
+<span class="sd">    All other lines are executed as Python statements. This allows</span>
 <span class="sd">    e.g. for importing modules.</span>
 
-<span class="sd">    Whole dictionaries can be inserted at once in the config with the</span>
+<span class="sd">    Whole dictionaries can be inserted at once in the Config with the</span>
 <span class="sd">    update() function.</span>
 
 <span class="sd">    All defined variables while reading config files remain available</span>
 <span class="sd">    for use in the config file statements, even over multiple calls to</span>
 <span class="sd">    the read() function. Variables inserted with addSection() will not</span>
-<span class="sd">    be available as individual variables though, but can be access as</span>
+<span class="sd">    be available as individual variables though, but can be accessed as</span>
 <span class="sd">    ``self[&#39;name&#39;]``.</span>
-
-<span class="sd">    As an example, if your config file looks like::</span>
-
-<span class="sd">       aa = &#39;bb&#39;</span>
-<span class="sd">       bb = aa</span>
-<span class="sd">       [cc]</span>
-<span class="sd">       aa = &#39;aa&#39;</span>
-<span class="sd">       _n = 3</span>
-<span class="sd">       rng = range(_n)</span>
-
-<span class="sd">    the resulting configuration dictionary is</span>
-<span class="sd">    ``{&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: {&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]}}``</span>
 
 <span class="sd">    As far as the resulting Config contents is concerned, the following are</span>
 <span class="sd">    equivalent::</span>
@@ -238,9 +266,76 @@
 <span class="sd">    There is an important difference though: the second line will make a</span>
 <span class="sd">    variable key (with value &#39;value&#39;) available in subsequent Config read()</span>
 <span class="sd">    method calls.</span>
+
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; C = Config(&#39;&#39;&#39;# A simple config example</span>
+<span class="sd">    ...     aa = &#39;bb&#39;</span>
+<span class="sd">    ...     bb = aa</span>
+<span class="sd">    ...     [cc]</span>
+<span class="sd">    ...     aa = &#39;aa&#39;    # yes ! comments are allowed)</span>
+<span class="sd">    ...     _n = 3       # local: will get stripped</span>
+<span class="sd">    ...     rng = list(range(_n))</span>
+<span class="sd">    ...     &#39;&#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; C</span>
+<span class="sd">    Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="sd">    &gt;&gt;&gt; C[&#39;aa&#39;]</span>
+<span class="sd">    &#39;bb&#39;</span>
+<span class="sd">    &gt;&gt;&gt; C[&#39;cc&#39;]</span>
+<span class="sd">    Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})</span>
+<span class="sd">    &gt;&gt;&gt; C[&#39;cc/aa&#39;]</span>
+<span class="sd">    &#39;aa&#39;</span>
+
+<span class="sd">    Create a new Config with default lookup in C</span>
+
+<span class="sd">    &gt;&gt;&gt; D = Config(default=C)</span>
+<span class="sd">    &gt;&gt;&gt; D</span>
+<span class="sd">    Dict({})</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;aa&#39;]       # Get from C</span>
+<span class="sd">    &#39;bb&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc&#39;]       # Get from C</span>
+<span class="sd">    Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc/aa&#39;]            # Get from C</span>
+<span class="sd">    &#39;aa&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D.get(&#39;cc/aa&#39;,&#39;zorro&#39;)      # but get method does not cascade!</span>
+<span class="sd">    &#39;zorro&#39;</span>
+
+<span class="sd">    Setting values in D will store them in D while C remains unchanged.</span>
+
+<span class="sd">    &gt;&gt;&gt; D[&#39;aa&#39;] = &#39;wel&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;dd&#39;] = &#39;hoe&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc/aa&#39;] = &#39;ziedewel&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D</span>
+<span class="sd">    Dict({&#39;aa&#39;: &#39;wel&#39;, &#39;dd&#39;: &#39;hoe&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;ziedewel&#39;})})</span>
+<span class="sd">    &gt;&gt;&gt; C</span>
+<span class="sd">    Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc/aa&#39;]</span>
+<span class="sd">    &#39;ziedewel&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc&#39;]</span>
+<span class="sd">    Dict({&#39;aa&#39;: &#39;ziedewel&#39;})</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc/rng&#39;]</span>
+<span class="sd">    [0, 1, 2]</span>
+<span class="sd">    &gt;&gt;&gt; &#39;ee&#39; in D</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; &#39;cc/ee&#39; in D</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; D[&#39;cc/bb&#39;] = &#39;ok&#39;</span>
+<span class="sd">    &gt;&gt;&gt; list(D.keys())</span>
+<span class="sd">    [&#39;aa&#39;, &#39;dd&#39;, &#39;cc&#39;, &#39;cc/aa&#39;, &#39;cc/bb&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; del D[&#39;aa&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; del D[&#39;cc/aa&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; list(D.keys())</span>
+<span class="sd">    [&#39;dd&#39;, &#39;cc&#39;, &#39;cc/bb&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; del D[&#39;cc&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; list(D.keys())</span>
+<span class="sd">    [&#39;dd&#39;]</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">{},</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">_filename</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">{},</span><span class="n">default</span><span class="o">=</span><span class="n">Dict</span><span class="o">.</span><span class="n">returnNone</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Creates a new Config instance.</span>
 
 <span class="sd">        The configuration can be initialized with a dictionary, or</span>
@@ -248,11 +343,12 @@
 <span class="sd">        The latter includes the name of a config file, or a multiline string</span>
 <span class="sd">        holding the contents of a configuration file.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">Dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
+        <span class="n">Dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">default_factory</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">data</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span> <span class="o">=</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="Config.update"><a class="viewcode-back" href="../ref/config.html#config.Config.update">[docs]</a>    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">{},</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">removeLocals</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -285,20 +381,41 @@
             <span class="n">Dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_read_error</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">filename</span><span class="p">:</span>
-            <span class="n">where</span> <span class="o">=</span> <span class="s1">&#39;config file </span><span class="si">%s</span><span class="s1">,&#39;</span> <span class="o">%</span> <span class="n">filename</span>
+    <span class="k">def</span> <span class="nf">_read_error</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filename</span><span class="p">:</span>
+            <span class="n">where</span> <span class="o">=</span> <span class="s1">&#39;config file </span><span class="si">%s</span><span class="s1">,&#39;</span> <span class="o">%</span> <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">where</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;Error in </span><span class="si">%s</span><span class="s1"> line </span><span class="si">%d</span><span class="s1">:</span><span class="se">\n</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
 
 
-<div class="viewcode-block" id="Config.read"><a class="viewcode-back" href="../ref/config.html#config.Config.read">[docs]</a>    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">fil</span><span class="p">,</span><span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Config.load"><a class="viewcode-back" href="../ref/config.html#config.Config.load">[docs]</a>    <span class="k">def</span> <span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Read a configuration from a file in Config format.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        filename: :term:`path_like`</span>
+<span class="sd">            Path of a text file in Config format.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Config</span>
+<span class="sd">            Returns the Config self, update with the settings read from</span>
+<span class="sd">            the specified file.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">debug</span><span class="o">=</span><span class="n">debug</span><span class="p">)</span>
+        <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="Config.read"><a class="viewcode-back" href="../ref/config.html#config.Config.read">[docs]</a>    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">txt</span><span class="p">,</span><span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a configuration from a file or text</span>
 
-<span class="sd">        `fil` is a sequence of strings. Any type that allows a loop like</span>
-<span class="sd">        ``for line in fil:``</span>
-<span class="sd">        to iterate over its text lines will do. This could be a file type, or</span>
+<span class="sd">        `txt` is a sequence of strings. Any type that allows a loop like</span>
+<span class="sd">        ``for line in txt:``</span>
+<span class="sd">        to iterate over its text lines will do. This could be an open file, or</span>
 <span class="sd">        a multiline text after splitting on &#39;\\n&#39;.</span>
 
 <span class="sd">        The function will try to react intelligently if a string is passed as</span>
@@ -310,19 +427,22 @@
 
 <span class="sd">        The function returns self, so that you can write: cfg = Config().</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">filename</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">fil</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">fil</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">filename</span> <span class="o">=</span> <span class="n">fil</span>
-                <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">txt</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="ow">in</span> <span class="n">txt</span><span class="p">:</span>
+            <span class="c1"># It is a multiline string: config text</span>
+            <span class="c1"># Convert to list of strings</span>
+            <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">txt</span> <span class="o">=</span> <span class="n">txt</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># It is an open file or list of strings</span>
+            <span class="k">pass</span>
+
+        <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">section</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">contents</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">lineno</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">continuation</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="n">comments</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">txt</span><span class="p">:</span>
             <span class="n">lineno</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="n">ls</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">comments</span><span class="p">:</span>
@@ -352,7 +472,7 @@
                     <span class="n">contents</span> <span class="o">=</span> <span class="p">{}</span>
                 <span class="n">i</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;]&#39;</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">i</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">read_error</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">read_error</span><span class="p">(</span><span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
                 <span class="n">section</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">i</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Starting new section &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">section</span><span class="p">)</span>
@@ -364,7 +484,7 @@
             <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">key</span> <span class="o">=</span> <span class="n">s</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">read_error</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">read_error</span><span class="p">(</span><span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
                 <span class="n">contents</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
                 <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
@@ -403,7 +523,7 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="n">key</span><span class="p">[:</span><span class="n">i</span><span class="p">]][</span><span class="n">key</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]]</span>
             <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__missing__</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
 
 
     <span class="k">def</span> <span class="nf">__delitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
@@ -412,9 +532,13 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">i</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">Dict</span><span class="o">.</span><span class="fm">__delitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+                <span class="n">Dict</span><span class="o">.</span><span class="fm">__delitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">del</span> <span class="bp">self</span><span class="p">[</span><span class="n">key</span><span class="p">[:</span><span class="n">i</span><span class="p">]][</span><span class="n">key</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]]</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="p">[</span><span class="n">key</span><span class="p">[:</span><span class="n">i</span><span class="p">]][</span><span class="n">key</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]]</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">pass</span>
 
 
     <span class="k">def</span> <span class="nf">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -439,7 +563,9 @@
         <span class="k">return</span> <span class="n">s</span>
 
 
-<div class="viewcode-block" id="Config.write"><a class="viewcode-back" href="../ref/config.html#config.Config.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="s2">&quot;# Config written by pyFormex    -*- PYTHON -*-</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">trailer</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2"># End of config</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">):</span>
+<div class="viewcode-block" id="Config.write"><a class="viewcode-back" href="../ref/config.html#config.Config.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span>
+              <span class="n">header</span><span class="o">=</span><span class="s2">&quot;# Config written by pyFormex    -*- PYTHON -*-</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span>
+              <span class="n">trailer</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2"># End of config</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write the config to the given file</span>
 
 <span class="sd">        The configuration data will be written to the file with the given name</span>
@@ -451,11 +577,13 @@
 <span class="sd">        Python statements (or comments) and that they contain the needed</span>
 <span class="sd">        line separators, if you want to be able to read it back.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">trailer</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">filename</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span> <span class="k">if</span> <span class="n">PY3</span> <span class="k">else</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="p">)</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">trailer</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">filename</span></div>
 
 
 <div class="viewcode-block" id="Config.keys"><a class="viewcode-back" href="../ref/config.html#config.Config.keys">[docs]</a>    <span class="k">def</span> <span class="nf">keys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">descend</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -474,63 +602,8 @@
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
 
-
-    <span class="k">def</span> <span class="nf">show</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> ! ERROR&quot;</span> <span class="o">%</span> <span class="n">s</span><span class="p">)</span>
-
-    <span class="n">C</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;# A simple config example</span>
-<span class="s2">aa = &#39;bb&#39;</span>
-<span class="s2">bb = aa</span>
-<span class="s2">[cc]</span>
-<span class="s2">aa = &#39;aa&#39;    # yes ! comments are allowed (they are stripped by eval())</span>
-<span class="s2">_n = 3       # local: will get stripped</span>
-<span class="s2">rng = range(_n)</span>
-<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;C[&#39;aa&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;C[&#39;cc&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;C[&#39;cc/aa&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;C[&#39;dd&#39;]&quot;</span><span class="p">)</span>
-
-
-    <span class="k">def</span> <span class="nf">reflookup</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">C</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-
-    <span class="n">D</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">default</span> <span class="o">=</span> <span class="n">reflookup</span><span class="p">)</span>
-
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;aa&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;cc&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;cc/aa&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;dd&#39;]&quot;</span><span class="p">)</span>
-
-    <span class="n">D</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;wel&#39;</span>
-    <span class="n">D</span><span class="p">[</span><span class="s1">&#39;dd&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;hoe&#39;</span>
-    <span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;ziedewel&#39;</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;cc/aa&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;cc/rng&#39;]&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;BUT!!!!&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;cc&#39;]&quot;</span><span class="p">)</span>
-
-    <span class="c1"># This should give an error</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D[&#39;ee&#39;]&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D.get(&#39;ee&#39;,&#39;NO Error&#39;)&quot;</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D.get(&#39;cc/ee&#39;,&#39;NO Error&#39;)&quot;</span><span class="p">)</span>
-
-    <span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/bb&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;ok&#39;</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D.keys()&quot;</span><span class="p">)</span>
-    <span class="k">del</span> <span class="n">D</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span>
-    <span class="k">del</span> <span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D.keys()&quot;</span><span class="p">)</span>
-    <span class="k">del</span> <span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>
-    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;D.keys()&quot;</span><span class="p">)</span>
-
+    <span class="kn">import</span> <span class="nn">doctest</span>
+    <span class="n">doctest</span><span class="o">.</span><span class="n">testmod</span><span class="p">()</span>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -550,7 +623,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -558,7 +631,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

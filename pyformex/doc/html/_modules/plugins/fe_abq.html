@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.fe_abq &#8212; pyFormex 1.0.6 documentation</title>
+    <title>plugins.fe_abq &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -147,7 +147,7 @@
 
 <span class="kn">from</span> <span class="nn">pyformex.plugins.properties</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.plugins.fe</span> <span class="k">import</span> <span class="n">Model</span>
-<span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">CDict</span>
+<span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span>
 <span class="kn">import</span> <span class="nn">os</span><span class="o">,</span> <span class="nn">sys</span>
@@ -311,9 +311,10 @@
 <span class="sd">    by case, both will appear in the output with the same keyword.</span>
 <span class="sd">    Also note that the order in which the options appear is unspecified.</span>
 
-<span class="sd">    Examples:</span>
-<span class="sd">      &gt;&gt;&gt; print(fmtOptions(var_a = 123., var_B = &#39;123.&#39;, Var_C = &#39;&#39;))</span>
-<span class="sd">      , VAR C, VAR B=123., VAR A=123.0</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; print(fmtOptions(var_a = 123., var_B = &#39;123.&#39;, Var_C = &#39;&#39;))</span>
+<span class="sd">    , VAR A=123.0, VAR B=123., VAR C</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span> <span class="n">fmtOption</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">kargs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="p">])</span></div>
@@ -441,7 +442,7 @@
 <span class="sd">    This should always be the first line of the output file.</span>
 
 <span class="sd">    &gt;&gt;&gt; print(fmtWatermark())</span>
-<span class="sd">    ** Abaqus input file created by pyFormex 1.0.6 (http://pyformex.org)</span>
+<span class="sd">    ** Abaqus input file created by pyFormex 1.0.6-r1 (http://pyformex.org)</span>
 <span class="sd">    **</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
@@ -509,6 +510,7 @@
 <span class="c1">#########################################################</span>
 <span class="n">materialswritten</span><span class="o">=</span><span class="p">[]</span>
 
+
 <div class="viewcode-block" id="fmtMaterial"><a class="viewcode-back" href="../../ref/plugins.fe_abq.html#plugins.fe_abq.fmtMaterial">[docs]</a><span class="k">def</span> <span class="nf">fmtMaterial</span><span class="p">(</span><span class="n">mat</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Write a material section.</span>
 
@@ -562,7 +564,10 @@
 <span class="sd">      number of constants specified.</span>
 <span class="sd">    - temp (opt): temperature at which these constants are valid. If omitted,</span>
 <span class="sd">      temperature is set to 0.0 degrees.</span>
-<span class="sd">    - testdata:</span>
+<span class="sd">    - testdata (opt): list. The first item of the list is one of &#39;UNIFORM&#39;, &#39;PLANAR&#39;, BIAXIAL&#39;.</span>
+<span class="sd">      The second item of the list is the array of values of the test data shaped as</span>
+<span class="sd">      they should be written in the input file. The third item is optional. It is a</span>
+<span class="sd">      an integer representing the smooth factor of the data (see Abaqus manual).</span>
 
 <span class="sd">    &#39;ANISOTROPIC HYPERELASTIC&#39;: has a required key &#39;model&#39;:</span>
 
@@ -645,6 +650,9 @@
 
     <span class="n">out</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;MATERIAL&#39;</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="n">mat</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">out</span>
 
+    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">mat</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">default_factory</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;field&#39;</span> <span class="ow">in</span> <span class="n">mat</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">field</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">out</span> <span class="o">+=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;USER DEFINED FIELD&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">out</span>
 
@@ -670,39 +678,43 @@
     <span class="k">elif</span> <span class="n">elasticity</span> <span class="o">==</span> <span class="s1">&#39;hyperelastic&#39;</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">mat</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">mat</span><span class="o">.</span><span class="n">order</span>
-        <span class="n">nconst</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">constants</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">order</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;ogden&#39;</span><span class="p">:</span>
-                <span class="n">order</span> <span class="o">=</span> <span class="n">nconst</span> <span class="o">//</span> <span class="mi">3</span>
-            <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;polynomial&#39;</span><span class="p">:</span>
-                <span class="n">order</span> <span class="o">=</span> <span class="p">(</span><span class="n">isqrt</span><span class="p">(</span><span class="mi">25</span><span class="o">+</span><span class="mi">8</span><span class="o">*</span><span class="n">nconst</span><span class="p">)</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
-            <span class="k">elif</span> <span class="n">model</span>  <span class="o">==</span> <span class="s1">&#39;reduced polynomial&#39;</span><span class="p">:</span>
-                <span class="n">order</span> <span class="o">=</span> <span class="n">nconst</span> <span class="o">//</span> <span class="mi">2</span>
-        <span class="c1"># required number of constants (not including the temp)</span>
-        <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;ogden&#39;</span><span class="p">:</span>
-            <span class="n">mconst</span> <span class="o">=</span> <span class="mi">3</span><span class="o">*</span><span class="n">order</span>
-        <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;polynomial&#39;</span><span class="p">:</span>
-            <span class="n">mconst</span> <span class="o">=</span> <span class="p">((</span><span class="n">order</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">order</span><span class="o">+</span><span class="mi">2</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">order</span>
-        <span class="k">elif</span> <span class="n">model</span>  <span class="o">==</span> <span class="s1">&#39;reduced polynomial&#39;</span><span class="p">:</span>
-            <span class="n">mconst</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">order</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">mconst</span> <span class="o">=</span> <span class="n">nconst</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;For hyperelastic material, </span><span class="si">%s</span><span class="s1"> model, the number of constants is not checked&#39;</span> <span class="o">%</span> <span class="n">model</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">mconst</span> <span class="o">!=</span> <span class="n">nconst</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Wrong number of material constants (</span><span class="si">%s</span><span class="s2">) for order (</span><span class="si">%s</span><span class="s2">) of hyperelastic material, </span><span class="si">%s</span><span class="s2"> model&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nconst</span><span class="p">,</span><span class="n">mconst</span><span class="p">,</span><span class="n">model</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">constants</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nconst</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">constants</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">order</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;ogden&#39;</span><span class="p">:</span>
+                    <span class="n">order</span> <span class="o">=</span> <span class="n">nconst</span> <span class="o">//</span> <span class="mi">3</span>
+                <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;polynomial&#39;</span><span class="p">:</span>
+                    <span class="n">order</span> <span class="o">=</span> <span class="p">(</span><span class="n">isqrt</span><span class="p">(</span><span class="mi">25</span><span class="o">+</span><span class="mi">8</span><span class="o">*</span><span class="n">nconst</span><span class="p">)</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+                <span class="k">elif</span> <span class="n">model</span>  <span class="o">==</span> <span class="s1">&#39;reduced polynomial&#39;</span><span class="p">:</span>
+                    <span class="n">order</span> <span class="o">=</span> <span class="n">nconst</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="c1"># required number of constants (not including the temp)</span>
+            <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;ogden&#39;</span><span class="p">:</span>
+                <span class="n">mconst</span> <span class="o">=</span> <span class="mi">3</span><span class="o">*</span><span class="n">order</span>
+            <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="s1">&#39;polynomial&#39;</span><span class="p">:</span>
+                <span class="n">mconst</span> <span class="o">=</span> <span class="p">((</span><span class="n">order</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">order</span><span class="o">+</span><span class="mi">2</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">order</span>
+            <span class="k">elif</span> <span class="n">model</span>  <span class="o">==</span> <span class="s1">&#39;reduced polynomial&#39;</span><span class="p">:</span>
+                <span class="n">mconst</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">order</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">mconst</span> <span class="o">=</span> <span class="n">nconst</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;For hyperelastic material, </span><span class="si">%s</span><span class="s1"> model, the number of constants is not checked&#39;</span> <span class="o">%</span> <span class="n">model</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">mconst</span> <span class="o">!=</span> <span class="n">nconst</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Wrong number of material constants (</span><span class="si">%s</span><span class="s2">) for order (</span><span class="si">%s</span><span class="s2">) of hyperelastic material, </span><span class="si">%s</span><span class="s2"> model&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nconst</span><span class="p">,</span><span class="n">mconst</span><span class="p">,</span><span class="n">model</span><span class="p">))</span>
 
         <span class="c1"># add the temperature constant</span>
 
-        <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">temp</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">temp</span> <span class="o">=</span> <span class="mf">0.0</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">temp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">temp</span><span class="p">)</span>
-        <span class="n">constants</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">constants</span><span class="p">,[</span><span class="n">temp</span><span class="p">]])</span>
+            <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">temp</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">temp</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">temp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">temp</span><span class="p">)</span>
+            <span class="n">constants</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">constants</span><span class="p">,[</span><span class="n">temp</span><span class="p">]])</span>
 
         <span class="n">cmd</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;HYPERELASTIC&#39;</span><span class="p">,</span><span class="n">mat</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">order</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">cmd</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">testdata</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">TEST_DATA_INPUT</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
 
     <span class="k">elif</span> <span class="n">elasticity</span> <span class="o">==</span> <span class="s1">&#39;anisotropic hyperelastic&#39;</span><span class="p">:</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;ANISOTROPIC HYPERELASTIC&#39;</span><span class="p">,</span><span class="n">mat</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
@@ -722,6 +734,14 @@
         <span class="n">cmd</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">constants</span><span class="p">)</span>
 
     <span class="n">out</span> <span class="o">+=</span> <span class="n">cmd</span><span class="o">.</span><span class="n">out</span>
+
+    <span class="k">if</span> <span class="n">elasticity</span> <span class="o">==</span> <span class="s1">&#39;hyperelastic&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">testdata</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cmd</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> TEST DATA&#39;</span><span class="o">%</span><span class="n">mat</span><span class="o">.</span><span class="n">testdata</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">data</span><span class="o">=</span><span class="n">mat</span><span class="o">.</span><span class="n">testdata</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">testdata</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="n">cmd</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">SMOOTH</span><span class="o">=</span><span class="n">mat</span><span class="o">.</span><span class="n">testdata</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="n">cmd</span><span class="o">.</span><span class="n">out</span>
+
 
     <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">density</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">out</span> <span class="o">+=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;DENSITY&#39;</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">density</span><span class="p">)])</span><span class="o">.</span><span class="n">out</span>
@@ -1496,7 +1516,7 @@
         <span class="k">else</span><span class="p">:</span> <span class="c1"># changed on 040216, NOT yet working with all option (see example in fmtContactPair)</span>
             <span class="c1"># deepcopy of propertyDB with interaction fails</span>
             <span class="n">out</span> <span class="o">+=</span> <span class="s2">&quot;*Surface Interaction, name=</span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s1">&#39;cross_section&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">cross_section</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">cross_section</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">out</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">p</span><span class="o">.</span><span class="n">cross_section</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">friction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">friction</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;rough&#39;</span><span class="p">:</span>
@@ -1506,7 +1526,6 @@
 
         <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">surfacebehavior</span><span class="p">:</span>
             <span class="n">out</span> <span class="o">+=</span> <span class="s2">&quot;*Surface Behavior&quot;</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;writing Surface Behavior&quot;</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">noseparation</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="n">out</span> <span class="o">+=</span> <span class="s2">&quot;, no separation&quot;</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">pressureoverclosure</span><span class="p">:</span>
@@ -2184,6 +2203,7 @@
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">surfacebehavior</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">surfaceinteraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_Interaction_changed&#39;</span><span class="p">)</span>
 
+        <span class="n">Dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">Dict</span><span class="o">.</span><span class="n">returnNone</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">friction</span><span class="o">=</span><span class="kc">None</span>
@@ -2199,6 +2219,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">surfacebehavior</span> <span class="o">=</span> <span class="n">surfacebehavior</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">surfaceinteraction</span><span class="o">=</span><span class="n">surfaceinteraction</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">extra</span> <span class="o">=</span> <span class="n">extra</span>
+
 
 <div class="viewcode-block" id="writeAmplitude"><a class="viewcode-back" href="../../ref/plugins.fe_abq.html#plugins.fe_abq.writeAmplitude">[docs]</a><span class="k">def</span> <span class="nf">writeAmplitude</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">prop</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Write Amplitude.</span>
@@ -3057,7 +3078,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3065,7 +3086,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

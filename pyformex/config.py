@@ -191,6 +191,7 @@ class Config(Dict):
     'aa'
 
     Create a new Config with default lookup in C
+
     >>> D = Config(default=C)
     >>> D
     Dict({})
@@ -204,6 +205,7 @@ class Config(Dict):
     'zorro'
 
     Setting values in D will store them in D while C remains unchanged.
+
     >>> D['aa'] = 'wel'
     >>> D['dd'] = 'hoe'
     >>> D['cc/aa'] = 'ziedewel'
@@ -211,7 +213,6 @@ class Config(Dict):
     Dict({'aa': 'wel', 'dd': 'hoe', 'cc': Dict({'aa': 'ziedewel'})})
     >>> C
     Dict({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
-
     >>> D['cc/aa']
     'ziedewel'
     >>> D['cc']
@@ -296,7 +297,7 @@ class Config(Dict):
 
         Parameters
         ----------
-        filename: :ter:`path_like
+        filename: :term:`path_like`
             Path of a text file in Config format.
 
         Returns

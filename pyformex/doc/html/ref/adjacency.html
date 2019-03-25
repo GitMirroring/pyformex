@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>16. adjacency — A class for storing and handling adjacency tables. &#8212; pyFormex 1.0.6 documentation</title>
+    <title>16. adjacency — A class for storing and handling adjacency tables. &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="varray.html" title="15. varray — Working with variable width tables."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -115,7 +115,7 @@ of items of a single type. This is e.g. used in mesh models, to store
 the adjacent elements.</p>
 <dl class="class">
 <dt id="adjacency.Adjacency">
-<em class="property">class </em><code class="descclassname">adjacency.</code><code class="descname">Adjacency</code><span class="sig-paren">(</span><em>data=[]</em>, <em>dtyp=None</em>, <em>copy=False</em>, <em>ncon=0</em>, <em>normalize=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">adjacency.</code><code class="descname">Adjacency</code><span class="sig-paren">(</span><em>data=[]</em>, <em>dtyp=None</em>, <em>copy=False</em>, <em>normalize=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/adjacency.html#Adjacency"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#adjacency.Adjacency" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class for storing and handling adjacency tables.</p>
 <p>An adjacency table defines a neighbouring relation between elements of
 a single collection. The nature of the relation is not important, but
@@ -144,7 +144,7 @@ should contain a value higher than the maximum row index.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>data</strong> (<em>int :term:</em>) – Data to initialize the Connectivity. The data should be 2-dim with
 shape <code class="docutils literal notranslate"><span class="pre">(nelems,ncon)</span></code>, where <code class="docutils literal notranslate"><span class="pre">nelems</span></code> is the number of elements and
 <code class="docutils literal notranslate"><span class="pre">ncon</span></code> is the maximum number of connections per element.</li>
@@ -153,16 +153,10 @@ datatype of <code class="docutils literal notranslate"><span class="pre">data</s
 <li><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <code class="docutils literal notranslate"><span class="pre">data</span></code> is a correctly shaped
 and typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
-<li><strong>ncon</strong> (<em>int</em><em>, </em><em>optional</em>) – Row length of the data. Can be specified to force a check on the
-row length, or to set the row length for an empty Adjacency.</li>
 <li><strong>normalize</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True (default) the Adjacency will be normalized at creation time.</li>
 <li><strong>allow_self</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, connections of elements with itself are allowed. The default
 (False) will remove self-connections when the table is normalized.</li>
 </ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If <code class="docutils literal notranslate"><span class="pre">ncon</span></code> is provided and the specified <code class="docutils literal notranslate"><span class="pre">data</span></code> do not match the
-specified row length.</p>
 </td>
 </tr>
 </tbody>
@@ -187,6 +181,8 @@ specified row length.</p>
 <span class="go">5</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">maxcon</span><span class="p">()</span>
 <span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Adjacency</span><span class="p">([[]])</span>
+<span class="go">Adjacency([], shape=(1, 0))</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -501,7 +497,7 @@ returned by frontWalk.</p>
         <li class="right" >
           <a href="varray.html" title="15. varray — Working with variable width tables."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -509,7 +505,7 @@ returned by frontWalk.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

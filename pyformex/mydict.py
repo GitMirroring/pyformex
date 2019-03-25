@@ -21,8 +21,8 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""
-Extensions to Python built-in dictionary class:
+"""Extensions to Python's built-in dict class.
+
 Dict is a dictionary with default values and alternate attribute syntax.
 CDict is a Dict with lookup cascading into the next level Dict's
 if the key is not found in the CDict itself.
@@ -75,7 +75,7 @@ class Dict(defaultdict):
     """A dictionary with default lookup and attribute and call syntax.
 
     :class:`Dict` is a dictionary class providing extended functionality
-    over the builtin Python :class:`dict` class::
+    over the builtin Python :class:`dict` class:
 
     - Items can not only be accessed with dictionary key syntax, but also
       with attribute and call syntax. Thus, if ``C`` is a :class:`Dict`,
@@ -85,7 +85,7 @@ class Dict(defaultdict):
       Python variable.
       The first two can also be used to set the value in the Dict:
       ``C['foo'] = bar``, ``C.foo = bar``. The call syntax does not
-       allow setting a value. See however the :class:`Attributes` subclass
+      allow setting a value. See however the :class:`Attributes` subclass
       for a dict that does allow ``C(foo=bar)`` to set values.
 
     - A default_factory function can be provided to handle missing keys.
@@ -109,7 +109,7 @@ class Dict(defaultdict):
     default_factory: callable, optional
         If provided, missing keys will be looked up by a call to the
         default_factory.
-    *args, **kargs: other arguments
+    args, kargs: other arguments
         Any other arguments are passed to the dict initialization.
 
     Notes
@@ -314,7 +314,7 @@ class CDict(Dict):
     default_factory: callable, optional
         If provided, missing keys will be looked up by a call to the
         default_factory.
-    *args, **kargs: other arguments
+    args, kargs: other arguments
         Any other arguments are passed to the dict initialization.
 
     Notes

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.toolbar &#8212; pyFormex 1.0.6 documentation</title>
+    <title>gui.toolbar &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -126,7 +126,8 @@
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">widgets</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QPixmap</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">widgets</span>
 
 
 <span class="c1">################### General Button Functions ###########</span>
@@ -146,10 +147,10 @@
 <span class="sd">    - `icon1`: for a toggle button, icon to display when button is not checked.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">iconset</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QIcon</span><span class="p">()</span>
-    <span class="n">icon_on</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">findIcon</span><span class="p">(</span><span class="n">icon</span><span class="p">))</span>
+    <span class="n">icon_on</span> <span class="o">=</span> <span class="n">QPixmap</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">findIcon</span><span class="p">(</span><span class="n">icon</span><span class="p">))</span>
     <span class="n">iconset</span><span class="o">.</span><span class="n">addPixmap</span><span class="p">(</span><span class="n">icon_on</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QIcon</span><span class="o">.</span><span class="n">Normal</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QIcon</span><span class="o">.</span><span class="n">On</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">toggle</span> <span class="ow">and</span> <span class="n">icon0</span><span class="p">:</span>
-        <span class="n">icon_off</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">findIcon</span><span class="p">(</span><span class="n">icon0</span><span class="p">))</span>
+        <span class="n">icon_off</span> <span class="o">=</span> <span class="n">QPixmap</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">findIcon</span><span class="p">(</span><span class="n">icon0</span><span class="p">))</span>
         <span class="n">iconset</span><span class="o">.</span><span class="n">addPixmap</span><span class="p">(</span><span class="n">icon_off</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QIcon</span><span class="o">.</span><span class="n">Normal</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QIcon</span><span class="o">.</span><span class="n">Off</span><span class="p">)</span>
 
     <span class="n">a</span> <span class="o">=</span> <span class="n">toolbar</span><span class="o">.</span><span class="n">addAction</span><span class="p">(</span><span class="n">iconset</span><span class="p">,</span> <span class="n">tooltip</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
@@ -478,7 +479,7 @@
     <span class="k">if</span> <span class="n">onoff</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">onoff</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">input_timeout</span> <span class="o">&lt;</span> <span class="mi">0</span>
     <span class="k">if</span> <span class="n">onoff</span><span class="p">:</span>
-        <span class="n">timeout</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;gui/timeoutvalue&#39;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">timeout</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/timeoutvalue&#39;</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">timeout</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
 
@@ -533,7 +534,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -541,7 +542,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

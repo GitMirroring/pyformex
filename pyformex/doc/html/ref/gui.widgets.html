@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.6 documentation</title>
+    <title>26. gui.widgets — A collection of custom widgets used in the pyFormex GUI &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="software.html" title="25. software — software.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -162,7 +162,7 @@ the items in the programming.
 <cite>text</cite> can be set to an empty string to suppress the creation of a label
 in front of the input field. This is useful if the input field
 widget itself already provides a label (see e.g. InputBool).
-<cite>text</cite> can also be a QtGui.QPixmap, allowing for icons to be used
+<cite>text</cite> can also be a QPixmap, allowing for icons to be used
 as labels.</li>
 <li><cite>buttons</cite>: a list of (label,function) tuples. For each tuple a button
 will be added after the input field. The button displays the text and
@@ -707,31 +707,6 @@ unchanged. If no function is specified, the value can not be changed.</li>
 </dd></dl>
 
 <dl class="class">
-<dt id="gui.widgets.InputFilename">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFilename</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>filter='*'</em>, <em>exist=False</em>, <em>preview=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename" title="Permalink to this definition">¶</a></dt>
-<dd><p>A filename input item.</p>
-<p>This is a button input field displaying a file name.
-Clicking on the button pops up a file dialog.</p>
-<p>Extra parameters:</p>
-<ul class="simple">
-<li><cite>filter</cite>: the filter for the filenames to accept.
-See askFilename.</li>
-<li><cite>exist</cite>: boolean. Specifies whether the file should exist,
-or a new one can be created (default).</li>
-<li><cite>preview</cite>: an <a class="reference internal" href="#gui.widgets.ImageView" title="gui.widgets.ImageView"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageView</span></code></a> widget, or another widget having
-a <cite>showImage</cite> method. This can be used with image files to show a
-preview of the selected file. In most cases the preview widget is
-inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
-</ul>
-<dl class="method">
-<dt id="gui.widgets.InputFilename.changeFilename">
-<code class="descname">changeFilename</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename.changeFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename.changeFilename" title="Permalink to this definition">¶</a></dt>
-<dd><p>Pop up a FileDialog to change the filename</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
 <dt id="gui.widgets.InputColor">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputColor</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputColor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputColor" title="Permalink to this definition">¶</a></dt>
 <dd><p>A color input item.
@@ -758,6 +733,31 @@ be retrieved.</li>
 <dt id="gui.widgets.InputFont">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFont</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>An input item to select a font.</p>
+</dd></dl>
+
+<dl class="class">
+<dt id="gui.widgets.InputFilename">
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputFilename</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>filter='*'</em>, <em>exist=False</em>, <em>preview=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename" title="Permalink to this definition">¶</a></dt>
+<dd><p>A filename input item.</p>
+<p>This is a button input field displaying a file name.
+Clicking on the button pops up a file dialog.</p>
+<p>Extra parameters:</p>
+<ul class="simple">
+<li><cite>filter</cite>: the filter for the filenames to accept.
+See askFilename.</li>
+<li><cite>exist</cite>: boolean. Specifies whether the file should exist,
+or a new one can be created (default).</li>
+<li><cite>preview</cite>: an <a class="reference internal" href="#gui.widgets.ImageView" title="gui.widgets.ImageView"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageView</span></code></a> widget, or another widget having
+a <cite>showImage</cite> method. This can be used with image files to show a
+preview of the selected file. In most cases the preview widget is
+inserted in a dialog directly below the <cite>InputFilename</cite> field.</li>
+</ul>
+<dl class="method">
+<dt id="gui.widgets.InputFilename.changeFilename">
+<code class="descname">changeFilename</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename.changeFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename.changeFilename" title="Permalink to this definition">¶</a></dt>
+<dd><p>Pop up a FileDialog to change the filename</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="class">
@@ -1330,12 +1330,6 @@ Returns None if the user hits CANCEL or ESC.</p>
 
 </dd></dl>
 
-<dl class="attribute">
-<dt id="gui.widgets.FileSelection">
-<code class="descclassname">gui.widgets.</code><code class="descname">FileSelection</code><a class="headerlink" href="#gui.widgets.FileSelection" title="Permalink to this definition">¶</a></dt>
-<dd><p>alias of <a class="reference internal" href="#gui.widgets.FileDialog" title="gui.widgets.FileDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">gui.widgets.FileDialog</span></code></a></p>
-</dd></dl>
-
 <dl class="class">
 <dt id="gui.widgets.GeometryFileDialog">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileDialog</code><span class="sig-paren">(</span><em>path=None</em>, <em>pattern=None</em>, <em>exist=False</em>, <em>mode='binary'</em>, <em>compression=4</em>, <em>access=None</em>, <em>default=None</em>, <em>convert=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#GeometryFileDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.GeometryFileDialog" title="Permalink to this definition">¶</a></dt>
@@ -1350,12 +1344,6 @@ is returned: fn, acc, and optional mod, cpr, cvt
 If the user hits CANCEL or ESC, an empty dict is returned.</p>
 </dd></dl>
 
-</dd></dl>
-
-<dl class="attribute">
-<dt id="gui.widgets.GeometryFileSelection">
-<code class="descclassname">gui.widgets.</code><code class="descname">GeometryFileSelection</code><a class="headerlink" href="#gui.widgets.GeometryFileSelection" title="Permalink to this definition">¶</a></dt>
-<dd><p>alias of <a class="reference internal" href="#gui.widgets.GeometryFileDialog" title="gui.widgets.GeometryFileDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">gui.widgets.GeometryFileDialog</span></code></a></p>
 </dd></dl>
 
 <dl class="class">
@@ -1788,7 +1776,7 @@ colors.RGBcolor</p>
         <li class="right" >
           <a href="software.html" title="25. software — software.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1796,7 +1784,7 @@ colors.RGBcolor</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

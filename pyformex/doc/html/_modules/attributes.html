@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>attributes &#8212; pyFormex 1.0.6 documentation</title>
+    <title>attributes &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -126,84 +126,109 @@
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 
-<span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">returnNone</span>
+<span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 
 
 <div class="viewcode-block" id="Attributes"><a class="viewcode-back" href="../ref/attributes.html#attributes.Attributes">[docs]</a><span class="k">class</span> <span class="nc">Attributes</span><span class="p">(</span><span class="n">Dict</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A general class for holding attributes.</span>
 
-<span class="sd">    This class is a versatile dict class for objects that need a customizable</span>
-<span class="sd">    set of attributes, while avoiding a wildly expanding name space.</span>
+<span class="sd">    This class is a versatile :term:`Mapping` class for objects that need</span>
+<span class="sd">    a customizable set of attributes, while avoiding a wildly expanding</span>
+<span class="sd">    name space.</span>
 
-<span class="sd">    The class has dict type and object/attribute type syntax.</span>
-<span class="sd">    Furthermore, an instance can be called as a function to populate</span>
-<span class="sd">    or update its contents.</span>
-<span class="sd">    Giving an attribute the value None removes it from the dict.</span>
-<span class="sd">    Any non-existing attribute returns None.</span>
+<span class="sd">    The class derives from :class:`Dict` and therefore has key lookup</span>
+<span class="sd">    via normal dict key mechanism or via attribute syntax or via</span>
+<span class="sd">    function call. It also provides a default_factory to lookup missing</span>
+<span class="sd">    keys.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    The difference with the :class:`Dict` class are:</span>
 
-<span class="sd">    - `data`: a dict or any other object that can be used to initialize a</span>
-<span class="sd">      :class:`Dict`. This provides the data stored in the Attributes.</span>
-<span class="sd">    - `default`: either another Attributes instance, or None. If another</span>
-<span class="sd">      Attributes is specified, keys not existing in `self` will be looked up</span>
-<span class="sd">      in `default` and that value will be returned.</span>
+<span class="sd">    - The function call can also be used to populate or update the</span>
+<span class="sd">      contents of the Mapping.</span>
+<span class="sd">    - By default, a default_factory is set returning None for any</span>
+<span class="sd">      missing key.</span>
+<span class="sd">    - Giving an attribute the value None removes it from the Mapping.</span>
 
-<span class="sd">    Example:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    default_factory: callable, optional</span>
+<span class="sd">        If provided, missing keys will be looked up by a call to the</span>
+<span class="sd">        default_factory.</span>
+<span class="sd">    args, kargs: other positional and keyword arguments</span>
+<span class="sd">        Any other arguments are passed to the dict initialization.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    While setting a single item to None will remove the item from the</span>
+<span class="sd">    Attributes, None values can be entered using the update() method.</span>
+
+<span class="sd">    The parameter order is different from previous implementation of</span>
+<span class="sd">    this class. This was done for consistency with the Dict and CDict</span>
+<span class="sd">    classes.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; A = Attributes()</span>
-<span class="sd">    &gt;&gt;&gt; print(A)</span>
+<span class="sd">    &gt;&gt;&gt; A</span>
 <span class="sd">    {}</span>
 <span class="sd">    &gt;&gt;&gt; A(color=&#39;red&#39;,alpha=0.7,ontop=True)</span>
-<span class="sd">    &gt;&gt;&gt; print(A)</span>
+<span class="sd">    &gt;&gt;&gt; A</span>
 <span class="sd">    {&#39;alpha&#39;: 0.7, &#39;color&#39;: &#39;red&#39;, &#39;ontop&#39;: True}</span>
-<span class="sd">    &gt;&gt;&gt; A.ontop = None</span>
-<span class="sd">    &gt;&gt;&gt; A.alpha = 0.8</span>
-<span class="sd">    &gt;&gt;&gt; print(A)</span>
-<span class="sd">    {&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;red&#39;}</span>
-<span class="sd">    &gt;&gt;&gt; B = Attributes({&#39;color&#39;:&#39;green&#39;},default=A)</span>
-<span class="sd">    &gt;&gt;&gt; print(B)</span>
+<span class="sd">    &gt;&gt;&gt; A[&#39;alpha&#39;] = 0.8</span>
+<span class="sd">    &gt;&gt;&gt; A.color = &#39;blue&#39;</span>
+<span class="sd">    &gt;&gt;&gt; A.ontop = None       # remove &#39;ontop&#39;</span>
+<span class="sd">    &gt;&gt;&gt; A</span>
+<span class="sd">    {&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;blue&#39;}</span>
+<span class="sd">    &gt;&gt;&gt; A = Attributes({&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;blue&#39;})</span>
+<span class="sd">    &gt;&gt;&gt; A.ontop is None</span>
+<span class="sd">    True</span>
+
+<span class="sd">    Create another Attributes with A as default, override color:</span>
+
+<span class="sd">    &gt;&gt;&gt; B = Attributes(default_factory=A, color=&#39;green&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; B</span>
 <span class="sd">    {&#39;color&#39;: &#39;green&#39;}</span>
-<span class="sd">    &gt;&gt;&gt; print(B.color,B.alpha)</span>
-<span class="sd">    green 0.8</span>
+<span class="sd">    &gt;&gt;&gt; B.color, B.alpha      # alpha found in A</span>
+<span class="sd">    (&#39;green&#39;, 0.8)</span>
 <span class="sd">    &gt;&gt;&gt; A.clear()</span>
-<span class="sd">    &gt;&gt;&gt; print(A)</span>
+<span class="sd">    &gt;&gt;&gt; A</span>
 <span class="sd">    {}</span>
-<span class="sd">    &gt;&gt;&gt; print(B.color,B.alpha)</span>
-<span class="sd">    green None</span>
-<span class="sd">    &gt;&gt;&gt; B(color=None,alpha=1.0)</span>
-<span class="sd">    &gt;&gt;&gt; print(B)</span>
+<span class="sd">    &gt;&gt;&gt; A[&#39;alpha&#39;], A.alpha, A(&#39;alpha&#39;)     # all mechanisms still working</span>
+<span class="sd">    (None, None, None)</span>
+<span class="sd">    &gt;&gt;&gt; B[&#39;alpha&#39;], B.alpha, B(&#39;alpha&#39;)</span>
+<span class="sd">    (None, None, None)</span>
+<span class="sd">    &gt;&gt;&gt; B(color=None,alpha=1.0)            # remove and change in 1 operation</span>
+<span class="sd">    &gt;&gt;&gt; B</span>
 <span class="sd">    {&#39;alpha&#39;: 1.0}</span>
+<span class="sd">    &gt;&gt;&gt; B.update(color=None)     # update can be used to enter None values.</span>
+<span class="sd">    &gt;&gt;&gt; B</span>
+<span class="sd">    {&#39;alpha&#39;: 1.0, &#39;color&#39;: None}</span>
 <span class="sd">    &gt;&gt;&gt; B[&#39;alpha&#39;] = None</span>
-<span class="sd">    &gt;&gt;&gt; print(B)</span>
-<span class="sd">    {}</span>
+<span class="sd">    &gt;&gt;&gt; B</span>
+<span class="sd">    {&#39;color&#39;: None}</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="p">{},</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create a new Attributes dict&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">default</span><span class="p">,</span> <span class="n">Attributes</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_default_dict_</span> <span class="o">=</span> <span class="n">default</span>
-            <span class="n">default</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_return_default_</span>
-        <span class="k">elif</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">default</span> <span class="o">=</span> <span class="n">returnNone</span>
-        <span class="k">elif</span> <span class="n">callable</span><span class="p">(</span><span class="n">default</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">default_factory</span><span class="o">=</span><span class="n">Dict</span><span class="o">.</span><span class="n">returnNone</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">default_factory</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">callable</span><span class="p">(</span><span class="n">default_factory</span><span class="p">):</span>
             <span class="k">pass</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="n">default_factory</span><span class="p">]</span>
+            <span class="n">default_factory</span> <span class="o">=</span> <span class="n">Dict</span><span class="o">.</span><span class="n">returnNone</span>
+        <span class="n">Dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">default_factory</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
+    <span class="c1"># with args: key lookup</span>
+    <span class="c1"># with kargs: set values</span>
+    <span class="k">def</span> <span class="nf">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The &#39;default&#39; argument should be an Attributes instance or None; got </span><span class="si">%s</span><span class="s2">:&quot;</span> <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">default</span><span class="p">))</span>
-            <span class="n">default</span> <span class="o">=</span> <span class="n">returnNone</span>
-
-        <span class="n">Dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">default</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+                <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">kargs</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
 
 
-    <span class="k">def</span> <span class="nf">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-            <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">kargs</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
-
-
-<span class="c1">#    update = __call__</span>
-
-
+    <span class="c1"># Remove items when value is set to None</span>
     <span class="k">def</span> <span class="nf">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
@@ -211,21 +236,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">Dict</span><span class="o">.</span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
-
-    <span class="fm">__setattr__</span> <span class="o">=</span> <span class="fm">__setitem__</span>
-
-
-    <span class="k">def</span> <span class="nf">_return_default_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_dict_</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-
-
-    <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create a string representation of the Attributes.</span>
-
-<span class="sd">        This will print the Attributes in a format like a dict, but with</span>
-<span class="sd">        the keys sorted, and the _default_dict_ item is not printed.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="bp">self</span><span class="p">,[</span><span class="s1">&#39;_default_dict_&#39;</span> <span class="p">])</span></div>
+    <span class="fm">__setattr__</span> <span class="o">=</span> <span class="fm">__setitem__</span></div>
 
 
 
@@ -247,7 +258,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -255,7 +266,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

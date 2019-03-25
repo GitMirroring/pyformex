@@ -27,6 +27,7 @@ pyFormex 1.0.x Releasenotes
 ===========================
 
 - New Path class prepares for use of pathlib and Python3.
+- Command line option --pathlib selects use of pathlib.
 - PZF export in the Python3 version has been fixed.
 - New implementation of Dict, CDict, Attributes and Config classes.
   As a result old PYF project files stored with older versions may

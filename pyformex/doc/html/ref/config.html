@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>85. config — A general yet simple configuration class. &#8212; pyFormex 1.0.6 documentation</title>
+    <title>82. config — A general yet simple configuration class. &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="86. flatkeydb — Flat Text File Database." href="flatkeydb.html" />
-    <link rel="prev" title="84. collection — Tools for handling collections of elements belonging to multiple parts." href="collection.html" />
+    <link rel="next" title="83. collection — Tools for handling collections of elements belonging to multiple parts." href="collection.html" />
+    <link rel="prev" title="81. attributes — Attributes" href="attributes.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="flatkeydb.html" title="86. flatkeydb — Flat Text File Database."
+          <a href="collection.html" title="83. collection — Tools for handling collections of elements belonging to multiple parts."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="collection.html" title="84. collection — Tools for handling collections of elements belonging to multiple parts."
+          <a href="attributes.html" title="81. attributes — Attributes"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">85. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-config">85.1. Functions defined in module config</a></li>
+<li><a class="reference internal" href="#">82. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-config">82.1. Functions defined in module config</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="collection.html"
-                        title="previous chapter">84. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></p>
+  <p class="topless"><a href="attributes.html"
+                        title="previous chapter">81. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="flatkeydb.html"
-                        title="next chapter">86. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a></p>
+  <p class="topless"><a href="collection.html"
+                        title="next chapter">83. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,9 +117,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-config">
-<span id="config-a-general-yet-simple-configuration-class"></span><span id="sec-ref-config"></span><h1>85. <a class="reference internal" href="#module-config" title="config: A general yet simple configuration class."><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code></a> — A general yet simple configuration class.<a class="headerlink" href="#module-config" title="Permalink to this headline">¶</a></h1>
+<span id="config-a-general-yet-simple-configuration-class"></span><span id="sec-ref-config"></span><h1>82. <a class="reference internal" href="#module-config" title="config: A general yet simple configuration class."><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code></a> — A general yet simple configuration class.<a class="headerlink" href="#module-config" title="Permalink to this headline">¶</a></h1>
 <div class="line-block">
-<div class="line">(C) 2005 Benedict Verhegghe</div>
+<div class="line">(C) 2005, 2019 Benedict Verhegghe</div>
 <div class="line">Distributed under the GNU GPL version 3 or later</div>
 </div>
 <dl class="docutils">
@@ -145,15 +145,54 @@ sectioning.</dd>
 </dl>
 <dl class="class">
 <dt id="config.Config">
-<em class="property">class </em><code class="descclassname">config.</code><code class="descname">Config</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">config.</code><code class="descname">Config</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=&lt;function Dict.returnNone&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config" title="Permalink to this definition">¶</a></dt>
 <dd><p>A configuration class allowing Python expressions in the input.</p>
-<p>The configuration settings are stored in the __dict__ of a Python
-object.  An item ‘foo’ in the configuration ‘config’ can be accessed
-either as dictionary lookup (<code class="docutils literal notranslate"><span class="pre">config['foo']</span></code>) or as object attribute
-(<code class="docutils literal notranslate"><span class="pre">config.foo</span></code>).</p>
-<p>The configuration object can be initialized from a multiline string or
-a text file (or any other object that allows iterating over strings).</p>
-<p>The format of the config file/text is described hereafter.</p>
+<p>The Config class is a subclass of the <code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code> mapping, which
+provides access to items by either dict-style key lookup
+<code class="docutils literal notranslate"><span class="pre">config['foo']</span></code>, attribute syntax <code class="docutils literal notranslate"><span class="pre">config.foo</span></code> or call syntax
+<code class="docutils literal notranslate"><span class="pre">config('foo')</span></code>. Furthermore, the Dict class allows a default_factory
+function to lookup in another Dict. This allows a chain of Config
+objects: session_prefs -&gt; user_prefs -&gt; factory_defaults.</p>
+<p>The Config class is different from its parent Dict class in two ways:</p>
+<ul class="simple">
+<li>Keys should only be strings that are valid Python variable names,
+except that they can also contain a ‘/’ character.
+The ‘/’ splits up the key in two parts: the first part becomes a
+key in the Config, and its value is a dict where the values are stored
+with the second part of the key. This allows for creating sections
+in the configuration. Currently only one level of sectioning is
+allowed (keys can obnly have a single ‘/’ character.</li>
+<li>A Config instance can be initialized or updated with a text in
+Python source style. This provides an easy way to store
+configurations in files with Python style. The Config class also
+provides a way to export its contents to such a Python source text:
+updated configurations can thus be written back to a configuration
+file. See Notes below for details.</li>
+</ul>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>data</strong> (<em>dict</em><em> or </em><em>multiline string</em><em>, </em><em>optional</em>) – Data to initialize the Config. If a dict, all keys should follow
+the rules for valid config keys formulated above.
+If a multiline string, it should be an executable Python source
+text, with the limitations and exceptions outlined in the Notes
+below.</li>
+<li><strong>default</strong> (<a class="reference internal" href="#config.Config" title="config.Config"><code class="xref py py-class docutils literal notranslate"><span class="pre">Config</span></code></a> object, optional) – If provided, this object will be used as default lookup for
+missing keys.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>The configuration object can be initialized from a dict or from
+a multiline string. Using a dict is obvious: one only has to obey
+the restriction that keys should be valid Python variable names.</p>
+<p>The format of the multiline config text is described hereafter.
+This is also the format in which config files are written and
+can be loaded.</p>
 <p>All config lines should have the format: key = value, where key is a
 string and value is a Python expression The first ‘=’ character on the
 line is the delimiter between key and value.  Blanks around both the
@@ -161,35 +200,24 @@ key and the value are stripped.  The value is then evaluated as a
 Python expression and stored in a variable with name specified by the
 key. This variable is available for use in subsequent configuration
 lines. It is an error to use a variable before it is defined.  The
-key,value pair is also stored in the config dictionary, unless the key
+key,value pair is also stored in the Config dictionary, unless the key
 starts with an underscore (‘_’): this provides for local variables.</p>
 <p>Lines starting with ‘#’ are comments and are ignored, as are empty
 and blank lines.  Lines ending with ‘’ are continued on the next
 line.  A line starting with ‘[‘ starts a new section. A section is
-nothing more than a Python dictionary inside the config
+nothing more than a Python dictionary inside the Config
 dictionary. The section name is delimited by ‘[‘and ‘]’. All
 subsequent lines will be stored in the section dictionary instead
 of the toplevel dictionary.</p>
-<p>All other lines are executed as python statements. This allows
+<p>All other lines are executed as Python statements. This allows
 e.g. for importing modules.</p>
-<p>Whole dictionaries can be inserted at once in the config with the
+<p>Whole dictionaries can be inserted at once in the Config with the
 update() function.</p>
 <p>All defined variables while reading config files remain available
 for use in the config file statements, even over multiple calls to
 the read() function. Variables inserted with addSection() will not
-be available as individual variables though, but can be access as
+be available as individual variables though, but can be accessed as
 <code class="docutils literal notranslate"><span class="pre">self['name']</span></code>.</p>
-<p>As an example, if your config file looks like:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">aa</span> <span class="o">=</span> <span class="s1">&#39;bb&#39;</span>
-<span class="n">bb</span> <span class="o">=</span> <span class="n">aa</span>
-<span class="p">[</span><span class="n">cc</span><span class="p">]</span>
-<span class="n">aa</span> <span class="o">=</span> <span class="s1">&#39;aa&#39;</span>
-<span class="n">_n</span> <span class="o">=</span> <span class="mi">3</span>
-<span class="n">rng</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">_n</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>the resulting configuration dictionary is
-<code class="docutils literal notranslate"><span class="pre">{'aa':</span> <span class="pre">'bb',</span> <span class="pre">'bb':</span> <span class="pre">'bb',</span> <span class="pre">'cc':</span> <span class="pre">{'aa':</span> <span class="pre">'aa',</span> <span class="pre">'rng':</span> <span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">2]}}</span></code></p>
 <p>As far as the resulting Config contents is concerned, the following are
 equivalent:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">C</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;key&#39;</span><span class="p">:</span><span class="s1">&#39;value&#39;</span><span class="p">})</span>
@@ -199,6 +227,69 @@ equivalent:</p>
 <p>There is an important difference though: the second line will make a
 variable key (with value ‘value’) available in subsequent Config read()
 method calls.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;# A simple config example</span>
+<span class="gp">... </span><span class="s1">    aa = &#39;bb&#39;</span>
+<span class="gp">... </span><span class="s1">    bb = aa</span>
+<span class="gp">... </span><span class="s1">    [cc]</span>
+<span class="gp">... </span><span class="s1">    aa = &#39;aa&#39;    # yes ! comments are allowed)</span>
+<span class="gp">... </span><span class="s1">    _n = 3       # local: will get stripped</span>
+<span class="gp">... </span><span class="s1">    rng = list(range(_n))</span>
+<span class="gp">... </span><span class="s1">    &#39;&#39;&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
+<span class="go">Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span>
+<span class="go">&#39;bb&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>
+<span class="go">Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>
+<span class="go">&#39;aa&#39;</span>
+</pre></div>
+</div>
+<p>Create a new Config with default lookup in C</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">D</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">C</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span>
+<span class="go">Dict({})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span>       <span class="c1"># Get from C</span>
+<span class="go">&#39;bb&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>       <span class="c1"># Get from C</span>
+<span class="go">Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>            <span class="c1"># Get from C</span>
+<span class="go">&#39;aa&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">,</span><span class="s1">&#39;zorro&#39;</span><span class="p">)</span>      <span class="c1"># but get method does not cascade!</span>
+<span class="go">&#39;zorro&#39;</span>
+</pre></div>
+</div>
+<p>Setting values in D will store them in D while C remains unchanged.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;wel&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;dd&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;hoe&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;ziedewel&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span>
+<span class="go">Dict({&#39;aa&#39;: &#39;wel&#39;, &#39;dd&#39;: &#39;hoe&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;ziedewel&#39;})})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
+<span class="go">Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>
+<span class="go">&#39;ziedewel&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>
+<span class="go">Dict({&#39;aa&#39;: &#39;ziedewel&#39;})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/rng&#39;</span><span class="p">]</span>
+<span class="go">[0, 1, 2]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;ee&#39;</span> <span class="ow">in</span> <span class="n">D</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;cc/ee&#39;</span> <span class="ow">in</span> <span class="n">D</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/bb&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;ok&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="go">[&#39;aa&#39;, &#39;dd&#39;, &#39;cc&#39;, &#39;cc/aa&#39;, &#39;cc/bb&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">D</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="go">[&#39;dd&#39;, &#39;cc&#39;, &#39;cc/bb&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">del</span> <span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="go">[&#39;dd&#39;]</span>
+</pre></div>
+</div>
 <dl class="method">
 <dt id="config.Config.update">
 <code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>name=None</em>, <em>removeLocals=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.update"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.update" title="Permalink to this definition">¶</a></dt>
@@ -218,12 +309,29 @@ removeLocals to false.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="config.Config.load">
+<code class="descname">load</code><span class="sig-paren">(</span><em>filename</em>, <em>debug=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.load"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.load" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a configuration from a file in Config format.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Path of a text file in Config format.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Config</em> – Returns the Config self, update with the settings read from
+the specified file.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
 <dt id="config.Config.read">
-<code class="descname">read</code><span class="sig-paren">(</span><em>fil</em>, <em>debug=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.read" title="Permalink to this definition">¶</a></dt>
+<code class="descname">read</code><span class="sig-paren">(</span><em>txt</em>, <em>debug=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a configuration from a file or text</p>
-<p><cite>fil</cite> is a sequence of strings. Any type that allows a loop like
-<code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">line</span> <span class="pre">in</span> <span class="pre">fil:</span></code>
-to iterate over its text lines will do. This could be a file type, or
+<p><cite>txt</cite> is a sequence of strings. Any type that allows a loop like
+<code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">line</span> <span class="pre">in</span> <span class="pre">txt:</span></code>
+to iterate over its text lines will do. This could be an open file, or
 a multiline text after splitting on ‘n’.</p>
 <p>The function will try to react intelligently if a string is passed as
 argument. If the string contains at least one ‘n’, it will be
@@ -257,7 +365,7 @@ line separators, if you want to be able to read it back.</p>
 </dd></dl>
 
 <div class="section" id="functions-defined-in-module-config">
-<h2>85.1. Functions defined in module config<a class="headerlink" href="#functions-defined-in-module-config" title="Permalink to this headline">¶</a></h2>
+<h2>82.1. Functions defined in module config<a class="headerlink" href="#functions-defined-in-module-config" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="config.formatDict">
 <code class="descclassname">config.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.formatDict" title="Permalink to this definition">¶</a></dt>
@@ -293,12 +401,12 @@ on a file and executed.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="flatkeydb.html" title="86. flatkeydb — Flat Text File Database."
+          <a href="collection.html" title="83. collection — Tools for handling collections of elements belonging to multiple parts."
              >next</a> |</li>
         <li class="right" >
-          <a href="collection.html" title="84. collection — Tools for handling collections of elements belonging to multiple parts."
+          <a href="attributes.html" title="81. attributes — Attributes"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -306,7 +414,7 @@ on a file and executed.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

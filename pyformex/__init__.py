@@ -49,7 +49,7 @@ started = False
 
 # Placeholder for excutable, filled in by startup.py
 executable = sys.executable
-print(executable)
+#print(executable)
 
 #########  Check Python version #############
 
@@ -276,7 +276,8 @@ console = None     # alternate Python console
 
 class options:
     debuglevel = 0  # Make sure we can use
-    uselib = False # initial default to keep sphinx happy
+    uselib = False  # initial default to keep sphinx happy
+    pathlib = False # initial default to keep sphinx happy
 
 # Are we importing from Sphinx doc generator?
 sphinx = installtype == 'G' and 'sphinx' in sys.modules
@@ -365,51 +366,23 @@ def debugt(s, level):
     debug("%s: %s" % (time.time(), s))
 
 
-###########################################################################
-## parsing command line options
-###############################
+def run(args=[]):
+    from pyformex import main
+    main.run(args)
 
-from pyformex.options import createParser
-parser = createParser(__prog__,Description,fullVersion())
-
-# Store the function to print the help
-print_help = parser.print_help
-
-#
-# We need some changes here in order to import pyFormex from python
-#
-# Remainder should be in functions, that are then called from startup
-#
-#   - process args
-#   - read config
-#   - start gui or run(args)
-#
-
-# Remember where we got started: save the executable inside pyformex
-#executable = sys.argv[1]
-#  this is already set from sys.execute
-# Parse the arguments: set options; options.args contains remaining arguments
-options = parser.parse_args(sys.argv[2:])
-
-#print(options)
-
-# Set debug level
-if options.debug and not options.debuglevel:
-    options.debuglevel = debugLevel(options.debug.split(','))
-
-# Check for invalid options
-if options.nodefaultconfig and not options.config:
-    print("\nInvalid options: --nodefaultconfig but no --config option\nDo pyformex --help for help on options.\n")
-    sys.exit()
-
-debug("Options: %s" % options, DEBUG.ALL)
 
 
 ###################################################################
 ## Load selected Path class
 ###########################
 
-#print("PATHLIB: %s" % options.pathlib)
+#print(sys.argv[1])
+
+if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
+    from pyformex.options import parseOptions
+    if not parseOptions(sys.argv[2:]):
+        sys.exit(1)
+
 
 if options.pathlib:
 
@@ -442,6 +415,7 @@ else:
 ##########################################
 
 from pyformex.config import Config
+
 # Create a config instance
 cfg = Config()
 # Make pyformexdir a Path and set in the cfg

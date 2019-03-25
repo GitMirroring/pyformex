@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>81. mydict — &#8212; pyFormex 1.0.6 documentation</title>
+    <title>80. mydict — Extensions to Python’s built-in dict class. &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="82. odict — Specialized dictionary types." href="odict.html" />
-    <link rel="prev" title="80. olist — Some convenient shortcuts for common list operations." href="olist.html" />
+    <link rel="next" title="81. attributes — Attributes" href="attributes.html" />
+    <link rel="prev" title="79. opengl.texture — Texture rendering." href="opengl.texture.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="odict.html" title="82. odict — Specialized dictionary types."
+          <a href="attributes.html" title="81. attributes — Attributes"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="olist.html" title="80. olist — Some convenient shortcuts for common list operations."
+          <a href="opengl.texture.html" title="79. opengl.texture — Texture rendering."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">81. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> —</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-mydict">81.1. Classes defined in module mydict</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-mydict">81.2. Functions defined in module mydict</a></li>
+<li><a class="reference internal" href="#">80. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-mydict">80.1. Classes defined in module mydict</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-mydict">80.2. Functions defined in module mydict</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="olist.html"
-                        title="previous chapter">80. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a></p>
+  <p class="topless"><a href="opengl.texture.html"
+                        title="previous chapter">79. <code class="docutils literal notranslate"><span class="pre">opengl.texture</span></code> — Texture rendering.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="odict.html"
-                        title="next chapter">82. <code class="docutils literal notranslate"><span class="pre">odict</span></code> — Specialized dictionary types.</a></p>
+  <p class="topless"><a href="attributes.html"
+                        title="next chapter">81. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,62 +118,146 @@
           <div class="body" role="main">
             
   <div class="section" id="module-mydict">
-<span id="mydict"></span><span id="sec-ref-mydict"></span><h1>81. <a class="reference internal" href="#module-mydict" title="mydict"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mydict</span></code></a> —<a class="headerlink" href="#module-mydict" title="Permalink to this headline">¶</a></h1>
-<p>CDict is a Dict with lookup cascading into the next level Dict’s
+<span id="mydict-extensions-to-python-s-built-in-dict-class"></span><span id="sec-ref-mydict"></span><h1>80. <a class="reference internal" href="#module-mydict" title="mydict: Extensions to Python's built-in dict class."><code class="xref py py-mod docutils literal notranslate"><span class="pre">mydict</span></code></a> — Extensions to Python’s built-in dict class.<a class="headerlink" href="#module-mydict" title="Permalink to this headline">¶</a></h1>
+<p>Dict is a dictionary with default values and alternate attribute syntax.
+CDict is a Dict with lookup cascading into the next level Dict’s
 if the key is not found in the CDict itself.</p>
-<p>(C) 2005,2008 Benedict Verhegghe
+<p>The classes have been largely reimplemented in 2019, because many of the
+reasons for choosing the old implementation are not valid anymore because
+of improved features of Python. And the migration to Python3 showed the
+shortcomings of an implementation that was too hackishly meddling with
+Python internals. Now we have a much cleaner and simpler implementation
+while still preserving the intended functionality.</p>
+<p>(C) 2005,2008,2019 Benedict Verhegghe
 Distributed under the GNU GPL version 3 or later</p>
 <div class="section" id="classes-defined-in-module-mydict">
-<h2>81.1. Classes defined in module mydict<a class="headerlink" href="#classes-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
+<h2>80.1. Classes defined in module mydict<a class="headerlink" href="#classes-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="mydict.Dict">
-<em class="property">class </em><code class="descclassname">mydict.</code><code class="descname">Dict</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict" title="Permalink to this definition">¶</a></dt>
-<dd><p>A Python dictionary with default values and attribute syntax.</p>
-<p><a class="reference internal" href="#mydict.Dict" title="mydict.Dict"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a> is functionally nearly equivalent with the builtin Python
-<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>, but provides the following extras:</p>
+<em class="property">class </em><code class="descclassname">mydict.</code><code class="descname">Dict</code><span class="sig-paren">(</span><em>default_factory=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dictionary with default lookup and attribute and call syntax.</p>
+<p><a class="reference internal" href="#mydict.Dict" title="mydict.Dict"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a> is a dictionary class providing extended functionality
+over the builtin Python <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code> class:</p>
 <ul class="simple">
-<li>Items can be accessed with attribute syntax as well as dictionary
-syntax. Thus, if <code class="docutils literal notranslate"><span class="pre">C</span></code> is a <a class="reference internal" href="#mydict.Dict" title="mydict.Dict"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a>, <code class="docutils literal notranslate"><span class="pre">C['foo']</span></code> and <code class="docutils literal notranslate"><span class="pre">C.foo</span></code>
-are equivalent.
-This works as well for accessing values as for setting values.
-In the following, the terms <em>key</em> or <em>attribute</em> therefore have the
-same meaning.</li>
-<li>Lookup of a nonexisting key/attribute does not automatically raise an
-error, but calls a <code class="docutils literal notranslate"><span class="pre">_default_</span></code> lookup method which can be set by
-the user.
-The default is to raise a KeyError( but an alternative is to return
-None or some other default value.</li>
+<li>Items can not only be accessed with dictionary key syntax, but also
+with attribute and call syntax. Thus, if <code class="docutils literal notranslate"><span class="pre">C</span></code> is a <a class="reference internal" href="#mydict.Dict" title="mydict.Dict"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a>,
+an item with key ‘foo’ can be obtained in any of the following
+equivalent <code class="docutils literal notranslate"><span class="pre">C['foo']</span></code>, <code class="docutils literal notranslate"><span class="pre">C.foo</span></code>, <code class="docutils literal notranslate"><span class="pre">C('foo')</span></code>. The attribute syntax
+can of course only be used if the key is a string that is valid as
+Python variable.
+The first two can also be used to set the value in the Dict:
+<code class="docutils literal notranslate"><span class="pre">C['foo']</span> <span class="pre">=</span> <span class="pre">bar</span></code>, <code class="docutils literal notranslate"><span class="pre">C.foo</span> <span class="pre">=</span> <span class="pre">bar</span></code>. The call syntax does not
+allow setting a value. See however the <code class="xref py py-class docutils literal notranslate"><span class="pre">Attributes</span></code> subclass
+for a dict that does allow <code class="docutils literal notranslate"><span class="pre">C(foo=bar)</span></code> to set values.</li>
+<li>A default_factory function can be provided to handle missing keys.
+The function is then passed the missing key and whatever it returns
+is returned as the value for that key. Note that this is different
+from Python’s <code class="xref py py-class docutils literal notranslate"><span class="pre">defaultdict</span></code>, where the default_factory does
+not take an argument and can only return a constant value.
+Without default_factory, the Dict will still produce a KeyError on
+missing keys.</li>
+<li>Because the Dict accepts call syntax to lookup keys, another Dict
+instance can perfectly well be used as default_factory. You can even
+create a chain of Dict’s to lookup missing keys.</li>
+<li>An example default_factory is provided which returns None for any
+key. Using this default_factory will make the Dict accept any key
+and just return None for the nonexistent keys.</li>
 </ul>
-<p>There are a few caveats though:</p>
-<ul>
-<li><p class="first">Keys that are also attributes of the builtin dict type, can not be used
-with the attribute syntax to get values from the Dict. You should use
-the dictionary syntax to access these items. It is possible to set
-such keys as attributes. Thus the following will work:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;get&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;foo&#39;</span>
-<span class="n">C</span><span class="o">.</span><span class="n">get</span> <span class="o">=</span> <span class="s1">&#39;foo&#39;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;get&#39;</span><span class="p">])</span>
-</pre></div>
-</div>
-<p>but this will not:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>This is done so because we want all the dict attributes to be available
-with their normal binding. Thus,</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;get&#39;</span><span class="p">))</span>
-</pre></div>
-</div>
-<p>will print <code class="docutils literal notranslate"><span class="pre">foo</span></code></p>
-</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>default_factory</strong> (<em>callable</em><em>, </em><em>optional</em>) – If provided, missing keys will be looked up by a call to the
+default_factory.</li>
+<li><strong>kargs</strong> (<em>args</em><em>,</em>) – Any other arguments are passed to the dict initialization.</li>
 </ul>
-<p>To avoid name clashes with user defines, many Python internal names start
-and end with ‘__’. The user should avoid such names.
-The Python dict has the following attributes not enclosed between ‘__’,
-so these are the ones to watch out for:
-‘clear’, ‘copy’, ‘fromkeys’, ‘get’, ‘items’, ‘iteritems’,
-‘iterkeys’, ‘itervalues’, ‘keys’, ‘pop’, ‘popitem’, ‘setdefault’,
-‘update’, ‘values’, viewitems, viewkeys, viewvalues.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>Watch for this syntax quirks when initializing a Dict:</p>
+<ul class="simple">
+<li><code class="docutils literal notranslate"><span class="pre">Dict()</span></code>: an empty Dict without default_factory</li>
+<li><code class="docutils literal notranslate"><span class="pre">Dict(callable)</span></code>: an empty Dict with callable as default_factory</li>
+<li><code class="docutils literal notranslate"><span class="pre">Dict(noncallable)</span></code>: a Dict without default_factory initialized with
+data fron noncallable (e.g. a dict or a sequence of tuples)</li>
+<li><code class="docutils literal notranslate"><span class="pre">Dict(callable,noncallable)</span></code>: a Dict with callable as default_factory
+and initialized with data fron noncallable.</li>
+</ul>
+<p>And since a Dict is callable, but a dict is not, Dict(some_dict) will
+initialize the data in the Dict, while Dict(some_Dict) will use
+<code class="docutils literal notranslate"><span class="pre">some_dict</span></code> as defaults, but stay empty itself.</p>
+<p>If a default_factory is provided, all lookup mechanisms (key, attribute,
+call) will use it for missing keys. The proper way to test whether a key
+actually exists in the Dict (and not in the default_factory) is using the
+‘key in Dict’ operation.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
+<span class="go">Dict({})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># A(c=2) # not allowed</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
+<span class="go">Dict({&#39;a&#39;: 0, &#39;b&#39;: 1})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="go">[&#39;a&#39;, &#39;b&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;c&#39;</span> <span class="ow">in</span> <span class="n">A</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">default_factory</span> <span class="ow">is</span> <span class="kc">None</span>   <span class="c1"># A does have a default_factory attribute</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Now a Dict with a default_factory.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">(</span><span class="n">Dict</span><span class="o">.</span><span class="n">returnNone</span><span class="p">,</span><span class="n">A</span><span class="p">)</span>   <span class="c1"># The dict is initialized with the values of A</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
+<span class="go">Dict({&#39;a&#39;: 0, &#39;b&#39;: 1})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="go">[&#39;a&#39;, &#39;b&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;c&#39;</span> <span class="ow">in</span> <span class="n">B</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;c&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span>   <span class="c1"># lookup nonexistent key returns None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">c</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">(</span><span class="s1">&#39;c&#39;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;c&#39;</span><span class="p">,</span><span class="s1">&#39;Surprise?&#39;</span><span class="p">)</span>  <span class="c1"># get() does not use default_factory!</span>
+<span class="go">&#39;Surprise?&#39;</span>
+</pre></div>
+</div>
+<p>Using another Dict as default_factory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">(</span><span class="n">A</span><span class="p">,{</span><span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">:</span><span class="mi">6</span><span class="p">})</span>   <span class="c1"># Now A is used for missing keys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
+<span class="go">Dict({&#39;b&#39;: 5, &#39;c&#39;: 6})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="go">[&#39;b&#39;, &#39;c&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;a&#39;</span> <span class="ow">in</span> <span class="n">C</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span> <span class="ow">in</span> <span class="n">C</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span> <span class="ow">in</span> <span class="n">C</span>        <span class="c1"># &#39;a&#39; is not in C</span>
+<span class="go">(False, True, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">],</span> <span class="n">C</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">],</span> <span class="n">C</span><span class="p">[</span><span class="s1">&#39;c&#39;</span><span class="p">]</span>         <span class="c1"># but still returns a value</span>
+<span class="go">(0, 5, 6)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">),</span> <span class="n">C</span><span class="p">(</span><span class="s1">&#39;b&#39;</span><span class="p">),</span> <span class="n">C</span><span class="p">(</span><span class="s1">&#39;c&#39;</span><span class="p">)</span>         <span class="c1"># also with call syntax</span>
+<span class="go">(0, 5, 6)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">c</span>                  <span class="c1"># or as attributes</span>
+<span class="go">(0, 5, 6)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">hasattr</span><span class="p">(</span><span class="n">C</span><span class="p">,</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>           <span class="c1"># hasattr uses default_factory</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">getattr</span><span class="p">(</span><span class="n">C</span><span class="p">,</span><span class="s1">&#39;a&#39;</span><span class="p">,</span><span class="kc">None</span><span class="p">)</span>      <span class="c1"># getattr too</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;a&#39;</span> <span class="ow">in</span> <span class="n">C</span>                 <span class="c1"># the proper way to test if key exists in C</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">],</span> <span class="n">C</span><span class="o">.</span><span class="fm">__missing__</span><span class="p">(</span><span class="s1">&#39;b&#39;</span><span class="p">)</span>  <span class="c1"># masked entries of A can also be accessed</span>
+<span class="go">(5, 1)</span>
+</pre></div>
+</div>
+<dl class="staticmethod">
+<dt id="mydict.Dict.returnNone">
+<em class="property">static </em><code class="descname">returnNone</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict.returnNone"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict.returnNone" title="Permalink to this definition">¶</a></dt>
+<dd><p>Always returns None.</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="mydict.Dict.update">
 <code class="descname">update</code><span class="sig-paren">(</span><em>data={}</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict.update"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict.update" title="Permalink to this definition">¶</a></dt>
@@ -181,71 +265,81 @@ so these are the ones to watch out for:
 <p>The data can be a dict or Dict type object.</p>
 </dd></dl>
 
-<dl class="method">
-<dt id="mydict.Dict.get">
-<code class="descname">get</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict.get"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict.get" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the value for key or a default.</p>
-<p>This is the equivalent of the dict get method, except that it
-returns only the default value if the key was not found in self,
-and there is no _default_ method or it raised a KeyError.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="mydict.Dict.setdefault">
-<code class="descname">setdefault</code><span class="sig-paren">(</span><em>key</em>, <em>default</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict.setdefault"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict.setdefault" title="Permalink to this definition">¶</a></dt>
-<dd><p>Replaces the setdefault function of a normal dictionary.</p>
-<p>This is the same as the get method, except that it also sets the
-default value if get found a KeyError.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="class">
 <dt id="mydict.CDict">
-<em class="property">class </em><code class="descclassname">mydict.</code><code class="descname">CDict</code><span class="sig-paren">(</span><em>data={}</em>, <em>default=&lt;function returnNone&gt;</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#CDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.CDict" title="Permalink to this definition">¶</a></dt>
-<dd><p>A cascading Dict: properties not in Dict are searched in all Dicts.</p>
-<p>This is equivalent to the Dict class, except that if a key is not found
-and the CDict has items with values that are themselves instances
-of Dict or CDict, the key will be looked up in those Dicts as well.</p>
-<p>As you expect, this will make the lookup cascade into all lower levels
-of CDict’s. The cascade will stop if you use a Dict.
-There is no way to guarantee in which order the (Cascading)Dict’s are
-visited, so if multiple Dicts on the same level hold the same key,
-you should know yourself what you are doing.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">CDict</span><span class="p">({</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="s1">&#39;aa&#39;</span><span class="p">,</span><span class="s1">&#39;d&#39;</span><span class="p">:{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="s1">&#39;aaa&#39;</span><span class="p">,</span><span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="s1">&#39;bbb&#39;</span><span class="p">}})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">])</span>
-<span class="go">aa</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;d&#39;</span><span class="p">])</span>
-<span class="go">{&#39;a&#39;: &#39;aaa&#39;, &#39;b&#39;: &#39;bbb&#39;}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">])</span>
-<span class="go">bbb</span>
+<em class="property">class </em><code class="descclassname">mydict.</code><code class="descname">CDict</code><span class="sig-paren">(</span><em>default_factory=&lt;function Dict.returnNone&gt;</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#CDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.CDict" title="Permalink to this definition">¶</a></dt>
+<dd><p>A cascading Dict: missing keys are looked up in all dict values.</p>
+<p>This is a <a class="reference internal" href="#mydict.Dict" title="mydict.Dict"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code></a> subclass with an extra lookup mechanism for
+missing keys: any value in the Dict that implements the Mapping
+mechanism (such as dict, Dict and their subclasses) will be tested
+for the missing key, and the first one found will be returned.
+If there is no Mapping value providing the key, and a default_factory
+exists, the key will finally be looked up in the default_factory
+as well.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>default_factory</strong> (<em>callable</em><em>, </em><em>optional</em>) – If provided, missing keys will be looked up by a call to the
+default_factory.</li>
+<li><strong>kargs</strong> (<em>args</em><em>,</em>) – Any other arguments are passed to the dict initialization.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If there are multiple Mapping values in the CDict containing the
+missing key, it is undefined which one will be used to return a
+value. CDict’s are therefore usually used where the Mapping values
+have themselves separate sets of keys.</p>
+<p>If any of the values in the CDict is also a CDict, the lookup of missing
+keys will continue in the Mapping values of that CDict. This results
+in a cascading lookup as long as the Mapping types in the values as
+CDict (and not Dict or dict). This is another way of creating chained
+lookup mechanisms (besides using a Dict as default_factory).</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">CDict</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
+<span class="go">CDict({&#39;a&#39;: 0, &#39;d&#39;: {&#39;a&#39;: 1, &#39;b&#39;: 2}})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">]</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;d&#39;</span><span class="p">]</span>
+<span class="go">{&#39;a&#39;: 1, &#39;b&#39;: 2}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">]</span>           <span class="c1"># looked up in C[&#39;d&#39;]</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;b&#39;</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<p>Now a CDict with a default_factory.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">CDict</span><span class="p">(</span><span class="n">CDict</span><span class="o">.</span><span class="n">returnNone</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
+<span class="go">CDict({&#39;a&#39;: 0, &#39;d&#39;: {&#39;a&#39;: 1, &#39;b&#39;: 2}})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;c&#39;</span> <span class="ow">in</span> <span class="n">C</span><span class="p">,</span> <span class="n">C</span><span class="p">[</span><span class="s1">&#39;c&#39;</span><span class="p">]</span>      <span class="c1"># No &#39;c&#39;, but returns None</span>
+<span class="go">(False, None)</span>
 </pre></div>
 </div>
 </dd></dl>
 
 </div>
 <div class="section" id="functions-defined-in-module-mydict">
-<h2>81.2. Functions defined in module mydict<a class="headerlink" href="#functions-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
+<h2>80.2. Functions defined in module mydict<a class="headerlink" href="#functions-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
-<dt id="mydict.cascade">
-<code class="descclassname">mydict.</code><code class="descname">cascade</code><span class="sig-paren">(</span><em>d</em>, <em>key</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#cascade"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.cascade" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cascading lookup in a dictionary.</p>
-<p>This is equivalent to the dict lookup, except that when the key is
-not found, a cascading lookup through lower level dict’s is started
-and the first matching key found is returned.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="mydict.returnNone">
-<code class="descclassname">mydict.</code><code class="descname">returnNone</code><span class="sig-paren">(</span><em>key</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#returnNone"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.returnNone" title="Permalink to this definition">¶</a></dt>
-<dd><p>Always returns None.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="mydict.raiseKeyError">
-<code class="descclassname">mydict.</code><code class="descname">raiseKeyError</code><span class="sig-paren">(</span><em>key</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#raiseKeyError"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.raiseKeyError" title="Permalink to this definition">¶</a></dt>
-<dd><p>Raise a KeyError.</p>
+<dt id="mydict.formatDict">
+<code class="descclassname">mydict.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em>, <em>indent=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.formatDict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Format a dict in nicely formatted Python source representation.</p>
+<p>Each (key,value) pair is formatted on a line of the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">value</span>
+</pre></div>
+</div>
+<p>If all the keys are strings containing only characters that are
+allowed in Python variable names, the resulting text is a legal
+Python script to define the items in the dict. It can be stored
+on a file and executed.</p>
 </dd></dl>
 
 </div>
@@ -268,12 +362,12 @@ and the first matching key found is returned.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="odict.html" title="82. odict — Specialized dictionary types."
+          <a href="attributes.html" title="81. attributes — Attributes"
              >next</a> |</li>
         <li class="right" >
-          <a href="olist.html" title="80. olist — Some convenient shortcuts for common list operations."
+          <a href="opengl.texture.html" title="79. opengl.texture — Texture rendering."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -281,7 +375,7 @@ and the first matching key found is returned.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

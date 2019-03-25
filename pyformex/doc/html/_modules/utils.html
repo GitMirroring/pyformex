@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>utils &#8212; pyFormex 1.0.6 documentation</title>
+    <title>utils &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -126,7 +126,6 @@
 <span class="sd">that users can always call the utils functions without explicitely</span>
 <span class="sd">importing the module.</span>
 
-
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
@@ -136,7 +135,7 @@
 <span class="kn">import</span> <span class="nn">tempfile</span>
 <span class="kn">import</span> <span class="nn">time</span>
 <span class="kn">import</span> <span class="nn">random</span>
-
+<span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
@@ -146,7 +145,6 @@
 <span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="p">(</span><span class="n">hasModule</span><span class="p">,</span> <span class="n">checkModule</span><span class="p">,</span> <span class="n">requireModule</span><span class="p">,</span>
                                <span class="n">hasExternal</span><span class="p">,</span> <span class="n">checkExternal</span><span class="p">,</span> <span class="n">requireExternal</span><span class="p">,</span>
                                <span class="n">checkVersion</span><span class="p">)</span>
-<span class="kn">from</span> <span class="nn">pyformex.odict</span> <span class="k">import</span> <span class="n">OrderedDict</span>
 <span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">formatDict</span>
 
 <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;runCommand&#39;</span> <span class="p">]</span>
@@ -796,49 +794,11 @@
 <span class="sd">    &gt;&gt;&gt; splitFilename(&quot;cc/dd/aa.bb&quot;,reject_ext=[&#39;.bb&#39;])</span>
 <span class="sd">    (&#39;cc/dd&#39;, &#39;aa.bb&#39;, &#39;&#39;)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">reject_ext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">reject_ext</span> <span class="o">=</span>  <span class="p">[</span><span class="s1">&#39;.&#39;</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">reject_ext</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
-        <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">basename</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">dirname</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
-            <span class="n">dirname</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
     <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">ext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
         <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">basename</span><span class="o">+</span><span class="n">ext</span><span class="p">,</span> <span class="s1">&#39;&#39;</span>
     <span class="k">return</span> <span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="n">ext</span></div>
-
-
-<span class="c1"># TODO: remove after full conversion to pathlib</span>
-<div class="viewcode-block" id="buildFilename"><a class="viewcode-back" href="../ref/utils.html#utils.buildFilename">[docs]</a><span class="k">def</span> <span class="nf">buildFilename</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span><span class="n">basename</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Build a filename from a directory path, filename and optional extension.</span>
-
-<span class="sd">    The dirname and basename are joined using the system path separator,</span>
-<span class="sd">    and the extension is added at the end. Note that no &#39;.&#39; is added between</span>
-<span class="sd">    the basename and the extension. While the extension will normally</span>
-<span class="sd">    start with a &#39;.&#39;, this function can also be used to add another tail</span>
-<span class="sd">    to the filename.</span>
-
-<span class="sd">    This is a convenience function equivalent with::</span>
-
-<span class="sd">      os.path.join(dirname,basename) + ext</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; buildFilename(&#39;/home/user/.config&#39;,&#39;pyformex.conf&#39;)</span>
-<span class="sd">    &#39;/home/user/.config/pyformex.conf&#39;</span>
-<span class="sd">    &gt;&gt;&gt; buildFilename(&#39;/home/user/.config&#39;,&#39;pyformex&#39;,&#39;.conf&#39;)</span>
-<span class="sd">    &#39;/home/user/.config/pyformex.conf&#39;</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="o">+</span><span class="n">ext</span><span class="p">))</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">basename</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span></div>
 
 
 <div class="viewcode-block" id="changeExt"><a class="viewcode-back" href="../ref/utils.html#utils.changeExt">[docs]</a><span class="k">def</span> <span class="nf">changeExt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">ext</span><span class="p">,</span><span class="n">accept_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">reject_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -885,20 +845,12 @@
 <span class="sd">    &gt;&gt;&gt; changeExt(&#39;calix.dat&#39;,&#39;.flavia.msh&#39;)</span>
 <span class="sd">    &#39;calix.flavia.msh&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="n">oldext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
-        <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">oldext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
+    <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">ext</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Ext should  start wit a dot&quot;</span><span class="p">)</span>
-        <span class="n">filename</span><span class="p">,</span> <span class="n">oldext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span> <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">:</span>
-            <span class="n">filename</span> <span class="o">+=</span> <span class="n">oldext</span>
-        <span class="k">return</span> <span class="n">filename</span> <span class="o">+</span> <span class="n">ext</span></div>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="normalizeFileType"><a class="viewcode-back" href="../ref/utils.html#utils.normalizeFileType">[docs]</a><span class="k">def</span> <span class="nf">normalizeFileType</span><span class="p">(</span><span class="n">ftype</span><span class="p">):</span>
@@ -969,19 +921,12 @@
 <span class="sd">    &gt;&gt;&gt; fileSuffix(&#39;abcd/pyformex.gz&#39;)</span>
 <span class="sd">    &#39;.gz&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
-        <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
-        <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span> <span class="p">]:</span>
-            <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-            <span class="n">name</span><span class="p">,</span> <span class="n">ext1</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
-            <span class="n">ext</span> <span class="o">=</span> <span class="n">ext1</span> <span class="o">+</span> <span class="n">ext</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span> <span class="p">]:</span>
-            <span class="n">name</span><span class="p">,</span><span class="n">ext1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">ext1</span><span class="p">:</span>
-                <span class="n">ext</span> <span class="o">=</span> <span class="n">ext1</span> <span class="o">+</span> <span class="n">ext</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
+    <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span> <span class="p">]:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">ext1</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="n">ext1</span> <span class="o">+</span> <span class="n">ext</span>
     <span class="k">return</span> <span class="n">ext</span></div>
 
 
@@ -1068,10 +1013,7 @@
 <span class="sd">    &gt;&gt;&gt; projectName(&#39;cc&#39;)</span>
 <span class="sd">    &#39;cc&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">splitFilename</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span></div>
 
 
 <div class="viewcode-block" id="fileSize"><a class="viewcode-back" href="../ref/utils.html#utils.fileSize">[docs]</a><span class="k">def</span> <span class="nf">fileSize</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
@@ -1088,10 +1030,10 @@
 <span class="sd">        The number of bytes in the file</span>
 
 <span class="sd">    Examples</span>
-<span class="sd">    &gt;&gt;&gt; fileSize(pf.cfg[&#39;datadir&#39;]+&#39;/horse.off&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; fileSize(pf.cfg[&#39;datadir&#39;] / &#39;horse.off&#39;)</span>
 <span class="sd">    39502</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span></div>
 
 
 <div class="viewcode-block" id="findIcon"><a class="viewcode-back" href="../ref/utils.html#utils.findIcon">[docs]</a><span class="k">def</span> <span class="nf">findIcon</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
@@ -1111,21 +1053,21 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; findIcon(&#39;view-xr-yu&#39;).replace(pf.cfg[&#39;pyformexdir&#39;],&#39;&#39;)</span>
-<span class="sd">    &#39;/icons/view-xr-yu.xpm&#39;</span>
-<span class="sd">    &gt;&gt;&gt; findIcon(&#39;right&#39;).replace(pf.cfg[&#39;pyformexdir&#39;],&#39;&#39;)</span>
-<span class="sd">    &#39;/icons/64x64/right.png&#39;</span>
-<span class="sd">    &gt;&gt;&gt; findIcon(&#39;xyz&#39;).replace(pf.cfg[&#39;pyformexdir&#39;],&#39;&#39;)</span>
-<span class="sd">    &#39;/icons/question.xpm&#39;</span>
+<span class="sd">    &gt;&gt;&gt; print(findIcon(&#39;view-xr-yu&#39;).relative_to(pf.cfg[&#39;pyformexdir&#39;]))</span>
+<span class="sd">    icons/view-xr-yu.xpm</span>
+<span class="sd">    &gt;&gt;&gt; print(findIcon(&#39;right&#39;).relative_to(pf.cfg[&#39;pyformexdir&#39;]))</span>
+<span class="sd">    icons/64x64/right.png</span>
+<span class="sd">    &gt;&gt;&gt; print(findIcon(&#39;xyz&#39;).relative_to(pf.cfg[&#39;pyformexdir&#39;]))</span>
+<span class="sd">    icons/question.xpm</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">for</span> <span class="n">icondir</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/icondirs&#39;</span><span class="p">]:</span>
         <span class="k">for</span> <span class="n">icontype</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/icontypes&#39;</span><span class="p">]:</span>
-            <span class="n">fname</span> <span class="o">=</span> <span class="n">buildFilename</span><span class="p">(</span><span class="n">icondir</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">icontype</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
+            <span class="n">fname</span> <span class="o">=</span> <span class="n">icondir</span> <span class="o">/</span> <span class="p">(</span><span class="n">name</span><span class="o">+</span><span class="n">icontype</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fname</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
                 <span class="k">return</span> <span class="n">fname</span>
 
-    <span class="k">return</span> <span class="n">buildFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;icondir&#39;</span><span class="p">],</span> <span class="s1">&#39;question.xpm&#39;</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;icondir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;question.xpm&#39;</span></div>
 
 
 <div class="viewcode-block" id="listIconNames"><a class="viewcode-back" href="../ref/utils.html#utils.listIconNames">[docs]</a><span class="k">def</span> <span class="nf">listIconNames</span><span class="p">(</span><span class="n">dirs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">types</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -1148,7 +1090,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; listIconNames()[:4]</span>
 <span class="sd">    [&#39;clock&#39;, &#39;dist-angle&#39;, &#39;down&#39;, &#39;down&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; listIconNames([pf.cfg[&#39;icondir&#39;]+&#39;/64x64&#39;])[:4]</span>
+<span class="sd">    &gt;&gt;&gt; listIconNames([pf.cfg[&#39;icondir&#39;] / &#39;64x64&#39;])[:4]</span>
 <span class="sd">    [&#39;down&#39;, &#39;ff&#39;, &#39;info&#39;, &#39;lamp&#39;]</span>
 <span class="sd">    &gt;&gt;&gt; listIconNames(types=[&#39;.xpm&#39;])[:4]</span>
 <span class="sd">    [&#39;clock&#39;, &#39;dist-angle&#39;, &#39;down&#39;, &#39;far&#39;]</span>
@@ -1160,10 +1102,28 @@
     <span class="n">types</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;.+</span><span class="se">\\</span><span class="s1">&#39;</span><span class="o">+</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">types</span><span class="p">]</span>
     <span class="n">icons</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">icondir</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">:</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="n">listFiles</span><span class="p">(</span><span class="n">icondir</span><span class="p">)</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="n">listFiles</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">icondir</span><span class="p">))</span>
         <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">projectName</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">matchAny</span><span class="p">(</span><span class="n">types</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="p">]</span>
         <span class="n">icons</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">icons</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="fileName"><a class="viewcode-back" href="../ref/utils.html#utils.fileName">[docs]</a><span class="k">def</span> <span class="nf">fileName</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Construct a path from dir, name ext</span>
+
+<span class="sd">    &gt;&gt;&gt; fileName(&#39;.&#39;,&#39;aaa&#39;)</span>
+<span class="sd">    PosixPath(&#39;aaa&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; fileName(&#39;.&#39;,&#39;aaa&#39;,&#39;.py&#39;)</span>
+<span class="sd">    PosixPath(&#39;aaa.py&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; fileName(&#39;.&#39;,&#39;aaa.cfg&#39;,&#39;.py&#39;)</span>
+<span class="sd">    PosixPath(&#39;aaa.py&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; fileName(&#39;.&#39;,&#39;aaa.cfg&#39;)</span>
+<span class="sd">    PosixPath(&#39;aaa&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; fileName(&#39;etc&#39;,&#39;aaa&#39;)</span>
+<span class="sd">    PosixPath(&#39;etc/aaa&#39;)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span></div>
+
 
 
 <span class="c1">##########################################################################</span>
@@ -1193,10 +1153,7 @@
 <span class="sd">    /var/tmp/file2.jpg</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="n">Path</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span></div>
+    <span class="k">return</span> <span class="p">[</span> <span class="n">Path</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="unPrefixFiles"><a class="viewcode-back" href="../ref/utils.html#utils.unPrefixFiles">[docs]</a><span class="k">def</span> <span class="nf">unPrefixFiles</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">files</span><span class="p">):</span>
@@ -1248,15 +1205,43 @@
 <div class="viewcode-block" id="listDir"><a class="viewcode-back" href="../ref/utils.html#utils.listDir">[docs]</a><span class="k">def</span> <span class="nf">listDir</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;List the contents of the specified directory path.</span>
 
-<span class="sd">    Returns a tuple (dirs,files), where dirs is the list of subdirectories</span>
-<span class="sd">    in the path, and files is the list of files. Either of the lists can be</span>
-<span class="sd">    empty. If the path does not exist or is not accessible, two empty</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path: :term`path_like`</span>
+<span class="sd">        The directory for which to return the contents.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dirs: list of str</span>
+<span class="sd">        The subdirectories of path.</span>
+<span class="sd">    files: list of str</span>
+<span class="sd">        The files in the directory specified by path.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    If the path does not exist or is not accessible, two empty</span>
 <span class="sd">    lists are returned.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; listDir(&#39;emptydir&#39;)</span>
+<span class="sd">    ([], [])</span>
+<span class="sd">    &gt;&gt;&gt; listDir(&#39;emptydi&#39;)</span>
+<span class="sd">    ([], [])</span>
+<span class="sd">    &gt;&gt;&gt; dirs, files = listDir(pf.pyformexdir)</span>
+<span class="sd">    &gt;&gt;&gt; &#39;pyformex&#39; in files</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; &#39;gui&#39; in dirs</span>
+<span class="sd">    True</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="c1"># TODO: maybe better to just raise an exception in case the path</span>
+    <span class="c1"># is not accessible</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">path</span><span class="p">))[</span><span class="mi">1</span><span class="p">:]</span>
     <span class="k">except</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">[],[]</span></div>
+        <span class="k">return</span> <span class="p">[],</span> <span class="p">[]</span></div>
 
 
 <div class="viewcode-block" id="listDirs"><a class="viewcode-back" href="../ref/utils.html#utils.listDirs">[docs]</a><span class="k">def</span> <span class="nf">listDirs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
@@ -1300,6 +1285,8 @@
 
 <span class="sd">    If `symlinks` is set False, symbolic links are removed from the list.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="n">filelist</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">if</span> <span class="n">excludedirs</span> <span class="ow">or</span> <span class="n">includedirs</span><span class="p">:</span>
         <span class="n">topdown</span> <span class="o">=</span> <span class="kc">True</span>
@@ -1326,13 +1313,16 @@
             <span class="n">filelist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">symlinks</span><span class="p">:</span>
         <span class="n">filelist</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">filelist</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">]</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
+        <span class="n">filelist</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">filelist</span> <span class="p">]</span>
     <span class="k">return</span> <span class="n">filelist</span></div>
 
 
 <div class="viewcode-block" id="removeFile"><a class="viewcode-back" href="../ref/utils.html#utils.removeFile">[docs]</a><span class="k">def</span> <span class="nf">removeFile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Remove a file, ignoring error when it does not exist.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></div>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">filename</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="removeTree"><a class="viewcode-back" href="../ref/utils.html#utils.removeTree">[docs]</a><span class="k">def</span> <span class="nf">removeTree</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">top</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -1762,6 +1752,7 @@
 
 <span class="sd">    Returns the name of the compressed file.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">gzipped</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">gzipped</span> <span class="o">=</span> <span class="n">filename</span><span class="o">+</span><span class="s1">&#39;.&#39;</span><span class="o">+</span><span class="n">compr</span>
     <span class="k">if</span> <span class="n">compr</span> <span class="o">==</span> <span class="s1">&#39;gz&#39;</span><span class="p">:</span>
@@ -1805,10 +1796,10 @@
 
 <span class="sd">    Returns the name of the decompressed file.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.gz&#39;</span><span class="p">):</span>
-        <span class="n">compr</span> <span class="o">=</span> <span class="s1">&#39;gz&#39;</span>
-    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.bz2&#39;</span><span class="p">):</span>
-        <span class="n">compr</span> <span class="o">=</span> <span class="s1">&#39;bz2&#39;</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span><span class="p">]:</span>
+        <span class="n">compr</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">suffix</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">compr</span> <span class="o">==</span> <span class="s1">&#39;gz&#39;</span><span class="p">:</span>
         <span class="kn">import</span> <span class="nn">gzip</span>
         <span class="n">gz</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">GzipFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span>
@@ -1896,10 +1887,12 @@
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">delete_temp</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.gz&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">compr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">compr</span> <span class="o">=</span> <span class="s1">&#39;gz&#39;</span>
-        <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.bz2&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">compr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">compr</span> <span class="o">=</span> <span class="s1">&#39;bz2&#39;</span>
+        <span class="sd">&quot;&quot;&quot;Initialize the File instance&quot;&quot;&quot;</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">compr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span><span class="p">]:</span>
+                <span class="c1"># A recognized compression format</span>
+                <span class="n">compr</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">suffix</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">filename</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tmpfile</span> <span class="o">=</span> <span class="kc">None</span>
@@ -2066,7 +2059,7 @@
 
 <div class="viewcode-block" id="is_script"><a class="viewcode-back" href="../ref/utils.html#utils.is_script">[docs]</a><span class="k">def</span> <span class="nf">is_script</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Checks whether an application name is rather a script name&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">appname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">appname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.pye&#39;</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.pye&#39;</span><span class="p">)</span></div>
 
 
 <span class="k">def</span> <span class="nf">is_app</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
@@ -2589,7 +2582,7 @@
 
 <div class="viewcode-block" id="interrogate"><a class="viewcode-back" href="../ref/utils.html#utils.interrogate">[docs]</a><span class="k">def</span> <span class="nf">interrogate</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Print useful information about item.&quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex.odict</span> <span class="k">import</span> <span class="n">OrderedDict</span>
+    <span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
     <span class="n">info</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">&#39;__name__&#39;</span><span class="p">):</span>
         <span class="n">info</span><span class="p">[</span><span class="s2">&quot;NAME:    &quot;</span><span class="p">]</span> <span class="o">=</span>  <span class="n">item</span><span class="o">.</span><span class="vm">__name__</span>
@@ -2756,7 +2749,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2764,7 +2757,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 19, 2019.
+      Last updated on Mar 25, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
