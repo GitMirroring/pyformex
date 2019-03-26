@@ -488,7 +488,7 @@ def askDirname(path=None,change=True,byfile=False,caption=None):
     fn = widgets.FileDialog(path, '*', dir=dirmode,caption=caption).getFilename()
     if fn:
         fn = Path(fn)
-        if not fn.is_dir(fn):
+        if not fn.is_dir():
             fn = fn.parent
         if change:
             chdir(fn)
