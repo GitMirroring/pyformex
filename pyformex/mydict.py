@@ -386,6 +386,10 @@ class CDict(Dict):
         return "CDict(%s)" % dict.__repr__(self)
 
 
+# for compatibilty
+returnNone = Dict.returnNone
+
+
 if __name__ == "__main__":
     import doctest
     doctest.testmod()
