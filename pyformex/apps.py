@@ -37,6 +37,11 @@ from pyformex import utils
 from pyformex import Path
 
 
+# Guess the appdir from the name
+# This works for dirs having a matching cfg['NAMEdir'] entry
+#
+guessDir = lambda n, s: Path(s) if s else pf.cfg['%sdir' % n.lower()]
+
 # global variable used of tracing application load errors
 _traceback = ''
 
@@ -46,16 +51,9 @@ class AppDir(object):
     An AppDir is a directory containing pyFormex applications.
     When creating an AppDir, its path is added to sys.path
     """
-    known_dirs = {
-        'examples': pf.cfg['examplesdir'],
-        }
 
     def __init__(self,path,name=None,create=True):
-        if not path:
-            try:
-                path = AppDir.known_dirs[name.lower()]
-            except:
-                raise ValueError("Expected a path to initialize AppDir")
+        path = guessDir(name,path)
         self.path = checkAppdir(path)
         if self.path is None:
             raise ValueError("Invalid application path %s" % self.path)

@@ -51,6 +51,7 @@ homedir = Path.home()
 workdir = Path('.')
 icondir = pyformexdir / 'icons'
 examplesdir = pyformexdir / 'examples'
+scriptsdir = pyformexdir / 'scripts'
 datadir = pyformexdir / 'data'
 shaderdir = pyformexdir / 'glsl'
 bindir = pyformexdir / 'bin'
@@ -75,7 +76,7 @@ fortune = 'fortune -s' # command to generate a fortune cookie
 
 # scriptdirs is a list of (title,dir) tuples
 # for 'examples', the directory will be filled in automagically
-scriptdirs = [ ('Examples','') ]
+scriptdirs = [ ('Examples',''), ('Scripts','') ]
 appdirs = [ ('Examples','') ]
 # subdirectories to search for source files (for --search option)
 sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'examples', 'lib', 'opengl', 'legacy']

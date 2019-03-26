@@ -1632,7 +1632,4 @@ def runGUI():
     return res
 
 
-#def classify_examples():
-#    m = pf.GUI.menu.item('Examples')
-
 #### End

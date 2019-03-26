@@ -714,8 +714,7 @@ def createAppMenu(mode='app',parent=None,before=None):
 
     # Fill in missing default locations : this enables the user
     # to keep the pyFormex installed examples in his config
-    guessName = lambda n, s: Path(s) if s else pf.cfg['%sdir' % n.lower()]
-    appdirs = [ (d[0], guessName(*d)) for d in appdirs ]
+    appdirs = [ (d[0], apps.guessDir(*d)) for d in appdirs ]
     #appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) > 0 ] # may be removed?
     appdirs = [ d for d in appdirs if d[1].exists() and d[1].is_dir() ]
     for name, path in appdirs:
