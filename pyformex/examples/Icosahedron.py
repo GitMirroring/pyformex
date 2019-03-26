@@ -41,7 +41,7 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'normal'
 _topics = ['Mesh', 'Geometry', 'Sphere']
-_techniques = ['subdivide', 'project', 'animation']
+_techniques = ['subdivide', 'projection', 'animation']
 
 from pyformex.gui.draw import *
 smooth()

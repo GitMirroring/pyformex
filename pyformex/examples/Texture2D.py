@@ -77,7 +77,7 @@ _techniques = ['texture', 'image']
 from pyformex.gui.draw import *
 from pyformex.plugins.imagearray import qimage2numpy
 
-imagefile = os.path.join(pf.cfg['pyformexdir'],'data','butterfly.png')
+imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
 
 def drawNames(F):

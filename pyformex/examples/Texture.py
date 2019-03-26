@@ -40,7 +40,7 @@ def run():
     clear()
     smooth()
 
-    image = os.path.join(pf.cfg['pyformexdir'], 'data', 'butterfly.png')
+    image = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
     F = simple.cuboid().centered().toMesh()
     G = Formex('4:0123')
