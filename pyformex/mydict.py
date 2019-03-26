@@ -386,8 +386,13 @@ class CDict(Dict):
         return "CDict(%s)" % dict.__repr__(self)
 
 
-# for compatibilty
+# for compatibilty (reading .pyf files)
+
 returnNone = Dict.returnNone
+
+def __newobj__(cls, *args):
+    return cls.__new__(cls, *args)
+
 
 
 if __name__ == "__main__":
