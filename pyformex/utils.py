@@ -1203,6 +1203,12 @@ def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],exclude
 
     If `symlinks` is set False, symbolic links are removed from the list.
     """
+    # sanitize
+    force_list = lambda s: (s,) if isString(s) else s
+    excludedirs = force_list(excludedirs)
+    includedirs = force_list(includedirs)
+    excludefiles = force_list(excludefiles)
+    includefiles = force_list(includefiles)
     filelist = []
     if excludedirs or includedirs:
         topdown = True
