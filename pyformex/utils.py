@@ -1171,7 +1171,7 @@ def listFiles(path):
     return listDir(path)[1]
 
 
-def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
+def listTree(path,listdirs=False,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
     """List all files in path.
 
     If ``listdirs==False``, directories are not listed.
@@ -1188,8 +1188,14 @@ def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],exclude
 
     If `symlinks` is set False, symbolic links are removed from the list.
     """
+    # sanitize
     if pf.PY2:
         path = str(path)
+    force_list = lambda s: (s,) if isString(s) else s
+    excludedirs = force_list(excludedirs)
+    includedirs = force_list(includedirs)
+    excludefiles = force_list(excludefiles)
+    includefiles = force_list(includefiles)
     filelist = []
     if excludedirs or includedirs:
         topdown = True

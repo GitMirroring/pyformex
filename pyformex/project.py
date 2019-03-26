@@ -91,10 +91,17 @@ if pf.PY3:
         def __init__(self,f,try_resolve=True):
             """Initialize the Unpickler"""
             pickle.Unpickler.__init__(self,f,encoding='latin1')
-            if try_resolve:
-                self.find_class = find_class
-            else:
+            self.try_resolve = try_resolve
+            if not try_resolve:
                 pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
+
+        def find_class(self,module,name):
+            pf.debug("FIND MODULE %s NAME %s" % (module,name), pf.DEBUG.PROJECT)
+            clas = pickle.Unpickler.find_class(self,module,name)
+            if not clas:
+                clas = find_class(module, name)
+            return clas
+
 
 if pf.PY2 and not pf.sphinx:
     default_protocol = pickle.HIGHEST_PROTOCOL
@@ -246,6 +253,7 @@ class Project(TrackedDict):
         self.signature = str(signature)
         self.gzip = compression if compression in range(1, 10) else 0
         self.mode = 'b' if binary or compression > 0 else ''
+        #print("DEBUG PROJECT: access %s gzip %s mode %s" % (self.access,self.gzip, self.mode))
         if protocol is None:
             protocol = default_protocol
         self.protocol = min(protocol,pickle.HIGHEST_PROTOCOL) \
@@ -331,6 +339,7 @@ class Project(TrackedDict):
         f = open(self.filename, 'rb')
         fpos = f.tell()
         s = f.readline()
+        pf.debug("Project Header: %s" % s,pf.DEBUG.PROJECT)
         # Try subsequent formats
         try:
             # newest format has header in text format
@@ -369,20 +378,25 @@ class Project(TrackedDict):
         The loaded definitions will update the current project.
         """
         f = self.readHeader(quiet)
+        #print("DEBUG PROJECT: access %s gzip %s mode %s" % (self.access,self.gzip, self.mode))
+        #print("DEBUG PROJECT: format %s" % self.format)
         if self.format < Project.latest_format:
             if not quiet:
                 print("Format looks like %s" % self.format)
             utils.warn('warn_old_project')
+        pos = f.tell()
         with f:
-            try:
+            #try:  This masks errors
+            if self.gzip > 0:
                 if not quiet:
                     print("Unpickling gzip")
                 pyf = gzip.GzipFile(fileobj=f, mode='rb')
                 p = Unpickler(pyf, try_resolve).load()
                 pyf.close()
-            except:
+            else:
                 if not quiet:
                     print("Unpickling clear")
+                f.seek(pos)
                 p = Unpickler(f, try_resolve).load()
             self.update(p)
 
