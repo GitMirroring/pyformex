@@ -1186,7 +1186,7 @@ def listFiles(path):
     return listDir(path)[1]
 
 
-def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
+def listTree(path,listdirs=False,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
     """List all files in path.
 
     If ``listdirs==False``, directories are not listed.
