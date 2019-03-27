@@ -159,7 +159,7 @@ class Polygon(Geometry):
 
         Returns a TriSurface filling the surface inside the polygon.
         """
-        print("AREA(self) %s" % self.area())
+        #print("AREA(self) %s" % self.area())
         # creating elems array at once (more efficient than appending)
         from pyformex.gui.draw import draw, pause, undraw
         from pyformex.geomtools import insideTriangle

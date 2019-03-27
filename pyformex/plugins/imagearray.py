@@ -166,7 +166,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=
 
     image = resizeImage(image,*resize)
 
-    print("IMAGE FORMAT %s" % image.format())
+    pf.debug("IMAGE FORMAT %s" % image.format(),pf.DEBUG.IMAGE)
 
     if indexed:
         image = image.convertToFormat(QImage.Format_Indexed8)

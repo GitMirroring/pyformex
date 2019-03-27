@@ -30,55 +30,55 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'
-_topics = ['camera','image']
-_techniques = ['image']
+_topics = ['draw','camera','image']
+_techniques = ['image','delay','boolean']
 
 from pyformex.gui.draw import *
 import pyformex as pf
 from pyformex.simple import cylinder
-from pyformex.gui.image import saveImage
 from pyformex.plugins.imagearray import image2array
 
 def run():
 
     clear()
+    perspective(True)
     bgcolor('white')
-    perspective(False)
     flat()
+    view('-zy')
 
-    #create the geometry
+    delay(2)
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
-    print(type(F))
     F = F.close(method='planar').fixNormals().fuse().compact()
+    draw(F,color=red)
+    #create the geometry
     G = F.rotate(57., 0).rotate(12., 1).trl([1.,0.,2.])
+    draw(G,color=green)
     I = F.boolean(G,'-')
     p = I.partitionByAngle(35)
     I.setProp(p+1)
+    clear()
     draw(I)
-
 
     #set the camera focus to the center of the cut and the eye set in the z direction with distance D
     focus = I.selectProp(2).compact().center()
     D = 4
     dir = array([1,0,0,])
     pf.canvas.camera.lookAt(focus=focus,eye=focus+dir*D)
-
     #ensure that the object is between the camera clipping planes
     pf.canvas.camera.setClip( D*1e-5, D*10000)
+    wait()
     pf.canvas.update()
 
-    #~ Creating the image array from the canvas
-    #~ this is a workaround as the image array cannot be taken directly from the buffer
-    tmpimg = utils.tempFile(suffix='.png').name
-    saveImage(tmpimg)
-    imar = image2array(tmpimg,'RGB')
-    os.remove(tmpimg)
-    npixels = imar.shape[0] * imar.shape[1]
-    uniq,ind = at.uniqueRowsIndex(imar.reshape(-1,3))
-    pal = imar.reshape(-1,3)[uniq]
+    # Get the canvas as rgb array
+    perspective(False)
+    img = pf.canvas.rgb()
+    npixels = img.shape[0] * img.shape[1]
+    uniq,ind = at.uniqueRowsIndex(img.reshape(-1,3))
+    pal = img.reshape(-1,3)[uniq]
     cnt = np.bincount(ind)
     for col, npx in zip(pal,cnt):
         print ('The image has color RGB %s in %d pixels (%2.0f%%)' % (col, npx, 100*npx/npixels))
+    delay(0)
 
 
 if __name__ == '__draw__':
