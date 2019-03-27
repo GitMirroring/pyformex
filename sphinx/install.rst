@@ -1,5 +1,5 @@
-.. 
-  
+..
+
 ..
   This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,21 +8,21 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: links.inc
 
@@ -77,6 +77,10 @@ option), so this should be no problem.
    Version 1.0 or higher. NumPy is the package used for efficient
    numerical array operations in Python and is essential for pyFormex.
 
+**PIL** (https://python-pillow.org/)
+   The Python Imagaging Library. The original PIL project is no longer
+   maintained, but the pillow fork fits in nicely.
+
 **Qt4** (http://www.trolltech.com/products/qt)
    The widget toolkit on which the pyFormex Graphical User Interface (GUI) was built.
 
@@ -113,7 +117,7 @@ We highly recommend that you install these to allow the acceleration library to 
 Installing dependencies on `Debian GNU/Linux`
 .............................................
 Debian/Ubuntu users can install the pyFormex dependencies from their distribution's repositories. Installing the following packages should suffice:
-``python-numpy``, ``python-opengl``, ``python-qt4``, ``python-pyside``.
+``python-numpy``, ``python-pil``, ``python-opengl``, ``python-qt4``, ``python-pyside``.
 
 Also, for compiling the acceleration library, you should install
 ``python-dev`` and ``libglu1-mesa-dev``. This command will do it all::

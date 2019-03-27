@@ -134,6 +134,8 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=
 
     image = resizeImage(image,*resize)
 
+    print("IMAGE FORMAT %s" % image.format())
+
     if indexed:
         image = image.convertToFormat(QImage.Format_Indexed8)
 
@@ -331,9 +333,10 @@ def saveGreyImage(a, f, flip=True):
 
 if utils.checkModule('pil'):
 
-    def imagefile2string(filename):
+    import PIL
+
+    def image2string(filename):
         # defer import for startup efficiency
-        import PIL
         im = PIL.Image.open(filename)
         nx, ny = im.size[0], im.size[1]
         try:
@@ -341,6 +344,15 @@ if utils.checkModule('pil'):
         except SystemError:
             data = im.tostring("raw", "RGBX", 0, -1)
         return nx, ny, data
+
+    def image2array(filename):
+        im = PIL.Image.open(filename)
+        image = np.array(im)
+        return image
+
+    def array2image(ar,filename):
+        img = PIL.Image.fromarray(ar)
+        img.save(filename)
 
 
 
