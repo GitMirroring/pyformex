@@ -36,7 +36,7 @@ _topics = ['surface']
 _techniques = ['voxelize', 'image']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.imagearray import saveGreyImage
+from pyformex.plugins.imagearray import saveGreyImage, array2image
 from pyformex import simple
 
 
@@ -93,6 +93,26 @@ def showGreyImage(a):
     F = Formex('4:0123').repm([a.shape[1], a.shape[0]], [0, 1], [1., 1.]).setProp(a)
     return draw(F)
 
+def saveGreyImage(a, f, flip=True):
+    """Save a 2D int array as a grey image.
+
+    Parameters:
+
+    - `a`: int array (nx,ny) with values in the range 0..255. These are
+      the grey values of the pixels.
+    - `f`: filename
+    - `flip`: by default, the vertical axis is flipped, so that images are
+      stored starting at the top. If your data already have the vertical axis
+      downwards, use flip=False.
+
+    """
+    a = at.checkArray(a,ndim=2,kind='u',allow='i').astype(np.uint8)
+    array2image(a,f)
+    # c = np.flipud(a)
+    # c = np.dstack([c, c, c])
+    # im = numpy2qimage(c)
+    # im.save(f)
+
 
 def saveScan(scandata,surface,filename,showimages=False,**kargs):
     """Save the scandata for the surface"""
@@ -119,6 +139,7 @@ def saveScan(scandata,surface,filename,showimages=False,**kargs):
             B = showGreyImage(frame*7)
             undraw(A)
             A = B
+
         saveGreyImage(frame*255, fs.next())
 
 

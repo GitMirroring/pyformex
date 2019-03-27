@@ -42,18 +42,15 @@ from pyformex.plugins import imagearray as ia
 
 def loadImage(file,grey=True):
     """Load a grey image into a numpy array"""
-    im = ia.qimage2numpy(file, order='RGB', indexed=False)
-    if grey:
-        # Do type conversion because auto conversion produces float64
-        im = im.sum(axis=-1).astype(Float) / 3.
+    im = ia.image2array(file)
     return im
 
 
 def loadImages(files,glmode=True):
     images = [ loadImage(f) for f in files ]
     images = dstack(images)
-    if glmode:
-        images /= 255.
+    if images.dtype.kind == 'u':
+        images = images/255.
     return images
 
 

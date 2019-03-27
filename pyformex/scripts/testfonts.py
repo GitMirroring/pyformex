@@ -24,7 +24,7 @@ def run():
     lights(False)
     interactive = True
     for f in utils.listMonoFonts():
-        S = run1(f,save=do_save)
+        run1(f,save=do_save)
         if interactive:
             ans = ask("Quit, Continue (silent) with all fonts, or show Next font?",["Quit","Continue","Next"])
             if ans == "Quit":
@@ -41,14 +41,16 @@ def run1(f,save=False):
     font = FontTexture(f,24,save=save)
     nrows,ncols = font.layout
     x,y = 20, pf.canvas.getSize()[1] - 20
-    S = drawText(f, (x,y), font=font,size=24)
+    drawText(f, (x,y), font=font,size=24)
     c = arange(32,128).reshape(nrows,ncols)
     a = [ ''.join([ chr(c) for c in range(32+i*ncols,32+(i+1)*ncols)]) for i in range(nrows) ]
     print(a)
     for ai in a:
         y -= 32
         drawText(ai, (x,y), font=font,size=24)
-    return S
+    for size in (12, 18, 24, 32, 40, 48):
+        y -= size+8
+        drawText("This is a sample at size %s" % size, (x,y), font=font, size=size)
 
 
 # You can also run on a single font:

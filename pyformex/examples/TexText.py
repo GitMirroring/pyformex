@@ -46,8 +46,10 @@ def run():
     clear()
     view('front')
     smooth()
-    fonts = utils.listMonoFonts()
-    ft = FontTexture.default()
+    #fonts = utils.listMonoFonts()
+    #ft = FontTexture.default()
+    ft = FontTexture('NotoSansMono-Condensed.3x32.png',24)
+    #ft = FontTexture('/usr/share/fonts/truetype/noto/NotoSansMono-Condensed.ttf',24)
     ftrows, ftcols = FontTexture.layout
 
     # - draw a rectangle with shape like the FontTexture.layout

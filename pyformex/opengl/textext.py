@@ -40,7 +40,8 @@ from pyformex.coords import Coords
 from pyformex.formex import Formex
 from pyformex.opengl.drawable import Actor
 from pyformex.opengl.texture import Texture
-from pyformex.plugins.imagearray import numpy2qimage
+from pyformex.plugins.imagearray import array2image, image2array
+
 
 class FontTexture(Texture):
     """A Texture class for text rendering.
@@ -57,14 +58,47 @@ class FontTexture(Texture):
         full path of an existing monospace font on the system.
     size: float
         Intended font height. The actual height might differ a bit.
-    saveas: str or Path, optional
-        The name of an image file. If specified, the texture will
-        be saved as an image on this file.
+    save: bool
+        If True and ``filename`` is a font file (.ttf), the generated
+        texture image will be saved as a .png image for later reload.
     """
     # This is how we store the 96 character textures
     layout = (3,32)
 
     def __init__(self,filename,size,save=False):
+        """Initialize a FontTexture"""
+        nrows, ncols = FontTexture.layout
+        filename = Path(filename)
+        if not filename.is_absolute():
+            filename = pf.cfg['fontsdir'] / filename
+        if not filename.exists():
+            raise ValueError("Font file %s does not exist" % filename)
+
+        if filename.suffix == '.ttf':
+            # generate texture from .ttf file
+            image = self.generateFromFont(filename,size,save=False)
+
+            if save:
+                stem = filename.stem
+                fn = pf.cfg['fontsdir'] / (stem+'.%sx%s.png'%(nrows,ncols))
+                if not fn.exists():
+                    print("Saving Font Texture: %s" % fn)
+                    array2image(image,str(fn))
+
+        elif filename.suffix == '.png':
+            stem = filename.stem
+            if not stem.endswith("%sx%s" % FontTexture.layout):
+                raise ValueError("Invalid layout for font %s" % filename)
+            image = image2array(filename)
+
+        self.height = image.shape[0] / nrows
+        self.width = image.shape[1] / ncols
+        pf.debug("Image size %s, w%s, h%s, type %s" % (image.shape,self.width,self.height,image.dtype),pf.DEBUG.FONT)
+
+        Texture.__init__(self,image,format=GL.GL_ALPHA,texformat=GL.GL_ALPHA)
+
+
+    def generateFromFont(self,filename,size,save=False):
         """Initialize a FontTexture"""
 
         pf.debug("Creating FontTexture(%s) in size %s" % (filename,size),pf.DEBUG.FONT)
@@ -92,7 +126,6 @@ class FontTexture(Texture):
         #    width, ascender, descender, height ))
 
         # Generate texture data
-        self.width, self.height = width,height
         nrows, ncols = FontTexture.layout
         image = np.zeros((height*nrows, width*ncols), dtype=np.ubyte)
         for j in range(nrows):
@@ -104,17 +137,7 @@ class FontTexture(Texture):
                 y = j*height + ascender - face.glyph.bitmap_top
                 #print("%s %s:  %s  %s, %s" % (k,chr(k),face.glyph.bitmap_left,x,y))
                 image[y:y+bitmap.rows,x:x+bitmap.width].flat = bitmap.buffer
-
-        if save and Path:
-            stem = Path(filename).stem
-            fn = Path(pf.cfg['pyformexdir']) / 'fonts' / (stem+'.%sx%s.png'%(nrows,ncols))
-            if not fn.exists():
-                im = numpy2qimage(image)
-                print("Saving Font Texture: %s" % fn)
-                im.save(str(fn))
-
-        #print(image.shape,image.dtype)
-        Texture.__init__(self,image,format=GL.GL_ALPHA,texformat=GL.GL_ALPHA)
+        return image
 
 
     def activate(self,mode=None):
@@ -161,13 +184,13 @@ class FontTexture(Texture):
 
     default_font = None
     @classmethod
-    def default(clas,size=18):
+    def default(clas,size=24):
         """Set and return the default FontTexture.
 
         """
         if clas.default_font is None:
-            default_font_file = utils.defaultMonoFont()
-            default_font_size = size
+            default_font_file ='NotoSansMono-Condensed.3x32.png'
+            default_font_size = 24
             clas.default_font = FontTexture(default_font_file,default_font_size)
         return clas.default_font
 

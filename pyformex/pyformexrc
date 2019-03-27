@@ -50,6 +50,7 @@ import os
 homedir = Path.home()
 workdir = Path('.')
 icondir = pyformexdir / 'icons'
+fontsdir = pyformexdir / 'fonts'
 examplesdir = pyformexdir / 'examples'
 scriptsdir = pyformexdir / 'scripts'
 datadir = pyformexdir / 'data'
