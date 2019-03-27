@@ -30,17 +30,14 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'
-_topics = ['camera','image','vtk']
-_techniques = ['image','vtk']
+_topics = ['camera','image']
+_techniques = ['image']
 
 from pyformex.gui.draw import *
-from pyformex.connectivity import Connectivity
-from pyformex.simple import cylinder
-from pyformex import utils
-from pyformex.gui.image import saveImage
-from pyformex.plugins.vtk_itf import vtkClip
-from pyformex.plugins.imagearray import *
 import pyformex as pf
+from pyformex.simple import cylinder
+from pyformex.gui.image import saveImage
+from pyformex.plugins.imagearray import image2array
 
 def run():
 
@@ -50,22 +47,20 @@ def run():
     flat()
 
     #create the geometry
-    F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
-    F = TriSurface(F).close(method='planar').fixNormals().fuse().compact().setProp(1)
-    G = F.rotate(57., 0).rotate(12., 1).trl(0, 1.).trl(2, 2.).setProp(1)
+    F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
+    print(type(F))
+    F = F.close(method='planar').fixNormals().fuse().compact()
+    G = F.rotate(57., 0).rotate(12., 1).trl([1.,0.,2.])
+    I = F.boolean(G,'-')
+    p = I.partitionByAngle(35)
+    I.setProp(p+1)
+    draw(I)
 
-    I=vtkClip(F,implicitdata=G,method='surface',insideout=0)
-    I=Mesh.concatenate(I)
-
-
-    hole = I.getBorderMesh()
-    focus = hole.center()
 
     #set the camera focus to the center of the cut and the eye set in the z direction with distance D
+    focus = I.selectProp(2).compact().center()
     D = 4
     dir = array([1,0,0,])
-
-    draw(I,color=red,bkcolor=green)
     pf.canvas.camera.lookAt(focus=focus,eye=focus+dir*D)
 
     #ensure that the object is between the camera clipping planes
@@ -76,17 +71,15 @@ def run():
     #~ this is a workaround as the image array cannot be taken directly from the buffer
     tmpimg = utils.tempFile(suffix='.png').name
     saveImage(tmpimg)
-    im = QImage(tmpimg)
-    imar = qimage2numpy(im, resize=(0, 0) ,order='RGB',flip=True,indexed=None,expand=None)[0]
-
-    #~ Counting the number of pixels per color
-    colorTable = Connectivity(imar.reshape(-1, 3)) # table of no. of pixels x RGB
-    for row in at.equalRows(colorTable):
-        uniqcolor = colorTable[row[0]]
-        nopx = len(row)
-        print ('the image includes color RGB %s in %d pixels'%(uniqcolor, nopx))
-
+    imar = image2array(tmpimg,'RGB')
     os.remove(tmpimg)
+    npixels = imar.shape[0] * imar.shape[1]
+    uniq,ind = at.uniqueRowsIndex(imar.reshape(-1,3))
+    pal = imar.reshape(-1,3)[uniq]
+    cnt = np.bincount(ind)
+    for col, npx in zip(pal,cnt):
+        print ('The image has color RGB %s in %d pixels (%2.0f%%)' % (col, npx, 100*npx/npixels))
+
 
 if __name__ == '__draw__':
     run()

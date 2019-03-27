@@ -75,7 +75,7 @@ _topics = ['color']
 _techniques = ['texture', 'image']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.imagearray import qimage2numpy
+from pyformex.plugins.imagearray import image2array
 
 imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
@@ -95,9 +95,11 @@ def run():
     if not imagefile:
         return
 
-    image = qimage2numpy(imagefile, indexed=False)
+    image = image2array(imagefile,'RGBA')
     if image is None:
         return
+
+    image = np.flipud(image)
 
     palette = pf.canvas.settings.colormap
     ncolors = len(palette)

@@ -31,6 +31,7 @@ This code was based on ideas found on the PyQwt mailing list.
 from __future__ import absolute_import, division, print_function
 
 import numpy as np
+import PIL
 
 import pyformex as pf
 from pyformex import utils
@@ -42,6 +43,37 @@ QColor = QtGui.QColor
 
 if gui.bindings == 'pyside2':
     QImage.numBytes = QImage.byteCount
+
+####################################################################
+# Import/export images using PIL
+
+
+def image2array(filename,mode=None):
+    im = PIL.Image.open(filename)
+    if mode and im.mode != mode:
+        im = im.convert(mode)
+    return np.array(im)
+
+
+def array2image(ar,filename):
+    img = PIL.Image.fromarray(ar)
+    img.save(filename)
+
+
+def image2string(filename):
+    # defer import for startup efficiency
+    im = PIL.Image.open(filename)
+    nx, ny = im.size[0], im.size[1]
+    try:
+        data = im.tostring("raw", "RGBA", 0, -1)
+    except SystemError:
+        data = im.tostring("raw", "RGBX", 0, -1)
+    return nx, ny, data
+
+
+
+####################################################################
+# Handle images using QImage
 
 def resizeImage(image,w=0,h=0):
     """Load and optionally resize an image.
@@ -327,32 +359,6 @@ def saveGreyImage(a, f, flip=True):
     im = numpy2qimage(c)
     im.save(f)
 
-
-####################################################################
-# Import images using PIL
-
-if utils.checkModule('pil'):
-
-    import PIL
-
-    def image2string(filename):
-        # defer import for startup efficiency
-        im = PIL.Image.open(filename)
-        nx, ny = im.size[0], im.size[1]
-        try:
-            data = im.tostring("raw", "RGBA", 0, -1)
-        except SystemError:
-            data = im.tostring("raw", "RGBX", 0, -1)
-        return nx, ny, data
-
-    def image2array(filename):
-        im = PIL.Image.open(filename)
-        image = np.array(im)
-        return image
-
-    def array2image(ar,filename):
-        img = PIL.Image.fromarray(ar)
-        img.save(filename)
 
 
 

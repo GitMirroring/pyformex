@@ -36,6 +36,7 @@ _techniques = ['texture']
 import pyformex as pf
 from pyformex.gui.draw import *
 from pyformex.opengl.textext import *
+from pyformex.plugins.imagearray import image2array
 
 def run():
     #
@@ -46,10 +47,8 @@ def run():
     clear()
     view('front')
     smooth()
-    #fonts = utils.listMonoFonts()
     #ft = FontTexture.default()
     ft = FontTexture('NotoSansMono-Condensed.3x32.png',24)
-    #ft = FontTexture('/usr/share/fonts/truetype/noto/NotoSansMono-Condensed.ttf',24)
     ftrows, ftcols = FontTexture.layout
 
     # - draw a rectangle with shape like the FontTexture.layout
@@ -90,13 +89,12 @@ def run():
     #drawViewportAxes3D((0.,0.,0.),color=blue)
 
     # draw a cross at the upper corners using an image file
-    image = os.path.join(pf.cfg['pyformexdir'], 'data', 'mark_cross.png')
-    from pyformex.plugins.imagearray import qimage2numpy
-    image = qimage2numpy(image, indexed=False)
+    imagefile = pf.cfg['datadir'] / 'mark_cross.png'
+    image = image2array(imagefile,'RGBA')
     X = Formex('4:0123').scale(40).toMesh().align('000')
-    # at the right corner using direct texture drawing techniques
+    # at the upper left corner using direct texture drawing techniques
     draw(X,texture=image,texcoords=array([[0,1],[1,1],[1,0],[0,0]]),texmode=0,rendertype=-1,opak=False,ontop=True,offset3d=[corners[3],corners[3],corners[3],corners[3]])
-    # at the left corner, using a Mark
+    # at the upper right corner, using a Mark
     drawActor(Mark(corners[2],image,size=40,color=red))
 
 if __name__ == '__draw__':

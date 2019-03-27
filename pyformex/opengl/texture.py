@@ -61,6 +61,8 @@ class Texture(object):
         s = "Texture: type %s, size %s" % (image.dtype, image.shape)
         image = np.require(image, dtype='ubyte', requirements='C')
         print(s+"; Converted to: type %s, size %s" % (image.dtype, image.shape))
+        # if len(image.shape) != 3 or image.shape[2] != 4:
+        #     raise ValueError("Invalid texture array shape: expected (ny, nx, 4)")
         ny, nx = image.shape[:2]
 
         # Generate a texture id
