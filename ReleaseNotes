@@ -26,6 +26,8 @@
 pyFormex 1.0.x Releasenotes
 ===========================
 
+- Using PIL for loading/saving images.
+- Text drawing can now save/load FontTextures in PNG image files.
 - New Path class prepares for use of pathlib and Python3.
 - Command line option --pathlib selects use of pathlib.
 - PZF export in the Python3 version has been fixed.
