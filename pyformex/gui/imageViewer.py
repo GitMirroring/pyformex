@@ -96,7 +96,7 @@ class ImageViewer(QtWidgets.QMainWindow):
 
         #print("Size %sx%s" % (image.width(),image.height()))
         self.filename = str(filename)
-        self.image.setPixmap(Pixmap.fromImage(image))
+        self.image.setPixmap(QPixmap.fromImage(image))
         self.scaleFactor = 1.0
 
         self.printAct.setEnabled(True)
