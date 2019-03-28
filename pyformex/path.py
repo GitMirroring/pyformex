@@ -1,7 +1,8 @@
 from __future__ import absolute_import, division, print_function
 
-import os
+import os,sys
 
+PY2 = sys.hexversion < 0x03000000
 
 class Path(str):
     """A Path class that is also a str.
@@ -38,6 +39,11 @@ class Path(str):
     'pyformex'
     >>> f1.suffix
     '.conf'
+    >>> Path('aa...').stem
+    'aa...'
+    >>> Path('aa...').suffix
+    ''
+    >>> p = Path('.').parts
     >>> f1.with_suffix('.cfg')
     Path('/home/benedict/.config/pyformex/pyformex.cfg')
     >>> p2 = Path('~').expanduser()
@@ -49,11 +55,41 @@ class Path(str):
     True
     >>> Path.cwd()
     Path('/home/benedict/prj/pyformex')
+    >>> p = Path('/etc/password')
+    >>> q = Path('/etc/profile')
+    >>> p.commonprefix(p,q,'/etc/pam.d')
+    Path('/etc/p')
+    >>> p.commonprefix(p,q,'/etc/group')
+    Path('/etc')
+    >>> p.commonpath(p,q,'/etc/pam.d')
+    Path('/etc')
+    >>> Path('//etc//password').resolve()
+    Path('//etc/password')
+    >>> Path('//etc//pam.d//').resolve()
+    Path('//etc/pam.d')
+    >>> Path('////etc//pam.d//').parts
+    ('/', 'etc', 'pam.d')
+    >>> p = Path('/etc/passwd')
+    >>> p.relative_to('/')
+    Path('etc/passwd')
+    >>> p.relative_to('/etc')
+    Path('passwd')
+    >>> p.relative_to('/usr')
+    Path('../etc/passwd')
+
+    >>> Path('a/b//d').parts
+    ('a', 'b', 'd')
+    >>> Path('a/b/./d').parts
+    ('a', 'b', 'd')
+    >>> Path('a/b/../d').parts
+    ('a', 'd')
+    >>> Path('a/b/.../d').parts
+    ('a', 'b', '...', 'd')
 
 
     """
     def __new__(self, *args):
-        return str.__new__(self,os.path.join(*args))
+        return str.__new__(self,os.path.normpath(os.path.join(*args)))
 
     def exists(self):
         return os.path.exists(self)
@@ -68,6 +104,12 @@ class Path(str):
         return os.path.islink(self)
 
     def is_absolute(self):
+        """
+        >>> Path('/a/b').is_absolute()
+        True
+        >>> Path('a/b').is_absolute()
+        False
+        """
         return os.path.isabs(self)
 
     @property
@@ -80,11 +122,35 @@ class Path(str):
 
     @property
     def stem(self):
-        return os.path.splitext(self.name)[0]
+        stem,ext = os.path.splitext(self.name)
+        if ext == '.':
+            stem += ext
+        return stem
 
     @property
     def suffix(self):
-        return os.path.splitext(self)[1]
+        ext = os.path.splitext(self)[1]
+        if ext == '.':
+            ext = ''
+        return ext
+
+    @property
+    def parts(self):
+        parts = []
+        p = os.path.normpath(self)
+        while True:
+            head,tail = os.path.split(p)
+            if tail:
+                parts.insert(0,tail)
+            if head == '':
+                break
+            if head[-1] == '/':
+                parts.insert(0,head)
+                break
+            p = head
+        return tuple(parts)
+
+        return os.path.split(self)
 
     def with_suffix(self,suffix):
         return Path(os.path.splitext(self)[0] + suffix)
@@ -92,11 +158,38 @@ class Path(str):
     def resolve(self):
         return Path(os.path.abspath(self))
 
+    def as_uri(self):
+        """
+        >>> Path('/etc/passwd').as_uri()
+        'file:///etc/passwd'
+        """
+        return 'file://' + self.resolve()
+
     def expanduser(self):
         return Path(os.path.expanduser(self))
 
     def samefile(self,other_file):
         return os.path.samefile(self,other_file)
+
+    def commonprefix(self,other,*args):
+        return Path(os.path.commonprefix([self,other]+list(args)))
+
+    if PY2:
+        def commonpath(self,other,*args):
+            common = self.commonprefix(self,other,*args)
+            cparts = common.parts
+            sparts = self.parts
+            last = len(cparts) - 1
+            if cparts[last] == sparts[last]:
+                return Path(*cparts)
+            else:
+                return Path(*cparts[:-1])
+    else:
+        def commonpath(self,other,*args):
+            return Path(os.path.commonpath([self,other]+list(args)))
+
+    def relative_to(self,other):
+        return Path(os.path.relpath(self, start=other))
 
     def joinpath(self,*other):
         """Join other components to Path"""
@@ -136,6 +229,9 @@ class Path(str):
 
     def stat(self):
         return os.stat(self)
+
+
+
 
     @classmethod
     def cwd(clas):

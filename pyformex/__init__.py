@@ -89,9 +89,7 @@ if sys.hexversion < minimal_version:
     startup_warnings += """
 #######################################################################
 ##  Your Python version is %s, but pyFormex requires Python >= %s. ##
-##  We advice you to upgrade your Python version. Getting pyFormex   ##
-##  running on Python versions from 2.5 is possible but may require  ##
-##  minor adjustements. Older versions are more problematic.         ##
+##  We advice you to upgrade your Python version.                    ##
 #######################################################################
 """ % (human_version(sys.hexversion), human_version(minimal_version))
     print(startup_warnings)
@@ -153,6 +151,7 @@ if PY3:
 installtype = 'R'
 
 # DO NOT USE Path here!!! We need to defer import of Path
+# until the options have been parsed
 pyformexdir = os.path.dirname(__file__)
 parentdir = os.path.dirname(pyformexdir)
 if os.path.exists(os.path.join(parentdir,'.git')):

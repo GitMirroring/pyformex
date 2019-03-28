@@ -630,78 +630,10 @@ def addCompressedTypes(ext):
 ## Filenames ##
 ###############
 
-def splitFilename(path,accept_ext=None,reject_ext=None):
-    """Split a path in a tuple parent, stem, ext.
-
-    Parameters
-    ----------
-    path: :term:`path_like`
-        File or directory path.
-    accept_ext: list of str, optional
-        List of acceptable extension strings. If specified, only extensions
-        appearing in this list will be recognized as such, while other ones
-        will be made part of the stem.
-    reject_ext: list of str, optional
-        List of unacceptable extension strings. If specified, extensions
-        appearing in this list will not be recognized as such, and be made
-        part of the stem.
-
-    Returns
-    -------
-    parent: str
-        The parent path, not including the final path separator (unless
-        it is the only one). If the path starts with the only path
-        separator, ``parent`` consists of that single separator.
-        If the filename does not contain a path separator, ``parent`` is a
-        single dot '.'.
-    stem: str
-        Last component of the path without the extension. It is only empty
-        if the input path is an empty string or a single dot.
-    ext: str
-        File extension: this is the part of the last path component
-        starting from the last '.' character that is not the first nor
-        the last character of the last path component.
-        If the last component does not contain a '.' character or the only '.'
-        character is also the first or the last character of the component
-        (after the last path separator), the extension is an empty string.
-        If not empty, it always starts with a '.'.
-
-    Examples
-    --------
-    >>> splitFilename("cc/dd/aa.bb")
-    ('cc/dd', 'aa', '.bb')
-    >>> splitFilename("cc/dd/aa.")
-    ('cc/dd', 'aa.', '')
-    >>> splitFilename("..//aa.bb")
-    ('..', 'aa', '.bb')
-    >>> splitFilename("/aa.bb")
-    ('/', 'aa', '.bb')
-    >>> splitFilename("aa.bb")
-    ('.', 'aa', '.bb')
-    >>> splitFilename("aa/bb")
-    ('aa', 'bb', '')
-    >>> splitFilename("aa/bb/")
-    ('aa', 'bb', '')
-    >>> splitFilename("/aa/bb")
-    ('/aa', 'bb', '')
-    >>> splitFilename(".bb")
-    ('.', '.bb', '')
-    >>> splitFilename("/")
-    ('/', '', '')
-    >>> splitFilename(".")
-    ('.', '', '')
-    >>> splitFilename("")
-    ('.', '', '')
-    >>> splitFilename("cc/dd/aa.bb",accept_ext=['.aa','.cc'])
-    ('cc/dd', 'aa.bb', '')
-    >>> splitFilename("cc/dd/aa.bb",reject_ext=['.bb'])
-    ('cc/dd', 'aa.bb', '')
-    """
+@deprecated_by('splitFilename','Path')
+def splitFilename(path,*args,**kargs):
     p = Path(path)
-    dirname, basename, ext = str(p.parent), p.stem, p.suffix
-    if accept_ext and ext not in accept_ext or reject_ext and ext in reject_ext:
-        basename, ext = basename+ext, ''
-    return dirname, basename, ext
+    return p.parent, p.stem, p.suffix
 
 
 def changeExt(path,ext,accept_ext=None,reject_ext=None):
@@ -905,7 +837,7 @@ def projectName(fn):
     """Derive a project name from a file name.
 
     The project name is the basename of the file without the extension.
-    It is equivalent with splitFilename(fn)[1]
+    It is equivalent with Path(fn).stem
 
     Examples
     --------
@@ -1014,16 +946,20 @@ def listIconNames(dirs=None,types=None):
 def fileName(dir,name,ext=''):
     """Construct a path from dir, name ext
 
-    >>> fileName('.','aaa')
-    PosixPath('aaa')
-    >>> fileName('.','aaa','.py')
-    PosixPath('aaa.py')
-    >>> fileName('.','aaa.cfg','.py')
-    PosixPath('aaa.py')
-    >>> fileName('.','aaa.cfg')
-    PosixPath('aaa')
-    >>> fileName('etc','aaa')
-    PosixPath('etc/aaa')
+    Examples
+    --------
+    We use str() to get same result with and without pathlib.
+
+    >>> str(fileName('.','aaa'))
+    'aaa'
+    >>> str(fileName('.','aaa','.py'))
+    'aaa.py'
+    >>> str(fileName('.','aaa.cfg','.py'))
+    'aaa.py'
+    >>> str(fileName('.','aaa.cfg'))
+    'aaa'
+    >>> str(fileName('etc','aaa'))
+    'etc/aaa'
     """
     return (Path(dir) / name).with_suffix(ext)
 
