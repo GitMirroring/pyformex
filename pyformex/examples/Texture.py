@@ -42,7 +42,8 @@ def run():
 
     image = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
-    F = simple.cuboid().centered().toMesh()
+    F = simple.cuboid().centered().toMesh().getBorderMesh()
+    F.attrib(color=white)
     G = Formex('4:0123')
     H = G.replicm((3, 2)).toMesh().setProp(arange(1, 7)).centered()
     K = G.scale(200).toMesh()

@@ -89,7 +89,7 @@ class FontTexture(Texture):
             stem = filename.stem
             if not stem.endswith("%sx%s" % FontTexture.layout):
                 raise ValueError("Invalid layout for font %s" % filename)
-            image = image2array(filename)
+            image = image2array(filename,flip=False) # ! no flipping for fonts
 
         self.height = image.shape[0] / nrows
         self.width = image.shape[1] / ncols

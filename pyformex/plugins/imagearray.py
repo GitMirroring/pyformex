@@ -48,11 +48,35 @@ if gui.bindings == 'pyside2':
 # Import/export images using PIL
 
 
-def image2array(filename,mode=None):
+def image2array(filename,mode=None,flip=True):
+    """Read an image file into a numpy array.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of the file containing the image.
+    mode: str, optional
+        If provided, the image will be converted to the specified mode.
+        The mode is a string defining the color channels to be returned.
+        Typical values are '1' (black/white), 'L' (grayscale),
+        'LA' (gray with alpha), 'RGB' (three colors),
+        'RGBA' (three colors plus alpha).
+        Default is to return the image as it is stored.
+    flip: bool
+        If True, the vertical axis will be inverted. This is the default,
+        because image scanlines are stored from top to bottom, while opengl
+        uses a vertical axis running from bottom to top. Set this to False
+        when using images as fonts in :class:`FontTexture`, because the
+        FontTexture engine itself takes account of the top-down image
+        storage.
+    """
     im = PIL.Image.open(filename)
     if mode and im.mode != mode:
         im = im.convert(mode)
-    return np.array(im)
+    im = np.array(im)
+    if flip:
+        im = np.flipud(im)
+    return im
 
 
 def array2image(ar,filename):

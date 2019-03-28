@@ -30,6 +30,8 @@ from __future__ import absolute_import, division, print_function
 from OpenGL import GL
 import numpy as np
 
+import pyformex as pf
+
 ### Textures ###############################################
 
 
@@ -40,7 +42,7 @@ class Texture(object):
     ----------
     image: :term:`array_like` or :term:`path_like`
         Image data: either raw image data (unsigned byte RGBA data) or
-        the name of an image file.
+        the name of an image file with such data.
     format:
         Format of the image data.
     texformat:
@@ -54,13 +56,13 @@ class Texture(object):
     def __init__(self,image,mode=1,format=GL.GL_RGBA,texformat=GL.GL_RGBA):
         self.texid = None
         if isinstance(image,(str,unicode)):
-            from pyformex.plugins.imagearray import qimage2numpy
-            image = qimage2numpy(image, indexed=False)
+            from pyformex.plugins.imagearray import image2array
+            image = image2array(image, 'RGBA')
         else:
             image = np.asarray(image)
         s = "Texture: type %s, size %s" % (image.dtype, image.shape)
         image = np.require(image, dtype='ubyte', requirements='C')
-        print(s+"; Converted to: type %s, size %s" % (image.dtype, image.shape))
+        pf.debug(s+"; Converted to: type %s, size %s" % (image.dtype, image.shape),pf.DEBUG.IMAGE)
         # if len(image.shape) != 3 or image.shape[2] != 4:
         #     raise ValueError("Invalid texture array shape: expected (ny, nx, 4)")
         ny, nx = image.shape[:2]
