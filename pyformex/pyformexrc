@@ -81,7 +81,7 @@ fortune = 'fortune -s' # command to generate a fortune cookie
 scriptdirs = [ ('Examples',''), ('Scripts','') ]
 appdirs = [ ('Examples',''), ('Apps','') ]
 # subdirectories to search for source files (for --search option)
-sourcedirs = ['gui', 'gui/menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', 'opengl']
+sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', 'opengl']
 # searchdirs are the paths outside pyformex also searched with --search option
 searchdirs = [ ]
 
