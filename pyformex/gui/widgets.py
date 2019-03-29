@@ -2997,7 +2997,9 @@ def selectFont():
     button.
     Returns None if the user clicked :guilabel:`CANCEL`.
     """
-    font, ok = QtWidgets.QFontDialog.getFont()
+    ok, font = QtWidgets.QFontDialog.getFont()
+    if pf.gui.bindings == "pyside":
+        ok, font = font, ok      # values were in other order
     if ok:
         return font
     else:
