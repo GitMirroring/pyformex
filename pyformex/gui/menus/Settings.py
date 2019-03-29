@@ -30,8 +30,9 @@ import os
 from gettext import gettext as _
 
 import pyformex as pf
+from pyformex import utils
 from pyformex import gui
-from pyformex import zip,utils
+from pyformex import plugins
 from pyformex.gui import widgets, toolbar, draw
 from pyformex.cmdtools import savePreferences
 from pyformex.gui.draw import _I, _G, _H, _T
@@ -82,11 +83,24 @@ def updateSettings(res,save=None):
             if k in _activate_settings:
                 todo.add(_activate_settings[k])
 
+
     # We test for pf.GUI in case we want to call updateSettings before
     # the GUI is created
     if pf.GUI:
         for f in todo:
-            f()
+            print("NOW DOING %s" % f)
+            try:
+                print(f.__name__)
+                if f.__name__ == 'updateStyl':
+                    print("NOT DOING %s" % f)
+                else:
+                    print("HERE WE GO WITH %s" % f)
+                    f()
+            except Exception as e:
+                print('!' * 72)
+                print("Got an exception why updating settings with %s" % f)
+                print(e)
+            print("NOW DONE")
 
     pf.debug("\nNEW SETTINGS\n%s"%pf.cfg, pf.DEBUG.CONFIG)
     pf.debug("\nNEW PREFERENCES\n%s"%pf.prefcfg, pf.DEBUG.CONFIG)
@@ -99,7 +113,6 @@ def settings():
     To change the canvas setttings, use menus.Viewport.canvasSettings.
     """
     from pyformex.opengl import canvas
-    from pyformex import plugins
     from pyformex import sendmail
     from pyformex.elements import elementNames
 
@@ -124,7 +137,7 @@ def settings():
         if res['webgl/guiscript'] == 'custom':
             res['webgl/guiscript'] = res['_webgl_guiscript']
         updateSettings(res)
-        plugins.loadConfiguredPlugins()
+        print("accept DONE")
 
     def acceptAndSave():
         accept(save=True)
@@ -154,6 +167,8 @@ def settings():
     appearance = [
         _I('gui/style', pf.app.currentStyle(), choices=pf.app.getStyles()),
         _I('gui/font', pf.app.font().toString(), 'font'),
+        # _I('gui/fontfamily', pf.app.font().family()),
+        # _I('gui/fontsize', pf.app.font().pointSize()),
         ]
 
     toolbartip = "Currently, changing the toolbar position will only be in effect when you restart pyFormex"
@@ -611,11 +626,14 @@ def updateCanvas():
     pf.canvas.update()
 
 def updateStyle():
-    pf.GUI.setAppearance()
-
+    gui.guimain.setAppearance()
+    # This causes segmentation errors on PySide2
 
 def updateToolbars():
     pf.GUI.updateToolBars()
+
+def updatePlugins():
+    plugins.loadConfiguredPlugins()
 
 def updateBackground():
     pf.canvas.update()
@@ -647,6 +665,7 @@ _activate_settings = {
     'gui/camerabar': updateToolbars,
     'gui/viewbar': updateToolbars,
     'gui/modebar': updateToolbars,
+    'gui/plugins': updatePlugins,
     'canvas/bgmode': updateBackground,
     'canvas/bgcolor': updateBackground,
     'canvas/bgimage': updateBackground,

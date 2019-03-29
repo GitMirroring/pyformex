@@ -240,6 +240,70 @@ def getMenuData(name):
 
 
 
+# TODO: THESE FUNCTION SHOULD BECOME app METHODS after we create an app class
+
+def setAppStyle(style):
+    """Set the main application style."""
+    style = QtWidgets.QStyleFactory().create(style)
+    print(style)
+    # Causes segmentation fault
+    #pf.app.setStyle(style)
+
+
+def setAppFont(font):
+    """Set the main application font.
+
+    font is either a QFont or a string resulting from the
+    QFont.toString() method
+    """
+    if not isinstance(font, QtGui.QFont):
+        f = QtGui.QFont()
+        f.fromString(font)
+        font = f
+    pf.app.setFont(font)
+
+
+def setAppFontFamily(family):
+    """Set the main application font family to the given family."""
+    font = pf.app.font()
+    font.setFamily(family)
+    setAppFont(font)
+
+
+def setAppFontSize(size):
+    """Set the main application font size to the given point size."""
+    font = pf.app.font()
+    font.setPointSize(int(size))
+    setAppFont(font)
+
+
+def setAppearance():
+    """Set all the GUI appearance elements.
+
+    Sets the GUI appearance from the current configuration values
+    'gui/style', 'gui/font', 'gui/fontfamily', 'gui/fontsize'.
+    """
+    style = pf.cfg['gui/style']
+    font = pf.cfg['gui/font']
+    family = pf.cfg['gui/fontfamily']
+    size = pf.cfg['gui/fontsize']
+    # Setting style causes segmentation errors with pyside2
+    # if style:
+    #     print("DEBUG: set style to %s" % style)
+    #     setAppStyle(style)
+    if font or family or size:
+        if not font:
+            font = pf.app.font()
+            print("CURRENT FONT %s" % font)
+            if family:
+                print("DEBUG: set family to %s" % family)
+                font.setFamily(family)
+            if size:
+                print("DEBUG: set size to %s" % size)
+                font.setPointSize(size)
+        setAppFont(font)
+
+
 class Gui(QtWidgets.QMainWindow):
     """Implements a GUI for pyformex."""
 
@@ -844,74 +908,11 @@ class Gui(QtWidgets.QMainWindow):
                            }, name='gui')
 
 
-# THESE FUNCTION SHOULD BECOME app FUNCTIONS
-
-
-    def setStyle(self, style):
-        """Set the main application style."""
-        style = QtWidgets.QStyleFactory().create(style)
-        pf.app.setStyle(style)
-        self.update()
-
-
-    def setFont(self, font):
-        """Set the main application font.
-
-        font is either a QFont or a string resulting from the
-        QFont.toString() method
-        """
-        if not isinstance(font, QtGui.QFont):
-            f = QtGui.QFont()
-            f.fromString(font)
-            font = f
-        pf.app.setFont(font)
-        self.update()
-
-
-    def setFontFamily(self, family):
-        """Set the main application font family to the given family."""
-        font = pf.app.font()
-        font.setFamily(family)
-        self.setFont(font)
-
-
-    def setFontSize(self, size):
-        """Set the main application font size to the given point size."""
-        font = pf.app.font()
-        font.setPointSize(int(size))
-        self.setFont(font)
-
-
-    def setAppearance(self):
-        """Set all the GUI appearance elements.
-
-        Sets the GUI appearance from the current configuration values
-        'gui/style', 'gui/font', 'gui/fontfamily', 'gui/fontsize'.
-        """
-        style = pf.cfg['gui/style']
-        font = pf.cfg['gui/font']
-        family = pf.cfg['gui/fontfamily']
-        size = pf.cfg['gui/fontsize']
-        if style:
-            self.setStyle(style)
-        if font:
-            self.setFont(font)
-        if family:
-            self.setFontFamily(family)
-        if size:
-            self.setFontSize(size)
-
-
+    # TODO: this can be removed?
     def processEvents(self):
         """Process interactive GUI events."""
-        #saved = pf.canvas
-        #print "SAVED script canvas %s" % pf.canvas
-        #pf.canvas = self.viewports.current
-        #print "SET script canvas %s" % pf.canvas
         if pf.app:
             pf.app.processEvents()
-        #pf.canvas = saved
-        #print "RESTORED script canvas %s" % pf.canvas
 
 
     def findDialog(self, name):
@@ -932,7 +933,7 @@ class Gui(QtWidgets.QMainWindow):
             w.close()
 
 
-    # This should go to a toolbar class
+    # TODO: This should go to a toolbar class
     def enableButtons(self, toolbar, buttons, enable):
         """Enable or disable a button in a toolbar.
 
@@ -1326,6 +1327,10 @@ def startGUI(args):
     ## pf.settings = QtCore.QSettings("pyformex.org", "pyFormex")
     ## pf.settings.setValue("testje","testvalue")
 
+    # set the appearance
+    pf.debug("Setting Appearance", pf.DEBUG.GUI)
+    setAppearance()
+
     # Quit application if last window closed
     pf.app.lastWindowClosed.connect(pf.app.quit)
 
@@ -1424,9 +1429,9 @@ You should seriously consider to bail out now!!!
                  )
 
 
-    # set the appearance
-    pf.debug("Setting Appearance", pf.DEBUG.GUI)
-    pf.GUI.setAppearance()
+    # # set the appearance
+    # pf.debug("Setting Appearance", pf.DEBUG.GUI)
+    # pf.GUI.setAppearance()
 
 
     # setup the message board
