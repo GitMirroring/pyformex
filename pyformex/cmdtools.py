@@ -61,7 +61,7 @@ def printcfg(key):
 
 def remove_pyFormex(pyformexdir, executable):
     """Remove the pyFormex installation."""
-    if not executable.endswith('/pyformex'):
+    if not executable.stem == 'pyformex':
         print("The --remove option can only be executed from the pyformex command. Try: pyformex --remove.")
         return
 
@@ -77,8 +77,7 @@ def remove_pyFormex(pyformexdir, executable):
 
     # Remove the installation
     import glob
-    #print("pyformexdir = %s" % pyformexdir)
-    prefixdir = os.path.commonprefix(['/usr/local', pyformexdir])
+    prefixdir = pyformexdir.commonprefix('/usr/local')
     #print(pyformexdir, prefixdir)
     bindir = prefixdir / 'bin'
     egginfo = "%s-%s*.egg-info" % (pyformexdir, pf.__version__.replace('-a', '_a'))

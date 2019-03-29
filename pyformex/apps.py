@@ -244,7 +244,5 @@ def detect(appdir):
         return apps
 
 
-#_available_apps = detect(os.path.dirname(__file__))
-
 
 # End

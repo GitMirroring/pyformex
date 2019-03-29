@@ -64,7 +64,7 @@ except:
     raise
 
 # set the pyformex executable
-pf.executable = sys.argv[1]
+pf.executable = pf.Path(sys.argv[1])
 #print(pf.executable)
 
 if __name__ == "__main__":

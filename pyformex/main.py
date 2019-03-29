@@ -265,7 +265,7 @@ def run(args=[]):
         ret = True
 
     if pf.options.remove:
-        from pyformex.cmdtools import remove_pyformex
+        from pyformex.cmdtools import remove_pyFormex
         showWhereIAm()
         remove_pyFormex(pf.pyformexdir, pf.executable)
         # After this option, we can not continue,
