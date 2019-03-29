@@ -2997,7 +2997,8 @@ def selectFont():
     button.
     Returns None if the user clicked :guilabel:`CANCEL`.
     """
-    ok, font = QtWidgets.QFontDialog.getFont()
+    font = pf.GUI.font()
+    ok, font = QtWidgets.QFontDialog.getFont(font,parent=None,title="",options=QtWidgets.QFontDialog.DontUseNativeDialog)
     if pf.gui.bindings == "pyside":
         ok, font = font, ok      # values were in other order
     if ok:
@@ -3527,7 +3528,7 @@ class ImageView(QtWidgets.QLabel):
                     raise ValueError("Cannot load image file %s" % filename)
             if maxheight:
                 image = image.scaledToHeight(maxheight)
-        print("Size %sx%s" % (image.width(),image.height()))
+        #print("Size %sx%s" % (image.width(),image.height()))
         self.setPixmap(QPixmap.fromImage(image))
         self.filename = filename
         self.image = image
