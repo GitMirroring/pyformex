@@ -307,7 +307,7 @@ def scriptRelease(id):
     pf.scriptMode = None
 
 
-def playScript(scr,name=None,filename=None,argv=[],pye=False):
+def playScript(scr,name=None,filename=None,argv=[],encoding=None):
     """Play a pyformex script scr. scr should be a valid Python text.
 
     There is a lock to prevent multiple scripts from being executed at the
@@ -347,9 +347,15 @@ def playScript(scr,name=None,filename=None,argv=[],pye=False):
     g.update({'argv':argv})
 
     # BV: Should we continue support for this?
-    if pye:
+    if encoding=='pye':
         n = (len(scr)+1) // 2
         scr = utils.mergeme(scr[:n], scr[n:])
+    elif encoding=='egg':
+        import base64
+        scr = base64.b64decode(scr)
+
+    if pf.PY3 and isinstance(scr,bytes):
+        scr = scr.decode('utf-8')
 
     # Now we can execute the script using these collected globals
     pf.scriptName = name
@@ -514,7 +520,9 @@ def runScript(fn,argv=[]):
     else:
         print(msg)
     pf.debug("  Executing with arguments: %s" % argv, pf.DEBUG.SCRIPT)
-    pye = fn.suffix == '.pye'
+    encoding = None
+    if fn.suffix == '.pye':
+        encoding = 'pye'
     if pf.GUI and getcfg('check_print'):
         pf.debug("Testing script for use of print function", pf.DEBUG.SCRIPT)
         scr = checkPrintSyntax(fn)
@@ -522,7 +530,7 @@ def runScript(fn,argv=[]):
         # TODO: if scr is a compiled object, we could just execute it
         #
 
-    res = playScript(Path(fn).open('r'), fn, fn, argv, pye)
+    res = playScript(Path(fn).open('r'), fn, fn, argv, encoding)
     pf.debug("  Arguments left after execution: %s" % argv, pf.DEBUG.SCRIPT)
     msg = "Finished script %s in %s seconds" % (fn, t.seconds())
     if pf.GUI:

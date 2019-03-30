@@ -199,6 +199,10 @@ class Path(str):
         """Use / operator for joining path components"""
         return Path(os.path.join(self,component))
 
+    if PY2:
+        # Just in case one runs a script without importing new style division
+        __div__ = __truediv__
+
     def __add__(self, suffix):
         return Path(str(self)+suffix)
 
