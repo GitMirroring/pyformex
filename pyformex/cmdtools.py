@@ -62,15 +62,39 @@ def printcfg(key):
 def remove_pyFormex(pyformexdir, executable):
     """Remove the pyFormex installation."""
     if not executable.stem == 'pyformex':
-        print("The --remove option can only be executed from the pyformex command. Try: pyformex --remove.")
+        print("""
+############ ERROR!
+The --remove option can only be executed from the pyformex command.
+Use the command: pyformex --remove.
+""")
         return
 
     if pf.installtype == 'D':
-        print("It looks like this version of pyFormex was installed from a distribution package. You should use your distribution's package tools to remove the pyFormex installation.")
+        print("""
+############ ERROR!
+It looks like this version of pyFormex was installed from a distribution
+.deb package. You should use your distribution's package tools to remove
+this pyFormex installation.
+""")
         return
 
     if pf.installtype in 'SG':
-        print("It looks like you are running pyFormex directly from a source tree at %s. I will not remove it. If you have enough privileges, you can just remove the whole source tree from the file system." % pyformexdir)
+        print("""
+############ ERROR!
+It looks like you are running pyFormex directly from a source tree at
+%s. I will not remove it.
+If you have enough privileges, you can just remove the whole source tree
+from the file system.
+""" % pyformexdir)
+        return
+
+    if not pyformexdir.is_absolute():
+        print("""
+############ ERROR!
+The pyFormex installation path is not an absolute path. Probably you are
+executing this command from inside a pyFormex source directory.
+The 'pyformex --remove' command should be executed from outside the source.
+""")
         return
 
     # If we get here, this is probably an install from tarball release
@@ -80,11 +104,10 @@ def remove_pyFormex(pyformexdir, executable):
     prefixdir = pyformexdir.commonprefix('/usr/local')
     #print(pyformexdir, prefixdir)
     bindir = prefixdir / 'bin'
-    egginfo = "%s-%s*.egg-info" % (pyformexdir, pf.__version__.replace('-a', '_a'))
-    #print(egginfo)
-    egginfo = glob.glob(egginfo)
-    #print("egginfo = %s" % egginfo)
+    egginfo = pyformexdir.with_name("pyformex-%s.egg-info" % (pf.__version__.replace('-', '_')))
+    print("egginfo = %s" % egginfo)
     script = bindir / 'pyformex'
+    print("script = %s" % script)
 
     #
     # TEST FOR OTHER PYTHON VERSION
@@ -122,14 +145,14 @@ def remove_pyFormex(pyformexdir, executable):
         'pixmaps/pyformex.xpm',
         ])
     data = [ p for p in data if p.exists() ]
-    other_files = scripts + egginfo + data
+    other_files = scripts + data
     #print(other_files)
 
     if other:
         print("""
 ############ NOTE!
 I found a Python2 and a Python3 installation of %s
-If you continue with the removal, I will only remove the Python%s version.
+If you continue the removal, I will only remove the Python%s version.
 Afterwards, your Python%s version will still run. You can remove that
 with the command 'pyformex -%s --remove'.
 """ % (pf.fullVersion(),this,other,other))
@@ -159,6 +182,9 @@ unless you re-install it.
     if s == 'yes':
         print("Removing pyformex tree: %s" % pyformexdir)
         utils.removeTree(pyformexdir)
+        if egginfo.exists():
+            egginfo.unlink()
+
 
         if other == '':
             print("Removing other files: %s" % other_files)
@@ -166,7 +192,7 @@ unless you re-install it.
                 if f.exists():
                     print("Removing %s" % f)
                     try:
-                        Path.unlink(f)
+                        Path(f).unlink()
                     except:
                         print("Could not remove %s" % f)
                 else:

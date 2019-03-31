@@ -245,7 +245,9 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKGVER}
 
-dist: cleandist manpages ${PKGDIR}/${LATEST} clean
+dist: cleandist manpages ${PKGDIR}/${PKGVER} clean
+
+latest: ${PKGDIR}/${LATEST}
 
 # Sign the distribution
 signdist: ${PKGDIR}/${PKGVER}.sig
