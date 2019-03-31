@@ -1,11 +1,15 @@
 # pyFormex version
 VERSION=1.0.6
+
 # version for public documentation directory
 DOCVERSION=1.0
-# Unless you are creating an official release, a tail should be added
-# to the ${VERSION}, starting with -a   !!!!!!!!!!!!!!!
-#
-# NOTE: we do no longer use the ~ character, for sorting reasons
-# We should not create Debian packages for -a versions
-#
+
+# For an official release, the RELEASE should be equal to VERSION
+# During development release should be equal to VERSION plus a tail
+# of the form -[a-z][0-9]+
+# Do not use a ~ as separating character.
+# The prefered character is an 'r'. Intermediate .tar.gz packages for -r?
+# releases may be created, but not Debian packages.
+# Use 'make bumprelease' to increase -r? number AFTER creating a .tar.gz.
+# Use 'make bumpversion' to increase VERSION x.x.? BEFORE creating release.
 RELEASE=${VERSION}-r1

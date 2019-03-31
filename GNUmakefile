@@ -136,7 +136,7 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
-.PHONY: dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped version tag register bumprelease bumpversion stampall stampstatic stampstaticdirs pubrelease
+.PHONY: dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion stampall stampstatic stampstaticdirs pubrelease
 
 # Include the distribution Makefile
 include Makefile
@@ -175,27 +175,25 @@ website:
 	make -C website
 
 
-# Bump the version/release
+showversion:
+	@echo "Current Version is $$(grep '^VERSION=' RELEASE), $$(grep '^RELEASE=' RELEASE)"
+
+# Bump the version: use BEFORE creating release
 bumpversion:
-	@OLD=$$(expr "${VERSION}" : '.*\([0-9])*\)$$'); \
-	 NEW=$$(expr $$OLD + 1); \
-	 DOC=$$(expr "${VERSION}" : '\(.*\)\.[^.]*'); \
-	 sed -i "/^VERSION=/s|$$OLD$$|$$NEW|;s|^DOCVERSION =.*|DOCVERSION = $$DOC|;/^RELEASE=/s|}.*|}-a1|" RELEASE
+	python3 release.py bumpversion
 	make version
-	@echo "Bumped Version to $$(grep VERSION= RELEASE), $$(grep RELEASE= RELEASE)"
 
-# This increases the tail only: minor number or alpha number
+# Bump the release: use AFTER creating .tar.gz
 bumprelease:
-	@OLD=$$(expr "${RELEASE}" : '.*-a\([0-9])*\)$$'); \
-	 if [ -z "$$OLD" ]; then NEW=1; else NEW=$$(expr $$OLD + 1); fi; \
-	 sed -i "/^RELEASE=/s|}.*|}-a$$NEW|" RELEASE
+	python3 release.py bumprelease
 	make version
-	@echo "Bumped Release to $$(grep VERSION= RELEASE), $$(grep RELEASE= RELEASE)"
 
-revision:
-	sed -i "s|__revision__ = .*|__revision__ = '$$(git describe --always)'|" ${PYFORMEXDIR}/__init__.py
+# We do not need this: it is only used when running from git sources
+# and we set it dynamically then from __init__.py
+#revision:
+	#sed -i "s|__revision__ = .*|__revision__ = '$$(git describe --always)'|" ${PYFORMEXDIR}/__init__.py
 
-version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE} ${PYFORMEXDIR}/plugins/fe_abq.py
+version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE} ${PYFORMEXDIR}/plugins/fe_abq.py showversion
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
 	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
