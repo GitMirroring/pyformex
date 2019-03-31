@@ -44,6 +44,8 @@ class Path(str):
     >>> Path('aa...').suffix
     ''
     >>> p = Path('.').parts
+    >>> f1.with_name('testimg.png')
+    Path('/home/benedict/.config/pyformex/testimg.png')
     >>> f1.with_suffix('.cfg')
     Path('/home/benedict/.config/pyformex/pyformex.cfg')
     >>> p2 = Path('~').expanduser()
@@ -151,6 +153,9 @@ class Path(str):
         return tuple(parts)
 
         return os.path.split(self)
+
+    def with_name(self,name):
+        return self.parent / name
 
     def with_suffix(self,suffix):
         return Path(os.path.splitext(self)[0] + suffix)
