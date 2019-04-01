@@ -54,7 +54,7 @@ def run():
     linewidth(2)
     fgcolor(blue)
     grow('Plant1', ngen=7, clearing=False, text=False)
-    data = readGeomFile(os.path.join(pf.cfg['datadir'], 'blippo.pgf'))
+    data = readGeomFile(pf.cfg['datadir'] / 'blippo.pgf')
     curve = data['blippo-0']
     bb = curve.coords.bbox()
     ctr = bb.center()

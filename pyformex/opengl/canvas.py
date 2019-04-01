@@ -663,17 +663,16 @@ class Canvas(object):
 
 
     def resetOptions(self):
-        """Reset the Drawing options to some defaults"""
+        """Reset the Drawing options to default values"""
         self.drawoptions = dict(
             view = None,        # Keep the current camera angles
             bbox = 'auto',      # Automatically zoom on the drawed object
             clear_ = False,     # Clear on each drawing action
             shrink = False,
             shrink_factor = 0.8,
-#            marksize = 5.0,
-#            color = 'prop',
             wait = True,
-            silent = True
+            silent = True,
+            single = False,
             )
 
     def setOptions(self, d):

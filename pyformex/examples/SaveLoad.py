@@ -50,7 +50,7 @@ def run():
     M = rectangleWithHole(10,10,3,6,3)
     M += M.reflect(0)
     M += M.reflect(1)
-    T = TriSurface.read(os.path.join(getcfg('datadir'), 'man.off'))
+    T = TriSurface.read(getcfg('datadir') / 'man.off')
     T = T.scale(4).align('00-',[0.,0.,0.])
     PL = createSpiral(nseg=100,turns=1.8,phi=30.,alpha=70.,c=0.8)
     PL.attrib(linewidth=3)
@@ -112,11 +112,13 @@ from the saved file, and display it again.
 """)
 
     d = loadPZF(fn)
-    print(sorted(d.keys()))
-    L = drawable(d.values())
-    print(len(L))
-    draw(L)
-    drawAxes(CS, size=0.5, psize=0.0)
+
+    print("Loaded %s objects" % len(d))
+    drawn = draw(d.values())
+    print("Drawn %s objects" % len(drawn))
+    # currently, CoordSys can not be drawn directly
+    drawAxes(d['CS'], size=0.5, psize=0.0)
+    # Set the camera as stored in the file
     if '_camera' in d:
         pf.canvas.camera.apply(d['_camera'])
         pf.canvas.update()

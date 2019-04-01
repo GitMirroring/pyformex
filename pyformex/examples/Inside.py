@@ -34,12 +34,11 @@ _topics = ['surface', 'vtk']
 _techniques = ['inside']
 
 from pyformex.gui.draw import *
-from pyformex import zip
 from pyformex import simple
 from pyformex import timer
 from pyformex.multi import *
 
-filename = os.path.join(getcfg('datadir'), 'horse.off')
+filename = getcfg('datadir') / 'horse.off'
 
 
 def getData():

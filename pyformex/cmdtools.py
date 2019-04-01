@@ -474,10 +474,4 @@ pyFormex Warning
         warnings.formatwarning = _format_warning
 
 
-def processArguments(args):
-    """Process the non-option arguments on the command line"""
-
-    return res
-
-
 # End

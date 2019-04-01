@@ -1325,7 +1325,7 @@ def resetGUI():
 ############################## drawing functions ########################
 
 def flatten(objects,recurse=True):
-    """Flatten a list of geometric objects.
+    """Flatten a list of objects.
 
     Each item in the list should be either:
 
@@ -1352,189 +1352,210 @@ def flatten(objects,recurse=True):
     return r
 
 
-def drawable(objects):
-    """Filters the drawable objects from a list.
+def drawn_as(object):
+    """Check how an object can be drawn.
 
-    The input is a list, usually of drawable objects. For each item in the
-    list, the following is done:
+    An object can be drawn (using :func:`draw`) if it has a method
+    'actor', 'toFormex' or 'toMesh'. In the first case, it has a native
+    :class:`Actor`, else, it is first transformed to :class:`Formex`
+    or :class:`Mesh`.
 
-    - if the item is drawable, it is kept as is,
-    - if the item is not drawable but can be converted to a Formex, it is
-      converted,
-    - if it is neither drawable nor convertible to Formex, it is removed.
+    Parameters
+    ----------
+    object: any object, though usually a :class:`Geometry` instance
+        An object to check for a drawing method.
 
-    The result is a list of drawable objects (since a Formex is drawable).
+    Returns
+    -------
+    object: drawabable object or None
+        If the object is drawable (directly or after conversion), returns
+        a directly drawable object, else None.
+
     """
-    def fltr(i):
-        if hasattr(i, 'actor'):
-            return i
-        elif hasattr(i, 'toFormex'):
-            a = i.toFormex()
-            if hasattr(i,'attrib'):
-                # copy over drawing attributes
-                a.attrib(**i.attrib)
-            return a
-        elif hasattr(i, 'toMesh'):
-            a = i.toMesh()
-            if hasattr(i,'attrib'):
-                # copy over drawing attributes
-                a.attrib(**i.attrib)
-            return a
-        else:
-            return None
-    r = [ fltr(i) for i in objects ]
+    d = dir(object)
+    if 'actor' in d:
+        a = object
+    elif 'toFormex' in d:
+        a = object.toFormex()
+        if 'attrib' in d:
+            a.attrib(**object.attrib)
+    elif 'toMesh' in d:
+        a = object.toMesh()
+        if 'attrib' in d:
+            a.attrib(**object.attrib)
+    else:
+        a = None
+    return a
+
+
+def drawable(objects):
+    """Filters the drawable objects from a list of objects.
+
+    Parameters
+    ----------
+    objects: list or sequence of objects.
+        The list of objects to filter for drawable objects.
+
+    Returns
+    -------
+    list of objects
+        The list of objects that can be drawn.
+    """
+    r = [ drawn_as(o) for o in objects ]
     return [ i for i in r if i is not None ]
 
 
-def draw(F,
-         ## color='prop',colormap=None,alpha=None,
-         ## bkcolor=None,bkcolormap=None,bkalpha=None,
-         ## mode=None,linewidth=None,linestipple=None,
-         ## marksize=None,nolight=False,ontop=False,
-         ## view=None,bbox=None,shrink=None,clear=None,
-         ## wait=True,allviews=False,highlight=False,silent=True,
-         # A trick to allow 'clear' argument, but not inside kargs
-         clear=None,
-         single=False,
-         **kargs):
+# Accepted keyword parameters for draw
+## color='prop',colormap=None,alpha=None,
+## bkcolor=None,bkcolormap=None,bkalpha=None,
+## mode=None,linewidth=None,linestipple=None,
+## marksize=None,nolight=False,ontop=False,
+
+def draw(F, clear=None, **kargs):
     """Draw geometrical object(s) with specified drawing options and settings.
 
     This is the generic drawing function in pyFormex.
-    The user can specifies the Geometry and optional drawing parameters.
-    The function returns the Actor(s) resulting from the drawing
-    operation. The Actors can further be used to change the rendering.
+    The function requires a single positional parameter specifying the
+    geometry to be drawn. There are also a whole lot of optional keyword
+    parameters, divided in two groups.
 
-    Parameters:
+    The first are the drawing options, which modify the way the draw
+    function operates. If not specified, or a value None is specified,
+    they are filled in from the current viewport drawing options, which
+    can be changed using the :func:`~gui.draw.setDrawOptions` function.
+    The initial defaults are: clear=False, view='last', bbox='auto',
+    shrink=False, shrinkfactor=0.8, wait=True, silent=True, single=False.
 
-    - `F`:  specifies all geometry that will be drawn in a single argument.
-      It can be one of the following:
+    The second group are rendering attributes that define the way the
+    geometrical objects should be rendered. These have default values in
+    :attr:`canvas.Canvas.settings`, and can be overridden per object by
+    the object's attrib() settings. These options are listed below under
+    Notes.
 
-      - a drawable object (a Geometry object like Formex, Mesh or TriSurface,
-        or another object having a proper `actor` method),
-      - the name of a global pyFormex variable refering to such an object,
-      - a list or nested list of any of the above items.
-
-      The possibility of a nested list means that any complex collections
-      of geometry can be drawn in a single operation. The (nested) list
-      is recursively flattened, replacing string values by the corresponding
-      value from the pyFormex global variables dictionary, until a single list
-      of drawable objects results. Next the undrawable items are removed
-      from the list. The resulting list of drawable objects are drawn in a
-      single pass, with the same options and default drawing attributes.
-    - `clear`: clear the scene before drawing.
-    - `single`: specifies the type of result if `F` is a list.
-      If False, a flat list with all Actors for all Geometries in F is returned.
-      If True, a single Actor is returned, corresponding with F[0] (in the
-      flattened list). The other actors in the flattened list are set as its
-      children.
-
-    The remaining parameters are the default drawing parameters to be used.
-    They will apply unless overridden by attributes set in the Geometry
-    itself (see :meth:`geometry.Geometry.attrib`).
-    There is a long list of possible settings, but in most case only a few
-    will be needed.
-
-    .. warning:: The remainder of this docstring is from the old version
-       (<= 0.9) of pyFormex.
-       While most of the arguments are still valid and the documentation
-       below is useful, there might be some slight changes in the behavior.
-
-    .. note:: DEVS: TODO: THIS DOCSTRING NEEDS TO BE UPDATED !
-
-    Settings: specify how the geometry will be drawn. These arguments will
-      be passed to the corresponding Actor for the object. The Actor is the
-      graphical representation of the geometry. Not all Actors use all of
-      the settings that can be specified here. But they all accept specifying
-      any setting even if unused. The settings hereafter are thus a
-      superset of the settings used by the different Actors.
-      Settings have a default value per viewport, and if unspecified, most
-      Actors will use the viewport default for that value.
-
-      - `color`, `colormap`: specifies the color of the object (see below)
-      - `alpha`: float (0.0..1.0): alpha value to use in transparent mode
-      - `bkcolor`, `bkcolormap`: color for the backside of surfaces, if
-        different from the front side. Specification as for front color.
-      - `bkalpha`: float (0.0..1.0): alpha value for back side.
-      - `linewidth`: float, thickness of line drawing
-      - `linestipple`: stipple pattern for line drawing
-      - `marksize`: float: point size for dot drawing
-      - `nolight`: bool: render object as unlighted in modes with lights on
-      - `ontop`: bool: render object as if it is on top.
-        This will make the object fully visible, even when it is hidden by
-        other objects. If more than one objects is drawn with `ontop=True`
-        the visibility of the object will depend on the order of drawing.
-
-    Options: these arguments modify the working of the draw functions.
-      If None, they are filled in from the current viewport drawing options.
-      These can be changed with the :func:`setDrawOptions` function.
-      The initial defaults are: view='last', bbox='auto', shrink=False,
-      clear=False, shrinkfactor=0.8.
-
-      - `view`: is either the name of a defined view or 'last' or
-        None.  Predefined views are 'front', 'back', 'top', 'bottom',
-        'left', 'right', 'iso'.  With view=None the camera settings
-        remain unchanged (but might be changed interactively through
-        the user interface). This may make the drawn object out of
-        view!  With view='last', the camera angles will be set to the
-        same camera angles as in the last draw operation, undoing any
-        interactive changes.  On creation of a viewport, the initial
-        default view is 'front' (looking in the -z direction).
-
-      - `bbox`: specifies the 3D volume at which the camera will be
-        aimed (using the angles set by `view`). The camera position will
-        be set so that the volume comes in view using the current lens
-        (default 45 degrees).  bbox is a list of two points or
+    Parameters
+    ----------
+    F: object or list of objects
+        The object(s) to be drawn. It can be a single item or a
+        (possibly nested) list of items. The list will be flattened.
+        Strings are looked up in the pyFormex global project dictionary
+        and replaced with their value. Nondrawable objects are filtered
+        out from the list (see also option ``silent``).
+        The resulting list of drawable objects is processed with the same
+        drawing options and default rendering atributes.
+    clear: bool, optional
+        If True, the scene is cleared before drawing. The default is to add
+        to the existing scene.
+    view: str
+        Either the name of a defined view or 'last'.
+        This defines the orientation of the camera looking at the drawn
+        objects. Predefined views are 'front', 'back', 'top', 'bottom',
+        'left', 'right', 'iso' and a whole list of other ones.
+        * TODO: we should expand this *
+        On creation of a viewport, the initial default view is 'front'
+        (looking in the -z direction).
+        With view='last', the camera angles will be set
+        to the same camera angles as in the last draw operation,
+        undoing any interactive changes.
+        With view=None the camera settings remain unchanged (but still may
+        be changed interactively through the user interface). This may make
+        the drawn object out of view. See also ``bbox``.
+    bbox: :term:`array_like` or str
+        Specifies the 3D volume at which the camera will be aimed (using
+        the angles set by ``view``). The camera position will
+        be set thus that the volume comes in view using the current lens
+        (default 45 degrees).  ``bbox`` is a list of two points or
         compatible (array with shape (2,3)).  Setting the bbox to a
         volume not enclosing the object may make the object invisible
         on the canvas.  The special value bbox='auto' will use the
         bounding box of the objects getting drawn (object.bbox()),
         thus ensuring that the camera will focus on these objects.
-        The special value bbox=None will use the bounding box of the
+        This is the default when creating a new viewport.
+        A value bbox=None will use the bounding box of the
         previous drawing operation, thus ensuring that the camera's
-        target volume remains unchanged.
-
-      - `shrink`: bool: if specified, each object will be transformed
-        by the :meth:`Coords.shrink` transformation (with the current
-        set shrinkfactor as a parameter), thus showing all the elements
-        of the object separately.  (Some other softwares call this an
-        'exploded' view).
-
-      - `clear`: bool. By default each new draw operation adds the newly
-        drawn objects to the shown scene. Using `clear=True` will clear the
-        scene before drawing and thus only show the objects of the current
-        draw action.
-
-      - `wait`: bool. If True (default) the draw action activates a
-        locking mechanism for the next draw action, which will only be
-        allowed after `drawdelay` seconds have
-        elapsed. This makes it easier to see subsequent renderings and
-        is far more efficient than adding an explicit sleep()
-        operation, because the script processing can continue up to
-        the next drawing instruction. The value of drawdelay can be changed
-        in the user settings or using the :func:`delay` function.
+        target volume is unchanged.
+    shrink: bool
+        If specified, each object will be transformed by the
+        :meth:`Coords.shrink` transformation (with the default
+        or specified shrink_factor as a parameter), thus showing
+        all the elements of the object separately (sometimes called
+        an 'exploded' view).
+    shrink_factor: float
+        Overrides the default shrink_factor for the current draw operation.
+    wait: bool
+        If True (initial default), the draw action activates
+        a locking mechanism for the next draw action, which will only be
+        allowed after `drawdelay` seconds have elapsed. This makes it easier
+        to see subsequent renderings and is far more efficient than adding
+        an explicit sleep() operation, because the script processing can
+        continue up to the next drawing instruction. The value of drawdelay
+        can be changed in the user settings or using the :func:`delay` function.
         Setting this value to 0 will disable the waiting mechanism for all
         subsequent draw statements (until set > 0 again). But often the user
         wants to specifically disable the waiting lock for some draw
         operation(s). This can be done without changing the `drawdelay`
-        setting by specifyin `wait=False`. This means that the *next* draw
+        setting, by specifying `wait=False`. This means that the *next* draw
         operation does not have to wait.
+    silent: bool
+        If True (initial default), non-drawable objects are
+        silently ignored. If set False, an error is raised if ``F`` contains
+        an object that is not drawable.
+    single: bool, optional
+        If True, the return value will be a single Actor, corresponding
+        with the first drawable object in the flattened list of ``F``.
+        The remainder of the drawable objects in ``F`` are then set as
+        children of the main return value.
+        The default is to return a single Actor if F is a single drawable
+        object, or a list of Actors if F is a list.
+    kargs: keyword parameters
+        The remaining keyword parameters are the default rendering
+        attributes to be used for all the objects in ``F``.
+        They will apply unless overridden by attributes set in
+        the object itself (see :meth:`geometry.Geometry.attrib`).
+        There is a long list of possible settings. The important ones
+        are listed below (see Notes).
 
-      - `allviews`: currently not used
+    Returns
+    -------
+    :class:`Actor` or list of Actors
+        If F is a single object or ``single==True`` was provided, returns a
+        single Actor instance. If F is a list and ``single==True`` was not
+        set, a list a Actors is returned.
 
-      - `highlight`: bool. If True, the object(s) will not be drawn as
-        normal geometry, but as highlight (usually on top of other geometry),
-        making them removeable by the remove highlight functions
+    Notes
+    -----
+    * This section is incomplete and needs an update *
 
-      - `silent`: bool. If True (default), non-drawable objects will be
-        silently ignored. If set False, an error is raised if an object
-        is not drawable.
+    Here is an (incomplete) list of rendering attributes that can be provided
+    to the draw function and will be used as defaults for drawing the objects
+    that do not have the needed values set as attributes on the object itself.
+    While the list is long, in most cases only a few are used, and the
+    remainder are taken from the canvas rendering defaults.
 
-      - `**kargs`: any not-recognized keyword parameters are passed to the
-        object's Actor constructor. This allows the user to create
-        customized Actors with new parameters.
+    These arguments will be passed to the corresponding Actor for the object.
+    The Actor is the graphical representation of the geometry. Not all Actors
+    use all of the settings that can be specified here. But they all accept
+    specifying any setting even if unused. The settings hereafter are thus a
+    superset of the settings used by the different Actors.
+    Settings have a default value per viewport, and if unspecified, most
+    Actors will use the viewport default for that value.
+
+    - `color`, `colormap`: specify the color of the object (see below)
+    - `alpha`: float (0.0..1.0): alpha value to use in transparent mode. 0.0
+      means fully transparent (invisible), while 1.0 means opaque.
+    - `bkcolor`, `bkcolormap`: color for the backside of surface type geometry,
+      if it is to be different from the front side. Specifications are as for
+      front color and colormap.
+    - `bkalpha`: float (0.0..1.0): transparency alphe value for the back side.
+    - `linewidth`: float, thickness of line drawing
+    - `linestipple`: stipple pattern for line drawing
+    - `marksize`: float: point size for dot drawing
+    - `nolight`: bool: render object as unlighted in modes with lights on
+    - `ontop`: bool: render object as if it is on top.
+      This will make the object fully visible, even when it is hidden by
+      other objects. If more than one objects is drawn with `ontop=True`
+      the visibility of the object will depend on the order of drawing.
 
     Specifying color:
-
     Color specification can take many different forms. Some Actors recognize
     up to six different color modes and the draw function adds even another
     mode (property color)
@@ -1584,12 +1605,17 @@ def draw(F,
     if clear is not None:
         kargs['clear_'] = clear
 
-    draw_options = [ 'silent','shrink','clear_','view','bbox',
-                     'allviews' ]
+    draw_options = [ 'view', 'bbox', 'clear_','shrink', 'shrink_factor',
+                     'allviews' 'wait','silent', 'single', ]
+
+    # Get default drawing options and overwrite with specified values
+    opts = Attributes(pf.canvas.drawoptions)
+    opts.update(utils.selectDict(kargs,draw_options,remove=True))
 
     # For simplicity of the code, put objects to draw always in a list
     if isinstance(F, list):
         FL = F
+        single = opts.single
     else:
         FL = [ F ]
         single = True
@@ -1601,10 +1627,6 @@ def draw(F,
     # Transform to list of drawable objects
     FL = drawable(FL)
     nres = len(FL)
-
-    # Get default drawing options and overwrite with specified values
-    opts = Attributes(pf.canvas.drawoptions)
-    opts.update(utils.selectDict(kargs,draw_options,remove=True))
 
     if nres < ntot and not opts.silent:
         raise ValueError("Data contains undrawable objects (%s/%s)" % (ntot-nres, ntot))
