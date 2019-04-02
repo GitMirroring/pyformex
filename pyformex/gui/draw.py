@@ -1226,7 +1226,7 @@ def exportWebGL(fn,createdby=50,**kargs):
     print("Exporting current scene to %s" % fn)
     curdir = Path.cwd()
     with busyCursor():
-        chdir(fn)
+        chdir(fn,create=True)
         name = utils.projectName(fn.name)
         W = WebGL(name=name,**kargs)
         W.addScene(name)

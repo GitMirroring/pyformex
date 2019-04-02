@@ -800,7 +800,7 @@ def chdir(path,create=False):
         if create:
             mkdir(path)
         else:
-            raise OsError("The path %s does not exist" % path)
+            raise ValueError("The path %s does not exist" % path)
     try:
         os.chdir(str(path))
         setPrefs({'workdir':path}, save=True)

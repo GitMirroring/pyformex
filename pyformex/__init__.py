@@ -32,6 +32,7 @@ from __future__ import absolute_import, division, print_function
 
 import os, sys
 import time, datetime
+import logging
 
 __prog__ = "pyformex"
 __version__ = "1.0.6-r1"
@@ -40,16 +41,24 @@ Copyright = 'Copyright (C) 2004-2019 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = "pyFormex is a tool for generating, manipulating and transforming large geometrical models of 3D structures by sequences of mathematical transformations."
 
+def Version():
+    """Return a string with the pyFormex name and version"""
+    return 'pyFormex %s' % __version__
+
+
+def fullVersion():
+    """Return a string with the pyFormex name, version and revision"""
+    if __revision__ == __version__:
+        return Version()
+    else:
+        return "%s (%s) DEVELOPMENT VERSION" % (Version(), __revision__)
+
 # set start date/time
 StartTime = datetime.datetime.now()
 
 startup_messages = ''
 startup_warnings = ''
 started = False
-
-# Placeholder for excutable, filled in by startup.py
-executable = sys.executable
-#print(executable)
 
 #########  Check Python version #############
 
@@ -157,6 +166,13 @@ parentdir = os.path.dirname(pyformexdir)
 if os.path.exists(os.path.join(parentdir,'.git')):
     installtype = 'G'
 
+########## start the logger ####################
+
+logging.basicConfig(filename='pyformex.log', filemode='w', format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
+#logger = logging.getLogger('pyformex')
+logger = logging
+logger.info("%s start on Python%s" % (fullVersion(), 2 if PY2 else 3))
+
 ########## acceleration libraries ##############
 
 libraries = [ 'misc_', 'nurbs_' ]
@@ -243,19 +259,10 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
     set_branch()
 
 
+logger.info("This is %s" % fullVersion())
+logger.info("Installation type %s at %s" % (installtype,pyformexdir))
+
 ################ pyFormex global variables and functions ###############
-
-def Version():
-    """Return a string with the pyFormex name and version"""
-    return 'pyFormex %s' % __version__
-
-
-def fullVersion():
-    """Return a string with the pyFormex name, version and revision"""
-    if __revision__ == __version__:
-        return Version()
-    else:
-        return "%s (%s) DEVELOPMENT VERSION" % (Version(), __revision__)
 
 # The GUI parts
 app_started = False
@@ -407,6 +414,10 @@ else:
     #print("Importing Path from pyformex.path")
     from pyformex.path import Path
 
+
+# Placeholder for excutable, if pyformex: filled in by startup.py
+executable = Path(sys.executable)
+#print(executable)
 
 ############################################################################
 ###  Load default configuration

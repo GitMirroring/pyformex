@@ -192,8 +192,7 @@ class WebGL(object):
                 if gui:
                     scripts.append('xtk_xdat.gui.js')
                 scripts = [
-                    'file://' + os.path.join(pf.cfg['webgl/devpath'], f)
-                    for f in scripts
+                    (pf.cfg['webgl/devpath'] / f).as_uri() for f in scripts
                     ]
             else:
                 scripts = [ pf.cfg['webgl/script'] ]
@@ -417,7 +416,8 @@ class WebGL(object):
             if attr.useObjectColor == 2 and attr.drawface == -1:
                 # we have back faces with different color
                 s += "%s.color = %s;\n" % (name, list(attr.objectBkColor))
-            elif attr.useObjectColor > 0 and attr.objectColor is not None:
+            elif attr.useObjectColor is not None and attr.useObjectColor > 0 \
+                 and attr.objectColor is not None:
                 # front faces or back faces same color as front
                 s += "%s.color = %s;\n" % (name, list(attr.objectColor))
             else:

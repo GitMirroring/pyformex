@@ -134,6 +134,7 @@ def run():
     # export to WebGL
     camera = pf.canvas.camera
     print("Camera focus: %s; eye: %s" % (camera.focus, camera.eye))
+    pwdir()
     fn = exportWebGL('Scene1',
                      title='Two spheres and a cone',
                      jsheader='// Created by pyFormex WebGL example',

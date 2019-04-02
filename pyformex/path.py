@@ -88,7 +88,8 @@ class Path(str):
     >>> Path('a/b/.../d').parts
     ('a', 'b', '...', 'd')
 
-
+    >>> Path('/a/b/c.html').as_uri()
+    'file:///a/b/c.html'
     """
     def __new__(self, *args):
         return str.__new__(self,os.path.normpath(os.path.join(*args)))
@@ -240,7 +241,8 @@ class Path(str):
         return os.stat(self)
 
 
-
+    def as_uri(self):
+        return "file://" + self
 
     @classmethod
     def cwd(clas):

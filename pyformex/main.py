@@ -32,6 +32,9 @@ startup script.
 from __future__ import absolute_import, division, print_function
 
 import sys, os
+import logging
+#logger = logging.getLogger(__name__)
+logger = logging
 
 import pyformex as pf
 from pyformex.options import parseOptions
@@ -207,7 +210,7 @@ def run(args=[]):
     if pf.isString(args):
         args = args.split()
 
-    if not pf.executable.endswith('pyformex'):
+    if not pf.executable.stem == 'pyformex':
         # We did not do options parsing yet: do it now
         # NOTICE: --pathlib option is ignored here!
         if not parseOptions(args):
@@ -432,6 +435,8 @@ def run(args=[]):
             print("!!! Preferences could not be saved !!!")
 
     # Exit
+    logger.info("%s exit with status %s" % (pf.fullVersion(),res))
+
     return res
 
 
