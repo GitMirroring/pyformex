@@ -2464,7 +2464,7 @@ Quality: %s .. %s
         self.write(fn)
         res = tetgen.tetMesh(fn, quality, volume)
         if filename is None:
-            utils.removeTree(outputdir)
+            Path(outputdir).removeTree()
         return res['tetgen.ele']
 
 

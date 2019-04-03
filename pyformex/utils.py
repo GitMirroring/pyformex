@@ -1124,9 +1124,7 @@ def listTree(path,listdirs=False,topdown=True,sorted=False,excludedirs=[],exclud
 
     If `symlinks` is set False, symbolic links are removed from the list.
     """
-    # sanitize
-    if pf.PY2:
-        path = str(path)
+    path = Path(path)
     force_list = lambda s: (s,) if isString(s) else s
     excludedirs = force_list(excludedirs)
     includedirs = force_list(includedirs)
@@ -1168,17 +1166,6 @@ def removeFile(filename):
     filename = Path(filename)
     if filename.exists():
         filename.unlink()
-
-
-def removeTree(path,top=True):
-    """Remove all files below path. If top==True, also path is removed."""
-    for root, dirs, files in os.walk(path, topdown=False):
-        for name in files:
-            os.remove(os.path.join(root, name))
-        for name in dirs:
-            os.rmdir(os.path.join(root, name))
-    if top:
-        os.rmdir(path)
 
 
 def sourceFiles(relative=False,symlinks=True,extended=False):
@@ -2567,6 +2554,18 @@ def runCommand(cmd,timeout=None,shell=True,**kargs):
     """
     P = command(cmd,timeout=timeout,shell=shell,**kargs)
     return P.sta, P.out.rstrip('\n')
+
+
+@deprecated_by('utils.removeTree','Path.removeTree')
+def removeTree(path,top=True):
+    """Remove all files below path. If top==True, also path is removed."""
+    for root, dirs, files in os.walk(path, topdown=False):
+        for name in files:
+            os.remove(os.path.join(root, name))
+        for name in dirs:
+            os.rmdir(os.path.join(root, name))
+    if top:
+        os.rmdir(path)
 
 
 ####  Removed  ####

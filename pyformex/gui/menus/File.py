@@ -26,7 +26,6 @@
 """
 from __future__ import absolute_import, division, print_function
 
-import os, shutil
 from gettext import gettext as _
 
 import pyformex as pf
@@ -96,7 +95,7 @@ def readProjectFile(fn):
 
     Returns the loaded Project if succesful, else None.
     """
-    if os.path.exists(fn):
+    if fn.exists():
         try:
             proj = project.Project(fn, access='wr')
             return proj
@@ -386,7 +385,9 @@ def openScript(fn=None,exist=True,create=False):
     We encourage the use of createScript() to create new scripts and leave
     openScript() to open existing scripts.
     """
-    if fn is None:
+    if fn is not None:
+        fn = Path(fn)
+    else:
         cur = pf.cfg['curfile']
         if cur is None:
             cur = pf.cfg['workdir']
@@ -395,12 +396,12 @@ def openScript(fn=None,exist=True,create=False):
         fn = widgets.FileDialog(cur, 'pyformex', exist=exist).getFilename()
     if fn:
         if create:
-            if not exist and os.path.exists(fn) and not draw.ack("The file %s already exists.\n Are you sure you want to overwrite it?" % fn):
+            if not exist and fn.exists() and not draw.ack("The file %s already exists.\n Are you sure you want to overwrite it?" % fn):
                 return None
             template = pf.cfg['scripttemplate']
-            if (os.path.exists(template)):
-                shutil.copyfile(template, fn)
-        updateSettings({'workdir':Path(fn).parent}, save=True)
+            if template.exists():
+                template.copy(fn)
+        updateSettings({'workdir':fn.parent}, save=True)
         pf.GUI.setcurfile(fn)
         pf.GUI.scripthistory.add(fn)
         if create:
@@ -426,7 +427,7 @@ def editApp(appname=None):
 
     if utils.is_script(appname):
         # this is a script, not an app
-        fn = appname
+        fn = Path(appname)
 
     else:
         from pyformex import apps
@@ -435,7 +436,7 @@ def editApp(appname=None):
             fn = apps.findAppSource(appname)
         else:
             fn = apps.findAppSource(app)
-        if not os.path.exists(fn):
+        if not fn.exists():
             draw.warning("The file '%s' does not exist" % fn)
             return
 
@@ -560,11 +561,8 @@ def createMovieInteractive():
 #     if fn:
 #         with busyCursor():
 #             print("Exporting current scene to %s" % fn)
-#             fn = os.path.basename(fn)
-#             if not fn.endswith('.pgf'):
-#                 fn += '.pgf'
-#             name = utils.projectName(fn)
-#             W = WebGL(name)
+#             fn = fn.with_suffix('.pgf')
+#             W = WebGL(fn.stem)
 #             W.addScene()
 #             res = W.exportPGF(fn, sep='')
 #             print("Contents: %s" % res)
@@ -620,7 +618,7 @@ def showWebGL():
     """Show the last WebGL model.
 
     """
-    if last_exported_webgl and os.path.exists(last_exported_webgl):
+    if last_exported_webgl and last_exported_webgl.exists():
         draw.showHTML(last_exported_webgl)
 
 

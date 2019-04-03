@@ -2755,7 +2755,7 @@ class FileDialog(QtWidgets.QFileDialog):
         """
         res = self.getResults(timeout)
         if res:
-            return res['fn']
+            return Path(res['fn'])
 
 
 class GeometryFileDialog(FileDialog):

@@ -1,6 +1,6 @@
 from __future__ import absolute_import, division, print_function
 
-import os,sys
+import os, sys, shutil
 
 PY2 = sys.hexversion < 0x03000000
 
@@ -276,12 +276,28 @@ class Path(str):
     def home(clas):
         return Path(os.environ['HOME'])
 
+    def link(self,dst):
+        os.symlink(self,dst)
+        return Path(dst)
+
+    def move(self,dst):
+        os.replace(self,dst)
+        return Path(dst)
+
+    def copy(self,dst):
+        return Path(shutil.copy(self,dst))
+
+    remove = unlink
+    replace = move
+    rename = move
+
+    def removeTree(self):
+        shutil.rmtree(self)
+
 
 
 # os.stat() 	Path.owner(), Path.group()
 # os.chmod() 	Path.chmod()
-# os.rename() 	Path.rename()
-# os.replace() 	Path.replace()
 
 
 if __name__ == "__main__":

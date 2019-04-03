@@ -195,7 +195,7 @@ stop
     chdir(savedir)
     if not keep:
         print("Removing temporary directory: %s" % tmpdir)
-        utils.removeTree(tmpdir)
+        Path(tmpdir).removeTree()
 
 
 def drawDeformed(M, u, r):

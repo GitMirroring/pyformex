@@ -181,7 +181,7 @@ unless you re-install it.
     s = pf.userInput("Are you sure you want to remove pyFormex? yes/NO: ")
     if s == 'yes':
         print("Removing pyformex tree: %s" % pyformexdir)
-        utils.removeTree(pyformexdir)
+        pyformexdir.removeTree()
         if egginfo.exists():
             egginfo.unlink()
 

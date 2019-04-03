@@ -26,7 +26,6 @@
 """
 from __future__ import absolute_import, division, print_function
 
-import os
 from gettext import gettext as _
 
 import pyformex as pf
@@ -182,7 +181,7 @@ def settings():
 
     # Make sure splash image exists
     cur = pf.cfg['gui/splash']
-    if not os.path.exists(cur):
+    if not cur.exists():
         pf.cfg['gui/splash'] = cur = pf.refcfg['gui/splash']
     splashviewer = widgets.ImageView(cur, maxheight=200)
 
@@ -194,17 +193,17 @@ def settings():
     scripts = [
         pf.cfg['webgl/script'],
 #        "https:///fewgl-0.2.js",
-#        "file://"+os.path.join(pf.cfg['datadir'],'fewgl.js'),
+#        (pf.cfg['datadir'] / 'fewgl.js').as_uri(),
         ]
     if pf.installtype == 'G':
-        fewgl_dir = os.path.join(pf.parentdir, "fewgl")
-        if os.path.exists(fewgl_dir):
-            scripts += [ "file://"+os.path.join(fewgl_dir,f) for f in ['fewgl.js','fewgl_debug.js'] ]
+        fewgl_dir = pf.parentdir / "fewgl"
+        if fewgl_dir.exists():
+            scripts += [ (fewgl_dir / f).as_uri() for f in ['fewgl.js','fewgl_debug.js'] ]
     scripts.append('custom')
     guiscripts = [
         pf.cfg['webgl/guiscript'],
         #        "https://net.feops.com/public/webgl/xtk_xdat.gui.js",
-#        "file://"+os.path.join(pf.cfg['datadir'],'xtk_xdat.js'),
+        #       (pf.cfg['datadir'] / 'xtk_xdat.js').as_uri(),
         ]
     guiscripts.append('custom')
     webgl_settings = [
@@ -490,15 +489,15 @@ def setDirs(dircfg):
 def addAppdir(path,name=None,dircfg='appdirs'):
     """Add a path to the appdirs"""
     from pyformex.gui import appMenu
-    if os.path.isdir(path):
+    if path.is_dir():
         p = path
     else:
-        p = os.path.dirname(path)
-    if not os.path.isdir(p):
+        p = path.parent
+    if not p.is_dir():
         print("Invalid path: %s" % path)
         return
     if name is None:
-        name = os.path.basename(p).capitalize()
+        name = p.name.capitalize()
     pf.prefcfg[dircfg].append((name, p))
     appMenu.reloadMenu(mode=dircfg[:-4])
 
@@ -522,7 +521,7 @@ def createDirsDialog(dircfg):
         fn = ww.getFilename()
         if fn:
             _table.model().insertRows()
-            _table.model()._data[-1] = [os.path.basename(fn).capitalize(), fn]
+            _table.model()._data[-1] = [fn.name.capitalize(), fn]
         _table.update()
 
     def removeRow():

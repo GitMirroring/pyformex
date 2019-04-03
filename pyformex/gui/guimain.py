@@ -294,12 +294,12 @@ def setAppearance():
     if font or family or size:
         if not font:
             font = pf.app.font()
-            print("CURRENT FONT %s" % font)
+            #print("CURRENT FONT %s" % font)
             if family:
-                print("DEBUG: set family to %s" % family)
+                #print("DEBUG: set family to %s" % family)
                 font.setFamily(family)
             if size:
-                print("DEBUG: set size to %s" % size)
+                #print("DEBUG: set size to %s" % size)
                 font.setPointSize(size)
         setAppFont(font)
 
@@ -1575,8 +1575,8 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     #
     #  TODO
     if pf.cfg['openlastproj']:
-        fn = pf.cfg['curproj']
-        if fn:
+        fn = Path(pf.cfg['curproj'])
+        if fn.exists():
             proj = File.readProjectFile(fn)
             if proj:
                 File.setProject(proj)

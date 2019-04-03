@@ -38,6 +38,7 @@ import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import utils
 from pyformex import coords
+from pyformex import Path
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex,connect
 from pyformex.gui import widgets, QtCore
