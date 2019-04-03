@@ -67,19 +67,21 @@ Calix is a free program and you can install it as follows:
 """ % (version, version))
     return ok
 
+n = 16
+nshow = 4
+bcons = ['cantilever', 'simply supported']
+bcon = 'cantilever'
+keep = False
+verbose = False
+
 
 def geometry():
     global M
-    n = 16
-    nshow = 4
-    bcons = ['cantilever', 'simply supported']
-    keep = False
-    verbose = False
 
     res = askItems([
         _I('n', n, text='number of elements along beam'),
         _I('nshow', nshow, text='number of natural modes to show'),
-        _I('bcon', bcons[0], text='beam boundary conditions', choices=bcons),
+        _I('bcon', bcon, text='beam boundary conditions', choices=bcons),
         _I('keep', keep, text='keep data and result files'),
         _I('verbose', verbose, text='show intermediate information'),
         ])
