@@ -90,6 +90,17 @@ class Path(str):
 
     >>> Path('/a/b/c.html').as_uri()
     'file:///a/b/c.html'
+    >>> p = Path('my_text_file')
+    >>> p.write_text('Text file contents')
+    18
+    >>> p.read_text()
+    'Text file contents'
+    >>> p.parent.glob('my_text_file')
+    [Path('my_text_file')]
+    >>> p.parent.glob('my_text_fil')
+    []
+    >>> p.parent.glob('my_text*')
+    [Path('my_text_file')]
     """
     def __new__(self, *args):
         return str.__new__(self,os.path.normpath(os.path.join(*args)))
@@ -228,8 +239,8 @@ class Path(str):
     def rmdir(self):
         os.rmdir(self)
 
-    def open(self,mode):
-        return open(self,mode)
+    def open(self,mode='r', buffering=-1):
+        return open(self,mode,buffering)
 
     def touch(self):
         self.open('a').close()
@@ -240,9 +251,22 @@ class Path(str):
     def stat(self):
         return os.stat(self)
 
-
     def as_uri(self):
         return "file://" + self
+
+    def read_text(self):
+        with self.open('r') as f:
+            text = f.read()
+        return text
+
+    def write_text(self,text):
+        with self.open('w') as f:
+            f.write(text)
+        return self.stat().st_size
+
+    def glob(self,pattern):
+        import glob
+        return [Path(i) for i in glob.glob(os.path.join(self,pattern))]
 
     @classmethod
     def cwd(clas):
@@ -256,11 +280,8 @@ class Path(str):
 
 # os.stat() 	Path.owner(), Path.group()
 # os.chmod() 	Path.chmod()
-# os.mkdir() 	Path.mkdir()
 # os.rename() 	Path.rename()
 # os.replace() 	Path.replace()
-# os.rmdir() 	Path.rmdir()
-# os.remove(), os.unlink() 	Path.unlink()
 
 
 if __name__ == "__main__":

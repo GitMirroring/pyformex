@@ -30,9 +30,10 @@ unzipping the files, and displaying the .3ds models included.
 """
 from __future__ import absolute_import, division, print_function
 
-from pyformex import utils
 import urllib
-import os
+
+from pyformex import utils
+from pyformex import Path
 
 def download(url,tgt=None):
     """Download a file with a known url
@@ -44,7 +45,7 @@ def download(url,tgt=None):
     if tgt is None:
         tgt = utils.tempName()
     urllib.urlretrieve(url,tgt)
-    fn = os.path.abspath(tgt)
+    fn = Path(tgt).resolve()
     print("File downloaded to %s" % fn)
     return fn
 
