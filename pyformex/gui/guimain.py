@@ -1574,7 +1574,7 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # load last project
     #
     #  TODO
-    if pf.cfg['openlastproj']:
+    if pf.cfg['openlastproj'] and pf.cfg['curproj']:
         fn = Path(pf.cfg['curproj'])
         if fn.exists():
             proj = File.readProjectFile(fn)
