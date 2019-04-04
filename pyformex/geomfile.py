@@ -29,12 +29,12 @@ pyFormex Geometry File Format.
 """
 from __future__ import absolute_import, division, print_function
 
-import os
 import re
 from distutils.version import StrictVersion as Version
 import numpy as np
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import utils
 from pyformex import filewrite
 from collections import OrderedDict
@@ -84,33 +84,43 @@ class GeometryFile(object):
     passed to the utils.File class. See :class:`utils.File` for more
     details.
 
-    Parameters:
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of the file to open. If the file name ends with '.gz' or
+        '.bz2', transparent (de)compression will be used, as provided by
+        the :class:`utils.File` class.
+    mode: 'rb', 'wb' or 'ab'
+        Specifies that the file should be opened in read, write or append mode
+        respectively. If omitted, an existing file will be opened in read mode
+        and a non-existing in write mode. Opening an existing file in 'wb' mode
+        will overwrite the file, while opening it in 'ab' mode will allow to
+        append to the file.
+    compr: 'gz' or 'bz2'
+        The compression type to be used: gzip or bzip2. If the file name is
+        ending with '.gz' or '.bz2', this is set automatically from the
+        suffix.
+    level: int 1..9
+        Compression level for gzip/bzip2. Higher values result in smaller
+        files, but require longer compression times. The default of 5 gives
+        already a fairly good compression ratio.
+    delete_temp: bool
+        If True (default), the temporary files needed to do the (de)compression
+        are deleted when the GeometryFile is closed.
+    sep: str
+        Separator string to be used when writing numpy arrays to the file.
+        An empty string will make the arrays being written in
+        binary format. Any other string will force text mode, and the ``sep``
+        string is used as a separator between subsequent array elements.
+        See also :func:`numpy.tofile`.
+    ifmt: str
+        Format for integer items when writing in text mode.
+    ffmt: str
+        Format for float items when writing in test mode.
+    version: str
+        Version of PGF format to use when writing. Currently available are
+        '1.9', '2.0', '2.1'. The default is '2.1'.
 
-    - `filename`: string: the name of the file to open.
-      If the file name ends with '.gz' or '.bz2', transparent (de)compression
-      will be used, as provided by the :class:`utils.File` class.
-    - `mode`: one of 'rb', 'wb' or 'ab': specifies that the file should be
-      opened in read, write or append mode. If omitted, an
-      existing file will be opened in read mode and a non-existing in write
-      mode. Opening an existing file in 'wb' mode will overwrite the file,
-      while opening it in 'ab' mode will allow to append to the file.
-    - `compr`: string, one of 'gz' or 'bz2': identifies the compression
-      algorithm to be used: gzip or bzip2. If the file name is ending with
-      '.gz' or '.bz2', `compr` is set automatically from the extension.
-    - `level`: an integer from 1..9: gzip/bzip2 compression level.
-      Higher values result in smaller files, but require longer compression
-      times. The default of 5 gives already a fairly good compression ratio.
-    - `delete_temp`: bool: if True (default), the temporary files needed to
-      do the (de)compression are deleted when the GeometryFile is closed.
-    - `sep`: string: separator string to be used when writing numpy arrays
-      to the file. An empty string will make the arrays being written in
-      binary format. Any other string will force text mode, and the `sep`
-      string is used as a separator between subsequent array elements.
-      See also :func:`numpy.tofile`.
-    - `ifmt` and `ffmt` are present for historical and development reasons,
-      but currently inactive.
-    - `version`: if specified, write according to old version standard.
-      Available: '1.9', '2.0', '2.1'(default)
     """
 
     _version_ = '2.1'
@@ -121,6 +131,7 @@ class GeometryFile(object):
     def __init__(self,filename,mode=None,compr=None,level=5,delete_temp=True,
                  sep=' ',ifmt='',ffmt='',version=None):
         """Create the GeometryFile object."""
+        filename = Path(filename)
         if version is None:
             version = GeometryFile._version_
         if not version in [ '1.9', '2.0', '2.1' ]:
@@ -128,7 +139,7 @@ class GeometryFile(object):
         self.version = version
 
         if mode is None:
-            if os.path.exists(filename):
+            if filename.exists():
                 mode = 'rb'
             else:
                 mode = 'wb'

@@ -42,7 +42,7 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 
 import pyformex as pf
-from pyformex import zip, utils
+from pyformex import utils
 from pyformex import arraytools as at
 
 from pyformex.coords import *
@@ -1974,10 +1974,13 @@ class Mesh(Geometry):
             return ML
 
 
-    def removeDegenerate(self,eltype=None):
+    def removeDegenerate(self):
         """Remove the degenerate elements from a Mesh.
 
-        Returns a Mesh with all degenerate elements removed.
+        Returns
+        -------
+        Mesh
+            A Mesh with all degenerate elements removed.
         """
         deg = self.elems.testDegenerate()
         return self.select(~deg, compact=False)
@@ -1986,12 +1989,26 @@ class Mesh(Geometry):
     def removeDuplicate(self,permutations='all'):
         """Remove the duplicate elements from a Mesh.
 
-        Duplicate elements are elements that consist of the same nodes,
-        by default in no particular order. Setting permutations=False will
-        only consider elements with the same nodes in the same order as
-        duplicates.
+        Duplicate elements are elements that consist of the same nodes.
 
-        Returns a Mesh with all duplicate elements removed.
+        Parameters
+        ----------
+        permutations: str
+            Defines which permutations of the nodes are allowed while still
+            considering the elements duplicates. Possible values are:
+
+        - 'none': no permutations are allowed: the node list of the elements
+          must have the same value at every position in order to be considered
+          duplicates;
+        - 'roll': rolling is allowed. Node lists that can be transformed into
+          each other by rolling are considered equal;
+        - 'all': any permutation of the same set of nodes will be considered
+          a duplicate element. This is the default.
+
+        Returns
+        -------
+        Mesh
+            A Mesh with all duplicate elements removed.
         """
         return self.select(at.uniqueRows(self.elems,permutations))
 
@@ -1999,18 +2016,29 @@ class Mesh(Geometry):
     def renumber(self,order='elems'):
         """Renumber the nodes of a Mesh in the specified order.
 
-        order is an index with length equal to the number of nodes. The
-        index specifies the node number that should come at this position.
-        Thus, the order values are the old node numbers on the new node
-        number positions.
+        Parameters
+        ----------
+        order: int :term:`array_like` or str
+            If an array, it is an index with length equal to the number of
+            nodes. It should be a permutation of ``arange(self.nnodes())``.
+            The index specifies the node number that should come at this
+            position. Thus, the order values are the old node numbers on
+            the new node number positions.
 
-        order can also be a predefined value that will generate the node
-        index automatically:
+            ``order`` can also be a predefined string that will generate the
+            node index automatically:
 
-        - 'elems': the nodes are number in order of their appearance in the
-          Mesh connectivity.
-        - 'random': the nodes are numbered randomly.
-        - 'front': the nodes are numbered in order of their frontwalk.
+            - 'elems': the nodes are number in order of their appearance in the
+              Mesh connectivity.
+            - 'random': the nodes are numbered randomly.
+            - 'front': the nodes are numbered in order of their frontwalk.
+
+        Returns
+        -------
+        Mesh
+            A Mesh equivalent with the input, but with the nodes numbered
+            differently.
+
         """
         if order == 'elems':
             order = renumberIndex(self.elems)
@@ -2028,18 +2056,25 @@ class Mesh(Geometry):
     def reorder(self,order='nodes'):
         """Reorder the elements of a Mesh.
 
-        Parameters:
+        Parameters
+        ----------
+        order: :term:`array_like` or str
+            If an array, it is a permutation of the numbers in
+            ``arange(self.nelems())``, specifying the requested order of
+            the elements.
 
-        - `order`: either a 1-D integer array with a permutation of
-          ``arange(self.nelems())``, specifying the requested order, or one of
-          the following predefined strings:
+            ``order`` can also be one of the following predefined strings:
 
-          - 'nodes': order the elements in increasing node number order.
-          - 'random': number the elements in a random order.
-          - 'reverse': number the elements in reverse order.
+            - 'nodes': order the elements in increasing node number order.
+            - 'random': number the elements in a random order.
+            - 'reverse': number the elements in reverse order.
 
-        Returns a Mesh equivalent with self but with the elements ordered as
-        specified.
+        Returns
+        -------
+        Mesh
+            A Mesh equivalent with self but with the elements ordered as
+            specified.
+
         """
         order = self.elems.reorder(order)
         if self.prop is None:
@@ -2055,14 +2090,21 @@ class Mesh(Geometry):
         """Return the elements reachable from startat.
 
         Finds the elements which can be reached from startat by walking along
-        a mask (a subset of elements). Walking is possible over nodes, edges or faces,
-        as specified in level.
+        a mask (a subset of elements). Walking is possible over nodes, edges
+        or faces, as specified in level.
 
-        - `startat`: int or :term:`array_like`, int.
-        - `level`: int. Specify how elements can be reached:
-          via node (0), edge (1) or face (2).
-        - `mask`: a boolean array or index flagging the elements
-          which are to be considered walkable.
+        Parameters
+        ----------
+        startat: int or :term:`array_like`, int.
+            The starting element number(s).
+        level: int
+            Specifies how elements can be reached: via node (0), edge (1)
+            or face (2).
+        mask: :term:`array_like`, bool or int.
+            Flags the elements that are considered walkable. It is an int array
+            with the walkable element numbers, or a bool array flagging the
+            these elements with a value True.
+
         """
         startat = asarray(startat).reshape(-1)
         if len(intersect1d(startat, arange(self.nelems()))) < len(startat):

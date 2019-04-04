@@ -50,8 +50,6 @@ from pyformex.plugins import (
     )
 from pyformex.plugins.saveload import savePZF, loadPZF
 
-import os
-
 _name_ = 'geometry_menu'
 
 ##################### selection of objects ##########################
@@ -247,25 +245,23 @@ def importAny():
     importGeometry(ftype=None)
 
 
-def importModel(fn=None):
+def importModel(*filenames):
     """Read one or more element meshes into pyFormex.
 
-    Models are composed of matching nodes.txt and elems.txt files.
-    A single nodes fliename or a list of node file names can be specified.
-    If none is given, it will be asked from the user.
+    Models are composed of nodes and elems stored on a .mesh file.
+    One or more filenames can be specified.
+    If none is given, the user will be asaked.
     """
-
-    if fn is None:
-        fn = askFilename(".", "*.mesh", multi=True)
-        if not fn:
+    if not filenames:
+        filenames = askFilename(".", "*.mesh", multi=True)
+        if not filenames:
             return
-    if isinstance(fn, str):
-        fn = [fn]
 
     with busyCursor():
-        for f in fn:
-            d = fileread.readMeshFile(f)
-            modelname = os.path.basename(f).replace('.mesh', '')
+        for f in filenames:
+            fn = Path(f)
+            d = fileread.readMeshFile(fn)
+            modelname = fn.stem
             export({modelname:d})
             M = fileread.extractMeshes(d)
             names = [ "%s-%d"%(modelname, i) for i in range(len(M)) ]

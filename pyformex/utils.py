@@ -1161,13 +1161,6 @@ def listTree(path,listdirs=False,topdown=True,sorted=False,excludedirs=[],exclud
     return filelist
 
 
-def removeFile(filename):
-    """Remove a file, ignoring error when it does not exist."""
-    filename = Path(filename)
-    if filename.exists():
-        filename.unlink()
-
-
 def sourceFiles(relative=False,symlinks=True,extended=False):
     """Return a list of the pyFormex source .py files.
 
@@ -1178,14 +1171,14 @@ def sourceFiles(relative=False,symlinks=True,extended=False):
     """
     path = pf.cfg['pyformexdir']
     if relative:
-        path = os.path.relpath(path)
+        path = path.relative_to(Path.cwd())
     files = listTree(path, listdirs=False, sorted=True,
                      includedirs=pf.cfg['sourcedirs'],
                      includefiles=['.*\.py$','pyformexrc'], symlinks=symlinks)
     if extended:
-        searchdirs = [ i[1] for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs'] ]
+        searchdirs = [ Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs'] ]
         for path in set(searchdirs):
-            if os.path.exists(path):
+            if path.exists():
                 files += listTree(path, listdirs=False, sorted=True,
                                   includefiles=['.*\.py$'], symlinks=symlinks)
     return files
@@ -1222,7 +1215,7 @@ def moduleList(package='all'):
     Python module syntax.
     """
     files = sourceFiles(relative=True)
-    dirname = os.path.dirname(files[0])
+    dirname = files[0].parent
     dirlen = len(dirname) + 1
     modules = [ fn[dirlen:].replace('.py','').replace('/','.') for fn in files ]
     if pf.PY3:
@@ -1599,7 +1592,7 @@ def gzip(filename,gzipped=None,remove=True,level=5,compr='gz'):
         gz.write(fil.read())
     gz.close()
     if remove:
-        removeFile(filename)
+        Path(filename).remove()
     return gzipped
 
 
@@ -1651,7 +1644,7 @@ def gunzip(filename,unzipped=None,remove=True,compr='gz'):
     gz.close()
     fil.close()
     if remove:
-        removeFile(filename)
+        Path(filename).remove
     return unzipped
 
 
@@ -1841,11 +1834,6 @@ def splitme(s):
     return s[::2], s[1::2]
 def mergeme(s1, s2):
     return ''.join([a+b for a, b in zip(s1, s2)])
-
-
-def mtime(fn):
-    """Return the (UNIX) time of last change of file fn."""
-    return os.stat(fn).st_mtime
 
 
 def timeEval(s,glob=None):
@@ -2359,17 +2347,30 @@ def listAllFonts():
         warning("fc-list could not find your font files.\nMaybe you do not have fontconfig installed?")
         fonts = []
     else:
-        fonts = sorted([ f.strip() for f in P.out.split('\n') ])
-        if not fonts[0]:
+        fonts = sorted([ Path(f.strip()) for f in P.out.split('\n') ])
+        if len(fonts[0]) is 0:
             fonts = fonts[1:]
     return fonts
 
 
 def is_valid_mono_font(fontfile):
-    """Filter valid monotype fonts"""
+    """Filter valid monotype fonts
+
+    Parameters
+    ----------
+    fontfile: Path
+        Path of a font file.
+
+    Returns
+    -------
+    bool
+        True if the provided font file has a .ttf suffix, is a fixed width
+        font and the font basename is not listed in the 'fonts/ignore'
+        configuration variable.
+    """
     from pyformex import freetype as ft
-    return fontfile.endswith('.ttf') and \
-        os.path.basename(fontfile) not in pf.cfg['fonts/ignore'] and \
+    return fontfile.suffix == '.ttf' and \
+        fontfile.name not in pf.cfg['fonts/ignore'] and \
         ft.Face(fontfile).is_fixed_width
 
 
@@ -2399,7 +2400,7 @@ def currentScript():
     If a script file is currently being executed, returns the text of that
     script, else returns an empty string.
     """
-    if pf.scriptMode == 'script' and os.path.exists(pf.scriptName):
+    if pf.scriptMode == 'script' and Path(pf.scriptName).exists():
         return open(pf.scriptName).read()
     else:
         return ''
@@ -2555,7 +2556,6 @@ def runCommand(cmd,timeout=None,shell=True,**kargs):
     P = command(cmd,timeout=timeout,shell=shell,**kargs)
     return P.sta, P.out.rstrip('\n')
 
-
 @deprecated_by('utils.removeTree','Path.removeTree')
 def removeTree(path,top=True):
     """Remove all files below path. If top==True, also path is removed."""
@@ -2567,6 +2567,13 @@ def removeTree(path,top=True):
     if top:
         os.rmdir(path)
 
+@deprecated_by('utils.removeFile','Path.remove')
+def removeFile(filename):
+    Path(filename).remove()
+
+def mtime(fn):
+    """Return the (UNIX) time of last change of file fn."""
+    return os.stat(fn).st_mtime
 
 ####  Removed  ####
 

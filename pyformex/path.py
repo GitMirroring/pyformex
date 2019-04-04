@@ -7,29 +7,44 @@ PY2 = sys.hexversion < 0x03000000
 class Path(str):
     """A Path class that is also a str.
 
+    Parameters
+    ----------
+    args: :term:`path_like`, ...
+        One or more path components that will be concatenated to form the
+        new Path. It can be relative or absolute.
+
     Examples
     --------
-    >>> p1 = Path('/home/benedict')
+    >>> p0 = Path('pyformex/gui/menus')
+    >>> p0
+    Path('pyformex/gui/menus')
+    >>> p0.exists()
+    True
+    >>> p0.is_dir()
+    True
+    >>> p0.is_file()
+    False
+    >>> p0.is_symlink()
+    False
+    >>> p0.is_absolute()
+    False
+    >>> p0.resolve()
+    Path('/home/benedict/prj/pyformex/pyformex/gui/menus')
+    >>> home = Path.home()
+    >>> home.is_absolute()
+    True
+    >>> p0.relative_to(home)
+    Path('prj/pyformex/pyformex/gui/menus')
+    >>> p1 = Path(p0)
     >>> p1
-    Path('/home/benedict')
-    >>> p1.exists()
+    Path('pyformex/gui/menus')
+    >>> p1 == p0
     True
-    >>> os.path.exists(p1)
-    True
-    >>> p1.is_dir()
-    True
-    >>> p1.is_file()
-    False
-    >>> p1.is_symlink()
-    False
-    >>> p1.is_absolute()
-    True
-    >>> p1.resolve()
-    Path('/home/benedict')
-    >>> f1 = p1 / '.config' / 'pyformex' / 'pyformex.conf'
+    >>> id(p1) == id(p0)
+    >>> f1 = home / '.config' / 'pyformex' / 'pyformex.conf'
     >>> f1
     Path('/home/benedict/.config/pyformex/pyformex.conf')
-    >>> p1.joinpath('.config', 'pyformex', 'pyformex.conf') == f1
+    >>> home.joinpath('.config', 'pyformex', 'pyformex.conf') == f1
     True
     >>> f1.parent
     Path('/home/benedict/.config/pyformex')
@@ -51,9 +66,7 @@ class Path(str):
     >>> p2 = Path('~').expanduser()
     >>> p2
     Path('/home/benedict')
-    >>> Path.home()
-    Path('/home/benedict')
-    >>> p1.samefile(p2)
+    >>> home.samefile(p2)
     True
     >>> Path.cwd()
     Path('/home/benedict/prj/pyformex')
@@ -103,6 +116,8 @@ class Path(str):
     [Path('my_text_file')]
     """
     def __new__(self, *args):
+        if len(args) == 1 and isinstance(args[0],Path):
+            return args[0]
         return str.__new__(self,os.path.normpath(os.path.join(*args)))
 
     def exists(self):
@@ -176,10 +191,6 @@ class Path(str):
         return Path(os.path.abspath(self))
 
     def as_uri(self):
-        """
-        >>> Path('/etc/passwd').as_uri()
-        'file:///etc/passwd'
-        """
         return 'file://' + self.resolve()
 
     def expanduser(self):
@@ -251,8 +262,13 @@ class Path(str):
     def stat(self):
         return os.stat(self)
 
-    def as_uri(self):
-        return "file://" + self
+    def mtime(self):
+        """Return the (UNIX) time of last change"""
+        return self.stat().st_mtime
+
+    def size(self):
+        """Return the size in bytes"""
+        return self.stat().st_size
 
     def read_text(self):
         with self.open('r') as f:
@@ -262,7 +278,7 @@ class Path(str):
     def write_text(self,text):
         with self.open('w') as f:
             f.write(text)
-        return self.stat().st_size
+        return self.size()
 
     def glob(self,pattern):
         import glob
@@ -287,7 +303,11 @@ class Path(str):
     def copy(self,dst):
         return Path(shutil.copy(self,dst))
 
-    remove = unlink
+    def remove(self):
+        """Like unlink, but silently ignores non-existing"""
+        if self.exists():
+            self.unlink()
+
     replace = move
     rename = move
 

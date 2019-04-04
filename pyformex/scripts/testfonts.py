@@ -44,7 +44,7 @@ def run1(f,save=False):
     drawText(f, (x,y), font=font,size=24)
     c = arange(32,128).reshape(nrows,ncols)
     a = [ ''.join([ chr(c) for c in range(32+i*ncols,32+(i+1)*ncols)]) for i in range(nrows) ]
-    print(a)
+    #print(a)
     for ai in a:
         y -= 32
         drawText(ai, (x,y), font=font,size=24)

@@ -3240,7 +3240,7 @@ def findEqualRows(a,permutations='none'):
         Defines which permutations of the row data are allowed while still
         considering the rows equal. Possible values are:
 
-        - 'none': no permutations are allowed: rows must match the same date
+        - 'none': no permutations are allowed: rows must match the same data
           at the same positions. This is the default;
         - 'roll': rolling is allowed. Rows that can be transformed into
           each other by rolling are considered equal;
