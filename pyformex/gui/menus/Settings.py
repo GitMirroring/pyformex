@@ -196,7 +196,7 @@ def settings():
 #        (pf.cfg['datadir'] / 'fewgl.js').as_uri(),
         ]
     if pf.installtype == 'G':
-        fewgl_dir = pf.parentdir / "fewgl"
+        fewgl_dir = pf.pyformexdir.parent / "fewgl"
         if fewgl_dir.exists():
             scripts += [ (fewgl_dir / f).as_uri() for f in ['fewgl.js','fewgl_debug.js'] ]
     scripts.append('custom')

@@ -138,7 +138,7 @@ def run():
                     image.saveNext()
 
             if save:
-                files = image.multisave[0].files()
+                files = utils.globFiles(image.multisave[0].glob())
                 image.createMovie(files, encoder='convert', delay=1, colors=256)
                 image.save()   # reset the multisave mode, disabling further saves
 

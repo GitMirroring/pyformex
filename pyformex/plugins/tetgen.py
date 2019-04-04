@@ -31,11 +31,12 @@ See http://tetgen.org
 """
 from __future__ import absolute_import, division, print_function
 
+import re
 
 from pyformex import software
 software.requireExternal('tetgen')
 
-
+from pyformex import Path
 from pyformex.coords import *
 from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh
@@ -405,7 +406,13 @@ def writeTetMesh(fn, coords, elems):
 
 
 def nextFilename(fn):
-    """Returns the next file name in a family of tetgen file names."""
+    """Returns the next file name in a family of tetgen file names.
+
+    >>> nextFilename('model.node')
+    'model.1.node'
+    >>> nextFilename('model.1.node')
+    'model.2.node'
+    """
     m = re.compile("(?P<base>.*)\.(?P<id>\d*)\.(?P<ext>.*)").match(fn)
     if m:
         return "%s.%s.%s" % (m.group('base'), int(m.group('id'))+1, m.group('ext'))
