@@ -280,9 +280,9 @@ def apply_config_changes(cfg):
         if d in cfg:
             scriptdirs = []
             for i in cfg[d]:
-                if i[1] == '' or os.path.isdir(i[1]):
+                if i[1] == '' or Path(i[1]).is_dir():
                     scriptdirs.append(tuple(i))
-                elif i[0] == '' or os.path.isdir(i[0]):
+                elif i[0] == '' or Path(i[0]).is_dir():
                     scriptdirs.append((i[1], i[0]))
             cfg[d] = scriptdirs
 
@@ -337,11 +337,9 @@ def run_pytest(modules):
     else:
         print("Running pytests for modules %s" % modules)
         for m in modules:
-            path = m.split('.')
-            path[-1] = 'test_' + path[-1] + '.py'
-            path.insert(0,testpath)
-            path = '/'.join(path)
-            if os.path.exists(path):
+            path = Path(*m.split('.'))
+            path = testpath / path.with_name("test_{}.py".format(path.name))
+            if path.exists():
                 pytest.main(args+[path])
             else:
                 print("No such test module: %s" % path)

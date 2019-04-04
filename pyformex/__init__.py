@@ -358,6 +358,10 @@ def debugLevel(sl):
             pass
     return lev
 
+def debugOn(level):
+    """Test if some debug level is on"""
+    return options.debuglevel & level
+
 def debug(s,level=DEBUG.ALL):
     """Print a debug message"""
     try: # to make sure that debug() can be used before options are set

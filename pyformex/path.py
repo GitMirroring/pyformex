@@ -41,6 +41,7 @@ class Path(str):
     >>> p1 == p0
     True
     >>> id(p1) == id(p0)
+    True
     >>> f1 = home / '.config' / 'pyformex' / 'pyformex.conf'
     >>> f1
     Path('/home/benedict/.config/pyformex/pyformex.conf')

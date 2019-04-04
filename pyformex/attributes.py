@@ -74,15 +74,15 @@ class Attributes(Dict):
     --------
     >>> A = Attributes()
     >>> A
-    {}
+    Dict({})
     >>> A(color='red',alpha=0.7,ontop=True)
     >>> A
-    {'alpha': 0.7, 'color': 'red', 'ontop': True}
+    Dict({'color': 'red', 'alpha': 0.7, 'ontop': True})
     >>> A['alpha'] = 0.8
     >>> A.color = 'blue'
     >>> A.ontop = None       # remove 'ontop'
     >>> A
-    {'alpha': 0.8, 'color': 'blue'}
+    Dict({'color': 'blue', 'alpha': 0.8})
     >>> A = Attributes({'alpha': 0.8, 'color': 'blue'})
     >>> A.ontop is None
     True
@@ -91,25 +91,25 @@ class Attributes(Dict):
 
     >>> B = Attributes(default_factory=A, color='green')
     >>> B
-    {'color': 'green'}
+    Dict({'color': 'green'})
     >>> B.color, B.alpha      # alpha found in A
     ('green', 0.8)
     >>> A.clear()
     >>> A
-    {}
+    Dict({})
     >>> A['alpha'], A.alpha, A('alpha')     # all mechanisms still working
     (None, None, None)
     >>> B['alpha'], B.alpha, B('alpha')
     (None, None, None)
     >>> B(color=None,alpha=1.0)            # remove and change in 1 operation
     >>> B
-    {'alpha': 1.0}
+    Dict({'alpha': 1.0})
     >>> B.update(color=None)     # update can be used to enter None values.
     >>> B
-    {'alpha': 1.0, 'color': None}
+    Dict({'alpha': 1.0, 'color': None})
     >>> B['alpha'] = None
     >>> B
-    {'color': None}
+    Dict({'color': None})
     """
 
     def __init__(self, default_factory=Dict.returnNone, *args, **kargs):

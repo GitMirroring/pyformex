@@ -32,16 +32,16 @@ in the pyFormex C-library) and allow to easily create new exporters for
 other formats.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
+
+import numpy as np
 
 import pyformex as pf
+from pyformex import Path
 import pyformex.arraytools as at
 from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
 from pyformex import utils
-import os
-import numpy as np
 
 
 # Global variables used by some funnctions
@@ -69,7 +69,7 @@ def readNodes(fil):
 def readElems(fil, nplex):
     """Read a set of elems of plexitude nplex from an open mesh file"""
     print("Reading elements of plexitude %s" % nplex)
-    e = np.fromfile(fil, sep=" ", dtype=np.Int).reshape(-1, nplex)
+    e = np.fromfile(fil, sep=" ", dtype=at.Int).reshape(-1, nplex)
     e = Connectivity(e)
     return e
 
@@ -128,12 +128,13 @@ def extractMeshes(d):
 
 def convertInp(fn):
     """Convert an Abaqus .inp to a .mesh set of files"""
-    converter = os.path.join(pf.cfg['pyformexdir'], 'bin', 'read_abq_inp.awk')
-    fn = os.path.abspath(fn)
-    dirname = os.path.dirname(fn)
-    basename = os.path.basename(fn)
-    cmd = 'cd %s;%s %s' % (dirname, converter, basename)
-    utils.command(cmd, shell=True)
+    fn = Path(fn).resolve()
+    converter = pf.cfg['bindir'] / 'read_abq_inp.awk'
+    cmd = 'cd %s;%s %s' % (fn.parent, converter, fn.name)
+    print(cmd)
+    P = utils.command(cmd, shell=True)
+    print(P.out)
+    print(P.err)
 
 
 def readInpFile(filename):
@@ -263,35 +264,38 @@ def read_stl_bin(fn):
     return x, color
 
 
-def read_gambit_neutral(fn):
-    """Read a triangular surface mesh in Gambit neutral format.
+def read_gambit_neutral(fn,eltype='tri'):
+    """Read a triangular/hexahedral surface mesh in Gambit neutral format.
 
+    eltype = 'tri' for triangular, 'hex' for hexahedral mesh.
     The .neu file nodes are numbered from 1!
     Returns a nodes,elems tuple.
     """
-    scr = os.path.join(pf.cfg['bindir'], 'gambit-neu ')
+    fn = Path(fn)
+    if eltype == 'tri':
+        ext = ''
+        nplex = 3
+    elif eltype == 'hex':
+        ext = '-hex'
+        nplex= 8
+    else:
+        raise ValueError("Invalid eltype %s" % eltype)
+
+    scr = pf.cfg['bindir'] / 'gambit-neu'+ext
     utils.command("%s '%s'" % (scr, fn))
-    nodesf = utils.changeExt(fn, '.nodes')
-    elemsf = utils.changeExt(fn, '.elems')
+    nodesf = fn.with_suffix('.nodes')
+    elemsf = fn.with_suffix('.elems')
     nodes = np.fromfile(nodesf, sep=' ', dtype=at.Float).reshape((-1, 3))
-    elems = np.fromfile(elemsf, sep=' ', dtype=np.int32).reshape((-1, 3))
+    elems = np.fromfile(elemsf, sep=' ', dtype=at.Int).reshape((-1, nplex))
+    if eltype == 'hex':
+        # convert to pyFormex numbering order
+        elems = elems[:, (0, 1, 3, 2, 4, 5, 7, 6)]
     return nodes, elems-1
 
 
+#TODO: deprecate this
 def read_gambit_neutral_hex(fn):
-    """Read an hexahedral mesh in Gambit neutral format.
+    return read_gambit_neutral_hex(fn,eltype='hex')
 
-    The .neu file nodes are numbered from 1!
-    Returns a nodes,elems tuple.
-    """
-    scr = os.path.join(pf.cfg['bindir'], 'gambit-neu-hex ')
-    print("%s '%s'" % (scr, fn))
-    utils.command("%s '%s'" % (scr, fn))
-    nodesf = utils.changeExt(fn, '.nodes')
-    elemsf = utils.changeExt(fn, '.elems')
-    nodes = np.fromfile(nodesf, sep=' ', dtype=at.Float).reshape((-1, 3))
-    elems = np.fromfile(elemsf, sep=' ', dtype=np.int32).reshape((-1, 8))
-    elems = elems[:, (0, 1, 3, 2, 4, 5, 7, 6)]
-    return nodes, elems-1
 
 # End

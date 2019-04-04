@@ -28,14 +28,15 @@ Functions for managing a project in pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
+import sys
+import gzip
+
 import pyformex as pf
+from pyformex import Path
 from pyformex import pickle
 from pyformex import utils
 
 from pyformex.track import TrackedDict
-
-import os, sys
-import gzip
 
 _signature_ = pf.fullVersion()
 
@@ -260,7 +261,7 @@ class Project(TrackedDict):
             if self.mode == 'b' else 0
 
         TrackedDict.__init__(self)
-        if filename and os.path.exists(filename) and 'r' in self.access:
+        if filename and Path(filename).exists() and 'r' in self.access:
             # read existing contents
             self.load(convert)
             self.hits = 0
@@ -458,7 +459,8 @@ class Project(TrackedDict):
 
     def delete(self):
         """Unrecoverably delete the project file."""
-        os.remove(self.filename)
+        if self.filename:
+            Path(self.filename).remove()
 
 
 # End

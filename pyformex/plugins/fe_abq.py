@@ -553,9 +553,9 @@ def fmtMaterial(mat):
 
     out = Command('MATERIAL',name=mat.name).out
 
-    print(type(mat))
-    print(mat.default_factory)
-    print('field' in mat)
+    #print(type(mat))
+    #print(mat.default_factory)
+    #print('field' in mat)
     if mat.field is not None:
         out += Command('USER DEFINED FIELD').out
 

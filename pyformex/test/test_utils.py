@@ -28,15 +28,17 @@ These unittest are based on the pytest framework.
 
 """
 from __future__ import print_function
+import os
 import pyformex as pf
-import numpy as np
 from pyformex.utils import *
+
+os.chdir(os.path.dirname(__file__))
 
 def test_system():
     P = system('../pyformex --version')
     assert P.sta==0
-    assert P.out==''
-    assert P.err.strip()==pf.fullVersion()
+    assert P.err==''
+    assert P.out.strip()==pf.fullVersion()
 
 def test_command(capsys):
     P = command('../pyformex --version')
@@ -51,12 +53,10 @@ def test_lastCommandReport():
 ======== LAST COMMAND REPORT =====================
      cmd: ../pyformex --version
   status: 0
-  stderr: """+"""
+  stdout: """+"""
 %s
 ==================================================
 """ % pf.fullVersion()
     assert len(out) == len(s)
-
-test_lastCommandReport()
 
 # End

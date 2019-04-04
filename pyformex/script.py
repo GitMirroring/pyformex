@@ -361,7 +361,7 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
     pf.scriptName = name
     exitall = False
 
-    if pf.DEBUG.MEM:
+    if pf.debugOn(pf.DEBUG.MEM):  # use a test to avoid evaluation of memUsed
         memu = utils.memUsed()
         vmsiz = utils.vmSize()
         pf.debug("MemUsed = %s; vmSize = %s" % (memu, vmsiz), pf.DEBUG.MEM)
@@ -395,8 +395,9 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
         if pf.GUI:
             pf.GUI.stopRun()
 
-    pf.debug("MemUsed = %s; vmSize = %s" % (utils.memUsed(), utils.vmSize()), pf.DEBUG.MEM)
-    pf.debug("Diff MemUsed = %s; diff vmSize = %s" % (utils.memUsed()-memu, utils.vmSize()-vmsiz), pf.DEBUG.MEM)
+    if pf.debugOn(pf.DEBUG.MEM):  # use a test to avoid evaluation of memUsed
+        pf.debug("MemUsed = %s; vmSize = %s" % (utils.memUsed(), utils.vmSize()), pf.DEBUG.MEM)
+        pf.debug("Diff MemUsed = %s; diff vmSize = %s" % (utils.memUsed()-memu, utils.vmSize()-vmsiz), pf.DEBUG.MEM)
 
     if exitall:
         pf.debug("Calling quit() from playscript", pf.DEBUG.SCRIPT)
@@ -916,8 +917,9 @@ def writeGeomFile(filename,objects,sep=' ',mode='w',shortlines=False,**kargs):
 
     Returns the number of objects written to the file.
     """
+    filename = Path(filename)
     pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (filename,sep,shortlines,kargs),pf.DEBUG.PGF)
-    print("Writing PGF file '%s'" % os.path.abspath(filename))
+    print("Writing PGF file '%s'" % filename.resolve())
     f = geomfile.GeometryFile(filename, mode, sep=sep,**kargs)
     # TODO: shis option could goto into GeometryFile
     if shortlines:
@@ -943,7 +945,8 @@ def readGeomFile(filename,count=-1):
     If object names were stored in the file, they will be used as the keys.
     Else, default names will be provided.
     """
-    print("Reading PGF file '%s'" % os.path.abspath(filename))
+    filename = Path(filename)
+    print("Reading PGF file '%s'" % filename.resolve())
     f = geomfile.GeometryFile(filename, 'r')
     objects = f.read(count)
     return objects

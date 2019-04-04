@@ -58,10 +58,11 @@ if _bindir.endswith('pyformex'):
 
 try:
     import pyformex as pf
-except:
+except Exception as e:
     print("Could not import pyformex.")
     print("This probably means that pyFormex was not properly installed.")
-    raise
+    # print(e)
+    # raise e
 
 # set the pyformex executable
 pf.executable = pf.Path(sys.argv[1])
