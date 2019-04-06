@@ -425,23 +425,33 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return qtutils.Size(self)
 
 
-    def saneSize(self, width=0, height=0):
+    def saneSize(self, width=-1, height=-1):
         """Return a cleverly resized canvas size.
 
-        Parameters:
+        Computes a new size for the canvas, while trying to keep its
+        current aspect ratio. Specified positive values are returned
+        unchanged.
 
-        - `width`: int: requested width in pixels. Set automatically if <= 0.
-        - `height`: int: requested height in pixels. Set automatically if <= 0.
+        Parameters
+        ----------
+        width: int
+            Requested width of the canvas. If <=0, it is automatically
+            computed from height and canvas aspect ratio, or set equal to
+            canvas width.
+        height: int
+            Requested height of the canvas. If <=0, it is automatically
+            computed from width and canvas aspect ratio, or set equal to
+            canvas height.
 
-        Returns a tuple of positive integers (width,height).
+        Returns
+        -------
+        width: int
+            Adjusted canvas width.
+        height: int
+            Adjusted canvas height.
 
-        If both specified values are positive, returns the values unchanged.
-        If only one of the values is positive, returns that value unchanged,
-        while the other one is determined automatically from the aspect ratio
-        of the current canvas.
-        If both values are <=0, returns the current canvas size.
         """
-        if width<=0 or height <= 0:
+        if width <= 0 or height <= 0:
             wc,hc = self.getSize()
             if height > 0:
                 width = round(float(height)/hc*wc)
@@ -473,19 +483,35 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.resize(width, height)
 
 
-    def image(self,w=None,h=None,remove_alpha=True):
+    def image(self,w=-1,h=-1,remove_alpha=True):
         """Return the current OpenGL rendering in an image format.
 
-        Parameters:
+        Parameters
+        ----------
+        w: int
+            Requested width of the image (in pixels). If <=0, automatically
+            computed from height and canvas aspect ratio, or set equal to
+            canvas width.
+        h: int
+            Requested height of the image (in pixels). If <=0, automatically
+            computed from width and canvas aspect ratio, or set equal to
+            canvas height.
+        remove_alpha: bool
+            If True (default), the alpha channel is removed from the image.
 
-        - `w`, `h`: requested size (in pixels) of the image. The default
-          is to use the current canvas size. If only one is specified,
-          the aspect ratio of the current canvas is kept.
-        - `remove_alpha`: bool. If True (default), the alpha channel is
-          removed from the image.
+        Returns
+        -------
+        qim: QImage
+            The current OpenGL rendering as a QImage of the specified size.
 
-        Returns the current OpenGL rendering as a QImage of the specified
-        size.
+        Notes
+        -----
+        The returned image can be written directly to an image file with
+        ``qim.save(filename)``.
+
+        See Also
+        --------
+        rgb: returns the canvas rendering as a numpy ndarray
         """
         if remove_alpha:
             from pyformex.plugins.imagearray import removeAlpha
@@ -507,20 +533,32 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return qim
 
 
-    def rgb(self,w=None,h=None,remove_alpha=True):
+    def rgb(self,w=-1,h=-1,remove_alpha=True):
         """Return the current OpenGL rendering in an array format.
 
-        Parameters:
+        Parameters
+        ----------
+        w: int
+            Requested width of the image (in pixels). If <=0, automatically
+            computed from height and canvas aspect ratio, or set equal to
+            canvas width.
+        h: int
+            Requested height of the image (in pixels). If <=0, automatically
+            computed from width and canvas aspect ratio, or set equal to
+            canvas height.
+        remove_alpha: bool
+            If True (default), the alpha channel is removed from the image.
 
-        - `w`, `h`: requested size (in pixels) of the image. The default
-          is to use the current canvas size. If only one is specified,
-          the aspect ratio of the current canvas is kept.
-        - `remove_alpha`: bool. If True (default), the alpha channel is
-          removed from the image.
+        Returns
+        -------
+        ar: array
+            The current OpenGL rendering as a numpy array of type uint.
+            Its shape is (w,h,3) if remove_alpha is True (default)
+            or (w,h,4) if remove_alpha is False.
 
-        Returns the current OpenGL rendering as a numpy array of
-        type uint and shape (w,h,3) if remove_alpha is True (default)
-        or shape (w,h,4) if remove_alpha is False.
+        See Also
+        --------
+        image: return the current rendering as an image
         """
         from pyformex.plugins.imagearray import qimage2numpy
         qim = self.image(w,h,False)

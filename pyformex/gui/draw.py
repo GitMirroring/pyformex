@@ -495,8 +495,7 @@ def askDirname(path=None,change=True,byfile=False,caption=None):
             chdir(fn)
     pf.GUI.update()
     pf.app.processEvents()
-    # TODO: this should return a Path
-    return str(fn)
+    return Path(fn)
 
 
 def askImageFile(fn=None,compr=False):
@@ -508,16 +507,18 @@ def askImageFile(fn=None,compr=False):
 def checkWorkdir():
     """Ask the user to change the current workdir if it is not writable.
 
-    Returns True if the new workdir is writable.
+    Returns True if the current workdir is writable.
     """
-    # TODO: it would be better to test this by creating/deleting a tempfile in it
-    workdir = Path.cwd()
-    ok = os.access(str(workdir), os.W_OK | os.X_OK)
-    if not ok:
-        warning("Your current working directory (%s) is not writable. Change your working directory to a path where you have write permission." % workdir)
-        askDirname()
-        ok = os.access(str(Path.cwd()), os.W_OK | os.X_OK)
-    return ok
+    try:
+        tmpfile = utils.tempFile(dir='.')
+    except PermissionError:
+        warning("Your current working directory (%s) is not writable. Change your working directory to a path where you have write permission." % Path.cwd())
+        askDirname()   # this also changes the current workdir
+        try:
+            tmpfile = utils.tempFile(dir='.')
+        except PermissionError:
+            return False
+    return True
 
 
 logfile = None     # the log file
@@ -1613,16 +1614,17 @@ def draw(F, clear=None, **kargs):
     opts = Attributes(pf.canvas.drawoptions)
     opts.update(utils.selectDict(kargs,draw_options,remove=True))
 
-    # For simplicity of the code, put objects to draw always in a list
-    if isinstance(F, list):
-        FL = F
-        single = opts.single
-    else:
-        FL = [ F ]
+    # First try as a single drawable object
+    FL = drawn_as(F)
+    if FL is not None:
+        # For simplicity of the code, put the object always in a list
+        FL = [ FL ]
         single = True
+    else:
+        # First flatten the input (force list
+        FL = flatten(list(F))
+        single = opts.single
 
-    # Flatten the list, replacing named objects with their value
-    FL = flatten(FL)
     ntot = len(FL)
 
     # Transform to list of drawable objects

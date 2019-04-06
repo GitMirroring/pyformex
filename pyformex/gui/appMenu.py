@@ -492,7 +492,7 @@ class AppMenu(menu.Menu):
             print("I can only do this in 'App' mode, not 'Script' mode")
             return
 
-        print(startfrom,stopat,count)
+        print("%s, %s, %s" % (startfrom,stopat,count))
 
         pf.GUI.enableButtons(pf.GUI.actions, ['Stop'], True)
 
@@ -507,7 +507,7 @@ class AppMenu(menu.Menu):
             files = files[:count]
 
         tcount = len(files)
-        print(tcount,files)
+        print("%s %s" % (tcount,files))
 
         if tcount > 0:
             # Run these files

@@ -1,6 +1,6 @@
 from __future__ import absolute_import, division, print_function
 
-import os, sys, shutil
+import os, sys, shutil, tempfile
 
 PY2 = sys.hexversion < 0x03000000
 
@@ -271,6 +271,7 @@ class Path(str):
         """Return the size in bytes"""
         return self.stat().st_size
 
+
     def read_text(self):
         with self.open('r') as f:
             text = f.read()
@@ -285,15 +286,7 @@ class Path(str):
         import glob
         return [Path(i) for i in glob.glob(os.path.join(self,pattern))]
 
-    @classmethod
-    def cwd(clas):
-        return Path(os.getcwd())
-
-    @classmethod
-    def home(clas):
-        return Path(os.environ['HOME'])
-
-    def link(self,dst):
+    def symlink(self,dst):
         os.symlink(self,dst)
         return Path(dst)
 
@@ -302,7 +295,7 @@ class Path(str):
         return Path(dst)
 
     def copy(self,dst):
-        return Path(shutil.copy(self,dst))
+         return Path(shutil.copy(self,dst))
 
     def remove(self):
         """Like unlink, but silently ignores non-existing"""
@@ -315,6 +308,21 @@ class Path(str):
     def removeTree(self):
         shutil.rmtree(self)
 
+    def scandir(self):
+        return os.scandir(self)
+
+
+    @classmethod
+    def cwd(clas):
+        return Path(os.getcwd())
+
+    @classmethod
+    def home(clas):
+        return Path(os.environ['HOME'])
+
+    @classmethod
+    def tempdir(suffix=None, prefix=None, dir=None):
+        return tempfile.mkdtemp(suffix, prefix, dir)
 
 
 # os.stat() 	Path.owner(), Path.group()

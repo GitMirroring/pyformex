@@ -33,6 +33,7 @@ import os
 import numpy as np
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import fileread, filewrite, geomtools, inertia, utils
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity, connectedLineElems
@@ -2441,30 +2442,56 @@ Quality: %s .. %s
         return vox
 
 
-    def tetgen(self,quality=True,volume=None,filename=None,format='.off'):
-        """Create a tetrahedral mesh inside the surface
+    def tetgen(self,quality=2.0,volume=None,filename=None):
+        """Create a tetrahedral mesh inside the surface.
 
-        - `quality`: if True, the output will be a quality mesh
-          The circumradius-to-shortest-edge ratio can be constrained by
-          specifying a float value for quality (default is 2.0)
-          - `volume`: float: applies a maximum tetrahedron volume constraint
-        - `filename`: if specified, the surface model will be saved on this
-          file and the tetgen models will be named likewise. If unspecified,
-          temporary file names will be used.
+        This uses :func:`~plugins.tetgen.tetMesh` to generate a quality
+        tetrahedral mesh inside the surface. The surface should be a closed
+        manifold.
 
-        If the creation of the tetrahedral model is succesful, the
-        resulting tetrahedral mesh is returned.
+        Parameters
+        ----------
+        quality: float
+            The quality of the output tetrahedral mesh. The value is a
+            constraint on the circumradius-to-shortest-edge ratio. The
+            default (2.0) already provides a high quality mesh. Providing
+            a larger value will reduce quality but increase speed. With
+            quality=None, no quality constraint will be imposed.
+        volume: float, optional
+            If provided, applies a maximum tetrahedron volume constraint.
+        filename: :term:`path_like`
+            Specifies where the intermediate files will be stored.
+            The default will use a temporary directory which will be destroyed
+            after return. If the path of an existing directory is provided,
+            the files will be stored in that directory with a name 'surface.off'
+            for the original surface model and files 'surface.1.*' for the
+            generated tetrahedral model (in tetgen format).
+            If the path does not exist or is an existing file, the parent
+            directory should exist and files are stored with the given
+            file name as base. Existing files will be silently overwritten.
+
+        Returns
+        -------
+        Mesh
+            A tetrahedral Mesh (eltype='tet4') filling the input surface,
+            provided the :func:`~plugins.tetgen.tetMesh` function finished
+            succesfully.
+
         """
         from pyformex.plugins import tetgen
         if filename is None:
-            outputdir = utils.tempDir()
-            fn = os.path.join(outputdir, 'surface') + format
+            tempdir = utils.tempDir()
+            fn = Path(tempdir.name) / 'surface.off'
         else:
-            fn = filename
+            filename = Path(filename)
+            if filename.exists() and filename.is_dir():
+                fn = filename / 'surface.off'
+            elif filename.parent.exists():
+                fn = filename.with_suffix('.off')
+            else:
+                raise ValueError("Invalid filename specified: %s" % filename)
         self.write(fn)
         res = tetgen.tetMesh(fn, quality, volume)
-        if filename is None:
-            Path(outputdir).removeTree()
         return res['tetgen.ele']
 
 

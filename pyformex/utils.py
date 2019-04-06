@@ -1314,7 +1314,8 @@ def humanSize(size,units,ndigits=-1):
 
 
 tempFile = tempfile.NamedTemporaryFile
-tempDir = tempfile.mkdtemp
+tempDir = tempfile.TemporaryDirectory
+tempdir = tempfile.mkdtemp
 
 def tempName(*args,**kargs):
     """Create a temporary file.

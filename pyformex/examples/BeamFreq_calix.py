@@ -29,7 +29,7 @@ It requires an external program, calix, which can be downloaded from
 ftp://bumps.ugent.be/pub/calix/
 Make sure you have version 1.5-a8 or higher.
 
-See example BeamFreq fro a version that does not require calix.
+See example BeamFreq for a version that does not require calix.
 """
 from __future__ import absolute_import, division, print_function
 
@@ -153,7 +153,7 @@ stop
     savedir = os.getcwd()
     #    tmpdir = None
     #    if not checkWorkdir():
-    tmpdir = utils.tempDir()
+    tmpdir = utils.tempdir()
     chdir(tmpdir)
     print("Using a temporary directory: %s" % tmpdir)
 

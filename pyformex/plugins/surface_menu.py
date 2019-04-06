@@ -1180,6 +1180,7 @@ def create_volume():
         selection.set([])
         from . import geometry_menu as gm
         gm.selection.set(['tetmesh'])
+        print("Created and selected tetraeder mesh 'tetmesh'")
 
 
 def surface2abq():

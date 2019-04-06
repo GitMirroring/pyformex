@@ -75,7 +75,7 @@ def run():
     #except:
     #    return
     if not checkWorkdir():
-        chdir(utils.tempDir())
+        chdir(utils.tempdir())
     res = ask("""..
 
 Animals
