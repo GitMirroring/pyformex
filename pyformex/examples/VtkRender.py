@@ -28,18 +28,16 @@ of commands to remove any floating widget
 """
 from __future__ import absolute_import, division, print_function
 
-
 _status = 'flaky'
 _level = 'advanced'
 _topics = ['vtk','rendering']
 _techniques =  ['vtk','rendering']
 
 from pyformex.gui.draw import *
-from pyformex.plugins import vtk_itf
-vtk = vtk_itf.vtk
-
 from pyformex.arraytools import checkArray
 
+
+vtk = None
 ###
 #
 #  This gives a flaky user experience
@@ -96,6 +94,11 @@ def run():
     #     utils.requireModule('vtk')
     # except:
     #     return
+
+    # Defer import because it causes hanging if not properly succeeds
+    from pyformex.plugins import vtk_itf
+    global vtk
+    vtk = vtk_itf.vtk
     S = TriSurface.read(getcfg('datadir') / 'horse.off')
     pause(msg="Use the Play button to proceed, close the VTK window to finish.")
     renderVTK(S,color=[0.1,0.4,0.2],bkg=[0,0,0])

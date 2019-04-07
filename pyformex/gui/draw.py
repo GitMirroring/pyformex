@@ -31,6 +31,7 @@ to import it.
 from __future__ import absolute_import, division, print_function
 
 import os
+import logging
 import numpy as np
 from contextlib import contextmanager
 
@@ -657,13 +658,33 @@ def pause(timeout=None,msg=None):
     pf.GUI.drawlock.release()
 
 
-################### EXPERIMENTAL STUFF: AVOID! ###############
-
-
 def sleep(duration,granularity=0.01):
+    """Hold execution for some duration
+
+    This holds the execution of the thread where the function is
+    called for the specified time (in seconds).
+    """
     from pyformex.gui.drawlock import Repeater
     R = Repeater(None, duration, sleep=granularity)
     R.start()
+
+
+def do_after(sec,func):
+    """Call a function in another thread after a specified elapsed time.
+
+    Parameters
+    ----------
+    sec: float
+        Time in seconds to wait before starting the execution.
+        As the function will be executed in a separate thread,
+        the calling thread will immediately continue.
+    func: callable
+        The function (or bound method) to be called.
+    """
+    import threading
+    t = threading.Timer(sec, func)
+    t.start()
+    logging.info("Started timer for %s: %s" % (sec,func))
 
 
 ########################## print information ################################

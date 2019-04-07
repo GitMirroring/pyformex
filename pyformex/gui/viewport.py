@@ -30,6 +30,7 @@ implements a dynamic array of multiple canvases.
 """
 from __future__ import absolute_import, division, print_function
 
+import logging
 import math
 import numpy as np
 from OpenGL import GL
@@ -794,16 +795,19 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         pf.debug("START SELECTION DONE", pf.DEBUG.GUI)
 
 
-    def wait_selection(self,events=[]):
+    def wait_selection(self):
         """Wait for the user to interactively make a selection."""
         pf.debug("WAIT SELECTION", pf.DEBUG.GUI)
+        #logging.info("wait_selection: %s" % self.events)
         self.selection_timer = QtCore.QThread
         self.selection_busy = True
-        for event in events:
-            pf.app.sendEvent(self,event)
+        #logging.info("now entering wait")
         while self.selection_busy:
+            if self.events:
+                self.emit_events(self.events.pop(0))
             self.selection_timer.msleep(20)
             pf.app.processEvents()
+        #logging.info("Done waiting")
         pf.debug("WAIT SELECTION DONE", pf.DEBUG.GUI)
 
 
@@ -834,9 +838,16 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.selection_canceled = True
         self.selection_busy = False
 
+
     def cancel_selection(self):
         """Cancel an interactive picking mode and clear the selection."""
         self.accept_selection(clear=True)
+
+
+    def emit_events(self,events):
+        logging.info("sending events %s" % events)
+        for event in events:
+            pf.app.sendEvent(self,event)
 
 
     def pick(self,mode='actor',oneshot=False,func=None,filter=None,pickable=None,_rect=None):
@@ -876,15 +887,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.setFocus()
         self.selection_canceled = False
         self.start_selection(mode, filter, pickable)
+        self.events = []
         if _rect:
-            events = self.mouse_pick_simulate(*_rect)
-        else:
-            events = []
+            self.events.extend(self.mouse_rect_pick_events(_rect))
         while not self.selection_canceled:
-            if events:
-                self.wait_selection(events.pop(0))
-            else:
-                self.wait_selection()
+            self.wait_selection()
             if not self.selection_canceled:
                 # selection by mouse_picking
                 self.pick_func[self.pick_mode]()
@@ -946,14 +953,44 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.pick('numbers',*args,**kargs)
 
 
-    def mouse_pick_simulate(self,x0,y0,x1,y1):
-        """Emit the mouse button events to simulate picking rectangle"""
+    def mouse_rect_pick_events(self,rect=None):
+        """Create the events for a mouse rectangle pick.
+
+        Parameters
+        ----------
+        rect: tuple of ints, optional
+            A tuple (x0,y0,x1,y1) specifying the top left corner and the
+            bottom right corner of the rectangular are to be picked. Values
+            are in pixels relative to the canvas widget.
+            If not provided, the whole canvas area will be picked.
+
+        Returns
+        -------
+        list
+            A nested list of events. The list contains two sublists. The first
+            holds the events to make the rectangle pick:
+
+            - Press the left button mouse at (x0,y0).
+            - Move the mouse while holding the left button pressed to (x1,y1).
+            - Release the left mouse button at (x1,y1).
+
+            The second sublist holds the events to accept the picked area:
+
+            - Press the right mouse button at (x1,y1).
+            - Release the right mouse button at (x1,y1).
+
+        """
+        if rect is None:
+            x0,y0 = 0,0
+            x1,y1 = self.getSize()
+        else:
+            x0,y0,x1,y1 = rect
         event1 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress,QtCore.QPoint(x0,y0),QtCore.Qt.LeftButton,QtCore.Qt.LeftButton,QtCore.Qt.NoModifier)
         event2 = QtGui.QMouseEvent(QtCore.QEvent.MouseMove,QtCore.QPoint(x1,y1),QtCore.Qt.NoButton,QtCore.Qt.LeftButton,QtCore.Qt.NoModifier)
         event3 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease,QtCore.QPoint(x1,y1),QtCore.Qt.LeftButton,QtCore.Qt.NoButton,QtCore.Qt.NoModifier)
         event4 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress,QtCore.QPoint(x1,y1),QtCore.Qt.RightButton,QtCore.Qt.RightButton,QtCore.Qt.NoModifier)
         event5 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease,QtCore.QPoint(x1,y1),QtCore.Qt.RightButton,QtCore.Qt.NoButton,QtCore.Qt.NoModifier)
-        return [ [event1,event2,event3], [ event4, event5] ]
+        return [ [event1, event2, event3], [event4, event5] ]
 
 
 #################### Interactive drawing ####################################
@@ -1835,6 +1872,5 @@ Viewport %s;  Current:%s;  Settings:
         except:
             raise ValueError("Invalid Camera save file: %s" % filename)
         self.loadConfig(C)
-
 
 # End

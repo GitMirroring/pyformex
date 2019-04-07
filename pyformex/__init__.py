@@ -168,7 +168,8 @@ if os.path.exists(os.path.join(parentdir,'.git')):
 
 ########## start the logger ####################
 
-logging.basicConfig(filename='pyformex.log', filemode='w', format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
+
+logging.basicConfig(filename='pyformex.log', filemode='a', format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 #logger = logging.getLogger('pyformex')
 logger = logging
 logger.info("%s start on Python%s" % (fullVersion(), 2 if PY2 else 3))

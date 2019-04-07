@@ -39,6 +39,12 @@ from pyformex.gui.draw import *
 from pyformex.examples.WebGL import createGeometry
 
 
+def simulate_pick(rect=None):
+    """Create the events for picking the specified rectangle"""
+    events = pf.canvas.mouse_rect_pick_events(rect)
+    pf.canvas.events.extend(events)
+
+
 def run():
     reset()
     clear()
@@ -56,14 +62,16 @@ def run():
     actors = draw(objects)
     zoomAll()
 
-    # TODO: We should add a timer here to emit a CANCEL or DONE
-    # after the input timeout
-
-
     # pick elements
+    if pf.GUI.runallmode:
+        # Start an autopick function
+        do_after(2,simulate_pick)
     pick('element',prompt="Pick elements and notice that the cone is not pickable")
 
     # force pick from sphere and cone!
+    if pf.GUI.runallmode:
+        # Start an autopick function
+        do_after(2,simulate_pick)
     pick('element',pickable=actors[:2],prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
 
 

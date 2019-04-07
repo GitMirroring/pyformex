@@ -498,6 +498,8 @@ class Gui(QtWidgets.QMainWindow):
         # Drawing lock
         self.drawwait = pf.cfg['draw/wait']
         self.drawlock = drawlock.DrawLock()
+        # Runall mode register
+        self.runallmode = False
 
         # Materials and Lights database
         self.materials = canvas.createMaterials()

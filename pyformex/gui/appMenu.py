@@ -513,6 +513,7 @@ class AppMenu(menu.Menu):
             # Run these files
             print("Running %s applications from '%s'" % (len(files),self.title()))
             print(files)
+            pf.GUI.runallmode = True
             save = widgets.input_timeout
             pf.GUI.drawlock.free()
             widgets.input_timeout = 1.0
@@ -532,6 +533,8 @@ class AppMenu(menu.Menu):
             finally:
                 widgets.input_timeout = save
                 pf.GUI.drawlock.allow()
+                pf.GUI.runallmode = False
+
 
         # if room for more, recurse into submenus
         if recursive and (count < 0 or tcount < count):
@@ -578,12 +581,6 @@ class AppMenu(menu.Menu):
         i = random.randint(0, len(self.files)-1)
         self.runAll(first=i, count=1)
 
-#
-# TODO: the following examples currently pause indefinitely
-#       when running with the timeout feature:
-#       ColorScale, Curves, NurbsCurve, OpticalIllusions, Rubik
-#       SuperShape, Sweep, TestDraw
-#       This is likely related to the scriptlock feature
 
     def runAllApps(self):
         from pyformex.gui import draw
@@ -601,7 +598,6 @@ class AppMenu(menu.Menu):
         self.runAll(**res)
         timeout(False)
         print("Finished running all examples")
-
 
 
     def reload(self):

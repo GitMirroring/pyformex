@@ -30,6 +30,8 @@ Qt widgets directly.
 """
 from __future__ import absolute_import, division, print_function
 
+import logging
+
 import pyformex as pf
 from pyformex import Path
 from pyformex.mydict import Dict
@@ -110,16 +112,27 @@ def maxWinSize():
 def addTimeOut(widget,timeout=None,timeoutfunc=None):
     """Add a timeout to a widget.
 
-    - `timeoutfunc` is a callable. If None it will be set to the widget's
-      `timeout` method if one exists.
-    - `timeout` is a float value. If None, it will be set to to the global
-      `input_timeout`.
+    This enables calling a function or a widget method after a specified
+    time has elapsed.
 
-    If timeout is positive, a timer will be installed into the widget which
+    Parameters
+    ----------
+    widget: QWidget
+        The widget to set the timeout function for.
+    timeoutfunc: callable, optional
+        Function to be called after the widget times out.
+        If None, and the widget has a `timeout` method, that will be used.
+    timeout: float, optional
+        The time in seconds to wait before calling the timeout function.
+        If None, it will be set to to the global :attr:`widgets.input_timeout`.
+
+    Notes
+    -----
+    If timeout is positive, a timer is installed into the widget which
     will call the `timeoutfunc` after `timeout` seconds have elapsed.
     The `timeoutfunc` can be any callable, but usually will emit a signal
     to make the widget accept or reject the input. The timeoutfunc will not
-    be called is if the widget is destructed before the timer has finished.
+    be called if the widget is destructed before the timer has finished.
     """
     if timeout is None:
         timeout = input_timeout
@@ -129,14 +142,13 @@ def addTimeOut(widget,timeout=None,timeoutfunc=None):
     try:
         timeout = float(timeout)
         if timeout >= 0.0:
-            pf.debug("ADDING TIMEOUT %s,%s" % (timeout, timeoutfunc))
+            logging.info("Adding timeout %ss: %s" % (timeout, timeoutfunc))
             timer = QtCore.QTimer()
             timer.timeout.connect(timeoutfunc)
             timer.setSingleShot(True)
-            timeout = int(1000*timeout)
+            timeout = int(1000*timeout) # time count in milliseconds
             timer.start(timeout)
             widget.timer = timer  # make sure this timer stays alive
-            pf.debug("TIMER STARTED")
     except:
         raise
         #raise ValueError("Could not start the timeout timer"
