@@ -59,7 +59,7 @@ def catchAndDisplay(expression):
     """Catch stdout from a Python expression and display it in a window."""
     save = sys.stdout
     try:
-        f = utils.tempFile(delete=True)
+        f = utils.TempFile(delete=True)
         sys.stdout = f
         eval(expression)
         f.seek(0)

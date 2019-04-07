@@ -1312,10 +1312,54 @@ def humanSize(size,units,ndigits=-1):
 ## Temporary Files ##
 #####################
 
+if pf.PY2:
 
-tempFile = tempfile.NamedTemporaryFile
-tempDir = tempfile.TemporaryDirectory
-tempdir = tempfile.mkdtemp
+    class TempDir(object):
+        """A temporary directory that can be used as a context manager."""
+
+        def __init__(self, suffix='', prefix='tmp', dir=None):
+            self.path = Path(tempfile.mkdtemp(suffix, prefix, dir))
+
+        @property
+        def name(self):
+            return str(self.path)
+
+        def __repr__(self):
+            return "<{} {!r}>".format(self.__class__.__name__, self.name)
+
+        def __enter__(self):
+            return self.path
+
+        def __exit__(self, exc, value, tb):
+            self.cleanup()
+
+        def cleanup(self):
+            self.path.removeTree()
+
+else:
+
+    class TempDir(tempfile.TemporaryDirectory):
+        """A temporary directory that can be used as a context manager.
+
+        This is different from tempfile.TemporaryDirectory in that
+        the context manager returns a Path instead of a str.
+
+        Also, you can access the directory name with .name or .path,
+        returning a str or Path respectively.
+        """
+
+        def __init__(self, suffix=None, prefix=None, dir=None):
+            super().__init__(suffix, prefix, dir)
+
+        @property
+        def path(self):
+            return Path(self.name)
+
+        def __enter__(self):
+            return self.path
+
+TempFile = tempfile.NamedTemporaryFile
+
 
 def tempName(*args,**kargs):
     """Create a temporary file.
@@ -1639,7 +1683,7 @@ def gunzip(filename,unzipped=None,remove=True,compr='gz'):
     if unzipped:
         fil = open(unzipped, 'wb')
     else:
-        fil = tempFile(prefix='gunzip-', delete=False)
+        fil = TempFile(prefix='gunzip-', delete=False)
         unzipped = fil.name
     fil.write(gz.read())
     gz.close()
@@ -1760,7 +1804,7 @@ class File(object):
         else:
             # Open a compressed file in write mode
             # - open a temporary file (to be compressed after closing)
-            self.tmpfile = tempFile(prefix='File-', delete=False)
+            self.tmpfile = TempFile(prefix='File-', delete=False)
             self.tmpname = self.tmpfile.name
             self.file = self.tmpfile.file
 

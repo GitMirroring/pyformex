@@ -27,11 +27,9 @@ This module provides access to GTS from insisde pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
-
 import pyformex as pf
 from pyformex.coords import *
 from pyformex import utils
-import os
 from pyformex.multi import multitask
 
 # No warning when in sphinx/docmodule mode
@@ -75,20 +73,30 @@ def boolean(self,surf,op,check=False,verbose=False):
     The boolean operations are set operations on the enclosed volumes:
     union('+'), difference('-') or intersection('*').
 
-    Parameters:
+    Parameters
+    ----------
+    surf: TriSurface
+        Another TriSurface that is a closed manifold surface.
+    op: '+', '-' or '*'
+        The boolean operation to perform: union('+'), difference('-')
+        or intersection('*').
+    check: bool
+        If True, a check is done that the surfaces are not self-intersecting;
+        if one of them is, the set of self-intersecting faces is written
+        (as a GtsSurface) on standard output
+    verbose: bool
+         If True, print statistics about the surface.
 
-    - `surf`: a closed manifold surface
-    - `op`: boolean operation: one of '+', '-' or '*'.
-    - `filt`: a filter command to be executed on the gtsset output
-    - `ext`: extension of the result file
-    - `check`: boolean: check that the surfaces are not self-intersecting;
-      if one of them is, the set of self-intersecting faces is written
-      (as a GtsSurface) on standard output
-    - `verbose`: boolean: print statistics about the surface
+    Returns
+    -------
+    TriSurface
+        A closed manifold TriSurface that is the volume union, difference or
+        intersection of self with surf.
 
-    Returns: a closed manifold TriSurface
-
-    .. note: This uses the external command 'gtsset'
+    Note
+    ----
+    This method uses the external command 'gtsset' and will not run if
+    it is not installed (available from pyformex/extras).
     """
     return self.gtsset(surf, op, filt = '', ext='.gts', check=check, verbose=verbose)
 
@@ -114,12 +122,14 @@ def intersection(self,surf,check=False,verbose=False):
     return self.gtsset(surf, op='*', ext='.list', curve=True, check=check, verbose=verbose)
 
 
-def gtsset(self,surf,op,filt='',ext='.tmp',curve=False,check=False,verbose=False):
+def gtsset(self,surf,op,filt='',ext='',curve=False,check=False,verbose=False):
     """_Perform the boolean/intersection methods.
 
     See the boolean/intersection methods for more info.
     Parameters not explained there:
 
+    - `filt`: a filter command to be executed on the gtsset output
+    - `ext`: extension of the result file
     - curve: if True, an intersection curve is computed, else the surface.
 
     Returns the resulting TriSurface (curve=False), or a plex-2 Formex
@@ -135,30 +145,29 @@ def gtsset(self,surf,op,filt='',ext='.tmp',curve=False,check=False,verbose=False
         options += ' -s'
     if not verbose:
         options += ' -v'
-    tmp = utils.tempFile(suffix='.gts').name
-    tmp1 = utils.tempFile(suffix='.gts').name
-    tmp2 = utils.tempFile(suffix=ext).name
-    print("Writing temp file %s" % tmp)
-    self.write(tmp, 'gts')
-    print("Writing temp file %s" % tmp1)
-    surf.write(tmp1, 'gts')
-    print("Performing boolean operation")
-    cmd = "gtsset %s %s %s %s %s" % (options, op, tmp, tmp1, filt)
-    P = utils.system(cmd, stdout=open(tmp2, 'w'))
-    os.remove(tmp)
-    os.remove(tmp1)
-    if P.sta or verbose:
-        print(P.out)
-    if P.sta:
-        print(P.err)
-        return None
-    print("Reading result from %s" % tmp2)
-    if curve:
-        res = read_gts_intersectioncurve(tmp2)
-    else:
-        res = TriSurface.read(tmp2)
-    os.remove(tmp2)
-    return res
+    with utils.TempDir() as tmpdir:
+        tmp = tmpdir / 'surface1.gts'
+        tmp1 = tmpdir / 'surface2.gts'
+        tmp2 = tmpdir / ('result'+ext)
+        #print("Writing temp file %s" % tmp)
+        self.write(tmp, 'gts')
+        #print("Writing temp file %s" % tmp1)
+        surf.write(tmp1, 'gts')
+        print("Performing boolean operation")
+        cmd = "gtsset %s %s %s %s %s" % (options, op, tmp, tmp1, filt)
+        P = utils.system(cmd, stdout=open(tmp2, 'w'))
+        if P.sta or verbose:
+            print(P.out)
+        if P.sta:
+            print(P.err)
+            return None
+        #print("Reading result from %s" % tmp2)
+        if curve:
+            res = read_gts_intersectioncurve(tmp2)
+        else:
+            res = TriSurface.read(tmp2)
+        return res
+
 
 # TODO: change pts to a Coords
 def gtsinside(self,pts,dir=0):
@@ -170,32 +179,29 @@ def gtsinside(self,pts,dir=0):
     Returns a list of point numbers that are inside.
     This is not intended to be used directly. Use inside instead
     """
-    import os
     S = self.rollAxes(dir)
     P = pts.rollAxes(dir)
-    tmp = utils.tempFile(suffix='.gts').name
-    tmp1 = utils.tempFile(suffix='.dta').name
-    tmp2 = utils.tempFile(suffix='.out').name
-    #print("Writing temp file %s" % tmp)
-    S.write(tmp, 'gts')
-    #print("Writing temp file %s" % tmp1)
-    with open(tmp1, 'w') as f:
-        P.coords.tofile(f, sep=' ')
-        f.write('\n')
+    with utils.TempDir() as tmpdir:
+        tmp = tmpdir / 'surface.gts'
+        tmp1 = tmpdir / 'points.dta'
+        tmp2 = tmpdir / 'result.out'
+        #print("Writing temp file %s" % tmp)
+        S.write(tmp, 'gts')
+        #print("Writing temp file %s" % tmp1)
+        with open(tmp1, 'w') as f:
+            P.coords.tofile(f, sep=' ')
+            f.write('\n')
 
-    #print("Performing inside testing")
-    cmd = "gtsinside %s %s" % (tmp, tmp1)
-    P = utils.command(cmd, stdout=open(tmp2, 'w'))
-    os.remove(tmp)
-    os.remove(tmp1)
-    if P.sta:
-        #print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
-        print(P.out)
-        return None
-    #print("Reading results from %s" % tmp2)
-    ind = fromfile(tmp2, sep=' ', dtype=Int)
-    os.remove(tmp2)
-    return ind
+        #print("Performing inside testing")
+        cmd = "gtsinside %s %s" % (tmp, tmp1)
+        P = utils.command(cmd, stdout=open(tmp2, 'w'))
+        if P.sta:
+            #print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
+            print(P.out)
+            return None
+        #print("Reading results from %s" % tmp2)
+        ind = fromfile(tmp2, sep=' ', dtype=Int)
+        return ind
 
 
 def inside(self,pts,atol='auto',multi=True):

@@ -2480,8 +2480,8 @@ Quality: %s .. %s
         """
         from pyformex.plugins import tetgen
         if filename is None:
-            tempdir = utils.tempDir()
-            fn = Path(tempdir.name) / 'surface.off'
+            tmpdir = utils.TempDir()
+            fn = Path(tmpdir.name) / 'surface.off'
         else:
             filename = Path(filename)
             if filename.exists() and filename.is_dir():

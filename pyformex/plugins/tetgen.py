@@ -515,8 +515,8 @@ def tetgenConvexHull(pts):
     If all points are on the same plane there is no convex hull.
 
     """
-    with utils.tempDir() as tempdir:
-        fn = tempdir / 'convexhull.node'
+    with utils.TempDir() as tmpdir:
+        fn = tmpdir / 'convexhull.node'
         writeNodes(fn, coords=pts, offset=0)
         P = utils.command('tetgen %s' % fn)
         if P.sta:
@@ -535,8 +535,8 @@ def checkSelfIntersectionsWithTetgen(self,verbose=False):
 
     Returns pairs of intersecting triangles
     """
-    with utils.tempDir() as tempdir:
-        fn = tempdir / 'surface'
+    with utils.TempDir() as tmpdir:
+        fn = tmpdir / 'surface'
         writeSurface(fn, self.coords, self.elems)
         options = '-V' if verbose else ''
         cmd = "tetgen -d %s %s" % (options,fn)

@@ -99,8 +99,8 @@ def centerline(self,seedselector='pickpoint',sourcepoints=[],
     from pyformex.plugins.curve import PolyLine
     from pyformex.plugins.vtk_itf import readVTKObject,writeVTP
 
-    tmp1 = utils.tempFile(suffix='.vtp').name
-    tmp2 = utils.tempFile(suffix='.vtp').name
+    tmp1 = utils.TempFile(suffix='.vtp').name
+    tmp2 = utils.TempFile(suffix='.vtp').name
 
     print("Writing temp files %s"%tmp1)
     writeVTP(tmp1,self)
@@ -177,8 +177,8 @@ def distance2centerlines(S):
 
     Retuns an array of  scalar distances for all nodes of S.
     """
-    tmp = utils.tempFile(suffix='.vtp').name
-    tmp1 = utils.tempFile(suffix='.vtp').name
+    tmp = utils.TempFile(suffix='.vtp').name
+    tmp1 = utils.TempFile(suffix='.vtp').name
     S.write(tmp, 'vtp')
 
     cmd = "vmtk vmtksurfacereader -ifile %s --pipe vmtkcenterlines -endpoints 1  -seedselector profileidlist -sourceids 0\
@@ -278,8 +278,8 @@ def remesh(self,elementsizemode='edgelength',edgelength=None,
             raise ValueError('conformal should be either None, border or regionsborder')
 
     from pyformex.plugins.vtk_itf import writeVTP, checkClean, readVTKObject
-    tmp = utils.tempFile(suffix='.vtp').name
-    tmp1 = utils.tempFile(suffix='.vtp').name
+    tmp = utils.TempFile(suffix='.vtp').name
+    tmp1 = utils.TempFile(suffix='.vtp').name
     fielddata, celldata, pointdata = {}, {}, {}
     cmd = 'vmtk vmtksurfaceremeshing -ifile %s -ofile %s'  % (tmp, tmp1)
     if elementsizemode == 'edgelength':
@@ -338,9 +338,9 @@ def vmtkDistanceOfSurface(self, S, tryfixsign=True):
     The option tryfixsign has been added to solve this bug by letting pyFormex re-computing the dot product.
     However, some wrong sign may still be wrong.
     """
-    tmp = utils.tempFile(suffix='.vtp').name
-    tmp1 = utils.tempFile(suffix='.vtp').name
-    tmp2 = utils.tempFile(suffix='.vtp').name
+    tmp = utils.TempFile(suffix='.vtp').name
+    tmp1 = utils.TempFile(suffix='.vtp').name
+    tmp2 = utils.TempFile(suffix='.vtp').name
     S.write(tmp, 'vtp')
     self.write(tmp1, 'vtp')
     cmd = 'vmtk vmtksurfacedistance -ifile %s -rfile %s -distancevectorsarray vdist -signeddistancearray sdist -ofile %s' % (tmp, tmp1, tmp2)

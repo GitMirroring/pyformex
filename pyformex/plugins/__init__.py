@@ -34,11 +34,6 @@ import pyformex as pf
 if pf.PY3:
     from importlib import reload
 
-# The following imports help with reading back old projects
-# (We moved these modules from plugins to core)
-#from pyformex import project
-#from pyformex import mesh
-
 
 def load(plugin):
     """Load the named plugin"""
@@ -63,17 +58,6 @@ def find_plugin_menus():
     """Return a list of plugin menus in the pyFormex 'plugins' directory.
 
     """
-    ## import os
-    ## import utils
-    ## plugindir = os.path.join(pf.cfg['pyformexdir'],'plugins')
-    ## files = utils.listTree(plugindir,listdirs=False,excludedirs=['.*'],includefiles=['.*_menu.py$'])
-    ## files = [ os.path.basename(f) for f in files ]
-    ## files = [ os.path.splitext(f)[0] for f in files ]
-    ## print files
-    ## return files
-    ## #
-    ## # This will be replaced with a directory search
-    ## #
     # We prefer a fixed order of plugin menus
     return [
         'geometry_menu',

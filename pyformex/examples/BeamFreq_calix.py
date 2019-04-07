@@ -149,55 +149,45 @@ user printf '(5g13.4)' DISPL $17
 file close $17
 stop
 """
-    import os
-    savedir = os.getcwd()
-    #    tmpdir = None
-    #    if not checkWorkdir():
-    tmpdir = utils.tempdir()
-    chdir(tmpdir)
-    print("Using a temporary directory: %s" % tmpdir)
+    savedir = Path.cwd()
+    with utils.TempDir() as tmpdir:
+        chdir(tmpdir)
+        print("Using a temporary directory: %s" % tmpdir)
 
-    fil = open('temp.dta', 'w')
-    fil.write(s)
-    fil.close()
+        Path('temp.dta').write_text(s)
 
-    if verbose:
-        # show calix input data
-        showFile('temp.dta')
+        if verbose:
+            # show calix input data
+            showFile('temp.dta')
 
-    # run calix
-    cmd = "calix temp.dta temp.res"
-    if os.path.exists('test.out'):
-        os.remove('test.out')
+        # run calix
+        cmd = "calix temp.dta temp.res"
+        Path('test.out').remove()
 
-    P = utils.command(cmd)
+        P = utils.command(cmd)
 
-    if verbose:
-        # show calix output
-        showText(P.out)
-        showFile('temp.res')
-        showFile('test.out')
+        if verbose:
+            # show calix output
+            showText(P.out)
+            showFile('temp.res')
+            showFile('test.out')
 
-    # read results from eigenvalue analysis
-    fil = open('test.out', 'r')
-    nnod, ndof = fromfile(fil, sep=' ', count=2, dtype=int)
-    eig = fromfile(fil, sep=' ', count=4*ndof).reshape(ndof, 4)
+        # read results from eigenvalue analysis
+        with open('test.out', 'r') as fil:
+            nnod, ndof = fromfile(fil, sep=' ', count=2, dtype=int)
+            eig = fromfile(fil, sep=' ', count=4*ndof).reshape(ndof, 4)
+            nshow = min(nshow, ndof)
+            freq = eig[:nshow, 2]
+            basefreq = freq[0]
+            print("Frequencies: %s" % freq)
+            print("Multipliers: %s" % (freq/freq[0]))
 
-    nshow = min(nshow, ndof)
-    freq = eig[:nshow, 2]
-    basefreq = freq[0]
-    print("Frequencies: %s" % freq)
-    print("Multipliers: %s" % (freq/freq[0]))
+            a = fromfile(fil, sep=' ',).reshape(-1, nnod, 6)
+            # print a.shape
+            # remove the extra node
+            a = a[:, :-1,:]
 
-    a = fromfile(fil, sep=' ',).reshape(-1, nnod, 6)
-    # print a.shape
-    # remove the extra node
-    a = a[:, :-1,:]
-
-    chdir(savedir)
-    if not keep:
-        print("Removing temporary directory: %s" % tmpdir)
-        Path(tmpdir).removeTree()
+        chdir(savedir)
 
 
 def drawDeformed(M, u, r):

@@ -38,6 +38,7 @@ from distutils.version import LooseVersion as SaneVersion
 from collections import OrderedDict
 
 import pyformex as pf
+from pyformex import Path
 
 # Python modules we know how to use
 # Do not include pyformex or python here: they are predefined
@@ -414,7 +415,7 @@ def Shaders():
     from pyformex import utils
     files = utils.listTree(pf.cfg['shaderdir'],listdirs=False, sorted=True,
         includefiles=['vertex_shader_.*\.c$', 'fragment_shader_.*\.c$'])
-    files = [ os.path.basename(f) for f in files ]
+    files = [ f.name for f in files ]
     vshaders = [ f[14:-2] for f in files if f.startswith('v') ]
     fshaders = [ f[16:-2] for f in files if f.startswith('f') ]
     shaders = set(vshaders) & set(fshaders)
@@ -680,8 +681,8 @@ def readSoftware(fn,mode='python'):
     - `mode` = 'pickle': binary
     """
     from pyformex import config
+    #fn = Path(fn)
     if mode == 'python':
-        print((os.path.abspath(fn)))
         with open(fn, 'r') as fil:
             exec(fil.read())
     elif mode == 'config':

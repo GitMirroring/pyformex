@@ -511,12 +511,12 @@ def checkWorkdir():
     Returns True if the current workdir is writable.
     """
     try:
-        tmpfile = utils.tempFile(dir='.')
+        tmpfile = utils.TempFile(dir='.')
     except PermissionError:
         warning("Your current working directory (%s) is not writable. Change your working directory to a path where you have write permission." % Path.cwd())
         askDirname()   # this also changes the current workdir
         try:
-            tmpfile = utils.tempFile(dir='.')
+            tmpfile = utils.TempFile(dir='.')
         except PermissionError:
             return False
     return True
