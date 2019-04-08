@@ -29,11 +29,11 @@ a triangulated surface.
 """
 from __future__ import absolute_import, division, print_function
 
-import os
 import numpy as np
 
 import pyformex as pf
 from pyformex import Path
+from pyformex import arraytools as at
 from pyformex import fileread, filewrite, geomtools, inertia, utils
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity, connectedLineElems
@@ -48,12 +48,8 @@ from pyformex.arraytools import *
 #   not in Debian package: gtssplit gtscoarsen gtsrefine gtssmooth gtsinside
 #
 
-# Conversion of surface file formats
-
-
-
 #
-# BV: the following functions have to be checked for their need
+# TODO: the following functions have to be checked for their need
 # and opportunity, and replaced by more general infrastrucuture
 #
 def adjacencyArrays(elems,nsteps=1):
@@ -124,38 +120,57 @@ def adjacencyArrays(elems,nsteps=1):
 # TODO: this should unzip compressed input files and zip compressed output
 #
 def stlConvert(stlname,outname=None,binary=False,options='-d'):
-    """Transform an .stl file to .off or .gts or binary .stl format.
+    """Convert an .stl file to .off or .gts or binary .stl format.
 
-    Parameters:
+    Parameters
+    ----------
+    stlname: :term:`path_like`
+        Name of an existing .stl file (either ascii or binary).
+    outname: str or Path
+        Name or suffix of the output file. The suffix defines the format
+        and should be one of '.off', '.gts', '.stl', '.stla', or .stlb'.
+        If a suffix only is given (other than '.stl'), then the outname
+        will be constructed by changing the suffix of the input ``stlname``.
+        If not specified, the suffix of the configuration variable
+        'surface/stlread' is used.
+    binary: bool
+        Only used if the extension of ``outname`` is '.stl'. Defines whether
+        the output format is a binary or ascii STL format.
+    options: str
 
-    - `stlname`: name of an existing .stl file (either ascii or binary).
-    - `outname`: name of the output file. The extension defines the format
-      and should be one of '.off', '.gts', '.stl', '.stla', or .stlb'.
-      As a convenience, if a file extension only is given (other than '.stl'),
-      then the outname will be constructed by changing the extension of the
-      input `stlname`.
-    - `binary`: if the extension of `outname` is '.stl', defines whether
-      the output format is a binary or ascii STL format.
+    Returns
+    -------
+    outname: Path
+        The name of the output file.
+    status: int
+        The exit status (0 if succesfull) of the conversion program.
+    stdout: str
+        The output of running the conversion program or a
+        'file is already up to date' message.
 
+    Notes
+    -----
     If the outname file exists and its mtime is more recent than the stlname,
-    the outname file is considered uptodate and the conversion program will
+    the outname file is considered up to date and the conversion program will
     not be run.
 
     The conversion program will be choosen depending on the extension.
     This uses the external commands 'admesh' or 'stl2gts'.
 
-    The return value is a tuple of the output file name, the conversion
-    program exit code (0 if succesful) and the stdout of the conversion
-    program (or a 'file is already uptodate' message).
     """
-    if not outname:
-        outname = pf.cfg['surface/stlread'] # '.off'
-    if outname.startswith('.'):
-        outname = utils.changeExt(stlname, outname)
-    if os.path.exists(outname) and utils.mtime(stlname) < utils.mtime(outname):
+    stlname = Path(stlname)
+    if outname is None:
+        outname = pf.cfg['surface/stlread']
+    outname = Path(outname)
+    if outname.suffix == '' and outname.name.startswith('.'):
+        # It is considered as a suffix only
+        outname = stlname.with_suffix(outname)
+        if outname.resolve() == stlname.resolve():
+            raise ValueError("stlname and outname resolve to the same file")
+    if outname.exists() and stlname.mtime() < outname.mtime():
         return outname, 0, "File '%s' seems to be up to date" % outname
 
-    ftype = utils.fileTypeFromExt(outname)
+    ftype = outname.suffix.strip('.')
     if ftype == 'stl' and binary:
         ftype = 'stlb'
 
@@ -176,8 +191,8 @@ def stlConvert(stlname,outname=None,binary=False,options='-d'):
     P = utils.command(cmd, shell=True)
     return outname, P.sta, P.out
 
-# Input of surface file formats
 
+# Input of surface file formats
 
 def read_stl(fn,intermediate=None):
     """Read a surface from .stl file.
@@ -224,6 +239,7 @@ def curvature(coords,elems,edges,neighbours=1):
     p = coords
     n = geomtools.averageNormals(coords, elems, atNodes=True)
     # double-precision: this will allow us to check the sign of the angles
+    # BV: why is double precision needed to check a sign???
     p = p.astype(float64)
     n = n.astype(float64)
     vp = p[adj] - p[:, newaxis]
@@ -278,13 +294,13 @@ def curvature(coords,elems,edges,neighbours=1):
     k1 = H+sqrt(H**2-K)
     k2 = H-sqrt(H**2-K)
     theta0 = 0.5*arcsin(b/(k2-k1))
-    w = apply_along_axis(np.isclose, 0, -b, 2*(k2-k1)*cos(theta0)*sin(theta0))
+    w = np.apply_along_axis(np.isclose, 0, -b, 2*(k2-k1)*cos(theta0)*sin(theta0))
     theta0[w] = pi-theta0[w]
     e1 = cos(theta0)[:, newaxis]*tmax1+sin(theta0)[:, newaxis]*tmax2
     e2 = cos(theta0)[:, newaxis]*tmax2-sin(theta0)[:, newaxis]*tmax1
     # calculate the shape index and curvedness
     S = 2./pi*arctan((k1+k2)/(k1-k2))
-    C = square((k1**2+k2**2)/2)
+    C = np.square((k1**2+k2**2)/2)
     return K, H, S, C, k1, k2, e1, e2
 
 
@@ -292,43 +308,54 @@ def curvature(coords,elems,edges,neighbours=1):
 
 
 def fillBorder(border,method='radial',dir=None):
-    """Create a surface inside a given closed border line.
+    """Create a triangulated surface inside a given closed polygonal line.
 
-    The border line is a closed polygonal line and can be specified as
-    one of the following:
+    Parameters
+    ----------
+    border: :class:`PolyLine`, :class:`Mesh` or :class:`Coords`
+        A closed polygonal line that forms the border of the triangulated
+        surface to be created. The polygon does not have to be planar.
+        The line can be provided as one of the following:
 
-    - a closed PolyLine,
-    - a 2-plex Mesh, with a Connectivity table such that the elements
-      in order form a closed polyline,
-    - a simple Coords specifying the subsequent vertices of the polygonal
-      border line.
+        - a closed PolyLine,
+        - a 2-plex Mesh, with a Connectivity table such that the elements
+          in the specified order form a closed polyline,
+        - a simple Coords holding the subsequent vertices of the polygonal
+          border line.
+    method: str
+        Specifies the algorithm to be used to fill the polygon. Currently
+        available are:
 
-    The return value is a TriSurface filling the hole inside the border.
+        - 'radial': this method adds a central point and connects all border
+          segments with the center to create triangles.
+        - 'border': this method creates subsequent triangles by connecting the
+          endpoints of two consecutive border segments and thus works its way
+          inwards until the hole is closed. Triangles are created at the line
+          segments that form the smallest angle.
 
-    There are currently two fill methods available:
+        See also Notes below.
 
-    - 'radial': this method adds a central point and connects all border
-      segments with the center to create triangles.
-    - 'border': this method creates subsequent triangles by connecting the
-      endpoints of two consecutive border segments and thus works its way
-      inwards until the hole is closed. Triangles are created at the line
-      segments that form the smallest angle.
+    Returns
+    -------
+    TriSurface
+        A TriSurface filling the hole inside the border.
 
+    Notes
+    -----
     The 'radial' method produces nice results if the border is relative smooth,
     nearly convex and nearly planar. It adds an extra point though, which may
     be unwanted. On irregular 3D borders there is a high change that the
-    result contains intersecting triangles.
+    resulting TriSurface contains intersecting triangles.
 
-    This 'border' method is slower on large borders, does not introduce any
+    The 'border' method is slower on large borders, does not introduce any
     new point and has a better chance of avoiding intersecting triangles
     on irregular 3D borders.
 
-    The resulting surface can be checked for intersecting triangles by the
+    The resulting surface can be checked for intersecting triangles with the
     :meth:`check` method.
 
-    .. note :: Because the 'border' does not create any new points, the
-      returned surface will use the same point coordinate array as the input
-      object.
+    Because the 'border' does not create any new points, the returned surface
+    can use the same point coordinate array as the input object.
     """
     from pyformex.plugins.curve import PolyLine
     if isinstance(border, Mesh) and border.nplex()==2:
@@ -346,7 +373,7 @@ def fillBorder(border,method='radial',dir=None):
         raise ValueError("Expected a 2-plex Mesh, a PolyLine or a Coords array as first argument")
 
     if elems is None:
-        elems = arange(coords.shape[0])
+        elems = np.arange(coords.shape[0])
 
     n = elems.shape[0]
     if n < 3:
@@ -354,17 +381,18 @@ def fillBorder(border,method='radial',dir=None):
 
     if method == 'radial':
         coords = Coords.concatenate([coords, coords.center()])
-        elems = column_stack([elems, roll(elems, -1), n*ones(elems.shape[0], dtype=Int)])
+        elems = np.column_stack([elems, np.roll(elems, -1),
+                                 n*np.ones(elems.shape[0], dtype=at.Int)])
 
     elif method == 'border':
         # creating elems array at once (more efficient than appending)
-        tri = -ones((n-2, 3), dtype=Int)
+        tri = -np.ones((n-2, 3), dtype=at.Int)
         # compute all internal angles
         x = coords[elems]
-        e = arange(n)
-        v = roll(x, -1, axis=0) - x
-        v = normalize(v)
-        c = vectorPairCosAngle(roll(v, 1, axis=0), v)
+        e = np.arange(n)
+        v = np.roll(x, -1, axis=0) - x
+        v = at.normalize(v)
+        c = at.vectorPairCosAngle(roll(v, 1, axis=0), v)
         # loop in order of smallest angles
         itri = 0
         while n > 3:
@@ -376,29 +404,29 @@ def fillBorder(border,method='radial',dir=None):
             # remove the point j of triangle i,j,k
             # recompute adjacent angles of edge i,k
             ii = (i-1) % n
-            v1 = normalize([ v[e[ii]], x[e[k]] - x[e[i]] ])
-            v2 = normalize([ x[e[k]] - x[e[i]], v[e[k]] ])
-            cnew = vectorPairCosAngle(v1, v2)
-            c = roll(concatenate([cnew, roll(c, 1-j)[3:]]), j-1)
-            e = roll(roll(e, -j)[1:], j)
+            v1 = at.normalize([ v[e[ii]], x[e[k]] - x[e[i]] ])
+            v2 = at.normalize([ x[e[k]] - x[e[i]], v[e[k]] ])
+            cnew = at.vectorPairCosAngle(v1, v2)
+            c = np.roll(np.concatenate([cnew, np.roll(c, 1-j)[3:]]), j-1)
+            e = np.roll(np.roll(e, -j)[1:], j)
             n -= 1
             itri += 1
         tri[itri] = e
         elems = elems[tri]
 
     elif method == 'planar':
-        from pyformex.plugins import polygon as pg
+        from pyformex.plugins import polygon
         x = coords[elems]
-        e = arange(x.shape[0])
+        e = np.arange(x.shape[0])
 
         if dir is None:
             dir = geomtools.smallestDirection(x)
 
-        X, C, A, a = pg.projected(x, dir)
-        P = pg.Polygon(X)
+        X, C, A, a = polygon.projected(x, dir)
+        P = polygon.Polygon(X)
         if P.area() < 0.0:
             P = P.reverse()
-            e = reverseAxis(e, 0)
+            e = at.reverseAxis(e, 0)
         S = P.fill()
         e = e[S.elems]
         elems = elems[e]
@@ -415,20 +443,25 @@ def fillBorder(border,method='radial',dir=None):
 class TriSurface(Mesh):
     """A class representing a triangulated 3D surface.
 
-    The surface contains `ntri` triangles, each having 3 vertices with
-    3 coordinates. The surface can be initialized from one of the following:
+    A triangulated surface is a surface consisting of a collection of
+    triangles. The TriSurface is subclassed from :class:`Mesh` with a
+    fixed plexitude 3.
+    The surface contains `ntri` triangles and `nedg` edges. Each triangle
+    has 3 vertices with 3 coordinates. The total number of vertices is
+    `ncoords`.
+    The TriSurface can be initialized from one of the following sets of data:
 
-    - a (ntri,3,3) shaped array of floats
+    - an (ntri,3,3) shaped array of floats
     - a Formex with plexitude 3
     - a Mesh with plexitude 3
     - an (ncoords,3) float array of vertex coordinates and
       an (ntri,3) integer array of vertex numbers
     - an (ncoords,3) float array of vertex coordinates,
-      an (nedges,2) integer array of vertex numbers,
+      an (nedg,2) integer array of vertex numbers,
       an (ntri,3) integer array of edges numbers.
 
-    Additionally, a keyword argument prop= may be specified to
-    set property values.
+    Additionally, a keyword argument ``prop`` may be provided to
+    specify property values, as in :class:`Mesh`.
     """
 
     _exclude_members_ = [ 'intersectionWithLines' ]
@@ -778,19 +811,6 @@ class TriSurface(Mesh):
         return I
 
 
-    def curvature(self,neighbours=1):
-        """Return the curvature parameters at the nodes.
-
-        This uses the nodes that are connected to the node via a shortest
-        path of 'neighbours' edges.
-        Eight values are returned: the Gaussian and mean curvature, the
-        shape index, the curvedness, the principal curvatures and the
-        principal directions.
-        """
-        curv = curvature(self.coords, self.elems, self.getEdges(), neighbours=neighbours)
-        return curv
-
-
     def inertia(self,volume=False,density=1.0):
         """Return inertia related quantities of the surface.
 
@@ -811,6 +831,19 @@ class TriSurface(Mesh):
             I.mass *= density
             I *= density
             return I
+
+
+    def curvature(self,neighbours=1):
+        """Return the curvature parameters at the nodes.
+
+        This uses the nodes that are connected to the node via a shortest
+        path of 'neighbours' edges.
+        Eight values are returned: the Gaussian and mean curvature, the
+        shape index, the curvedness, the principal curvatures and the
+        principal directions.
+        """
+        curv = curvature(self.coords, self.elems, self.getEdges(), neighbours=neighbours)
+        return curv
 
 
     def surfaceType(self):
@@ -875,10 +908,15 @@ class TriSurface(Mesh):
     def nonManifoldEdgesFaces(self):
         """Return the non-manifold edges and faces.
 
-        Returns a tuple of:
+        Non-manifold edges are edges that are connected to more than
+        two faces.
 
-        - the list of edges that connect 3 or more faces,
-        - the list of faces connected to any of these edges.
+        Returns
+        -------
+        edges: list of int
+            The list of non-manifold edges.
+        faces: list of int
+            The list of faces connected to any of the non-manifold edges.
         """
         conn = self.edgeConnections()
         ed = (conn!=-1).sum(axis=1)>2
@@ -2102,82 +2140,87 @@ Quality: %s .. %s
         if self.nelems() == 0:
             # Protect against impossible file handling for empty surfaces
             return self
-        tmp = utils.tempName('.stl')
-        tmp1 = utils.tempName('.off')
-        print("Writing temp file %s" % tmp)
-        self.write(tmp, 'stl')
-        print("Fixing surface while converting to OFF format %s" % tmp1)
-        stlConvert(tmp, tmp1)
-        print("Reading result from %s" % tmp1)
-        S = TriSurface.read(tmp1)
-        os.remove(tmp)
-        os.remove(tmp1)
-        S.setProp(self.prop)
-
-        if outwards and S.isClosedManifold() and S.volume() < 0.:
-            S = S.reverse()
-
-        return S
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.stl'
+            tmp1 = tmpdir / 'surface.off'
+            print("Writing temp file %s" % tmp)
+            self.write(tmp, 'stl')
+            print("Fixing surface while converting to OFF format %s" % tmp1)
+            stlConvert(tmp, tmp1)
+            print("Reading result from %s" % tmp1)
+            S = TriSurface.read(tmp1)
+            S.setProp(self.prop)
+            if outwards and S.isClosedManifold() and S.volume() < 0.:
+                S = S.reverse()
+            return S
 
 
     def check(self,matched=True,verbose=False):
         """Check the surface using gtscheck.
 
-        Uses `gtscheck` to check whether the surface is an orientable,
-        non self-intersecting manifold.
-
+        Uses the external program `gtscheck` to check whether the surface
+        is an orientable, non self-intersecting manifold.
         This is a necessary condition for using the `gts` methods:
-        split, coarsen, refine, boolean. (Additionally, the surface should be
-        closed, wich can be checked with :meth:`isClosedManifold`).
+        split, coarsen, refine, boolean. Additionally, the surface should be
+        closed: this can be checked with :meth:`isClosedManifold`.
 
-        Returns a tuple of:
+        Parameters
+        ----------
+        matched: bool
+            If True, self intersecting triangles are returned as element
+            indices of self. This is the default. If False, the self
+            intersecting triangles are returned as a separate TriSurface.
+        verbose: bool
+            If True, prints the statistics reported by the gtscheck
+            command.
 
-        - an integer return code with the value:
+        Returns
+        -------
+        status: int
+            Return code from the checking program. One of the following:
 
-          - 0: the surface is an orientable, non self-intersecting manifold.
-          - 1: the created GTS file is invalid: this should normally not occur.
-          - 2: the surface is not an orientable manifold. This may be due to
-            misoriented normals. The :meth:`fixNormals` and :meth:`reverse`
-            methods may be used to help fixing the problem in such case.
-          - 3: the surface is an orientable manifold but is
-            self-intersecting. The self intersecting triangles are returned as
-            the second return value.
+            - 0: the surface is an orientable, non self-intersecting manifold.
+            - 1: the created GTS file is invalid: this should normally not occur.
+            - 2: the surface is not an orientable manifold. This may be due to
+              misoriented normals. The :meth:`fixNormals` and :meth:`reverse`
+              methods may be used to help fixing the problem in such case.
+            - 3: the surface is an orientable manifold but is
+              self-intersecting. The self intersecting triangles are returned as
+              the second return value.
 
-        - the intersecting triangles in the case of a return code 3, else None.
-          If matched==True, intersecting triangles are returned as element
-          indices of self, otherwise as a separate TriSurface object.
+        intersect: None | list of ints | TriSurface
+            None in case of a ``status`` 0, 1 or 2. For ``status`` value 3,
+            returns the self intersecting triangles as a list of element
+            numbers (if ``matched`` is True) or as a TriSurface (if ``matched``
+            is False).
 
-        If verbose is True, prints the statistics reported by the gtscheck
-        command.
         """
-        tmp = utils.tempName('.gts')
-        self.write(tmp, 'gts')
-        P = utils.system("gtscheck -v",stdin=tmp)
-        if verbose:
-            print(P.sta)
-        os.remove(tmp)
-        if P.sta == 0:
-            print('The surface is an orientable non self-intersecting manifold')
-            return P.sta, None
-        if P.sta==2:
-            print('The surface is not an orientable manifold (this may be due to badly oriented normals)')
-            return P.sta, None
-        if P.sta==3:
-            print('The surface is an orientable manifold but is self-intersecting')
-            tmp = utils.tempName('.gts')
-            print("Writing temp file %s" % tmp)
-            fil = open(tmp, 'w')
-            fil.write(P.out)
-            fil.close()
-            Si = TriSurface.read(tmp)
-            os.remove(tmp)
-            if matched:
-                return P.sta, self.matchCentroids(Si)
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.gts'
+            self.write(tmp, 'gts')
+            P = utils.system("gtscheck -v",stdin=tmp)
+            if verbose:
+                print(P.sta)
+            if P.sta == 0:
+                print('The surface is an orientable non self-intersecting manifold')
+                return P.sta, None
+            if P.sta==2:
+                print('The surface is not an orientable manifold (this may be due to badly oriented normals)')
+                return P.sta, None
+            if P.sta==3:
+                print('The surface is an orientable manifold but is self-intersecting')
+                tmp = tmpdir / 'intersect.gts'
+                print("Writing temp file %s" % tmp)
+                with open(tmp, 'w') as fil:
+                    fil.write(P.out)
+                Si = TriSurface.read(tmp)
+                if matched:
+                    return P.sta, self.matchCentroids(Si)
+                else:
+                    return P.sta, Si
             else:
-                return P.sta, Si
-        else:
-            print('Status of gtscheck not understood')
-            return P.sta, None
+                print('Status of gtscheck not understood')
+                return P.sta, None
 
 
     def split(self,base,verbose=False):
@@ -2191,51 +2234,61 @@ Quality: %s .. %s
         This method creates a series of files with given base name,
         each file contains a single connected manifold.
         """
-        cmd = 'gtssplit -v %s' % base
-        if verbose:
-            cmd += ' -v'
-        tmp = utils.tempName('.gts')
-        print("Writing temp file %s" % tmp)
-        self.write(tmp, 'gts')
-        print("Splitting with command\n %s" % cmd)
-        cmd += ' < %s' % tmp
-        P = utils.command(cmd, shell=True)
-        os.remove(tmp)
-        if P.sta or verbose:
-            print(P.out)
-        #
-        # TODO: WE SHOULD READ THIS FILES BACK !!!
-        #
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.gts'
+            print("Writing surface to file %s" % tmp)
+            self.write(tmp, 'gts')
+            cmd = 'gtssplit -v %s' % base
+            if verbose:
+                cmd += ' -v'
+            print("Splitting with command\n %s" % cmd)
+            P = utils.command(cmd, stdin=tmp, shell=True)
+            if P.sta or verbose:
+                print(P.out)
+            #
+            # TODO: WE SHOULD READ THESE FILES BACK !!!
+            #
 
 
     def coarsen(self,min_edges=None,max_cost=None,
                 mid_vertex=False, length_cost=False, max_fold=1.0,
                 volume_weight=0.5, boundary_weight=0.5, shape_weight=0.0,
                 progressive=False, log=False, verbose=False):
-        """Coarsen the surface using gtscoarsen.
+        """Coarsen a surface using gtscoarsen.
 
         Construct a coarsened version of the surface.
         This uses the external program `gtscoarsen`. The surface
         should be a closed orientable non-intersecting manifold.
         Use the :meth:`check` method to find out.
 
-        Parameters:
-
-        - `min_edges`: int: stops the coarsening process if the number of
-          edges was to fall below it
-        - `max_cost`: float: stops the coarsening process if the cost of
-          collapsing an edge is larger
-        - `mid_vertex`: boolean: use midvertex as replacement vertex instead
-          of the default, which is a volume optimized point
-        - `length_cost`: boolean: use length^2 as cost function instead of the
-          default optimized point cost
-        - `max_fold`: float: maximum fold angle in degrees
-        - `volume_weight`: float: weight used for volume optimization
-        - `boundary_weight`: float: weight used for boundary optimization
-        - `shape_weight`: float: weight used for shape optimization
-        - `progressive`: boolean: write progressive surface file
-        - `log`: boolean: log the evolution of the cost
-        - `verbose`: boolean: print statistics about the surface
+        Parameters
+        ----------
+        min_edges: int
+            Stop the coarsening process if the number of edges was to fall
+            below it.
+        max_cost: float
+            Stop the coarsening process if the cost of collapsing an edge is
+            larger than the specified value.
+        mid_vertex: bool
+            Use midvertex as replacement vertex instead of the default, which
+            is a volume optimized point.
+        length_cost: bool
+            Use length^2 as cost function instead of the default optimized
+            point cost.
+        max_fold: float
+             Maximum fold angle in degrees.
+        volume_weight: float
+            Weight used for volume optimization.
+        boundary_weight: float
+            Weight used for boundary optimization.
+        shape_weight: float
+            Weight used for shape optimization.
+        progressive: bool
+            If True, write progressive surface file.
+        log: bool
+            If Trye, log the evolution of the cost.
+        verbose: bool
+            If True, print statistics about the surface.
         """
         if min_edges is None and max_cost is None:
             min_edges = self.nedges() // 2
@@ -2259,19 +2312,18 @@ Quality: %s .. %s
             cmd += ' -L'
         if verbose:
             cmd += ' -v'
-        tmp = utils.tempName('.gts')
-        tmp1 = utils.tempName('.gts')
-        print("Writing temp file %s" % tmp)
-        self.write(tmp, 'gts')
-        print("Coarsening with command\n %s" % cmd)
-        P = utils.command(cmd, stdin=tmp, stdout=tmp1)
-        os.remove(tmp)
-        if P.sta or verbose:
-            print(P.out)
-        print("Reading coarsened model from %s" % tmp1)
-        S = TriSurface.read(tmp1)
-        os.remove(tmp1)
-        return S
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.gts'
+            tmp1 = tmpdir / 'surface1.gts'
+            print("Writing temp file %s" % tmp)
+            self.write(tmp, 'gts')
+            print("Coarsening with command\n %s" % cmd)
+            P = utils.command(cmd, stdin=tmp, stdout=tmp1)
+            if P.sta or verbose:
+                print(P.out)
+            print("Reading coarsened model from %s" % tmp1)
+            S = TriSurface.read(tmp1)
+            return S
 
 
     def gts_refine(self,max_edges=None,min_cost=None,log=False,verbose=False):
@@ -2280,19 +2332,20 @@ Quality: %s .. %s
         Refining a TriSurface means increasing the number of triangles and
         reducing their size, while keeping the changes to the modeled surface
         minimal.
-        Construct a refined version of the surface.
         This uses the external program `gtsrefine`. The surface
         should be a closed orientable non-intersecting manifold.
         Use the :meth:`check` method to find out.
 
-        Parameters:
-
-        - `max_edges`: int: stop the refining process if the number of
-          edges exceeds this value
-        - `min_cost`: float: stop the refining process if the cost of refining
-          an edge is smaller
-        - `log`: boolean: log the evolution of the cost
-        - `verbose`: boolean: print statistics about the surface
+        Parameters
+        ----------
+        max_edges: int
+            Stop the refining process if the number of edges exceeds this value.
+        min_cost: float
+            Stop the refining process if the cost of refining an edge is smaller.
+        log: bool
+            If True, log the evolution of the cost.
+        verbose: bool
+            If True, print statistics about the surface.
         """
         if max_edges is None and min_cost is None:
             max_edges = self.nedges() * 2
@@ -2305,19 +2358,18 @@ Quality: %s .. %s
             cmd += ' -L'
         if verbose:
             cmd += ' -v'
-        tmp = utils.tempName('.gts')
-        tmp1 = utils.tempName('.gts')
-        print("Writing temp file %s" % tmp)
-        self.write(tmp, 'gts')
-        print("Refining with command\n %s" % cmd)
-        P = utils.command(cmd, stdin=tmp, stdout=tmp1)
-        os.remove(tmp)
-        if P.sta or verbose:
-            print(P.out)
-        print("Reading refined model from %s" % tmp1)
-        S = TriSurface.read(tmp1)
-        os.remove(tmp1)
-        return S
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.gts'
+            tmp1 = tmpdir / 'surface1.gts'
+            print("Writing temp file %s" % tmp)
+            self.write(tmp, 'gts')
+            print("Refining with command\n %s" % cmd)
+            P = utils.command(cmd, stdin=tmp, stdout=tmp1)
+            if P.sta or verbose:
+                print(P.out)
+            print("Reading refined model from %s" % tmp1)
+            S = TriSurface.read(tmp1)
+            return S
 
 
     def gts_smooth(self,iterations=1,lambda_value=0.5,verbose=False):
@@ -2328,13 +2380,20 @@ Quality: %s .. %s
         should be a closed orientable non-intersecting manifold.
         Use the :meth:`check` method to find out.
 
-        Parameters:
+        Parameters
+        ----------
+        lambda_value: float
+            Laplacian filter parameter.
+        iterations: int
+            Number of iterations.
+        verbose: bool
+            If True, print statistics about the surface.
 
-        - `lambda_value`: float: Laplacian filter parameter
-        - `iterations`: int: number of iterations
-        - `verbose`: boolean: print statistics about the surface
+        See Also
+        --------
+        smoothLowPass
+        smoothLaplaceHC
 
-        See also: :meth:`smoothLowPass`, :meth:`smoothLaplaceHC`
         """
         cmd = 'gtssmooth'
 #        if fold_smoothing:
@@ -2342,38 +2401,44 @@ Quality: %s .. %s
         cmd += ' %s %s' % (lambda_value, iterations)
         if verbose:
             cmd += ' -v'
-        tmp = utils.tempName('.gts')
-        tmp1 = utils.tempName('.gts')
-        print("Writing temp file %s" % tmp)
-        self.write(tmp, 'gts')
-        print("Smoothing with command\n %s" % cmd)
-        P = utils.command(cmd, stdin=tmp, stdout=tmp1)
-        os.remove(tmp)
-        if P.sta or verbose:
-            print(P.out)
-        print("Reading smoothed model from %s" % tmp1)
-        S = TriSurface.read(tmp1)
-        os.remove(tmp1)
-        return S
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.gts'
+            tmp1 = tmpdir / 'surface1.gts'
+            print("Writing temp file %s" % tmp)
+            self.write(tmp, 'gts')
+            print("Smoothing with command\n %s" % cmd)
+            P = utils.command(cmd, stdin=tmp, stdout=tmp1)
+            if P.sta or verbose:
+                print(P.out)
+            print("Reading smoothed model from %s" % tmp1)
+            S = TriSurface.read(tmp1)
+            return S
 
 
     def inside(self,pts,method='gts',tol='auto',multi=False):
         """Test which of the points pts are inside the surface.
 
-        Parameters:
+        Parameters
+        ----------
+        pts: :term_`coords_like`
+            The points to check agains the surface.
+        method`: str
+            Method to be used for the detection. Depending on
+            the software you have installed the following are possible:
 
-        - `pts`: a Coords or compatible.
-        - `method`: string: method to be used for the detection. Depending on
-          the software you have installed the following are possible:
+            - 'gts': provided by pyformex-extra (default)
+            - 'vtk': provided by python-vtk (slower)
 
-          - 'gts': provided by pyformex-extra
-          - 'vtk': provided by python-vtk (slower)
+        tol: float
+            Tolerance on equality of floating point values.
 
-        - `tol`: tolerance on equality of floating point values
+        Returns
+        -------
+        int array
+            The indices of the points that are inside the surface.
+            The indices refer to the onedimensional list
+            of points as obtained from Coords(pts).points().
 
-        Returns an integer array with the indices of the points that are
-        inside the surface. The indices refer to the onedimensional list
-        of points as obtained from pts.points().
         """
         pts = Coords(pts).points()
         if method == 'gts':
@@ -2385,34 +2450,46 @@ Quality: %s .. %s
 
 
     def outside(self, pts, **kargs):
+        """Returns the points outside the surface.
+
+        This is the complement of :meth:`inside`. See there for
+        parameters and return value.
+        """
         return complement(self.inside(pts, **kargs), len(pts))
 
 
     def voxelize(self,n,bbox=0.01,return_formex=False):
         """Voxelize the volume inside a closed surface.
 
-        Parameters:
+        Parameters
+        ----------
+        n: int or (int, int, int)
+            Resolution, i.e. number of voxel cells to use along the three axes.
+            If a single int is specified, the number of cells will be adapted
+            according to the surface's :meth:`sizes` (as the voxel cells are
+            always cubes). The specified number of voxels will be used along the
+            largest direction.
+        bbox: float or (point,point)
+            Defines the bounding box of the volume that needs to be voxelized.
+            A float specifies a relative amount to add to the surface's bounding
+            box. Note that this defines the bounding box of the centers of the
+            voxels.
+        return_formex: bool
+            If True, also returns a Formex with the centers of the voxels.
 
-        - `n`: int or (int, int, int): resolution, i.e. number of voxel cells
-          to use along the three axes.
-          If a single int is specified, the number of cells will be adapted
-          according to the surface's :meth:`sizes` (as the voxel cells are
-          always cubes). The specified number of voxels will be use along the
-          largest direction.
-        - `bbox`: float or (point,point): defines the bounding box of the volume
-          that needs to be voxelized. A float specifies a relative amount to add
-          to the surface's bounding box. Note that this defines the bounding box
-          of the centers of the voxels.
-        - `return_formex`: bool; if True, also returns a Formex with the centers
-          of the voxels.
+        Returns
+        -------
+        voxels: int array (nz,ny,nx)
+            The array has a value 1 for the voxels whose center is inside the
+            surface, else 0.
+        centers: Formex
+            A plex-1 Formex with the centers of the voxels, and property values
+            0 or 1 if the point is respectively outside or inside the surface.
+            The voxel cell ordering in the Formex is z-direction first, then y,
+            then x.
 
-        Returns an int array of shape (nz,ny,nx) with value 1 for the voxels
-        whose center is inside the surface, else 0.
-        If `return_formex` is True, also returns a plex-1 Formex with the
-        centers of the voxels , and property values 0 or 1 if the point is
-        respectively outside or inside the surface. The voxel cell ordering
-        in the Formex is z-direction first, then y, then x.
-
+        Notes
+        -----
         See also example Voxelize, for saving the voxel values in a stack
         of binary images.
 
@@ -2501,94 +2578,7 @@ Quality: %s .. %s
 
 
 ##########################################################################
-################# Non-member and obsolete functions ######################
-
-
-def find_row(mat,row,nmatch=None):
-    """Find all rows in matrix matching given row."""
-    if nmatch is None:
-        nmatch = mat.shape[1]
-    return where((mat == row).sum(axis=1) == nmatch)[0]
-
-
-def find_nodes(nodes, coords):
-    """Find nodes with given coordinates in a node set.
-
-    nodes is a (nnodes,3) float array of coordinates.
-    coords is a (npts,3) float array of coordinates.
-
-    Returns a (n,) integer array with ALL the node numbers matching EXACTLY
-    ALL the coordinates of ANY of the given points.
-    """
-    return concatenate([ find_row(nodes, c) for c in coords])
-
-
-def find_first_nodes(nodes, coords):
-    """Find nodes with given coordinates in a node set.
-
-    nodes is a (nnodes,3) float array of coordinates.
-    coords is a (npts,3) float array of coordinates.
-
-    Returns a (n,) integer array with THE FIRST node number matching EXACTLY
-    ALL the coordinates of EACH of the given points.
-    """
-    res = [ find_row(nodes, c) for c in coords ]
-    return array([ r[0] for r in res ])
-
-
-def find_triangles(elems, triangles):
-    """Find triangles with given node numbers in a surface mesh.
-
-    elems is a (nelems,3) integer array of triangles.
-    triangles is a (ntri,3) integer array of triangles to find.
-
-    Returns a (ntri,) integer array with the triangles numbers.
-    """
-    magic = elems.max()+1
-
-    mag1 = enmagic3(elems, magic)
-    mag2 = enmagic3(triangles, magic)
-
-    nelems = elems.shape[0]
-    srt = mag1.argsort()
-    old = arange(nelems)[srt]
-    mag1 = mag1[srt]
-    pos = mag1.searchsorted(mag2)
-    tri = where(mag1[pos]==mag2, old[pos], -1)
-    return tri
-
-
-def remove_triangles(elems, remove):
-    """Remove triangles from a surface mesh.
-
-    elems is a (nelems,3) integer array of triangles.
-    remove is a (nremove,3) integer array of triangles to remove.
-
-    Returns a (nelems-nremove,3) integer array with the triangles of
-    nelems where the triangles of remove have been removed.
-    """
-    print("Removing %s out of %s triangles" % (remove.shape[0], elems.shape[0]))
-    magic = elems.max()+1
-
-    mag1 = enmagic3(elems, magic)
-    mag2 = enmagic3(remove, magic)
-
-    mag1.sort()
-    mag2.sort()
-
-    nelems = mag1.shape[0]
-
-    pos = mag1.searchsorted(mag2)
-    mag1[pos] = -1
-    mag1 = mag1[mag1 >= 0]
-
-    elems = demagic3(mag1, magic)
-    print("Actually removed %s triangles, leaving %s" % (nelems-mag1.shape[0], elems.shape[0]))
-
-    return elems
-
-
-####### Deprecated function #######################
+####### Deprecated functions #######################
 
 
 @utils.deprecated_by('trisurface.Sphere','simple.sphere')

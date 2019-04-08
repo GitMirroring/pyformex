@@ -37,7 +37,7 @@ from collections import OrderedDict
 from pyformex.arraytools import niceLogSize
 from pyformex.gui.colorscale import ColorScale
 from pyformex.gui.draw import *
-from pyformex.trisurface import TriSurface
+from pyformex.trisurface import TriSurface, fillBorder
 from pyformex.plugins.objects import DrawableObjects
 from pyformex.plugins.tools import Plane
 from pyformex.opengl.decors import ColorLegend
@@ -319,6 +319,15 @@ def reverseNormals():
     SL = selection.check()
     if SL:
         SL = [ S.reverse() for S in SL ]
+        export2(selection.names, SL)
+        selection.draw()
+
+
+def removeNonManifold():
+    """Remove the nonmanifold edges."""
+    SL = selection.check()
+    if SL:
+        SL = [ S.removeNonManifold() for S in SL ]
         export2(selection.names, SL)
         selection.draw()
 
@@ -1441,6 +1450,8 @@ def voxelize():
 
 
 def remesh():
+    # USES VMTK: NEEDS TO IMPORT!
+    from pyformex.plugins import vmtk_itf
     S = selection.check(single=True)
     if S:
         selection.remember()
@@ -1454,6 +1465,8 @@ def remesh():
 # OR, test whether we have vmtk, and act accordingly
 #
 def centerline():
+    # USES VMTK: NEEDS TO IMPORT!
+    from pyformex.plugins import vmtk_itf
     S = selection.check(single=True)
     if S:
         from pyformex.plugins.vmtk_itf import install_trisurface_methods
@@ -1487,106 +1500,109 @@ def create_menu():
         ("&Convert to Formex", toFormex),
         ("&Convert from Formex", fromFormex),
         ("&Convert from Mesh", fromMesh),
-        ("&Export",
-            [("&Export Surface Model", export_surface),
+        ("&Export",[
+            ("&Export Surface Model", export_surface),
             ("&Export as STL", export_stl),
             ("&Export as WebGL", export_webgl),
-            ]),
+        ]),
         ("---", None),
-        ("&Create surface",
-            [('&Cube', createCube),
+        ("&Create surface",[
+            ('&Cube', createCube),
             ('&Sphere', createSphere),
-          ]),
+        ]),
         ("&Merge Selection", merge),
-        ("&Fix Normals", fixNormals),
-        ("&Reverse Normals", reverseNormals),
         ("&Create Points on Surface", createPointsOnSurface),
+        ("&Fix problems",[
+            ("&Fix Normals", fixNormals),
+            ("&Reverse Normals", reverseNormals),
+            ("&Remove NonManifold Edges", removeNonManifold),
+        ]),
         #("&Set Property",selection.setProp),
         ("---", None),
-        ("Print &Information",
-         [('&Data Size', printSize),
-          ('&Bounding Box', selection.printbbox),
-          ('&Surface Type', printType),
-          ('&Total Area', printArea),
-          ('&Enclosed Volume', printVolume),
-          ('&All Statistics', printStats),
-          ]),
+        ("Print &Information",[
+            ('&Data Size', printSize),
+            ('&Bounding Box', selection.printbbox),
+            ('&Surface Type', printType),
+            ('&Total Area', printArea),
+            ('&Enclosed Volume', printVolume),
+            ('&All Statistics', printStats),
+        ]),
         ("&Shrink", toggle_shrink),
-        ("Toggle &Annotations",
-         [("&Names", selection.toggleNames, dict(checkable=True)),
-          ("&Face Numbers", selection.toggleNumbers, dict(checkable=True)),
-          ("&Edge Numbers", selection.toggleEdgeNumbers, dict(checkable=True)),
-          ("&Node Numbers", selection.toggleNodeNumbers, dict(checkable=True)),
-          ("&Normals", selection.toggleNormals, dict(checkable=True)),
-          ("&AvgNormals", selection.toggleAvgNormals, dict(checkable=True)),
-          ('&Toggle Bbox', selection.toggleBbox, dict(checkable=True)),
-          ]),
+        ("Toggle &Annotations",[
+            ("&Names", selection.toggleNames, dict(checkable=True)),
+            ("&Face Numbers", selection.toggleNumbers, dict(checkable=True)),
+            ("&Edge Numbers", selection.toggleEdgeNumbers, dict(checkable=True)),
+            ("&Node Numbers", selection.toggleNodeNumbers, dict(checkable=True)),
+            ("&Normals", selection.toggleNormals, dict(checkable=True)),
+            ("&AvgNormals", selection.toggleAvgNormals, dict(checkable=True)),
+            ('&Toggle Bbox', selection.toggleBbox, dict(checkable=True)),
+        ]),
         ("&Statistics", showStatisticsDialog),
         ("---", None),
-        ("&Frontal Methods",
-         [("&Color By Front", colorByFront),
-          ("&Partition By Connection", partitionByConnection),
-          ("&Partition By Angle", partitionByAngle),
-          ("&Show Feature Edges", showFeatureEdges),
-          ]),
+        ("&Frontal Methods",[
+            ("&Color By Front", colorByFront),
+            ("&Partition By Connection", partitionByConnection),
+            ("&Partition By Angle", partitionByAngle),
+            ("&Show Feature Edges", showFeatureEdges),
+        ]),
         ("&Show Border", showBorder),
         ("&Fill Border", fillBorders),
-#        ("&Fill Holes",fillHoles),
+        #        ("&Fill Holes",fillHoles),
         ("&Delete Triangles", deleteTriangles),
         ("---", None),
-        ("&Transform",
-         [("&Scale", scaleSelection),
-          ("&Scale non-uniformly", scale3Selection),
-          ("&Translate", translateSelection),
-          ("&Center", centerSelection),
-          ("&Rotate",
-           [("&Around Global Axis", rotateGlobal),
-            ("&Around Parallel Axis", rotateParallel),
-            ("&Around Central Axis", rotateCentral),
-            ("&Around General Axis", rotateGeneral),
+        ("&Transform",[
+            ("&Scale", scaleSelection),
+            ("&Scale non-uniformly", scale3Selection),
+            ("&Translate", translateSelection),
+            ("&Center", centerSelection),
+            ("&Rotate",[
+                ("&Around Global Axis", rotateGlobal),
+                ("&Around Parallel Axis", rotateParallel),
+                ("&Around Central Axis", rotateCentral),
+                ("&Around General Axis", rotateGeneral),
             ]),
-          ("&Roll Axes", rollAxes),
-          ]),
-        ("&Clip/Cut",
-         [("&Clip", clipSelection),
-          ("&Clip At Plane", clipAtPlane),
-          ("&Cut With Plane", cutWithPlane),
-          ("&Multiple Cut", cutSelectionByPlanes),
-          ("&Intersection With Plane", intersectWithPlane),
-          ("&Slicer", slicer),
-          ("&Spliner", spliner),
-           ]),
+            ("&Roll Axes", rollAxes),
+        ]),
+        ("&Clip/Cut",[
+            ("&Clip", clipSelection),
+            ("&Clip At Plane", clipAtPlane),
+            ("&Cut With Plane", cutWithPlane),
+            ("&Multiple Cut", cutSelectionByPlanes),
+            ("&Intersection With Plane", intersectWithPlane),
+            ("&Slicer", slicer),
+            ("&Spliner", spliner),
+        ]),
         ("&Smooth", smooth),
         ("&Refine", refine),
         ("&Undo Last Changes", selection.undoChanges),
         ("---", None),
-        ('&GTS functions',
-         [('&Check surface', check),
-          ('&Split surface', split),
-          ("&Coarsen surface", coarsen),
-          ("&Refine", refine),
-          ## ("&Smooth surface",smooth),
-          ("&Boolean operation on two surfaces", boolean),
-          ("&Intersection curve of two surfaces", intersection),
-#          ("&Voxelize the volume inside a surface", voxelize),
-          ]),
-        ('&VMTK functions',
-         [('&Quality remesh surface', remesh),
-          ("&Compute centerline", centerline),
-          ]),
-#        ("&Show volume model",show_volume),
+        ('&GTS functions',[
+            ('&Check surface', check),
+            ('&Split surface', split),
+            ("&Coarsen surface", coarsen),
+            ("&Refine", refine),
+            ## ("&Smooth surface",smooth),
+            ("&Boolean operation on two surfaces", boolean),
+            ("&Intersection curve of two surfaces", intersection),
+            #          ("&Voxelize the volume inside a surface", voxelize),
+        ]),
+        ('&VMTK functions',[
+            ('&Quality remesh surface', remesh),
+            ("&Compute centerline", centerline),
+        ]),
+        #        ("&Show volume model",show_volume),
         # ("&Print Nodal Coordinates",show_nodes),
         # ("&Convert STL file to OFF file",convert_stl_to_off),
         # ("&Sanitize STL file to OFF file",sanitize_stl_to_off),
-#        ("&Trim border",trim_surface),
+        #        ("&Trim border",trim_surface),
         ("&Create volume mesh", create_volume),
-#        ("&Read Tetgen Volume",read_tetgen_volume),
-#        ("&Export surface to Abaqus",surface2abq),
-#        ("&Export volume to Abaqus",volume2abq),
+        #        ("&Read Tetgen Volume",read_tetgen_volume),
+        #        ("&Export surface to Abaqus",surface2abq),
+        #        ("&Export volume to Abaqus",volume2abq),
         ("---", None),
         ("&Reload Menu", reload_menu),
         ("&Close Menu", close_menu),
-        ]
+    ]
     return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='Help')
 
 

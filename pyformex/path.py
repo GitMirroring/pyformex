@@ -115,6 +115,7 @@ class Path(str):
     []
     >>> p.parent.glob('my_text*')
     [Path('my_text_file')]
+
     """
     def __new__(self, *args):
         if len(args) == 1 and isinstance(args[0],Path):

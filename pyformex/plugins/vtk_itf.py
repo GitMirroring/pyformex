@@ -66,7 +66,7 @@ def delete_modules(modules):
 software.requireModule('vtk')
 VTK_VERSION = software.hasModule('vtk')
 
-if VTK_VERSION.split('.')[0] >= 6 and pf.options.vtk != 'standard':
+if int(VTK_VERSION.split('.')[0]) == 6 and pf.options.vtk != 'standard':
 
     # Use the vtk version from pyformex.vtk_light
     import vtk_light.load

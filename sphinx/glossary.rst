@@ -51,6 +51,9 @@ Glossary
        Any sequence that can be interpreted as an ndarray. This includes
        nested lists, tuples, scalars and existing arrays.
 
+   coords_like
+       Either a Coords or data that can be used to initialize a Coords.
+
    path_like
        An object that holds the path name of a file or directory.
        This includes str and pathlib.Path.
