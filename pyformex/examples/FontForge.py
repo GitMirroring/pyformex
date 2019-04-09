@@ -36,7 +36,7 @@ _level = 'advanced'
 _topics = ['curve', 'font']
 _techniques = ['bezier', 'borderfill']
 
-import os, sys
+import sys
 
 from pyformex.gui.draw import *
 from collections import OrderedDict
@@ -241,16 +241,16 @@ try:
 
     # List font files on nonstandard places
     my_fonts = [
-        os.path.join(pf.cfg['datadir'], 'blippok.ttf'),
+        pf.cfg['datadir'] / 'blippok.ttf',
     ]
-
     fonts = []
 
     def run():
 
         global fonts
+
         if not fonts:
-            fonts =  [ f for f in my_fonts if os.path.exists(f) ] + utils.listAllFonts()
+            fonts =  [ f for f in my_fonts if f.exists() ] + utils.listAllFonts()
 
         print("There are %s fonts" % len(fonts))
         print("There are %s monospaced fonts" % len(utils.listMonoFonts()))

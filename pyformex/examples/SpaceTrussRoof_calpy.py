@@ -26,15 +26,15 @@
 """
 from __future__ import absolute_import, division, print_function
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['dialog', 'animation', 'persistence', 'color']
 
+import time
+
 from pyformex.gui.draw import *
 from pyformex.plugins.properties import *
-import time
 
 
 def run():
@@ -52,6 +52,7 @@ def run():
         return
 
     if not checkWorkdir():
+        error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
         return
 
     ####
@@ -170,31 +171,20 @@ def run():
     print("Performing analysis: this may take some time")
 
     # Find a candidate for the output file
-    fullname = os.path.splitext(__file__)[0] + '.out'
-    basename = os.path.basename(fullname)
-    dirname = os.path.dirname(fullname)
-    outfilename = None
-    for candidate in [dirname, pf.cfg['workdir'], '/var/tmp']:
-        if isWritable(candidate):
-            fullname = os.path.join(candidate, basename)
-            if not os.path.exists(fullname) or isWritable(fullname):
-                outfilename = fullname
-                break
 
-    if outfilename is None:
-        error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
-        return
-
-    outfile = open(outfilename, 'w')
-    print("Output is written to file '%s'" % os.path.realpath(outfilename))
+    outfile = pf.cfg['workdir'] / Path(__file__).with_suffix('.out')
+    print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout
-    sys.stdout = outfile
-    print("# File created by pyFormex on %s" % time.ctime())
-    print("# Script name: %s" % pf.scriptName)
-    displ, frc = truss3d.static(M.coords, bcon, mats, matnod, loads, Echo=True)
-    print("# Analysis finished on %s" % time.ctime())
-    sys.stdout = stdout_saved
-    outfile.close()
+    try:
+        with outfile.open('w') as fil:
+            sys.stdout = fil
+            print("# File created by pyFormex on %s" % time.ctime())
+            print("# Script name: %s" % pf.scriptName)
+            displ, frc = truss3d.static(M.coords, bcon, mats, matnod, loads, Echo=True)
+            print("# Analysis finished on %s" % time.ctime())
+    finally:
+        sys.stdout = stdout_saved
+
 
     ################################
     #Using pyFormex as postprocessor
@@ -208,7 +198,7 @@ def run():
 
 
         def showOutput():
-            showFile(outfilename)
+            showFile(outfile)
 
 
         def showForces():

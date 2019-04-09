@@ -2432,7 +2432,7 @@ def listAllFonts():
         fonts = []
     else:
         fonts = sorted([ Path(f.strip()) for f in P.out.split('\n') ])
-        if len(fonts[0]) is 0:
+        if len(fonts[0]) <= 1:
             fonts = fonts[1:]
     return fonts
 

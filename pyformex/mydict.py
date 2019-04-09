@@ -366,9 +366,18 @@ class CDict(Dict):
     def __missing__(self, key):
         # First try to cascade
         for k in self:
-            if isinstance(self[k], Mapping):
+            if isinstance(self[k], CDict):
+                # Cascade through by just trying to lookup and accept if not None
+                try:
+                    res = self[k][key]
+                    if res:
+                        return res
+                except:
+                    continue
+            elif isinstance(self[k], Mapping):
+                # Any other mapping: accept if it has the key itself
                 if key in self[k]:
-                    return self[k][key]
+                    return  self[k][key]
         # Then try the default_factory
         if self.default_factory is not None:
             res = self.default_factory(key)

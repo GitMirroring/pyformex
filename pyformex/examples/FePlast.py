@@ -252,7 +252,7 @@ def run():
 
         if cmd:
             chdir(fn)
-            job = os.path.basename(fn)[:-4]
+            job = fn.stem
             if cmd == 'ccx':
                 cmd = "ccx -i %s" % job
             elif cmd == 'abaqus':
