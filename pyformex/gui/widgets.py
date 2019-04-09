@@ -2732,9 +2732,6 @@ class FileDialog(QtWidgets.QFileDialog):
                 ret = ret[0]
             else:
                 ret = None
-            ## if self.return_dir:
-            ##     # requested directory but have file
-            ##     ret = os.path.dirname(ret)
         return ret
 
 

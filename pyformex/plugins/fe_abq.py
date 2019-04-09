@@ -46,14 +46,15 @@ and write them to the Abaqus input file and some data classes to organize all
 the data involved with the finite element model.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
+import sys
+from datetime import datetime
+
+import pyformex as pf
+from pyformex import Path
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe import Model
 from pyformex.mydict import Dict
-import pyformex as pf
-from datetime import datetime
-import os, sys
 from pyformex import utils
 from pyformex.arraytools import isInt, fmtData1d, isqrt
 
@@ -62,20 +63,37 @@ from pyformex.arraytools import isInt, fmtData1d, isqrt
 ##################################################
 
 def abqInputNames(job):
-    """Returns corresponding Abq jobname and input filename.
+    """Returns corresponding jobname and input filename.
 
-    job can be either a jobname or input file name, with or without
-    directory part, with or without extension (.inp)
+    Parameters
+    ----------
+    job: str or Path
+        The job name or input file name, with or without a directory
+        part, with or without a suffix '.inp'.
 
-    The Abq jobname is the basename without the extension.
-    The abq filename is the abspath of the job with extension '.inp'
+    Returns
+    -------
+    jobname: str
+        The basename of job, without the suffix (stem).
+    filename: Path
+        The absolute path name of the input file.
+
+    Examples
+    --------
+    >>> jobname, filename = abqInputNames('myjob.inp')
+    >>> jobname, filename.relative_to(Path.cwd())
+    ('myjob', Path('myjob.inp'))
+    >>> jobname, filename = abqInputNames('/home/user/mydict/myjob.inp')
+    >>> print(jobname, filename)
+    myjob /home/user/mydict/myjob.inp
+    >>> jobname, filename = abqInputNames('mydict/myjob')
+    >>> jobname, filename.relative_to(Path.cwd())
+    ('myjob', Path('mydict/myjob.inp'))
+
     """
-    jobname = os.path.basename(job)
-    if jobname.endswith('.inp'):
-        jobname = jobname[:-4]
-    filename = os.path.abspath(job)
-    if not filename.endswith('.inp'):
-        filename += '.inp'
+    job = Path(job)
+    jobname = job.stem
+    filename = job.with_suffix('.inp').resolve()
     return jobname, filename
 
 
@@ -2948,18 +2966,17 @@ def exportMesh(filename,mesh,eltype,header=''):
     If an eltype is specified, it will override the value stored in the mesh.
     This should be used to set a correct Abaqus element type matching the mesh.
     """
-    fil = open(filename, 'w')
-    fil.write(fmtHeading(header))
-    writeNodes(fil, mesh.coords)
-    if mesh.prop is None:
-        mesh = [mesh]
-    else:
-        mesh = mesh.splitProp(compact=False)
-    eofs = 1
-    for im,m in enumerate(mesh):
-        writeElems(fil, m.elems, eltype, name='ESET%s'%im, eofs=eofs, nofs=1)
-        eofs += m.nelems()
-    fil.close()
+    with open(filename, 'w') as fil:
+        fil.write(fmtHeading(header))
+        writeNodes(fil, mesh.coords)
+        if mesh.prop is None:
+            mesh = [mesh]
+        else:
+            mesh = mesh.splitProp(compact=False)
+        eofs = 1
+        for im,m in enumerate(mesh):
+            writeElems(fil, m.elems, eltype, name='ESET%s'%im, eofs=eofs, nofs=1)
+            eofs += m.nelems()
     print("Abaqus file %s written." % filename)
 
 

@@ -32,6 +32,8 @@ _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['color', 'persistence']
 
+import time
+
 from pyformex.gui.draw import *
 from pyformex.examples.X_truss import X_truss
 
@@ -48,9 +50,8 @@ from calpy.truss3d import *
 
 def run():
     if not checkWorkdir():
+        error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
         return
-
-    import time
 
     ###########################
 
@@ -131,18 +132,22 @@ def run():
     loads=zeros((ndof, nlc), Float)
     loads[:, 0]=AssembleVector(loads[:, 0], [ 0.0, -50.0, 0.0 ], bcon[nr_loaded,:])
 
+    # Running calpy analysis
     print("Performing analysis: this may take some time")
-    outfilename = os.path.splitext(os.path.basename(pf.scriptName))[0] + '.out'
-    outfile = open(outfilename, 'w')
-    print("Output is written to file '%s' in %s" % (outfilename, os.getcwd()))
+    # Note: __file__ is same as pf.scriptname
+    # and adding an absolute path will ignore the leading parts
+    outfile = pf.cfg['workdir'] / Path(__file__).with_suffix('.out')
+    print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout
-    sys.stdout = outfile
-    print("# File created by pyFormex on %s" % time.ctime())
-    print("# App/script: %s" % __file__)
-    displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
-    print("# Analysis finished on %s" % time.ctime())
-    sys.stdout = stdout_saved
-    outfile.close()
+    try:
+        with outfile.open('w') as fil:
+            sys.stdout = fil
+            print("# File created by pyFormex on %s" % time.ctime())
+            print("# Script name: %s" % pf.scriptName)
+            displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
+            print("# Analysis finished on %s" % time.ctime())
+    finally:
+        sys.stdout = stdout_saved
 
 
     ################################
@@ -190,7 +195,7 @@ def run():
     drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
 
     if ack("Show the output file?"):
-        showFile(outfilename)
+        showFile(outfile)
 
 
 if __name__ == '__draw__':

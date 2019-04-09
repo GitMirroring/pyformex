@@ -51,7 +51,7 @@ def run():
     view('front')
 
     # default image
-    fn = os.path.join(getcfg('datadir'), 'world.jpg')
+    fn = getcfg('datadir') / 'world.jpg'
 
     res = askItems([
         _I('fn', fn, itemtype='file', pattern='img', exist=True, text=''),

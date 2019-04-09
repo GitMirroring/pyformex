@@ -168,10 +168,8 @@ def run():
     for n in edge:
         loads[:, 0] = fe_util.AssembleVector(loads[:, 0], [ 0.0, 0.0, Q/2 ], bcon[n,:])
 
+    # Running calpy analysis
     print("Performing analysis: this may take some time")
-
-    # Find a candidate for the output file
-
     outfile = pf.cfg['workdir'] / Path(__file__).with_suffix('.out')
     print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout

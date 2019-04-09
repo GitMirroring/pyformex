@@ -40,7 +40,7 @@ from pyformex.plugins.imagearray import saveGreyImage, array2image
 from pyformex import simple
 
 
-filename = os.path.join(getcfg('datadir'), 'horse.off')
+filename = getcfg('datadir') / 'horse.off'
 
 def getData():
     """Ask input data from the user."""

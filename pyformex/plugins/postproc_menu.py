@@ -26,8 +26,10 @@
 """
 from __future__ import absolute_import, division, print_function
 
+from numpy import *
+
 import pyformex as pf
-from pyformex import zip, round
+from pyformex import round
 from pyformex import utils
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 
@@ -40,8 +42,6 @@ from pyformex.opengl.colors import *
 from pyformex.plugins.postproc import *
 from pyformex.plugins.fe_post import FeResult
 from pyformex.plugins.objects import Objects
-
-from numpy import *
 
 
 class AttributeModel(QtCore.QAbstractTableModel):
@@ -411,8 +411,7 @@ def animateScenes(scenes,count=1,sleeptime=None):
 ##         fn = askFilename(pf.cfg['workdir'],types)
 ##         if fn:
 ##             chdir(fn)
-##             name,ext = os.path.splitext(fn)
-##             post = name+'.post'
+##             post = fn.with_suffix('.post')
 ##             cmd = "%s/lib/postabq %s > %s" % (pf.cfg['pyformexdir'],fn,post)
 ##             P = utils.command(cmd,shell=True)
 ##             if P.sta:
@@ -657,7 +656,7 @@ def importFlavia(fn=None):
             return
 
         ### ok: export and select the DB
-        name = os.path.splitext(os.path.basename(fn))[0].replace('.flavia', '')
+        name = fn.with_suffix('.flavia')
         export({name:db})
         db.printSteps()
         print(db.R)
