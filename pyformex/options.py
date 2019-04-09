@@ -169,10 +169,6 @@ def createParser(prog,description,version):
        action="store", dest="bindings", default=None,
        help="Override the configuration setting for the Qt bindings to be used. Available bindings are 'pyside', 'pyside2', 'pyqt4', 'pyqt5'. A value 'any' may be given to let pyFormex find out which are available and use one of these.",
        )
-    MO("--unicode",
-       action="store_true", dest="unicode", default=False,
-       help="Allow unicode filenames. Beware: this is experimental!",
-       )
     MO("--experimental",
        action="store_true", dest="experimental", default=False,
        help="Allow the pyformex/experimental modules to be loaded. Beware: this should only be used if you know what you are doing!",

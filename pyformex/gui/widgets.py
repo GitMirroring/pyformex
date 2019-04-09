@@ -2723,9 +2723,7 @@ class FileDialog(QtWidgets.QFileDialog):
 
     def value(self):
         """Return the selected value"""
-        ret = self.selectedFiles()
-        if not pf.options.unicode:
-            ret = [ str(r) for r in ret ]
+        ret = [ Path(r) for r in self.selectedFiles() ]
         if self.fileMode() != QtWidgets.QFileDialog.ExistingFiles:
             # not multiple selection
             if len(ret) > 0:
@@ -2745,26 +2743,24 @@ class FileDialog(QtWidgets.QFileDialog):
         """
         self.show(timeout, modal=True)
         self.exec_()
+        res = Dict()
         if self.result() == ACCEPTED:
-            res = Dict()
             res.fn = self.value()
-        else:
-            # user canceled
-            res = {}
         return res
 
 
     def getFilename(self,timeout=None):
         """Ask for filename(s) by user interaction.
 
-        Returns the filename(s) selected by the user if the user
-        accepts the selection. This is equivalent with
-        `self.getResults(timeout)['fn']`.
-        Returns None if the user hits CANCEL or ESC.
+        Returns
+        -------
+        Path | list of Paths | None
+            The filename(s) selected by the user if the user accepts the
+            selection. Returns None if the user hits CANCEL or ESC.
         """
         res = self.getResults(timeout)
         if res:
-            return Path(res['fn'])
+            return res.fn
 
 
 class GeometryFileDialog(FileDialog):
@@ -2825,11 +2821,7 @@ class GeometryFileDialog(FileDialog):
                 res.compression = self.cpr.value()
             if hasattr(self, 'cvt'):
                 res.cvt = self.cvt.value()
-            #print(res)
-            return res
-
-        else:
-            return {}
+        return res
 
 
 class ProjectSelection(FileDialog):
@@ -2880,21 +2872,18 @@ class ProjectSelection(FileDialog):
 
     def getResults(self):
         self.exec_()
+        res = Dict()
         if self.result() == ACCEPTED:
-            opt = Dict()
-            opt.fn = str(self.selectedFiles()[0])
-            opt.acc = self.acc.value()
-            opt.pro = opt.cpr = opt.cvt = None
+            res.fn = str(self.selectedFiles()[0])
+            res.acc = self.acc.value()
+            res.pro = res.cpr = res.cvt = None
             if hasattr(self, 'pro'):
-                opt.pro = self.pro.value()
+                res.pro = self.pro.value()
             if hasattr(self, 'cpr'):
-                opt.cpr = self.cpr.value()
+                res.cpr = self.cpr.value()
             if hasattr(self, 'cvt'):
-                opt.cvt = self.cvt.value()
-            return opt
-
-        else:
-            return {}
+                res.cvt = self.cvt.value()
+        return res
 
 
 class SaveImageDialog(FileDialog):
@@ -2968,11 +2957,11 @@ class SaveImageDialog(FileDialog):
 
     def getResults(self):
         self.exec_()
+        res = Dict()
         if self.result() == ACCEPTED:
-            opt = Dict()
-            opt.fm = self.fmt.value()
-            opt.qu = SaveImageDialog.default_size = self.qua.value()
-            opt.al = self.alp.isChecked()
+            res.fm = self.fmt.value()
+            res.qu = SaveImageDialog.default_size = self.qua.value()
+            res.al = self.alp.isChecked()
             w,h = self.siz.value()
             resize = self.ssz.value()[0]
             if resize == 'W':
@@ -2981,20 +2970,17 @@ class SaveImageDialog(FileDialog):
                 w = -1
             elif resize == 'N':
                 w = h = -1
-            opt.sz = (w,h)
+            res.sz = (w,h)
             if resize == 'N':
-                opt.sz = None  # THis forces grab from screen buffer
-            opt.fn = str(self.selectedFiles()[0])
-            opt.gr = self.grb.isChecked()
-            opt.wi = self.win.isChecked()
-            opt.bo = self.bor.isChecked()
-            opt.mu = self.mul.isChecked()
-            opt.hk = self.hot.isChecked()
-            opt.au = self.aut.isChecked()
-            return opt
-
-        else:
-            return {}
+                res.sz = None  # THis forces grab from screen buffer
+            res.fn = str(self.selectedFiles()[0])
+            res.gr = self.grb.isChecked()
+            res.wi = self.win.isChecked()
+            res.bo = self.bor.isChecked()
+            res.mu = self.mul.isChecked()
+            res.hk = self.hot.isChecked()
+            res.au = self.aut.isChecked()
+        return res
 
 
 def selectFont():

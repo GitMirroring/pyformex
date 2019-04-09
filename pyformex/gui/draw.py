@@ -358,43 +358,21 @@ def dialogTimedOut():
 
 
 def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True,timeout=None,caption=None,sidebar=None,**kargs):
-    """Ask for a file name or multiple file names using a file dialog.
+    """Ask for one or more files using a customized file dialog.
 
-    Parameters:
+    This is like :func:`askFileName` but returns a Dict with the full
+    dialog results instead of the filename(s) themselves. This is
+    especially intended for file types that add custom fields to the
+    FileDialog.
 
-    - `cur`: directory or filename. Specifies the starting point of the
-      selection dialog. All the files in the specified directory (or the
-      file's directory) matching the `filter` will be presented to the user.
-      If cur is a file, it will be set as the initial selection.
-    - `filter`: string or list of strings. Specifies a (set of) filter(s) to
-      be applied on the files in the selected directory. This allows to
-      narrow down the selection possibilities. The `filter` argument is passed
-      through the :func:`utils.fileDescription` function to create the
-      actual filter set. If multiple filters are included, the user can
-      select the appropriate one from the dialog.
-    - `exist`: bool: if True, the filename must exist. The default (False) will
-      allow a new file to be created or an existing to be used.
-    - `multi`: bool. If True, allows the user to pick multiple file names
-      in a single operation.
-    - `compr`: bool. If True, the specified pattern will be extended with
-      the corresponding compressed file types.
-    - `change`: bool. If True (default), the current working directory will
-      be changed to the parent directory of the selection.
-    - `caption`: string. This string will be displayed as the dialog title
-      instead of the default one.
-    - `timeout`: float. If specified, the dialog will timeout after the
-      specified number of seconds.
-    - `caption`: string. If specified, it will be displayed as the FileDialog
-      title.
-    - `sidebar`: list of paths. If specified, these will be added to the
-      sidebar (in addition to the configured paths).
-    - `kargs`: more arguments for the (specialized) file dialog or for
-
-    Returns the result of the file dialog. If the user accepted the selection,
-    this will be a Dict with at least a key 'fn' holding the selected
-    filename(s): a single file name is if `multi` is False, or a list of file
-    names if `multi` is True. If the user canceled the selection process,
-    an empty dict is returned.
+    Returns
+    -------
+    Dict | None
+        A Dict with the results of the file dialog. If the user accepted the
+        selection, the Dict has at least a key 'fn' holding the selected
+        filename(s): a single file name is if `multi` is False, or a list of
+        file names if `multi` is True. If the user canceled the selection
+        process, the Dict is empty.
     """
     if cur is None:
         cur = pf.cfg['workdir']
@@ -410,48 +388,82 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
         w = widgets.FileDialog(cur, filter, exist, multi=multi, compr=compr, caption=caption, sidebar=sidebar,**kargs)
     if fn:
         w.selectFile(fn)
-    res = w.getResults(timeout)
+    res = w.getResults(timeout) # results dict
+    _dialog_result = w.result() # Accepted, rejected or timeout
     if res:
-
         fn = res.fn
-        fs = w.selectedNameFilter()
         if not exist and not multi:
             # Check and force extension for single new file
-            okext = utils.fileExtensionsFromFilter(fs)
+            okext = utils.fileExtensionsFromFilter(w.selectedNameFilter())
             print("Accepted extensions: %s" % okext)
-            ok = False
-            for ext in okext:
-                if fn.endswith(ext):
-                    ok = True
-                    break
+            ok = fn.suffix in okext
             if not ok:
-                fn += okext[0]
-            res['fn'] = fn
+                res.fn = fn = fn.with_suffix(okext[0])
 
         if fn and change:
             if multi:
                 cur = fn[0]
             else:
                 cur = fn
-            chdir(Path(cur).parent)
+            chdir(cur.parent)
     pf.GUI.update()
     pf.app.processEvents()
-    _dialog_result = res
-    # TODO: this should return Paths
     return res
 
 
 def askFilename(*args,**kargs):
     """Ask for a file name or multiple file names using a file dialog.
 
-    This functions takes the same parameters as :func:`askFile`, and is
-    functionally equivalent to it. However, in case of an accepted dialog
-    it only returns the filename(s) and in case of a canceled dialog it
-    returns None.
+    Parameters
+    ----------
+    cur: :term:`path_like`
+        Path of the starting point of the selection dialog. It can be a
+        directory or a file. All the files in the provided directory (or the
+        file's parent) that match the ``filter`` will be initially presented
+        to the user. If ``cur`` is a file, it will be set as the initial
+        selection.
+    filter: str or list of str
+        Specifies a (set of) filter(s) to be applied on the files in the
+        selected directory. This allows to narrow down the selection
+        possibilities. The ``filter`` argument is passed
+        through the :func:`utils.fileDescription` function to create the
+        actual filter set. If multiple filters are included, the user can
+        switch between them in the dialog.
+    exist: bool
+        If True, the filename must exist. The default (False) will
+        allow a new file to be created or an existing to be used.
+    multi: bool
+        If True, allows the user to pick multiple file names
+        in a single operation.
+    compr: bool
+        If True, the specified filter pattern will be extended with
+        the corresponding compressed file types. For example, a filter
+        for '.pgf' files will also allow to pick '.pgf.gz' or '.pgf.bz2'
+        files.
+    change: bool
+        If True (default), the current working directory will be changed to
+        the parent directory of the selection.
+    caption: str
+        A string to be displayed as the dialog title instead of the
+        default one.
+    timeout: float
+        If provided, the dialog will timeout after the specified number
+        of seconds.
+    sidebar: list of path_like.
+        If provided, these will be added to the sidebar (in addition to
+        the configured paths).
+    kargs: keyword arguments
+        More arguments to be passed to the FileDialog.
+
+    Returns
+    -------
+    Path | list of Paths | None
+        The selected file Path(s) if the user accepted the dialog, or None
+        if the user canceled the dialog.
     """
     res = askFile(*args,**kargs)
     if res:
-        return Path(res['fn'])
+        return res.fn
     else:
         return None
 
@@ -461,7 +473,7 @@ def askNewFilename(cur=None,filter="All files (*.*)",compr=False,
     """Ask a single new filename.
 
     This is a convenience function for calling askFilename with the
-    arguments exist=False.
+    argument exist=False.
     """
     return askFilename(cur=cur, filter=filter, exist=False, multi=False,
                        compr=compr, timeout=timeout, caption=caption,
@@ -489,14 +501,13 @@ def askDirname(path=None,change=True,byfile=False,caption=None):
         dirmode = True
     fn = widgets.FileDialog(path, '*', dir=dirmode,caption=caption).getFilename()
     if fn:
-        fn = Path(fn)
         if not fn.is_dir():
             fn = fn.parent
         if change:
             chdir(fn)
     pf.GUI.update()
     pf.app.processEvents()
-    return Path(fn)
+    return fn
 
 
 def askImageFile(fn=None,compr=False):
