@@ -51,6 +51,9 @@ def renderVTK(object,color=[0.,0.,0.],bkg=[1.,1.,1.]):
       - `object`: any object convertable to vtkPolyData
       - `color`: arraylike float (3,) storing RGB color values.
     """
+    from pyformex.plugins import vtk_itf
+    global vtk
+    vtk = vtk_itf.vtk
 
     vpd = vtk_itf.convert2VPD(object)
     color=checkArray(color,shape=(3,),kind='f')
@@ -96,9 +99,6 @@ def run():
     #     return
 
     # Defer import because it causes hanging if not properly succeeds
-    from pyformex.plugins import vtk_itf
-    global vtk
-    vtk = vtk_itf.vtk
     S = TriSurface.read(getcfg('datadir') / 'horse.off')
     pause(msg="Use the Play button to proceed, close the VTK window to finish.")
     renderVTK(S,color=[0.1,0.4,0.2],bkg=[0,0,0])

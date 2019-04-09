@@ -38,13 +38,11 @@ _level = 'advanced'
 _topics = ['image', 'field']
 _techniques = ['color', 'filename', 'dialog']
 
-import os
 from pyformex import utils
 utils.requireModule('pydicom')
-
 from pyformex.gui.draw import *
-
 from pyformex.plugins.imagearray import DicomStack
+
 
 def allcloseV(a,**kargs):
     """Check that all values in a have the same value
@@ -88,17 +86,16 @@ def run():
     view('front')
 
     # reading image files
-    fp = askFilename()
-    if not fp:
+    path = askFilename()
+    if not path:
         return
-    print("You selected %s" % fp)
-    filename, ext = os.path.splitext(fp)
-    dirname,stem = os.path.split(filename)
+    print("You selected %s" % path)
+    ext = path.suffix
     if ext:
         filepat = [ '.*\.%s$' % ext[1:] ]
     else:
         filepat = None
-    files = utils.listTree(dirname,listdirs=False,sorted=True,includefiles=filepat)
+    files = utils.listTree(path.parent,listdirs=False,sorted=True,includefiles=filepat)
 
     print("Number of files: %s" % len(files))
 

@@ -105,7 +105,7 @@ def show(i,L,turtle_cmds,clear=True,text=True,color=0,lw=1.):
             undraw(FA)
         FA = FB
         if text:
-            TB = drawText("Generation %d"%i, (40, 40), size=24)
+            TB = drawText("Generation %d"%i, (40, 40))
             undecorate(TA)
             TA = TB
 
@@ -154,6 +154,7 @@ def setDefaultGenerations(rule):
 
 
 def run():
+    delay(1)
     layout(1)
     viewport(0)
     clear()
@@ -196,4 +197,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

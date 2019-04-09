@@ -297,13 +297,13 @@ class Text(Actor):
         # create the actor for the first line
         l = lt[0]
         g = grid.select(range(l)).align(alignment,pos)
-        Actor.__init__(self,g,rendertype=rendertype,texture=font,texmode=texmode,texcoords=texcoords[:l],opak=False,ontop=True,offset3d=offset3d,**kargs)
+        Actor.__init__(self,g,rendertype=rendertype,texture=font,texmode=texmode,texcoords=texcoords[:l],opak=False,ontop=True,mode='flat',offset3d=offset3d,**kargs)
 
         for k in lt[1:]:
             # lower the canvas y-value
             pos[1] -= font.height * lineskip
             g = grid.select(range(k)).align(alignment,pos)
-            C = Actor(g,rendertype=rendertype,texture=font,texmode=texmode,texcoords=texcoords[l:l+k],opak=False,ontop=True,offset3d=offset3d,**kargs)
+            C = Actor(g,rendertype=rendertype,texture=font,texmode=texmode,texcoords=texcoords[l:l+k],opak=False,ontop=True,mode='flat',offset3d=offset3d,**kargs)
             self.children.append(C)
             # do next line
             l += k
@@ -363,7 +363,7 @@ class Mark(Actor):
     def __init__(self,pos,tex,size,opak=False,ontop=True,**kargs):
         self.pos = pos
         F = Formex([[[0,0],[1,0],[1,1],[0,1]]]).scale(size).align('000')
-        Actor.__init__(self,F,rendertype=1,texture=tex,texmode=4,offset3d=pos,opak=opak,ontop=ontop,lighting=False,**kargs)
+        Actor.__init__(self,F,rendertype=1,texture=tex,texmode=4,offset3d=pos,opak=opak,ontop=ontop,mode='flat',**kargs)
 
 
 __all__ = [ 'FontTexture', 'Text', 'TextArray', 'Mark' ]

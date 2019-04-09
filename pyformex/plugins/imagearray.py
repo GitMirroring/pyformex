@@ -416,8 +416,6 @@ if utils.checkModule('pydicom') or pf.sphinx:
         - `rejected`: list of rejected files.
 
         """
-        # defer import for startup efficiency
-        import pydicom
 
         class Object(object):
             """_A dummy object to allow attributes"""
@@ -426,6 +424,9 @@ if utils.checkModule('pydicom') or pf.sphinx:
 
         def __init__(self,files,zsort=True,reverse=False):
             """Initialize the DicomStack."""
+            # defer import for startup efficiency
+            import pydicom
+
             ok = []
             rejected = []
             for fn in files:

@@ -437,6 +437,7 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
     pf.GUI.update()
     pf.app.processEvents()
     _dialog_result = res
+    # TODO: this should return Paths
     return res
 
 
@@ -450,8 +451,7 @@ def askFilename(*args,**kargs):
     """
     res = askFile(*args,**kargs)
     if res:
-        # TODO: this should return a Path
-        return res['fn']
+        return Path(res['fn'])
     else:
         return None
 
