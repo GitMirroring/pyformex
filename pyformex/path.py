@@ -134,6 +134,9 @@ class Path(str):
     def is_symlink(self):
         return os.path.islink(self)
 
+    def is_badlink(self):
+        return os.path.islink(self) and not os.path.exists(self.real())
+
     def is_absolute(self):
         """
         >>> Path('/a/b').is_absolute()
@@ -191,6 +194,9 @@ class Path(str):
 
     def resolve(self):
         return Path(os.path.abspath(self))
+
+    def real(self):
+        return Path(os.path.realpath(self))
 
     def as_uri(self):
         return 'file://' + self.resolve()
@@ -286,6 +292,57 @@ class Path(str):
     def glob(self,pattern):
         import glob
         return [Path(i) for i in glob.glob(os.path.join(self,pattern))]
+
+    def walk(self):
+        return os.walk(self)
+
+    if PY2:
+        def scandir(self):
+            """Returns all entries intermixed"""
+            return next(os.walk(self))[1:]
+
+        def dir(self):
+            """Returns dirs + files"""
+            dirs, files = self.scandir()
+            return sorted(dirs+files)
+
+        def dirs(self):
+            return sorted(next(os.walk(self))[1])
+
+        def files(self):
+            return sorted(next(os.walk(self))[2])
+
+    else:
+        def scandir(self):
+            return sorted(os.scandir(self))
+
+        def dirs(self):
+            """List the subdirectories in a directory path.
+
+            Returns
+            -------
+            list of str
+                A list of the names of all directory type entries in the
+                Path. If the Path is not a directory or not accessible,
+                an exception is raised.
+            """
+            return sorted([i.name for i in os.scandir(self) if i.is_dir()])
+
+        def files(self):
+            """List the files in a directory path.
+
+            Returns
+            -------
+            list of str
+                A list of the names of all file type entries in the
+                Path. If the Path is not a directory or not accessible,
+                an exception is raised.
+            """
+            return sorted([i.name for i in os.scandir(self) if i.is_file()])
+
+        def symlinks(self):
+            return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
+
 
     def symlink(self,dst):
         os.symlink(self,dst)

@@ -1041,72 +1041,6 @@ def matchAll(regexps, target):
     return matchCount(regexps, target) == len(regexps)
 
 
-def listDir(path):
-    """List the contents of the specified directory path.
-
-    Parameters
-    ----------
-    path: :term`path_like`
-        The directory for which to return the contents.
-
-    Returns
-    -------
-    dirs: list of str
-        The subdirectories of path.
-    files: list of str
-        The files in the directory specified by path.
-
-    Notes
-    -----
-    If the path does not exist or is not accessible, two empty
-    lists are returned.
-
-    Examples
-    --------
-    >>> listDir('emptydir')
-    ([], [])
-    >>> listDir('emptydi')
-    ([], [])
-    >>> dirs, files = listDir(pf.pyformexdir)
-    >>> 'pyformex' in files
-    True
-    >>> 'gui' in dirs
-    True
-    """
-    if pf.PY2:
-        path = str(path)
-    # TODO: maybe better to just raise an exception in case the path
-    # is not accessible
-    try:
-        return next(os.walk(path))[1:]
-    except:
-        return [], []
-
-
-def listDirs(path):
-    """List the subdirectories in the specified directory path.
-
-    Returns a list with the names of all directory type entries in the
-    specified path. If there are no directories, or the path does not
-    exist or is not accessible, returns an empty list.
-
-    This is syntactic sugar for `listDir(path)[0]`.
-    """
-    return listDir(path)[0]
-
-
-def listFiles(path):
-    """Return the files of the specified directory path.
-
-    Returns a list with the names of all file type entries in the
-    specified path. If there are no files, or the path does not
-    exist or is not accessible, returns an empty list.
-
-    This is syntactic sugar for `listDir(path)[0]`.
-    """
-    return listDir(path)[1]
-
-
 def listTree(path,listdirs=False,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
     """List all files in path.
 
@@ -2655,15 +2589,22 @@ def removeTree(path,top=True):
 def removeFile(filename):
     Path(filename).remove()
 
+@deprecated_by('utils.mtime','Path.mtime')
 def mtime(fn):
-    """Return the (UNIX) time of last change of file fn."""
     return os.stat(fn).st_mtime
+
+@deprecated_by('utils.listDirs','Path.dirs')
+def listDirs(path):
+    return Path(path).dirs()
+
+@deprecated_by('utils.listFiles','Path.files')
+def listFiles(path):
+    return Path(path).files()
 
 ####  Removed  ####
 
 # tildeExpand = os.path.expanduser
-
 # splitExt: replaced with fileSuffix
-
+# listDir: was only used in listDirs & listFiles
 
 ### End
