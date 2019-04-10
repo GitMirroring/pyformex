@@ -30,66 +30,47 @@ unzipping the files, and displaying the .3ds models included.
 """
 from __future__ import absolute_import, division, print_function
 
-import urllib
-
+import pyformex as pf
 from pyformex import utils
 from pyformex import Path
-
-def download(url,tgt=None):
-    """Download a file with a known url
-
-    If no tgt is specified, a temp one is created.
-    The user is responsible to delete it.
-    The full path to the file is returned.
-    """
-    if tgt is None:
-        tgt = utils.tempName()
-    urllib.urlretrieve(url,tgt)
-    fn = Path(tgt).resolve()
-    print("File downloaded to %s" % fn)
-    return fn
+from pyformex.gui.draw import busyCursor
 
 
-def zipList(filename):
-    """List the files in a zip archive
+if pf.PY2:
+    def download(url,tgt):
+        """Download a file with a known url to tgt.
 
-    Returns a list of file names
-    """
-    from zipfile import ZipFile
-    zfil = ZipFile(filename,'r')
-    return zfil.namelist()
+        """
+        import urllib
+        urllib.urlretrieve(url,tgt)
+        fn = Path(tgt).resolve()
+        print("File downloaded to %s" % fn)
 
+if pf.PY3:
+    def download(url,tgt):
+        """Download a file with a known url to tgt.
 
-def zipExtract(filename,members=None):
-    """Extract the specified member(s) from the zip file.
-
-    The default extracts all.
-    """
-    from zipfile import ZipFile
-    zfil = ZipFile(filename,'r')
-    if members is None:
-        zfil.extractAll()
-    elif isinstance(members,(str,unicode)):
-        zfil.extract(members)
-    else:
-        zfil.extractAll(members=members)
-
+        """
+        import requests
+        with open(tgt, 'wb') as f:
+            f.write(requests.get(url).content)
 
 
 def find3ds(fn):
-    """Return the .3ds files in a zip file"""
-    files = zipList(fn)
-    return [ f for f in files if f.lower().endswith('.3ds') ]
+    """List the .3ds files in a zip file"""
+    files = [ Path(f) for f in utils.zipList(fn) ]
+    return [ f for f in files if f.lsuffix == '.3ds' ]
 
 
 def show3ds(fn):
     """Import and show a 3ds file
 
-    Import a 3ds file, render it, and export it to th GUI
+    Import a 3ds file, render it, and export it to the GUI
     """
+    fn = Path(fn)
     from pyformex.plugins.vtk_itf import import3ds
     from pyformex.gui.draw import draw,export
-    name = utils.projectName(fn)
+    name = fn.stem
     geom = import3ds(fn)
     draw(geom)
     export({name:geom})
@@ -98,27 +79,32 @@ def show3ds(fn):
 def show3dzip(fn):
     """Show the .3ds models in a zip file.
 
-    fn: a zip file contiaining one or more .3ds models.
+    fn: a zip file containing one or more .3ds models.
     """
+    print("Zip file %s" % fn)
     for f in find3ds(fn):
         print("Extracting %s" % f)
-        zipExtract(fn,f)
+        utils.zipExtract(fn,f)
         show3ds(f)
 
 
-def download3d(id):
-    """Download a file fron archive3d.net by id number."""
-    url = "http://archive3d.net/?a=download&do=get&id=%s" % id
-    fn = download(url)
-    return fn
+def download3d(fid,fn):
+    """Download a file from archive3d.net by id number."""
+    url = "http://archive3d.net/?a=download&do=get&id=%s" % fid
+    utils.download(url,fn)
 
 
-def show3d(id):
+def show3d(fid):
     """Show a model from the archive3d.net database.
 
-    id: string: the archive3d id number
+    fid: string: the archive3d id number
     """
-    fn = download3d(id)
+    path = pf.cfg['downloaddir'] / 'archive3d'
+    path.mkdir(exist_ok=True)
+    fn = path / fid
+    if not fn.exists():
+        with busyCursor():
+            download3d(fid,fn)
     show3dzip(fn)
 
 

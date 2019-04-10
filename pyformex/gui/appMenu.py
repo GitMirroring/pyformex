@@ -425,7 +425,6 @@ class AppMenu(menu.Menu):
 
     def fileName(self, script):
         """Return the full pathname for a script."""
-        #print("filename %s %s %s" % (script,self.ext,self.dir))
         fn = Path(script)
         if self.ext:
             fn = fn.with_suffix(self.ext)

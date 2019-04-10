@@ -938,27 +938,6 @@ def listIconNames(dirs=None,types=None):
     return sorted(icons)
 
 
-def fileName(dir,name,ext=''):
-    """Construct a path from dir, name ext
-
-    Examples
-    --------
-    We use str() to get same result with and without pathlib.
-
-    >>> str(fileName('.','aaa'))
-    'aaa'
-    >>> str(fileName('.','aaa','.py'))
-    'aaa.py'
-    >>> str(fileName('.','aaa.cfg','.py'))
-    'aaa.py'
-    >>> str(fileName('.','aaa.cfg'))
-    'aaa'
-    >>> str(fileName('etc','aaa'))
-    'etc/aaa'
-    """
-    return (Path(dir) / name).with_suffix(ext)
-
-
 
 ##########################################################################
 ## File lists ##
@@ -1199,6 +1178,31 @@ def tempName(*args,**kargs):
 
     """
     return tempfile.mkstemp(*args,**kargs)[1]
+
+
+def zipList(filename):
+    """List the files in a zip archive
+
+    Returns a list of file names
+    """
+    from zipfile import ZipFile
+    zfil = ZipFile(filename,'r')
+    return zfil.namelist()
+
+
+def zipExtract(filename,members=None):
+    """Extract the specified member(s) from the zip file.
+
+    The default extracts all.
+    """
+    from zipfile import ZipFile
+    zfil = ZipFile(filename,'r')
+    if members is None:
+        zfil.extractAll()
+    elif isinstance(members,(str,unicode)):
+        zfil.extract(members)
+    else:
+        zfil.extractAll(members=members)
 
 
 ###################### locale ###################
@@ -2489,5 +2493,6 @@ def listTree(path,*args,**kargs):
 # listDir: was only used in listDirs & listFiles
 # prefixFiles: use: [ prefix / f for f in files ]
 # unPrefixFiles: use: [ f.relative_to(prefix) for f in files ]
+# fileName: use: dir / (name+ext)
 
 ### End

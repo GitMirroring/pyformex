@@ -59,6 +59,7 @@ shaderdir = pyformexdir / 'glsl'
 bindir = pyformexdir / 'bin'
 testdir = pyformexdir / 'test'
 userconfdir = homedir / '.config' / 'pyformex'
+downloaddir = homedir / 'Downloads'
 siteprefs = Path('/etc/pyformex.conf')
 localprefs = Path('pyformex.conf')
 autorun = userconfdir / 'startup.py'
@@ -367,5 +368,6 @@ devpath = pyformexdir / 'opengl'
 logo = 'http://pyformex.org/images/pyformex_createdby.png'
 logo_link = 'http://pyformex.org'
 avoid_fewgl_read_pgf_bug = True
+
 
 #End
