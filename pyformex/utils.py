@@ -964,52 +964,6 @@ def fileName(dir,name,ext=''):
 ## File lists ##
 ################
 
-def prefixFiles(prefix, files):
-    """Prepend a prefix path to a list of filenames.
-
-    Parameters
-    ----------
-    prefix: :term:`path_like`
-        Prefix to add at the start of all filenames.
-    files: list of :term:`path_like`
-        List of file names to be prepended with ``prefix``.
-
-    Returns
-    -------
-    list of Paths
-        The filenames with the prefix prepended.
-
-    Examples
-    --------
-    >>> for f in prefixFiles('/var/tmp',['file1','file2.jpg']):
-    ...     print(f)
-    /var/tmp/file1
-    /var/tmp/file2.jpg
-
-    """
-    return [ Path(prefix, f) for f in files ]
-
-
-def unPrefixFiles(prefix, files):
-    """Remove a prefix path from a list of filenames.
-
-    The given prefix path is removed from all filenames that start with
-    the prefix. Other filenames are untouched.
-    Only full path components are removed.
-    The changed files are guaranteed not to start with a '/'.
-
-    Returns the modified list.
-
-    Examples:
-
-    >>> unPrefixFiles('/home',['/home/user1','/home//user2','/home2/user','/root'])
-    ['user1', 'user2', '/home2/user', '/root']
-    """
-    if not prefix.endswith('/'):
-        prefix += '/'
-    n = len(prefix)
-    return [ s[n:].lstrip('/') if s.startswith(prefix) else s for s in files ]
-
 
 def sourceFiles(relative=False,symlinks=True,extended=False):
     """Return a list of the pyFormex source .py files.
@@ -1092,20 +1046,33 @@ def moduleList(package='all'):
 def diskSpace(path,units=None,ndigits=2):
     """Returns the amount of diskspace of a file system.
 
-    Parameters:
+    Parameters
+    ----------
+    path: :term:`path_like`
+        A path name inside the file system to be probed.
+    units: str
+        If provided, results are reported in this units. See
+        :meth:`humanSize` for possible values. The default
+        is to return the number of bytes.
+    ndigits: int
+        If provided, and also ``units`` is provided, specifies the number
+        of decimal digits to report. See :meth:`humanSize` for details.
 
-    - `path`: a path name inside the file system to be probed.
-    - `units`,`ndigits`: if `untis` is specified, the sizes will be reported
-      in this units. See :func:`humanSize` for details`.
-      The default is to report the number of bytes.
+    Returns
+    -------
+    total: int | float
+        The total disk space of the file system containing ``path``.
+    used: int | float
+        The used disk space on the file system containing ``path``.
+    available: int | float
+        The available disk space on the file system containing ``path``.
 
-    Returns the total, used and available disk space for the
-    file system containing the given path.
-
-    Notice that used + available does not necessarily equals total,
+    Notes
+    -----
+    The sum ``used + available`` does not necessarily equal ``total``,
     because a file system may (and usually does) have reserved blocks.
     """
-    stat = os.statvfs(os.path.realpath(path))
+    stat = os.statvfs(Path(path).real())
     total = stat.f_blocks * stat.f_frsize
     avail = stat.f_bavail * stat.f_frsize
     used = (stat.f_blocks - stat.f_bfree) * stat.f_frsize
@@ -2482,24 +2449,12 @@ def memory_used():
 
 @deprecated_by('utils.runCommand','utils.command')
 def runCommand(cmd,timeout=None,shell=True,**kargs):
-    """Run an external command in a user friendly way.
-
-    This is like with the utils.command, but with shell=True by default,
-    and the return value is a tuple (P.sta,P.out) instead of the Process P.
-    """
     P = command(cmd,timeout=timeout,shell=shell,**kargs)
     return P.sta, P.out.rstrip('\n')
 
 @deprecated_by('utils.removeTree','Path.removeTree')
 def removeTree(path,top=True):
-    """Remove all files below path. If top==True, also path is removed."""
-    for root, dirs, files in os.walk(path, topdown=False):
-        for name in files:
-            os.remove(os.path.join(root, name))
-        for name in dirs:
-            os.rmdir(os.path.join(root, name))
-    if top:
-        os.rmdir(path)
+    Path(path).removeTree(top)
 
 @deprecated_by('utils.removeFile','Path.remove')
 def removeFile(filename):
@@ -2532,5 +2487,7 @@ def listTree(path,*args,**kargs):
 # tildeExpand = os.path.expanduser
 # splitExt: replaced with fileSuffix
 # listDir: was only used in listDirs & listFiles
+# prefixFiles: use: [ prefix / f for f in files ]
+# unPrefixFiles: use: [ f.relative_to(prefix) for f in files ]
 
 ### End

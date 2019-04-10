@@ -101,7 +101,7 @@ The 'pyformex --remove' command should be executed from outside the source.
 
     # Remove the installation
     import glob
-    prefixdir = pyformexdir.commonprefix('/usr/local')
+    prefixdir = pyformexdir.commonpath('/usr/local')
     #print(pyformexdir, prefixdir)
     bindir = prefixdir / 'bin'
     egginfo = pyformexdir.with_name("pyformex-%s.egg-info" % (pf.__version__.replace('-', '_')))
@@ -135,15 +135,15 @@ The 'pyformex --remove' command should be executed from outside the source.
     scripts = [ p for p in scripts if p.exists() ]
     datadir = prefixdir / 'share'
     #print("datadir = %s" % datadir)
-    data = utils.prefixFiles(datadir / 'man/man1', [
+    data = [ datadir / 'man/man1' / f for f in [
         'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
         'gtscoarsen.1', 'gtsinside.1', 'gtsrefine.1', 'gtsset.1',
-        'gtssmooth.1'])
-    data += utils.prefixFiles(datadir, [
+        'gtssmooth.1']]
+    data += [ datadir / f for f in [
         'applications/pyformex.desktop',
         'pixmaps/pyformex-64x64.png',
         'pixmaps/pyformex.xpm',
-        ])
+        ]]
     data = [ p for p in data if p.exists() ]
     other_files = scripts + data
     #print(other_files)

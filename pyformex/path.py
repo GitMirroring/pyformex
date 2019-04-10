@@ -262,14 +262,24 @@ class Path(str):
     def rmdir(self):
         os.rmdir(self)
 
+    def unlink(self):
+        os.unlink(self)
+
+    def remove(self):
+        """Like unlink, but silently ignores non-existing"""
+        if self.exists():
+            self.unlink()
+
+    def removeTree(self,top=True):
+        shutil.rmtree(self)
+        if not top:
+            self.mkdir(exist_ok=True)
+
     def open(self,mode='r', buffering=-1):
         return open(self,mode,buffering)
 
     def touch(self):
         self.open('a').close()
-
-    def unlink(self):
-        os.unlink(self)
 
     def stat(self):
         return os.stat(self)
@@ -356,19 +366,12 @@ class Path(str):
         os.replace(self,dst)
         return Path(dst)
 
-    def copy(self,dst):
-         return Path(shutil.copy(self,dst))
-
-    def remove(self):
-        """Like unlink, but silently ignores non-existing"""
-        if self.exists():
-            self.unlink()
-
     replace = move
     rename = move
 
-    def removeTree(self):
-        shutil.rmtree(self)
+    def copy(self,dst):
+         return Path(shutil.copy(self,dst))
+
 
     def scandir(self):
         return os.scandir(self)
