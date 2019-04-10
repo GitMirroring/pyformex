@@ -95,7 +95,7 @@ def run():
         filepat = [ '.*\.%s$' % ext[1:] ]
     else:
         filepat = None
-    files = utils.listTree(path.parent,listdirs=False,sorted=True,includefiles=filepat)
+    files = path.parent.listTree(listdirs=False,sorted=True,includefiles=filepat)
 
     print("Number of files: %s" % len(files))
 

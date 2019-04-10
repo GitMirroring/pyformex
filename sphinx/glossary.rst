@@ -47,20 +47,23 @@ Glossary
 
 .. glossary::
 
-   array_like
-       Any sequence that can be interpreted as an ndarray. This includes
-       nested lists, tuples, scalars and existing arrays.
+    array_like
+        Any sequence that can be interpreted as an ndarray. This includes
+        nested lists, tuples, scalars and existing arrays.
 
-   coords_like
-       Either a Coords or data that can be used to initialize a Coords.
+    coords_like
+        Either a Coords or data that can be used to initialize a Coords.
 
-   path_like
-       An object that holds the path name of a file or directory.
-       This includes str and pathlib.Path.
+    path_like
+        An object that holds the path name of a file or directory.
+	This includes str and pathlib.Path.
 
-   mapping
-       A container object that supports arbitrary key lookups. Examples
-       include Python's dict, defaultdict, OrderedDict and pyFormex's
-       :class:`Dict` and :class:`CDict`.
+    mapping
+        A container object that supports arbitrary key lookups. Examples
+	include Python's dict, defaultdict, OrderedDict and pyFormex's
+	:class:`Dict` and :class:`CDict`.
+
+    re
+        A Python regular expression.
 
 .. End

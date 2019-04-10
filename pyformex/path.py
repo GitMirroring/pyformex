@@ -1,6 +1,6 @@
 from __future__ import absolute_import, division, print_function
 
-import os, sys, shutil, tempfile
+import os, sys, shutil, tempfile, re
 
 PY2 = sys.hexversion < 0x03000000
 
@@ -167,6 +167,10 @@ class Path(str):
         if ext == '.':
             ext = ''
         return ext
+
+    @property
+    def lsuffix(self):
+        return self.suffix.lower()
 
     @property
     def parts(self):
@@ -369,6 +373,92 @@ class Path(str):
     def scandir(self):
         return os.scandir(self)
 
+    def listTree(self,listdirs=False,topdown=True,sorted=False,excludedirs=[],
+                 excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
+        """List recursively all files matching some patterns.
+
+        This scans a directory tree for all files matching some name patterns.
+
+        Parameters
+        ----------
+        listdirs: bool
+            If True, matching directories are listed as well. The default
+            is to only list files.
+        topdown: bool
+            If True (default) the directories are scanned top down, and files
+            are listed in that order.
+        sorted: bool
+            If True, directories on the same level and files within a
+            directory, will be sorted. The default is to treat items on the
+            same level in an undefined order.
+        excludedirs: :term:`re` or list of re's
+            Regular expression(s) for dirnames to exclude from the tree scan.
+        excludefiles: :term:`re`
+            Regular expression(s) for filenames to exclude from the file list.
+        includedirs: :term:`re` or list of re's, optional
+            Regular expression(s) for dirnames to include in the tree scan.
+        includefiles: :term:`re`
+            Regular expression(s) for filenames to include in the file list.
+        symlinks: bool
+            If True, symlinks are included in the listed results. If False,
+            symlinks are removed.
+
+        Returns
+        -------
+        list of str
+            The list of all existing file names (and possibly directory names)
+            under the Path that satisfy the provided patterns. An exception
+            is raised if the Path is not an existing directory.
+
+        Notes
+        -----
+        If neither exclude nor include patterns are provided,
+        all subdirectories are scanned and all files are reported.
+        If only exclude patterns are provided, all directories and files
+        except those matching any of the exclude patterns.
+        If only include patterns are provided, only those matching at least
+        on of the patterns are included.
+        If both exclude and include patterns are provided, items are only
+        listed if they match at least one of the include patterns but none
+        of the exclude patterns
+
+        The use of ``excludedirs`` and/or ``includedirs`` forces top down
+        handling.
+
+        """
+        force_list = lambda s: (s,) if isinstance(s,(str,unicode,bytes)) else s
+        excludedirs = force_list(excludedirs)
+        includedirs = force_list(includedirs)
+        excludefiles = force_list(excludefiles)
+        includefiles = force_list(includefiles)
+        filelist = []
+        if excludedirs or includedirs:
+            topdown = True
+        for root, dirs, files in os.walk(self, topdown=topdown):
+            if sorted:
+                dirs.sort()
+                files.sort()
+            if excludedirs:
+                remove = [ d for d in dirs if matchAny(excludedirs, d) ]
+                for d in remove:
+                    dirs.remove(d)
+            if includedirs:
+                remove = [ d for d in dirs if not matchAny(includedirs, d) ]
+                for d in remove:
+                    dirs.remove(d)
+            if listdirs and topdown:
+                filelist.append(root)
+            if excludefiles:
+                files = [ f for f in files if not matchAny(excludefiles, f) ]
+            if includefiles:
+                files = [ f for f in files if matchAny(includefiles, f) ]
+            filelist.extend([ root/f for f in files])
+            if listdirs and not topdown:
+                filelist.append(root)
+        if not symlinks:
+            filelist = [ f for f in filelist if not os.path.islink(f) ]
+        return filelist
+
 
     @classmethod
     def cwd(clas):
@@ -385,6 +475,32 @@ class Path(str):
 
 # os.stat() 	Path.owner(), Path.group()
 # os.chmod() 	Path.chmod()
+
+
+def matchMany(regexps, target):
+    """Return multiple regular expression matches of the same target string."""
+    return [re.match(r, target) for r in regexps]
+
+
+def matchCount(regexps, target):
+    """Return the number of matches of target to  regexps."""
+    return len([_f for _f in matchMany(regexps, target) if _f])
+
+
+def matchAny(regexps, target):
+    """Check whether target matches any of the regular expressions."""
+    return matchCount(regexps, target) > 0
+
+
+def matchNone(regexps, target):
+    """Check whether target matches none of the regular expressions."""
+    return matchCount(regexps, target) == 0
+
+
+def matchAll(regexps, target):
+    """Check whether targets matches all of the regular expressions."""
+    return matchCount(regexps, target) == len(regexps)
+
 
 
 if __name__ == "__main__":

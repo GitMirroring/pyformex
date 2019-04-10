@@ -15,13 +15,10 @@ In case of failures, set the PROJECT debug flag to get more info.
 
 from __future__ import absolute_import, division, print_function
 
-import re
-RE = re.compile('.*pyf$')
-
 dirname = pf.pyformexdir / 'pyformex' / 'data'
 dirname = askDirname(dirname)
 
-files = utils.listTree(dirname,listdirs=False,includefiles='.*pyf$')
+files = dirname.listTree(listdirs=False,includefiles='.*pyf$')
 
 
 def test_open_project(f):
@@ -33,8 +30,6 @@ def test_open_project(f):
     except Exception as e:
         print(e)
         print("FAIL")
-
-
 
 for f in sorted(files):
     print("="*72)

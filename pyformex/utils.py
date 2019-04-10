@@ -630,11 +630,6 @@ def addCompressedTypes(ext):
 ## Filenames ##
 ###############
 
-@deprecated_by('splitFilename','Path')
-def splitFilename(path,*args,**kargs):
-    p = Path(path)
-    return p.parent, p.stem, p.suffix
-
 
 def changeExt(path,ext,accept_ext=None,reject_ext=None):
     """Change the extension of a file path.
@@ -1016,85 +1011,6 @@ def unPrefixFiles(prefix, files):
     return [ s[n:].lstrip('/') if s.startswith(prefix) else s for s in files ]
 
 
-def matchMany(regexps, target):
-    """Return multiple regular expression matches of the same target string."""
-    return [re.match(r, target) for r in regexps]
-
-
-def matchCount(regexps, target):
-    """Return the number of matches of target to  regexps."""
-    return len([_f for _f in matchMany(regexps, target) if _f])
-
-
-def matchAny(regexps, target):
-    """Check whether target matches any of the regular expressions."""
-    return matchCount(regexps, target) > 0
-
-
-def matchNone(regexps, target):
-    """Check whether target matches none of the regular expressions."""
-    return matchCount(regexps, target) == 0
-
-
-def matchAll(regexps, target):
-    """Check whether targets matches all of the regular expressions."""
-    return matchCount(regexps, target) == len(regexps)
-
-
-def listTree(path,listdirs=False,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
-    """List all files in path.
-
-    If ``listdirs==False``, directories are not listed.
-    By default the tree is listed top down and entries in the same directory
-    are unsorted.
-
-    `exludedirs` and `excludefiles` are lists of regular expressions with
-    dirnames, resp. filenames to exclude from the result.
-
-    `includedirs` and `includefiles` can be given to include only the
-    directories, resp. files matching any of those patterns.
-
-    Note that 'excludedirs' and 'includedirs' force top down handling.
-
-    If `symlinks` is set False, symbolic links are removed from the list.
-    """
-    path = Path(path)
-    force_list = lambda s: (s,) if isString(s) else s
-    excludedirs = force_list(excludedirs)
-    includedirs = force_list(includedirs)
-    excludefiles = force_list(excludefiles)
-    includefiles = force_list(includefiles)
-    filelist = []
-    if excludedirs or includedirs:
-        topdown = True
-    for root, dirs, files in os.walk(path, topdown=topdown):
-        if sorted:
-            dirs.sort()
-            files.sort()
-        if excludedirs:
-            remove = [ d for d in dirs if matchAny(excludedirs, d) ]
-            for d in remove:
-                dirs.remove(d)
-        if includedirs:
-            remove = [ d for d in dirs if not matchAny(includedirs, d) ]
-            for d in remove:
-                dirs.remove(d)
-        if listdirs and topdown:
-            filelist.append(root)
-        if excludefiles:
-            files = [ f for f in files if not matchAny(excludefiles, f) ]
-        if includefiles:
-            files = [ f for f in files if matchAny(includefiles, f) ]
-        filelist.extend(prefixFiles(root, files))
-        if listdirs and not topdown:
-            filelist.append(root)
-    if not symlinks:
-        filelist = [ f for f in filelist if not os.path.islink(f) ]
-    if pf.PY2:
-        filelist = [ Path(f) for f in filelist ]
-    return filelist
-
-
 def sourceFiles(relative=False,symlinks=True,extended=False):
     """Return a list of the pyFormex source .py files.
 
@@ -1106,14 +1022,14 @@ def sourceFiles(relative=False,symlinks=True,extended=False):
     path = pf.cfg['pyformexdir']
     if relative:
         path = path.relative_to(Path.cwd())
-    files = listTree(path, listdirs=False, sorted=True,
+    files = path.listTree(listdirs=False, sorted=True,
                      includedirs=pf.cfg['sourcedirs'],
                      includefiles=['.*\.py$','pyformexrc'], symlinks=symlinks)
     if extended:
         searchdirs = [ Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs'] ]
         for path in set(searchdirs):
             if path.exists():
-                files += listTree(path, listdirs=False, sorted=True,
+                files += path.listTree(listdirs=False, sorted=True,
                                   includefiles=['.*\.py$'], symlinks=symlinks)
     return files
 
@@ -2600,6 +2516,16 @@ def listDirs(path):
 @deprecated_by('utils.listFiles','Path.files')
 def listFiles(path):
     return Path(path).files()
+
+@deprecated_by('util.splitFilename','Path')
+def splitFilename(path,*args,**kargs):
+    p = Path(path)
+    return p.parent, p.stem, p.suffix
+
+@deprecated_by('util.listTree','Path.listTree')
+def listTree(path,*args,**kargs):
+    return Path(path).listTree(*args,**kargs)
+
 
 ####  Removed  ####
 
