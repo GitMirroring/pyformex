@@ -42,6 +42,7 @@ from collections import OrderedDict
 
 import pyformex as pf
 from pyformex import Path
+from pyformex.path import matchAny
 from pyformex.process import Process
 # These are here to re-export them as utils functions
 from pyformex import (round, isFile, isString)
@@ -54,8 +55,6 @@ _exclude_members_ = [ 'runCommand' ]
 
 
 shuffle = random.shuffle
-
-
 
 
 # Some regular expressions
@@ -1137,11 +1136,11 @@ else:
     class TempDir(tempfile.TemporaryDirectory):
         """A temporary directory that can be used as a context manager.
 
-        This is different from tempfile.TemporaryDirectory in that
-        the context manager returns a Path instead of a str.
+        This is a wrapper around Python's tempfile.TemporaryDirectory.
+        The difference is that it has an extra .path attribute returning
+        the directory name as a Path, and the context manager also returns
+        a Path instead of a str.
 
-        Also, you can access the directory name with .name or .path,
-        returning a str or Path respectively.
         """
 
         def __init__(self, suffix=None, prefix=None, dir=None):
@@ -1154,30 +1153,22 @@ else:
         def __enter__(self):
             return self.path
 
-TempFile = tempfile.NamedTemporaryFile
 
+def TempFile(*args, **kargs):
+    """Return a temporary file that can be used as a context manager.
 
-def tempName(*args,**kargs):
-    """Create a temporary file.
-
-    Creates a temporary file by calling :func:`tempfile.mkstemp` with the
-    specified arguments and returns the file name. It is equivalent with::
-
-      tempfile.mkstemp(*args,**kargs)[1]
-
-    The user is responsible for removing the temporary file.
-
-    Example:
-
-    >>> tmp = tempName('.txt')
-    >>> s = open(tmp,'w').write('hallo')
-    >>> s = open(tmp,'r').read()
-    >>> os.remove(tmp)
-    >>> print(s)
-    hallo
-
+    This is a wrapper around Python's tempfile.NamedTemporaryFile.
+    The difference is that the returned object has an extra .path
+    attribute holding the file name as a Path.
     """
-    return tempfile.mkstemp(*args,**kargs)[1]
+    tmpfile = tempfile.NamedTemporaryFile(*args, **kargs)
+    tmpfile.path = Path(tmpfile.name)
+    return tmpfile
+
+
+##########################################################################
+##  ZIP Files
+#####################
 
 
 def zipList(filename):
@@ -1739,8 +1730,8 @@ def countLines(fn):
 
 def userName():
     """Find the name of the user."""
-    P = system('id -un')
-    return P.out
+    import getpass
+    return getpass.getuser()
 
 
 def is_script(appname):
@@ -2484,6 +2475,10 @@ def splitFilename(path,*args,**kargs):
 @deprecated_by('util.listTree','Path.listTree')
 def listTree(path,*args,**kargs):
     return Path(path).listTree(*args,**kargs)
+
+@deprecated_by('util.tempName','Path.TempFile')
+def tempName(*args,**kargs):
+    return tempfile.mkstemp(*args,**kargs)[1]
 
 
 ####  Removed  ####

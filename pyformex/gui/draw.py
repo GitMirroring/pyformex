@@ -927,8 +927,8 @@ def flyAlong(path,upvector=[0., 1., 0.],sleeptime=None):
 
 #################### viewports ##################################
 
-### BEWARE FOR EFFECTS OF SPLITTING pf.canvas and pf.canvas if these
-### are called from interactive functions!
+### BEWARE FOR EFFECTS OF SPLITTING pf.canvas and pf.GI.viewports.current
+### if these are called from interactive functions!
 
 
 def viewport(n=None):

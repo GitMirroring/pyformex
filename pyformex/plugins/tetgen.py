@@ -259,7 +259,8 @@ def readElemsBlock(fil, nelems, nplex, nattr):
         eltype= 'tet10'
     else:
         raise ValueError("Unknown tetgen .ele plexitude %s" % nplex)
-    return Connectivity(elems, eltype=eltype), nrs, attr
+    elems = Connectivity(elems, eltype=eltype)
+    return elems, nrs, attr
 
 
 def readFacesBlock(fil, nelems, nbmark):

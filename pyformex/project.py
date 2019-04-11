@@ -296,18 +296,16 @@ class Project(TrackedDict):
 
     def save(self,quiet=False):
         """Save the project to file."""
+        if self.filename is None:
+            pf.debug("Not saving because no Project file opened", pf.DEBUG.PROJECT)
+            return
         if 'w' not in self.access:
             pf.debug("Not saving because Project file opened readonly", pf.DEBUG.PROJECT)
             return
 
         if not quiet:
             print("Project variables changed: %s" % self.hits)
-
-        if self.filename is None:
-            self.filename = utils.tempName(prefix='pyformex_', suffix='.pyf')
-        else:
-            if not quiet:
-                print("Saving project %s with protocol %s, mode %s and compression %s" % (self.filename, self.protocol, self.mode, self.gzip))
+            print("Saving project %s with protocol %s, mode %s and compression %s" % (self.filename, self.protocol, self.mode, self.gzip))
 
         f = open(self.filename, 'w'+self.mode)
         # write header
