@@ -650,26 +650,6 @@ def projectName(fn):
     return Path(fn).stem
 
 
-def fileSize(fn):
-    """Return the size in bytes of a file
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The filename
-
-    Returns
-    -------
-    int
-        The number of bytes in the file
-
-    Examples
-    >>> fileSize(pf.cfg['datadir'] / 'horse.off')
-    39172
-    """
-    return Path(fn).stat().st_size
-
-
 def findIcon(name):
     """Return the file name for an icon with given name.
 
@@ -2313,6 +2293,10 @@ def fileTypeFromExt(fname):
 @deprecated_by('util.fileTypeComprFromExt','Path.ftype_compr')
 def fileTypeComprFromExt(fname):
     return Path(fname).ftype_compr()
+
+@deprecated_by('util.fileSize','Path.size')
+def fileSize(fn):
+    return Path(fn).size
 
 ####  Removed  ####
 

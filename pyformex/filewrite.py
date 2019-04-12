@@ -34,9 +34,10 @@ other formats.
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy as np
 
 import pyformex as pf
-import numpy as np
+from pyformex import Path
 from pyformex.arraytools import checkArray
 from pyformex import utils
 
@@ -256,6 +257,7 @@ def write_stl_bin(fn,x,color=None):
       single color for all the triangles, and will be stored in the header
       of the STL file.
     """
+    fn = Path(fn)
     x = checkArray(x, shape=(-1, 4, 3), kind='f')
     if color is not None:
         #color = checkArray(color, shape=(4,), kind='i').astype(np.uint8)
@@ -274,7 +276,7 @@ def write_stl_bin(fn,x,color=None):
         color = "COLOR=%4s" % color.tostring()
         print("Adding %s to the header" % color)
 
-    with open(fn, 'wb') as fil:
+    with fn.open('wb') as fil:
         head = "%-50s%-30s" % (ver, color)
         fil.write(head)
         ntri = x.shape[0]
@@ -282,7 +284,7 @@ def write_stl_bin(fn,x,color=None):
         np.array(ntri).astype(np.int32).tofile(fil)
         x = x.astype(np.float32)
         [ addTriangle(i) for i in range(ntri) ]
-    print("Finished writing binary STL, %s bytes" % utils.fileSize(fn))
+    print("Finished writing binary STL, %s bytes" % fn.size())
 
 
 def write_stl_asc(fn, x):
@@ -294,11 +296,12 @@ def write_stl_asc(fn, x):
     - `x`: (ntriangles,3,3) shaped array with the vertices of the
       triangles
     """
+    fn = Path(fn)
     if not x.shape[1:] == (4, 3):
         raise ValueError("Expected an (ntri,4,3) array, got %s" % x.shape)
 
     print("Writing ascii STL %s" % fn)
-    with open(fn, 'w') as fil:
+    with fn.open('w') as fil:
 
         fil.write("solid  Created by %s\n" % pf.fullVersion())
         for e in x:
@@ -309,7 +312,7 @@ def write_stl_asc(fn, x):
             fil.write("    endloop\n")
             fil.write("  endfacet\n")
         fil.write("endsolid\n")
-    print("Finished writing ascii STL, %s bytes" % utils.fileSize(fn))
+    print("Finished writing ascii STL, %s bytes" % fn.size())
 
 
 # End
