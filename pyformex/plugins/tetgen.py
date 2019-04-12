@@ -80,6 +80,7 @@ def readSmeshFile(fn):
 
     Returns an array of triangle elements.
     """
+    fn = Path(fn)
     fil = open(fn, 'r')
 
     # node section.
@@ -89,7 +90,7 @@ def readSmeshFile(fn):
         nodeInfo = readNodesBlock(fil, npts, ndim, nattr, nbmark)
     else:
         # corresponding .node file
-        nodeInfo = readNodeFile(utils.changeExt(fn, '.node'))
+        nodeInfo = readNodeFile(fn.with_suffix('.node'))
 
     # facet section
     line = skipComments(fil)
@@ -112,6 +113,7 @@ def readPolyFile(fn):
 
     Returns an array of triangle elements.
     """
+    fn = Path(fn)
     fil = open(fn, 'r')
 
     # node section.
@@ -121,7 +123,7 @@ def readPolyFile(fn):
         nodeInfo = readNodesBlock(fil, npts, ndim, nattr, nbmark)
     else:
         # corresponding .node file
-        nodeInfo = readNodeFile(utils.changeExt(fn, '.node'))
+        nodeInfo = readNodeFile(fn.with_suffix('.node'))
 
     # facet section
     line = skipComments(fil)
@@ -144,10 +146,11 @@ def readSurface(fn):
     The given filename is either the .node or .face file.
     Returns a tuple of (nodes,elems).
     """
-    nodeInfo = readNodeFile(utils.changeExt(fn, '.node'))
+    fn = Path(fn)
+    nodeInfo = readNodeFile(fn.with_suffix('.node'))
     nodes = nodeInfo[0]
     print("Read %s nodes" % nodes.shape[0])
-    elemInfo = readFaceFile(utils.changeExt(fn, '.face'))
+    elemInfo = readFaceFile(fn.with_suffix('.face'))
     elems = elemInfo[0]
     print("Read %s elems" % elems.shape[0])
     #if numbers[0] == 1:

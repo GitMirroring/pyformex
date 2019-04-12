@@ -518,7 +518,7 @@ def createCalixInput():
         print("No Job Name: writing to sys.stdout")
         jobname = None
 
-    filnam = jobname+'.dta'
+    filnam = Path(jobname+'.dta')
     print("Writing calix data file %s in %s" % (filnam, os.getcwd()))
     fil = open(filnam, 'w')
 
@@ -749,15 +749,15 @@ stop
 
     if ack("Shall I run the Calix analysis?"):
         # Run the analysis
-        outfile = utils.changeExt(filnam, '.res')
+        outfile = filnam.with_suffix('.res')
         cmd = "calix %s %s" % (filnam, outfile)
         utils.command(cmd)
         showFile(outfile, mono=True)
 
         if ack("Shall I read the results for postprocessing?"):
             from pyformex.plugins import flavia
-            meshfile = utils.changeExt(filnam, '.flavia.msh')
-            resfile = utils.changeExt(filnam, '.flavia.res')
+            meshfile = filnam.with_suffix('.flavia.msh')
+            resfile = filnam.with_suffix('.flavia.res')
             DB = flavia.readFlavia(meshfile, resfile)
             postproc_menu.setDB(DB)
             export({name:DB})

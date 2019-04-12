@@ -55,6 +55,12 @@ class Path(str):
     'pyformex'
     >>> f1.suffix
     '.conf'
+    >>> Path('AA.BB').suffix
+    '.BB'
+    >>> Path('AA.BB').lsuffix
+    '.bb'
+    >>> Path('AA.BB').ftype
+    'bb'
     >>> Path('aa...').stem
     'aa...'
     >>> Path('aa...').suffix
@@ -173,6 +179,10 @@ class Path(str):
     @property
     def lsuffix(self):
         return self.suffix.lower()
+
+    @property
+    def ftype(self):
+        return self.suffix.lower().lstrip('.')
 
     @property
     def parts(self):

@@ -600,14 +600,16 @@ def importCalculix(fn=None):
     #from plugins.fe import Model
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], 'ccx')
+    else:
+        fn = Path(fn)
     if fn:
         chdir(fn)
-        if fn.endswith('.inp'):
+        if fn.lsuffix == '.inp':
             meshfile = fn
-            resfile = utils.changeExt(fn, '.dat')
+            resfile = fn.with_suffix('.dat')
         else:
             resfile = fn
-            meshfile = utils.changeExt(fn, '.inp')
+            meshfile = fn.with_suffix('.inp')
 
         parts = readInpFile(meshfile)
         print(type(parts))
@@ -641,14 +643,16 @@ def importFlavia(fn=None):
     from pyformex.plugins.flavia import readFlavia
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], ['flavia','all'])
+    else:
+        fn = Path(fn)
     if fn:
         chdir(fn)
-        if fn.endswith('.msh'):
+        if fn.lsuffix == '.msh':
             meshfile = fn
-            resfile = utils.changeExt(fn, '.res')
+            resfile = fn.with_suffix('.res')
         else:
             resfile = fn
-            meshfile = utils.changeExt(fn, '.msh')
+            meshfile = fn.with_suffix('.msh')
 
         db = readFlavia(meshfile, resfile)
         if not isinstance(db, FeResult):

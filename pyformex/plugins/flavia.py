@@ -220,8 +220,8 @@ def readFlavia(meshfile, resfile):
 if __name__ == '__draw__':
     chdir('/home/bene/prj/pyformex')
     name = 'FeResult-001'
-    meshfile = name+'.flavia.msh'
-    resfile = utils.changeExt(meshfile, '.res')
+    meshfile = Path(name+'.flavia.msh')
+    resfile = meshfile.with_suffix('.res')
     M = readMesh(meshfile)
     print(M.coords.shape, M.elems.shape)
     print(M.coords, M.elems)

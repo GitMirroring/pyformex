@@ -236,7 +236,6 @@ def run():
 
     fn = askNewFilename(pf.cfg['workdir'] / 'feplast1.inp', filter='inp')
 
-
     if fn:
         cmd = None
         if res['run']:
@@ -263,7 +262,7 @@ def run():
             if ack('Create the result database?'):
                 DB = ccxdat.createResultDB(FEM)
                 ngp = 8
-                fn = utils.changeExt(fn, '.dat')
+                fn = fn.with_suffix('.dat')
                 ccxdat.readResults(fn, DB, DB.nnodes, DB.nelems, ngp)
                 DB.printSteps()
                 name = 'FeResult-%s'%job

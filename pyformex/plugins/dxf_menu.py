@@ -69,9 +69,8 @@ def importDxf(convert=False,keep=False):
         text = dxf.readDXF(fn)
     if text:
         if convert or keep:
-            f = open(utils.changeExt(fn, '.dxftext'), 'w')
-            f.write(text)
-            f.close()
+            with fn.with_suffix('.dxftext').open('w') as f:
+                f.write(text)
         if not convert:
             return importDxfText(text)
 

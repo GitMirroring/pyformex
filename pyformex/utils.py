@@ -193,7 +193,6 @@ def system(cmd,timeout=None,wait=True,verbose=False,raise_error=False,**kargs):
         If True, and verbose is True, and the command fails to execute or
         returns with a nonzero return code other than one cause by a timeout,
         an error is raised.
-
     kargs: optional keyword parameters
         Additional parameters that are passed to the Popen constructor.
         See the Python documentation for full info.
@@ -629,57 +628,6 @@ def addCompressedTypes(ext):
 ## Filenames ##
 ###############
 
-
-def changeExt(path,ext,accept_ext=None,reject_ext=None):
-    """Change the extension of a file path.
-
-    If the filename has no extension part, the specified extension is just
-    appended.
-
-    Parameters
-    ----------
-    path: :term:`path_like`
-        The file path, possibly including a directory path and extension
-    ext: str
-        The required extension of the output file name. The string
-        should start with a '.'.
-    accept_ext: list of str, optional
-        List of acceptable extension strings. If specified, only extensions
-        appearing in this list will be recognized as such, while other ones
-        will be kept as part of the stem.
-    reject_ext: list of str, optional
-        List of unacceptable extension strings. If specified, extensions
-        appearing in this list will not be recognized as such, and be kept as
-        part of the stem.
-
-    Returns
-    -------
-    str
-        The file name with the specified extension.
-
-    Raises
-    ------
-    ValueError: if the specified extension does not start with a dot.
-
-    Examples
-    --------
-    >>> changeExt('image.png','.jpg')
-    'image.jpg'
-    >>> changeExt('image','.jpg')
-    'image.jpg'
-    >>> changeExt('image.1','.jpg')
-    'image.jpg'
-    >>> changeExt('image.1','.jpg',reject_ext=['.1'])
-    'image.1.jpg'
-    >>> changeExt('calix.dat','.flavia.msh')
-    'calix.flavia.msh'
-    """
-    p = Path(path)
-    oldext = p.suffix
-    if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
-        return str(p) + ext
-    else:
-        return str(p.with_suffix(ext))
 
 
 def normalizeFileType(ftype):
@@ -2488,6 +2436,15 @@ def listTree(path,*args,**kargs):
 @deprecated_by('util.tempName','Path.TempFile')
 def tempName(*args,**kargs):
     return tempfile.mkstemp(*args,**kargs)[1]
+
+@deprecated_by('util.changeExt','Path.with_suffix')
+def changeExt(path,ext,accept_ext=None,reject_ext=None):
+    p = Path(path)
+    oldext = p.suffix
+    if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
+        return str(p) + ext
+    else:
+        return str(p.with_suffix(ext))
 
 
 ####  Removed  ####
