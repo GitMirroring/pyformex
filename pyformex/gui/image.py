@@ -30,14 +30,13 @@ a movie from these images.
 """
 from __future__ import absolute_import, division, print_function
 
+from OpenGL import GL
 
 import pyformex as pf
-
-from OpenGL import GL
+from pyformex import Path
 from pyformex.gui import QtGui
 from pyformex import utils
 from pyformex.gui.qtutils import relPos
-import os
 
 
 # The image formats recognized by pyFormex
@@ -146,12 +145,12 @@ def imageFormatFromExt(ext):
 
 ##### LOW LEVEL FUNCTIONS ##########
 
-def save_canvas(canvas,fn,fmt='png',quality=-1,size=None,alpha=False):
+def save_canvas(canvas,fn,fmt=None,quality=-1,size=None,alpha=False):
     """Save the rendering on canvas as an image file.
 
     canvas specifies the qtcanvas rendering window.
     fn is the name of the file
-    fmt is the image file format
+    fmt is the image file format. The default is taken from the filename.
     """
     # make sure we have the current content displayed (on top)
     canvas.makeCurrent()
@@ -159,6 +158,9 @@ def save_canvas(canvas,fn,fmt='png',quality=-1,size=None,alpha=False):
     canvas.display()
     pf.app.processEvents()
 
+    fn = Path(fn)
+    if fmt is None:
+        fmt = fn.lsuffix.strip('.')
     if fmt in image_formats_qt:
         pf.debug("Image format can be saved by Qt", pf.DEBUG.IMAGE)
         if size is None:
@@ -190,16 +192,14 @@ def save_canvas(canvas,fn,fmt='png',quality=-1,size=None,alpha=False):
 
     elif fmt in image_formats_fromeps:
         pf.debug("Image format can be converted from eps", pf.DEBUG.IMAGE)
-        fneps = os.path.splitext(fn)[0] + '.eps'
-        delete = not os.path.exists(fneps)
+        tmpeps = utils.TempFile(suffix='.eps')
+        fneps = tmpeps.path
         save_PS(canvas, fneps, 'eps')
-        if os.path.exists(fneps):
+        if fneps.exists():
             cmd = 'pstopnm -portrait -stdout %s' % fneps
             if fmt != 'ppm':
                 cmd += '| pnmto%s > %s' % (fmt, fn)
             utils.command(cmd, shell=True)
-            if delete:
-                os.remove(fneps)
 
     return sta
 
@@ -347,7 +347,7 @@ def save(filename=None,window=False,multi=False,hotkey=True,autosave=False,borde
     If neither hotkey nor autosave are True, images can only be saved by
     executing the saveNext() function from a script.
 
-    If no format is specified, it is derived from the filename extension.
+ If no format is specified, it is derived from the filename extension.
     fmt should be one of the valid formats as returned by imageFormats()
 
     If verbose=True, error/warnings are activated. This is usually done when
@@ -370,17 +370,17 @@ def save(filename=None,window=False,multi=False,hotkey=True,autosave=False,borde
     if filename is None:
         return
 
-    #chdir(filename)
-    name, ext = os.path.splitext(filename)
+    filename = Path(filename)
     # Get/Check format
-    if not format: # is None:
-        format = checkImageFormat(imageFormatFromExt(ext))
+    if format is None:
+        format = filename.lsuffix.strip('.')
+    format = checkImageFormat(format)
     if not format:
         return
 
     if multi: # Start multisave mode
-        names = utils.NameSequence(name, ext)
-        while os.path.exists(names.peek()):
+        names = utils.NameSequence(filename)
+        while Path(names.peek()).exists():
             next(names)
         print("Start multisave mode to files: %s (%s)" % (names.name, format))
         if hotkey:
@@ -524,22 +524,23 @@ def createMovie(files,encoder='convert',outfn='output',**kargs):
 
     will create an animated gif 'output.gif'.
     """
+    outfn = path(outfn)
     print("Encoding %s" % files)
     if isinstance(files, list):
         files = ' '.join(files)
 
     if encoder == 'convert':
-        outfile = outfn+'.gif'
+        outfile = outfn.with_suffix('.gif')
         cmd= "convert "+" ".join(["-{} {}".format(k,kargs[k]) for k in kargs])+" %s %s"%(files, outfile)
     elif encoder == 'mencoder':
-        outfile = outfn + '.avi'
+        outfile = outfn.with_suffix('.avi')
         cmd = "mencoder \"mf://%s\" -o %s -mf fps=%s -ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate=%s" % (files, outfile, kargs['fps'], kargs['vbirate'])
     else:
-        outfile = outfn+'.mp4'
+        outfile = outfn.with_suffix('.mp4')
         cmd = "ffmpeg -qscale 1 -r 1 -i %s output.mp4" % files
     pf.debug(cmd, pf.DEBUG.IMAGE)
     P = utils.command(cmd)
-    print("Created file %s" % os.path.abspath(outfile))
+    print("Created file %s" % outfile.resolve())
     return P.sta
 
 

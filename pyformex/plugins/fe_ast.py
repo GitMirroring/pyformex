@@ -27,32 +27,32 @@
 """
 from __future__ import absolute_import, division, print_function
 
+from datetime import datetime
+import sys
+
+import pyformex as pf
+from pyformex import Path
 from pyformex.plugins.fe_abq import fmtData
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe import *
 from pyformex.mydict import Dict, CDict
-import pyformex as pf
-from datetime import datetime
-import os, sys
 
 
-
-def astInputNames(job,extension='mail'):
+def astInputNames(job):
     """Returns corresponding Code Aster input filename.
 
-    job should be a jobname, with or without directory part, but without extension
+    job should be a jobname with or without directory part,
+    but with suffix .mail or .comm.
 
-    The extension can be mail or comm.
-
-    The jobname is the basename without the extension and the directory part.
+    The jobname is the basename without the suffix and the directory part.
     The filename is the abspath of the job with extension.
     """
-    jobname = os.path.basename(job)
-    filename = os.path.abspath(job)
-    if extension in ['mail', 'comm']:
-        filename += '.%s' % extension
-    else:
-        raise ValueError("Extension should be mail or comm")
+    job = Path(job)
+    suffix = job.suffix
+    if suffix not in ['.mail', '.comm']:
+        raise ValueError("Suffix should be .mail or .comm")
+    jobname = job.stem
+    filename = job.resolve()
     return jobname, filename
 
 

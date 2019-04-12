@@ -28,57 +28,59 @@ Finite Element Plugin Menu for pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
-
+from pyformex import Path, isString
 from pyformex.plugins import formex_menu
-from pyformex import simple
-from pyformex.elements import Hex8
 
 
 ######################### functions #############################
 
 def readModel(fn):
-    """Read a nodes/elems model from file.
+    """Read a .nodes/.elems model from file.
 
+    fn is the .nodes filename
     Returns an (x,e) tuple or None
     """
-    if not os.path.exists(fn):
+    fn = Path(fn)
+    if not fn.exists():
         error("Node file '%s' does not exist" % fn)
         return None
-    efn = fn.replace('nodes', 'elems')
-    if not os.path.exists(efn):
+    efn = fn.with_suffix('.elems')
+    if not efn.exists():
         error("Corresponding element file '%s' does not exist" % efn)
         return None
 
     print("Importing model %s" % fn)
-    fil = open(fn, 'r')
-    noffset = 0
-    #noffset = int(fil.readline().split()[1])
-    a = fromfile(fil, sep=" ").reshape(-1, 3)
-    print(a.shape)
-    x = Coords(a)
-    print(x.shape)
-    e = fromfile(efn, sep=" ", dtype=Int).reshape(-1, 3)
-    print(e.shape)
+    with open(fn, 'r') as fil:
+        noffset = 0
+        #noffset = int(fil.readline().split()[1])
+        a = fromfile(fil, sep=" ").reshape(-1, 3)
+        print(a.shape)
+        x = Coords(a)
+        print(x.shape)
+        e = fromfile(efn, sep=" ", dtype=Int).reshape(-1, 3)
+        print(e.shape)
 
-    # convert to numpy offset
-    if noffset != 0:
-        e -= noffset
+        # convert to numpy offset
+        if noffset != 0:
+            e -= noffset
 
-    return x, e
+        return x, e
 
 
 def importModel(fn=None):
-
-    if fn is None:
+    if fn:
+        if isString(fn):
+            fn = [ fn ]
+        fn = [ Path(f) for f in fn ]
+    else:
         fn = askFilename(".", "*nodes.txt", multi=True)
-        if not fn:
-            return
-    if isinstance(fn, str):
-        fn = [fn]
+
+    if not fn:
+        return
 
     for i, f in enumerate(fn):
         x, e = readModel(f)
-        modelname = os.path.basename(f).replace('nodes.txt', '')
+        modelname = f.stem.replace('.nodes', '')
         F = Formex(x[e], i)#,eltype='hex8')
         export({modelname:F})
         formex_menu.selection.append(modelname)

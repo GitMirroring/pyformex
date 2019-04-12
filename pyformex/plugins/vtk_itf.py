@@ -32,7 +32,6 @@ vtk and pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
-import os
 import sys
 import re
 import numpy as np
@@ -40,11 +39,9 @@ import numpy as np
 from numpy import *
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import software,utils,warning
-
-from pyformex import zip
 from pyformex import arraytools as at
-
 # TODO: CoordinateSystem is deprecated! Remove/replace it
 from pyformex.coordsys import CoordinateSystem
 from pyformex.formex import Formex
@@ -551,6 +548,7 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
     - Mesh of type: point,line2,tri3,quad4,tet4,hex8
 
     """
+    fn = Path(fn)
     if checkMesh:
         if not checkClean(mesh):
             utils.warn("warn_writevtp_notclean")
@@ -558,13 +556,12 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
         if len(dupl)>0:
             utils.warn("warn_writevtp_duplicates", data=(np.array2string(dupl, separator=',')))
 
-    ftype = os.path.splitext(fn)[1]
-    ftype = ftype.strip('.').lower()
+    ftype = fn.lsuffix
     if writernm is None:
-        if ftype == 'vtp':
+        if ftype == '.vtp':
             writer = vtk.vtkXMLPolyDataWriter()
             lvtk = convert2VPD(mesh, clean=True) # also clean=False?
-        elif ftype == 'vtk':
+        elif ftype == '.vtk':
             writer = vtk.vtkDataSetWriter()
             lvtk = convert2VTU(mesh)
         else:
@@ -615,14 +612,14 @@ def writeVTPmany(fn,items):
 
     This is experimental!
     """
-    ftype = os.path.splitext(fn)[1]
-    ftype = ftype.strip('.').lower()
+    fn = Path(fn)
+    ftype = fn.lsuffix
 
-    if ftype=='vtp':
+    if ftype=='.vtp':
         writer = vtk.vtkXMLPolyDataWriter()
         apd = vtk.vtkAppendPolyData()
         vtkitems = [convert2VPD(M=m) for m in items]
-    if ftype=='vtk':
+    if ftype=='.vtk':
         writer = vtk.vtkDataSetWriter()
         apd = vtk.vtkAppendFilter()
         vtkitems = [convert2VTU(M=m) for m in items]
@@ -654,12 +651,13 @@ def readVTKObject(fn,samePlex=True, readernm=None):
     Returns None for the missing data.
     The dictionary of arrays can include the elements ids (e.g. properties).
     """
+    fn = Path(fn)
     allreadersnm = 'vtkXMLPolyDataReader, vtkDataSetReader, vtkUnstructuredGridReader, vtkPolyDataReader,vtkStructuredPointsReader, vtkStructuredGridReader, vtkRectilinearGridReader'
     if readernm is None:
-        ftype = utils.fileTypeFromExt(fn)
-        if ftype=='vtp':
+        ftype = fn.lsuffix
+        if ftype=='.vtp':
             reader, readernm = vtk.vtkXMLPolyDataReader(), 'vtkXMLPolyDataReader'
-        if ftype=='vtk':
+        if ftype=='.vtk':
             reader, readernm = vtk.vtkDataSetReader(), 'vtkDataSetReader'
     else:
         if readernm == 'vtkXMLPolyDataReader':

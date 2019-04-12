@@ -159,7 +159,7 @@ def run():
     draw(Curve(Lemniscate, (-pi, 3*pi), (), True, 4, 12), view='front', color=red)
 
     NB = None
-    n = 100
+    n = 100 if not pf.GUI.runallmode else 10
     delay(0.1)
     clear()
     for a in arange(n+1)/float(n):

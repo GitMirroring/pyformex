@@ -29,13 +29,9 @@ Interface with Abaqus/Calculix FE input files (.inp).
 """
 from __future__ import absolute_import, division, print_function
 
-#
-# DEVS: Try to do this without importing from pyformex
-#
-
-import os
 import re
 import numpy as np
+from pyformex import Path
 from pyformex import utils
 from pyformex.coords import concatenate
 
@@ -358,8 +354,8 @@ def readInput(fn):
     - `elid`: int (nelems,) array: element numbers; default is arange(nelems)
     """
     global line, part, log, model
-    filename, ext = os.path.splitext(fn)
-    logname = filename + '_ccxinp.log'
+    fn = Path(fn)
+    logname = fn.with_suffix('_ccxinp.log')
     model = InpModel()
     model.parts = []
     startPart('DEFAULT')

@@ -91,7 +91,7 @@ def show3dzip(fn):
 def download3d(fid,fn):
     """Download a file from archive3d.net by id number."""
     url = "http://archive3d.net/?a=download&do=get&id=%s" % fid
-    utils.download(url,fn)
+    download(url,fn)
 
 
 def show3d(fid):

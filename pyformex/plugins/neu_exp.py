@@ -29,11 +29,11 @@ pyFormex mesh models to Gambit neutral files.
 """
 from __future__ import absolute_import, division, print_function
 
-
-import sys
-from pyformex.plugins import tetgen
 from time import strftime, gmtime
 from numpy import *
+
+from pyformex import Path
+from pyformex.plugins import tetgen
 
 # Gambit starts counting at 1 for elements and nodes
 # this defines the offset for nodes (nofs), elements (eofs) and faces (fofs
@@ -228,9 +228,8 @@ def testConverts():
     """_This debug function generates a .neu file for each element type"""
 
     chdir('~')
-    testdir = 'f2fluTests'
-    if not os.path.exists(testdir):
-        os.makedirs(testdir)
+    testdir = Path.cwd() / 'f2fluTests'
+    testdir.mkdir(exist_ok=True)
     chdir(testdir)
 
     from pyformex.simple import cuboid

@@ -35,8 +35,6 @@ from pyformex.formex import *
 from pyformex.gui.draw import *
 from pyformex.opengl.colors import *
 
-import os
-
 
 def about():
     showInfo("""Jobs.py
@@ -262,14 +260,14 @@ def runLocalProcessor(filename='',processor='abaqus'):
     If a filename is specified and is not an absolute path name,
     it is relative to the current directory.
     """
-    if not filename:
-        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", exist=True)
-    cpus = '4'
     if filename:
-        jobname = os.path.basename(filename)[:-4]
-        dirname = os.path.dirname(filename)
-        if dirname == '':
-            dirname = '.'
+        filename = Path(filename)
+    else:
+        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", exist=True)
+    cpus = '6'
+    if filename:
+        jobname = filename.stem
+        dirname = filename.parent
         cmd = pf.cfg['jobs/cmd_%s' % processor]
         cmd = cmd.replace('$F', jobname)
         cmd = cmd.replace('$C', cpus)
@@ -287,11 +285,13 @@ def runLocalCalculix(filename=''):
 
 def submitToCluster(filename=None):
     """Submit an Abaqus job to the cluster."""
-    if not filename:
+    if filename:
+        filename = Path(filename)
+    else:
         filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", exist=True)
     if filename:
-        jobname = os.path.basename(filename)[:-4]
-        dirname = os.path.dirname(filename)
+        jobname = filename.stem
+        dirname = filename.parent
         add_all = jobname == dirname
         res = askItems([
             _I('jobname', jobname, text='Cluster job name/directory'),
@@ -308,11 +308,11 @@ def submitToCluster(filename=None):
             host = pf.cfg['jobs/host']
             reqdir = pf.cfg['jobs/inputdir']
 
-            filereq = utils.changeExt(filename,'.request')
-            with open(filereq,'w') as fil:
+            filereq = filename.with_suffix('.request')
+            with filereq.open('w') as fil:
                 fil.write(reqtxt)
 
-            srcdir = os.path.dirname(filename)
+            srcdir = dirname
             tgtdir = "%s:%s/%s" % (host, reqdir,jobname)
             if res['add_all']:
                 include = []
@@ -418,7 +418,7 @@ def getResultsFromServer(jobname=None,targetdir=None,ext=['.fil']):
             jobname = res['jobname']
             targetdir = res['target dir']
             if res['create subdir']:
-                targetdir = os.path.join(targetdir, jobname)
+                targetdir = targetdir / jobname
                 mkdir(targetdir)
             ext = [ e for e in ['.fil', '_post.py', '.odb'] if res[e] ]
             res += [ e for e in res['other'] if e.startswith('.') ]

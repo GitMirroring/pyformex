@@ -32,12 +32,11 @@ and set the sys.path accordingly.
 """
 from __future__ import absolute_import, division, print_function
 
+import sys
 
 import pyformex as pf
-
 from pyformex import utils
 from pyformex import software
-import sys, os
 
 calpy_path = None  # never tried to detect
 
@@ -62,8 +61,8 @@ def detect(trypaths=None):
         if trypaths is None:
             trypaths = [ '/usr/local/lib', '/usr/local' ]
         for p in trypaths:
-            path = '%s/calpy-%s' % (p, calpy)
-            if os.path.exists(path):
+            path = path(p) / 'calpy-%s' % calpy
+            if path.exists():
                 pf.debug('path exists: %s' % path)
                 break
             else:

@@ -860,7 +860,7 @@ def fileSize(fn):
 
     Examples
     >>> fileSize(pf.cfg['datadir'] / 'horse.off')
-    39502
+    39172
     """
     return Path(fn).stat().st_size
 
@@ -1868,8 +1868,9 @@ class NameSequence(object):
         the numeric part will be incremented starting from the value in the
         provided name.
         Use ``ext`` if the variable part is not the last numeric part of name.
-        If ``name`` does not contain any numeric part, '-0' will be appended
-        to it, unless ``name`` is empty, in which case it will be just '0'.
+        If ``name`` does not contain any numeric part, it is split as a file
+        name in stem and suffix, and '-0' is appended to the stem.
+        If ``name`` is empty, it will be replaced with '0'.
     ext: str, optional
         If provided, this is an invariable string added to the suffix from
         ``name`` to construct the full name template. This may contain
@@ -1902,6 +1903,8 @@ class NameSequence(object):
     'abc-*x.png'
     >>> next(NameSequence('abc','.png'))
     'abc-0.png'
+    >>> next(NameSequence('abc.png'))
+    'abc-0.png'
     >>> N = NameSequence('/home/user/abc23','5.png')
     >>> [ next(N) for i in range(2) ]
     ['/home/user/abc235.png', '/home/user/abc245.png']
@@ -1922,7 +1925,13 @@ class NameSequence(object):
             format = "%%0%dd" % len(number)
         else:
             self.nr = 0
-            format = "-%d" if prefix else "%d"
+            if name:
+                p = Path(name)
+                prefix, suffix = p.stem, p.suffix
+                format = "-%d"
+            else:
+                prefix = suffix = ''
+                format = "%d"
         self.template = prefix+format+suffix+ext
 
     def __next__(self):

@@ -30,6 +30,7 @@ from __future__ import absolute_import, division, print_function
 from gettext import gettext as _
 
 import pyformex as pf
+from pyformex import Path
 from pyformex import utils
 from pyformex.gui import widgets, draw, views
 from pyformex.opengl import canvas
@@ -93,13 +94,12 @@ def setBgColor():
     from pyformex.opengl.sanitize import saneColorArray
     from numpy import resize
     from pyformex.opengl import colors
-    import os
     bgmodes = pf.canvas.settings.bgcolor_modes
     mode = pf.canvas.settings.bgmode
     color = saneColorArray(pf.canvas.settings.bgcolor, (4,))
     color = resize(color, (4, 3))
-    cur = pf.canvas.settings.bgimage
-    showimage = os.path.exists(cur)
+    cur = Path(pf.canvas.settings.bgimage)
+    showimage = cur.exists()
     if not showimage:
         cur = pf.cfg['gui/splash']
     viewer = widgets.ImageView(cur, maxheight=200)
@@ -401,7 +401,7 @@ def showObjectDialog(show=True):
 
 MenuData = (_('&Viewport'), [
     (_('&Clear'), draw.clear),
-    (_('&Clear All'), clearAll),
+    (_('&Clear All Viewports'), clearAll),
     (_('&Axes Triade'), setTriade),
     (_('&Canvas Grid'), setGrid),
     #        (_('&Transparency'),setOpacity),
@@ -414,19 +414,6 @@ MenuData = (_('&Viewport'), [
     (_('&Global Draw Options'), drawOptions),
     (_('&Camera Settings'), cameraSettings),
     (_('&OpenGL Settings'), openglSettings),
-    ## ('&OpenGL Settings',
-    ##  [('&Flat',canvas.glFlat),
-    ##   ('&Smooth',canvas.glSmooth),
-    ##   ('&Culling',canvas.glCulling),
-    ##   ('&No Culling',canvas.glNoCulling),
-    ##   ('&Line Smoothing On',lineSmoothOn),
-    ##   ('&Line Smoothing Off',lineSmoothOff),
-    ##   ('&Polygon Line',canvas.glLine),
-    ##   ('&Polygon Fill',canvas.glFill),
-    ##   ('&Polygon Front Fill',canvas.glFrontFill),
-    ##   ('&Polygon Back Fill',canvas.glBackFill),
-    ##   ('&Polygon Front and Back Fill',canvas.glBothFill),
-    ##   ]),
     (_('&Redraw'), draw.redraw),
     (_('&Object Dialog'), showObjectDialog),
     (_('&Reset viewport'), draw.reset),

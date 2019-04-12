@@ -831,7 +831,6 @@ class Canvas(object):
         - `image`: an image to be set.
         """
         self.scene.backgrounds.clear()
-        #print("SETBACKGROUND %s" % color)
         if color is not None:
             self.settings.update(dict(bgcolor=color))
         if image is not None:
@@ -855,10 +854,11 @@ class Canvas(object):
                 image = qimage2numpy(self.settings.bgimage, indexed=False)
             except:
                 pass
-        actor = Actor(F,name='background',rendermode='smooth',color=[self.settings.bgcolor],texture=image,rendertype=3,opak=True,lighting=False,view='front')
-        #print("SCENE %s" % id(self.scene))
+        actor = Actor(F,name='background',rendermode='smooth',
+                      color=[self.settings.bgcolor],texture=image,
+                      rendertype=3,opak=True,lighting=False,view='front',
+                      sticky=True)
         self.scene.addAny(actor)
-        #print(self.scene.backgrounds[0])
         self.update()
 
 

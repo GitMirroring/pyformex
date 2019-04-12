@@ -59,11 +59,13 @@ class Path(str):
     'aa...'
     >>> Path('aa...').suffix
     ''
-    >>> p = Path('.').parts
+    >>> f1 = Path('data/testrun.inp')
     >>> f1.with_name('testimg.png')
-    Path('/home/benedict/.config/pyformex/testimg.png')
+    Path('data/testimg.png')
     >>> f1.with_suffix('.cfg')
-    Path('/home/benedict/.config/pyformex/pyformex.cfg')
+    Path('data/testrun.cfg')
+    >>> f1.with_suffix('_bis.inp')
+    Path('data/testrun_bis.inp')
     >>> p2 = Path('~').expanduser()
     >>> p2
     Path('/home/benedict')

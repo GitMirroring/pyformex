@@ -30,7 +30,6 @@ to import it.
 """
 from __future__ import absolute_import, division, print_function
 
-import os
 import logging
 import numpy as np
 from contextlib import contextmanager
@@ -568,7 +567,7 @@ def delay(s=None):
     """
     saved = pf.GUI.drawwait
     if s is not None:
-        pf.GUI.drawwait = float(s)
+        pf.GUI.drawwait = float(s) if not pf.GUI.runallmode else 0.1
     return saved
 
 
@@ -912,7 +911,7 @@ def flyAlong(path,upvector=[0., 1., 0.],sleeptime=None):
             upv = elem[2] - center
         else:
             upv = upvector
-        pf.canvas.camera.lookAt(eye, center, upv)
+        pf.canvas.camera.lookAt(center, eye, upv)
         wait()
         pf.canvas.display()
         pf.canvas.update()
@@ -1285,6 +1284,7 @@ def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,autho
     from pyformex.plugins.webgl import WebGL
     ret = None
     if fn is not None:
+        fn = Path(fn)
         with busyCursor():
             if the_multiWebGL is not None:
                 the_multiWebGL.export()
@@ -1292,10 +1292,9 @@ def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,autho
 
             print("OK",the_multiWebGL)
 
-            if os.path.isabs(fn):
-                chdir(os.path.dirname(fn))
-            fn = os.path.basename(fn)
-            proj = utils.projectName(fn)
+            if fn.is_absolute():
+                chdir(fn.parent)
+            proj = fn.stem
             print("PROJECT %s" % proj)
             the_multiWebGL = WebGL(proj, title=title, description=description, keywords=keywords, author=author)
 
@@ -1786,7 +1785,7 @@ def reset():
             canvasSize(*size)
     except:
         print("Warning: Resetting canvas before initialization?")
-    clear()
+    clear(sticky=True)
     view('front')
 
 
@@ -2647,7 +2646,7 @@ def clear(sticky=False):
     not reset it.
     """
     pf.GUI.drawlock.wait()
-    clear_canvas()
+    clear_canvas(sticky)
     pf.canvas.update()
 
 

@@ -41,20 +41,16 @@ from pyformex.geomtools import rotationAngle
 def run():
     resetAll()
     delay(1)
-
-    linewidth(1)
+    C = draw(circle(1.,1.),color=red,sticky=True)
+    lockCamera()
     for i in [3, 4, 5, 6, 8, 12, 20, 60, 180]:
-        #print "%s points" % i
-        clear()
-        draw(circle(360./i, 360./i), bbox=None)
-        clear()
-        draw(circle(360./i, 2*360./i), bbox=None)
-        clear()
-        draw(circle(360./i, 360./i, 180.), bbox=None)
-
+        draw(circle(360./i, 360./i), clear=True, linewidth=3)
+        draw(circle(360./i, 2*360./i), clear=True, linewidth=3)
+        draw(circle(360./i, 360./i, 180.), clear=True, linewidth=3)
+    unlockCamera()
 
     # Example of the use
-    clear()
+    clear(sticky=True)
     n = 40
     h = 0.5
     line = Formex('l:'+'1'*n).scale(2./n).translate([-1., 0., 0.])
