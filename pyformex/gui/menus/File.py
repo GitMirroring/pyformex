@@ -458,9 +458,10 @@ def saveImage(multi=False):
     dia = widgets.SaveImageDialog(pf.cfg['workdir'], ['img', 'icon', 'all'], multi=multi)
     opt = dia.getResults()
     if opt:
+        opt.fn = Path(opt.fn)
         if opt.fm == 'From Extension':
-            if utils.fileTypeFromExt(opt.fn) == '':
-                opt.fn += '.png'
+            if opt.fn.suffix == '':
+                opt.fn = opt.fn.with_suffix('.png')
             opt.fm = None
         if opt.qu < 0:
             opt.qu = -1

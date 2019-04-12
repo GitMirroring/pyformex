@@ -475,6 +475,75 @@ class Path(str):
         return filelist
 
 
+    def filetype(self, compressed=['.gz', '.bz2']):
+        """Return a normalized file type based on the filename suffix.
+
+        The returned suffix is in most cases the part of the filename starting
+        at the last dot. However, if the thus obtained suffix is one of the
+        specified compressed types (default: .gz or .bz2) and the file contains
+        another dot that is not at the start of the filename, the returned suffix
+        starts at the penultimate dot.
+        This allows for transparent handling of compressed files.
+
+        Parameters
+        ----------
+        compressed: list of str
+            List of suffixes that are considered compressed file types.
+
+        Returns
+        -------
+        str
+            The filetype. This is the file suffix converted to lower case
+            and without the leading dot. If the suffix is included in
+            ``compressed``, the returned suffix also includes the preceding
+            suffix part, if any.
+
+        See Also
+        --------
+        ftype: the file type without accounting for compressed types
+
+
+        Examples
+        --------
+        >>> Path('pyformex').filetype()
+        ''
+        >>> Path('pyformex.pgf').filetype()
+        'pgf'
+        >>> Path('pyformex.pgf.gz').filetype()
+        'pgf.gz'
+        >>> Path('pyformex.gz').filetype()
+        'gz'
+        >>> Path('abcd/pyformex.GZ').filetype()
+        'gz'
+        """
+        ext = self.lsuffix
+        if ext in compressed:
+            ext1 = Path(self.stem).lsuffix
+            if ext1:
+                ext = ext1+ext
+        return ext.lstrip('.')
+
+
+    def ftype_compr(self, compressed=['.gz', '.bz2']):
+        """
+        Examples
+        --------
+        >>> Path('pyformex').ftype_compr()
+        ('', '')
+        >>> Path('pyformex.pgf').ftype_compr()
+        ('pgf', '')
+        >>> Path('pyformex.pgf.gz').ftype_compr()
+        ('pgf', 'gz')
+        >>> Path('pyformex.gz').ftype_compr()
+        ('gz', '')
+        """
+        ftype = self.filetype(compressed)
+        i = ftype.find('.')
+        if i >= 0:
+            return ftype[:i], ftype[i+1:]
+        else:
+            return ftype, ''
+
     @classmethod
     def cwd(clas):
         return Path(os.getcwd())

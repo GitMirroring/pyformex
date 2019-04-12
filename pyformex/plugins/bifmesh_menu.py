@@ -694,8 +694,8 @@ def writeMeshFile():
     types = ['pgf','neu', 'inp']
     fn = askNewFilename(pf.cfg['workdir'], types)
     if fn:
-        ftype = utils.fileTypeFromExt(fn)
-        print("Exporting surface model to %s (%s)" % (fn, ftype.upper()))
+        ftype = fn.ftype
+        print("Exporting surface model to %s (%s)" % (fn, ftype))
         with busyCursor():
             if ftype == 'pgf':
                 writeGeomFile(fn,[cfdmesh],sep=' ',mode='w',shortlines=False)

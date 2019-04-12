@@ -21,7 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""geometry_menu.py
+"""Geometry menu
 
 This is a pyFormex plugin menu. It is not intended to be executed as a script,
 but to be loaded into pyFormex using the plugin facility.
@@ -139,9 +139,10 @@ def readGeometry(filename,filetype=None):
     'inp': Abaqus and CalculiX input format
     'tetgen':
     """
+    filename = Path(filename)
     res = {}
     if filetype is None:
-        filetype,compr = utils.fileTypeComprFromExt(filename)
+        filetype,compr = filename.ftype_compr()
 
     print("Reading file %s of type '%s' (%s)" % (filename,filetype,compr))
 
@@ -289,8 +290,9 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
     Returns the number of objects written.
     """
     nobj = 0
+    filename = Path(filename)
     if filetype is None:
-        filetype = utils.fileTypeFromExt(filename)
+        filetype = filename.filetype
 
     if filetype in ['pzf']:
         res = ask("Include the current camera/canvas settings?",["No","Camera only","Full Canvas Layout"])

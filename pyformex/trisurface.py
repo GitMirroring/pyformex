@@ -170,7 +170,7 @@ def stlConvert(stlname,outname=None,binary=False,options='-d'):
     if outname.exists() and stlname.mtime() < outname.mtime():
         return outname, 0, "File '%s' seems to be up to date" % outname
 
-    ftype = outname.suffix.strip('.')
+    ftype = outname.ftype
     if ftype == 'stl' and binary:
         ftype = 'stlb'
 
@@ -211,7 +211,7 @@ def read_stl(fn,intermediate=None):
         pf.debug(out)
         return ()
 
-    ftype,compr = utils.fileTypeComprFromExt(ofn)
+    ftype,compr = ofn.ftype_compr()
     if ftype == 'off':
         return fileread.read_off(ofn)
     elif ftype == 'gts':
@@ -661,10 +661,11 @@ class TriSurface(Mesh):
         The file type can be specified explicitely to handle file names
         where the extension does not directly specify the file type.
         """
+        fn = Path(fn)
         if ftype is None:
-            ftype,compr = utils.fileTypeComprFromExt(fn)
+            ftype,compr = fn.ftype_compr()
         else:
-            ftype,compr = utils.fileTypeComprFromExt('a.'+ftype)
+            ftype,compr = Path('a.'+ftype).ftype_compr()
 
         if ftype == 'off':
             data = fileread.read_off(fn)
@@ -705,10 +706,11 @@ class TriSurface(Mesh):
         to force ascii or binary STL format.
         The color is only useful for 'stlb' format.
         """
+        fname = Path(fname)
         if ftype is None:
-            ftype,compr = utils.fileTypeComprFromExt(fname)
+            ftype,compr = fname.ftype_compr()
         else:
-            ftype,compr = utils.fileTypeComprFromExt('a.'+ftype)
+            ftype,compr = Path('a.'+ftype).ftype_compr()
 
         if compr:
             raise ValueError("Compressed surface export is not active (yet)")

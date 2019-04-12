@@ -355,9 +355,8 @@ def export_surface(types=['surface', 'gts', 'stl', 'off', 'neu', 'smesh', 'vtp',
             ftype = None
         fn = askNewFilename(pf.cfg['workdir'], types)
         if fn:
-            if ftype is None:
-                ftype = utils.fileTypeFromExt(fn)
-            print("Exporting surface model to %s (%s)" % (fn, ftype.upper()))
+            ftype = fn.ftype
+            print("Exporting surface model to %s (%s)" % (fn, ftype))
             with busyCursor():
                 F.write(fn, ftype)
 
@@ -375,8 +374,8 @@ def export_stl():
         if not res:
             return
 
-        fn = res['filename']
-        ftype = utils.fileTypeFromExt(fn)
+        fn = Path(res['filename'])
+        ftype = fn.ftype
         if res['binary']:
             from pyformex.opengl import colors
             ftype = 'stlb'
@@ -384,7 +383,7 @@ def export_stl():
         else:
             color = None
         print("Stored color is %s" % color)
-        print("Exporting surface model to %s (%s)" % (fn, ftype.upper()))
+        print("Exporting surface model to %s (%s)" % (fn, ftype))
         with busyCursor():
             F.write(fn, ftype, color)
 

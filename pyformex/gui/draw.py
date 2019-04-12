@@ -394,6 +394,7 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
         if not exist and not multi:
             # Check and force extension for single new file
             okext = utils.fileExtensionsFromFilter(w.selectedNameFilter())
+            print("Selected filter: %s" % w.selectedNameFilter())
             print("Accepted extensions: %s" % okext)
             ok = fn.suffix in okext
             if not ok:

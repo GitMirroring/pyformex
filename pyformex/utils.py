@@ -513,7 +513,8 @@ def splitFileDescription(fdesc,compr=False):
     >>> splitFileDescription(file_description['pgf'],compr=True)
     ('pyFormex geometry files ', ['.pgf', '.pgf.gz', '.pgf.bz2'])
     """
-    import re
+    if pf.PY2 and isinstance(fdesc,unicode):
+        fdesc = fdesc.encode('utf-8')
     desc,ext,dummy = re.compile('[()]').split(fdesc)
     ext = [ e.lstrip('*') for e in ext.split(' ') ]
     if compr:
@@ -597,7 +598,7 @@ def fileTypes(ftype,compr=False):
     >>> fileTypes('pgf',compr=True)
     ['pgf', 'pgf.gz', 'pgf.bz2']
     """
-    return [ normalizeFileType(e) for e in fileExtensions(ftype,compr) ]
+    return [ e.lower().lstrip('.') for e in fileExtensions(ftype,compr) ]
 
 
 def addCompressedTypes(ext):
@@ -628,151 +629,7 @@ def addCompressedTypes(ext):
 ## Filenames ##
 ###############
 
-
-
-def normalizeFileType(ftype):
-    """Normalize a filetype string.
-
-    This converts a string to lower case and removes a leading dot.
-
-    Parameters
-    ----------
-    ftype: str
-        A string, usually a file type or filename suffix.
-
-    Result
-    ------
-    str
-        The input string converted to lower case and with a leading
-        dot removed.
-
-    Examples
-    --------
-    >>> normalizeFileType('pdf')
-    'pdf'
-    >>> normalizeFileType('.pdf')
-    'pdf'
-    >>> normalizeFileType('PDF')
-    'pdf'
-    >>> normalizeFileType('.PDF')
-    'pdf'
-
-    """
-    ftype = ftype.lower()
-    if len(ftype) > 0 and ftype[0] == '.':
-        ftype = ftype[1:]
-    return ftype
-
-
-def fileSuffix(fname):
-    """Return a filename suffix.
-
-    The returned suffix is in most cases the part of the filename starting
-    at the last dot. If however the thus obtained suffix is a common
-    compression type (.gz or .bz2) and the file contains another dot that
-    is not at the start of the filename), the returned suffix starts at
-    the penultimate dot.
-    This allows for transparent handling of compressed files.
-
-    Parameters
-    ----------
-    fname: :term:`path_like`
-        A filename possibly containing a suffix and directory path.
-
-    Returns
-    -------
-    str
-        The filename suffix. If the suffix is a compressed type (.gz or .bz2)
-        the returned suffix also includes the preceding suffix part, if any.
-
-    Examples
-    --------
-    >>> fileSuffix('pyformex')
-    ''
-    >>> fileSuffix('pyformex.pgf')
-    '.pgf'
-    >>> fileSuffix('pyformex.pgf.gz')
-    '.pgf.gz'
-    >>> fileSuffix('pyformex.gz')
-    '.gz'
-    >>> fileSuffix('abcd/pyformex.gz')
-    '.gz'
-    """
-    p = Path(fname)
-    name, ext = p.stem, p.suffix
-    if ext in [ '.gz', '.bz2' ]:
-        p = Path(name)
-        name, ext1 = p.stem, p.suffix
-        ext = ext1 + ext
-    return ext
-
-
-def fileTypeFromExt(fname):
-    """Derive the file type from the file name.
-
-    The derived file type is the file extension part as obtained by
-    :func:`fileSuffix` without the leading dot and in lower case.
-
-    Parameters
-    ----------
-    fname: :term:`path_like`
-        A filename possibly containing a suffix and directory path.
-
-    Returns
-    -------
-    str:
-        The normalized file type as derived from the file suffix.
-        The string is all lower case and does not have a leading dot.
-
-    Examples
-    --------
-    >>> fileTypeFromExt('pyformex')
-    ''
-    >>> fileTypeFromExt('pyformex.pgf')
-    'pgf'
-    >>> fileTypeFromExt('pyformex.pgf.gz')
-    'pgf.gz'
-    >>> fileTypeFromExt('pyformex.gz')
-    'gz'
-    """
-    return normalizeFileType(fileSuffix(fname))
-
-
-def fileTypeComprFromExt(fname):
-    """Derive the file type and compression from the file name.
-
-    This derives the uncompressed file type and the compression type
-    from the file name suffix.
-
-    Parameters
-    ----------
-    fname: :term:`path_like`
-        A filename possibly containing a suffix and directory path.
-
-    Returns
-    -------
-    filetype: str
-        The file type of the uncompressed file
-    compressed: str
-        The compression type: either '', 'gz' or 'bz2'.
-        If the file was uncompressed, this is an empty string.
-
-    Examples
-    --------
-    >>> fileTypeComprFromExt('pyformex')
-    ('', '')
-    >>> fileTypeComprFromExt('pyformex.pgf')
-    ('pgf', '')
-    >>> fileTypeComprFromExt('pyformex.pgf.gz')
-    ('pgf', 'gz')
-    >>> fileTypeComprFromExt('pyformex.gz')
-    ('gz', '')
-    """
-    exts = fileTypeFromExt(fname).split('.')
-    if len(exts) == 2:
-        return exts[0], exts[1]
-    else:
-        return exts[0], ''
+# TODO: these should go to path module
 
 
 def projectName(fn):
@@ -879,8 +736,7 @@ def listIconNames(dirs=None,types=None):
     types = [ '.+\\'+t for t in types]
     icons = []
     for icondir in dirs:
-        files = listFiles(str(icondir))
-        files = [ projectName(f) for f in files if matchAny(types, f) ]
+        files = [ Path(f).stem for f in icondir.files() if matchAny(types, f) ]
         icons.extend(files)
     return sorted(icons)
 
@@ -2446,6 +2302,17 @@ def changeExt(path,ext,accept_ext=None,reject_ext=None):
     else:
         return str(p.with_suffix(ext))
 
+@deprecated_by('util.normalizeFileType','Path.ftype')
+def normalizeFileType(ftype):
+    return ftype.lower().lstrip('.')
+
+@deprecated_by('util.fileTypeFromExt','Path.ftype or Path.filetype')
+def fileTypeFromExt(fname):
+    return Path(fname).filetype()
+
+@deprecated_by('util.fileTypeComprFromExt','Path.ftype_compr')
+def fileTypeComprFromExt(fname):
+    return Path(fname).ftype_compr()
 
 ####  Removed  ####
 
@@ -2455,5 +2322,6 @@ def changeExt(path,ext,accept_ext=None,reject_ext=None):
 # prefixFiles: use: [ prefix / f for f in files ]
 # unPrefixFiles: use: [ f.relative_to(prefix) for f in files ]
 # fileName: use: dir / (name+ext)
+# fileSuffix: use Path.filetype
 
 ### End
