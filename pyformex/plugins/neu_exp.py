@@ -179,20 +179,6 @@ def writeBCsets(fil, bcsets, elgeotype):
             fil.write('ENDOFSECTION\n')
 
 
-def read_tetgen(filename):
-    """Read a tetgen tetraedral model.
-
-    filename is the base of the path of the input files.
-    For a filename 'proj', nodes are expected in 'proj.1.node'  and
-    elems are in file 'proj.1.ele'.
-    """
-    nodes = tetgen.readNodeFile(filename+'.1.node')[0]
-    print("Read %d nodes" % nodes[0].shape[0])
-    elems = tetgen.readEleFile(filename+'.1.ele')[0]
-    print("Read %d tetraeders" % elems.shape[0])
-    return nodes, elems
-
-
 def write_neu(fil, mesh, bcsets=None, heading='generated with pyFormex'):
     """Export a mesh as .neu file (For use in Gambit/Fluent)
 
@@ -201,6 +187,13 @@ def write_neu(fil, mesh, bcsets=None, heading='generated with pyFormex'):
     - `heading`: heading text to be shown in the gambit header
     - `bcsets`: dictionary of 2D arrays: {'name1': brdfaces1, ...}, see writeBCsets
     """
+    if mesh.elName()=='hex8':
+        elgeotype=4
+    elif mesh.elName()=='tet4':
+        elgeotype=6
+    else:
+        raise ValueError("Can only write 'hex8' or 'tet4' Mesh to .neu file")
+
     if not fil.endswith('.neu'):
         fil += '.neu'
     f = open(fil, 'w')
@@ -215,10 +208,6 @@ def write_neu(fil, mesh, bcsets=None, heading='generated with pyFormex'):
     print("Writing %s elements of type '%s' to .neu file"%(len(mesh.elems), mesh.elems.eltype.name()))
     writeElems(f, mesh.elems)
     writeGroup(f, mesh.elems)
-    if mesh.elName()=='hex8':
-        elgeotype=4
-    if mesh.elName()=='tet4':
-        elgeotype=6
     writeBCsets(f, bcsets, elgeotype)
     f.close()
     print("Mesh exported to  '%s'"%fil)

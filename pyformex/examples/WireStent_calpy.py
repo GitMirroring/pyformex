@@ -84,7 +84,7 @@ def analysis(stent):
 
     outfilename = 'WireStent_calpy.out'
     outfile = open(outfilename, 'w')
-    print("Output is written to file '%s' in %s" % (outfilename, os.getcwd()))
+    print("Output is written to file '%s' in %s" % (outfilename, Path.cwd()))
     stdout_saved = sys.stdout
     sys.stdout = outfile
     print("# File created by pyFormex on %s" % time.ctime())

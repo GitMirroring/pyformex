@@ -372,7 +372,7 @@ file_description = OrderedDict([
     ('smesh', 'Tetgen surface mesh files (*.smesh)'),
     ('stl', 'STL files (*.stl)'),
     ('stlb', 'Binary STL files (*.stl)'),  # Use only for output
-    ('surface', 'Surface models (*.off *.gts *.stl *.neu *.smesh *.vtp *.vtk)'),
+    ('surface', 'Surface models (*.off *.gts *.stl *.smesh *.vtp *.vtk)'),
     ('tetgen', 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'),
     ('vtk', 'All VTK types (*.vtk *.vtp)'),
     ('vtp', 'vtkPolyData file (*.vtp)'),
@@ -728,12 +728,25 @@ def listIconNames(dirs=None,types=None):
 
 
 def sourceFiles(relative=False,symlinks=True,extended=False):
-    """Return a list of the pyFormex source .py files.
+    """Return the list of pyFormex .py source files.
 
-    - `symlinks`: if False, files that are symbolic links are retained in the
-      list. The default is to remove them.
-    - `extended`: if True, the .py files in all the paths in the configured
-      appdirs and scriptdirs are also added.
+    Parameters
+    ----------
+    relative: bool
+        If True, returned filenames are relative to the current directory.
+    symlinks: bool
+        If False, files that are symbolic links are retained in the
+        list. The default is to remove them.
+    extended: bool
+        If True, also return the .py files in all the paths in the configured
+        appdirs and scriptdirs.
+
+    Returns
+    -------
+    list of str
+        A list of filenames of .py files in the pyFormex source tree, and,
+        if ``extended`` is True, .py files in the configured app and script
+        dirs as well.
     """
     path = pf.cfg['pyformexdir']
     if relative:
@@ -751,7 +764,7 @@ def sourceFiles(relative=False,symlinks=True,extended=False):
 
 
 def grepSource(pattern,options='',relative=True):
-    """Finds pattern in the pyFormex source .py files.
+    """Finds pattern in the pyFormex source files.
 
     Uses the `grep` program to find all occurrences of some specified
     pattern text in the pyFormex source .py files (including the examples).
@@ -852,20 +865,27 @@ def humanSize(size,units,ndigits=-1):
     form using k, M, G prefixes. This function returns the input
     size as a number with the specified prefix.
 
-    Parameters:
+    Parameters
+    ----------
+    size: int or float
+        A number to be converted to human readable form.
+    units: str
+        A string specifying the target units. The first character should
+        be one of k,K,M,G,T,P,E,Z,Y. 'k' and 'K' are equivalent. A second
+        character 'i' can be added to use binary (K=1024) prefixes instead of
+        decimal (k=1000).
+    ndigits: int, optional
+        If provided and >=0, the result will be rounded to this number of
+        decimal digits.
 
-    - `size`: a number (integer or float)
-    - `units`: string specifying the target units. The first character should
-      be one of k,K,M,G,T,P,E,Z,Y. 'k' and 'K' are equivalent. A second
-      character 'i' can be added to use binary (K=1024) prefixes instead of
-      decimal (k=1000).
-    - `ndigits`: integer. If >= 0, the result is rounded to
-      the specified number of decimal digits.
+    Returns
+    -------
+    float
+        The input value in the specified units and possibly rounded
+        to ``ndigits``.
 
-    Returns: a float value rounded to `ndigits` digits.
-
-    Example:
-
+    Examples
+    --------
     >>> humanSize(1234567890,'k')
     1234567.89
     >>> humanSize(1234567890,'M',0)

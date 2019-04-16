@@ -35,7 +35,7 @@ _topics = ['save']
 _techniques = ['pzf','field','savePZF','loadPZF']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.saveload import savePZF, loadPZF, listPZF
+from pyformex.plugins.saveload import *
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
@@ -109,7 +109,6 @@ from the saved file, and display it again.
 """)
 
     d = loadPZF(fn)
-
     print("Loaded %s objects" % len(d))
     drawn = draw(d.values())
     print("Drawn %s objects" % len(drawn))
@@ -120,6 +119,7 @@ from the saved file, and display it again.
         pf.canvas.camera.apply(d['_camera'])
         pf.canvas.update()
 
+    print(listPZFobj(fn))
 
 if __name__ == '__draw__':
     run()

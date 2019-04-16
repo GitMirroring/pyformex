@@ -26,15 +26,16 @@
 """
 from __future__ import absolute_import, division, print_function
 
+import numpy
 
 import pyformex as pf
+from pyformex import Path
 from pyformex.opengl import colors
 from pyformex.opengl import decors
 from pyformex.gui.draw import *
 from pyformex.formex import *
 from pyformex import geomtools
 
-import numpy
 inverse = numpy.linalg.linalg.inv
 
 VA=None
@@ -192,7 +193,7 @@ def partition(Fin,prop=0):
 
 
 def savePartitions(F):
-    print("Current dir is %s" % os.getcwd())
+    print("Current dir is %s" % Path.cwd())
     if ack("Save the partitioned Formex?"):
         writeFormex(F, 'part.fmx')
         clear()

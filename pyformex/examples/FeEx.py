@@ -519,7 +519,7 @@ def createCalixInput():
         jobname = None
 
     filnam = Path(jobname+'.dta')
-    print("Writing calix data file %s in %s" % (filnam, os.getcwd()))
+    print("Writing calix data file %s in %s" % (filnam, Path.cwd()))
     fil = open(filnam, 'w')
 
     nnodes = model.coords.shape[0]

@@ -117,9 +117,9 @@ of the file is again an array with the Field data.
 
 The practical use is by these two function::
 
-    from pyformex.plugins.geomfile2 import savePGF, loadPGF
-    savePGF(filename,**kargs)
-    dic = loadPGF(filename)
+    from pyformex.plugins.saveload import savePZF, loadPZF
+    savePZF(filename,**kargs)
+    dic = loadPZF(filename)
 
 Though it is currently not enforced, we suggest to always use an extension
 '.pzf' for the file name. The dictionary ``dic`` contains the pyFormex objects
@@ -138,7 +138,8 @@ See also: example SaveLoad
 
 """
 from __future__ import absolute_import, division, print_function
-import os, sys
+
+import sys
 import json
 import zipfile
 import numpy as np
@@ -157,6 +158,8 @@ from pyformex.config import Config
 
 
 _pzf_version = '1.0'
+
+__all__ = [ 'savePZF', 'loadPZF', 'listPZF', 'listPZFobj' ]
 
 
 def dict2Config(d):
@@ -328,10 +331,6 @@ def CoordSys_pzf_dict(self):
         'trl' : self.trl
         }
 
-#def Camera_pzf_dict(self):
-#     C = Config(self.settings)
-#     return { 'settings': str(C) }
-
 def Config_pzf_dict(self):
     return { 'settings': str(self) }
 
@@ -352,66 +351,57 @@ Config.pzf_dict = Config_pzf_dict
 Formex.pzf_args = ['coords']
 TriSurface.pzf_args = ['coords','elems']
 
+def save2zip(zipf, namedict):
+    """Save a dict to an open zip file
 
-# This contains parts borrowed from numpy.lib.npyio._savez
-def save2zip(zipf, namedict, allow_pickle=True, pickle_kwargs=None):
-    """Save a dict to an open zip file"""
+    Parameters
+    ----------
+    namedict: dict
+        Dict with objects to store. The keys should be valid Python
+        variable names.
 
+    """
     from numpy.lib import format
-    #from numpy.lib._iotools import _is_string_like
 
     if sys.version_info >= (3, 6):
         # Since Python 3.6 it is possible to write directly to a ZIP file.
-        for key, val in namedict.items():
-            if isinstance(val,str):
-                fname = key + '.txt'
-                if not val.endswith('\n'):
-                    val += '\n'
-                val = val.encode('latin1')
-                force_zip64 = len(val) > 0
-                with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
-                    fil.write(val)
-            else:
-                fname = key + '.npy'
-                val = np.asanyarray(val)
-                force_zip64 = val.nbytes >= 2**30
-                with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
-                    format.write_array(fil, val,
-                                       allow_pickle=allow_pickle,
-                                       pickle_kwargs=pickle_kwargs)
+        def write_text(val,fname,zipf):
+            force_zip64 = len(val) >= 2**30
+            with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
+                fil.write(val)
+
+        def write_array(val,fname,zipf):
+            force_zip64 = val.nbytes >= 2**30
+            with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
+                format.write_array(fil, val)
     else:
-        # Stage arrays in a temporary file on disk, before writing to zip.
-        # Import deferred for startup time improvement
-        import tempfile
-        # Since target file might be big enough to exceed capacity of a global
-        # temporary directory, create temp file side-by-side with the target file.
-        file_dir, file_prefix = (None, 'tmp')
-        fd, tmpfile = tempfile.mkstemp(prefix=file_prefix, dir=file_dir, suffix='-numpy.npy')
-        os.close(fd)
-        try:
-            for key, val in namedict.items():
-                if isinstance(val,str):
-                    fname = key + '.txt'
-                    mode = 'w'
-                    if not val.endswith('\n'):
-                        val += '\n'
-                else:
-                    fname = key + '.npy'
-                    mode = 'wb'
-                    val = np.asanyarray(val)
-                try:
-                    with open(tmpfile, mode) as fil:
-                        if isinstance(val,str):
-                            fil.write(val)
-                        else:
-                            format.write_array(fil, val,
-                                           allow_pickle=allow_pickle,
-                                           pickle_kwargs=pickle_kwargs)
-                    zipf.write(tmpfile, arcname=fname)
-                except IOError as exc:
-                    raise IOError("Failed to write to %s: %s" % (tmpfile, exc))
-        finally:
-            os.remove(tmpfile)
+        # First write to a tempfile, then store tempfile in the zipf
+        def write_text(val,fname,zipf):
+            fil = utils.TempFile(prefix='pyformex-', suffix='.tmp')
+            fil.write(val)
+            fil.flush()
+            zipf.write(fil.path, arcname=fname)
+            fil.close()
+
+        def write_array(val,fname,zipf):
+            fil = utils.TempFile(prefix='pyformex-', suffix='.tmp')
+            format.write_array(fil, val)
+            fil.flush()
+            zipf.write(fil.path, arcname=fname)
+            fil.close()
+
+
+    for key, val in namedict.items():
+        if isinstance(val,str):
+            fname = key + '.txt'
+            if not val.endswith('\n'):
+                val += '\n'
+            val = val.encode('latin1')
+            write_text(val,fname,zipf)
+        else:
+            fname = key + '.npy'
+            val = np.asanyarray(val)
+            write_array(val,fname,zipf)
 
 
 def savePZF(filename,**kargs):
@@ -596,8 +586,6 @@ def loadPZF(fil):
         fields = dk.pop('fields',None)
         attrib = dk.pop('attrib',None)
         if clas == 'Config':
-            #print(dk['settings'])
-            #print(type(dk['settings']))
             if pf.PY3:
                 if isinstance(dk['settings'],bytes):
                     dk['settings'] = dk['settings'].decode('latin1')
@@ -626,8 +614,25 @@ def loadPZF(fil):
 
 def listPZF(filename):
     with zipfile.ZipFile(filename,'r') as fil:
-        files = fil.namelist()
-    return sorted(files)
+        files = sorted(fil.namelist())
+    return files
 
+
+def listPZFobj(filename):
+    files = listPZF(filename)
+    special = [ f for f in files if f.startswith('_') ]
+
+    names = []
+    for k in files:
+        if k.startswith('_'):
+            continue
+        s = k.split('__')
+        if len(s) >= 2:
+            obj = "%s (%s)" % tuple(s[:2])
+            if len(names) == 0 or obj != names[-1]:
+                names.append(obj)
+        else:
+            names.append(k)
+    return names
 
 # End

@@ -789,7 +789,7 @@ if __name__ == '__script__' or  __name__ == '__draw__':
 
     if pf.GUI:
         chdir(__file__)
-    print(os.getcwd())
+    print(Path.cwd())
 
     P = PropertyDB()
 

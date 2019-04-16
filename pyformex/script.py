@@ -761,13 +761,6 @@ def printLoadedApps():
 
 ### Utilities
 
-def isWritable(path):
-    """Check that the specified path is writable.
-
-    BEWARE: this only works if the path exists!
-    """
-    return os.access(path, os.W_OK)
-
 
 def chdir(path,create=False):
     """Change the current working directory.

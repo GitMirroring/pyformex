@@ -45,12 +45,12 @@ from pyformex import utils
 def readNodeFile(fn):
     """Read a tetgen .node file.
 
-    Returns a tuple as described in readNodesBlock.
+    Returns a tuple as described in :func:`readNodesBlock`.
     """
-    fil = open(fn, 'r')
-    line = skipComments(fil)
-    npts, ndim, nattr, nbmark = getInts(line, 4)
-    return readNodesBlock(fil, npts, ndim, nattr, nbmark)
+    with open(fn, 'r') as fil:
+        line = skipComments(fil)
+        npts, ndim, nattr, nbmark = getInts(line, 4)
+        return readNodesBlock(fil, npts, ndim, nattr, nbmark)
 
 
 def readEleFile(fn):
@@ -58,10 +58,10 @@ def readEleFile(fn):
 
     Returns a tuple as described in readElemsBlock.
     """
-    fil = open(fn, 'r')
-    line = skipComments(fil)
-    nelems, nplex, nattr = getInts(line, 3)
-    return readElemsBlock(fil, nelems, nplex, nattr)
+    with open(fn, 'r') as fil:
+        line = skipComments(fil)
+        nelems, nplex, nattr = getInts(line, 3)
+        return readElemsBlock(fil, nelems, nplex, nattr)
 
 
 def readFaceFile(fn):
@@ -69,10 +69,10 @@ def readFaceFile(fn):
 
     Returns a tuple as described in readFacesBlock.
     """
-    fil = open(fn, 'r')
-    line = skipComments(fil)
-    nelems, nbmark = getInts(line, 2)
-    return readFacesBlock(fil, nelems, nbmark)
+    with open(fn, 'r') as fil:
+        line = skipComments(fil)
+        nelems, nbmark = getInts(line, 2)
+        return readFacesBlock(fil, nelems, nbmark)
 
 
 def readSmeshFile(fn):
@@ -81,31 +81,31 @@ def readSmeshFile(fn):
     Returns an array of triangle elements.
     """
     fn = Path(fn)
-    fil = open(fn, 'r')
+    with open(fn, 'r') as fil:
 
-    # node section.
-    line = skipComments(fil)
-    npts, ndim, nattr, nbmark = getInts(line, 4)
-    if npts > 0:
-        nodeInfo = readNodesBlock(fil, npts, ndim, nattr, nbmark)
-    else:
-        # corresponding .node file
-        nodeInfo = readNodeFile(fn.with_suffix('.node'))
+        # node section.
+        line = skipComments(fil)
+        npts, ndim, nattr, nbmark = getInts(line, 4)
+        if npts > 0:
+            nodeInfo = readNodesBlock(fil, npts, ndim, nattr, nbmark)
+        else:
+            # corresponding .node file
+            nodeInfo = readNodeFile(fn.with_suffix('.node'))
 
-    # facet section
-    line = skipComments(fil)
-    nelems, nbmark = getInts(line, 2)
-    facetInfo = readSmeshFacetsBlock(fil, nelems, nbmark)
+        # facet section
+        line = skipComments(fil)
+        nelems, nbmark = getInts(line, 2)
+        facetInfo = readSmeshFacetsBlock(fil, nelems, nbmark)
 
-    nodenrs = nodeInfo[1]
-    if nodenrs.min() == 1 and nodenrs.max()==nodenrs.size:
-        elems = facetInfo[0]
-        for e in elems:
-            elems[e] -= 1
+        nodenrs = nodeInfo[1]
+        if nodenrs.min() == 1 and nodenrs.max()==nodenrs.size:
+            elems = facetInfo[0]
+            for e in elems:
+                elems[e] -= 1
 
-    # We currently do not read the holes and attributes
+        # We currently do not read the holes and attributes
 
-    return nodeInfo[0], facetInfo[0]
+        return nodeInfo[0], facetInfo[0]
 
 
 def readPolyFile(fn):
@@ -114,30 +114,30 @@ def readPolyFile(fn):
     Returns an array of triangle elements.
     """
     fn = Path(fn)
-    fil = open(fn, 'r')
+    with open(fn, 'r') as fil:
 
-    # node section.
-    line = skipComments(fil)
-    npts, ndim, nattr, nbmark = getInts(line, 4)
-    if npts > 0:
-        nodeInfo = readNodesBlock(fil, npts, ndim, nattr, nbmark)
-    else:
-        # corresponding .node file
-        nodeInfo = readNodeFile(fn.with_suffix('.node'))
+        # node section.
+        line = skipComments(fil)
+        npts, ndim, nattr, nbmark = getInts(line, 4)
+        if npts > 0:
+            nodeInfo = readNodesBlock(fil, npts, ndim, nattr, nbmark)
+        else:
+            # corresponding .node file
+            nodeInfo = readNodeFile(fn.with_suffix('.node'))
 
-    # facet section
-    line = skipComments(fil)
-    nelems, nbmark = getInts(line, 2)
-    facetInfo = readFacetsBlock(fil, nelems, nbmark)
-    #print("NEXT LINE:")
-    #print(line)
-    return nodeInfo[0], facetinfo[0]
+        # facet section
+        line = skipComments(fil)
+        nelems, nbmark = getInts(line, 2)
+        facetInfo = readFacetsBlock(fil, nelems, nbmark)
+        #print("NEXT LINE:")
+        #print(line)
+        return nodeInfo[0], facetinfo[0]
 
-    ## s = line.strip('\n').split()
-    ## nelems = int(s[0])
-    ## elems = fromfile(fil,sep=' ',dtype=int32, count=4*nelems)
-    ## elems = elems.reshape((-1,4))
-    ## return elems[:,1:]
+        ## s = line.strip('\n').split()
+        ## nelems = int(s[0])
+        ## elems = fromfile(fil,sep=' ',dtype=int32, count=4*nelems)
+        ## elems = elems.reshape((-1,4))
+        ## return elems[:,1:]
 
 
 def readSurface(fn):
