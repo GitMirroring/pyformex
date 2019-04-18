@@ -1030,6 +1030,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.setFocus()
         self.draw_canceled = False
         self.start_draw(mode, zplane, coords)
+        self.events = []
         try:
             if preview:
                 self.previewfunc = func
