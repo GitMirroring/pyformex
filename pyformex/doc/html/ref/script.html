@@ -247,7 +247,7 @@ be enabled in your configuration.</p>
 
 <dl class="function">
 <dt id="script.playScript">
-<code class="descclassname">script.</code><code class="descname">playScript</code><span class="sig-paren">(</span><em>scr</em>, <em>name=None</em>, <em>filename=None</em>, <em>argv=[]</em>, <em>pye=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#playScript"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.playScript" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">script.</code><code class="descname">playScript</code><span class="sig-paren">(</span><em>scr</em>, <em>name=None</em>, <em>filename=None</em>, <em>argv=[]</em>, <em>encoding=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#playScript"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.playScript" title="Permalink to this definition">¶</a></dt>
 <dd><p>Play a pyformex script scr. scr should be a valid Python text.</p>
 <p>There is a lock to prevent multiple scripts from being executed at the
 same time. This implies that pyFormex scripts can currently not be
@@ -364,13 +364,6 @@ Each running script should pop the required arguments from the list.</p>
 The current settings will be update with the values in res.</p>
 <p>If save is True, the changes will be stored to the user’s
 configuration file.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="script.isWritable">
-<code class="descclassname">script.</code><code class="descname">isWritable</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#isWritable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.isWritable" title="Permalink to this definition">¶</a></dt>
-<dd><p>Check that the specified path is writable.</p>
-<p>BEWARE: this only works if the path exists!</p>
 </dd></dl>
 
 <dl class="function">
@@ -554,7 +547,7 @@ Else, default names will be provided.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

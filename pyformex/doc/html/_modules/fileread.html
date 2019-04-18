@@ -129,16 +129,16 @@
 <span class="sd">other formats.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span>
+
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
 <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 
 <span class="c1"># Global variables used by some funnctions</span>
@@ -166,7 +166,7 @@
 <div class="viewcode-block" id="readElems"><a class="viewcode-back" href="../ref/fileread.html#fileread.readElems">[docs]</a><span class="k">def</span> <span class="nf">readElems</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">nplex</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a set of elems of plexitude nplex from an open mesh file&quot;&quot;&quot;</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading elements of plexitude </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span>
-    <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">nplex</span><span class="p">)</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">nplex</span><span class="p">)</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">e</span></div>
 
@@ -225,12 +225,13 @@
 
 <div class="viewcode-block" id="convertInp"><a class="viewcode-back" href="../ref/fileread.html#fileread.convertInp">[docs]</a><span class="k">def</span> <span class="nf">convertInp</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert an Abaqus .inp to a .mesh set of files&quot;&quot;&quot;</span>
-    <span class="n">converter</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">],</span> <span class="s1">&#39;bin&#39;</span><span class="p">,</span> <span class="s1">&#39;read_abq_inp.awk&#39;</span><span class="p">)</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="n">dirname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="n">basename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;cd </span><span class="si">%s</span><span class="s1">;</span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">dirname</span><span class="p">,</span> <span class="n">converter</span><span class="p">,</span> <span class="n">basename</span><span class="p">)</span>
-    <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">converter</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;bindir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;read_abq_inp.awk&#39;</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;cd </span><span class="si">%s</span><span class="s1">;</span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">converter</span><span class="p">,</span> <span class="n">fn</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="readInpFile"><a class="viewcode-back" href="../ref/fileread.html#fileread.readInpFile">[docs]</a><span class="k">def</span> <span class="nf">readInpFile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
@@ -360,36 +361,39 @@
     <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span></div>
 
 
-<div class="viewcode-block" id="read_gambit_neutral"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_gambit_neutral">[docs]</a><span class="k">def</span> <span class="nf">read_gambit_neutral</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read a triangular surface mesh in Gambit neutral format.</span>
+<div class="viewcode-block" id="read_gambit_neutral"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_gambit_neutral">[docs]</a><span class="k">def</span> <span class="nf">read_gambit_neutral</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a triangular/hexahedral surface mesh in Gambit neutral format.</span>
 
+<span class="sd">    eltype = &#39;tri&#39; for triangular, &#39;hex&#39; for hexahedral mesh.</span>
 <span class="sd">    The .neu file nodes are numbered from 1!</span>
 <span class="sd">    Returns a nodes,elems tuple.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">scr</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;bindir&#39;</span><span class="p">],</span> <span class="s1">&#39;gambit-neu &#39;</span><span class="p">)</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">eltype</span> <span class="o">==</span> <span class="s1">&#39;tri&#39;</span><span class="p">:</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">nplex</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="k">elif</span> <span class="n">eltype</span> <span class="o">==</span> <span class="s1">&#39;hex&#39;</span><span class="p">:</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="s1">&#39;-hex&#39;</span>
+        <span class="n">nplex</span><span class="o">=</span> <span class="mi">8</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid eltype </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">eltype</span><span class="p">)</span>
+
+    <span class="n">scr</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;bindir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;gambit-neu&#39;</span><span class="o">+</span><span class="n">ext</span>
     <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="n">fn</span><span class="p">))</span>
-    <span class="n">nodesf</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">changeExt</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;.nodes&#39;</span><span class="p">)</span>
-    <span class="n">elemsf</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">changeExt</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;.elems&#39;</span><span class="p">)</span>
+    <span class="n">nodesf</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.nodes&#39;</span><span class="p">)</span>
+    <span class="n">elemsf</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.elems&#39;</span><span class="p">)</span>
     <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">nodesf</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">elemsf</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">elemsf</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">nplex</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">eltype</span> <span class="o">==</span> <span class="s1">&#39;hex&#39;</span><span class="p">:</span>
+        <span class="c1"># convert to pyFormex numbering order</span>
+        <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[:,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
     <span class="k">return</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span><span class="o">-</span><span class="mi">1</span></div>
 
 
-<div class="viewcode-block" id="read_gambit_neutral_hex"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_gambit_neutral_hex">[docs]</a><span class="k">def</span> <span class="nf">read_gambit_neutral_hex</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read an hexahedral mesh in Gambit neutral format.</span>
+<span class="c1">#TODO: deprecate this</span>
+<span class="k">def</span> <span class="nf">read_gambit_neutral_hex</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">read_gambit_neutral_hex</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;hex&#39;</span><span class="p">)</span>
 
-<span class="sd">    The .neu file nodes are numbered from 1!</span>
-<span class="sd">    Returns a nodes,elems tuple.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">scr</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;bindir&#39;</span><span class="p">],</span> <span class="s1">&#39;gambit-neu-hex &#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="n">fn</span><span class="p">))</span>
-    <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="n">fn</span><span class="p">))</span>
-    <span class="n">nodesf</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">changeExt</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;.nodes&#39;</span><span class="p">)</span>
-    <span class="n">elemsf</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">changeExt</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;.elems&#39;</span><span class="p">)</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">nodesf</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">elemsf</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[:,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span><span class="o">-</span><span class="mi">1</span></div>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -417,7 +421,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -126,12 +126,12 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
 <span class="kn">import</span> <span class="nn">re</span>
 <span class="kn">from</span> <span class="nn">distutils.version</span> <span class="k">import</span> <span class="n">StrictVersion</span> <span class="k">as</span> <span class="n">Version</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">filewrite</span>
 <span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
@@ -181,33 +181,43 @@
 <span class="sd">    passed to the utils.File class. See :class:`utils.File` for more</span>
 <span class="sd">    details.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: :term:`path_like`</span>
+<span class="sd">        The name of the file to open. If the file name ends with &#39;.gz&#39; or</span>
+<span class="sd">        &#39;.bz2&#39;, transparent (de)compression will be used, as provided by</span>
+<span class="sd">        the :class:`utils.File` class.</span>
+<span class="sd">    mode: &#39;rb&#39;, &#39;wb&#39; or &#39;ab&#39;</span>
+<span class="sd">        Specifies that the file should be opened in read, write or append mode</span>
+<span class="sd">        respectively. If omitted, an existing file will be opened in read mode</span>
+<span class="sd">        and a non-existing in write mode. Opening an existing file in &#39;wb&#39; mode</span>
+<span class="sd">        will overwrite the file, while opening it in &#39;ab&#39; mode will allow to</span>
+<span class="sd">        append to the file.</span>
+<span class="sd">    compr: &#39;gz&#39; or &#39;bz2&#39;</span>
+<span class="sd">        The compression type to be used: gzip or bzip2. If the file name is</span>
+<span class="sd">        ending with &#39;.gz&#39; or &#39;.bz2&#39;, this is set automatically from the</span>
+<span class="sd">        suffix.</span>
+<span class="sd">    level: int 1..9</span>
+<span class="sd">        Compression level for gzip/bzip2. Higher values result in smaller</span>
+<span class="sd">        files, but require longer compression times. The default of 5 gives</span>
+<span class="sd">        already a fairly good compression ratio.</span>
+<span class="sd">    delete_temp: bool</span>
+<span class="sd">        If True (default), the temporary files needed to do the (de)compression</span>
+<span class="sd">        are deleted when the GeometryFile is closed.</span>
+<span class="sd">    sep: str</span>
+<span class="sd">        Separator string to be used when writing numpy arrays to the file.</span>
+<span class="sd">        An empty string will make the arrays being written in</span>
+<span class="sd">        binary format. Any other string will force text mode, and the ``sep``</span>
+<span class="sd">        string is used as a separator between subsequent array elements.</span>
+<span class="sd">        See also :func:`numpy.tofile`.</span>
+<span class="sd">    ifmt: str</span>
+<span class="sd">        Format for integer items when writing in text mode.</span>
+<span class="sd">    ffmt: str</span>
+<span class="sd">        Format for float items when writing in test mode.</span>
+<span class="sd">    version: str</span>
+<span class="sd">        Version of PGF format to use when writing. Currently available are</span>
+<span class="sd">        &#39;1.9&#39;, &#39;2.0&#39;, &#39;2.1&#39;. The default is &#39;2.1&#39;.</span>
 
-<span class="sd">    - `filename`: string: the name of the file to open.</span>
-<span class="sd">      If the file name ends with &#39;.gz&#39; or &#39;.bz2&#39;, transparent (de)compression</span>
-<span class="sd">      will be used, as provided by the :class:`utils.File` class.</span>
-<span class="sd">    - `mode`: one of &#39;rb&#39;, &#39;wb&#39; or &#39;ab&#39;: specifies that the file should be</span>
-<span class="sd">      opened in read, write or append mode. If omitted, an</span>
-<span class="sd">      existing file will be opened in read mode and a non-existing in write</span>
-<span class="sd">      mode. Opening an existing file in &#39;wb&#39; mode will overwrite the file,</span>
-<span class="sd">      while opening it in &#39;ab&#39; mode will allow to append to the file.</span>
-<span class="sd">    - `compr`: string, one of &#39;gz&#39; or &#39;bz2&#39;: identifies the compression</span>
-<span class="sd">      algorithm to be used: gzip or bzip2. If the file name is ending with</span>
-<span class="sd">      &#39;.gz&#39; or &#39;.bz2&#39;, `compr` is set automatically from the extension.</span>
-<span class="sd">    - `level`: an integer from 1..9: gzip/bzip2 compression level.</span>
-<span class="sd">      Higher values result in smaller files, but require longer compression</span>
-<span class="sd">      times. The default of 5 gives already a fairly good compression ratio.</span>
-<span class="sd">    - `delete_temp`: bool: if True (default), the temporary files needed to</span>
-<span class="sd">      do the (de)compression are deleted when the GeometryFile is closed.</span>
-<span class="sd">    - `sep`: string: separator string to be used when writing numpy arrays</span>
-<span class="sd">      to the file. An empty string will make the arrays being written in</span>
-<span class="sd">      binary format. Any other string will force text mode, and the `sep`</span>
-<span class="sd">      string is used as a separator between subsequent array elements.</span>
-<span class="sd">      See also :func:`numpy.tofile`.</span>
-<span class="sd">    - `ifmt` and `ffmt` are present for historical and development reasons,</span>
-<span class="sd">      but currently inactive.</span>
-<span class="sd">    - `version`: if specified, write according to old version standard.</span>
-<span class="sd">      Available: &#39;1.9&#39;, &#39;2.0&#39;, &#39;2.1&#39;(default)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">_version_</span> <span class="o">=</span> <span class="s1">&#39;2.1&#39;</span>
@@ -218,6 +228,7 @@
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">delete_temp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                  <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span><span class="n">ifmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ffmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">version</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create the GeometryFile object.&quot;&quot;&quot;</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">version</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">version</span> <span class="o">=</span> <span class="n">GeometryFile</span><span class="o">.</span><span class="n">_version_</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">version</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;1.9&#39;</span><span class="p">,</span> <span class="s1">&#39;2.0&#39;</span><span class="p">,</span> <span class="s1">&#39;2.1&#39;</span> <span class="p">]:</span>
@@ -225,7 +236,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="n">version</span>
 
         <span class="k">if</span> <span class="n">mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
                 <span class="n">mode</span> <span class="o">=</span> <span class="s1">&#39;rb&#39;</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">mode</span> <span class="o">=</span> <span class="s1">&#39;wb&#39;</span>
@@ -1123,7 +1134,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

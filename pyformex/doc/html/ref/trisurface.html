@@ -125,20 +125,25 @@ a triangulated surface.</p>
 <dt id="trisurface.TriSurface">
 <em class="property">class </em><code class="descclassname">trisurface.</code><code class="descname">TriSurface</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class representing a triangulated 3D surface.</p>
-<p>The surface contains <cite>ntri</cite> triangles, each having 3 vertices with
-3 coordinates. The surface can be initialized from one of the following:</p>
+<p>A triangulated surface is a surface consisting of a collection of
+triangles. The TriSurface is subclassed from <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> with a
+fixed plexitude 3.
+The surface contains <cite>ntri</cite> triangles and <cite>nedg</cite> edges. Each triangle
+has 3 vertices with 3 coordinates. The total number of vertices is
+<cite>ncoords</cite>.
+The TriSurface can be initialized from one of the following sets of data:</p>
 <ul class="simple">
-<li>a (ntri,3,3) shaped array of floats</li>
+<li>an (ntri,3,3) shaped array of floats</li>
 <li>a Formex with plexitude 3</li>
 <li>a Mesh with plexitude 3</li>
 <li>an (ncoords,3) float array of vertex coordinates and
 an (ntri,3) integer array of vertex numbers</li>
 <li>an (ncoords,3) float array of vertex coordinates,
-an (nedges,2) integer array of vertex numbers,
+an (nedg,2) integer array of vertex numbers,
 an (ntri,3) integer array of edges numbers.</li>
 </ul>
-<p>Additionally, a keyword argument prop= may be specified to
-set property values.</p>
+<p>Additionally, a keyword argument <code class="docutils literal notranslate"><span class="pre">prop</span></code> may be provided to
+specify property values, as in <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.nedges">
 <code class="descname">nedges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.nedges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.nedges" title="Permalink to this definition">¶</a></dt>
@@ -288,17 +293,6 @@ the border of a volume of constant density 1.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="trisurface.TriSurface.curvature">
-<code class="descname">curvature</code><span class="sig-paren">(</span><em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.curvature" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the curvature parameters at the nodes.</p>
-<p>This uses the nodes that are connected to the node via a shortest
-path of ‘neighbours’ edges.
-Eight values are returned: the Gaussian and mean curvature, the
-shape index, the curvedness, the principal curvatures and the
-principal directions.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="trisurface.TriSurface.inertia">
 <code class="descname">inertia</code><span class="sig-paren">(</span><em>volume=False</em>, <em>density=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.inertia"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.inertia" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return inertia related quantities of the surface.</p>
@@ -309,6 +303,17 @@ suited for the surface, especially if the triangle areas differ a lot.</p>
 <p>Returns a tuple with the center of gravity, the principal axes of
 inertia, the principal moments of inertia and the inertia tensor.</p>
 <p>See also <a class="reference internal" href="#trisurface.TriSurface.volumeInertia" title="trisurface.TriSurface.volumeInertia"><code class="xref py py-meth docutils literal notranslate"><span class="pre">volumeInertia()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="trisurface.TriSurface.curvature">
+<code class="descname">curvature</code><span class="sig-paren">(</span><em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.curvature" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the curvature parameters at the nodes.</p>
+<p>This uses the nodes that are connected to the node via a shortest
+path of ‘neighbours’ edges.
+Eight values are returned: the Gaussian and mean curvature, the
+shape index, the curvedness, the principal curvatures and the
+principal directions.</p>
 </dd></dl>
 
 <dl class="method">
@@ -360,11 +365,20 @@ connected to them.</p>
 <dt id="trisurface.TriSurface.nonManifoldEdgesFaces">
 <code class="descname">nonManifoldEdgesFaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.nonManifoldEdgesFaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.nonManifoldEdgesFaces" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the non-manifold edges and faces.</p>
-<p>Returns a tuple of:</p>
-<ul class="simple">
-<li>the list of edges that connect 3 or more faces,</li>
-<li>the list of faces connected to any of these edges.</li>
+<p>Non-manifold edges are edges that are connected to more than
+two faces.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>edges</strong> (<em>list of int</em>) – The list of non-manifold edges.</li>
+<li><strong>faces</strong> (<em>list of int</em>) – The list of faces connected to any of the non-manifold edges.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -820,14 +834,26 @@ test and the (possible) reversal of the normals.</li>
 <dt id="trisurface.TriSurface.check">
 <code class="descname">check</code><span class="sig-paren">(</span><em>matched=True</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.check"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.check" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check the surface using gtscheck.</p>
-<p>Uses <cite>gtscheck</cite> to check whether the surface is an orientable,
-non self-intersecting manifold.</p>
-<p>This is a necessary condition for using the <cite>gts</cite> methods:
-split, coarsen, refine, boolean. (Additionally, the surface should be
-closed, wich can be checked with <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClosedManifold()</span></code></a>).</p>
-<p>Returns a tuple of:</p>
-<ul class="simple">
-<li>an integer return code with the value:<ul>
+<p>Uses the external program <cite>gtscheck</cite> to check whether the surface
+is an orientable, non self-intersecting manifold.
+This is a necessary condition for using the <cite>gts</cite> methods:
+split, coarsen, refine, boolean. Additionally, the surface should be
+closed: this can be checked with <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClosedManifold()</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>matched</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, self intersecting triangles are returned as element
+indices of self. This is the default. If False, the self
+intersecting triangles are returned as a separate TriSurface.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, prints the statistics reported by the gtscheck
+command.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>status</strong> (<em>int</em>) – Return code from the checking program. One of the following:<ul>
 <li>0: the surface is an orientable, non self-intersecting manifold.</li>
 <li>1: the created GTS file is invalid: this should normally not occur.</li>
 <li>2: the surface is not an orientable manifold. This may be due to
@@ -838,12 +864,16 @@ self-intersecting. The self intersecting triangles are returned as
 the second return value.</li>
 </ul>
 </li>
-<li>the intersecting triangles in the case of a return code 3, else None.
-If matched==True, intersecting triangles are returned as element
-indices of self, otherwise as a separate TriSurface object.</li>
+<li><strong>intersect</strong> (<em>None | list of ints | TriSurface</em>) – None in case of a <code class="docutils literal notranslate"><span class="pre">status</span></code> 0, 1 or 2. For <code class="docutils literal notranslate"><span class="pre">status</span></code> value 3,
+returns the self intersecting triangles as a list of element
+numbers (if <code class="docutils literal notranslate"><span class="pre">matched</span></code> is True) or as a TriSurface (if <code class="docutils literal notranslate"><span class="pre">matched</span></code>
+is False).</li>
 </ul>
-<p>If verbose is True, prints the statistics reported by the gtscheck
-command.</p>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -861,29 +891,36 @@ each file contains a single connected manifold.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.coarsen">
 <code class="descname">coarsen</code><span class="sig-paren">(</span><em>min_edges=None</em>, <em>max_cost=None</em>, <em>mid_vertex=False</em>, <em>length_cost=False</em>, <em>max_fold=1.0</em>, <em>volume_weight=0.5</em>, <em>boundary_weight=0.5</em>, <em>shape_weight=0.0</em>, <em>progressive=False</em>, <em>log=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.coarsen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.coarsen" title="Permalink to this definition">¶</a></dt>
-<dd><p>Coarsen the surface using gtscoarsen.</p>
+<dd><p>Coarsen a surface using gtscoarsen.</p>
 <p>Construct a coarsened version of the surface.
 This uses the external program <cite>gtscoarsen</cite>. The surface
 should be a closed orientable non-intersecting manifold.
 Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>min_edges</cite>: int: stops the coarsening process if the number of
-edges was to fall below it</li>
-<li><cite>max_cost</cite>: float: stops the coarsening process if the cost of
-collapsing an edge is larger</li>
-<li><cite>mid_vertex</cite>: boolean: use midvertex as replacement vertex instead
-of the default, which is a volume optimized point</li>
-<li><cite>length_cost</cite>: boolean: use length^2 as cost function instead of the
-default optimized point cost</li>
-<li><cite>max_fold</cite>: float: maximum fold angle in degrees</li>
-<li><cite>volume_weight</cite>: float: weight used for volume optimization</li>
-<li><cite>boundary_weight</cite>: float: weight used for boundary optimization</li>
-<li><cite>shape_weight</cite>: float: weight used for shape optimization</li>
-<li><cite>progressive</cite>: boolean: write progressive surface file</li>
-<li><cite>log</cite>: boolean: log the evolution of the cost</li>
-<li><cite>verbose</cite>: boolean: print statistics about the surface</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>min_edges</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Stop the coarsening process if the number of edges was to fall
+below it.</li>
+<li><strong>max_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Stop the coarsening process if the cost of collapsing an edge is
+larger than the specified value.</li>
+<li><strong>mid_vertex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – Use midvertex as replacement vertex instead of the default, which
+is a volume optimized point.</li>
+<li><strong>length_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – Use length^2 as cost function instead of the default optimized
+point cost.</li>
+<li><strong>max_fold</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Maximum fold angle in degrees.</li>
+<li><strong>volume_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Weight used for volume optimization.</li>
+<li><strong>boundary_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Weight used for boundary optimization.</li>
+<li><strong>shape_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Weight used for shape optimization.</li>
+<li><strong>progressive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, write progressive surface file.</li>
+<li><strong>log</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If Trye, log the evolution of the cost.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -893,19 +930,23 @@ default optimized point cost</li>
 <p>Refining a TriSurface means increasing the number of triangles and
 reducing their size, while keeping the changes to the modeled surface
 minimal.
-Construct a refined version of the surface.
 This uses the external program <cite>gtsrefine</cite>. The surface
 should be a closed orientable non-intersecting manifold.
 Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>max_edges</cite>: int: stop the refining process if the number of
-edges exceeds this value</li>
-<li><cite>min_cost</cite>: float: stop the refining process if the cost of refining
-an edge is smaller</li>
-<li><cite>log</cite>: boolean: log the evolution of the cost</li>
-<li><cite>verbose</cite>: boolean: print statistics about the surface</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>max_edges</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Stop the refining process if the number of edges exceeds this value.</li>
+<li><strong>min_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Stop the refining process if the cost of refining an edge is smaller.</li>
+<li><strong>log</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, log the evolution of the cost.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -916,79 +957,140 @@ an edge is smaller</li>
 This uses the external program <cite>gtssmooth</cite>. The surface
 should be a closed orientable non-intersecting manifold.
 Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>lambda_value</cite>: float: Laplacian filter parameter</li>
-<li><cite>iterations</cite>: int: number of iterations</li>
-<li><cite>verbose</cite>: boolean: print statistics about the surface</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>lambda_value</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Laplacian filter parameter.</li>
+<li><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of iterations.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
-<p>See also: <a class="reference internal" href="#trisurface.TriSurface.smoothLowPass" title="trisurface.TriSurface.smoothLowPass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLowPass()</span></code></a>, <a class="reference internal" href="#trisurface.TriSurface.smoothLaplaceHC" title="trisurface.TriSurface.smoothLaplaceHC"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLaplaceHC()</span></code></a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#trisurface.TriSurface.smoothLowPass" title="trisurface.TriSurface.smoothLowPass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLowPass()</span></code></a>, <a class="reference internal" href="#trisurface.TriSurface.smoothLaplaceHC" title="trisurface.TriSurface.smoothLaplaceHC"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLaplaceHC()</span></code></a></p>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.inside">
 <code class="descname">inside</code><span class="sig-paren">(</span><em>pts</em>, <em>method='gts'</em>, <em>tol='auto'</em>, <em>multi=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.inside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.inside" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test which of the points pts are inside the surface.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>pts</cite>: a Coords or compatible.</li>
-<li><cite>method</cite>: string: method to be used for the detection. Depending on
-the software you have installed the following are possible:<ul>
-<li>‘gts’: provided by pyformex-extra</li>
-<li>‘vtk’: provided by python-vtk (slower)</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>pts</strong> (<em>:term_`coords_like`</em>) – The points to check agains the surface.</li>
+<li><strong>method`</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Method to be used for the detection. Depending on
+the software you have installed the following are possible:</p>
+<ul>
+<li>’gts’: provided by pyformex-extra (default)</li>
+<li>’vtk’: provided by python-vtk (slower)</li>
 </ul>
 </li>
-<li><cite>tol</cite>: tolerance on equality of floating point values</li>
+<li><strong>tol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Tolerance on equality of floating point values.</li>
 </ul>
-<p>Returns an integer array with the indices of the points that are
-inside the surface. The indices refer to the onedimensional list
-of points as obtained from pts.points().</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – The indices of the points that are inside the surface.
+The indices refer to the onedimensional list
+of points as obtained from Coords(pts).points().</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="trisurface.TriSurface.outside">
+<code class="descname">outside</code><span class="sig-paren">(</span><em>pts</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.outside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.outside" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the points outside the surface.</p>
+<p>This is the complement of <a class="reference internal" href="#trisurface.TriSurface.inside" title="trisurface.TriSurface.inside"><code class="xref py py-meth docutils literal notranslate"><span class="pre">inside()</span></code></a>. See there for
+parameters and return value.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.voxelize">
 <code class="descname">voxelize</code><span class="sig-paren">(</span><em>n</em>, <em>bbox=0.01</em>, <em>return_formex=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.voxelize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.voxelize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Voxelize the volume inside a closed surface.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>n</cite>: int or (int, int, int): resolution, i.e. number of voxel cells
-to use along the three axes.
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>)</em>) – Resolution, i.e. number of voxel cells to use along the three axes.
 If a single int is specified, the number of cells will be adapted
 according to the surface’s <code class="xref py py-meth docutils literal notranslate"><span class="pre">sizes()</span></code> (as the voxel cells are
-always cubes). The specified number of voxels will be use along the
+always cubes). The specified number of voxels will be used along the
 largest direction.</li>
-<li><cite>bbox</cite>: float or (point,point): defines the bounding box of the volume
-that needs to be voxelized. A float specifies a relative amount to add
-to the surface’s bounding box. Note that this defines the bounding box
-of the centers of the voxels.</li>
-<li><cite>return_formex</cite>: bool; if True, also returns a Formex with the centers
-of the voxels.</li>
+<li><strong>bbox</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>(</em><em>point</em><em>,</em><em>point</em><em>)</em>) – Defines the bounding box of the volume that needs to be voxelized.
+A float specifies a relative amount to add to the surface’s bounding
+box. Note that this defines the bounding box of the centers of the
+voxels.</li>
+<li><strong>return_formex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also returns a Formex with the centers of the voxels.</li>
 </ul>
-<p>Returns an int array of shape (nz,ny,nx) with value 1 for the voxels
-whose center is inside the surface, else 0.
-If <cite>return_formex</cite> is True, also returns a plex-1 Formex with the
-centers of the voxels , and property values 0 or 1 if the point is
-respectively outside or inside the surface. The voxel cell ordering
-in the Formex is z-direction first, then y, then x.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>voxels</strong> (<em>int array (nz,ny,nx)</em>) – The array has a value 1 for the voxels whose center is inside the
+surface, else 0.</li>
+<li><strong>centers</strong> (<em>Formex</em>) – A plex-1 Formex with the centers of the voxels, and property values
+0 or 1 if the point is respectively outside or inside the surface.
+The voxel cell ordering in the Formex is z-direction first, then y,
+then x.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>See also example Voxelize, for saving the voxel values in a stack
 of binary images.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.tetgen">
-<code class="descname">tetgen</code><span class="sig-paren">(</span><em>quality=True</em>, <em>volume=None</em>, <em>filename=None</em>, <em>format='.off'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.tetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.tetgen" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a tetrahedral mesh inside the surface</p>
-<ul class="simple">
-<li><cite>quality</cite>: if True, the output will be a quality mesh
-The circumradius-to-shortest-edge ratio can be constrained by
-specifying a float value for quality (default is 2.0)
-- <cite>volume</cite>: float: applies a maximum tetrahedron volume constraint</li>
-<li><cite>filename</cite>: if specified, the surface model will be saved on this
-file and the tetgen models will be named likewise. If unspecified,
-temporary file names will be used.</li>
+<code class="descname">tetgen</code><span class="sig-paren">(</span><em>quality=2.0</em>, <em>volume=None</em>, <em>filename=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.tetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.tetgen" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a tetrahedral mesh inside the surface.</p>
+<p>This uses <a class="reference internal" href="plugins.tetgen.html#plugins.tetgen.tetMesh" title="plugins.tetgen.tetMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">tetMesh()</span></code></a> to generate a quality
+tetrahedral mesh inside the surface. The surface should be a closed
+manifold.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>quality</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The quality of the output tetrahedral mesh. The value is a
+constraint on the circumradius-to-shortest-edge ratio. The
+default (2.0) already provides a high quality mesh. Providing
+a larger value will reduce quality but increase speed. With
+quality=None, no quality constraint will be imposed.</li>
+<li><strong>volume</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, applies a maximum tetrahedron volume constraint.</li>
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Specifies where the intermediate files will be stored.
+The default will use a temporary directory which will be destroyed
+after return. If the path of an existing directory is provided,
+the files will be stored in that directory with a name ‘surface.off’
+for the original surface model and files ‘surface.1.*’ for the
+generated tetrahedral model (in tetgen format).
+If the path does not exist or is an existing file, the parent
+directory should exist and files are stored with the given
+file name as base. Existing files will be silently overwritten.</li>
 </ul>
-<p>If the creation of the tetrahedral model is succesful, the
-resulting tetrahedral mesh is returned.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A tetrahedral Mesh (eltype=’tet4’) filling the input surface,
+provided the <a class="reference internal" href="plugins.tetgen.html#plugins.tetgen.tetMesh" title="plugins.tetgen.tetMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">tetMesh()</span></code></a> function finished
+succesfully.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -1001,27 +1103,43 @@ non-intersecting manifolds.
 Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
 <p>The boolean operations are set operations on the enclosed volumes:
 union(‘+’), difference(‘-‘) or intersection(‘*’).</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>surf</cite>: a closed manifold surface</li>
-<li><cite>op</cite>: boolean operation: one of ‘+’, ‘-‘ or ‘*’.</li>
-<li><cite>filt</cite>: a filter command to be executed on the gtsset output</li>
-<li><cite>ext</cite>: extension of the result file</li>
-<li><cite>check</cite>: boolean: check that the surfaces are not self-intersecting;
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>surf</strong> (<a class="reference internal" href="#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – Another TriSurface that is a closed manifold surface.</li>
+<li><strong>op</strong> (<em>'+'</em><em>, </em><em>'-'</em><em> or </em><em>'*'</em>) – The boolean operation to perform: union(‘+’), difference(‘-‘)
+or intersection(‘*’).</li>
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, a check is done that the surfaces are not self-intersecting;
 if one of them is, the set of self-intersecting faces is written
 (as a GtsSurface) on standard output</li>
-<li><cite>verbose</cite>: boolean: print statistics about the surface</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
-<p>Returns: a closed manifold TriSurface</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>TriSurface</em> – A closed manifold TriSurface that is the volume union, difference or
+intersection of self with surf.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This method uses the external command ‘gtsset’ and will not run if
+it is not installed (available from pyformex/extras).</p>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.gtsset">
-<code class="descname">gtsset</code><span class="sig-paren">(</span><em>surf</em>, <em>op</em>, <em>filt=''</em>, <em>ext='.tmp'</em>, <em>curve=False</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.gtsset" title="Permalink to this definition">¶</a></dt>
+<code class="descname">gtsset</code><span class="sig-paren">(</span><em>surf</em>, <em>op</em>, <em>filt=''</em>, <em>ext=''</em>, <em>curve=False</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.gtsset" title="Permalink to this definition">¶</a></dt>
 <dd><p>_Perform the boolean/intersection methods.</p>
 <p>See the boolean/intersection methods for more info.
 Parameters not explained there:</p>
 <ul class="simple">
+<li><cite>filt</cite>: a filter command to be executed on the gtsset output</li>
+<li><cite>ext</cite>: extension of the result file</li>
 <li>curve: if True, an intersection curve is computed, else the surface.</li>
 </ul>
 <p>Returns the resulting TriSurface (curve=False), or a plex-2 Formex
@@ -1098,26 +1216,42 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
 <dl class="function">
 <dt id="trisurface.stlConvert">
 <code class="descclassname">trisurface.</code><code class="descname">stlConvert</code><span class="sig-paren">(</span><em>stlname</em>, <em>outname=None</em>, <em>binary=False</em>, <em>options='-d'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#stlConvert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.stlConvert" title="Permalink to this definition">¶</a></dt>
-<dd><p>Transform an .stl file to .off or .gts or binary .stl format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>stlname</cite>: name of an existing .stl file (either ascii or binary).</li>
-<li><cite>outname</cite>: name of the output file. The extension defines the format
+<dd><p>Convert an .stl file to .off or .gts or binary .stl format.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>stlname</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Name of an existing .stl file (either ascii or binary).</li>
+<li><strong>outname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – Name or suffix of the output file. The suffix defines the format
 and should be one of ‘.off’, ‘.gts’, ‘.stl’, ‘.stla’, or .stlb’.
-As a convenience, if a file extension only is given (other than ‘.stl’),
-then the outname will be constructed by changing the extension of the
-input <cite>stlname</cite>.</li>
-<li><cite>binary</cite>: if the extension of <cite>outname</cite> is ‘.stl’, defines whether
+If a suffix only is given (other than ‘.stl’), then the outname
+will be constructed by changing the suffix of the input <code class="docutils literal notranslate"><span class="pre">stlname</span></code>.
+If not specified, the suffix of the configuration variable
+‘surface/stlread’ is used.</li>
+<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – Only used if the extension of <code class="docutils literal notranslate"><span class="pre">outname</span></code> is ‘.stl’. Defines whether
 the output format is a binary or ascii STL format.</li>
+<li><strong>options</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – </li>
 </ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>outname</strong> (<em>Path</em>) – The name of the output file.</li>
+<li><strong>status</strong> (<em>int</em>) – The exit status (0 if succesfull) of the conversion program.</li>
+<li><strong>stdout</strong> (<em>str</em>) – The output of running the conversion program or a
+‘file is already up to date’ message.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>If the outname file exists and its mtime is more recent than the stlname,
-the outname file is considered uptodate and the conversion program will
+the outname file is considered up to date and the conversion program will
 not be run.</p>
 <p>The conversion program will be choosen depending on the extension.
 This uses the external commands ‘admesh’ or ‘stl2gts’.</p>
-<p>The return value is a tuple of the output file name, the conversion
-program exit code (0 if succesful) and the stdout of the conversion
-program (or a ‘file is already uptodate’ message).</p>
 </dd></dl>
 
 <dl class="function">
@@ -1147,86 +1281,55 @@ principal directions.</p>
 <dl class="function">
 <dt id="trisurface.fillBorder">
 <code class="descclassname">trisurface.</code><code class="descname">fillBorder</code><span class="sig-paren">(</span><em>border</em>, <em>method='radial'</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#fillBorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.fillBorder" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a surface inside a given closed border line.</p>
-<p>The border line is a closed polygonal line and can be specified as
-one of the following:</p>
-<ul class="simple">
+<dd><p>Create a triangulated surface inside a given closed polygonal line.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>border</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>) – <p>A closed polygonal line that forms the border of the triangulated
+surface to be created. The polygon does not have to be planar.
+The line can be provided as one of the following:</p>
+<ul>
 <li>a closed PolyLine,</li>
 <li>a 2-plex Mesh, with a Connectivity table such that the elements
-in order form a closed polyline,</li>
-<li>a simple Coords specifying the subsequent vertices of the polygonal
+in the specified order form a closed polyline,</li>
+<li>a simple Coords holding the subsequent vertices of the polygonal
 border line.</li>
 </ul>
-<p>The return value is a TriSurface filling the hole inside the border.</p>
-<p>There are currently two fill methods available:</p>
-<ul class="simple">
-<li>‘radial’: this method adds a central point and connects all border
+</li>
+<li><strong>method</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Specifies the algorithm to be used to fill the polygon. Currently
+available are:</p>
+<ul>
+<li>’radial’: this method adds a central point and connects all border
 segments with the center to create triangles.</li>
-<li>‘border’: this method creates subsequent triangles by connecting the
+<li>’border’: this method creates subsequent triangles by connecting the
 endpoints of two consecutive border segments and thus works its way
 inwards until the hole is closed. Triangles are created at the line
 segments that form the smallest angle.</li>
 </ul>
+<p>See also Notes below.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>TriSurface</em> – A TriSurface filling the hole inside the border.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>The ‘radial’ method produces nice results if the border is relative smooth,
 nearly convex and nearly planar. It adds an extra point though, which may
 be unwanted. On irregular 3D borders there is a high change that the
-result contains intersecting triangles.</p>
-<p>This ‘border’ method is slower on large borders, does not introduce any
+resulting TriSurface contains intersecting triangles.</p>
+<p>The ‘border’ method is slower on large borders, does not introduce any
 new point and has a better chance of avoiding intersecting triangles
 on irregular 3D borders.</p>
-<p>The resulting surface can be checked for intersecting triangles by the
+<p>The resulting surface can be checked for intersecting triangles with the
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code> method.</p>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">Because the ‘border’ does not create any new points, the
-returned surface will use the same point coordinate array as the input
-object.</p>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.find_row">
-<code class="descclassname">trisurface.</code><code class="descname">find_row</code><span class="sig-paren">(</span><em>mat</em>, <em>row</em>, <em>nmatch=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_row"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_row" title="Permalink to this definition">¶</a></dt>
-<dd><p>Find all rows in matrix matching given row.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.find_nodes">
-<code class="descclassname">trisurface.</code><code class="descname">find_nodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_nodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_nodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Find nodes with given coordinates in a node set.</p>
-<p>nodes is a (nnodes,3) float array of coordinates.
-coords is a (npts,3) float array of coordinates.</p>
-<p>Returns a (n,) integer array with ALL the node numbers matching EXACTLY
-ALL the coordinates of ANY of the given points.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.find_first_nodes">
-<code class="descclassname">trisurface.</code><code class="descname">find_first_nodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_first_nodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_first_nodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Find nodes with given coordinates in a node set.</p>
-<p>nodes is a (nnodes,3) float array of coordinates.
-coords is a (npts,3) float array of coordinates.</p>
-<p>Returns a (n,) integer array with THE FIRST node number matching EXACTLY
-ALL the coordinates of EACH of the given points.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.find_triangles">
-<code class="descclassname">trisurface.</code><code class="descname">find_triangles</code><span class="sig-paren">(</span><em>elems</em>, <em>triangles</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#find_triangles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.find_triangles" title="Permalink to this definition">¶</a></dt>
-<dd><p>Find triangles with given node numbers in a surface mesh.</p>
-<p>elems is a (nelems,3) integer array of triangles.
-triangles is a (ntri,3) integer array of triangles to find.</p>
-<p>Returns a (ntri,) integer array with the triangles numbers.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.remove_triangles">
-<code class="descclassname">trisurface.</code><code class="descname">remove_triangles</code><span class="sig-paren">(</span><em>elems</em>, <em>remove</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#remove_triangles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.remove_triangles" title="Permalink to this definition">¶</a></dt>
-<dd><p>Remove triangles from a surface mesh.</p>
-<p>elems is a (nelems,3) integer array of triangles.
-remove is a (nremove,3) integer array of triangles to remove.</p>
-<p>Returns a (nelems-nremove,3) integer array with the triangles of
-nelems where the triangles of remove have been removed.</p>
+<p>Because the ‘border’ does not create any new points, the returned surface
+can use the same point coordinate array as the input object.</p>
 </dd></dl>
 
 </div>
@@ -1262,7 +1365,7 @@ nelems where the triangles of remove have been removed.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

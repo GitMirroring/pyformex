@@ -153,15 +153,15 @@ classes.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">{}</span>
+<span class="go">Dict({})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">{&#39;alpha&#39;: 0.7, &#39;color&#39;: &#39;red&#39;, &#39;ontop&#39;: True}</span>
+<span class="go">Dict({&#39;color&#39;: &#39;red&#39;, &#39;alpha&#39;: 0.7, &#39;ontop&#39;: True})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.8</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="o">=</span> <span class="kc">None</span>       <span class="c1"># remove &#39;ontop&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">{&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;blue&#39;}</span>
+<span class="go">Dict({&#39;color&#39;: &#39;blue&#39;, &#39;alpha&#39;: 0.8})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">({</span><span class="s1">&#39;alpha&#39;</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;blue&#39;</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
@@ -170,25 +170,25 @@ classes.</p>
 <p>Create another Attributes with A as default, override color:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">{&#39;color&#39;: &#39;green&#39;}</span>
+<span class="go">Dict({&#39;color&#39;: &#39;green&#39;})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">alpha</span>      <span class="c1"># alpha found in A</span>
 <span class="go">(&#39;green&#39;, 0.8)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">{}</span>
+<span class="go">Dict({})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">],</span> <span class="n">A</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">A</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">)</span>     <span class="c1"># all mechanisms still working</span>
 <span class="go">(None, None, None)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">],</span> <span class="n">B</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">B</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">)</span>
 <span class="go">(None, None, None)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>            <span class="c1"># remove and change in 1 operation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">{&#39;alpha&#39;: 1.0}</span>
+<span class="go">Dict({&#39;alpha&#39;: 1.0})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>     <span class="c1"># update can be used to enter None values.</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">{&#39;alpha&#39;: 1.0, &#39;color&#39;: None}</span>
+<span class="go">Dict({&#39;alpha&#39;: 1.0, &#39;color&#39;: None})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">{&#39;color&#39;: None}</span>
+<span class="go">Dict({&#39;color&#39;: None})</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -225,7 +225,7 @@ classes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

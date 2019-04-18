@@ -42,7 +42,6 @@ from collections import OrderedDict
 
 import pyformex as pf
 from pyformex import Path
-from pyformex.path import matchAny
 from pyformex.process import Process
 # These are here to re-export them as utils functions
 from pyformex import (round, isFile, isString)
@@ -336,6 +335,36 @@ def execSource(script,glob={}):
     """
     pf.interpreter.locals = glob
     pf.interpreter.runsource(script, '<input>', 'exec')
+
+
+##########################################################################
+## match multiple patterns
+##########################
+
+
+def matchMany(regexps, target):
+    """Return multiple regular expression matches of the same target string."""
+    return [re.match(r, target) for r in regexps]
+
+
+def matchCount(regexps, target):
+    """Return the number of matches of target to  regexps."""
+    return len([_f for _f in matchMany(regexps, target) if _f])
+
+
+def matchAny(regexps, target):
+    """Check whether target matches any of the regular expressions."""
+    return matchCount(regexps, target) > 0
+
+
+def matchNone(regexps, target):
+    """Check whether target matches none of the regular expressions."""
+    return matchCount(regexps, target) == 0
+
+
+def matchAll(regexps, target):
+    """Check whether targets matches all of the regular expressions."""
+    return matchCount(regexps, target) == len(regexps)
 
 
 ##########################################################################
@@ -847,7 +876,7 @@ def diskSpace(path,units=None,ndigits=2):
     The sum ``used + available`` does not necessarily equal ``total``,
     because a file system may (and usually does) have reserved blocks.
     """
-    stat = os.statvfs(Path(path).real())
+    stat = os.statvfs(Path(path).resolve())
     total = stat.f_blocks * stat.f_frsize
     avail = stat.f_bavail * stat.f_frsize
     used = (stat.f_blocks - stat.f_bfree) * stat.f_frsize

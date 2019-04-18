@@ -135,16 +135,22 @@ ASCII ordinal in the range 32..127 are put in the texture.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>filename</strong> (<em>str</em><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – The name of the font file to be used. It should be the
+<li><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – The name of the font file to be used. It should be the
 full path of an existing monospace font on the system.</li>
-<li><strong>size</strong> (<em>float</em>) – Intended font height. The actual height might differ a bit.</li>
-<li><strong>saveas</strong> (<em>str</em><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a><em>, </em><em>optional</em>) – The name of an image file. If specified, the texture will
-be saved as an image on this file.</li>
+<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Intended font height. The actual height might differ a bit.</li>
+<li><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True and <code class="docutils literal notranslate"><span class="pre">filename</span></code> is a font file (.ttf), the generated
+texture image will be saved as a .png image for later reload.</li>
 </ul>
 </td>
 </tr>
 </tbody>
 </table>
+<dl class="method">
+<dt id="opengl.textext.FontTexture.generateFromFont">
+<code class="descname">generateFromFont</code><span class="sig-paren">(</span><em>filename</em>, <em>size</em>, <em>save=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture.generateFromFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture.generateFromFont" title="Permalink to this definition">¶</a></dt>
+<dd><p>Initialize a FontTexture</p>
+</dd></dl>
+
 <dl class="method">
 <dt id="opengl.textext.FontTexture.activate">
 <code class="descname">activate</code><span class="sig-paren">(</span><em>mode=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture.activate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture.activate" title="Permalink to this definition">¶</a></dt>
@@ -177,7 +183,7 @@ the given text on a grid of quad4 elements.</p>
 
 <dl class="classmethod">
 <dt id="opengl.textext.FontTexture.default">
-<em class="property">classmethod </em><code class="descname">default</code><span class="sig-paren">(</span><em>size=18</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture.default"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture.default" title="Permalink to this definition">¶</a></dt>
+<em class="property">classmethod </em><code class="descname">default</code><span class="sig-paren">(</span><em>size=24</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/textext.html#FontTexture.default"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.textext.FontTexture.default" title="Permalink to this definition">¶</a></dt>
 <dd><p>Set and return the default FontTexture.</p>
 </dd></dl>
 
@@ -283,7 +289,7 @@ global 3D space.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

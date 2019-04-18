@@ -760,17 +760,16 @@
 
 
 <div class="viewcode-block" id="Canvas.resetOptions"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.resetOptions">[docs]</a>    <span class="k">def</span> <span class="nf">resetOptions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Reset the Drawing options to some defaults&quot;&quot;&quot;</span>
+        <span class="sd">&quot;&quot;&quot;Reset the Drawing options to default values&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawoptions</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
             <span class="n">view</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>        <span class="c1"># Keep the current camera angles</span>
             <span class="n">bbox</span> <span class="o">=</span> <span class="s1">&#39;auto&#39;</span><span class="p">,</span>      <span class="c1"># Automatically zoom on the drawed object</span>
             <span class="n">clear_</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>     <span class="c1"># Clear on each drawing action</span>
             <span class="n">shrink</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
             <span class="n">shrink_factor</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span>
-<span class="c1">#            marksize = 5.0,</span>
-<span class="c1">#            color = &#39;prop&#39;,</span>
             <span class="n">wait</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-            <span class="n">silent</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">silent</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="n">single</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
             <span class="p">)</span></div>
 
 <div class="viewcode-block" id="Canvas.setOptions"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setOptions">[docs]</a>    <span class="k">def</span> <span class="nf">setOptions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
@@ -929,7 +928,6 @@
 <span class="sd">        - `image`: an image to be set.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">backgrounds</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-        <span class="c1">#print(&quot;SETBACKGROUND %s&quot; % color)</span>
         <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">bgcolor</span><span class="o">=</span><span class="n">color</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">image</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -953,10 +951,11 @@
                 <span class="n">image</span> <span class="o">=</span> <span class="n">qimage2numpy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgimage</span><span class="p">,</span> <span class="n">indexed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">except</span><span class="p">:</span>
                 <span class="k">pass</span>
-        <span class="n">actor</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;background&#39;</span><span class="p">,</span><span class="n">rendermode</span><span class="o">=</span><span class="s1">&#39;smooth&#39;</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">],</span><span class="n">texture</span><span class="o">=</span><span class="n">image</span><span class="p">,</span><span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">opak</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">view</span><span class="o">=</span><span class="s1">&#39;front&#39;</span><span class="p">)</span>
-        <span class="c1">#print(&quot;SCENE %s&quot; % id(self.scene))</span>
+        <span class="n">actor</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;background&#39;</span><span class="p">,</span><span class="n">rendermode</span><span class="o">=</span><span class="s1">&#39;smooth&#39;</span><span class="p">,</span>
+                      <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">],</span><span class="n">texture</span><span class="o">=</span><span class="n">image</span><span class="p">,</span>
+                      <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">opak</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">view</span><span class="o">=</span><span class="s1">&#39;front&#39;</span><span class="p">,</span>
+                      <span class="n">sticky</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">addAny</span><span class="p">(</span><span class="n">actor</span><span class="p">)</span>
-        <span class="c1">#print(self.scene.backgrounds[0])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
 
 
@@ -1751,7 +1750,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

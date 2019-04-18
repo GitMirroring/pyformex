@@ -323,52 +323,71 @@ or if the user already closed the dialog, None is returned.</p>
 <dl class="function">
 <dt id="gui.draw.askFile">
 <code class="descclassname">gui.draw.</code><code class="descname">askFile</code><span class="sig-paren">(</span><em>cur=None</em>, <em>filter='all'</em>, <em>exist=True</em>, <em>multi=False</em>, <em>compr=False</em>, <em>change=True</em>, <em>timeout=None</em>, <em>caption=None</em>, <em>sidebar=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askFile" title="Permalink to this definition">¶</a></dt>
-<dd><p>Ask for a file name or multiple file names using a file dialog.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>cur</cite>: directory or filename. Specifies the starting point of the
-selection dialog. All the files in the specified directory (or the
-file’s directory) matching the <cite>filter</cite> will be presented to the user.
-If cur is a file, it will be set as the initial selection.</li>
-<li><cite>filter</cite>: string or list of strings. Specifies a (set of) filter(s) to
-be applied on the files in the selected directory. This allows to
-narrow down the selection possibilities. The <cite>filter</cite> argument is passed
-through the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.fileDescription()</span></code></a> function to create the
-actual filter set. If multiple filters are included, the user can
-select the appropriate one from the dialog.</li>
-<li><cite>exist</cite>: bool: if True, the filename must exist. The default (False) will
-allow a new file to be created or an existing to be used.</li>
-<li><cite>multi</cite>: bool. If True, allows the user to pick multiple file names
-in a single operation.</li>
-<li><cite>compr</cite>: bool. If True, the specified pattern will be extended with
-the corresponding compressed file types.</li>
-<li><cite>change</cite>: bool. If True (default), the current working directory will
-be changed to the parent directory of the selection.</li>
-<li><cite>caption</cite>: string. This string will be displayed as the dialog title
-instead of the default one.</li>
-<li><cite>timeout</cite>: float. If specified, the dialog will timeout after the
-specified number of seconds.</li>
-<li><cite>caption</cite>: string. If specified, it will be displayed as the FileDialog
-title.</li>
-<li><cite>sidebar</cite>: list of paths. If specified, these will be added to the
-sidebar (in addition to the configured paths).</li>
-<li><cite>kargs</cite>: more arguments for the (specialized) file dialog or for</li>
-</ul>
-<p>Returns the result of the file dialog. If the user accepted the selection,
-this will be a Dict with at least a key ‘fn’ holding the selected
-filename(s): a single file name is if <cite>multi</cite> is False, or a list of file
-names if <cite>multi</cite> is True. If the user canceled the selection process,
-an empty dict is returned.</p>
+<dd><p>Ask for one or more files using a customized file dialog.</p>
+<p>This is like <code class="xref py py-func docutils literal notranslate"><span class="pre">askFileName()</span></code> but returns a Dict with the full
+dialog results instead of the filename(s) themselves. This is
+especially intended for file types that add custom fields to the
+FileDialog.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Dict | None</em> – A Dict with the results of the file dialog. If the user accepted the
+selection, the Dict has at least a key ‘fn’ holding the selected
+filename(s): a single file name is if <cite>multi</cite> is False, or a list of
+file names if <cite>multi</cite> is True. If the user canceled the selection
+process, the Dict is empty.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.askFilename">
 <code class="descclassname">gui.draw.</code><code class="descname">askFilename</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask for a file name or multiple file names using a file dialog.</p>
-<p>This functions takes the same parameters as <a class="reference internal" href="#gui.draw.askFile" title="gui.draw.askFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">askFile()</span></code></a>, and is
-functionally equivalent to it. However, in case of an accepted dialog
-it only returns the filename(s) and in case of a canceled dialog it
-returns None.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>cur</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Path of the starting point of the selection dialog. It can be a
+directory or a file. All the files in the provided directory (or the
+file’s parent) that match the <code class="docutils literal notranslate"><span class="pre">filter</span></code> will be initially presented
+to the user. If <code class="docutils literal notranslate"><span class="pre">cur</span></code> is a file, it will be set as the initial
+selection.</li>
+<li><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><em>list of str</em>) – Specifies a (set of) filter(s) to be applied on the files in the
+selected directory. This allows to narrow down the selection
+possibilities. The <code class="docutils literal notranslate"><span class="pre">filter</span></code> argument is passed
+through the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.fileDescription()</span></code></a> function to create the
+actual filter set. If multiple filters are included, the user can
+switch between them in the dialog.</li>
+<li><strong>exist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the filename must exist. The default (False) will
+allow a new file to be created or an existing to be used.</li>
+<li><strong>multi</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, allows the user to pick multiple file names
+in a single operation.</li>
+<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the specified filter pattern will be extended with
+the corresponding compressed file types. For example, a filter
+for ‘.pgf’ files will also allow to pick ‘.pgf.gz’ or ‘.pgf.bz2’
+files.</li>
+<li><strong>change</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the current working directory will be changed to
+the parent directory of the selection.</li>
+<li><strong>caption</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – A string to be displayed as the dialog title instead of the
+default one.</li>
+<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – If provided, the dialog will timeout after the specified number
+of seconds.</li>
+<li><strong>sidebar</strong> (<em>list of path_like.</em>) – If provided, these will be added to the sidebar (in addition to
+the configured paths).</li>
+<li><strong>kargs</strong> (<em>keyword arguments</em>) – More arguments to be passed to the FileDialog.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Path | list of Paths | None</em> – The selected file Path(s) if the user accepted the dialog, or None
+if the user canceled the dialog.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -376,7 +395,7 @@ returns None.</p>
 <code class="descclassname">gui.draw.</code><code class="descname">askNewFilename</code><span class="sig-paren">(</span><em>cur=None</em>, <em>filter='All files (*.*)'</em>, <em>compr=False</em>, <em>timeout=None</em>, <em>caption=None</em>, <em>sidebar=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askNewFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askNewFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask a single new filename.</p>
 <p>This is a convenience function for calling askFilename with the
-arguments exist=False.</p>
+argument exist=False.</p>
 </dd></dl>
 
 <dl class="function">
@@ -394,7 +413,7 @@ user canceled the operation, or the change parameter was set to False.</p>
 <dt id="gui.draw.checkWorkdir">
 <code class="descclassname">gui.draw.</code><code class="descname">checkWorkdir</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#checkWorkdir"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.checkWorkdir" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask the user to change the current workdir if it is not writable.</p>
-<p>Returns True if the new workdir is writable.</p>
+<p>Returns True if the current workdir is writable.</p>
 </dd></dl>
 
 <dl class="function">
@@ -430,7 +449,7 @@ to save that value to restore it later.</p>
 <p>This uses the drawing lock mechanism to pause. The drawing lock
 ensures that subsequent draws are retarded to give the user the time
 to view. The use of this function is prefered over that of
-<a class="reference internal" href="#gui.draw.pause" title="gui.draw.pause"><code class="xref py py-func docutils literal notranslate"><span class="pre">pause()</span></code></a> or <code class="xref py py-func docutils literal notranslate"><span class="pre">sleep()</span></code>, because it allows your script to
+<a class="reference internal" href="#gui.draw.pause" title="gui.draw.pause"><code class="xref py py-func docutils literal notranslate"><span class="pre">pause()</span></code></a> or <a class="reference internal" href="#gui.draw.sleep" title="gui.draw.sleep"><code class="xref py py-func docutils literal notranslate"><span class="pre">sleep()</span></code></a>, because it allows your script to
 continue the numerical computations while waiting to draw the next
 screen.</p>
 <p>This function can be used to retard other functions than <cite>draw</cite> and <cite>view</cite>.</p>
@@ -475,6 +494,34 @@ many seconds. It can still be interrupted by the STEP buttons.</li>
 <li><cite>msg</cite>: string: a message to write to the board to explain the user
 about the pause</li>
 </ul>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.draw.sleep">
+<code class="descclassname">gui.draw.</code><code class="descname">sleep</code><span class="sig-paren">(</span><em>duration</em>, <em>granularity=0.01</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#sleep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.sleep" title="Permalink to this definition">¶</a></dt>
+<dd><p>Hold execution for some duration</p>
+<p>This holds the execution of the thread where the function is
+called for the specified time (in seconds).</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.draw.do_after">
+<code class="descclassname">gui.draw.</code><code class="descname">do_after</code><span class="sig-paren">(</span><em>sec</em>, <em>func</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#do_after"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.do_after" title="Permalink to this definition">¶</a></dt>
+<dd><p>Call a function in another thread after a specified elapsed time.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>sec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Time in seconds to wait before starting the execution.
+As the function will be executed in a separate thread,
+the calling thread will immediately continue.</li>
+<li><strong>func</strong> (<em>callable</em>) – The function (or bound method) to be called.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -620,14 +667,14 @@ the picking operation.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>mode</strong> (<em>str</em>) – Defines what to pick : one of ‘actor’, ‘element’, ‘face’,
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Defines what to pick : one of ‘actor’, ‘element’, ‘face’,
 ‘edge’, ‘point’ or ‘prop’.
 ‘actor’ picks complete actors. ‘element’ picks elements from one or
 more actor(s). ‘face’ and ‘edge’ pick faces, resp. edges of elements
 (only available for Mesh objects). ‘point’ picks points of Formices
 or nodes of Meshes. ‘prop’ is like ‘element’, but returns the property
 numbers of the picked elements instead of the element numbers.</li>
-<li><strong>filter</strong> (<em>str</em>) – The picking filter that is activated on entering the pick mode.
+<li><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The picking filter that is activated on entering the pick mode.
 It should be one of the Canvas.selection_filters: ‘none’, ‘single’,
 ‘closest’, ‘connected’, ‘closest-connected’
 The active filter can be changed from a combobox in the statusbar.</li>
@@ -642,7 +689,7 @@ the selected objects during picking.</li>
 <li><strong>pickable</strong> (<em>list of Actors</em><em>, </em><em>optional</em>) – List of Actors from which can be picked. The default is to use
 a list with all Actors having the pickable=True attribute (which is
 the default for newly constructed Actors).</li>
-<li><strong>prompt</strong> (<em>str</em>) – The text printed to prompt the user to start picking. If None,
+<li><strong>prompt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The text printed to prompt the user to start picking. If None,
 a default prompt is printed. Specify an empty string to avoid printing
 a prompt.</li>
 </ul>
@@ -768,7 +815,7 @@ to their default operating mode.</p>
 <dl class="function">
 <dt id="gui.draw.flatten">
 <code class="descclassname">gui.draw.</code><code class="descname">flatten</code><span class="sig-paren">(</span><em>objects</em>, <em>recurse=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#flatten"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.flatten" title="Permalink to this definition">¶</a></dt>
-<dd><p>Flatten a list of geometric objects.</p>
+<dd><p>Flatten a list of objects.</p>
 <p>Each item in the list should be either:</p>
 <ul class="simple">
 <li>a drawable object,</li>
@@ -782,86 +829,169 @@ That should be done by the caller.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="gui.draw.drawn_as">
+<code class="descclassname">gui.draw.</code><code class="descname">drawn_as</code><span class="sig-paren">(</span><em>object</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawn_as"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawn_as" title="Permalink to this definition">¶</a></dt>
+<dd><p>Check how an object can be drawn.</p>
+<p>An object can be drawn (using <a class="reference internal" href="#gui.draw.draw" title="gui.draw.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a>) if it has a method
+‘actor’, ‘toFormex’ or ‘toMesh’. In the first case, it has a native
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Actor</span></code>, else, it is first transformed to <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>
+or <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>object</strong> (any object, though usually a <code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code> instance) – An object to check for a drawing method.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><strong>object</strong> (<em>drawabable object or None</em>) – If the object is drawable (directly or after conversion), returns
+a directly drawable object, else None.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
 <dt id="gui.draw.drawable">
 <code class="descclassname">gui.draw.</code><code class="descname">drawable</code><span class="sig-paren">(</span><em>objects</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawable" title="Permalink to this definition">¶</a></dt>
-<dd><p>Filters the drawable objects from a list.</p>
-<p>The input is a list, usually of drawable objects. For each item in the
-list, the following is done:</p>
-<ul class="simple">
-<li>if the item is drawable, it is kept as is,</li>
-<li>if the item is not drawable but can be converted to a Formex, it is
-converted,</li>
-<li>if it is neither drawable nor convertible to Formex, it is removed.</li>
-</ul>
-<p>The result is a list of drawable objects (since a Formex is drawable).</p>
+<dd><p>Filters the drawable objects from a list of objects.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>objects</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.7)"><em>list</em></a><em> or </em><em>sequence of objects.</em>) – The list of objects to filter for drawable objects.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list of objects</em> – The list of objects that can be drawn.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.draw.draw">
-<code class="descclassname">gui.draw.</code><code class="descname">draw</code><span class="sig-paren">(</span><em>F</em>, <em>clear=None</em>, <em>single=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.draw" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">draw</code><span class="sig-paren">(</span><em>F</em>, <em>clear=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.draw" title="Permalink to this definition">¶</a></dt>
 <dd><p>Draw geometrical object(s) with specified drawing options and settings.</p>
 <p>This is the generic drawing function in pyFormex.
-The user can specifies the Geometry and optional drawing parameters.
-The function returns the Actor(s) resulting from the drawing
-operation. The Actors can further be used to change the rendering.</p>
-<p>Parameters:</p>
-<ul>
-<li><p class="first"><cite>F</cite>:  specifies all geometry that will be drawn in a single argument.
-It can be one of the following:</p>
+The function requires a single positional parameter specifying the
+geometry to be drawn. There are also a whole lot of optional keyword
+parameters, divided in two groups.</p>
+<p>The first are the drawing options, which modify the way the draw
+function operates. If not specified, or a value None is specified,
+they are filled in from the current viewport drawing options, which
+can be changed using the <a class="reference internal" href="#gui.draw.setDrawOptions" title="gui.draw.setDrawOptions"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDrawOptions()</span></code></a> function.
+The initial defaults are: clear=False, view=’last’, bbox=’auto’,
+shrink=False, shrinkfactor=0.8, wait=True, silent=True, single=False.</p>
+<p>The second group are rendering attributes that define the way the
+geometrical objects should be rendered. These have default values in
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">canvas.Canvas.settings</span></code>, and can be overridden per object by
+the object’s attrib() settings. These options are listed below under
+Notes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>F</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.7)"><em>object</em></a><em> or </em><em>list of objects</em>) – The object(s) to be drawn. It can be a single item or a
+(possibly nested) list of items. The list will be flattened.
+Strings are looked up in the pyFormex global project dictionary
+and replaced with their value. Nondrawable objects are filtered
+out from the list (see also option <code class="docutils literal notranslate"><span class="pre">silent</span></code>).
+The resulting list of drawable objects is processed with the same
+drawing options and default rendering atributes.</li>
+<li><strong>clear</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the scene is cleared before drawing. The default is to add
+to the existing scene.</li>
+<li><strong>view</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Either the name of a defined view or ‘last’.
+This defines the orientation of the camera looking at the drawn
+objects. Predefined views are ‘front’, ‘back’, ‘top’, ‘bottom’,
+‘left’, ‘right’, ‘iso’ and a whole list of other ones.
+* TODO: we should expand this *
+On creation of a viewport, the initial default view is ‘front’
+(looking in the -z direction).
+With view=’last’, the camera angles will be set
+to the same camera angles as in the last draw operation,
+undoing any interactive changes.
+With view=None the camera settings remain unchanged (but still may
+be changed interactively through the user interface). This may make
+the drawn object out of view. See also <code class="docutils literal notranslate"><span class="pre">bbox</span></code>.</li>
+<li><strong>bbox</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or str) – Specifies the 3D volume at which the camera will be aimed (using
+the angles set by <code class="docutils literal notranslate"><span class="pre">view</span></code>). The camera position will
+be set thus that the volume comes in view using the current lens
+(default 45 degrees).  <code class="docutils literal notranslate"><span class="pre">bbox</span></code> is a list of two points or
+compatible (array with shape (2,3)).  Setting the bbox to a
+volume not enclosing the object may make the object invisible
+on the canvas.  The special value bbox=’auto’ will use the
+bounding box of the objects getting drawn (object.bbox()),
+thus ensuring that the camera will focus on these objects.
+This is the default when creating a new viewport.
+A value bbox=None will use the bounding box of the
+previous drawing operation, thus ensuring that the camera’s
+target volume is unchanged.</li>
+<li><strong>shrink</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If specified, each object will be transformed by the
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.shrink()</span></code> transformation (with the default
+or specified shrink_factor as a parameter), thus showing
+all the elements of the object separately (sometimes called
+an ‘exploded’ view).</li>
+<li><strong>shrink_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Overrides the default shrink_factor for the current draw operation.</li>
+<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (initial default), the draw action activates
+a locking mechanism for the next draw action, which will only be
+allowed after <cite>drawdelay</cite> seconds have elapsed. This makes it easier
+to see subsequent renderings and is far more efficient than adding
+an explicit sleep() operation, because the script processing can
+continue up to the next drawing instruction. The value of drawdelay
+can be changed in the user settings or using the <a class="reference internal" href="#gui.draw.delay" title="gui.draw.delay"><code class="xref py py-func docutils literal notranslate"><span class="pre">delay()</span></code></a> function.
+Setting this value to 0 will disable the waiting mechanism for all
+subsequent draw statements (until set &gt; 0 again). But often the user
+wants to specifically disable the waiting lock for some draw
+operation(s). This can be done without changing the <cite>drawdelay</cite>
+setting, by specifying <cite>wait=False</cite>. This means that the <em>next</em> draw
+operation does not have to wait.</li>
+<li><strong>silent</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (initial default), non-drawable objects are
+silently ignored. If set False, an error is raised if <code class="docutils literal notranslate"><span class="pre">F</span></code> contains
+an object that is not drawable.</li>
+<li><strong>single</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the return value will be a single Actor, corresponding
+with the first drawable object in the flattened list of <code class="docutils literal notranslate"><span class="pre">F</span></code>.
+The remainder of the drawable objects in <code class="docutils literal notranslate"><span class="pre">F</span></code> are then set as
+children of the main return value.
+The default is to return a single Actor if F is a single drawable
+object, or a list of Actors if F is a list.</li>
+<li><strong>kargs</strong> (<em>keyword parameters</em>) – The remaining keyword parameters are the default rendering
+attributes to be used for all the objects in <code class="docutils literal notranslate"><span class="pre">F</span></code>.
+They will apply unless overridden by attributes set in
+the object itself (see <a class="reference internal" href="geometry.html#geometry.Geometry.attrib" title="geometry.Geometry.attrib"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geometry.Geometry.attrib()</span></code></a>).
+There is a long list of possible settings. The important ones
+are listed below (see Notes).</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><code class="xref py py-class docutils literal notranslate"><span class="pre">Actor</span></code> or list of Actors – If F is a single object or <code class="docutils literal notranslate"><span class="pre">single==True</span></code> was provided, returns a
+single Actor instance. If F is a list and <code class="docutils literal notranslate"><span class="pre">single==True</span></code> was not
+set, a list a Actors is returned.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <ul class="simple">
-<li>a drawable object (a Geometry object like Formex, Mesh or TriSurface,
-or another object having a proper <cite>actor</cite> method),</li>
-<li>the name of a global pyFormex variable refering to such an object,</li>
-<li>a list or nested list of any of the above items.</li>
+<li>This section is incomplete and needs an update *</li>
 </ul>
-<p>The possibility of a nested list means that any complex collections
-of geometry can be drawn in a single operation. The (nested) list
-is recursively flattened, replacing string values by the corresponding
-value from the pyFormex global variables dictionary, until a single list
-of drawable objects results. Next the undrawable items are removed
-from the list. The resulting list of drawable objects are drawn in a
-single pass, with the same options and default drawing attributes.</p>
-</li>
-<li><p class="first"><cite>clear</cite>: clear the scene before drawing.</p>
-</li>
-<li><p class="first"><cite>single</cite>: specifies the type of result if <cite>F</cite> is a list.
-If False, a flat list with all Actors for all Geometries in F is returned.
-If True, a single Actor is returned, corresponding with F[0] (in the
-flattened list). The other actors in the flattened list are set as its
-children.</p>
-</li>
-</ul>
-<p>The remaining parameters are the default drawing parameters to be used.
-They will apply unless overridden by attributes set in the Geometry
-itself (see <a class="reference internal" href="geometry.html#geometry.Geometry.attrib" title="geometry.Geometry.attrib"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geometry.Geometry.attrib()</span></code></a>).
-There is a long list of possible settings, but in most case only a few
-will be needed.</p>
-<div class="admonition warning">
-<p class="first admonition-title">Warning</p>
-<p class="last">The remainder of this docstring is from the old version
-(&lt;= 0.9) of pyFormex.
-While most of the arguments are still valid and the documentation
-below is useful, there might be some slight changes in the behavior.</p>
-</div>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">DEVS: TODO: THIS DOCSTRING NEEDS TO BE UPDATED !</p>
-</div>
-<dl class="docutils">
-<dt>Settings: specify how the geometry will be drawn. These arguments will</dt>
-<dd><p class="first">be passed to the corresponding Actor for the object. The Actor is the
-graphical representation of the geometry. Not all Actors use all of
-the settings that can be specified here. But they all accept specifying
-any setting even if unused. The settings hereafter are thus a
+<p>Here is an (incomplete) list of rendering attributes that can be provided
+to the draw function and will be used as defaults for drawing the objects
+that do not have the needed values set as attributes on the object itself.
+While the list is long, in most cases only a few are used, and the
+remainder are taken from the canvas rendering defaults.</p>
+<p>These arguments will be passed to the corresponding Actor for the object.
+The Actor is the graphical representation of the geometry. Not all Actors
+use all of the settings that can be specified here. But they all accept
+specifying any setting even if unused. The settings hereafter are thus a
 superset of the settings used by the different Actors.
 Settings have a default value per viewport, and if unspecified, most
 Actors will use the viewport default for that value.</p>
-<ul class="last simple">
-<li><cite>color</cite>, <cite>colormap</cite>: specifies the color of the object (see below)</li>
-<li><cite>alpha</cite>: float (0.0..1.0): alpha value to use in transparent mode</li>
-<li><cite>bkcolor</cite>, <cite>bkcolormap</cite>: color for the backside of surfaces, if
-different from the front side. Specification as for front color.</li>
-<li><cite>bkalpha</cite>: float (0.0..1.0): alpha value for back side.</li>
+<ul class="simple">
+<li><cite>color</cite>, <cite>colormap</cite>: specify the color of the object (see below)</li>
+<li><cite>alpha</cite>: float (0.0..1.0): alpha value to use in transparent mode. 0.0
+means fully transparent (invisible), while 1.0 means opaque.</li>
+<li><cite>bkcolor</cite>, <cite>bkcolormap</cite>: color for the backside of surface type geometry,
+if it is to be different from the front side. Specifications are as for
+front color and colormap.</li>
+<li><cite>bkalpha</cite>: float (0.0..1.0): transparency alphe value for the back side.</li>
 <li><cite>linewidth</cite>: float, thickness of line drawing</li>
 <li><cite>linestipple</cite>: stipple pattern for line drawing</li>
 <li><cite>marksize</cite>: float: point size for dot drawing</li>
@@ -871,72 +1001,8 @@ This will make the object fully visible, even when it is hidden by
 other objects. If more than one objects is drawn with <cite>ontop=True</cite>
 the visibility of the object will depend on the order of drawing.</li>
 </ul>
-</dd>
-<dt>Options: these arguments modify the working of the draw functions.</dt>
-<dd><p class="first">If None, they are filled in from the current viewport drawing options.
-These can be changed with the <a class="reference internal" href="#gui.draw.setDrawOptions" title="gui.draw.setDrawOptions"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDrawOptions()</span></code></a> function.
-The initial defaults are: view=’last’, bbox=’auto’, shrink=False,
-clear=False, shrinkfactor=0.8.</p>
-<ul class="last simple">
-<li><cite>view</cite>: is either the name of a defined view or ‘last’ or
-None.  Predefined views are ‘front’, ‘back’, ‘top’, ‘bottom’,
-‘left’, ‘right’, ‘iso’.  With view=None the camera settings
-remain unchanged (but might be changed interactively through
-the user interface). This may make the drawn object out of
-view!  With view=’last’, the camera angles will be set to the
-same camera angles as in the last draw operation, undoing any
-interactive changes.  On creation of a viewport, the initial
-default view is ‘front’ (looking in the -z direction).</li>
-<li><cite>bbox</cite>: specifies the 3D volume at which the camera will be
-aimed (using the angles set by <cite>view</cite>). The camera position will
-be set so that the volume comes in view using the current lens
-(default 45 degrees).  bbox is a list of two points or
-compatible (array with shape (2,3)).  Setting the bbox to a
-volume not enclosing the object may make the object invisible
-on the canvas.  The special value bbox=’auto’ will use the
-bounding box of the objects getting drawn (object.bbox()),
-thus ensuring that the camera will focus on these objects.
-The special value bbox=None will use the bounding box of the
-previous drawing operation, thus ensuring that the camera’s
-target volume remains unchanged.</li>
-<li><cite>shrink</cite>: bool: if specified, each object will be transformed
-by the <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.shrink()</span></code> transformation (with the current
-set shrinkfactor as a parameter), thus showing all the elements
-of the object separately.  (Some other softwares call this an
-‘exploded’ view).</li>
-<li><cite>clear</cite>: bool. By default each new draw operation adds the newly
-drawn objects to the shown scene. Using <cite>clear=True</cite> will clear the
-scene before drawing and thus only show the objects of the current
-draw action.</li>
-<li><cite>wait</cite>: bool. If True (default) the draw action activates a
-locking mechanism for the next draw action, which will only be
-allowed after <cite>drawdelay</cite> seconds have
-elapsed. This makes it easier to see subsequent renderings and
-is far more efficient than adding an explicit sleep()
-operation, because the script processing can continue up to
-the next drawing instruction. The value of drawdelay can be changed
-in the user settings or using the <a class="reference internal" href="#gui.draw.delay" title="gui.draw.delay"><code class="xref py py-func docutils literal notranslate"><span class="pre">delay()</span></code></a> function.
-Setting this value to 0 will disable the waiting mechanism for all
-subsequent draw statements (until set &gt; 0 again). But often the user
-wants to specifically disable the waiting lock for some draw
-operation(s). This can be done without changing the <cite>drawdelay</cite>
-setting by specifyin <cite>wait=False</cite>. This means that the <em>next</em> draw
-operation does not have to wait.</li>
-<li><cite>allviews</cite>: currently not used</li>
-<li><cite>highlight</cite>: bool. If True, the object(s) will not be drawn as
-normal geometry, but as highlight (usually on top of other geometry),
-making them removeable by the remove highlight functions</li>
-<li><cite>silent</cite>: bool. If True (default), non-drawable objects will be
-silently ignored. If set False, an error is raised if an object
-is not drawable.</li>
-<li><cite>**kargs</cite>: any not-recognized keyword parameters are passed to the
-object’s Actor constructor. This allows the user to create
-customized Actors with new parameters.</li>
-</ul>
-</dd>
-</dl>
-<p>Specifying color:</p>
-<p>Color specification can take many different forms. Some Actors recognize
+<p>Specifying color:
+Color specification can take many different forms. Some Actors recognize
 up to six different color modes and the draw function adds even another
 mode (property color)</p>
 <ul class="simple">
@@ -1332,12 +1398,12 @@ following are available:</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>on</strong> (<em>bool.</em>) – If True, the grid is displayed. If False, it is removed.
 The default (None) toggles between on and off.</li>
-<li><strong>d</strong> (<em>None</em><em>, </em><em>int</em><em> or </em><em>(</em><em>int</em><em>,</em><em>int</em><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.7)"><em>None</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
 Distance in pixels between the grid lines. A tuple of two values
 specifies the distance in x,y direction. If not specified, the
 previous grid is used, or a default grid with d=100
 is created.</li>
-<li><strong>s</strong> (<em>None</em><em>, </em><em>int</em><em> or </em><em>(</em><em>int</em><em>,</em><em>int</em><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.7)"><em>None</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
 The grid size in pixels. A tuple of two values specifies size in
 x,y direction. If not specified the size is set equal to the
 desktop screen size. This allows resizing the window while still
@@ -1531,7 +1597,7 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

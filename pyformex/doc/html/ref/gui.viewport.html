@@ -175,19 +175,34 @@ while the keyword arguments are passed to the canvas.Canvas constructor.</p>
 
 <dl class="method">
 <dt id="gui.viewport.QtCanvas.saneSize">
-<code class="descname">saneSize</code><span class="sig-paren">(</span><em>width=0</em>, <em>height=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.saneSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.saneSize" title="Permalink to this definition">¶</a></dt>
+<code class="descname">saneSize</code><span class="sig-paren">(</span><em>width=-1</em>, <em>height=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.saneSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.saneSize" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a cleverly resized canvas size.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>width</cite>: int: requested width in pixels. Set automatically if &lt;= 0.</li>
-<li><cite>height</cite>: int: requested height in pixels. Set automatically if &lt;= 0.</li>
+<p>Computes a new size for the canvas, while trying to keep its
+current aspect ratio. Specified positive values are returned
+unchanged.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Requested width of the canvas. If &lt;=0, it is automatically
+computed from height and canvas aspect ratio, or set equal to
+canvas width.</li>
+<li><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Requested height of the canvas. If &lt;=0, it is automatically
+computed from width and canvas aspect ratio, or set equal to
+canvas height.</li>
 </ul>
-<p>Returns a tuple of positive integers (width,height).</p>
-<p>If both specified values are positive, returns the values unchanged.
-If only one of the values is positive, returns that value unchanged,
-while the other one is determined automatically from the aspect ratio
-of the current canvas.
-If both values are &lt;=0, returns the current canvas size.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>width</strong> (<em>int</em>) – Adjusted canvas width.</li>
+<li><strong>height</strong> (<em>int</em>) – Adjusted canvas height.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -203,35 +218,73 @@ viewports are used.</p>
 
 <dl class="method">
 <dt id="gui.viewport.QtCanvas.image">
-<code class="descname">image</code><span class="sig-paren">(</span><em>w=None</em>, <em>h=None</em>, <em>remove_alpha=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.image"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.image" title="Permalink to this definition">¶</a></dt>
+<code class="descname">image</code><span class="sig-paren">(</span><em>w=-1</em>, <em>h=-1</em>, <em>remove_alpha=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.image"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.image" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the current OpenGL rendering in an image format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>w</cite>, <cite>h</cite>: requested size (in pixels) of the image. The default
-is to use the current canvas size. If only one is specified,
-the aspect ratio of the current canvas is kept.</li>
-<li><cite>remove_alpha</cite>: bool. If True (default), the alpha channel is
-removed from the image.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>w</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Requested width of the image (in pixels). If &lt;=0, automatically
+computed from height and canvas aspect ratio, or set equal to
+canvas width.</li>
+<li><strong>h</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Requested height of the image (in pixels). If &lt;=0, automatically
+computed from width and canvas aspect ratio, or set equal to
+canvas height.</li>
+<li><strong>remove_alpha</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the alpha channel is removed from the image.</li>
 </ul>
-<p>Returns the current OpenGL rendering as a QImage of the specified
-size.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>qim</strong> (<em>QImage</em>) – The current OpenGL rendering as a QImage of the specified size.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>The returned image can be written directly to an image file with
+<code class="docutils literal notranslate"><span class="pre">qim.save(filename)</span></code>.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#gui.viewport.QtCanvas.rgb" title="gui.viewport.QtCanvas.rgb"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rgb()</span></code></a></dt>
+<dd>returns the canvas rendering as a numpy ndarray</dd>
+</dl>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="gui.viewport.QtCanvas.rgb">
-<code class="descname">rgb</code><span class="sig-paren">(</span><em>w=None</em>, <em>h=None</em>, <em>remove_alpha=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.rgb"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.rgb" title="Permalink to this definition">¶</a></dt>
+<code class="descname">rgb</code><span class="sig-paren">(</span><em>w=-1</em>, <em>h=-1</em>, <em>remove_alpha=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.rgb"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.rgb" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the current OpenGL rendering in an array format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>w</cite>, <cite>h</cite>: requested size (in pixels) of the image. The default
-is to use the current canvas size. If only one is specified,
-the aspect ratio of the current canvas is kept.</li>
-<li><cite>remove_alpha</cite>: bool. If True (default), the alpha channel is
-removed from the image.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>w</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Requested width of the image (in pixels). If &lt;=0, automatically
+computed from height and canvas aspect ratio, or set equal to
+canvas width.</li>
+<li><strong>h</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Requested height of the image (in pixels). If &lt;=0, automatically
+computed from width and canvas aspect ratio, or set equal to
+canvas height.</li>
+<li><strong>remove_alpha</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the alpha channel is removed from the image.</li>
 </ul>
-<p>Returns the current OpenGL rendering as a numpy array of
-type uint and shape (w,h,3) if remove_alpha is True (default)
-or shape (w,h,4) if remove_alpha is False.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>ar</strong> (<em>array</em>) – The current OpenGL rendering as a numpy array of type uint.
+Its shape is (w,h,3) if remove_alpha is True (default)
+or (w,h,4) if remove_alpha is False.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#gui.viewport.QtCanvas.image" title="gui.viewport.QtCanvas.image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">image()</span></code></a></dt>
+<dd>return the current rendering as an image</dd>
+</dl>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -296,7 +349,7 @@ this can be used to change the filter method.</p>
 
 <dl class="method">
 <dt id="gui.viewport.QtCanvas.wait_selection">
-<code class="descname">wait_selection</code><span class="sig-paren">(</span><em>events=[]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wait_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wait_selection" title="Permalink to this definition">¶</a></dt>
+<code class="descname">wait_selection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wait_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wait_selection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Wait for the user to interactively make a selection.</p>
 </dd></dl>
 
@@ -370,9 +423,33 @@ the returned Collection is always empty.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="gui.viewport.QtCanvas.mouse_pick_simulate">
-<code class="descname">mouse_pick_simulate</code><span class="sig-paren">(</span><em>x0</em>, <em>y0</em>, <em>x1</em>, <em>y1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_pick_simulate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_pick_simulate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Emit the mouse button events to simulate picking rectangle</p>
+<dt id="gui.viewport.QtCanvas.mouse_rect_pick_events">
+<code class="descname">mouse_rect_pick_events</code><span class="sig-paren">(</span><em>rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_rect_pick_events"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_rect_pick_events" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the events for a mouse rectangle pick.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>rect</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – A tuple (x0,y0,x1,y1) specifying the top left corner and the
+bottom right corner of the rectangular are to be picked. Values
+are in pixels relative to the canvas widget.
+If not provided, the whole canvas area will be picked.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list</em> – A nested list of events. The list contains two sublists. The first
+holds the events to make the rectangle pick:<ul class="simple">
+<li>Press the left button mouse at (x0,y0).</li>
+<li>Move the mouse while holding the left button pressed to (x1,y1).</li>
+<li>Release the left mouse button at (x1,y1).</li>
+</ul>
+<p>The second sublist holds the events to accept the picked area:</p>
+<ul class="simple">
+<li>Press the right mouse button at (x1,y1).</li>
+<li>Release the right mouse button at (x1,y1).</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -827,7 +904,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

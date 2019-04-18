@@ -883,7 +883,7 @@ used in a chain with other operations.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property values to turn into a valid set for the object.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>int :term:</em>) – The property values to turn into a valid set for the object.
 If a single int, all elements get the same property value.
 If the number of passed values is less than the number of elements,
 the list will be repeated. If more values are passed than the
@@ -950,7 +950,7 @@ properties are defined, an empty array is returned.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property value(s) to be found.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>int :term:</em>) – The property value(s) to be found.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – A 1-dim int array with the indices of all the elements that
 have the property value <code class="docutils literal notranslate"><span class="pre">prop</span></code>, or one of the values in <code class="docutils literal notranslate"><span class="pre">prop</span></code>.<p>If the object has no properties, an empty array is returned.</p>
@@ -1014,7 +1014,7 @@ where True values flag the elements to be selected</li>
 </ul>
 </div></blockquote>
 </li>
-<li><strong>compact</strong> (<em>bool</em><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
+<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
 <code class="docutils literal notranslate"><span class="pre">compact</span></code> method, such as <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">mesh.Mesh</span></code></a> and its subclasses.
 If True, the returned object will be compacted, i.e.
 unused nodes are removed and the nodes are renumbered from
@@ -1060,7 +1060,7 @@ where True values flag the elements to be selected</li>
 </ul>
 </div></blockquote>
 </li>
-<li><strong>compact</strong> (<em>bool</em><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
+<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
 <code class="docutils literal notranslate"><span class="pre">compact</span></code> method, such as <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">mesh.Mesh</span></code></a> and its subclasses.
 If True, the returned object will be compacted, i.e.
 unused nodes are removed and the nodes are renumbered from
@@ -1128,7 +1128,7 @@ as default.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property value(s) for which the elements should be selected.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>int :term:</em>) – The property value(s) for which the elements should be selected.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Geometry (or subclass) object</em> – An object of the same class as the caller, but only containing
 the elements that have a property value equal to <code class="docutils literal notranslate"><span class="pre">prop</span></code>, or
@@ -1159,7 +1159,7 @@ elements is returned.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<em>int</em><em> or </em><em>int :term:</em>) – The property value(s) of the elements that should be left out.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>prop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>int :term:</em>) – The property value(s) of the elements that should be left out.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Geometry (or subclass) object</em> – An object of the same class as the caller, with all but
 the elements that have a property value equal to <code class="docutils literal notranslate"><span class="pre">prop</span></code>, or
@@ -1226,9 +1226,9 @@ object with the specified data and adds it to the Geometry object’s
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fldtype</strong> (<em>str</em>) – The field type. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
+<li><strong>fldtype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The field type. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
 <li><strong>data</strong> – The field data. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
-<li><strong>fldname</strong> (<em>str</em>) – The field name. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details. This name
+<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The field name. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details. This name
 is also used as key to store the Field in the <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a>
 dict.</li>
 </ul>
@@ -1268,7 +1268,7 @@ in the PGF file.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<em>str</em>) – The name of the Field to retrieve.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The name of the Field to retrieve.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> – The data field with the specified name, if it exists
 in the Geometry object’s <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a>.
@@ -1286,7 +1286,7 @@ Returns None if no such key exists.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<em>str</em>) – The name of the Field to delete from the Geometry object.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The name of the Field to delete from the Geometry object.
 A nonexisting name is silently ignored.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>None</em></td>
@@ -1304,11 +1304,11 @@ A nonexisting name is silently ignored.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fldname</strong> (<em>str</em>) – The name of the data Field to convert to another type.
+<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The name of the data Field to convert to another type.
 A nonexisting name is silently ignored.</li>
-<li><strong>totype</strong> (<em>str</em>) – The field type to convert to.
+<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The field type to convert to.
 See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
-<li><strong>toname</strong> (<em>str</em>) – The name of the new (converted) Field (and key to store it).
+<li><strong>toname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The name of the new (converted) Field (and key to store it).
 If the same name is specified as the old Field, that one will
 be overwritten by the new. Otherwise, both will be kept in the
 Geometry object’s <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a> dict.</li>
@@ -1398,7 +1398,7 @@ and returns it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -154,6 +154,9 @@ no problem.</dd>
 <dt><strong>NumPy</strong> (<a class="reference external" href="http://www.numpy.org">http://www.numpy.org</a>)</dt>
 <dd>Version 1.0 or higher. NumPy is the package used for efficient
 numerical array operations in Python and is essential for pyFormex.</dd>
+<dt><strong>PIL</strong> (<a class="reference external" href="https://python-pillow.org/">https://python-pillow.org/</a>)</dt>
+<dd>The Python Imagaging Library. The original PIL project is no longer
+maintained, but the pillow fork fits in nicely.</dd>
 <dt><strong>Qt4</strong> (<a class="reference external" href="http://www.trolltech.com/products/qt">http://www.trolltech.com/products/qt</a>)</dt>
 <dd>The widget toolkit on which the pyFormex Graphical User Interface (GUI) was built.</dd>
 <dt><strong>PySide</strong> (<a class="reference external" href="http://www.pyside.org">http://www.pyside.org</a>)</dt>
@@ -182,7 +185,7 @@ Most probably you will want to visualize your structures and for that you need t
 <div class="section" id="installing-dependencies-on-debian-gnu-linux">
 <span id="install-dependencies"></span><h3>Installing dependencies on <cite>Debian GNU/Linux</cite><a class="headerlink" href="#installing-dependencies-on-debian-gnu-linux" title="Permalink to this headline">¶</a></h3>
 <p>Debian/Ubuntu users can install the pyFormex dependencies from their distribution’s repositories. Installing the following packages should suffice:
-<code class="docutils literal notranslate"><span class="pre">python-numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">python-opengl</span></code>, <code class="docutils literal notranslate"><span class="pre">python-qt4</span></code>, <code class="docutils literal notranslate"><span class="pre">python-pyside</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">python-numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">python-pil</span></code>, <code class="docutils literal notranslate"><span class="pre">python-opengl</span></code>, <code class="docutils literal notranslate"><span class="pre">python-qt4</span></code>, <code class="docutils literal notranslate"><span class="pre">python-pyside</span></code>.</p>
 <p>Also, for compiling the acceleration library, you should install
 <code class="docutils literal notranslate"><span class="pre">python-dev</span></code> and <code class="docutils literal notranslate"><span class="pre">libglu1-mesa-dev</span></code>. This command will do it all:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">python</span><span class="o">-</span><span class="n">numpy</span> <span class="n">python</span><span class="o">-</span><span class="n">opengl</span> <span class="n">python</span><span class="o">-</span><span class="n">qt4</span> <span class="n">python</span><span class="o">-</span><span class="n">pyside</span> <span class="n">python</span><span class="o">-</span><span class="n">qt4</span><span class="o">-</span><span class="n">gl</span> <span class="n">python</span><span class="o">-</span><span class="n">dev</span> <span class="n">libglu1</span><span class="o">-</span><span class="n">mesa</span><span class="o">-</span><span class="n">dev</span> <span class="n">libfreetype6</span><span class="o">-</span><span class="n">dev</span>
@@ -229,7 +232,7 @@ Most probably you will want to visualize your structures and for that you need t
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

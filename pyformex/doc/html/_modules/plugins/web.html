@@ -127,65 +127,47 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">import</span> <span class="nn">urllib</span>
-<span class="kn">import</span> <span class="nn">os</span>
-
-<div class="viewcode-block" id="download"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.download">[docs]</a><span class="k">def</span> <span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">tgt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Download a file with a known url</span>
-
-<span class="sd">    If no tgt is specified, a temp one is created.</span>
-<span class="sd">    The user is responsible to delete it.</span>
-<span class="sd">    The full path to the file is returned.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">tgt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">tgt</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">()</span>
-    <span class="n">urllib</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">tgt</span><span class="p">)</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">tgt</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File downloaded to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">fn</span></div>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">busyCursor</span>
 
 
-<div class="viewcode-block" id="zipList"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.zipList">[docs]</a><span class="k">def</span> <span class="nf">zipList</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;List the files in a zip archive</span>
+<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">tgt</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Download a file with a known url to tgt.</span>
 
-<span class="sd">    Returns a list of file names</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">zipfile</span> <span class="k">import</span> <span class="n">ZipFile</span>
-    <span class="n">zfil</span> <span class="o">=</span> <span class="n">ZipFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">zfil</span><span class="o">.</span><span class="n">namelist</span><span class="p">()</span></div>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">import</span> <span class="nn">urllib</span>
+        <span class="n">urllib</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">tgt</span><span class="p">)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tgt</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File downloaded to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
 
+<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
+<div class="viewcode-block" id="download"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.download">[docs]</a>    <span class="k">def</span> <span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">tgt</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Download a file with a known url to tgt.</span>
 
-<div class="viewcode-block" id="zipExtract"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.zipExtract">[docs]</a><span class="k">def</span> <span class="nf">zipExtract</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">members</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Extract the specified member(s) from the zip file.</span>
-
-<span class="sd">    The default extracts all.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">zipfile</span> <span class="k">import</span> <span class="n">ZipFile</span>
-    <span class="n">zfil</span> <span class="o">=</span> <span class="n">ZipFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">members</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">zfil</span><span class="o">.</span><span class="n">extractAll</span><span class="p">()</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">members</span><span class="p">,(</span><span class="nb">str</span><span class="p">,</span><span class="n">unicode</span><span class="p">)):</span>
-        <span class="n">zfil</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">members</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">zfil</span><span class="o">.</span><span class="n">extractAll</span><span class="p">(</span><span class="n">members</span><span class="o">=</span><span class="n">members</span><span class="p">)</span></div>
-
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">import</span> <span class="nn">requests</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tgt</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">content</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="find3ds"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.find3ds">[docs]</a><span class="k">def</span> <span class="nf">find3ds</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the .3ds files in a zip file&quot;&quot;&quot;</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">zipList</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.3ds&#39;</span><span class="p">)</span> <span class="p">]</span></div>
+    <span class="sd">&quot;&quot;&quot;List the .3ds files in a zip file&quot;&quot;&quot;</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">utils</span><span class="o">.</span><span class="n">zipList</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span> <span class="p">]</span>
+    <span class="k">return</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lsuffix</span> <span class="o">==</span> <span class="s1">&#39;.3ds&#39;</span> <span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="show3ds"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.show3ds">[docs]</a><span class="k">def</span> <span class="nf">show3ds</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Import and show a 3ds file</span>
 
-<span class="sd">    Import a 3ds file, render it, and export it to th GUI</span>
+<span class="sd">    Import a 3ds file, render it, and export it to the GUI</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
     <span class="kn">from</span> <span class="nn">pyformex.plugins.vtk_itf</span> <span class="k">import</span> <span class="n">import3ds</span>
     <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">draw</span><span class="p">,</span><span class="n">export</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">projectName</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">stem</span>
     <span class="n">geom</span> <span class="o">=</span> <span class="n">import3ds</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
     <span class="n">draw</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span>
     <span class="n">export</span><span class="p">({</span><span class="n">name</span><span class="p">:</span><span class="n">geom</span><span class="p">})</span></div>
@@ -194,27 +176,32 @@
 <div class="viewcode-block" id="show3dzip"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.show3dzip">[docs]</a><span class="k">def</span> <span class="nf">show3dzip</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show the .3ds models in a zip file.</span>
 
-<span class="sd">    fn: a zip file contiaining one or more .3ds models.</span>
+<span class="sd">    fn: a zip file containing one or more .3ds models.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zip file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">find3ds</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Extracting </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">f</span><span class="p">)</span>
-        <span class="n">zipExtract</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">f</span><span class="p">)</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">zipExtract</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">f</span><span class="p">)</span>
         <span class="n">show3ds</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="download3d"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.download3d">[docs]</a><span class="k">def</span> <span class="nf">download3d</span><span class="p">(</span><span class="nb">id</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Download a file fron archive3d.net by id number.&quot;&quot;&quot;</span>
-    <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://archive3d.net/?a=download&amp;do=get&amp;id=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">id</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">download</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">fn</span></div>
+<div class="viewcode-block" id="download3d"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.download3d">[docs]</a><span class="k">def</span> <span class="nf">download3d</span><span class="p">(</span><span class="n">fid</span><span class="p">,</span><span class="n">fn</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Download a file from archive3d.net by id number.&quot;&quot;&quot;</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://archive3d.net/?a=download&amp;do=get&amp;id=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fid</span>
+    <span class="n">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">fn</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="show3d"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.show3d">[docs]</a><span class="k">def</span> <span class="nf">show3d</span><span class="p">(</span><span class="nb">id</span><span class="p">):</span>
+<div class="viewcode-block" id="show3d"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.show3d">[docs]</a><span class="k">def</span> <span class="nf">show3d</span><span class="p">(</span><span class="n">fid</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show a model from the archive3d.net database.</span>
 
-<span class="sd">    id: string: the archive3d id number</span>
+<span class="sd">    fid: string: the archive3d id number</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">download3d</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;downloaddir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;archive3d&#39;</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="n">fid</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
+            <span class="n">download3d</span><span class="p">(</span><span class="n">fid</span><span class="p">,</span><span class="n">fn</span><span class="p">)</span>
     <span class="n">show3dzip</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span></div>
 
 
@@ -244,7 +231,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

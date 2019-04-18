@@ -124,11 +124,9 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
-
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">import</span> <span class="nn">os</span>
 <span class="kn">from</span> <span class="nn">pyformex.multi</span> <span class="k">import</span> <span class="n">multitask</span>
 
 <span class="c1"># No warning when in sphinx/docmodule mode</span>
@@ -172,20 +170,30 @@
 <span class="sd">    The boolean operations are set operations on the enclosed volumes:</span>
 <span class="sd">    union(&#39;+&#39;), difference(&#39;-&#39;) or intersection(&#39;*&#39;).</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    surf: TriSurface</span>
+<span class="sd">        Another TriSurface that is a closed manifold surface.</span>
+<span class="sd">    op: &#39;+&#39;, &#39;-&#39; or &#39;*&#39;</span>
+<span class="sd">        The boolean operation to perform: union(&#39;+&#39;), difference(&#39;-&#39;)</span>
+<span class="sd">        or intersection(&#39;*&#39;).</span>
+<span class="sd">    check: bool</span>
+<span class="sd">        If True, a check is done that the surfaces are not self-intersecting;</span>
+<span class="sd">        if one of them is, the set of self-intersecting faces is written</span>
+<span class="sd">        (as a GtsSurface) on standard output</span>
+<span class="sd">    verbose: bool</span>
+<span class="sd">         If True, print statistics about the surface.</span>
 
-<span class="sd">    - `surf`: a closed manifold surface</span>
-<span class="sd">    - `op`: boolean operation: one of &#39;+&#39;, &#39;-&#39; or &#39;*&#39;.</span>
-<span class="sd">    - `filt`: a filter command to be executed on the gtsset output</span>
-<span class="sd">    - `ext`: extension of the result file</span>
-<span class="sd">    - `check`: boolean: check that the surfaces are not self-intersecting;</span>
-<span class="sd">      if one of them is, the set of self-intersecting faces is written</span>
-<span class="sd">      (as a GtsSurface) on standard output</span>
-<span class="sd">    - `verbose`: boolean: print statistics about the surface</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    TriSurface</span>
+<span class="sd">        A closed manifold TriSurface that is the volume union, difference or</span>
+<span class="sd">        intersection of self with surf.</span>
 
-<span class="sd">    Returns: a closed manifold TriSurface</span>
-
-<span class="sd">    .. note: This uses the external command &#39;gtsset&#39;</span>
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    This method uses the external command &#39;gtsset&#39; and will not run if</span>
+<span class="sd">    it is not installed (available from pyformex/extras).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">filt</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
@@ -211,12 +219,14 @@
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.list&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">gtsset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">surf</span><span class="p">,</span><span class="n">op</span><span class="p">,</span><span class="n">filt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.tmp&#39;</span><span class="p">,</span><span class="n">curve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">gtsset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">surf</span><span class="p">,</span><span class="n">op</span><span class="p">,</span><span class="n">filt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">curve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;_Perform the boolean/intersection methods.</span>
 
 <span class="sd">    See the boolean/intersection methods for more info.</span>
 <span class="sd">    Parameters not explained there:</span>
 
+<span class="sd">    - `filt`: a filter command to be executed on the gtsset output</span>
+<span class="sd">    - `ext`: extension of the result file</span>
 <span class="sd">    - curve: if True, an intersection curve is computed, else the surface.</span>
 
 <span class="sd">    Returns the resulting TriSurface (curve=False), or a plex-2 Formex</span>
@@ -232,30 +242,29 @@
         <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39; -s&#39;</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">verbose</span><span class="p">:</span>
         <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
-    <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-    <span class="n">tmp1</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-    <span class="n">tmp2</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="n">ext</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
-    <span class="n">surf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp1</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Performing boolean operation&quot;</span><span class="p">)</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsset </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">,</span> <span class="n">filt</span><span class="p">)</span>
-    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading result from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp2</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">curve</span><span class="p">:</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">read_gts_intersectioncurve</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">res</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+        <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface1.gts&#39;</span>
+        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface2.gts&#39;</span>
+        <span class="n">tmp2</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="p">(</span><span class="s1">&#39;result&#39;</span><span class="o">+</span><span class="n">ext</span><span class="p">)</span>
+        <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+        <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp1)</span>
+        <span class="n">surf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp1</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Performing boolean operation&quot;</span><span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsset </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">,</span> <span class="n">filt</span><span class="p">)</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="c1">#print(&quot;Reading result from %s&quot; % tmp2)</span>
+        <span class="k">if</span> <span class="n">curve</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">read_gts_intersectioncurve</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">res</span>
+
 
 <span class="c1"># TODO: change pts to a Coords</span>
 <span class="k">def</span> <span class="nf">gtsinside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pts</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
@@ -267,32 +276,29 @@
 <span class="sd">    Returns a list of point numbers that are inside.</span>
 <span class="sd">    This is not intended to be used directly. Use inside instead</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">import</span> <span class="nn">os</span>
     <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rollAxes</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">pts</span><span class="o">.</span><span class="n">rollAxes</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
-    <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-    <span class="n">tmp1</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.dta&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-    <span class="n">tmp2</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.out&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-    <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp)</span>
-    <span class="n">S</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-    <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp1)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp1</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">P</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+        <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
+        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;points.dta&#39;</span>
+        <span class="n">tmp2</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;result.out&#39;</span>
+        <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp)</span>
+        <span class="n">S</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+        <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp1)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp1</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">P</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 
-    <span class="c1">#print(&quot;Performing inside testing&quot;)</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsinside </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">)</span>
-    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
-        <span class="c1">#print(&quot;An error occurred during the testing.\nSee file %s for more details.&quot; % tmp2)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="c1">#print(&quot;Reading results from %s&quot; % tmp2)</span>
-    <span class="n">ind</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">ind</span>
+        <span class="c1">#print(&quot;Performing inside testing&quot;)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsinside </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">)</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
+            <span class="c1">#print(&quot;An error occurred during the testing.\nSee file %s for more details.&quot; % tmp2)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="c1">#print(&quot;Reading results from %s&quot; % tmp2)</span>
+        <span class="n">ind</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ind</span>
 
 
 <div class="viewcode-block" id="inside"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.inside">[docs]</a><span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pts</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -371,7 +377,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -131,18 +131,32 @@ non-intersecting manifolds.
 Use the <code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code> method to find out.</p>
 <p>The boolean operations are set operations on the enclosed volumes:
 union(‘+’), difference(‘-‘) or intersection(‘*’).</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>surf</cite>: a closed manifold surface</li>
-<li><cite>op</cite>: boolean operation: one of ‘+’, ‘-‘ or ‘*’.</li>
-<li><cite>filt</cite>: a filter command to be executed on the gtsset output</li>
-<li><cite>ext</cite>: extension of the result file</li>
-<li><cite>check</cite>: boolean: check that the surfaces are not self-intersecting;
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>surf</strong> (<a class="reference internal" href="trisurface.html#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – Another TriSurface that is a closed manifold surface.</li>
+<li><strong>op</strong> (<em>'+'</em><em>, </em><em>'-'</em><em> or </em><em>'*'</em>) – The boolean operation to perform: union(‘+’), difference(‘-‘)
+or intersection(‘*’).</li>
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, a check is done that the surfaces are not self-intersecting;
 if one of them is, the set of self-intersecting faces is written
 (as a GtsSurface) on standard output</li>
-<li><cite>verbose</cite>: boolean: print statistics about the surface</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
-<p>Returns: a closed manifold TriSurface</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>TriSurface</em> – A closed manifold TriSurface that is the volume union, difference or
+intersection of self with surf.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This method uses the external command ‘gtsset’ and will not run if
+it is not installed (available from pyformex/extras).</p>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -211,7 +225,7 @@ of points as obtained from pts.points().</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

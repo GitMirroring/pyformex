@@ -127,7 +127,7 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">logging</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">from</span> <span class="nn">contextlib</span> <span class="k">import</span> <span class="n">contextmanager</span>
 
@@ -135,6 +135,7 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">coords</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span><span class="n">connect</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">widgets</span><span class="p">,</span> <span class="n">QtCore</span>
@@ -453,43 +454,21 @@
 
 
 <div class="viewcode-block" id="askFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFile">[docs]</a><span class="k">def</span> <span class="nf">askFile</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Ask for a file name or multiple file names using a file dialog.</span>
+    <span class="sd">&quot;&quot;&quot;Ask for one or more files using a customized file dialog.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    This is like :func:`askFileName` but returns a Dict with the full</span>
+<span class="sd">    dialog results instead of the filename(s) themselves. This is</span>
+<span class="sd">    especially intended for file types that add custom fields to the</span>
+<span class="sd">    FileDialog.</span>
 
-<span class="sd">    - `cur`: directory or filename. Specifies the starting point of the</span>
-<span class="sd">      selection dialog. All the files in the specified directory (or the</span>
-<span class="sd">      file&#39;s directory) matching the `filter` will be presented to the user.</span>
-<span class="sd">      If cur is a file, it will be set as the initial selection.</span>
-<span class="sd">    - `filter`: string or list of strings. Specifies a (set of) filter(s) to</span>
-<span class="sd">      be applied on the files in the selected directory. This allows to</span>
-<span class="sd">      narrow down the selection possibilities. The `filter` argument is passed</span>
-<span class="sd">      through the :func:`utils.fileDescription` function to create the</span>
-<span class="sd">      actual filter set. If multiple filters are included, the user can</span>
-<span class="sd">      select the appropriate one from the dialog.</span>
-<span class="sd">    - `exist`: bool: if True, the filename must exist. The default (False) will</span>
-<span class="sd">      allow a new file to be created or an existing to be used.</span>
-<span class="sd">    - `multi`: bool. If True, allows the user to pick multiple file names</span>
-<span class="sd">      in a single operation.</span>
-<span class="sd">    - `compr`: bool. If True, the specified pattern will be extended with</span>
-<span class="sd">      the corresponding compressed file types.</span>
-<span class="sd">    - `change`: bool. If True (default), the current working directory will</span>
-<span class="sd">      be changed to the parent directory of the selection.</span>
-<span class="sd">    - `caption`: string. This string will be displayed as the dialog title</span>
-<span class="sd">      instead of the default one.</span>
-<span class="sd">    - `timeout`: float. If specified, the dialog will timeout after the</span>
-<span class="sd">      specified number of seconds.</span>
-<span class="sd">    - `caption`: string. If specified, it will be displayed as the FileDialog</span>
-<span class="sd">      title.</span>
-<span class="sd">    - `sidebar`: list of paths. If specified, these will be added to the</span>
-<span class="sd">      sidebar (in addition to the configured paths).</span>
-<span class="sd">    - `kargs`: more arguments for the (specialized) file dialog or for</span>
-
-<span class="sd">    Returns the result of the file dialog. If the user accepted the selection,</span>
-<span class="sd">    this will be a Dict with at least a key &#39;fn&#39; holding the selected</span>
-<span class="sd">    filename(s): a single file name is if `multi` is False, or a list of file</span>
-<span class="sd">    names if `multi` is True. If the user canceled the selection process,</span>
-<span class="sd">    an empty dict is returned.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dict | None</span>
+<span class="sd">        A Dict with the results of the file dialog. If the user accepted the</span>
+<span class="sd">        selection, the Dict has at least a key &#39;fn&#39; holding the selected</span>
+<span class="sd">        filename(s): a single file name is if `multi` is False, or a list of</span>
+<span class="sd">        file names if `multi` is True. If the user canceled the selection</span>
+<span class="sd">        process, the Dict is empty.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">cur</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">cur</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
@@ -505,48 +484,83 @@
         <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="n">multi</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="n">w</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span> <span class="c1"># results dict</span>
+    <span class="n">_dialog_result</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">result</span><span class="p">()</span> <span class="c1"># Accepted, rejected or timeout</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-
         <span class="n">fn</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span>
-        <span class="n">fs</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">selectedNameFilter</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">multi</span><span class="p">:</span>
             <span class="c1"># Check and force extension for single new file</span>
-            <span class="n">okext</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">fs</span><span class="p">)</span>
+            <span class="n">okext</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">selectedNameFilter</span><span class="p">())</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Selected filter: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">w</span><span class="o">.</span><span class="n">selectedNameFilter</span><span class="p">())</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Accepted extensions: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">okext</span><span class="p">)</span>
-            <span class="n">ok</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="k">for</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">okext</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">ext</span><span class="p">):</span>
-                    <span class="n">ok</span> <span class="o">=</span> <span class="kc">True</span>
-                    <span class="k">break</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="n">okext</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
-                <span class="n">fn</span> <span class="o">+=</span> <span class="n">okext</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="n">res</span><span class="p">[</span><span class="s1">&#39;fn&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fn</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">okext</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
         <span class="k">if</span> <span class="n">fn</span> <span class="ow">and</span> <span class="n">change</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">multi</span><span class="p">:</span>
                 <span class="n">cur</span> <span class="o">=</span> <span class="n">fn</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">cur</span> <span class="o">=</span> <span class="n">fn</span>
-            <span class="n">chdir</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+            <span class="n">chdir</span><span class="p">(</span><span class="n">cur</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
-    <span class="n">_dialog_result</span> <span class="o">=</span> <span class="n">res</span>
     <span class="k">return</span> <span class="n">res</span></div>
 
 
 <div class="viewcode-block" id="askFilename"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFilename">[docs]</a><span class="k">def</span> <span class="nf">askFilename</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask for a file name or multiple file names using a file dialog.</span>
 
-<span class="sd">    This functions takes the same parameters as :func:`askFile`, and is</span>
-<span class="sd">    functionally equivalent to it. However, in case of an accepted dialog</span>
-<span class="sd">    it only returns the filename(s) and in case of a canceled dialog it</span>
-<span class="sd">    returns None.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cur: :term:`path_like`</span>
+<span class="sd">        Path of the starting point of the selection dialog. It can be a</span>
+<span class="sd">        directory or a file. All the files in the provided directory (or the</span>
+<span class="sd">        file&#39;s parent) that match the ``filter`` will be initially presented</span>
+<span class="sd">        to the user. If ``cur`` is a file, it will be set as the initial</span>
+<span class="sd">        selection.</span>
+<span class="sd">    filter: str or list of str</span>
+<span class="sd">        Specifies a (set of) filter(s) to be applied on the files in the</span>
+<span class="sd">        selected directory. This allows to narrow down the selection</span>
+<span class="sd">        possibilities. The ``filter`` argument is passed</span>
+<span class="sd">        through the :func:`utils.fileDescription` function to create the</span>
+<span class="sd">        actual filter set. If multiple filters are included, the user can</span>
+<span class="sd">        switch between them in the dialog.</span>
+<span class="sd">    exist: bool</span>
+<span class="sd">        If True, the filename must exist. The default (False) will</span>
+<span class="sd">        allow a new file to be created or an existing to be used.</span>
+<span class="sd">    multi: bool</span>
+<span class="sd">        If True, allows the user to pick multiple file names</span>
+<span class="sd">        in a single operation.</span>
+<span class="sd">    compr: bool</span>
+<span class="sd">        If True, the specified filter pattern will be extended with</span>
+<span class="sd">        the corresponding compressed file types. For example, a filter</span>
+<span class="sd">        for &#39;.pgf&#39; files will also allow to pick &#39;.pgf.gz&#39; or &#39;.pgf.bz2&#39;</span>
+<span class="sd">        files.</span>
+<span class="sd">    change: bool</span>
+<span class="sd">        If True (default), the current working directory will be changed to</span>
+<span class="sd">        the parent directory of the selection.</span>
+<span class="sd">    caption: str</span>
+<span class="sd">        A string to be displayed as the dialog title instead of the</span>
+<span class="sd">        default one.</span>
+<span class="sd">    timeout: float</span>
+<span class="sd">        If provided, the dialog will timeout after the specified number</span>
+<span class="sd">        of seconds.</span>
+<span class="sd">    sidebar: list of path_like.</span>
+<span class="sd">        If provided, these will be added to the sidebar (in addition to</span>
+<span class="sd">        the configured paths).</span>
+<span class="sd">    kargs: keyword arguments</span>
+<span class="sd">        More arguments to be passed to the FileDialog.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path | list of Paths | None</span>
+<span class="sd">        The selected file Path(s) if the user accepted the dialog, or None</span>
+<span class="sd">        if the user canceled the dialog.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">askFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-        <span class="c1"># TODO: this should return a Path</span>
-        <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;fn&#39;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
@@ -556,7 +570,7 @@
     <span class="sd">&quot;&quot;&quot;Ask a single new filename.</span>
 
 <span class="sd">    This is a convenience function for calling askFilename with the</span>
-<span class="sd">    arguments exist=False.</span>
+<span class="sd">    argument exist=False.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                        <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span>
@@ -584,15 +598,13 @@
         <span class="n">dirmode</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">fn</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">dirmode</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">)</span><span class="o">.</span><span class="n">getFilename</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">is_dir</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
             <span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">parent</span>
         <span class="k">if</span> <span class="n">change</span><span class="p">:</span>
             <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
-    <span class="c1"># TODO: this should return a Path</span>
-    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">fn</span></div>
 
 
 <span class="k">def</span> <span class="nf">askImageFile</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -604,16 +616,18 @@
 <div class="viewcode-block" id="checkWorkdir"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.checkWorkdir">[docs]</a><span class="k">def</span> <span class="nf">checkWorkdir</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Ask the user to change the current workdir if it is not writable.</span>
 
-<span class="sd">    Returns True if the new workdir is writable.</span>
+<span class="sd">    Returns True if the current workdir is writable.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># TODO: it would be better to test this by creating/deleting a tempfile in it</span>
-    <span class="n">workdir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
-    <span class="n">ok</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">workdir</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">W_OK</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
-        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Your current working directory (</span><span class="si">%s</span><span class="s2">) is not writable. Change your working directory to a path where you have write permission.&quot;</span> <span class="o">%</span> <span class="n">workdir</span><span class="p">)</span>
-        <span class="n">askDirname</span><span class="p">()</span>
-        <span class="n">ok</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()),</span> <span class="n">os</span><span class="o">.</span><span class="n">W_OK</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">ok</span></div>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">tmpfile</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Your current working directory (</span><span class="si">%s</span><span class="s2">) is not writable. Change your working directory to a path where you have write permission.&quot;</span> <span class="o">%</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+        <span class="n">askDirname</span><span class="p">()</span>   <span class="c1"># this also changes the current workdir</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">tmpfile</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
 
 
 <span class="n">logfile</span> <span class="o">=</span> <span class="kc">None</span>     <span class="c1"># the log file</span>
@@ -651,7 +665,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">saved</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawwait</span>
     <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawwait</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawwait</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">runallmode</span> <span class="k">else</span> <span class="mf">0.1</span>
     <span class="k">return</span> <span class="n">saved</span></div>
 
 
@@ -752,13 +766,33 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">release</span><span class="p">()</span></div>
 
 
-<span class="c1">################### EXPERIMENTAL STUFF: AVOID! ###############</span>
+<div class="viewcode-block" id="sleep"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.sleep">[docs]</a><span class="k">def</span> <span class="nf">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span><span class="n">granularity</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Hold execution for some duration</span>
 
-
-<span class="k">def</span> <span class="nf">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span><span class="n">granularity</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+<span class="sd">    This holds the execution of the thread where the function is</span>
+<span class="sd">    called for the specified time (in seconds).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.gui.drawlock</span> <span class="k">import</span> <span class="n">Repeater</span>
     <span class="n">R</span> <span class="o">=</span> <span class="n">Repeater</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">sleep</span><span class="o">=</span><span class="n">granularity</span><span class="p">)</span>
-    <span class="n">R</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="n">R</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="do_after"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.do_after">[docs]</a><span class="k">def</span> <span class="nf">do_after</span><span class="p">(</span><span class="n">sec</span><span class="p">,</span><span class="n">func</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Call a function in another thread after a specified elapsed time.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sec: float</span>
+<span class="sd">        Time in seconds to wait before starting the execution.</span>
+<span class="sd">        As the function will be executed in a separate thread,</span>
+<span class="sd">        the calling thread will immediately continue.</span>
+<span class="sd">    func: callable</span>
+<span class="sd">        The function (or bound method) to be called.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span> <span class="nn">threading</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Timer</span><span class="p">(</span><span class="n">sec</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Started timer for </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">sec</span><span class="p">,</span><span class="n">func</span><span class="p">))</span></div>
 
 
 <span class="c1">########################## print information ################################</span>
@@ -975,7 +1009,7 @@
             <span class="n">upv</span> <span class="o">=</span> <span class="n">elem</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">center</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">upv</span> <span class="o">=</span> <span class="n">upvector</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">lookAt</span><span class="p">(</span><span class="n">eye</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">upv</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">lookAt</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">eye</span><span class="p">,</span> <span class="n">upv</span><span class="p">)</span>
         <span class="n">wait</span><span class="p">()</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
@@ -990,8 +1024,8 @@
 
 <span class="c1">#################### viewports ##################################</span>
 
-<span class="c1">### BEWARE FOR EFFECTS OF SPLITTING pf.canvas and pf.canvas if these</span>
-<span class="c1">### are called from interactive functions!</span>
+<span class="c1">### BEWARE FOR EFFECTS OF SPLITTING pf.canvas and pf.GI.viewports.current</span>
+<span class="c1">### if these are called from interactive functions!</span>
 
 
 <div class="viewcode-block" id="viewport"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.viewport">[docs]</a><span class="k">def</span> <span class="nf">viewport</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -1323,7 +1357,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exporting current scene to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
     <span class="n">curdir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
     <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
-        <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+        <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">projectName</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="n">W</span> <span class="o">=</span> <span class="n">WebGL</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="n">W</span><span class="o">.</span><span class="n">addScene</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
@@ -1348,6 +1382,7 @@
     <span class="kn">from</span> <span class="nn">pyformex.plugins.webgl</span> <span class="k">import</span> <span class="n">WebGL</span>
     <span class="n">ret</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">the_multiWebGL</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">the_multiWebGL</span><span class="o">.</span><span class="n">export</span><span class="p">()</span>
@@ -1355,10 +1390,9 @@
 
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;OK&quot;</span><span class="p">,</span><span class="n">the_multiWebGL</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-                <span class="n">chdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span>
-            <span class="n">fn</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-            <span class="n">proj</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">projectName</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">():</span>
+                <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+            <span class="n">proj</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">stem</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;PROJECT </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">proj</span><span class="p">)</span>
             <span class="n">the_multiWebGL</span> <span class="o">=</span> <span class="n">WebGL</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">,</span> <span class="n">keywords</span><span class="o">=</span><span class="n">keywords</span><span class="p">,</span> <span class="n">author</span><span class="o">=</span><span class="n">author</span><span class="p">)</span>
 
@@ -1422,7 +1456,7 @@
 <span class="c1">############################## drawing functions ########################</span>
 
 <div class="viewcode-block" id="flatten"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.flatten">[docs]</a><span class="k">def</span> <span class="nf">flatten</span><span class="p">(</span><span class="n">objects</span><span class="p">,</span><span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Flatten a list of geometric objects.</span>
+    <span class="sd">&quot;&quot;&quot;Flatten a list of objects.</span>
 
 <span class="sd">    Each item in the list should be either:</span>
 
@@ -1449,189 +1483,210 @@
     <span class="k">return</span> <span class="n">r</span></div>
 
 
-<div class="viewcode-block" id="drawable"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawable">[docs]</a><span class="k">def</span> <span class="nf">drawable</span><span class="p">(</span><span class="n">objects</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Filters the drawable objects from a list.</span>
+<div class="viewcode-block" id="drawn_as"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawn_as">[docs]</a><span class="k">def</span> <span class="nf">drawn_as</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Check how an object can be drawn.</span>
 
-<span class="sd">    The input is a list, usually of drawable objects. For each item in the</span>
-<span class="sd">    list, the following is done:</span>
+<span class="sd">    An object can be drawn (using :func:`draw`) if it has a method</span>
+<span class="sd">    &#39;actor&#39;, &#39;toFormex&#39; or &#39;toMesh&#39;. In the first case, it has a native</span>
+<span class="sd">    :class:`Actor`, else, it is first transformed to :class:`Formex`</span>
+<span class="sd">    or :class:`Mesh`.</span>
 
-<span class="sd">    - if the item is drawable, it is kept as is,</span>
-<span class="sd">    - if the item is not drawable but can be converted to a Formex, it is</span>
-<span class="sd">      converted,</span>
-<span class="sd">    - if it is neither drawable nor convertible to Formex, it is removed.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    object: any object, though usually a :class:`Geometry` instance</span>
+<span class="sd">        An object to check for a drawing method.</span>
 
-<span class="sd">    The result is a list of drawable objects (since a Formex is drawable).</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    object: drawabable object or None</span>
+<span class="sd">        If the object is drawable (directly or after conversion), returns</span>
+<span class="sd">        a directly drawable object, else None.</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">fltr</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s1">&#39;actor&#39;</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">i</span>
-        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s1">&#39;toFormex&#39;</span><span class="p">):</span>
-            <span class="n">a</span> <span class="o">=</span> <span class="n">i</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="s1">&#39;attrib&#39;</span><span class="p">):</span>
-                <span class="c1"># copy over drawing attributes</span>
-                <span class="n">a</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="o">**</span><span class="n">i</span><span class="o">.</span><span class="n">attrib</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">a</span>
-        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s1">&#39;toMesh&#39;</span><span class="p">):</span>
-            <span class="n">a</span> <span class="o">=</span> <span class="n">i</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="s1">&#39;attrib&#39;</span><span class="p">):</span>
-                <span class="c1"># copy over drawing attributes</span>
-                <span class="n">a</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="o">**</span><span class="n">i</span><span class="o">.</span><span class="n">attrib</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">a</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span> <span class="n">fltr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">objects</span> <span class="p">]</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="nb">dir</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s1">&#39;actor&#39;</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="nb">object</span>
+    <span class="k">elif</span> <span class="s1">&#39;toFormex&#39;</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s1">&#39;attrib&#39;</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+            <span class="n">a</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="o">**</span><span class="nb">object</span><span class="o">.</span><span class="n">attrib</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="s1">&#39;toMesh&#39;</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s1">&#39;attrib&#39;</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+            <span class="n">a</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="o">**</span><span class="nb">object</span><span class="o">.</span><span class="n">attrib</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">a</span></div>
+
+
+<div class="viewcode-block" id="drawable"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawable">[docs]</a><span class="k">def</span> <span class="nf">drawable</span><span class="p">(</span><span class="n">objects</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Filters the drawable objects from a list of objects.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    objects: list or sequence of objects.</span>
+<span class="sd">        The list of objects to filter for drawable objects.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of objects</span>
+<span class="sd">        The list of objects that can be drawn.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span> <span class="n">drawn_as</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">objects</span> <span class="p">]</span>
     <span class="k">return</span> <span class="p">[</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">r</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="draw"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.draw">[docs]</a><span class="k">def</span> <span class="nf">draw</span><span class="p">(</span><span class="n">F</span><span class="p">,</span>
-         <span class="c1">## color=&#39;prop&#39;,colormap=None,alpha=None,</span>
-         <span class="c1">## bkcolor=None,bkcolormap=None,bkalpha=None,</span>
-         <span class="c1">## mode=None,linewidth=None,linestipple=None,</span>
-         <span class="c1">## marksize=None,nolight=False,ontop=False,</span>
-         <span class="c1">## view=None,bbox=None,shrink=None,clear=None,</span>
-         <span class="c1">## wait=True,allviews=False,highlight=False,silent=True,</span>
-         <span class="c1"># A trick to allow &#39;clear&#39; argument, but not inside kargs</span>
-         <span class="n">clear</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-         <span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-         <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<span class="c1"># Accepted keyword parameters for draw</span>
+<span class="c1">## color=&#39;prop&#39;,colormap=None,alpha=None,</span>
+<span class="c1">## bkcolor=None,bkcolormap=None,bkalpha=None,</span>
+<span class="c1">## mode=None,linewidth=None,linestipple=None,</span>
+<span class="c1">## marksize=None,nolight=False,ontop=False,</span>
+
+<div class="viewcode-block" id="draw"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.draw">[docs]</a><span class="k">def</span> <span class="nf">draw</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw geometrical object(s) with specified drawing options and settings.</span>
 
 <span class="sd">    This is the generic drawing function in pyFormex.</span>
-<span class="sd">    The user can specifies the Geometry and optional drawing parameters.</span>
-<span class="sd">    The function returns the Actor(s) resulting from the drawing</span>
-<span class="sd">    operation. The Actors can further be used to change the rendering.</span>
+<span class="sd">    The function requires a single positional parameter specifying the</span>
+<span class="sd">    geometry to be drawn. There are also a whole lot of optional keyword</span>
+<span class="sd">    parameters, divided in two groups.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    The first are the drawing options, which modify the way the draw</span>
+<span class="sd">    function operates. If not specified, or a value None is specified,</span>
+<span class="sd">    they are filled in from the current viewport drawing options, which</span>
+<span class="sd">    can be changed using the :func:`~gui.draw.setDrawOptions` function.</span>
+<span class="sd">    The initial defaults are: clear=False, view=&#39;last&#39;, bbox=&#39;auto&#39;,</span>
+<span class="sd">    shrink=False, shrinkfactor=0.8, wait=True, silent=True, single=False.</span>
 
-<span class="sd">    - `F`:  specifies all geometry that will be drawn in a single argument.</span>
-<span class="sd">      It can be one of the following:</span>
+<span class="sd">    The second group are rendering attributes that define the way the</span>
+<span class="sd">    geometrical objects should be rendered. These have default values in</span>
+<span class="sd">    :attr:`canvas.Canvas.settings`, and can be overridden per object by</span>
+<span class="sd">    the object&#39;s attrib() settings. These options are listed below under</span>
+<span class="sd">    Notes.</span>
 
-<span class="sd">      - a drawable object (a Geometry object like Formex, Mesh or TriSurface,</span>
-<span class="sd">        or another object having a proper `actor` method),</span>
-<span class="sd">      - the name of a global pyFormex variable refering to such an object,</span>
-<span class="sd">      - a list or nested list of any of the above items.</span>
-
-<span class="sd">      The possibility of a nested list means that any complex collections</span>
-<span class="sd">      of geometry can be drawn in a single operation. The (nested) list</span>
-<span class="sd">      is recursively flattened, replacing string values by the corresponding</span>
-<span class="sd">      value from the pyFormex global variables dictionary, until a single list</span>
-<span class="sd">      of drawable objects results. Next the undrawable items are removed</span>
-<span class="sd">      from the list. The resulting list of drawable objects are drawn in a</span>
-<span class="sd">      single pass, with the same options and default drawing attributes.</span>
-<span class="sd">    - `clear`: clear the scene before drawing.</span>
-<span class="sd">    - `single`: specifies the type of result if `F` is a list.</span>
-<span class="sd">      If False, a flat list with all Actors for all Geometries in F is returned.</span>
-<span class="sd">      If True, a single Actor is returned, corresponding with F[0] (in the</span>
-<span class="sd">      flattened list). The other actors in the flattened list are set as its</span>
-<span class="sd">      children.</span>
-
-<span class="sd">    The remaining parameters are the default drawing parameters to be used.</span>
-<span class="sd">    They will apply unless overridden by attributes set in the Geometry</span>
-<span class="sd">    itself (see :meth:`geometry.Geometry.attrib`).</span>
-<span class="sd">    There is a long list of possible settings, but in most case only a few</span>
-<span class="sd">    will be needed.</span>
-
-<span class="sd">    .. warning:: The remainder of this docstring is from the old version</span>
-<span class="sd">       (&lt;= 0.9) of pyFormex.</span>
-<span class="sd">       While most of the arguments are still valid and the documentation</span>
-<span class="sd">       below is useful, there might be some slight changes in the behavior.</span>
-
-<span class="sd">    .. note:: DEVS: TODO: THIS DOCSTRING NEEDS TO BE UPDATED !</span>
-
-<span class="sd">    Settings: specify how the geometry will be drawn. These arguments will</span>
-<span class="sd">      be passed to the corresponding Actor for the object. The Actor is the</span>
-<span class="sd">      graphical representation of the geometry. Not all Actors use all of</span>
-<span class="sd">      the settings that can be specified here. But they all accept specifying</span>
-<span class="sd">      any setting even if unused. The settings hereafter are thus a</span>
-<span class="sd">      superset of the settings used by the different Actors.</span>
-<span class="sd">      Settings have a default value per viewport, and if unspecified, most</span>
-<span class="sd">      Actors will use the viewport default for that value.</span>
-
-<span class="sd">      - `color`, `colormap`: specifies the color of the object (see below)</span>
-<span class="sd">      - `alpha`: float (0.0..1.0): alpha value to use in transparent mode</span>
-<span class="sd">      - `bkcolor`, `bkcolormap`: color for the backside of surfaces, if</span>
-<span class="sd">        different from the front side. Specification as for front color.</span>
-<span class="sd">      - `bkalpha`: float (0.0..1.0): alpha value for back side.</span>
-<span class="sd">      - `linewidth`: float, thickness of line drawing</span>
-<span class="sd">      - `linestipple`: stipple pattern for line drawing</span>
-<span class="sd">      - `marksize`: float: point size for dot drawing</span>
-<span class="sd">      - `nolight`: bool: render object as unlighted in modes with lights on</span>
-<span class="sd">      - `ontop`: bool: render object as if it is on top.</span>
-<span class="sd">        This will make the object fully visible, even when it is hidden by</span>
-<span class="sd">        other objects. If more than one objects is drawn with `ontop=True`</span>
-<span class="sd">        the visibility of the object will depend on the order of drawing.</span>
-
-<span class="sd">    Options: these arguments modify the working of the draw functions.</span>
-<span class="sd">      If None, they are filled in from the current viewport drawing options.</span>
-<span class="sd">      These can be changed with the :func:`setDrawOptions` function.</span>
-<span class="sd">      The initial defaults are: view=&#39;last&#39;, bbox=&#39;auto&#39;, shrink=False,</span>
-<span class="sd">      clear=False, shrinkfactor=0.8.</span>
-
-<span class="sd">      - `view`: is either the name of a defined view or &#39;last&#39; or</span>
-<span class="sd">        None.  Predefined views are &#39;front&#39;, &#39;back&#39;, &#39;top&#39;, &#39;bottom&#39;,</span>
-<span class="sd">        &#39;left&#39;, &#39;right&#39;, &#39;iso&#39;.  With view=None the camera settings</span>
-<span class="sd">        remain unchanged (but might be changed interactively through</span>
-<span class="sd">        the user interface). This may make the drawn object out of</span>
-<span class="sd">        view!  With view=&#39;last&#39;, the camera angles will be set to the</span>
-<span class="sd">        same camera angles as in the last draw operation, undoing any</span>
-<span class="sd">        interactive changes.  On creation of a viewport, the initial</span>
-<span class="sd">        default view is &#39;front&#39; (looking in the -z direction).</span>
-
-<span class="sd">      - `bbox`: specifies the 3D volume at which the camera will be</span>
-<span class="sd">        aimed (using the angles set by `view`). The camera position will</span>
-<span class="sd">        be set so that the volume comes in view using the current lens</span>
-<span class="sd">        (default 45 degrees).  bbox is a list of two points or</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    F: object or list of objects</span>
+<span class="sd">        The object(s) to be drawn. It can be a single item or a</span>
+<span class="sd">        (possibly nested) list of items. The list will be flattened.</span>
+<span class="sd">        Strings are looked up in the pyFormex global project dictionary</span>
+<span class="sd">        and replaced with their value. Nondrawable objects are filtered</span>
+<span class="sd">        out from the list (see also option ``silent``).</span>
+<span class="sd">        The resulting list of drawable objects is processed with the same</span>
+<span class="sd">        drawing options and default rendering atributes.</span>
+<span class="sd">    clear: bool, optional</span>
+<span class="sd">        If True, the scene is cleared before drawing. The default is to add</span>
+<span class="sd">        to the existing scene.</span>
+<span class="sd">    view: str</span>
+<span class="sd">        Either the name of a defined view or &#39;last&#39;.</span>
+<span class="sd">        This defines the orientation of the camera looking at the drawn</span>
+<span class="sd">        objects. Predefined views are &#39;front&#39;, &#39;back&#39;, &#39;top&#39;, &#39;bottom&#39;,</span>
+<span class="sd">        &#39;left&#39;, &#39;right&#39;, &#39;iso&#39; and a whole list of other ones.</span>
+<span class="sd">        * TODO: we should expand this *</span>
+<span class="sd">        On creation of a viewport, the initial default view is &#39;front&#39;</span>
+<span class="sd">        (looking in the -z direction).</span>
+<span class="sd">        With view=&#39;last&#39;, the camera angles will be set</span>
+<span class="sd">        to the same camera angles as in the last draw operation,</span>
+<span class="sd">        undoing any interactive changes.</span>
+<span class="sd">        With view=None the camera settings remain unchanged (but still may</span>
+<span class="sd">        be changed interactively through the user interface). This may make</span>
+<span class="sd">        the drawn object out of view. See also ``bbox``.</span>
+<span class="sd">    bbox: :term:`array_like` or str</span>
+<span class="sd">        Specifies the 3D volume at which the camera will be aimed (using</span>
+<span class="sd">        the angles set by ``view``). The camera position will</span>
+<span class="sd">        be set thus that the volume comes in view using the current lens</span>
+<span class="sd">        (default 45 degrees).  ``bbox`` is a list of two points or</span>
 <span class="sd">        compatible (array with shape (2,3)).  Setting the bbox to a</span>
 <span class="sd">        volume not enclosing the object may make the object invisible</span>
 <span class="sd">        on the canvas.  The special value bbox=&#39;auto&#39; will use the</span>
 <span class="sd">        bounding box of the objects getting drawn (object.bbox()),</span>
 <span class="sd">        thus ensuring that the camera will focus on these objects.</span>
-<span class="sd">        The special value bbox=None will use the bounding box of the</span>
+<span class="sd">        This is the default when creating a new viewport.</span>
+<span class="sd">        A value bbox=None will use the bounding box of the</span>
 <span class="sd">        previous drawing operation, thus ensuring that the camera&#39;s</span>
-<span class="sd">        target volume remains unchanged.</span>
-
-<span class="sd">      - `shrink`: bool: if specified, each object will be transformed</span>
-<span class="sd">        by the :meth:`Coords.shrink` transformation (with the current</span>
-<span class="sd">        set shrinkfactor as a parameter), thus showing all the elements</span>
-<span class="sd">        of the object separately.  (Some other softwares call this an</span>
-<span class="sd">        &#39;exploded&#39; view).</span>
-
-<span class="sd">      - `clear`: bool. By default each new draw operation adds the newly</span>
-<span class="sd">        drawn objects to the shown scene. Using `clear=True` will clear the</span>
-<span class="sd">        scene before drawing and thus only show the objects of the current</span>
-<span class="sd">        draw action.</span>
-
-<span class="sd">      - `wait`: bool. If True (default) the draw action activates a</span>
-<span class="sd">        locking mechanism for the next draw action, which will only be</span>
-<span class="sd">        allowed after `drawdelay` seconds have</span>
-<span class="sd">        elapsed. This makes it easier to see subsequent renderings and</span>
-<span class="sd">        is far more efficient than adding an explicit sleep()</span>
-<span class="sd">        operation, because the script processing can continue up to</span>
-<span class="sd">        the next drawing instruction. The value of drawdelay can be changed</span>
-<span class="sd">        in the user settings or using the :func:`delay` function.</span>
+<span class="sd">        target volume is unchanged.</span>
+<span class="sd">    shrink: bool</span>
+<span class="sd">        If specified, each object will be transformed by the</span>
+<span class="sd">        :meth:`Coords.shrink` transformation (with the default</span>
+<span class="sd">        or specified shrink_factor as a parameter), thus showing</span>
+<span class="sd">        all the elements of the object separately (sometimes called</span>
+<span class="sd">        an &#39;exploded&#39; view).</span>
+<span class="sd">    shrink_factor: float</span>
+<span class="sd">        Overrides the default shrink_factor for the current draw operation.</span>
+<span class="sd">    wait: bool</span>
+<span class="sd">        If True (initial default), the draw action activates</span>
+<span class="sd">        a locking mechanism for the next draw action, which will only be</span>
+<span class="sd">        allowed after `drawdelay` seconds have elapsed. This makes it easier</span>
+<span class="sd">        to see subsequent renderings and is far more efficient than adding</span>
+<span class="sd">        an explicit sleep() operation, because the script processing can</span>
+<span class="sd">        continue up to the next drawing instruction. The value of drawdelay</span>
+<span class="sd">        can be changed in the user settings or using the :func:`delay` function.</span>
 <span class="sd">        Setting this value to 0 will disable the waiting mechanism for all</span>
 <span class="sd">        subsequent draw statements (until set &gt; 0 again). But often the user</span>
 <span class="sd">        wants to specifically disable the waiting lock for some draw</span>
 <span class="sd">        operation(s). This can be done without changing the `drawdelay`</span>
-<span class="sd">        setting by specifyin `wait=False`. This means that the *next* draw</span>
+<span class="sd">        setting, by specifying `wait=False`. This means that the *next* draw</span>
 <span class="sd">        operation does not have to wait.</span>
+<span class="sd">    silent: bool</span>
+<span class="sd">        If True (initial default), non-drawable objects are</span>
+<span class="sd">        silently ignored. If set False, an error is raised if ``F`` contains</span>
+<span class="sd">        an object that is not drawable.</span>
+<span class="sd">    single: bool, optional</span>
+<span class="sd">        If True, the return value will be a single Actor, corresponding</span>
+<span class="sd">        with the first drawable object in the flattened list of ``F``.</span>
+<span class="sd">        The remainder of the drawable objects in ``F`` are then set as</span>
+<span class="sd">        children of the main return value.</span>
+<span class="sd">        The default is to return a single Actor if F is a single drawable</span>
+<span class="sd">        object, or a list of Actors if F is a list.</span>
+<span class="sd">    kargs: keyword parameters</span>
+<span class="sd">        The remaining keyword parameters are the default rendering</span>
+<span class="sd">        attributes to be used for all the objects in ``F``.</span>
+<span class="sd">        They will apply unless overridden by attributes set in</span>
+<span class="sd">        the object itself (see :meth:`geometry.Geometry.attrib`).</span>
+<span class="sd">        There is a long list of possible settings. The important ones</span>
+<span class="sd">        are listed below (see Notes).</span>
 
-<span class="sd">      - `allviews`: currently not used</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    :class:`Actor` or list of Actors</span>
+<span class="sd">        If F is a single object or ``single==True`` was provided, returns a</span>
+<span class="sd">        single Actor instance. If F is a list and ``single==True`` was not</span>
+<span class="sd">        set, a list a Actors is returned.</span>
 
-<span class="sd">      - `highlight`: bool. If True, the object(s) will not be drawn as</span>
-<span class="sd">        normal geometry, but as highlight (usually on top of other geometry),</span>
-<span class="sd">        making them removeable by the remove highlight functions</span>
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    * This section is incomplete and needs an update *</span>
 
-<span class="sd">      - `silent`: bool. If True (default), non-drawable objects will be</span>
-<span class="sd">        silently ignored. If set False, an error is raised if an object</span>
-<span class="sd">        is not drawable.</span>
+<span class="sd">    Here is an (incomplete) list of rendering attributes that can be provided</span>
+<span class="sd">    to the draw function and will be used as defaults for drawing the objects</span>
+<span class="sd">    that do not have the needed values set as attributes on the object itself.</span>
+<span class="sd">    While the list is long, in most cases only a few are used, and the</span>
+<span class="sd">    remainder are taken from the canvas rendering defaults.</span>
 
-<span class="sd">      - `**kargs`: any not-recognized keyword parameters are passed to the</span>
-<span class="sd">        object&#39;s Actor constructor. This allows the user to create</span>
-<span class="sd">        customized Actors with new parameters.</span>
+<span class="sd">    These arguments will be passed to the corresponding Actor for the object.</span>
+<span class="sd">    The Actor is the graphical representation of the geometry. Not all Actors</span>
+<span class="sd">    use all of the settings that can be specified here. But they all accept</span>
+<span class="sd">    specifying any setting even if unused. The settings hereafter are thus a</span>
+<span class="sd">    superset of the settings used by the different Actors.</span>
+<span class="sd">    Settings have a default value per viewport, and if unspecified, most</span>
+<span class="sd">    Actors will use the viewport default for that value.</span>
+
+<span class="sd">    - `color`, `colormap`: specify the color of the object (see below)</span>
+<span class="sd">    - `alpha`: float (0.0..1.0): alpha value to use in transparent mode. 0.0</span>
+<span class="sd">      means fully transparent (invisible), while 1.0 means opaque.</span>
+<span class="sd">    - `bkcolor`, `bkcolormap`: color for the backside of surface type geometry,</span>
+<span class="sd">      if it is to be different from the front side. Specifications are as for</span>
+<span class="sd">      front color and colormap.</span>
+<span class="sd">    - `bkalpha`: float (0.0..1.0): transparency alphe value for the back side.</span>
+<span class="sd">    - `linewidth`: float, thickness of line drawing</span>
+<span class="sd">    - `linestipple`: stipple pattern for line drawing</span>
+<span class="sd">    - `marksize`: float: point size for dot drawing</span>
+<span class="sd">    - `nolight`: bool: render object as unlighted in modes with lights on</span>
+<span class="sd">    - `ontop`: bool: render object as if it is on top.</span>
+<span class="sd">      This will make the object fully visible, even when it is hidden by</span>
+<span class="sd">      other objects. If more than one objects is drawn with `ontop=True`</span>
+<span class="sd">      the visibility of the object will depend on the order of drawing.</span>
 
 <span class="sd">    Specifying color:</span>
-
 <span class="sd">    Color specification can take many different forms. Some Actors recognize</span>
 <span class="sd">    up to six different color modes and the draw function adds even another</span>
 <span class="sd">    mode (property color)</span>
@@ -1681,27 +1736,29 @@
     <span class="k">if</span> <span class="n">clear</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;clear_&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">clear</span>
 
-    <span class="n">draw_options</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;silent&#39;</span><span class="p">,</span><span class="s1">&#39;shrink&#39;</span><span class="p">,</span><span class="s1">&#39;clear_&#39;</span><span class="p">,</span><span class="s1">&#39;view&#39;</span><span class="p">,</span><span class="s1">&#39;bbox&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;allviews&#39;</span> <span class="p">]</span>
+    <span class="n">draw_options</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;view&#39;</span><span class="p">,</span> <span class="s1">&#39;bbox&#39;</span><span class="p">,</span> <span class="s1">&#39;clear_&#39;</span><span class="p">,</span><span class="s1">&#39;shrink&#39;</span><span class="p">,</span> <span class="s1">&#39;shrink_factor&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;allviews&#39;</span> <span class="s1">&#39;wait&#39;</span><span class="p">,</span><span class="s1">&#39;silent&#39;</span><span class="p">,</span> <span class="s1">&#39;single&#39;</span><span class="p">,</span> <span class="p">]</span>
 
-    <span class="c1"># For simplicity of the code, put objects to draw always in a list</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-        <span class="n">FL</span> <span class="o">=</span> <span class="n">F</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span> <span class="n">F</span> <span class="p">]</span>
+    <span class="c1"># Get default drawing options and overwrite with specified values</span>
+    <span class="n">opts</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawoptions</span><span class="p">)</span>
+    <span class="n">opts</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">kargs</span><span class="p">,</span><span class="n">draw_options</span><span class="p">,</span><span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+    <span class="c1"># First try as a single drawable object</span>
+    <span class="n">FL</span> <span class="o">=</span> <span class="n">drawn_as</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">FL</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># For simplicity of the code, put the object always in a list</span>
+        <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span> <span class="n">FL</span> <span class="p">]</span>
         <span class="n">single</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># First flatten the input (force list</span>
+        <span class="n">FL</span> <span class="o">=</span> <span class="n">flatten</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">F</span><span class="p">))</span>
+        <span class="n">single</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">single</span>
 
-    <span class="c1"># Flatten the list, replacing named objects with their value</span>
-    <span class="n">FL</span> <span class="o">=</span> <span class="n">flatten</span><span class="p">(</span><span class="n">FL</span><span class="p">)</span>
     <span class="n">ntot</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">FL</span><span class="p">)</span>
 
     <span class="c1"># Transform to list of drawable objects</span>
     <span class="n">FL</span> <span class="o">=</span> <span class="n">drawable</span><span class="p">(</span><span class="n">FL</span><span class="p">)</span>
     <span class="n">nres</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">FL</span><span class="p">)</span>
-
-    <span class="c1"># Get default drawing options and overwrite with specified values</span>
-    <span class="n">opts</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawoptions</span><span class="p">)</span>
-    <span class="n">opts</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">kargs</span><span class="p">,</span><span class="n">draw_options</span><span class="p">,</span><span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="n">nres</span> <span class="o">&lt;</span> <span class="n">ntot</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">silent</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Data contains undrawable objects (</span><span class="si">%s</span><span class="s2">/</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ntot</span><span class="o">-</span><span class="n">nres</span><span class="p">,</span> <span class="n">ntot</span><span class="p">))</span>
@@ -1826,7 +1883,7 @@
             <span class="n">canvasSize</span><span class="p">(</span><span class="o">*</span><span class="n">size</span><span class="p">)</span>
     <span class="k">except</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Warning: Resetting canvas before initialization?&quot;</span><span class="p">)</span>
-    <span class="n">clear</span><span class="p">()</span>
+    <span class="n">clear</span><span class="p">(</span><span class="n">sticky</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">view</span><span class="p">(</span><span class="s1">&#39;front&#39;</span><span class="p">)</span></div>
 
 
@@ -2687,7 +2744,7 @@
 <span class="sd">    not reset it.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
-    <span class="n">clear_canvas</span><span class="p">()</span>
+    <span class="n">clear_canvas</span><span class="p">(</span><span class="n">sticky</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
 
 
@@ -2744,7 +2801,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

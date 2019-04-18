@@ -435,20 +435,15 @@
 
     <span class="k">def</span> <span class="nf">loadSubmenus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">dirs</span><span class="o">=</span><span class="p">[]):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">dirs</span><span class="p">:</span>
-            <span class="n">dirs</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">listDirs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">)</span>
-        <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span> <span class="o">/</span> <span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span>
-        <span class="n">dirs</span> <span class="o">=</span> <span class="p">[</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="p">]</span>
-        <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">!=</span><span class="s1">&#39;.&#39;</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">!=</span><span class="s1">&#39;_&#39;</span>
-        <span class="n">dirs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="p">])</span>
+            <span class="n">dirs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="o">.</span><span class="n">dirs</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">:</span>
-            <span class="n">m</span> <span class="o">=</span> <span class="n">AppMenu</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">,</span> <span class="n">autoplay</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">autoplay</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">recursive</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">runall</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">runall</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">&#39;._&#39;</span><span class="p">:</span>  <span class="c1"># skip hidden and private dirs</span>
+                <span class="n">m</span> <span class="o">=</span> <span class="n">AppMenu</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">,</span> <span class="n">autoplay</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">autoplay</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">recursive</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">runall</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">runall</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="AppMenu.getFiles"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.getFiles">[docs]</a>    <span class="k">def</span> <span class="nf">getFiles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Get a list of scripts in self.dir&quot;&quot;&quot;</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">listFiles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">)</span>
-        <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">!=</span><span class="s1">&#39;.&#39;</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">!=</span><span class="s1">&#39;_&#39;</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="o">.</span><span class="n">files</span><span class="p">()</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">&#39;._&#39;</span> <span class="p">]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">:</span>
             <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">)</span>
             <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">)</span>
@@ -527,7 +522,6 @@
 
 <div class="viewcode-block" id="AppMenu.fileName"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.fileName">[docs]</a>    <span class="k">def</span> <span class="nf">fileName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">script</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the full pathname for a script.&quot;&quot;&quot;</span>
-        <span class="c1">#print(&quot;filename %s %s %s&quot; % (script,self.ext,self.dir))</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">:</span>
             <span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">)</span>
@@ -589,7 +583,7 @@
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;I can only do this in &#39;App&#39; mode, not &#39;Script&#39; mode&quot;</span><span class="p">)</span>
             <span class="k">return</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="n">startfrom</span><span class="p">,</span><span class="n">stopat</span><span class="p">,</span><span class="n">count</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">startfrom</span><span class="p">,</span><span class="n">stopat</span><span class="p">,</span><span class="n">count</span><span class="p">))</span>
 
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">enableButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">actions</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Stop&#39;</span><span class="p">],</span> <span class="kc">True</span><span class="p">)</span>
 
@@ -604,12 +598,13 @@
             <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="p">[:</span><span class="n">count</span><span class="p">]</span>
 
         <span class="n">tcount</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">tcount</span><span class="p">,</span><span class="n">files</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tcount</span><span class="p">,</span><span class="n">files</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="n">tcount</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># Run these files</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running </span><span class="si">%s</span><span class="s2"> applications from &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">),</span><span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">()))</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">runallmode</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="n">save</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">input_timeout</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">free</span><span class="p">()</span>
             <span class="n">widgets</span><span class="o">.</span><span class="n">input_timeout</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -629,6 +624,8 @@
             <span class="k">finally</span><span class="p">:</span>
                 <span class="n">widgets</span><span class="o">.</span><span class="n">input_timeout</span> <span class="o">=</span> <span class="n">save</span>
                 <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">allow</span><span class="p">()</span>
+                <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">runallmode</span> <span class="o">=</span> <span class="kc">False</span>
+
 
         <span class="c1"># if room for more, recurse into submenus</span>
         <span class="k">if</span> <span class="n">recursive</span> <span class="ow">and</span> <span class="p">(</span><span class="n">count</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">tcount</span> <span class="o">&lt;</span> <span class="n">count</span><span class="p">):</span>
@@ -675,12 +672,6 @@
         <span class="n">i</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">runAll</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
 
-<span class="c1">#</span>
-<span class="c1"># TODO: the following examples currently pause indefinitely</span>
-<span class="c1">#       when running with the timeout feature:</span>
-<span class="c1">#       ColorScale, Curves, NurbsCurve, OpticalIllusions, Rubik</span>
-<span class="c1">#       SuperShape, Sweep, TestDraw</span>
-<span class="c1">#       This is likely related to the scriptlock feature</span>
 
     <span class="k">def</span> <span class="nf">runAllApps</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">draw</span>
@@ -698,7 +689,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">runAll</span><span class="p">(</span><span class="o">**</span><span class="n">res</span><span class="p">)</span>
         <span class="n">timeout</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finished running all examples&quot;</span><span class="p">)</span>
-
 
 
 <div class="viewcode-block" id="AppMenu.reload"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.reload">[docs]</a>    <span class="k">def</span> <span class="nf">reload</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -811,8 +801,7 @@
 
     <span class="c1"># Fill in missing default locations : this enables the user</span>
     <span class="c1"># to keep the pyFormex installed examples in his config</span>
-    <span class="n">guessName</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="n">Path</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">if</span> <span class="n">s</span> <span class="k">else</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">dir&#39;</span> <span class="o">%</span> <span class="n">n</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
-    <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">guessName</span><span class="p">(</span><span class="o">*</span><span class="n">d</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span> <span class="p">]</span>
+    <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">apps</span><span class="o">.</span><span class="n">guessDir</span><span class="p">(</span><span class="o">*</span><span class="n">d</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span> <span class="p">]</span>
     <span class="c1">#appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) &gt; 0 ] # may be removed?</span>
     <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="p">]</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">appdirs</span><span class="p">:</span>
@@ -876,7 +865,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -125,58 +125,41 @@ unzipping the files, and displaying the .3ds models included.</p>
 <h2>66.1. Functions defined in module plugins.web<a class="headerlink" href="#functions-defined-in-module-plugins-web" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.web.download">
-<code class="descclassname">plugins.web.</code><code class="descname">download</code><span class="sig-paren">(</span><em>url</em>, <em>tgt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#download"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.download" title="Permalink to this definition">¶</a></dt>
-<dd><p>Download a file with a known url</p>
-<p>If no tgt is specified, a temp one is created.
-The user is responsible to delete it.
-The full path to the file is returned.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="plugins.web.zipList">
-<code class="descclassname">plugins.web.</code><code class="descname">zipList</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#zipList"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.zipList" title="Permalink to this definition">¶</a></dt>
-<dd><p>List the files in a zip archive</p>
-<p>Returns a list of file names</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="plugins.web.zipExtract">
-<code class="descclassname">plugins.web.</code><code class="descname">zipExtract</code><span class="sig-paren">(</span><em>filename</em>, <em>members=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#zipExtract"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.zipExtract" title="Permalink to this definition">¶</a></dt>
-<dd><p>Extract the specified member(s) from the zip file.</p>
-<p>The default extracts all.</p>
+<code class="descclassname">plugins.web.</code><code class="descname">download</code><span class="sig-paren">(</span><em>url</em>, <em>tgt</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#download"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.download" title="Permalink to this definition">¶</a></dt>
+<dd><p>Download a file with a known url to tgt.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.web.find3ds">
 <code class="descclassname">plugins.web.</code><code class="descname">find3ds</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#find3ds"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.find3ds" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the .3ds files in a zip file</p>
+<dd><p>List the .3ds files in a zip file</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.web.show3ds">
 <code class="descclassname">plugins.web.</code><code class="descname">show3ds</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#show3ds"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.show3ds" title="Permalink to this definition">¶</a></dt>
 <dd><p>Import and show a 3ds file</p>
-<p>Import a 3ds file, render it, and export it to th GUI</p>
+<p>Import a 3ds file, render it, and export it to the GUI</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.web.show3dzip">
 <code class="descclassname">plugins.web.</code><code class="descname">show3dzip</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#show3dzip"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.show3dzip" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show the .3ds models in a zip file.</p>
-<p>fn: a zip file contiaining one or more .3ds models.</p>
+<p>fn: a zip file containing one or more .3ds models.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.web.download3d">
-<code class="descclassname">plugins.web.</code><code class="descname">download3d</code><span class="sig-paren">(</span><em>id</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#download3d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.download3d" title="Permalink to this definition">¶</a></dt>
-<dd><p>Download a file fron archive3d.net by id number.</p>
+<code class="descclassname">plugins.web.</code><code class="descname">download3d</code><span class="sig-paren">(</span><em>fid</em>, <em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#download3d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.download3d" title="Permalink to this definition">¶</a></dt>
+<dd><p>Download a file from archive3d.net by id number.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="plugins.web.show3d">
-<code class="descclassname">plugins.web.</code><code class="descname">show3d</code><span class="sig-paren">(</span><em>id</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#show3d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.show3d" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.web.</code><code class="descname">show3d</code><span class="sig-paren">(</span><em>fid</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/web.html#show3d"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.web.show3d" title="Permalink to this definition">¶</a></dt>
 <dd><p>Show a model from the archive3d.net database.</p>
-<p>id: string: the archive3d id number</p>
+<p>fid: string: the archive3d id number</p>
 </dd></dl>
 
 </div>
@@ -212,7 +195,7 @@ The full path to the file is returned.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

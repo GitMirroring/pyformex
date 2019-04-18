@@ -210,7 +210,7 @@ Returns a nodes,elems tuple.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<em>str</em>) – Name of the file to read, holding binary STL data.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Name of the file to read, holding binary STL data.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords (ntri,4,3)</em> – A Coords with ntri triangles. Each triangle consists of 4
 items: the first one is the normal, the other three are the
@@ -222,17 +222,10 @@ coordinates of the vertices.</td>
 
 <dl class="function">
 <dt id="fileread.read_gambit_neutral">
-<code class="descclassname">fileread.</code><code class="descname">read_gambit_neutral</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_gambit_neutral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_gambit_neutral" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read a triangular surface mesh in Gambit neutral format.</p>
-<p>The .neu file nodes are numbered from 1!
-Returns a nodes,elems tuple.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="fileread.read_gambit_neutral_hex">
-<code class="descclassname">fileread.</code><code class="descname">read_gambit_neutral_hex</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_gambit_neutral_hex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_gambit_neutral_hex" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read an hexahedral mesh in Gambit neutral format.</p>
-<p>The .neu file nodes are numbered from 1!
+<code class="descclassname">fileread.</code><code class="descname">read_gambit_neutral</code><span class="sig-paren">(</span><em>fn</em>, <em>eltype='tri'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_gambit_neutral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_gambit_neutral" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a triangular/hexahedral surface mesh in Gambit neutral format.</p>
+<p>eltype = ‘tri’ for triangular, ‘hex’ for hexahedral mesh.
+The .neu file nodes are numbered from 1!
 Returns a nodes,elems tuple.</p>
 </dd></dl>
 
@@ -269,7 +262,7 @@ Returns a nodes,elems tuple.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

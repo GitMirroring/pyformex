@@ -150,11 +150,11 @@ shape <code class="docutils literal notranslate"><span class="pre">(nelems,ncon)
 <code class="docutils literal notranslate"><span class="pre">ncon</span></code> is the maximum number of connections per element.</li>
 <li><strong>dtyp</strong> (<em>float datatype</em><em>, </em><em>optional</em>) – Can be provided to force a specific int data type. If not, the
 datatype of <code class="docutils literal notranslate"><span class="pre">data</span></code> is used.</li>
-<li><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
+<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <code class="docutils literal notranslate"><span class="pre">data</span></code> is a correctly shaped
 and typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
-<li><strong>normalize</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True (default) the Adjacency will be normalized at creation time.</li>
-<li><strong>allow_self</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, connections of elements with itself are allowed. The default
+<li><strong>normalize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default) the Adjacency will be normalized at creation time.</li>
+<li><strong>allow_self</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, connections of elements with itself are allowed. The default
 (False) will remove self-connections when the table is normalized.</li>
 </ul>
 </td>
@@ -393,11 +393,11 @@ which an element is reached is recorded and returned.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>startat</strong> (<em>int</em><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
-<li><strong>frontinc</strong> (<em>int</em>) – Increment for the front number on each frontal step.</li>
-<li><strong>partinc</strong> (<em>int</em>) – Increment for the front number when the front gets empty and
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number when the front gets empty and
 a new part is started.</li>
-<li><strong>maxval</strong> (<em>int</em>) – Maximum frontal value. If negative (default) the walk will
+<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
@@ -433,9 +433,9 @@ the element was reached by the walker.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>startat</strong> (<em>int</em><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
 elements to find the next front for.</li>
-<li><strong>add</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
+<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
 return value. The default (False) will only return the elements
 in the next front line.</li>
 </ul>
@@ -505,7 +505,7 @@ returned by frontWalk.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

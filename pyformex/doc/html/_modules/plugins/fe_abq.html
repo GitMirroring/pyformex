@@ -143,14 +143,15 @@
 <span class="sd">the data involved with the finite element model.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span>
 
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span>
+
+<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.plugins.properties</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.plugins.fe</span> <span class="k">import</span> <span class="n">Model</span>
 <span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
-<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span>
-<span class="kn">import</span> <span class="nn">os</span><span class="o">,</span> <span class="nn">sys</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">isInt</span><span class="p">,</span> <span class="n">fmtData1d</span><span class="p">,</span> <span class="n">isqrt</span>
 
@@ -159,20 +160,37 @@
 <span class="c1">##################################################</span>
 
 <div class="viewcode-block" id="abqInputNames"><a class="viewcode-back" href="../../ref/plugins.fe_abq.html#plugins.fe_abq.abqInputNames">[docs]</a><span class="k">def</span> <span class="nf">abqInputNames</span><span class="p">(</span><span class="n">job</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Returns corresponding Abq jobname and input filename.</span>
+    <span class="sd">&quot;&quot;&quot;Returns corresponding jobname and input filename.</span>
 
-<span class="sd">    job can be either a jobname or input file name, with or without</span>
-<span class="sd">    directory part, with or without extension (.inp)</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    job: str or Path</span>
+<span class="sd">        The job name or input file name, with or without a directory</span>
+<span class="sd">        part, with or without a suffix &#39;.inp&#39;.</span>
 
-<span class="sd">    The Abq jobname is the basename without the extension.</span>
-<span class="sd">    The abq filename is the abspath of the job with extension &#39;.inp&#39;</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    jobname: str</span>
+<span class="sd">        The basename of job, without the suffix (stem).</span>
+<span class="sd">    filename: Path</span>
+<span class="sd">        The absolute path name of the input file.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; jobname, filename = abqInputNames(&#39;myjob.inp&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; jobname, filename.relative_to(Path.cwd())</span>
+<span class="sd">    (&#39;myjob&#39;, Path(&#39;myjob.inp&#39;))</span>
+<span class="sd">    &gt;&gt;&gt; jobname, filename = abqInputNames(&#39;/home/user/mydict/myjob.inp&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; print(jobname, filename)</span>
+<span class="sd">    myjob /home/user/mydict/myjob.inp</span>
+<span class="sd">    &gt;&gt;&gt; jobname, filename = abqInputNames(&#39;mydict/myjob&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; jobname, filename.relative_to(Path.cwd())</span>
+<span class="sd">    (&#39;myjob&#39;, Path(&#39;mydict/myjob.inp&#39;))</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">jobname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">jobname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.inp&#39;</span><span class="p">):</span>
-        <span class="n">jobname</span> <span class="o">=</span> <span class="n">jobname</span><span class="p">[:</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.inp&#39;</span><span class="p">):</span>
-        <span class="n">filename</span> <span class="o">+=</span> <span class="s1">&#39;.inp&#39;</span>
+    <span class="n">job</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+    <span class="n">jobname</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">stem</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.inp&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">jobname</span><span class="p">,</span> <span class="n">filename</span></div>
 
 
@@ -650,9 +668,9 @@
 
     <span class="n">out</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;MATERIAL&#39;</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="n">mat</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">out</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">mat</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">default_factory</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;field&#39;</span> <span class="ow">in</span> <span class="n">mat</span><span class="p">)</span>
+    <span class="c1">#print(type(mat))</span>
+    <span class="c1">#print(mat.default_factory)</span>
+    <span class="c1">#print(&#39;field&#39; in mat)</span>
     <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">field</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">out</span> <span class="o">+=</span> <span class="n">Command</span><span class="p">(</span><span class="s1">&#39;USER DEFINED FIELD&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">out</span>
 
@@ -3045,18 +3063,17 @@
 <span class="sd">    If an eltype is specified, it will override the value stored in the mesh.</span>
 <span class="sd">    This should be used to set a correct Abaqus element type matching the mesh.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
-    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="n">header</span><span class="p">))</span>
-    <span class="n">writeNodes</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">mesh</span> <span class="o">=</span> <span class="p">[</span><span class="n">mesh</span><span class="p">]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">mesh</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">splitProp</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">eofs</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="k">for</span> <span class="n">im</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mesh</span><span class="p">):</span>
-        <span class="n">writeElems</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">eltype</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;ESET</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">im</span><span class="p">,</span> <span class="n">eofs</span><span class="o">=</span><span class="n">eofs</span><span class="p">,</span> <span class="n">nofs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">eofs</span> <span class="o">+=</span> <span class="n">m</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span>
-    <span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="n">header</span><span class="p">))</span>
+        <span class="n">writeNodes</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">mesh</span> <span class="o">=</span> <span class="p">[</span><span class="n">mesh</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">mesh</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">splitProp</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">eofs</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">im</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mesh</span><span class="p">):</span>
+            <span class="n">writeElems</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">eltype</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;ESET</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">im</span><span class="p">,</span> <span class="n">eofs</span><span class="o">=</span><span class="n">eofs</span><span class="p">,</span> <span class="n">nofs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">eofs</span> <span class="o">+=</span> <span class="n">m</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Abaqus file </span><span class="si">%s</span><span class="s2"> written.&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span></div>
 
 
@@ -3086,7 +3103,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

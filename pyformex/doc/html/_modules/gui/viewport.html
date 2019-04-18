@@ -127,6 +127,7 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">import</span> <span class="nn">logging</span>
 <span class="kn">import</span> <span class="nn">math</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
@@ -522,23 +523,33 @@
         <span class="k">return</span> <span class="n">qtutils</span><span class="o">.</span><span class="n">Size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="QtCanvas.saneSize"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.saneSize">[docs]</a>    <span class="k">def</span> <span class="nf">saneSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="QtCanvas.saneSize"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.saneSize">[docs]</a>    <span class="k">def</span> <span class="nf">saneSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a cleverly resized canvas size.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Computes a new size for the canvas, while trying to keep its</span>
+<span class="sd">        current aspect ratio. Specified positive values are returned</span>
+<span class="sd">        unchanged.</span>
 
-<span class="sd">        - `width`: int: requested width in pixels. Set automatically if &lt;= 0.</span>
-<span class="sd">        - `height`: int: requested height in pixels. Set automatically if &lt;= 0.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        width: int</span>
+<span class="sd">            Requested width of the canvas. If &lt;=0, it is automatically</span>
+<span class="sd">            computed from height and canvas aspect ratio, or set equal to</span>
+<span class="sd">            canvas width.</span>
+<span class="sd">        height: int</span>
+<span class="sd">            Requested height of the canvas. If &lt;=0, it is automatically</span>
+<span class="sd">            computed from width and canvas aspect ratio, or set equal to</span>
+<span class="sd">            canvas height.</span>
 
-<span class="sd">        Returns a tuple of positive integers (width,height).</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        width: int</span>
+<span class="sd">            Adjusted canvas width.</span>
+<span class="sd">        height: int</span>
+<span class="sd">            Adjusted canvas height.</span>
 
-<span class="sd">        If both specified values are positive, returns the values unchanged.</span>
-<span class="sd">        If only one of the values is positive, returns that value unchanged,</span>
-<span class="sd">        while the other one is determined automatically from the aspect ratio</span>
-<span class="sd">        of the current canvas.</span>
-<span class="sd">        If both values are &lt;=0, returns the current canvas size.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">width</span><span class="o">&lt;=</span><span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">wc</span><span class="p">,</span><span class="n">hc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSize</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">height</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">width</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">height</span><span class="p">)</span><span class="o">/</span><span class="n">hc</span><span class="o">*</span><span class="n">wc</span><span class="p">)</span>
@@ -570,19 +581,35 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="QtCanvas.image"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.image">[docs]</a>    <span class="k">def</span> <span class="nf">image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">remove_alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="QtCanvas.image"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.image">[docs]</a>    <span class="k">def</span> <span class="nf">image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">w</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">h</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">remove_alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the current OpenGL rendering in an image format.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        w: int</span>
+<span class="sd">            Requested width of the image (in pixels). If &lt;=0, automatically</span>
+<span class="sd">            computed from height and canvas aspect ratio, or set equal to</span>
+<span class="sd">            canvas width.</span>
+<span class="sd">        h: int</span>
+<span class="sd">            Requested height of the image (in pixels). If &lt;=0, automatically</span>
+<span class="sd">            computed from width and canvas aspect ratio, or set equal to</span>
+<span class="sd">            canvas height.</span>
+<span class="sd">        remove_alpha: bool</span>
+<span class="sd">            If True (default), the alpha channel is removed from the image.</span>
 
-<span class="sd">        - `w`, `h`: requested size (in pixels) of the image. The default</span>
-<span class="sd">          is to use the current canvas size. If only one is specified,</span>
-<span class="sd">          the aspect ratio of the current canvas is kept.</span>
-<span class="sd">        - `remove_alpha`: bool. If True (default), the alpha channel is</span>
-<span class="sd">          removed from the image.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        qim: QImage</span>
+<span class="sd">            The current OpenGL rendering as a QImage of the specified size.</span>
 
-<span class="sd">        Returns the current OpenGL rendering as a QImage of the specified</span>
-<span class="sd">        size.</span>
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The returned image can be written directly to an image file with</span>
+<span class="sd">        ``qim.save(filename)``.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        rgb: returns the canvas rendering as a numpy ndarray</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">remove_alpha</span><span class="p">:</span>
             <span class="kn">from</span> <span class="nn">pyformex.plugins.imagearray</span> <span class="k">import</span> <span class="n">removeAlpha</span>
@@ -604,20 +631,32 @@
         <span class="k">return</span> <span class="n">qim</span></div>
 
 
-<div class="viewcode-block" id="QtCanvas.rgb"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.rgb">[docs]</a>    <span class="k">def</span> <span class="nf">rgb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">remove_alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="QtCanvas.rgb"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.rgb">[docs]</a>    <span class="k">def</span> <span class="nf">rgb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">w</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">h</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">remove_alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the current OpenGL rendering in an array format.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        w: int</span>
+<span class="sd">            Requested width of the image (in pixels). If &lt;=0, automatically</span>
+<span class="sd">            computed from height and canvas aspect ratio, or set equal to</span>
+<span class="sd">            canvas width.</span>
+<span class="sd">        h: int</span>
+<span class="sd">            Requested height of the image (in pixels). If &lt;=0, automatically</span>
+<span class="sd">            computed from width and canvas aspect ratio, or set equal to</span>
+<span class="sd">            canvas height.</span>
+<span class="sd">        remove_alpha: bool</span>
+<span class="sd">            If True (default), the alpha channel is removed from the image.</span>
 
-<span class="sd">        - `w`, `h`: requested size (in pixels) of the image. The default</span>
-<span class="sd">          is to use the current canvas size. If only one is specified,</span>
-<span class="sd">          the aspect ratio of the current canvas is kept.</span>
-<span class="sd">        - `remove_alpha`: bool. If True (default), the alpha channel is</span>
-<span class="sd">          removed from the image.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ar: array</span>
+<span class="sd">            The current OpenGL rendering as a numpy array of type uint.</span>
+<span class="sd">            Its shape is (w,h,3) if remove_alpha is True (default)</span>
+<span class="sd">            or (w,h,4) if remove_alpha is False.</span>
 
-<span class="sd">        Returns the current OpenGL rendering as a numpy array of</span>
-<span class="sd">        type uint and shape (w,h,3) if remove_alpha is True (default)</span>
-<span class="sd">        or shape (w,h,4) if remove_alpha is False.</span>
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        image: return the current rendering as an image</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.plugins.imagearray</span> <span class="k">import</span> <span class="n">qimage2numpy</span>
         <span class="n">qim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">image</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="kc">False</span><span class="p">)</span>
@@ -853,16 +892,19 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;START SELECTION DONE&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="QtCanvas.wait_selection"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.wait_selection">[docs]</a>    <span class="k">def</span> <span class="nf">wait_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">events</span><span class="o">=</span><span class="p">[]):</span>
+<div class="viewcode-block" id="QtCanvas.wait_selection"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.wait_selection">[docs]</a>    <span class="k">def</span> <span class="nf">wait_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Wait for the user to interactively make a selection.&quot;&quot;&quot;</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;WAIT SELECTION&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
+        <span class="c1">#logging.info(&quot;wait_selection: %s&quot; % self.events)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_timer</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QThread</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_busy</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">sendEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">event</span><span class="p">)</span>
+        <span class="c1">#logging.info(&quot;now entering wait&quot;)</span>
         <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_busy</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">emit_events</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">selection_timer</span><span class="o">.</span><span class="n">msleep</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
+        <span class="c1">#logging.info(&quot;Done waiting&quot;)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;WAIT SELECTION DONE&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span></div>
 
 
@@ -893,9 +935,16 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_canceled</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_busy</span> <span class="o">=</span> <span class="kc">False</span></div>
 
+
 <div class="viewcode-block" id="QtCanvas.cancel_selection"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.cancel_selection">[docs]</a>    <span class="k">def</span> <span class="nf">cancel_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Cancel an interactive picking mode and clear the selection.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">(</span><span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span> <span class="nf">emit_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">events</span><span class="p">):</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;sending events </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">events</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">sendEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">event</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="QtCanvas.pick"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.pick">[docs]</a>    <span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_rect</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -935,15 +984,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setFocus</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_canceled</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_selection</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">pickable</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">events</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="n">_rect</span><span class="p">:</span>
-            <span class="n">events</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mouse_pick_simulate</span><span class="p">(</span><span class="o">*</span><span class="n">_rect</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">events</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mouse_rect_pick_events</span><span class="p">(</span><span class="n">_rect</span><span class="p">))</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_canceled</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">events</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">wait_selection</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">wait_selection</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wait_selection</span><span class="p">()</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_canceled</span><span class="p">:</span>
                 <span class="c1"># selection by mouse_picking</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">pick_func</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">pick_mode</span><span class="p">]()</span>
@@ -1005,14 +1050,44 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="s1">&#39;numbers&#39;</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="QtCanvas.mouse_pick_simulate"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.mouse_pick_simulate">[docs]</a>    <span class="k">def</span> <span class="nf">mouse_pick_simulate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="p">,</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Emit the mouse button events to simulate picking rectangle&quot;&quot;&quot;</span>
+<div class="viewcode-block" id="QtCanvas.mouse_rect_pick_events"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.mouse_rect_pick_events">[docs]</a>    <span class="k">def</span> <span class="nf">mouse_rect_pick_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">rect</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Create the events for a mouse rectangle pick.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        rect: tuple of ints, optional</span>
+<span class="sd">            A tuple (x0,y0,x1,y1) specifying the top left corner and the</span>
+<span class="sd">            bottom right corner of the rectangular are to be picked. Values</span>
+<span class="sd">            are in pixels relative to the canvas widget.</span>
+<span class="sd">            If not provided, the whole canvas area will be picked.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list</span>
+<span class="sd">            A nested list of events. The list contains two sublists. The first</span>
+<span class="sd">            holds the events to make the rectangle pick:</span>
+
+<span class="sd">            - Press the left button mouse at (x0,y0).</span>
+<span class="sd">            - Move the mouse while holding the left button pressed to (x1,y1).</span>
+<span class="sd">            - Release the left mouse button at (x1,y1).</span>
+
+<span class="sd">            The second sublist holds the events to accept the picked area:</span>
+
+<span class="sd">            - Press the right mouse button at (x1,y1).</span>
+<span class="sd">            - Release the right mouse button at (x1,y1).</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">rect</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">x0</span><span class="p">,</span><span class="n">y0</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span>
+            <span class="n">x1</span><span class="p">,</span><span class="n">y1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSize</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="p">,</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span> <span class="o">=</span> <span class="n">rect</span>
         <span class="n">event1</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMouseEvent</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QEvent</span><span class="o">.</span><span class="n">MouseButtonPress</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="p">),</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">LeftButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">LeftButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoModifier</span><span class="p">)</span>
         <span class="n">event2</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMouseEvent</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QEvent</span><span class="o">.</span><span class="n">MouseMove</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">),</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">LeftButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoModifier</span><span class="p">)</span>
         <span class="n">event3</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMouseEvent</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QEvent</span><span class="o">.</span><span class="n">MouseButtonRelease</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">),</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">LeftButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoModifier</span><span class="p">)</span>
         <span class="n">event4</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMouseEvent</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QEvent</span><span class="o">.</span><span class="n">MouseButtonPress</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">),</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">RightButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">RightButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoModifier</span><span class="p">)</span>
         <span class="n">event5</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMouseEvent</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QEvent</span><span class="o">.</span><span class="n">MouseButtonRelease</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">),</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">RightButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoButton</span><span class="p">,</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">NoModifier</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="p">[</span><span class="n">event1</span><span class="p">,</span><span class="n">event2</span><span class="p">,</span><span class="n">event3</span><span class="p">],</span> <span class="p">[</span> <span class="n">event4</span><span class="p">,</span> <span class="n">event5</span><span class="p">]</span> <span class="p">]</span></div>
+        <span class="k">return</span> <span class="p">[</span> <span class="p">[</span><span class="n">event1</span><span class="p">,</span> <span class="n">event2</span><span class="p">,</span> <span class="n">event3</span><span class="p">],</span> <span class="p">[</span><span class="n">event4</span><span class="p">,</span> <span class="n">event5</span><span class="p">]</span> <span class="p">]</span></div>
 
 
 <span class="c1">#################### Interactive drawing ####################################</span>
@@ -1895,7 +1970,6 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid Camera save file: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">loadConfig</span><span class="p">(</span><span class="n">C</span><span class="p">)</span></div></div>
 
-
 <span class="c1"># End</span>
 </pre></div>
 
@@ -1922,7 +1996,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

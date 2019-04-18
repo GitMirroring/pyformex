@@ -126,11 +126,11 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
-
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">tetgen</span>
 <span class="kn">from</span> <span class="nn">time</span> <span class="k">import</span> <span class="n">strftime</span><span class="p">,</span> <span class="n">gmtime</span>
 <span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="o">*</span>
+
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">tetgen</span>
 
 <span class="c1"># Gambit starts counting at 1 for elements and nodes</span>
 <span class="c1"># this defines the offset for nodes (nofs), elements (eofs) and faces (fofs</span>
@@ -276,20 +276,6 @@
             <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;ENDOFSECTION</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="read_tetgen"><a class="viewcode-back" href="../../ref/plugins.neu_exp.html#plugins.neu_exp.read_tetgen">[docs]</a><span class="k">def</span> <span class="nf">read_tetgen</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read a tetgen tetraedral model.</span>
-
-<span class="sd">    filename is the base of the path of the input files.</span>
-<span class="sd">    For a filename &#39;proj&#39;, nodes are expected in &#39;proj.1.node&#39;  and</span>
-<span class="sd">    elems are in file &#39;proj.1.ele&#39;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">tetgen</span><span class="o">.</span><span class="n">readNodeFile</span><span class="p">(</span><span class="n">filename</span><span class="o">+</span><span class="s1">&#39;.1.node&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Read </span><span class="si">%d</span><span class="s2"> nodes&quot;</span> <span class="o">%</span> <span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">tetgen</span><span class="o">.</span><span class="n">readEleFile</span><span class="p">(</span><span class="n">filename</span><span class="o">+</span><span class="s1">&#39;.1.ele&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Read </span><span class="si">%d</span><span class="s2"> tetraeders&quot;</span> <span class="o">%</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span></div>
-
-
 <div class="viewcode-block" id="write_neu"><a class="viewcode-back" href="../../ref/plugins.neu_exp.html#plugins.neu_exp.write_neu">[docs]</a><span class="k">def</span> <span class="nf">write_neu</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">bcsets</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s1">&#39;generated with pyFormex&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Export a mesh as .neu file (For use in Gambit/Fluent)</span>
 
@@ -298,6 +284,13 @@
 <span class="sd">    - `heading`: heading text to be shown in the gambit header</span>
 <span class="sd">    - `bcsets`: dictionary of 2D arrays: {&#39;name1&#39;: brdfaces1, ...}, see writeBCsets</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span><span class="o">==</span><span class="s1">&#39;hex8&#39;</span><span class="p">:</span>
+        <span class="n">elgeotype</span><span class="o">=</span><span class="mi">4</span>
+    <span class="k">elif</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span><span class="o">==</span><span class="s1">&#39;tet4&#39;</span><span class="p">:</span>
+        <span class="n">elgeotype</span><span class="o">=</span><span class="mi">6</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can only write &#39;hex8&#39; or &#39;tet4&#39; Mesh to .neu file&quot;</span><span class="p">)</span>
+
     <span class="k">if</span> <span class="ow">not</span> <span class="n">fil</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.neu&#39;</span><span class="p">):</span>
         <span class="n">fil</span> <span class="o">+=</span> <span class="s1">&#39;.neu&#39;</span>
     <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
@@ -312,10 +305,6 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing </span><span class="si">%s</span><span class="s2"> elements of type &#39;</span><span class="si">%s</span><span class="s2">&#39; to .neu file&quot;</span><span class="o">%</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="p">),</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">name</span><span class="p">()))</span>
     <span class="n">writeElems</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
     <span class="n">writeGroup</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span><span class="o">==</span><span class="s1">&#39;hex8&#39;</span><span class="p">:</span>
-        <span class="n">elgeotype</span><span class="o">=</span><span class="mi">4</span>
-    <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elName</span><span class="p">()</span><span class="o">==</span><span class="s1">&#39;tet4&#39;</span><span class="p">:</span>
-        <span class="n">elgeotype</span><span class="o">=</span><span class="mi">6</span>
     <span class="n">writeBCsets</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">bcsets</span><span class="p">,</span> <span class="n">elgeotype</span><span class="p">)</span>
     <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mesh exported to  &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span><span class="o">%</span><span class="n">fil</span><span class="p">)</span></div>
@@ -325,9 +314,8 @@
     <span class="sd">&quot;&quot;&quot;_This debug function generates a .neu file for each element type&quot;&quot;&quot;</span>
 
     <span class="n">chdir</span><span class="p">(</span><span class="s1">&#39;~&#39;</span><span class="p">)</span>
-    <span class="n">testdir</span> <span class="o">=</span> <span class="s1">&#39;f2fluTests&#39;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">testdir</span><span class="p">):</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">testdir</span><span class="p">)</span>
+    <span class="n">testdir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span> <span class="o">/</span> <span class="s1">&#39;f2fluTests&#39;</span>
+    <span class="n">testdir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">chdir</span><span class="p">(</span><span class="n">testdir</span><span class="p">)</span>
 
     <span class="kn">from</span> <span class="nn">pyformex.simple</span> <span class="k">import</span> <span class="n">cuboid</span>
@@ -372,7 +360,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -1322,10 +1322,15 @@ If the user hits CANCEL or ESC, an empty dict is returned.</p>
 <dt id="gui.widgets.FileDialog.getFilename">
 <code class="descname">getFilename</code><span class="sig-paren">(</span><em>timeout=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#FileDialog.getFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.FileDialog.getFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask for filename(s) by user interaction.</p>
-<p>Returns the filename(s) selected by the user if the user
-accepts the selection. This is equivalent with
-<cite>self.getResults(timeout)[‘fn’]</cite>.
-Returns None if the user hits CANCEL or ESC.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Path | list of Paths | None</em> – The filename(s) selected by the user if the user accepts the
+selection. Returns None if the user hits CANCEL or ESC.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 </dd></dl>
@@ -1586,17 +1591,29 @@ it may exclude the space for docking panels).</p>
 <dt id="gui.widgets.addTimeOut">
 <code class="descclassname">gui.widgets.</code><code class="descname">addTimeOut</code><span class="sig-paren">(</span><em>widget</em>, <em>timeout=None</em>, <em>timeoutfunc=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#addTimeOut"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.addTimeOut" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a timeout to a widget.</p>
-<ul class="simple">
-<li><cite>timeoutfunc</cite> is a callable. If None it will be set to the widget’s
-<cite>timeout</cite> method if one exists.</li>
-<li><cite>timeout</cite> is a float value. If None, it will be set to to the global
-<cite>input_timeout</cite>.</li>
+<p>This enables calling a function or a widget method after a specified
+time has elapsed.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>widget</strong> (<em>QWidget</em>) – The widget to set the timeout function for.</li>
+<li><strong>timeoutfunc</strong> (<em>callable</em><em>, </em><em>optional</em>) – Function to be called after the widget times out.
+If None, and the widget has a <cite>timeout</cite> method, that will be used.</li>
+<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – The time in seconds to wait before calling the timeout function.
+If None, it will be set to to the global <code class="xref py py-attr docutils literal notranslate"><span class="pre">widgets.input_timeout</span></code>.</li>
 </ul>
-<p>If timeout is positive, a timer will be installed into the widget which
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If timeout is positive, a timer is installed into the widget which
 will call the <cite>timeoutfunc</cite> after <cite>timeout</cite> seconds have elapsed.
 The <cite>timeoutfunc</cite> can be any callable, but usually will emit a signal
 to make the widget accept or reject the input. The timeoutfunc will not
-be called is if the widget is destructed before the timer has finished.</p>
+be called if the widget is destructed before the timer has finished.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1784,7 +1801,7 @@ colors.RGBcolor</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

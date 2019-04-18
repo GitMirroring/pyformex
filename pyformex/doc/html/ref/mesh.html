@@ -506,7 +506,7 @@ TriSurface.</p>
 eltype ‘tri3’, the resulting TriSurface is fully equivalent.
 Otherwise, a triangular approximation is returned.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> – If the Mesh can not be converted to a TriSurface.</td>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Mesh can not be converted to a TriSurface.</td>
 </tr>
 </tbody>
 </table>
@@ -876,11 +876,11 @@ entity of the specified level.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<em>int</em>) – Hierarchic level of the geometric items connecting two elements:
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Hierarchic level of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
 the level of the Mesh itself make sense. Default is to consider
 nodes as the connection between elements.</li>
-<li><strong>diflevel</strong> (<em>int</em><em>, </em><em>optional</em>) – If &gt;= level, and smaller than the level of the Mesh itself,
+<li><strong>diflevel</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If &gt;= level, and smaller than the level of the Mesh itself,
 elements that have a connection of this level are removed.
 Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the
 adjacency of elements by a node but not by an edge.</li>
@@ -909,15 +909,15 @@ level is ‘point’.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<em>int</em>) – Hierarchy of the geometric items connecting two elements:
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Hierarchy of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
 the elements of the Mesh itself make sense. There are no
 connections on the upper level.</li>
-<li><strong>startat</strong> (<em>int</em><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
-<li><strong>frontinc</strong> (<em>int</em>) – Increment for the front number on each frontal step.</li>
-<li><strong>partinc</strong> (<em>int</em>) – Increment for the front number when the front gets empty and
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number when the front gets empty and
 a new part is started.</li>
-<li><strong>maxval</strong> (<em>int</em>) – Maximum frontal value. If negative (default) the walk will
+<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
@@ -1415,7 +1415,7 @@ If a string, it is an element name and only transforms to this
 element type will be considered.
 If False, no reduction of the degenerate elements will be
 attempted.</li>
-<li><strong>return_indices</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, also returns the element indices in the original
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the element indices in the original
 Mesh for all of the elements in the derived Meshes.</li>
 </ul>
 </td>
@@ -1465,57 +1465,98 @@ elements for the new element type</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.removeDegenerate">
-<code class="descname">removeDegenerate</code><span class="sig-paren">(</span><em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.removeDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.removeDegenerate" title="Permalink to this definition">¶</a></dt>
+<code class="descname">removeDegenerate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.removeDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.removeDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the degenerate elements from a Mesh.</p>
-<p>Returns a Mesh with all degenerate elements removed.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A Mesh with all degenerate elements removed.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.removeDuplicate">
 <code class="descname">removeDuplicate</code><span class="sig-paren">(</span><em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.removeDuplicate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.removeDuplicate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the duplicate elements from a Mesh.</p>
-<p>Duplicate elements are elements that consist of the same nodes,
-by default in no particular order. Setting permutations=False will
-only consider elements with the same nodes in the same order as
-duplicates.</p>
-<p>Returns a Mesh with all duplicate elements removed.</p>
+<p>Duplicate elements are elements that consist of the same nodes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Defines which permutations of the nodes are allowed while still
+considering the elements duplicates. Possible values are:</li>
+<li><strong>'none'</strong> (<em>-</em>) – must have the same value at every position in order to be considered
+duplicates;</li>
+<li><strong>'roll'</strong> (<em>-</em>) – each other by rolling are considered equal;</li>
+<li><strong>'all'</strong> (<em>-</em>) – a duplicate element. This is the default.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh with all duplicate elements removed.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.renumber">
 <code class="descname">renumber</code><span class="sig-paren">(</span><em>order='elems'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.renumber"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.renumber" title="Permalink to this definition">¶</a></dt>
 <dd><p>Renumber the nodes of a Mesh in the specified order.</p>
-<p>order is an index with length equal to the number of nodes. The
-index specifies the node number that should come at this position.
-Thus, the order values are the old node numbers on the new node
-number positions.</p>
-<p>order can also be a predefined value that will generate the node
-index automatically:</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or str) – <p>If an array, it is an index with length equal to the number of
+nodes. It should be a permutation of <code class="docutils literal notranslate"><span class="pre">arange(self.nnodes())</span></code>.
+The index specifies the node number that should come at this
+position. Thus, the order values are the old node numbers on
+the new node number positions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">order</span></code> can also be a predefined string that will generate the
+node index automatically:</p>
 <ul class="simple">
-<li>‘elems’: the nodes are number in order of their appearance in the
+<li>’elems’: the nodes are number in order of their appearance in the
 Mesh connectivity.</li>
-<li>‘random’: the nodes are numbered randomly.</li>
-<li>‘front’: the nodes are numbered in order of their frontwalk.</li>
+<li>’random’: the nodes are numbered randomly.</li>
+<li>’front’: the nodes are numbered in order of their frontwalk.</li>
 </ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A Mesh equivalent with the input, but with the nodes numbered
+differently.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.reorder">
 <code class="descname">reorder</code><span class="sig-paren">(</span><em>order='nodes'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.reorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.reorder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reorder the elements of a Mesh.</p>
-<p>Parameters:</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or str) – <p>If an array, it is a permutation of the numbers in
+<code class="docutils literal notranslate"><span class="pre">arange(self.nelems())</span></code>, specifying the requested order of
+the elements.</p>
+<p><code class="docutils literal notranslate"><span class="pre">order</span></code> can also be one of the following predefined strings:</p>
 <ul class="simple">
-<li><cite>order</cite>: either a 1-D integer array with a permutation of
-<code class="docutils literal notranslate"><span class="pre">arange(self.nelems())</span></code>, specifying the requested order, or one of
-the following predefined strings:<ul>
-<li>‘nodes’: order the elements in increasing node number order.</li>
-<li>‘random’: number the elements in a random order.</li>
-<li>‘reverse’: number the elements in reverse order.</li>
+<li>’nodes’: order the elements in increasing node number order.</li>
+<li>’random’: number the elements in a random order.</li>
+<li>’reverse’: number the elements in reverse order.</li>
 </ul>
-</li>
-</ul>
-<p>Returns a Mesh equivalent with self but with the elements ordered as
-specified.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A Mesh equivalent with self but with the elements ordered as
+specified.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -1523,15 +1564,24 @@ specified.</p>
 <code class="descname">connectedElements</code><span class="sig-paren">(</span><em>startat</em>, <em>mask</em>, <em>level=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.connectedElements"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.connectedElements" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the elements reachable from startat.</p>
 <p>Finds the elements which can be reached from startat by walking along
-a mask (a subset of elements). Walking is possible over nodes, edges or faces,
-as specified in level.</p>
-<ul class="simple">
-<li><cite>startat</cite>: int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int.</li>
-<li><cite>level</cite>: int. Specify how elements can be reached:
-via node (0), edge (1) or face (2).</li>
-<li><cite>mask</cite>: a boolean array or index flagging the elements
-which are to be considered walkable.</li>
+a mask (a subset of elements). Walking is possible over nodes, edges
+or faces, as specified in level.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>startat</strong> (int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int.) – The starting element number(s).</li>
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Specifies how elements can be reached: via node (0), edge (1)
+or face (2).</li>
+<li><strong>mask</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, bool or int.) – Flags the elements that are considered walkable. It is an int array
+with the walkable element numbers, or a bool array flagging the
+these elements with a value True.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -1623,7 +1673,7 @@ elements. It can be anything that is acceptable as input for
 <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</li>
 <li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the extrusion: either a global axis
 number or a direction vector.</li>
-<li><strong>length</strong> (<em>float</em>) – The length of the extrusion, measured along the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</li>
+<li><strong>length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The length of the extrusion, measured along the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</li>
 </ul>
 </td>
 </tr>
@@ -1931,7 +1981,7 @@ not fuse them.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>seed0</strong> (<em>int</em><em> or </em><em>list of floats</em>) – The subdivisions along the first parametric direction of the element.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – The subdivisions along the first parametric direction of the element.
 If an int, the subdivisions will be equally spaced between 0 and 1</td>
 </tr>
 </tbody>
@@ -2157,7 +2207,7 @@ border mesh).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

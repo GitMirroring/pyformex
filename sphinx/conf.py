@@ -766,12 +766,11 @@ napoleon_use_rtype = False
 
 # intersphinx settings
 intersphinx_mapping ={
-#    'python': ('http://docs.python.org/3', None),
+    'python': ('http://docs.python.org/3', None),
     'numpy': ('http://docs.scipy.org/doc/numpy', None),
 #    'scipy': ('http://docs.scipy.org/doc/scipy/reference', None),
 #    'matplotlib': ('http://matplotlib.sourceforge.net', None),
 }
-#{'numpy': ('https://docs.scipy.org/doc/numpy-1.12.0/reference', None)}
 
 # linkcode config
 def linkcode_resolve(domain, info):

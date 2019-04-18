@@ -222,15 +222,39 @@ in the accepted images.</p>
 if all accepted images have the same size.</p>
 </dd></dl>
 
-<dl class="attribute">
-<dt id="plugins.imagearray.DicomStack.pydicom">
-<code class="descname">pydicom</code><em class="property"> = &lt;module 'pydicom' from '/usr/lib/python3/dist-packages/pydicom/__init__.py'&gt;</em><a class="headerlink" href="#plugins.imagearray.DicomStack.pydicom" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <div class="section" id="functions-defined-in-module-plugins-imagearray">
 <h2>46.1. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="plugins.imagearray.image2array">
+<code class="descclassname">plugins.imagearray.</code><code class="descname">image2array</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#image2array"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.image2array" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read an image file into a numpy array.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of the file containing the image.</li>
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – If provided, the image will be converted to the specified mode.
+The mode is a string defining the color channels to be returned.
+Typical values are ‘1’ (black/white), ‘L’ (grayscale),
+‘LA’ (gray with alpha), ‘RGB’ (three colors),
+‘RGBA’ (three colors plus alpha).
+Default is to return the image as it is stored.</li>
+<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the vertical axis will be inverted. This is the default,
+because image scanlines are stored from top to bottom, while opengl
+uses a vertical axis running from bottom to top. Set this to False
+when using images as fonts in <code class="xref py py-class docutils literal notranslate"><span class="pre">FontTexture</span></code>, because the
+FontTexture engine itself takes account of the top-down image
+storage.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
 <dl class="function">
 <dt id="plugins.imagearray.resizeImage">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">resizeImage</code><span class="sig-paren">(</span><em>image</em>, <em>w=0</em>, <em>h=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#resizeImage"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.resizeImage" title="Permalink to this definition">¶</a></dt>
@@ -424,7 +448,7 @@ downwards, use flip=False.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

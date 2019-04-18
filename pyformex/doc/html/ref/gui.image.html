@@ -160,11 +160,11 @@ If the supplied extension is empty, the default format ‘png’ is returned.</p
 
 <dl class="function">
 <dt id="gui.image.save_canvas">
-<code class="descclassname">gui.image.</code><code class="descname">save_canvas</code><span class="sig-paren">(</span><em>canvas</em>, <em>fn</em>, <em>fmt='png'</em>, <em>quality=-1</em>, <em>size=None</em>, <em>alpha=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/image.html#save_canvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.image.save_canvas" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.image.</code><code class="descname">save_canvas</code><span class="sig-paren">(</span><em>canvas</em>, <em>fn</em>, <em>fmt=None</em>, <em>quality=-1</em>, <em>size=None</em>, <em>alpha=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/image.html#save_canvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.image.save_canvas" title="Permalink to this definition">¶</a></dt>
 <dd><p>Save the rendering on canvas as an image file.</p>
 <p>canvas specifies the qtcanvas rendering window.
 fn is the name of the file
-fmt is the image file format</p>
+fmt is the image file format. The default is taken from the filename.</p>
 </dd></dl>
 
 <dl class="function">
@@ -191,7 +191,8 @@ and crop to canvas rectangle.</p>
 <dt id="gui.image.save">
 <code class="descclassname">gui.image.</code><code class="descname">save</code><span class="sig-paren">(</span><em>filename=None</em>, <em>window=False</em>, <em>multi=False</em>, <em>hotkey=True</em>, <em>autosave=False</em>, <em>border=False</em>, <em>grab=False</em>, <em>format=None</em>, <em>quality=-1</em>, <em>size=None</em>, <em>verbose=False</em>, <em>alpha=True</em>, <em>rootcrop=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/image.html#save"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.image.save" title="Permalink to this definition">¶</a></dt>
 <dd><p>Saves an image to file or Starts/stops multisave mode.</p>
-<p>With a filename and multi==False (default), the current viewport rendering
+<blockquote>
+<div><p>With a filename and multi==False (default), the current viewport rendering
 is saved to the named file.</p>
 <p>With a filename and multi==True, multisave mode is started.
 Without a filename, multisave mode is turned off.
@@ -215,17 +216,22 @@ If autosave is True, a new image will be saved on each execution of
 the ‘draw’ function.
 If neither hotkey nor autosave are True, images can only be saved by
 executing the saveNext() function from a script.</p>
-<p>If no format is specified, it is derived from the filename extension.
-fmt should be one of the valid formats as returned by imageFormats()</p>
-<p>If verbose=True, error/warnings are activated. This is usually done when
+</div></blockquote>
+<dl class="docutils">
+<dt>If no format is specified, it is derived from the filename extension.</dt>
+<dd><p class="first">fmt should be one of the valid formats as returned by imageFormats()</p>
+<p class="last">If verbose=True, error/warnings are activated. This is usually done when
 this function is called from the GUI.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="function">
 <dt id="gui.image.saveImage">
 <code class="descclassname">gui.image.</code><code class="descname">saveImage</code><span class="sig-paren">(</span><em>filename=None</em>, <em>window=False</em>, <em>multi=False</em>, <em>hotkey=True</em>, <em>autosave=False</em>, <em>border=False</em>, <em>grab=False</em>, <em>format=None</em>, <em>quality=-1</em>, <em>size=None</em>, <em>verbose=False</em>, <em>alpha=True</em>, <em>rootcrop=None</em><span class="sig-paren">)</span><a class="headerlink" href="#gui.image.saveImage" title="Permalink to this definition">¶</a></dt>
 <dd><p>Saves an image to file or Starts/stops multisave mode.</p>
-<p>With a filename and multi==False (default), the current viewport rendering
+<blockquote>
+<div><p>With a filename and multi==False (default), the current viewport rendering
 is saved to the named file.</p>
 <p>With a filename and multi==True, multisave mode is started.
 Without a filename, multisave mode is turned off.
@@ -249,10 +255,14 @@ If autosave is True, a new image will be saved on each execution of
 the ‘draw’ function.
 If neither hotkey nor autosave are True, images can only be saved by
 executing the saveNext() function from a script.</p>
-<p>If no format is specified, it is derived from the filename extension.
-fmt should be one of the valid formats as returned by imageFormats()</p>
-<p>If verbose=True, error/warnings are activated. This is usually done when
+</div></blockquote>
+<dl class="docutils">
+<dt>If no format is specified, it is derived from the filename extension.</dt>
+<dd><p class="first">fmt should be one of the valid formats as returned by imageFormats()</p>
+<p class="last">If verbose=True, error/warnings are activated. This is usually done when
 this function is called from the GUI.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="function">
@@ -358,7 +368,7 @@ each extra keyword parameter will be translated to an option
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

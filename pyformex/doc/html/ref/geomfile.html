@@ -145,34 +145,41 @@ As a reminder, warning is written when opening the file in append mode.</p>
 <p>The <cite>filename</cite>, <cite>mode</cite>, <cite>compr</cite>, <cite>level</cite> and <cite>delete_temp</cite> arguments are
 passed to the utils.File class. See <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal notranslate"><span class="pre">utils.File</span></code></a> for more
 details.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>filename</cite>: string: the name of the file to open.
-If the file name ends with ‘.gz’ or ‘.bz2’, transparent (de)compression
-will be used, as provided by the <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal notranslate"><span class="pre">utils.File</span></code></a> class.</li>
-<li><cite>mode</cite>: one of ‘rb’, ‘wb’ or ‘ab’: specifies that the file should be
-opened in read, write or append mode. If omitted, an
-existing file will be opened in read mode and a non-existing in write
-mode. Opening an existing file in ‘wb’ mode will overwrite the file,
-while opening it in ‘ab’ mode will allow to append to the file.</li>
-<li><cite>compr</cite>: string, one of ‘gz’ or ‘bz2’: identifies the compression
-algorithm to be used: gzip or bzip2. If the file name is ending with
-‘.gz’ or ‘.bz2’, <cite>compr</cite> is set automatically from the extension.</li>
-<li><cite>level</cite>: an integer from 1..9: gzip/bzip2 compression level.
-Higher values result in smaller files, but require longer compression
-times. The default of 5 gives already a fairly good compression ratio.</li>
-<li><cite>delete_temp</cite>: bool: if True (default), the temporary files needed to
-do the (de)compression are deleted when the GeometryFile is closed.</li>
-<li><cite>sep</cite>: string: separator string to be used when writing numpy arrays
-to the file. An empty string will make the arrays being written in
-binary format. Any other string will force text mode, and the <cite>sep</cite>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of the file to open. If the file name ends with ‘.gz’ or
+‘.bz2’, transparent (de)compression will be used, as provided by
+the <a class="reference internal" href="utils.html#utils.File" title="utils.File"><code class="xref py py-class docutils literal notranslate"><span class="pre">utils.File</span></code></a> class.</li>
+<li><strong>mode</strong> (<em>'rb'</em><em>, </em><em>'wb'</em><em> or </em><em>'ab'</em>) – Specifies that the file should be opened in read, write or append mode
+respectively. If omitted, an existing file will be opened in read mode
+and a non-existing in write mode. Opening an existing file in ‘wb’ mode
+will overwrite the file, while opening it in ‘ab’ mode will allow to
+append to the file.</li>
+<li><strong>compr</strong> (<em>'gz'</em><em> or </em><em>'bz2'</em>) – The compression type to be used: gzip or bzip2. If the file name is
+ending with ‘.gz’ or ‘.bz2’, this is set automatically from the
+suffix.</li>
+<li><strong>level</strong> (<em>int 1..9</em>) – Compression level for gzip/bzip2. Higher values result in smaller
+files, but require longer compression times. The default of 5 gives
+already a fairly good compression ratio.</li>
+<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the temporary files needed to do the (de)compression
+are deleted when the GeometryFile is closed.</li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Separator string to be used when writing numpy arrays to the file.
+An empty string will make the arrays being written in
+binary format. Any other string will force text mode, and the <code class="docutils literal notranslate"><span class="pre">sep</span></code>
 string is used as a separator between subsequent array elements.
 See also <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.</li>
-<li><cite>ifmt</cite> and <cite>ffmt</cite> are present for historical and development reasons,
-but currently inactive.</li>
-<li><cite>version</cite>: if specified, write according to old version standard.
-Available: ‘1.9’, ‘2.0’, ‘2.1’(default)</li>
+<li><strong>ifmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Format for integer items when writing in text mode.</li>
+<li><strong>ffmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Format for float items when writing in test mode.</li>
+<li><strong>version</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Version of PGF format to use when writing. Currently available are
+‘1.9’, ‘2.0’, ‘2.1’. The default is ‘2.1’.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 <dl class="method">
 <dt id="geomfile.GeometryFile.readline">
 <code class="descname">readline</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readline" title="Permalink to this definition">¶</a></dt>
@@ -527,7 +534,7 @@ be skipped.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

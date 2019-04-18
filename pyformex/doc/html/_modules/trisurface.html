@@ -126,10 +126,11 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">fileread</span><span class="p">,</span> <span class="n">filewrite</span><span class="p">,</span> <span class="n">geomtools</span><span class="p">,</span> <span class="n">inertia</span><span class="p">,</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span><span class="p">,</span> <span class="n">connectedLineElems</span>
@@ -144,12 +145,8 @@
 <span class="c1">#   not in Debian package: gtssplit gtscoarsen gtsrefine gtssmooth gtsinside</span>
 <span class="c1">#</span>
 
-<span class="c1"># Conversion of surface file formats</span>
-
-
-
 <span class="c1">#</span>
-<span class="c1"># BV: the following functions have to be checked for their need</span>
+<span class="c1"># TODO: the following functions have to be checked for their need</span>
 <span class="c1"># and opportunity, and replaced by more general infrastrucuture</span>
 <span class="c1">#</span>
 <div class="viewcode-block" id="adjacencyArrays"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.adjacencyArrays">[docs]</a><span class="k">def</span> <span class="nf">adjacencyArrays</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span><span class="n">nsteps</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
@@ -220,38 +217,57 @@
 <span class="c1"># TODO: this should unzip compressed input files and zip compressed output</span>
 <span class="c1">#</span>
 <div class="viewcode-block" id="stlConvert"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.stlConvert">[docs]</a><span class="k">def</span> <span class="nf">stlConvert</span><span class="p">(</span><span class="n">stlname</span><span class="p">,</span><span class="n">outname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">options</span><span class="o">=</span><span class="s1">&#39;-d&#39;</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Transform an .stl file to .off or .gts or binary .stl format.</span>
+    <span class="sd">&quot;&quot;&quot;Convert an .stl file to .off or .gts or binary .stl format.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    stlname: :term:`path_like`</span>
+<span class="sd">        Name of an existing .stl file (either ascii or binary).</span>
+<span class="sd">    outname: str or Path</span>
+<span class="sd">        Name or suffix of the output file. The suffix defines the format</span>
+<span class="sd">        and should be one of &#39;.off&#39;, &#39;.gts&#39;, &#39;.stl&#39;, &#39;.stla&#39;, or .stlb&#39;.</span>
+<span class="sd">        If a suffix only is given (other than &#39;.stl&#39;), then the outname</span>
+<span class="sd">        will be constructed by changing the suffix of the input ``stlname``.</span>
+<span class="sd">        If not specified, the suffix of the configuration variable</span>
+<span class="sd">        &#39;surface/stlread&#39; is used.</span>
+<span class="sd">    binary: bool</span>
+<span class="sd">        Only used if the extension of ``outname`` is &#39;.stl&#39;. Defines whether</span>
+<span class="sd">        the output format is a binary or ascii STL format.</span>
+<span class="sd">    options: str</span>
 
-<span class="sd">    - `stlname`: name of an existing .stl file (either ascii or binary).</span>
-<span class="sd">    - `outname`: name of the output file. The extension defines the format</span>
-<span class="sd">      and should be one of &#39;.off&#39;, &#39;.gts&#39;, &#39;.stl&#39;, &#39;.stla&#39;, or .stlb&#39;.</span>
-<span class="sd">      As a convenience, if a file extension only is given (other than &#39;.stl&#39;),</span>
-<span class="sd">      then the outname will be constructed by changing the extension of the</span>
-<span class="sd">      input `stlname`.</span>
-<span class="sd">    - `binary`: if the extension of `outname` is &#39;.stl&#39;, defines whether</span>
-<span class="sd">      the output format is a binary or ascii STL format.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    outname: Path</span>
+<span class="sd">        The name of the output file.</span>
+<span class="sd">    status: int</span>
+<span class="sd">        The exit status (0 if succesfull) of the conversion program.</span>
+<span class="sd">    stdout: str</span>
+<span class="sd">        The output of running the conversion program or a</span>
+<span class="sd">        &#39;file is already up to date&#39; message.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
 <span class="sd">    If the outname file exists and its mtime is more recent than the stlname,</span>
-<span class="sd">    the outname file is considered uptodate and the conversion program will</span>
+<span class="sd">    the outname file is considered up to date and the conversion program will</span>
 <span class="sd">    not be run.</span>
 
 <span class="sd">    The conversion program will be choosen depending on the extension.</span>
 <span class="sd">    This uses the external commands &#39;admesh&#39; or &#39;stl2gts&#39;.</span>
 
-<span class="sd">    The return value is a tuple of the output file name, the conversion</span>
-<span class="sd">    program exit code (0 if succesful) and the stdout of the conversion</span>
-<span class="sd">    program (or a &#39;file is already uptodate&#39; message).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">outname</span><span class="p">:</span>
-        <span class="n">outname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;surface/stlread&#39;</span><span class="p">]</span> <span class="c1"># &#39;.off&#39;</span>
-    <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
-        <span class="n">outname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">changeExt</span><span class="p">(</span><span class="n">stlname</span><span class="p">,</span> <span class="n">outname</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">outname</span><span class="p">)</span> <span class="ow">and</span> <span class="n">utils</span><span class="o">.</span><span class="n">mtime</span><span class="p">(</span><span class="n">stlname</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">utils</span><span class="o">.</span><span class="n">mtime</span><span class="p">(</span><span class="n">outname</span><span class="p">):</span>
+    <span class="n">stlname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">stlname</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">outname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;surface/stlread&#39;</span><span class="p">]</span>
+    <span class="n">outname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">outname</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span> <span class="ow">and</span> <span class="n">outname</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
+        <span class="c1"># It is considered as a suffix only</span>
+        <span class="n">outname</span> <span class="o">=</span> <span class="n">stlname</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">outname</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">==</span> <span class="n">stlname</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;stlname and outname resolve to the same file&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">stlname</span><span class="o">.</span><span class="n">mtime</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">outname</span><span class="o">.</span><span class="n">mtime</span><span class="p">():</span>
         <span class="k">return</span> <span class="n">outname</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;File &#39;</span><span class="si">%s</span><span class="s2">&#39; seems to be up to date&quot;</span> <span class="o">%</span> <span class="n">outname</span>
 
-    <span class="n">ftype</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypeFromExt</span><span class="p">(</span><span class="n">outname</span><span class="p">)</span>
+    <span class="n">ftype</span> <span class="o">=</span> <span class="n">outname</span><span class="o">.</span><span class="n">ftype</span>
     <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;stl&#39;</span> <span class="ow">and</span> <span class="n">binary</span><span class="p">:</span>
         <span class="n">ftype</span> <span class="o">=</span> <span class="s1">&#39;stlb&#39;</span>
 
@@ -272,8 +288,8 @@
     <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">outname</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span></div>
 
-<span class="c1"># Input of surface file formats</span>
 
+<span class="c1"># Input of surface file formats</span>
 
 <div class="viewcode-block" id="read_stl"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.read_stl">[docs]</a><span class="k">def</span> <span class="nf">read_stl</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">intermediate</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a surface from .stl file.</span>
@@ -292,7 +308,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">()</span>
 
-    <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypeComprFromExt</span><span class="p">(</span><span class="n">ofn</span><span class="p">)</span>
+    <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">ofn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">fileread</span><span class="o">.</span><span class="n">read_off</span><span class="p">(</span><span class="n">ofn</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
@@ -320,6 +336,7 @@
     <span class="n">p</span> <span class="o">=</span> <span class="n">coords</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">averageNormals</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">atNodes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="c1"># double-precision: this will allow us to check the sign of the angles</span>
+    <span class="c1"># BV: why is double precision needed to check a sign???</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">float64</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">float64</span><span class="p">)</span>
     <span class="n">vp</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">adj</span><span class="p">]</span> <span class="o">-</span> <span class="n">p</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">]</span>
@@ -374,13 +391,13 @@
     <span class="n">k1</span> <span class="o">=</span> <span class="n">H</span><span class="o">+</span><span class="n">sqrt</span><span class="p">(</span><span class="n">H</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">K</span><span class="p">)</span>
     <span class="n">k2</span> <span class="o">=</span> <span class="n">H</span><span class="o">-</span><span class="n">sqrt</span><span class="p">(</span><span class="n">H</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">K</span><span class="p">)</span>
     <span class="n">theta0</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">arcsin</span><span class="p">(</span><span class="n">b</span><span class="o">/</span><span class="p">(</span><span class="n">k2</span><span class="o">-</span><span class="n">k1</span><span class="p">))</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">apply_along_axis</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">k2</span><span class="o">-</span><span class="n">k1</span><span class="p">)</span><span class="o">*</span><span class="n">cos</span><span class="p">(</span><span class="n">theta0</span><span class="p">)</span><span class="o">*</span><span class="n">sin</span><span class="p">(</span><span class="n">theta0</span><span class="p">))</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">apply_along_axis</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">k2</span><span class="o">-</span><span class="n">k1</span><span class="p">)</span><span class="o">*</span><span class="n">cos</span><span class="p">(</span><span class="n">theta0</span><span class="p">)</span><span class="o">*</span><span class="n">sin</span><span class="p">(</span><span class="n">theta0</span><span class="p">))</span>
     <span class="n">theta0</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">pi</span><span class="o">-</span><span class="n">theta0</span><span class="p">[</span><span class="n">w</span><span class="p">]</span>
     <span class="n">e1</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta0</span><span class="p">)[:,</span> <span class="n">newaxis</span><span class="p">]</span><span class="o">*</span><span class="n">tmax1</span><span class="o">+</span><span class="n">sin</span><span class="p">(</span><span class="n">theta0</span><span class="p">)[:,</span> <span class="n">newaxis</span><span class="p">]</span><span class="o">*</span><span class="n">tmax2</span>
     <span class="n">e2</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta0</span><span class="p">)[:,</span> <span class="n">newaxis</span><span class="p">]</span><span class="o">*</span><span class="n">tmax2</span><span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">theta0</span><span class="p">)[:,</span> <span class="n">newaxis</span><span class="p">]</span><span class="o">*</span><span class="n">tmax1</span>
     <span class="c1"># calculate the shape index and curvedness</span>
     <span class="n">S</span> <span class="o">=</span> <span class="mf">2.</span><span class="o">/</span><span class="n">pi</span><span class="o">*</span><span class="n">arctan</span><span class="p">((</span><span class="n">k1</span><span class="o">+</span><span class="n">k2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">k1</span><span class="o">-</span><span class="n">k2</span><span class="p">))</span>
-    <span class="n">C</span> <span class="o">=</span> <span class="n">square</span><span class="p">((</span><span class="n">k1</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">k2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">((</span><span class="n">k1</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">k2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">K</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">k1</span><span class="p">,</span> <span class="n">k2</span><span class="p">,</span> <span class="n">e1</span><span class="p">,</span> <span class="n">e2</span></div>
 
 
@@ -388,43 +405,54 @@
 
 
 <div class="viewcode-block" id="fillBorder"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.fillBorder">[docs]</a><span class="k">def</span> <span class="nf">fillBorder</span><span class="p">(</span><span class="n">border</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Create a surface inside a given closed border line.</span>
+    <span class="sd">&quot;&quot;&quot;Create a triangulated surface inside a given closed polygonal line.</span>
 
-<span class="sd">    The border line is a closed polygonal line and can be specified as</span>
-<span class="sd">    one of the following:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    border: :class:`PolyLine`, :class:`Mesh` or :class:`Coords`</span>
+<span class="sd">        A closed polygonal line that forms the border of the triangulated</span>
+<span class="sd">        surface to be created. The polygon does not have to be planar.</span>
+<span class="sd">        The line can be provided as one of the following:</span>
 
-<span class="sd">    - a closed PolyLine,</span>
-<span class="sd">    - a 2-plex Mesh, with a Connectivity table such that the elements</span>
-<span class="sd">      in order form a closed polyline,</span>
-<span class="sd">    - a simple Coords specifying the subsequent vertices of the polygonal</span>
-<span class="sd">      border line.</span>
+<span class="sd">        - a closed PolyLine,</span>
+<span class="sd">        - a 2-plex Mesh, with a Connectivity table such that the elements</span>
+<span class="sd">          in the specified order form a closed polyline,</span>
+<span class="sd">        - a simple Coords holding the subsequent vertices of the polygonal</span>
+<span class="sd">          border line.</span>
+<span class="sd">    method: str</span>
+<span class="sd">        Specifies the algorithm to be used to fill the polygon. Currently</span>
+<span class="sd">        available are:</span>
 
-<span class="sd">    The return value is a TriSurface filling the hole inside the border.</span>
+<span class="sd">        - &#39;radial&#39;: this method adds a central point and connects all border</span>
+<span class="sd">          segments with the center to create triangles.</span>
+<span class="sd">        - &#39;border&#39;: this method creates subsequent triangles by connecting the</span>
+<span class="sd">          endpoints of two consecutive border segments and thus works its way</span>
+<span class="sd">          inwards until the hole is closed. Triangles are created at the line</span>
+<span class="sd">          segments that form the smallest angle.</span>
 
-<span class="sd">    There are currently two fill methods available:</span>
+<span class="sd">        See also Notes below.</span>
 
-<span class="sd">    - &#39;radial&#39;: this method adds a central point and connects all border</span>
-<span class="sd">      segments with the center to create triangles.</span>
-<span class="sd">    - &#39;border&#39;: this method creates subsequent triangles by connecting the</span>
-<span class="sd">      endpoints of two consecutive border segments and thus works its way</span>
-<span class="sd">      inwards until the hole is closed. Triangles are created at the line</span>
-<span class="sd">      segments that form the smallest angle.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    TriSurface</span>
+<span class="sd">        A TriSurface filling the hole inside the border.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
 <span class="sd">    The &#39;radial&#39; method produces nice results if the border is relative smooth,</span>
 <span class="sd">    nearly convex and nearly planar. It adds an extra point though, which may</span>
 <span class="sd">    be unwanted. On irregular 3D borders there is a high change that the</span>
-<span class="sd">    result contains intersecting triangles.</span>
+<span class="sd">    resulting TriSurface contains intersecting triangles.</span>
 
-<span class="sd">    This &#39;border&#39; method is slower on large borders, does not introduce any</span>
+<span class="sd">    The &#39;border&#39; method is slower on large borders, does not introduce any</span>
 <span class="sd">    new point and has a better chance of avoiding intersecting triangles</span>
 <span class="sd">    on irregular 3D borders.</span>
 
-<span class="sd">    The resulting surface can be checked for intersecting triangles by the</span>
+<span class="sd">    The resulting surface can be checked for intersecting triangles with the</span>
 <span class="sd">    :meth:`check` method.</span>
 
-<span class="sd">    .. note :: Because the &#39;border&#39; does not create any new points, the</span>
-<span class="sd">      returned surface will use the same point coordinate array as the input</span>
-<span class="sd">      object.</span>
+<span class="sd">    Because the &#39;border&#39; does not create any new points, the returned surface</span>
+<span class="sd">    can use the same point coordinate array as the input object.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.plugins.curve</span> <span class="k">import</span> <span class="n">PolyLine</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">border</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">)</span> <span class="ow">and</span> <span class="n">border</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span><span class="o">==</span><span class="mi">2</span><span class="p">:</span>
@@ -442,7 +470,7 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a 2-plex Mesh, a PolyLine or a Coords array as first argument&quot;</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">elems</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">elems</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
     <span class="n">n</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
@@ -450,17 +478,18 @@
 
     <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;radial&#39;</span><span class="p">:</span>
         <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">coords</span><span class="p">,</span> <span class="n">coords</span><span class="o">.</span><span class="n">center</span><span class="p">()])</span>
-        <span class="n">elems</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">elems</span><span class="p">,</span> <span class="n">roll</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">n</span><span class="o">*</span><span class="n">ones</span><span class="p">(</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)])</span>
+        <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">elems</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                                 <span class="n">n</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)])</span>
 
     <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;border&#39;</span><span class="p">:</span>
         <span class="c1"># creating elems array at once (more efficient than appending)</span>
-        <span class="n">tri</span> <span class="o">=</span> <span class="o">-</span><span class="n">ones</span><span class="p">((</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
+        <span class="n">tri</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span>
         <span class="c1"># compute all internal angles</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[</span><span class="n">elems</span><span class="p">]</span>
-        <span class="n">e</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-        <span class="n">c</span> <span class="o">=</span> <span class="n">vectorPairCosAngle</span><span class="p">(</span><span class="n">roll</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">v</span><span class="p">)</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">vectorPairCosAngle</span><span class="p">(</span><span class="n">roll</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">v</span><span class="p">)</span>
         <span class="c1"># loop in order of smallest angles</span>
         <span class="n">itri</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
@@ -472,29 +501,29 @@
             <span class="c1"># remove the point j of triangle i,j,k</span>
             <span class="c1"># recompute adjacent angles of edge i,k</span>
             <span class="n">ii</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
-            <span class="n">v1</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">([</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">ii</span><span class="p">]],</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="p">])</span>
-            <span class="n">v2</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">([</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="p">])</span>
-            <span class="n">cnew</span> <span class="o">=</span> <span class="n">vectorPairCosAngle</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span>
-            <span class="n">c</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">concatenate</span><span class="p">([</span><span class="n">cnew</span><span class="p">,</span> <span class="n">roll</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">3</span><span class="p">:]]),</span> <span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">e</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">roll</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">j</span><span class="p">)</span>
+            <span class="n">v1</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">([</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">ii</span><span class="p">]],</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="p">])</span>
+            <span class="n">v2</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">([</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="p">])</span>
+            <span class="n">cnew</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">vectorPairCosAngle</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">cnew</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">3</span><span class="p">:]]),</span> <span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">j</span><span class="p">)</span>
             <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span>
             <span class="n">itri</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="n">tri</span><span class="p">[</span><span class="n">itri</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span>
         <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[</span><span class="n">tri</span><span class="p">]</span>
 
     <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;planar&#39;</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">polygon</span> <span class="k">as</span> <span class="n">pg</span>
+        <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">polygon</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[</span><span class="n">elems</span><span class="p">]</span>
-        <span class="n">e</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
         <span class="k">if</span> <span class="nb">dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="nb">dir</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">smallestDirection</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
-        <span class="n">X</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">projected</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">Polygon</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">X</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">projected</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">Polygon</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
             <span class="n">P</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
-            <span class="n">e</span> <span class="o">=</span> <span class="n">reverseAxis</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">reverseAxis</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="n">S</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">fill</span><span class="p">()</span>
         <span class="n">e</span> <span class="o">=</span> <span class="n">e</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
         <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[</span><span class="n">e</span><span class="p">]</span>
@@ -511,20 +540,25 @@
 <div class="viewcode-block" id="TriSurface"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface">[docs]</a><span class="k">class</span> <span class="nc">TriSurface</span><span class="p">(</span><span class="n">Mesh</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A class representing a triangulated 3D surface.</span>
 
-<span class="sd">    The surface contains `ntri` triangles, each having 3 vertices with</span>
-<span class="sd">    3 coordinates. The surface can be initialized from one of the following:</span>
+<span class="sd">    A triangulated surface is a surface consisting of a collection of</span>
+<span class="sd">    triangles. The TriSurface is subclassed from :class:`Mesh` with a</span>
+<span class="sd">    fixed plexitude 3.</span>
+<span class="sd">    The surface contains `ntri` triangles and `nedg` edges. Each triangle</span>
+<span class="sd">    has 3 vertices with 3 coordinates. The total number of vertices is</span>
+<span class="sd">    `ncoords`.</span>
+<span class="sd">    The TriSurface can be initialized from one of the following sets of data:</span>
 
-<span class="sd">    - a (ntri,3,3) shaped array of floats</span>
+<span class="sd">    - an (ntri,3,3) shaped array of floats</span>
 <span class="sd">    - a Formex with plexitude 3</span>
 <span class="sd">    - a Mesh with plexitude 3</span>
 <span class="sd">    - an (ncoords,3) float array of vertex coordinates and</span>
 <span class="sd">      an (ntri,3) integer array of vertex numbers</span>
 <span class="sd">    - an (ncoords,3) float array of vertex coordinates,</span>
-<span class="sd">      an (nedges,2) integer array of vertex numbers,</span>
+<span class="sd">      an (nedg,2) integer array of vertex numbers,</span>
 <span class="sd">      an (ntri,3) integer array of edges numbers.</span>
 
-<span class="sd">    Additionally, a keyword argument prop= may be specified to</span>
-<span class="sd">    set property values.</span>
+<span class="sd">    Additionally, a keyword argument ``prop`` may be provided to</span>
+<span class="sd">    specify property values, as in :class:`Mesh`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;intersectionWithLines&#39;</span> <span class="p">]</span>
@@ -724,10 +758,11 @@
 <span class="sd">        The file type can be specified explicitely to handle file names</span>
 <span class="sd">        where the extension does not directly specify the file type.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ftype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypeComprFromExt</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypeComprFromExt</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span>
+            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">fileread</span><span class="o">.</span><span class="n">read_off</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
@@ -768,10 +803,11 @@
 <span class="sd">        to force ascii or binary STL format.</span>
 <span class="sd">        The color is only useful for &#39;stlb&#39; format.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ftype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypeComprFromExt</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypeComprFromExt</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span>
+            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Compressed surface export is not active (yet)&quot;</span><span class="p">)</span>
@@ -874,19 +910,6 @@
         <span class="k">return</span> <span class="n">I</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.curvature"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.curvature">[docs]</a>    <span class="k">def</span> <span class="nf">curvature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the curvature parameters at the nodes.</span>
-
-<span class="sd">        This uses the nodes that are connected to the node via a shortest</span>
-<span class="sd">        path of &#39;neighbours&#39; edges.</span>
-<span class="sd">        Eight values are returned: the Gaussian and mean curvature, the</span>
-<span class="sd">        shape index, the curvedness, the principal curvatures and the</span>
-<span class="sd">        principal directions.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">curv</span> <span class="o">=</span> <span class="n">curvature</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">(),</span> <span class="n">neighbours</span><span class="o">=</span><span class="n">neighbours</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">curv</span></div>
-
-
 <div class="viewcode-block" id="TriSurface.inertia"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inertia">[docs]</a>    <span class="k">def</span> <span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">volume</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return inertia related quantities of the surface.</span>
 
@@ -907,6 +930,19 @@
             <span class="n">I</span><span class="o">.</span><span class="n">mass</span> <span class="o">*=</span> <span class="n">density</span>
             <span class="n">I</span> <span class="o">*=</span> <span class="n">density</span>
             <span class="k">return</span> <span class="n">I</span></div>
+
+
+<div class="viewcode-block" id="TriSurface.curvature"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.curvature">[docs]</a>    <span class="k">def</span> <span class="nf">curvature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the curvature parameters at the nodes.</span>
+
+<span class="sd">        This uses the nodes that are connected to the node via a shortest</span>
+<span class="sd">        path of &#39;neighbours&#39; edges.</span>
+<span class="sd">        Eight values are returned: the Gaussian and mean curvature, the</span>
+<span class="sd">        shape index, the curvedness, the principal curvatures and the</span>
+<span class="sd">        principal directions.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">curv</span> <span class="o">=</span> <span class="n">curvature</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">(),</span> <span class="n">neighbours</span><span class="o">=</span><span class="n">neighbours</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">curv</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.surfaceType"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.surfaceType">[docs]</a>    <span class="k">def</span> <span class="nf">surfaceType</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -971,10 +1007,15 @@
 <div class="viewcode-block" id="TriSurface.nonManifoldEdgesFaces"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.nonManifoldEdgesFaces">[docs]</a>    <span class="k">def</span> <span class="nf">nonManifoldEdgesFaces</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the non-manifold edges and faces.</span>
 
-<span class="sd">        Returns a tuple of:</span>
+<span class="sd">        Non-manifold edges are edges that are connected to more than</span>
+<span class="sd">        two faces.</span>
 
-<span class="sd">        - the list of edges that connect 3 or more faces,</span>
-<span class="sd">        - the list of faces connected to any of these edges.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        edges: list of int</span>
+<span class="sd">            The list of non-manifold edges.</span>
+<span class="sd">        faces: list of int</span>
+<span class="sd">            The list of faces connected to any of the non-manifold edges.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">conn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edgeConnections</span><span class="p">()</span>
         <span class="n">ed</span> <span class="o">=</span> <span class="p">(</span><span class="n">conn</span><span class="o">!=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">2</span>
@@ -2198,82 +2239,87 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># Protect against impossible file handling for empty surfaces</span>
             <span class="k">return</span> <span class="bp">self</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.stl&#39;</span><span class="p">)</span>
-        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.off&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;stl&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fixing surface while converting to OFF format </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">stlConvert</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading result from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">S</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">outwards</span> <span class="ow">and</span> <span class="n">S</span><span class="o">.</span><span class="n">isClosedManifold</span><span class="p">()</span> <span class="ow">and</span> <span class="n">S</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.</span><span class="p">:</span>
-            <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
-
-        <span class="k">return</span> <span class="n">S</span></div>
+        <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.stl&#39;</span>
+            <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.off&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;stl&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fixing surface while converting to OFF format </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
+            <span class="n">stlConvert</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading result from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="n">S</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">outwards</span> <span class="ow">and</span> <span class="n">S</span><span class="o">.</span><span class="n">isClosedManifold</span><span class="p">()</span> <span class="ow">and</span> <span class="n">S</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.</span><span class="p">:</span>
+                <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">S</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.check"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.check">[docs]</a>    <span class="k">def</span> <span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">matched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Check the surface using gtscheck.</span>
 
-<span class="sd">        Uses `gtscheck` to check whether the surface is an orientable,</span>
-<span class="sd">        non self-intersecting manifold.</span>
-
+<span class="sd">        Uses the external program `gtscheck` to check whether the surface</span>
+<span class="sd">        is an orientable, non self-intersecting manifold.</span>
 <span class="sd">        This is a necessary condition for using the `gts` methods:</span>
-<span class="sd">        split, coarsen, refine, boolean. (Additionally, the surface should be</span>
-<span class="sd">        closed, wich can be checked with :meth:`isClosedManifold`).</span>
+<span class="sd">        split, coarsen, refine, boolean. Additionally, the surface should be</span>
+<span class="sd">        closed: this can be checked with :meth:`isClosedManifold`.</span>
 
-<span class="sd">        Returns a tuple of:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        matched: bool</span>
+<span class="sd">            If True, self intersecting triangles are returned as element</span>
+<span class="sd">            indices of self. This is the default. If False, the self</span>
+<span class="sd">            intersecting triangles are returned as a separate TriSurface.</span>
+<span class="sd">        verbose: bool</span>
+<span class="sd">            If True, prints the statistics reported by the gtscheck</span>
+<span class="sd">            command.</span>
 
-<span class="sd">        - an integer return code with the value:</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        status: int</span>
+<span class="sd">            Return code from the checking program. One of the following:</span>
 
-<span class="sd">          - 0: the surface is an orientable, non self-intersecting manifold.</span>
-<span class="sd">          - 1: the created GTS file is invalid: this should normally not occur.</span>
-<span class="sd">          - 2: the surface is not an orientable manifold. This may be due to</span>
-<span class="sd">            misoriented normals. The :meth:`fixNormals` and :meth:`reverse`</span>
-<span class="sd">            methods may be used to help fixing the problem in such case.</span>
-<span class="sd">          - 3: the surface is an orientable manifold but is</span>
-<span class="sd">            self-intersecting. The self intersecting triangles are returned as</span>
-<span class="sd">            the second return value.</span>
+<span class="sd">            - 0: the surface is an orientable, non self-intersecting manifold.</span>
+<span class="sd">            - 1: the created GTS file is invalid: this should normally not occur.</span>
+<span class="sd">            - 2: the surface is not an orientable manifold. This may be due to</span>
+<span class="sd">              misoriented normals. The :meth:`fixNormals` and :meth:`reverse`</span>
+<span class="sd">              methods may be used to help fixing the problem in such case.</span>
+<span class="sd">            - 3: the surface is an orientable manifold but is</span>
+<span class="sd">              self-intersecting. The self intersecting triangles are returned as</span>
+<span class="sd">              the second return value.</span>
 
-<span class="sd">        - the intersecting triangles in the case of a return code 3, else None.</span>
-<span class="sd">          If matched==True, intersecting triangles are returned as element</span>
-<span class="sd">          indices of self, otherwise as a separate TriSurface object.</span>
+<span class="sd">        intersect: None | list of ints | TriSurface</span>
+<span class="sd">            None in case of a ``status`` 0, 1 or 2. For ``status`` value 3,</span>
+<span class="sd">            returns the self intersecting triangles as a list of element</span>
+<span class="sd">            numbers (if ``matched`` is True) or as a TriSurface (if ``matched``</span>
+<span class="sd">            is False).</span>
 
-<span class="sd">        If verbose is True, prints the statistics reported by the gtscheck</span>
-<span class="sd">        command.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;gtscheck -v&quot;</span><span class="p">,</span><span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;The surface is an orientable non self-intersecting manifold&#39;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="o">==</span><span class="mi">2</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;The surface is not an orientable manifold (this may be due to badly oriented normals)&#39;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="o">==</span><span class="mi">3</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;The surface is an orientable manifold but is self-intersecting&#39;</span><span class="p">)</span>
-            <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-            <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-            <span class="n">Si</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">matched</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">matchCentroids</span><span class="p">(</span><span class="n">Si</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;gtscheck -v&quot;</span><span class="p">,</span><span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;The surface is an orientable non self-intersecting manifold&#39;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="o">==</span><span class="mi">2</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;The surface is not an orientable manifold (this may be due to badly oriented normals)&#39;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="o">==</span><span class="mi">3</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;The surface is an orientable manifold but is self-intersecting&#39;</span><span class="p">)</span>
+                <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;intersect.gts&#39;</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+                    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+                <span class="n">Si</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">matched</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">matchCentroids</span><span class="p">(</span><span class="n">Si</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">Si</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">Si</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Status of gtscheck not understood&#39;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span></div>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Status of gtscheck not understood&#39;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.split"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.split">[docs]</a>    <span class="k">def</span> <span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">base</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2287,51 +2333,61 @@
 <span class="sd">        This method creates a series of files with given base name,</span>
 <span class="sd">        each file contains a single connected manifold.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;gtssplit -v </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">base</span>
-        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Splitting with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
-        <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; &lt; </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">tmp</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span></div>
-        <span class="c1">#</span>
-        <span class="c1"># TODO: WE SHOULD READ THIS FILES BACK !!!</span>
-        <span class="c1">#</span>
+        <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing surface to file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+            <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;gtssplit -v </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">base</span>
+            <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Splitting with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span></div>
+            <span class="c1">#</span>
+            <span class="c1"># TODO: WE SHOULD READ THESE FILES BACK !!!</span>
+            <span class="c1">#</span>
 
 
 <div class="viewcode-block" id="TriSurface.coarsen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.coarsen">[docs]</a>    <span class="k">def</span> <span class="nf">coarsen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">min_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">max_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                 <span class="n">mid_vertex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">length_cost</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_fold</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
                 <span class="n">volume_weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">boundary_weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">shape_weight</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
                 <span class="n">progressive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Coarsen the surface using gtscoarsen.</span>
+        <span class="sd">&quot;&quot;&quot;Coarsen a surface using gtscoarsen.</span>
 
 <span class="sd">        Construct a coarsened version of the surface.</span>
 <span class="sd">        This uses the external program `gtscoarsen`. The surface</span>
 <span class="sd">        should be a closed orientable non-intersecting manifold.</span>
 <span class="sd">        Use the :meth:`check` method to find out.</span>
 
-<span class="sd">        Parameters:</span>
-
-<span class="sd">        - `min_edges`: int: stops the coarsening process if the number of</span>
-<span class="sd">          edges was to fall below it</span>
-<span class="sd">        - `max_cost`: float: stops the coarsening process if the cost of</span>
-<span class="sd">          collapsing an edge is larger</span>
-<span class="sd">        - `mid_vertex`: boolean: use midvertex as replacement vertex instead</span>
-<span class="sd">          of the default, which is a volume optimized point</span>
-<span class="sd">        - `length_cost`: boolean: use length^2 as cost function instead of the</span>
-<span class="sd">          default optimized point cost</span>
-<span class="sd">        - `max_fold`: float: maximum fold angle in degrees</span>
-<span class="sd">        - `volume_weight`: float: weight used for volume optimization</span>
-<span class="sd">        - `boundary_weight`: float: weight used for boundary optimization</span>
-<span class="sd">        - `shape_weight`: float: weight used for shape optimization</span>
-<span class="sd">        - `progressive`: boolean: write progressive surface file</span>
-<span class="sd">        - `log`: boolean: log the evolution of the cost</span>
-<span class="sd">        - `verbose`: boolean: print statistics about the surface</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        min_edges: int</span>
+<span class="sd">            Stop the coarsening process if the number of edges was to fall</span>
+<span class="sd">            below it.</span>
+<span class="sd">        max_cost: float</span>
+<span class="sd">            Stop the coarsening process if the cost of collapsing an edge is</span>
+<span class="sd">            larger than the specified value.</span>
+<span class="sd">        mid_vertex: bool</span>
+<span class="sd">            Use midvertex as replacement vertex instead of the default, which</span>
+<span class="sd">            is a volume optimized point.</span>
+<span class="sd">        length_cost: bool</span>
+<span class="sd">            Use length^2 as cost function instead of the default optimized</span>
+<span class="sd">            point cost.</span>
+<span class="sd">        max_fold: float</span>
+<span class="sd">             Maximum fold angle in degrees.</span>
+<span class="sd">        volume_weight: float</span>
+<span class="sd">            Weight used for volume optimization.</span>
+<span class="sd">        boundary_weight: float</span>
+<span class="sd">            Weight used for boundary optimization.</span>
+<span class="sd">        shape_weight: float</span>
+<span class="sd">            Weight used for shape optimization.</span>
+<span class="sd">        progressive: bool</span>
+<span class="sd">            If True, write progressive surface file.</span>
+<span class="sd">        log: bool</span>
+<span class="sd">            If Trye, log the evolution of the cost.</span>
+<span class="sd">        verbose: bool</span>
+<span class="sd">            If True, print statistics about the surface.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">min_edges</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">max_cost</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">min_edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nedges</span><span class="p">()</span> <span class="o">//</span> <span class="mi">2</span>
@@ -2355,19 +2411,18 @@
             <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -L&#39;</span>
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
             <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Coarsening with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading coarsened model from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">S</span></div>
+        <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
+            <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface1.gts&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Coarsening with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading coarsened model from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.gts_refine"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.gts_refine">[docs]</a>    <span class="k">def</span> <span class="nf">gts_refine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">max_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">min_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2376,19 +2431,20 @@
 <span class="sd">        Refining a TriSurface means increasing the number of triangles and</span>
 <span class="sd">        reducing their size, while keeping the changes to the modeled surface</span>
 <span class="sd">        minimal.</span>
-<span class="sd">        Construct a refined version of the surface.</span>
 <span class="sd">        This uses the external program `gtsrefine`. The surface</span>
 <span class="sd">        should be a closed orientable non-intersecting manifold.</span>
 <span class="sd">        Use the :meth:`check` method to find out.</span>
 
-<span class="sd">        Parameters:</span>
-
-<span class="sd">        - `max_edges`: int: stop the refining process if the number of</span>
-<span class="sd">          edges exceeds this value</span>
-<span class="sd">        - `min_cost`: float: stop the refining process if the cost of refining</span>
-<span class="sd">          an edge is smaller</span>
-<span class="sd">        - `log`: boolean: log the evolution of the cost</span>
-<span class="sd">        - `verbose`: boolean: print statistics about the surface</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        max_edges: int</span>
+<span class="sd">            Stop the refining process if the number of edges exceeds this value.</span>
+<span class="sd">        min_cost: float</span>
+<span class="sd">            Stop the refining process if the cost of refining an edge is smaller.</span>
+<span class="sd">        log: bool</span>
+<span class="sd">            If True, log the evolution of the cost.</span>
+<span class="sd">        verbose: bool</span>
+<span class="sd">            If True, print statistics about the surface.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">max_edges</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">min_cost</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">max_edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nedges</span><span class="p">()</span> <span class="o">*</span> <span class="mi">2</span>
@@ -2401,19 +2457,18 @@
             <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -L&#39;</span>
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
             <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Refining with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading refined model from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">S</span></div>
+        <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
+            <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface1.gts&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Refining with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading refined model from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.gts_smooth"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.gts_smooth">[docs]</a>    <span class="k">def</span> <span class="nf">gts_smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2424,13 +2479,20 @@
 <span class="sd">        should be a closed orientable non-intersecting manifold.</span>
 <span class="sd">        Use the :meth:`check` method to find out.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        lambda_value: float</span>
+<span class="sd">            Laplacian filter parameter.</span>
+<span class="sd">        iterations: int</span>
+<span class="sd">            Number of iterations.</span>
+<span class="sd">        verbose: bool</span>
+<span class="sd">            If True, print statistics about the surface.</span>
 
-<span class="sd">        - `lambda_value`: float: Laplacian filter parameter</span>
-<span class="sd">        - `iterations`: int: number of iterations</span>
-<span class="sd">        - `verbose`: boolean: print statistics about the surface</span>
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        smoothLowPass</span>
+<span class="sd">        smoothLaplaceHC</span>
 
-<span class="sd">        See also: :meth:`smoothLowPass`, :meth:`smoothLaplaceHC`</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;gtssmooth&#39;</span>
 <span class="c1">#        if fold_smoothing:</span>
@@ -2438,38 +2500,44 @@
         <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; </span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">lambda_value</span><span class="p">,</span> <span class="n">iterations</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
             <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempName</span><span class="p">(</span><span class="s1">&#39;.gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Smoothing with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading smoothed model from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">S</span></div>
+        <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
+            <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface1.gts&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Writing temp file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Smoothing with command</span><span class="se">\n</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading smoothed model from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">tmp1</span><span class="p">)</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp1</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">S</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.inside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pts</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span><span class="n">tol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Test which of the points pts are inside the surface.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        pts: :term_`coords_like`</span>
+<span class="sd">            The points to check agains the surface.</span>
+<span class="sd">        method`: str</span>
+<span class="sd">            Method to be used for the detection. Depending on</span>
+<span class="sd">            the software you have installed the following are possible:</span>
 
-<span class="sd">        - `pts`: a Coords or compatible.</span>
-<span class="sd">        - `method`: string: method to be used for the detection. Depending on</span>
-<span class="sd">          the software you have installed the following are possible:</span>
+<span class="sd">            - &#39;gts&#39;: provided by pyformex-extra (default)</span>
+<span class="sd">            - &#39;vtk&#39;: provided by python-vtk (slower)</span>
 
-<span class="sd">          - &#39;gts&#39;: provided by pyformex-extra</span>
-<span class="sd">          - &#39;vtk&#39;: provided by python-vtk (slower)</span>
+<span class="sd">        tol: float</span>
+<span class="sd">            Tolerance on equality of floating point values.</span>
 
-<span class="sd">        - `tol`: tolerance on equality of floating point values</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            The indices of the points that are inside the surface.</span>
+<span class="sd">            The indices refer to the onedimensional list</span>
+<span class="sd">            of points as obtained from Coords(pts).points().</span>
 
-<span class="sd">        Returns an integer array with the indices of the points that are</span>
-<span class="sd">        inside the surface. The indices refer to the onedimensional list</span>
-<span class="sd">        of points as obtained from pts.points().</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">pts</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">points</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
@@ -2480,35 +2548,47 @@
             <span class="k">return</span> <span class="n">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">tol</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">outside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">complement</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span><span class="n">pts</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">))</span>
+<div class="viewcode-block" id="TriSurface.outside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.outside">[docs]</a>    <span class="k">def</span> <span class="nf">outside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Returns the points outside the surface.</span>
+
+<span class="sd">        This is the complement of :meth:`inside`. See there for</span>
+<span class="sd">        parameters and return value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">complement</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span><span class="n">pts</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.voxelize"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.voxelize">[docs]</a>    <span class="k">def</span> <span class="nf">voxelize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span><span class="n">return_formex</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Voxelize the volume inside a closed surface.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        n: int or (int, int, int)</span>
+<span class="sd">            Resolution, i.e. number of voxel cells to use along the three axes.</span>
+<span class="sd">            If a single int is specified, the number of cells will be adapted</span>
+<span class="sd">            according to the surface&#39;s :meth:`sizes` (as the voxel cells are</span>
+<span class="sd">            always cubes). The specified number of voxels will be used along the</span>
+<span class="sd">            largest direction.</span>
+<span class="sd">        bbox: float or (point,point)</span>
+<span class="sd">            Defines the bounding box of the volume that needs to be voxelized.</span>
+<span class="sd">            A float specifies a relative amount to add to the surface&#39;s bounding</span>
+<span class="sd">            box. Note that this defines the bounding box of the centers of the</span>
+<span class="sd">            voxels.</span>
+<span class="sd">        return_formex: bool</span>
+<span class="sd">            If True, also returns a Formex with the centers of the voxels.</span>
 
-<span class="sd">        - `n`: int or (int, int, int): resolution, i.e. number of voxel cells</span>
-<span class="sd">          to use along the three axes.</span>
-<span class="sd">          If a single int is specified, the number of cells will be adapted</span>
-<span class="sd">          according to the surface&#39;s :meth:`sizes` (as the voxel cells are</span>
-<span class="sd">          always cubes). The specified number of voxels will be use along the</span>
-<span class="sd">          largest direction.</span>
-<span class="sd">        - `bbox`: float or (point,point): defines the bounding box of the volume</span>
-<span class="sd">          that needs to be voxelized. A float specifies a relative amount to add</span>
-<span class="sd">          to the surface&#39;s bounding box. Note that this defines the bounding box</span>
-<span class="sd">          of the centers of the voxels.</span>
-<span class="sd">        - `return_formex`: bool; if True, also returns a Formex with the centers</span>
-<span class="sd">          of the voxels.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        voxels: int array (nz,ny,nx)</span>
+<span class="sd">            The array has a value 1 for the voxels whose center is inside the</span>
+<span class="sd">            surface, else 0.</span>
+<span class="sd">        centers: Formex</span>
+<span class="sd">            A plex-1 Formex with the centers of the voxels, and property values</span>
+<span class="sd">            0 or 1 if the point is respectively outside or inside the surface.</span>
+<span class="sd">            The voxel cell ordering in the Formex is z-direction first, then y,</span>
+<span class="sd">            then x.</span>
 
-<span class="sd">        Returns an int array of shape (nz,ny,nx) with value 1 for the voxels</span>
-<span class="sd">        whose center is inside the surface, else 0.</span>
-<span class="sd">        If `return_formex` is True, also returns a plex-1 Formex with the</span>
-<span class="sd">        centers of the voxels , and property values 0 or 1 if the point is</span>
-<span class="sd">        respectively outside or inside the surface. The voxel cell ordering</span>
-<span class="sd">        in the Formex is z-direction first, then y, then x.</span>
-
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
 <span class="sd">        See also example Voxelize, for saving the voxel values in a stack</span>
 <span class="sd">        of binary images.</span>
 
@@ -2538,30 +2618,56 @@
         <span class="k">return</span> <span class="n">vox</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.tetgen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.tetgen">[docs]</a>    <span class="k">def</span> <span class="nf">tetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">quality</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">format</span><span class="o">=</span><span class="s1">&#39;.off&#39;</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create a tetrahedral mesh inside the surface</span>
+<div class="viewcode-block" id="TriSurface.tetgen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.tetgen">[docs]</a>    <span class="k">def</span> <span class="nf">tetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">quality</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span><span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Create a tetrahedral mesh inside the surface.</span>
 
-<span class="sd">        - `quality`: if True, the output will be a quality mesh</span>
-<span class="sd">          The circumradius-to-shortest-edge ratio can be constrained by</span>
-<span class="sd">          specifying a float value for quality (default is 2.0)</span>
-<span class="sd">          - `volume`: float: applies a maximum tetrahedron volume constraint</span>
-<span class="sd">        - `filename`: if specified, the surface model will be saved on this</span>
-<span class="sd">          file and the tetgen models will be named likewise. If unspecified,</span>
-<span class="sd">          temporary file names will be used.</span>
+<span class="sd">        This uses :func:`~plugins.tetgen.tetMesh` to generate a quality</span>
+<span class="sd">        tetrahedral mesh inside the surface. The surface should be a closed</span>
+<span class="sd">        manifold.</span>
 
-<span class="sd">        If the creation of the tetrahedral model is succesful, the</span>
-<span class="sd">        resulting tetrahedral mesh is returned.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        quality: float</span>
+<span class="sd">            The quality of the output tetrahedral mesh. The value is a</span>
+<span class="sd">            constraint on the circumradius-to-shortest-edge ratio. The</span>
+<span class="sd">            default (2.0) already provides a high quality mesh. Providing</span>
+<span class="sd">            a larger value will reduce quality but increase speed. With</span>
+<span class="sd">            quality=None, no quality constraint will be imposed.</span>
+<span class="sd">        volume: float, optional</span>
+<span class="sd">            If provided, applies a maximum tetrahedron volume constraint.</span>
+<span class="sd">        filename: :term:`path_like`</span>
+<span class="sd">            Specifies where the intermediate files will be stored.</span>
+<span class="sd">            The default will use a temporary directory which will be destroyed</span>
+<span class="sd">            after return. If the path of an existing directory is provided,</span>
+<span class="sd">            the files will be stored in that directory with a name &#39;surface.off&#39;</span>
+<span class="sd">            for the original surface model and files &#39;surface.1.*&#39; for the</span>
+<span class="sd">            generated tetrahedral model (in tetgen format).</span>
+<span class="sd">            If the path does not exist or is an existing file, the parent</span>
+<span class="sd">            directory should exist and files are stored with the given</span>
+<span class="sd">            file name as base. Existing files will be silently overwritten.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A tetrahedral Mesh (eltype=&#39;tet4&#39;) filling the input surface,</span>
+<span class="sd">            provided the :func:`~plugins.tetgen.tetMesh` function finished</span>
+<span class="sd">            succesfully.</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">tetgen</span>
         <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">outputdir</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">tempDir</span><span class="p">()</span>
-            <span class="n">fn</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outputdir</span><span class="p">,</span> <span class="s1">&#39;surface&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="nb">format</span>
+            <span class="n">tmpdir</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span>
+            <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmpdir</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">/</span> <span class="s1">&#39;surface.off&#39;</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">fn</span> <span class="o">=</span> <span class="n">filename</span>
+            <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">filename</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                <span class="n">fn</span> <span class="o">=</span> <span class="n">filename</span> <span class="o">/</span> <span class="s1">&#39;surface.off&#39;</span>
+            <span class="k">elif</span> <span class="n">filename</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="n">fn</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.off&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid filename specified: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">tetgen</span><span class="o">.</span><span class="n">tetMesh</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">removeTree</span><span class="p">(</span><span class="n">outputdir</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;tetgen.ele&#39;</span><span class="p">]</span></div>
 
 
@@ -2571,94 +2677,7 @@
 
 
 <span class="c1">##########################################################################</span>
-<span class="c1">################# Non-member and obsolete functions ######################</span>
-
-
-<div class="viewcode-block" id="find_row"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.find_row">[docs]</a><span class="k">def</span> <span class="nf">find_row</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span><span class="n">row</span><span class="p">,</span><span class="n">nmatch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Find all rows in matrix matching given row.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">nmatch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">nmatch</span> <span class="o">=</span> <span class="n">mat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">where</span><span class="p">((</span><span class="n">mat</span> <span class="o">==</span> <span class="n">row</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">nmatch</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="find_nodes"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.find_nodes">[docs]</a><span class="k">def</span> <span class="nf">find_nodes</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">coords</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Find nodes with given coordinates in a node set.</span>
-
-<span class="sd">    nodes is a (nnodes,3) float array of coordinates.</span>
-<span class="sd">    coords is a (npts,3) float array of coordinates.</span>
-
-<span class="sd">    Returns a (n,) integer array with ALL the node numbers matching EXACTLY</span>
-<span class="sd">    ALL the coordinates of ANY of the given points.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">concatenate</span><span class="p">([</span> <span class="n">find_row</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coords</span><span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="find_first_nodes"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.find_first_nodes">[docs]</a><span class="k">def</span> <span class="nf">find_first_nodes</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">coords</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Find nodes with given coordinates in a node set.</span>
-
-<span class="sd">    nodes is a (nnodes,3) float array of coordinates.</span>
-<span class="sd">    coords is a (npts,3) float array of coordinates.</span>
-
-<span class="sd">    Returns a (n,) integer array with THE FIRST node number matching EXACTLY</span>
-<span class="sd">    ALL the coordinates of EACH of the given points.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="p">[</span> <span class="n">find_row</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coords</span> <span class="p">]</span>
-    <span class="k">return</span> <span class="n">array</span><span class="p">([</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span> <span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="find_triangles"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.find_triangles">[docs]</a><span class="k">def</span> <span class="nf">find_triangles</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">triangles</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Find triangles with given node numbers in a surface mesh.</span>
-
-<span class="sd">    elems is a (nelems,3) integer array of triangles.</span>
-<span class="sd">    triangles is a (ntri,3) integer array of triangles to find.</span>
-
-<span class="sd">    Returns a (ntri,) integer array with the triangles numbers.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">magic</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mi">1</span>
-
-    <span class="n">mag1</span> <span class="o">=</span> <span class="n">enmagic3</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">magic</span><span class="p">)</span>
-    <span class="n">mag2</span> <span class="o">=</span> <span class="n">enmagic3</span><span class="p">(</span><span class="n">triangles</span><span class="p">,</span> <span class="n">magic</span><span class="p">)</span>
-
-    <span class="n">nelems</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">srt</span> <span class="o">=</span> <span class="n">mag1</span><span class="o">.</span><span class="n">argsort</span><span class="p">()</span>
-    <span class="n">old</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">nelems</span><span class="p">)[</span><span class="n">srt</span><span class="p">]</span>
-    <span class="n">mag1</span> <span class="o">=</span> <span class="n">mag1</span><span class="p">[</span><span class="n">srt</span><span class="p">]</span>
-    <span class="n">pos</span> <span class="o">=</span> <span class="n">mag1</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">mag2</span><span class="p">)</span>
-    <span class="n">tri</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">mag1</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="o">==</span><span class="n">mag2</span><span class="p">,</span> <span class="n">old</span><span class="p">[</span><span class="n">pos</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">tri</span></div>
-
-
-<div class="viewcode-block" id="remove_triangles"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.remove_triangles">[docs]</a><span class="k">def</span> <span class="nf">remove_triangles</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">remove</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Remove triangles from a surface mesh.</span>
-
-<span class="sd">    elems is a (nelems,3) integer array of triangles.</span>
-<span class="sd">    remove is a (nremove,3) integer array of triangles to remove.</span>
-
-<span class="sd">    Returns a (nelems-nremove,3) integer array with the triangles of</span>
-<span class="sd">    nelems where the triangles of remove have been removed.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Removing </span><span class="si">%s</span><span class="s2"> out of </span><span class="si">%s</span><span class="s2"> triangles&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">remove</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-    <span class="n">magic</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mi">1</span>
-
-    <span class="n">mag1</span> <span class="o">=</span> <span class="n">enmagic3</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">magic</span><span class="p">)</span>
-    <span class="n">mag2</span> <span class="o">=</span> <span class="n">enmagic3</span><span class="p">(</span><span class="n">remove</span><span class="p">,</span> <span class="n">magic</span><span class="p">)</span>
-
-    <span class="n">mag1</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-    <span class="n">mag2</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-
-    <span class="n">nelems</span> <span class="o">=</span> <span class="n">mag1</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-
-    <span class="n">pos</span> <span class="o">=</span> <span class="n">mag1</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">mag2</span><span class="p">)</span>
-    <span class="n">mag1</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-    <span class="n">mag1</span> <span class="o">=</span> <span class="n">mag1</span><span class="p">[</span><span class="n">mag1</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]</span>
-
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">demagic3</span><span class="p">(</span><span class="n">mag1</span><span class="p">,</span> <span class="n">magic</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Actually removed </span><span class="si">%s</span><span class="s2"> triangles, leaving </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nelems</span><span class="o">-</span><span class="n">mag1</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-
-    <span class="k">return</span> <span class="n">elems</span></div>
-
-
-<span class="c1">####### Deprecated function #######################</span>
+<span class="c1">####### Deprecated functions #######################</span>
 
 
 <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.Sphere&#39;</span><span class="p">,</span><span class="s1">&#39;simple.sphere&#39;</span><span class="p">)</span>
@@ -2729,7 +2748,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

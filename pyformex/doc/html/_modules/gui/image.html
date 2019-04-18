@@ -127,14 +127,13 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
+<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-
-<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtGui</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui.qtutils</span> <span class="k">import</span> <span class="n">relPos</span>
-<span class="kn">import</span> <span class="nn">os</span>
 
 
 <span class="c1"># The image formats recognized by pyFormex</span>
@@ -243,12 +242,12 @@
 
 <span class="c1">##### LOW LEVEL FUNCTIONS ##########</span>
 
-<div class="viewcode-block" id="save_canvas"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save_canvas">[docs]</a><span class="k">def</span> <span class="nf">save_canvas</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span><span class="n">fn</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;png&#39;</span><span class="p">,</span><span class="n">quality</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="save_canvas"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save_canvas">[docs]</a><span class="k">def</span> <span class="nf">save_canvas</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span><span class="n">fn</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">quality</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Save the rendering on canvas as an image file.</span>
 
 <span class="sd">    canvas specifies the qtcanvas rendering window.</span>
 <span class="sd">    fn is the name of the file</span>
-<span class="sd">    fmt is the image file format</span>
+<span class="sd">    fmt is the image file format. The default is taken from the filename.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># make sure we have the current content displayed (on top)</span>
     <span class="n">canvas</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>
@@ -256,6 +255,9 @@
     <span class="n">canvas</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
 
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">lsuffix</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">image_formats_qt</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Image format can be saved by Qt&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -287,16 +289,14 @@
 
     <span class="k">elif</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">image_formats_fromeps</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Image format can be converted from eps&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
-        <span class="n">fneps</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;.eps&#39;</span>
-        <span class="n">delete</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fneps</span><span class="p">)</span>
+        <span class="n">tmpeps</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.eps&#39;</span><span class="p">)</span>
+        <span class="n">fneps</span> <span class="o">=</span> <span class="n">tmpeps</span><span class="o">.</span><span class="n">path</span>
         <span class="n">save_PS</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span> <span class="n">fneps</span><span class="p">,</span> <span class="s1">&#39;eps&#39;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fneps</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">fneps</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;pstopnm -portrait -stdout </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">fneps</span>
             <span class="k">if</span> <span class="n">fmt</span> <span class="o">!=</span> <span class="s1">&#39;ppm&#39;</span><span class="p">:</span>
                 <span class="n">cmd</span> <span class="o">+=</span> <span class="s1">&#39;| pnmto</span><span class="si">%s</span><span class="s1"> &gt; </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
             <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">delete</span><span class="p">:</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">fneps</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">sta</span></div>
 
@@ -444,7 +444,7 @@
 <span class="sd">    If neither hotkey nor autosave are True, images can only be saved by</span>
 <span class="sd">    executing the saveNext() function from a script.</span>
 
-<span class="sd">    If no format is specified, it is derived from the filename extension.</span>
+<span class="sd"> If no format is specified, it is derived from the filename extension.</span>
 <span class="sd">    fmt should be one of the valid formats as returned by imageFormats()</span>
 
 <span class="sd">    If verbose=True, error/warnings are activated. This is usually done when</span>
@@ -467,17 +467,17 @@
     <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span>
 
-    <span class="c1">#chdir(filename)</span>
-    <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="c1"># Get/Check format</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">format</span><span class="p">:</span> <span class="c1"># is None:</span>
-        <span class="nb">format</span> <span class="o">=</span> <span class="n">checkImageFormat</span><span class="p">(</span><span class="n">imageFormatFromExt</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">format</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">lsuffix</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+    <span class="nb">format</span> <span class="o">=</span> <span class="n">checkImageFormat</span><span class="p">(</span><span class="nb">format</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">format</span><span class="p">:</span>
         <span class="k">return</span>
 
     <span class="k">if</span> <span class="n">multi</span><span class="p">:</span> <span class="c1"># Start multisave mode</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">NameSequence</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">ext</span><span class="p">)</span>
-        <span class="k">while</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">names</span><span class="o">.</span><span class="n">peek</span><span class="p">()):</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">NameSequence</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">Path</span><span class="p">(</span><span class="n">names</span><span class="o">.</span><span class="n">peek</span><span class="p">())</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="nb">next</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start multisave mode to files: </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">names</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">format</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">hotkey</span><span class="p">:</span>
@@ -580,7 +580,7 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.xpm&#39;</span><span class="p">):</span>
         <span class="n">fn</span> <span class="o">+=</span> <span class="s1">&#39;.xpm&#39;</span>
     <span class="n">save_canvas</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;xpm&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved icon to file </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved icon to file </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()))</span>
     <span class="k">if</span> <span class="n">transparent</span><span class="p">:</span>
         <span class="n">changeBackgroundColorXPM</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;None&#39;</span><span class="p">)</span></div>
 
@@ -621,22 +621,23 @@
 
 <span class="sd">    will create an animated gif &#39;output.gif&#39;.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">outfn</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span><span class="n">outfn</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Encoding </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">files</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
         <span class="n">files</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">encoder</span> <span class="o">==</span> <span class="s1">&#39;convert&#39;</span><span class="p">:</span>
-        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">+</span><span class="s1">&#39;.gif&#39;</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.gif&#39;</span><span class="p">)</span>
         <span class="n">cmd</span><span class="o">=</span> <span class="s2">&quot;convert &quot;</span><span class="o">+</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">&quot;-</span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="n">kargs</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">])</span><span class="o">+</span><span class="s2">&quot; </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">outfile</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">encoder</span> <span class="o">==</span> <span class="s1">&#39;mencoder&#39;</span><span class="p">:</span>
-        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span> <span class="o">+</span> <span class="s1">&#39;.avi&#39;</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.avi&#39;</span><span class="p">)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;mencoder </span><span class="se">\&quot;</span><span class="s2">mf://</span><span class="si">%s</span><span class="se">\&quot;</span><span class="s2"> -o </span><span class="si">%s</span><span class="s2"> -mf fps=</span><span class="si">%s</span><span class="s2"> -ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;fps&#39;</span><span class="p">],</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;vbirate&#39;</span><span class="p">])</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">+</span><span class="s1">&#39;.mp4&#39;</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">outfn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.mp4&#39;</span><span class="p">)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;ffmpeg -qscale 1 -r 1 -i </span><span class="si">%s</span><span class="s2"> output.mp4&quot;</span> <span class="o">%</span> <span class="n">files</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">outfile</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">outfile</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
     <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
 
 
@@ -688,7 +689,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

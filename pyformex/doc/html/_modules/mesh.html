@@ -139,7 +139,7 @@
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span><span class="p">,</span> <span class="n">utils</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="o">*</span>
@@ -2071,10 +2071,13 @@
             <span class="k">return</span> <span class="n">ML</span></div>
 
 
-<div class="viewcode-block" id="Mesh.removeDegenerate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.removeDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Mesh.removeDegenerate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.removeDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remove the degenerate elements from a Mesh.</span>
 
-<span class="sd">        Returns a Mesh with all degenerate elements removed.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A Mesh with all degenerate elements removed.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">deg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">testDegenerate</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">~</span><span class="n">deg</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
@@ -2083,12 +2086,26 @@
 <div class="viewcode-block" id="Mesh.removeDuplicate"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.removeDuplicate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDuplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remove the duplicate elements from a Mesh.</span>
 
-<span class="sd">        Duplicate elements are elements that consist of the same nodes,</span>
-<span class="sd">        by default in no particular order. Setting permutations=False will</span>
-<span class="sd">        only consider elements with the same nodes in the same order as</span>
-<span class="sd">        duplicates.</span>
+<span class="sd">        Duplicate elements are elements that consist of the same nodes.</span>
 
-<span class="sd">        Returns a Mesh with all duplicate elements removed.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        permutations: str</span>
+<span class="sd">            Defines which permutations of the nodes are allowed while still</span>
+<span class="sd">            considering the elements duplicates. Possible values are:</span>
+
+<span class="sd">        - &#39;none&#39;: no permutations are allowed: the node list of the elements</span>
+<span class="sd">          must have the same value at every position in order to be considered</span>
+<span class="sd">          duplicates;</span>
+<span class="sd">        - &#39;roll&#39;: rolling is allowed. Node lists that can be transformed into</span>
+<span class="sd">          each other by rolling are considered equal;</span>
+<span class="sd">        - &#39;all&#39;: any permutation of the same set of nodes will be considered</span>
+<span class="sd">          a duplicate element. This is the default.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A Mesh with all duplicate elements removed.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">uniqueRows</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span><span class="n">permutations</span><span class="p">))</span></div>
 
@@ -2096,18 +2113,29 @@
 <div class="viewcode-block" id="Mesh.renumber"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.renumber">[docs]</a>    <span class="k">def</span> <span class="nf">renumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">order</span><span class="o">=</span><span class="s1">&#39;elems&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Renumber the nodes of a Mesh in the specified order.</span>
 
-<span class="sd">        order is an index with length equal to the number of nodes. The</span>
-<span class="sd">        index specifies the node number that should come at this position.</span>
-<span class="sd">        Thus, the order values are the old node numbers on the new node</span>
-<span class="sd">        number positions.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        order: int :term:`array_like` or str</span>
+<span class="sd">            If an array, it is an index with length equal to the number of</span>
+<span class="sd">            nodes. It should be a permutation of ``arange(self.nnodes())``.</span>
+<span class="sd">            The index specifies the node number that should come at this</span>
+<span class="sd">            position. Thus, the order values are the old node numbers on</span>
+<span class="sd">            the new node number positions.</span>
 
-<span class="sd">        order can also be a predefined value that will generate the node</span>
-<span class="sd">        index automatically:</span>
+<span class="sd">            ``order`` can also be a predefined string that will generate the</span>
+<span class="sd">            node index automatically:</span>
 
-<span class="sd">        - &#39;elems&#39;: the nodes are number in order of their appearance in the</span>
-<span class="sd">          Mesh connectivity.</span>
-<span class="sd">        - &#39;random&#39;: the nodes are numbered randomly.</span>
-<span class="sd">        - &#39;front&#39;: the nodes are numbered in order of their frontwalk.</span>
+<span class="sd">            - &#39;elems&#39;: the nodes are number in order of their appearance in the</span>
+<span class="sd">              Mesh connectivity.</span>
+<span class="sd">            - &#39;random&#39;: the nodes are numbered randomly.</span>
+<span class="sd">            - &#39;front&#39;: the nodes are numbered in order of their frontwalk.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A Mesh equivalent with the input, but with the nodes numbered</span>
+<span class="sd">            differently.</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">order</span> <span class="o">==</span> <span class="s1">&#39;elems&#39;</span><span class="p">:</span>
             <span class="n">order</span> <span class="o">=</span> <span class="n">renumberIndex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
@@ -2125,18 +2153,25 @@
 <div class="viewcode-block" id="Mesh.reorder"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.reorder">[docs]</a>    <span class="k">def</span> <span class="nf">reorder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">order</span><span class="o">=</span><span class="s1">&#39;nodes&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Reorder the elements of a Mesh.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        order: :term:`array_like` or str</span>
+<span class="sd">            If an array, it is a permutation of the numbers in</span>
+<span class="sd">            ``arange(self.nelems())``, specifying the requested order of</span>
+<span class="sd">            the elements.</span>
 
-<span class="sd">        - `order`: either a 1-D integer array with a permutation of</span>
-<span class="sd">          ``arange(self.nelems())``, specifying the requested order, or one of</span>
-<span class="sd">          the following predefined strings:</span>
+<span class="sd">            ``order`` can also be one of the following predefined strings:</span>
 
-<span class="sd">          - &#39;nodes&#39;: order the elements in increasing node number order.</span>
-<span class="sd">          - &#39;random&#39;: number the elements in a random order.</span>
-<span class="sd">          - &#39;reverse&#39;: number the elements in reverse order.</span>
+<span class="sd">            - &#39;nodes&#39;: order the elements in increasing node number order.</span>
+<span class="sd">            - &#39;random&#39;: number the elements in a random order.</span>
+<span class="sd">            - &#39;reverse&#39;: number the elements in reverse order.</span>
 
-<span class="sd">        Returns a Mesh equivalent with self but with the elements ordered as</span>
-<span class="sd">        specified.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A Mesh equivalent with self but with the elements ordered as</span>
+<span class="sd">            specified.</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">reorder</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2152,14 +2187,21 @@
         <span class="sd">&quot;&quot;&quot;Return the elements reachable from startat.</span>
 
 <span class="sd">        Finds the elements which can be reached from startat by walking along</span>
-<span class="sd">        a mask (a subset of elements). Walking is possible over nodes, edges or faces,</span>
-<span class="sd">        as specified in level.</span>
+<span class="sd">        a mask (a subset of elements). Walking is possible over nodes, edges</span>
+<span class="sd">        or faces, as specified in level.</span>
 
-<span class="sd">        - `startat`: int or :term:`array_like`, int.</span>
-<span class="sd">        - `level`: int. Specify how elements can be reached:</span>
-<span class="sd">          via node (0), edge (1) or face (2).</span>
-<span class="sd">        - `mask`: a boolean array or index flagging the elements</span>
-<span class="sd">          which are to be considered walkable.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        startat: int or :term:`array_like`, int.</span>
+<span class="sd">            The starting element number(s).</span>
+<span class="sd">        level: int</span>
+<span class="sd">            Specifies how elements can be reached: via node (0), edge (1)</span>
+<span class="sd">            or face (2).</span>
+<span class="sd">        mask: :term:`array_like`, bool or int.</span>
+<span class="sd">            Flags the elements that are considered walkable. It is an int array</span>
+<span class="sd">            with the walkable element numbers, or a bool array flagging the</span>
+<span class="sd">            these elements with a value True.</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">startat</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">startat</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">intersect1d</span><span class="p">(</span><span class="n">startat</span><span class="p">,</span> <span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())))</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">startat</span><span class="p">):</span>
@@ -3231,7 +3273,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Mar 25, 2019.
+      Last updated on Apr 18, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
