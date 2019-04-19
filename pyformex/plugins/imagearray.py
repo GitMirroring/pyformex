@@ -31,7 +31,7 @@ This code was based on ideas found on the PyQwt mailing list.
 from __future__ import absolute_import, division, print_function
 
 import numpy as np
-import PIL
+import PIL.Image
 
 import pyformex as pf
 from pyformex import utils
