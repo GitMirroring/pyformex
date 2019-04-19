@@ -336,7 +336,7 @@ class Mesh(Geometry):
         from pyformex import geomtools as gt
         if normals is None:
             pass
-        elif isinstance(normals,str):
+        elif pf.isString(normals):
             if normals == 'auto':
                 normals = gt.polygonNormals(self.coords[self.elems])
             elif normals == 'avg':
@@ -1875,7 +1875,7 @@ class Mesh(Geometry):
             raise ValueError("Can not subdivide element of type '%s'" % elname)
 
         wts = mesh_wts(*ndiv)
-        lndiv = [nd if isinstance(nd, int) else len(nd)-1 for nd in ndiv]
+        lndiv = [nd if at.isInt(nd) else len(nd)-1 for nd in ndiv]
         els = mesh_els(*lndiv)
         X = self.coords[self.elems]
         U = dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
@@ -2538,7 +2538,7 @@ class Mesh(Geometry):
         if min is None and max is None:
             raise ValueError("At least one of min or max have to be specified.")
 
-        if isinstance(nodes, str):
+        if pf.isString(nodes):
             nod = arange(self.nplex())
         else:
             nod = nodes
