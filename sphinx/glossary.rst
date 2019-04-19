@@ -58,6 +58,10 @@ Glossary
         An object that holds the path name of a file or directory.
 	This includes str and pathlib.Path.
 
+    qimage_like
+        A QImage, or data that can be converted to a QImage, e.g. the name of
+        a raster image file.
+
     mapping
         A container object that supports arbitrary key lookups. Examples
 	include Python's dict, defaultdict, OrderedDict and pyFormex's

@@ -113,15 +113,20 @@ def run():
         pixar = DS.pixar(raw).astype(Float)  # TODO: Set in DicomStack
         print(pixar.shape)
         print("Data: %s (%s..%s)" % (pixar.dtype,pixar.min(),pixar.max()))
-        scale = DS.spacing()
+        scale = DS.pspacing()
+        print(scale.shape)
         origin = DS.origin()
+        print(origin.shape)
         zscale = origin[1:,2] - origin[:-1,2]
+        print(zscale.shape)
         if allcloseV(scale) and allcloseV(origin[:,:2]) and allcloseV(zscale):
-            scale = scale[0]
-            scale[2] = zscale[0]
-            print("Scale: %s " % scale)
+            spacing[:2] = scale[0]
+            spacing[2] = zscale[0]
+            print("Scale: %s " % spacing)
         else:
             print("Scale/origin is not uniform!")
+            print(DS.pspacing())
+            print(DS.zvalues())
 
         #pixar = pixar[:,:,:600]
         maxval = pixar.max()

@@ -24,9 +24,11 @@
 """Convert bitmap images into numpy arrays.
 
 This module contains functions to convert bitmap images into numpy
-arrays and vice versa.
+arrays and vice versa. There are functions to read image from file
+into arrays, and to save image arrays to files. There is even a class
+that reads a full stack of Dicom images into a 3D numpy array.
 
-This code was based on ideas found on the PyQwt mailing list.
+Some of this code was based on ideas found on the PyQwt mailing list.
 """
 from __future__ import absolute_import, division, print_function
 
@@ -49,7 +51,8 @@ if gui.bindings == 'pyside2':
 
 
 def image2array(filename,mode=None,flip=True):
-    """Read an image file into a numpy array.
+    """
+    Read an image file into a numpy array.
 
     Parameters
     ----------
@@ -80,6 +83,18 @@ def image2array(filename,mode=None,flip=True):
 
 
 def array2image(ar,filename):
+    """
+    Save an image stored in a numpy array to file.
+
+    Parameters
+    ----------
+    ar: array
+        Array holding the pixel data. This is typically an Int8 type
+        array with shape (height, width, 3) where the last axis holds
+        the RGB color data.
+    filename: :term:`path_like`
+        The name of the file where the image is to be saved.
+    """
     img = PIL.Image.fromarray(ar)
     img.save(filename)
 
@@ -100,17 +115,23 @@ def image2string(filename):
 # Handle images using QImage
 
 def resizeImage(image,w=0,h=0):
-    """Load and optionally resize an image.
+    """
+    Load and optionally resize a QImage.
 
-    Parameters:
+    Parameters
+    ----------
+    image: :term:`qimage_like`
+        QImage, or data that can be converted to a QImage, e.g. the name of
+        a raster image file.
+    w: int, optional
+        If provided and >0, the image will be resized to this width.
+    h: int, optional
+        If provided and >0, the image will be resized to this height.
 
-    - `image`: a QImage, or any data that can be converted to a QImage,
-      e.g. the name of a raster image file.
-    - `w`, `h`: requested size in pixels of the image.
-      A value <= 0 will be replaced with the corresponding actual size of
-      the image.
-
-    Returns a QImage with the requested size.
+    Returns
+    -------
+    QImage
+        A QImage with the requested size (if provided).
     """
     if not isinstance(image, QImage):
         image = QImage(image)
@@ -126,62 +147,84 @@ def resizeImage(image,w=0,h=0):
     return image
 
 
-def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=None):
-    """Transform an image to a Numpy array.
+def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
+    """
+    Transform a QImage to a :class:`numpy.ndarray`.
 
-    Parameters:
-
-    - `image`: a QImage or any data that can be converted to a QImage,
-      e.g. the name of an image file, in any of the formats supported by Qt.
-      The image can be a full color image or an indexed type. Only 32bit
-      and 8bit images are currently supported.
-    - `resize`: a tuple of two integers (width,height). Positive value will
-      force the image to be resized to this value.
-    - `order`: string with a permutation of the characters 'RGBA', defining
-      the order in which the colors are returned. Default is RGBA, so that
-      result[...,0] gives the red component. Note however that QImage stores
-      in ARGB order. You may also specify a subset of the 'RGBA' characters,
-      in which case you will only get some of the color components. An often
-      used value is 'RGB' to get the colors without the alpha value.
-    - `flip`: boolean: if True, the image scanlines are flipped upside down.
-      This is practical because image files are usually stored in top down
-      order, while OpenGL uses an upwards positive direction, requiring a
-      flip to show the image upright.
-    - `indexed`: True, False or None.
-
-      - If True, the result will be an indexed image where each pixel color
+    Parameters
+    ----------
+    image: :term:`qimage_like`
+        A QImage or any data that can be converted to a QImage,
+        e.g. the name of an image file, in any of the formats supported by Qt.
+        The image can be a full color image or an indexed type. Only 32bit
+        and 8bit images are currently supported.
+    resize: tuple of ints
+        A tuple of two integers (width,height). Positive value will
+        force the image to be resized to this value.
+    order: str
+        String with a permutation/subset of the characters 'RGBA', defining
+        the order in which the colors are returned. Default is RGBA, so that
+        result[...,0] gives the red component. Note however that QImage stores
+        in ARGB order. You may also specify a subset of the 'RGBA' characters,
+        in which case you will only get some of the color components. An often
+        used value is 'RGB' to get the colors without the alpha value.
+    flip: bool
+        If True, the image scanlines are flipped upside down.
+        This is practical because image files are usually stored in top down
+        order, while OpenGL uses an upwards positive direction, requiring a
+        flip to show the image upright.
+    indexed: bool or None.
+        If True, the result will be an indexed image where each pixel color
         is an index into a color table. Non-indexed image data will be
         converted.
 
-      - If False, the result will be a full color array specifying the color
-        of each pixel. Indexed images will be converted.
+        If False, the result will be a full color array specifying the color
+        of each pixel. Indexed images will be expanded to a full color array.
 
-      - If None (default), no conversion is done and the resulting data are
+        If None (default), no conversion is done and the resulting data are
         dependent on the image format. In all cases both a color and a
         colortable will be returned, but the latter will be None for
         non-indexed images.
 
-    - `expand`: deprecated, retained for compatibility
+    Returns
+    -------
+    colors: array
+        An int8 array with shape (height,width,ncomp), holding
+        the components of the color of each pixel. Order and number
+        of components is as specified by the ``order`` argument. The default
+        is 4 components in order 'RGBA'.
 
-    Returns:
+        This value is only returned if the image was not an indexed type
+        or if ``indexed=False`` was specified, in which case indexed images
+        will be converted to full color.
+    colorindex: array
+        An int array with shape (height,width) holding color indices into
+        ``colortable``, which stores the actual color values.
 
-    - if `indexed` is False: an int8 array with shape (height,width,4), holding
-      the 4 components of the color of each pixel. Order of the components
-      is as specified by the `order` argument. Indexed image formats will
-      be expanded to a full color array.
+        This value is only returned if the image was an indexed type
+        or if ``indexed=True`` was specified, in which case nonindexed images
+        will be converted to using color index and table.
+    colortable: array or None.
+        An int8 array with shape (ncolors,ncomp). This array stores all the
+        colors used in the image, in the order specified by ``order``
 
-    - if `indexed` is True: a tuple (colors,colortable) where colors is an
-      (height,width) shaped int array of indices into the colortable,
-      which is an int8 array with shape (ncolors,4).
+        This value is only returned if ``indexed`` is not False.
+        Its value will be None if ``indexed`` is None (default) and
+        the image was not indexed.
 
-    - if `indexed` is None (default), a tuple (colors,colortable) is returned,
-      the type of which depend on the original image format:
+    Notes
+    -----
+    This table summarizes the return values for each of the possible values
+    of the ``indexed`` argument combined with indexed or nonindexed image data:
 
-      - for indexed formats, colors is an int (height,width) array of indices
-        into the colortable, which is an int8 array with shape (ncolors,4).
+    ===============   ======================   ======================
+    arg               non-indexed image        indexed image
+    ===============   ======================   ======================
+    indexed=None      colors, None             colorindex, colortable
+    indexed=False     colors                   colors
+    indexed=True      colorindex, colortable   colorindex, colortable
+    ===============   ======================   ======================
 
-      - for non-indexed formats, colors is a full (height,width,4) array
-        and colortable is None.
     """
     if expand is not None:
         utils.warn("depr_qimage2numpy_arg")
@@ -252,17 +295,20 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None,expand=
 
 
 def numpy2qimage(array):
-        """Convert a 2D or 3D integer numpy array into a QImage
+        """
+        Convert a 2D or 3D integer numpy array into a QImage
 
-        Parameters:
+        Parameters
+        ----------
+        array: 2D or 3D int array
+            If the input array is 2D, the array is converted into a gray image.
+            If the input array is 3D, the last axis should have length 3 or 4
+            and represents the color channels in order RGB or RGBA.
 
-        - `array`: 2D or 3D int array. If the input array is 2D, the array
-          is converted into a gray image. If the input array is 3D, the last
-          axis should have length 3 or 4 and represents the color channels in
-          order RGB or RGBA.
-
-        This is equivalent with calling :func:`gray2qimage` for a 2D array
-        and rgb2qimage for a 3D array.
+        Notes
+        -----
+        This is equivalent to calling :func:`gray2qimage` for a 2D array
+        and :func:`rgb2qimage` for a 3D array.
 
         """
         if np.ndim(array) == 2:
@@ -273,15 +319,25 @@ def numpy2qimage(array):
 
 
 def gray2qimage(gray):
-        """Convert the 2D numpy array `gray` into a 8-bit QImage with a gray
-        colormap.  The first dimension represents the vertical image axis."""
+        """
+        Convert a 2D numpy array to gray QImage.
+
+        Parameters
+        ----------
+        gray: uint8 array (height,width)
+            Array with the grey values of an image with size (height,width).
+
+        Returns
+        -------
+        QImage
+            A QImage with the corresponding gray image. The image format
+            will be indexed.
+        """
         if len(gray.shape) != 2:
                 raise ValueError("gray2QImage can only convert 2D arrays")
 
         gray = np.require(gray, np.uint8, 'C')
-
         h, w = gray.shape
-
         result = QImage(gray.data, w, h, QImage.Format_Indexed8)
         result.ndarray = gray
         for i in range(256):
@@ -290,15 +346,20 @@ def gray2qimage(gray):
 
 
 def rgb2qimage(rgb):
-        """Convert the 3D numpy array into a 32-bit QImage.
+        """
+        Convert a 3D numpy array into a 32-bit QImage.
 
-        Parameters:
+        Parameters
+        ----------
+        rgb: int array (height,width,ncomp)
+            Int array with the pixel values of the image. The data can have
+            3 (RGB) or 4 (RGBA) components.
 
-        - `rgb` : (height,width,nchannels) integer array specifying the
-          pixels of an image. There can be 3 (RGB) or 4 (RGBA) channels.
-
-        Returns a QImage with size (height,width) in the format
-        RGB32 (3channel) or ARGB32 (4channel).
+        Returns
+        -------
+        QImage
+            A QImage with size (height,width) in the format
+            RGB32 (3 components) or ARGB32 (4 components).
         """
         if len(rgb.shape) != 3:
                 raise ValueError("rgb2QImage expects the first (or last) dimension to contain exactly three (R,G,B) channels")
@@ -325,21 +386,27 @@ def rgb2qimage(rgb):
 
 
 def qimage2glcolor(image,resize=(0, 0)):
-    """Convert a bitmap image to corresponding OpenGL colors.
+    """
+    Convert a bitmap image to corresponding OpenGL colors.
 
-    Parameters:
+    Parameters
+    ----------
+    image: :term:`qimage_like`
+        A QImage or any data that can be converted to a QImage,
+        e.g. the name of an image file, in any of the formats supported by Qt.
+        The image can be a full color image or an indexed type. Only 32bit
+        and 8bit images are currently supported.
+    resize: tuple of ints
+        A tuple of two integers (width,height). Positive value will
+        force the image to be resized to this value.
 
-    - `image`: a QImage or any data that can be converted to a QImage,
-      e.g. the name of an image file, in any of the formats supported by Qt.
-      The image can be a full color image or an indexed type. Only 32bit
-      and 8bit images are currently supported.
-    - `resize`: a tuple of two integers (width,height). Positive value will
-      force the image to be resized to this value.
-
-    Returns a (w,h,3) shaped array of float values in the range 0.0 to 1.0,
-    containing the OpenGL colors corresponding to the image RGB colors.
-    By default the image is flipped upside-down because the vertical
-    OpenGL axis points upwards, while bitmap images are stored downwards.
+    Returns
+    -------
+    float array (w,h,3)
+        Array of float values in the range 0.0 to 1.0,
+        containing the OpenGL colors corresponding to the image RGB colors.
+        By default the image is flipped upside-down because the vertical
+        OpenGL axis points upwards, while bitmap images are stored downwards.
     """
     c = qimage2numpy(image, resize=resize, order='RGB', flip=True, indexed=False)
     c = c.reshape(-1, 3)
@@ -348,13 +415,14 @@ def qimage2glcolor(image,resize=(0, 0)):
 
 
 def removeAlpha(qim):
-    """Remove the alpha channel from a QImage.
+    """
+    Remove the alpha component from a QImage.
 
     Directly saving a QImage grabbed from the OpenGL buffers always
     results in an image with transparency.
     See https://savannah.nongnu.org/bugs/?36995 .
 
-    This function will remove the alpha channel from the QImage, so
+    This function will remove the alpha component from the QImage, so
     that it can be saved with opaque objects.
 
     Note: we did not find a way to do this directly on the QImage,
@@ -365,17 +433,25 @@ def removeAlpha(qim):
 
 
 def saveGreyImage(a, f, flip=True):
-    """Save a 2D int array as a grey image.
+    """
+    Save a 2D int array as a grey image.
 
-    Parameters:
+    Parameters
+    ----------
+    a: int array
+        Int array (height,width) with values in the range 0..255. These are
+        the grey values of the pixels.
+    f: str
+        Name of the file to write the image to.
+    flip: bool
+        If True (default), the vertical axis is flipped, so that images are
+        stored starting at the top. If your data already have the vertical axis
+        downwards, use flip=False.
 
-    - `a`: int array (nx,ny) with values in the range 0..255. These are
-      the grey values of the pixels.
-    - `f`: filename
-    - `flip`: by default, the vertical axis is flipped, so that images are
-      stored starting at the top. If your data already have the vertical axis
-      downwards, use flip=False.
-
+    Note
+    ----
+    This stores the image as an RGB image with equal values for all
+    three color components.
     """
     a = at.checkArray(a,ndim=2,kind='u',allow='i').astype(np.uint8)
     c = np.flipud(a)
@@ -389,7 +465,13 @@ def saveGreyImage(a, f, flip=True):
 if utils.checkModule('pydicom') or pf.sphinx:
 
     class DicomStack(object):
-        """A stack of DICOM images.
+        """
+        A stack of DICOM images.
+
+        Note
+        ----
+        This class is only available if you have pydicom installed.
+
 
         The DicomStack class stores a collection of DICOM images
         and provides conversion to ndarray.
@@ -542,9 +624,22 @@ if utils.checkModule('pydicom') or pf.sphinx:
 
 
     def dicom2numpy(files):
-        """Easy conversion of a set of dicom images to a numpy array
+        """
+        Easy conversion of a set of dicom images to a numpy array.
 
-        Returns the picel array and the spacing.
+        Parameters
+        ----------
+        files: list of :term:`path_like`
+            List of file names containing the subsequent DICOM images
+            in the stack.
+            The file names should be in the correct order.
+
+        Returns
+        -------
+        pixar: int array (nfiles, height, width)
+            Pixel array with the nfiles images.
+        spacing:
+
         """
         ds = DicomStack(files)
         return ds.pixar(), ds.spacing()[0]

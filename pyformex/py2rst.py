@@ -299,7 +299,9 @@ def do_module(modname,):
         for n in attrnames:
             ship_attribute(n)
     if classes:
-        if len(classes) > 1:
+        # If the module only contains 1 single class and nothing else,
+        # omit the classes header
+        if len(classes) > 1 or attrnames or funcnames:
             ship_section_init('Classes',modname)
         for c in classes:
             do_class(*c)

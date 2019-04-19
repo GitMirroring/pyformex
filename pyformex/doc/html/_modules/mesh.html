@@ -433,7 +433,7 @@
         <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomtools</span> <span class="k">as</span> <span class="n">gt</span>
         <span class="k">if</span> <span class="n">normals</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">pass</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">normals</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
+        <span class="k">elif</span> <span class="n">pf</span><span class="o">.</span><span class="n">isString</span><span class="p">(</span><span class="n">normals</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">normals</span> <span class="o">==</span> <span class="s1">&#39;auto&#39;</span><span class="p">:</span>
                 <span class="n">normals</span> <span class="o">=</span> <span class="n">gt</span><span class="o">.</span><span class="n">polygonNormals</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">])</span>
             <span class="k">elif</span> <span class="n">normals</span> <span class="o">==</span> <span class="s1">&#39;avg&#39;</span><span class="p">:</span>
@@ -1972,7 +1972,7 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not subdivide element of type &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">elname</span><span class="p">)</span>
 
         <span class="n">wts</span> <span class="o">=</span> <span class="n">mesh_wts</span><span class="p">(</span><span class="o">*</span><span class="n">ndiv</span><span class="p">)</span>
-        <span class="n">lndiv</span> <span class="o">=</span> <span class="p">[</span><span class="n">nd</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span> <span class="k">for</span> <span class="n">nd</span> <span class="ow">in</span> <span class="n">ndiv</span><span class="p">]</span>
+        <span class="n">lndiv</span> <span class="o">=</span> <span class="p">[</span><span class="n">nd</span> <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span> <span class="k">for</span> <span class="n">nd</span> <span class="ow">in</span> <span class="n">ndiv</span><span class="p">]</span>
         <span class="n">els</span> <span class="o">=</span> <span class="n">mesh_els</span><span class="p">(</span><span class="o">*</span><span class="n">lndiv</span><span class="p">)</span>
         <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
         <span class="n">U</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">wts</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -2635,7 +2635,7 @@
         <span class="k">if</span> <span class="nb">min</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">max</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;At least one of min or max have to be specified.&quot;</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">isString</span><span class="p">(</span><span class="n">nodes</span><span class="p">):</span>
             <span class="n">nod</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nplex</span><span class="p">())</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">nod</span> <span class="o">=</span> <span class="n">nodes</span>
@@ -3273,7 +3273,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 18, 2019.
+      Last updated on Apr 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

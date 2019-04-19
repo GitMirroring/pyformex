@@ -84,7 +84,8 @@
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-connectivity">11.1. Functions defined in module connectivity</a></li>
+<li><a class="reference internal" href="#classes-defined-in-module-connectivity">11.1. Classes defined in module connectivity</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-connectivity">11.2. Functions defined in module connectivity</a></li>
 </ul>
 </li>
 </ul>
@@ -124,6 +125,8 @@ represented by a set of numbered points (nodes) and the geometric elements
 are described by refering to the node numbers.
 In a mesh model, points common to adjacent elements are unique, and
 adjacency of elements can easily be detected from common node numbers.</p>
+<div class="section" id="classes-defined-in-module-connectivity">
+<h2>11.1. Classes defined in module connectivity<a class="headerlink" href="#classes-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="connectivity.Connectivity">
 <em class="property">class </em><code class="descclassname">connectivity.</code><code class="descname">Connectivity</code><span class="sig-paren">(</span><em>data=[]</em>, <em>dtyp=None</em>, <em>copy=False</em>, <em>nplex=0</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity" title="Permalink to this definition">¶</a></dt>
@@ -1373,8 +1376,9 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
 
 </dd></dl>
 
+</div>
 <div class="section" id="functions-defined-in-module-connectivity">
-<h2>11.1. Functions defined in module connectivity<a class="headerlink" href="#functions-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
+<h2>11.2. Functions defined in module connectivity<a class="headerlink" href="#functions-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="connectivity.connectedLineElems">
 <code class="descclassname">connectivity.</code><code class="descname">connectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#connectedLineElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.connectedLineElems" title="Permalink to this definition">¶</a></dt>
@@ -1510,7 +1514,7 @@ it is returned anyway.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 18, 2019.
+      Last updated on Apr 19, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
