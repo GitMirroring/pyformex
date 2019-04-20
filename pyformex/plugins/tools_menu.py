@@ -499,7 +499,7 @@ def pointlabels(color=0):
         label = res['label']
         permanent =   res['permanent']
         from pyformex.opengl.textext import TextArray
-        d = drawMarks([pos], [label], size=20, mode='smooth',**drawopt)
+        d = drawMarks([pos], [label], size=20,**drawopt)
         if not permanent:
             D+=[d]
         color+=1
@@ -537,7 +537,7 @@ def query_distances(color=0):
                 d = x[p] - p0
                 ld = length(d)
                 s += "actor %s, point %s: [%s, %s, %s] %s \n" % (k, p, d[0], d[1], d[2], ld)
-                D+=[drawMarks([(p0+x[p])*0.5], ['%.2e'%ld], size=20, mode='smooth',**drawopt)]
+                D+=[drawMarks([(p0+x[p])*0.5], ['%.2e'%ld], size=20,**drawopt)]
                 D+=[draw(Formex([[p0, x[p]]]), linewidth=3, **drawopt)]
         printMessage(s, color=col) # print in color on pyFormex message board
         color+=1
@@ -576,7 +576,7 @@ def query_angle(color=0):
         printMessage(s, color=col) # print in color on pyFormex message board
         D += [
         draw(Formex([[p1, p2]]), linewidth=3, **drawopt),
-        drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, mode='smooth',**drawopt)
+        drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20,**drawopt)
         ]
         color+=1
 
@@ -809,7 +809,7 @@ def create_points(color=0, obj=None):
         printMessage(s, color=col) # print in color on pyFormex message board
         D+=[
         draw(p, **drawopt),
-        drawMarks([p,], [color,], size=20, mode='smooth',**drawopt) # smooth is needed for drawMarks
+        drawMarks([p,], [color,], size=20, **drawopt)
         ]
         P.append(p)
         color+=1
@@ -851,7 +851,7 @@ def query_point2D(color=0):
         D+=[
         draw(P, **drawopt),
         draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
-        drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, mode='smooth',**drawopt) # smooth is needed for drawMarks
+        drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, **drawopt)
         ]
         color+=1
         points.append(p)
@@ -907,7 +907,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
     s = array2string(array([h1-h0, v1-v0, d] ), separator=',')
     printMessage(s, color=drawopt['color']) # print in color on pyFormex message board
     D+=[
-    drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, mode='smooth',**drawopt),
+    drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
     draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
     ]
     return D, array([h1-h0, v1-v0]), asarray(p1-p0) # draw_object, 2D distance, 3D distance
@@ -966,7 +966,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     printMessage(s, color=drawopt['color']) # print in color on pyFormex message board
     D += [draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
     D += [draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
-    D += [drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, mode='smooth',**drawopt)]
+    D += [drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)]
     return D, angle, w0, p1 # draw_object, angle, axis, around
 
 
