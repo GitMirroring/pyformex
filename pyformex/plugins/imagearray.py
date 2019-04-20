@@ -226,11 +226,6 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
     ===============   ======================   ======================
 
     """
-    if expand is not None:
-        utils.warn("depr_qimage2numpy_arg")
-        indexed = not expand
-
-
     image = resizeImage(image,*resize)
 
     pf.debug("IMAGE FORMAT %s" % image.format(),pf.DEBUG.IMAGE)
