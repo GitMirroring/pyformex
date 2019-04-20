@@ -2306,7 +2306,6 @@ class Arc3(Curve):
         Curve.__init__(self)
         self.nparts = 1
         self.closed = False
-        self.coords = Coords(coords)##GDS. This line is needed?
         self._set_coords(Coords(coords))
 
 
@@ -2344,6 +2343,14 @@ class Arc(Curve):
 
     def __init__(self,coords=None,center=None,radius=None,angles=None,angle_spec=DEG):
         """Create a circular arc."""
+
+        def fix_angles(angles):
+            while angles[1] < angles[0]:
+                angles[1] += 2*pi
+            while angles[1] > angles[0] + 2*pi:
+                angles[1] -= 2*pi
+            return angles
+
         # Internally, we store the coords
         Curve.__init__(self)
         self.nparts = 1
@@ -2361,7 +2368,8 @@ class Arc(Curve):
             except:
                 pf.warning("The three points defining the Arc seem to be colinear: I will use a random orientation.")
                 self.normal = gt.anyPerpendicularVector(v[0])
-            self._angles = gt.rotationAngle(Coords([1., 0., 0.]).rotate(rotMatrix2([0., 0., 1.], self.normal)), self.coords[[0, 2]]-self._center, self.normal, RAD)
+            angles = gt.rotationAngle(Coords([1., 0., 0.]).rotate(rotMatrix2([0., 0., 1.], self.normal)), v[[0, 2]], self.normal, RAD)
+            self._angles = fix_angles(angles)
         else:
             if center is None:
                 center = [0., 0., 0.]
@@ -2373,11 +2381,8 @@ class Arc(Curve):
                 self._center = center
                 self.radius = radius
                 self.normal = [0., 0., 1.]
-                self._angles = [ a * angle_spec for a in angles ]
-                while self._angles[1] < self._angles[0]:
-                    self._angles[1] += 2*pi
-                while self._angles[1] > self._angles[0] + 2*pi:
-                    self._angles[1] -= 2*pi
+                angles = [ a * angle_spec for a in angles ]
+                self._angles = fix_angles(angles)
                 begin, end = self.sub_points(array([0.0, 1.0]), 0)
                 self.coords = Coords([begin, self._center, end])
             except:
