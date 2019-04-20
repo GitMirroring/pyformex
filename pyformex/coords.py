@@ -3268,18 +3268,20 @@ class Coords(ndarray):
         """
         from pyformex import olist
         from pyformex.geomtools import anyPerpendicularVector
-        try:
-            missing = float(missing)
-        except:
-            if isinstance(missing, str) and len(missing) > 0:
-                if missing[0] not in '+-':
-                    missing = '+' + missing
-                missing = missing[:2]
-            else:
-                missing = None
+        if not missing in ('e', 'o', 'r'):
+            raise ValueError("Invalid value for 'missing'")
+        # try:
+        #     missing = float(missing)
+        # except:
+        #     if isinstance(missing, str) and len(missing) > 0:
+        #         if missing[0] not in '+-':
+        #             missing = '+' + missing
+        #         missing = missing[:2]
+        #     else:
+        #         missing = None
 
         if isinstance(dir, int):
-            dir = unitVector()
+            dir = unitVector(dir)
         else:
             dir = asarray(dir)
         x = self.reshape(-1, 3)

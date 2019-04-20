@@ -457,7 +457,7 @@ def createPointsOnSurface(S,npoints=-1,func=highlightDrawing):
     P = draw2D(mode='point',npoints=npoints,zvalue=zmax,func=highlightDrawing,coords=None,preview=None)
     pf.canvas.scene.removeHighlighted()
     if P.npoints() > 0:
-        Q,i = P.projectOnSurface(S, dir=getCameraCS().w, missing='f',return_indices=True)
+        Q,i = P.projectOnSurface(S, dir=getCameraCS().w, missing='r',return_indices=True)
         P = Q[i]
     return P
 
