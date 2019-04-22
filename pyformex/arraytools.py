@@ -4441,7 +4441,7 @@ def unitAttractor(x,e0=0.,e1=0.):
     return 0.5 * (at1(at0(x, e0), e1) + at0(at1(x, e1), e0))
 
 
-# TODO: this function could be removes and merged into smartSeed
+# TODO: this function could be merged into smartSeed
 def seed(n,e0=0.,e1=0.):
     """Create a list of seed values.
 
@@ -4563,12 +4563,14 @@ def smartSeed(n):
 
     Parameters
     ----------
-    n: int, tuple or float :term:
+    n: int, tuple or float :term:`seed`
         Action depends on the argument:
 
         - if an int, returns ``seed(n)``,
         - if a tuple (n,), (n,e0) or (n,e0,e1): returns ``seed(*n)``,
-        - if a float arra-like: returns the argument as array.
+        - if a float array-like, it is normally a sorted list of float
+          values in the range 0.0 to 1.0: the values are returned
+          unchanged in an array.
 
     Returns
     -------

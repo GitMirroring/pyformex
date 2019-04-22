@@ -62,6 +62,12 @@ Glossary
         A QImage, or data that can be converted to a QImage, e.g. the name of
         a raster image file.
 
+    seed
+        Data that can be used as argument in the :func:`~arraytools.smartSeed`
+	function. This means either a single int, a tuple containing an int
+        ant optionally one or two end attractors, or a sorted list of float
+        values in the range 0.0 to 1.0.
+
     mapping
         A container object that supports arbitrary key lookups. Examples
 	include Python's dict, defaultdict, OrderedDict and pyFormex's

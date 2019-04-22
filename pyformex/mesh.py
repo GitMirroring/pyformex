@@ -3114,16 +3114,24 @@ def triangleQuadMesh(P0,C0,n,P0wgt=1.0):
 
 
 def quarterCircle(n1, n2):
-    """Create a mesh of quadrilaterals filling a quarter circle.
+    """
+    Create a mesh of quadrilaterals filling a quarter circle.
 
-    Parameters:
+    Parameters
+    ----------
+    n1: int
+        Number of elements along the edges 01 and 23
+    n2: int
+        Number of elements along the edges 12 and 30
 
-    - `n1`: number of elements along sides x0-x1 and x2-x3
-    - `n2`: number of elements along sides x1-x2 and x3-x4
+    Returns
+    -------
+    Mesh
+       A 'quad4' Mesh filling a quarter circle with radius 1 and
+       center at the origin, in the first quadrant of the axes.
 
-    Returns a Mesh representing a quarter circle with radius 1 and
-    center at the origin.
-
+    Notes
+    -----
     The quarter circle mesh has a kernel of n1*n1 cells, and two
     border meshes of n1*n2 cells. The resulting mesh has n1+n2 cells
     in radial direction and 2*n1 cells in tangential direction (in the

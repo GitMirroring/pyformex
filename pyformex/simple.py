@@ -407,22 +407,19 @@ def sphere2(nx, ny, r=1, bot=-90, top=90):
     return grid.translate([0, bot / s, 1]).spherical(scale=[360. / nx, s, r])
 
 
-# TODO: This should be renamed and probably use mesh.connect
-# TODO: or polylines
+@utils.deprecated_by('simple.connectCurves','Mesh.connect')
 def connectCurves(curve1, curve2, n):
     """Connect two curves to form a surface.
 
     curve1, curve2 are plex-2 Formices with the same number of elements.
     The two curves are connected by a surface of quadrilaterals, with n
     elements in the direction between the curves.
+
+    See Also
+    --------
+    Mesh.connect
     """
-    if curve1.nelems() != curve2.nelems():
-        raise ValueError("Both curves should have same number of elements")
-    # Create the interpolations
-    curves = curve1.interpolate(curve2,n).split(curve1.nelems())
-    quads = [connect([c1, c1, c2, c2], nodid=[0, 1, 1, 0])
-             for c1, c2 in zip(curves[:-1], curves[1:])]
-    return Formex.concatenate(quads)
+    return curve1.toMesh().connect(curve2.toMesh(), n).toFormex()
 
 
 def sector(r, t, nr, nt, h=0., diag=None):

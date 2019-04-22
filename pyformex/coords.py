@@ -4064,16 +4064,12 @@ class Coords(ndarray):
         ----------
         X: Coords object
             A Coords object with same shape as `self`.
-        div: int or list of floats
-            The list of parameter values for which to compute the
+        div: :term:`seed`
+            This parameter is sent through the :func:`arraytools.smartSeed`
+            to generate a list of parameter values for which to compute the
             interpolation. Usually, they are in the range 0.0 (self)
             to 1.0 (X). Values outside the range can be used however
             and result in linear extrapolations.
-
-            If an int is provided, a list with ``(div+1)`` parameter
-            values is used, obtained by dividing the interval [0..1] into
-            `div` equal segments. This ``F.interpolate(G,n)`` is equivalent with
-            ``F.interpolate(G,arange(0,n+1)/float(n))``.
 
         Returns
         -------
@@ -4090,19 +4086,25 @@ class Coords(ndarray):
         >>> Y = Coords([1])
         >>> X.interpolate(Y,4)
         Coords([[ 0.  ,  0.  ,  0.  ],
-               [ 0.25,  0.  ,  0.  ],
-               [ 0.5 ,  0.  ,  0.  ],
-               [ 0.75,  0.  ,  0.  ],
-               [ 1.  ,  0.  ,  0.  ]])
+                [ 0.25,  0.  ,  0.  ],
+                [ 0.5 ,  0.  ,  0.  ],
+                [ 0.75,  0.  ,  0.  ],
+                [ 1.  ,  0.  ,  0.  ]])
         >>> X.interpolate(Y,[-0.1, 0.5, 1.25])
         Coords([[-0.1 ,  0.  ,  0.  ],
                 [ 0.5 ,  0.  ,  0.  ],
                 [ 1.25,  0.  ,  0.  ]])
+        >>> X.interpolate(Y,(4,0.3,0.2))
+        Coords([[ 0.  ,  0.  ,  0.  ],
+                [ 0.21,  0.  ,  0.  ],
+                [ 0.47,  0.  ,  0.  ],
+                [ 0.75,  0.  ,  0.  ],
+                [ 1.  ,  0.  ,  0.  ]])
 
         """
         if self.shape != X.shape:
             raise RuntimeError("`X` should have same shape as `self`")
-        div = unitDivisor(div)
+        div = at.smartSeed(div)
         return self + outer(div, X-self).reshape((-1,)+self.shape)
 
 

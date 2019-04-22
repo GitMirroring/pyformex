@@ -66,7 +66,7 @@ def run():
     c1b = simple.line([0, h/2-tf+tw/2, 0], [tw/2+r, h/2-tf+tw/2, 0], er//2)
     c1 = c1a + c1b
     c2 = simple.circle(90./er, 0., 90.).reflect(0).scale(r).translate([tw/2+r, h/2-tf-r, 0])
-    Filled = simple.connectCurves(c2, c1, etb)
+    Filled = c2.toMesh().connect(c1.toMesh(), etb).toFormex()
     Quarter = Body + Filled + Flange1 + Flange2 + Flange3
     Half = Quarter + Quarter.reflect(1).reverse()
     Full = Half + Half.reflect(0).reverse()
