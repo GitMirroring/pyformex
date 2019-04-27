@@ -227,6 +227,7 @@ class Project(TrackedDict):
       >>> print(utils.dictStr(P)) # doctest: +ELLIPSIS
       {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
       >>> P.save(quiet=True)
+      >>> print(P.filename)
       >>> P.clear()
       >>> print(utils.dictStr(P))
       {}

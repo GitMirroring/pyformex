@@ -480,7 +480,7 @@ def fileDescription(ftype,compr=False):
     smesh = 'Tetgen surface mesh files (*.smesh)'
     stl = 'STL files (*.stl)'
     stlb = 'Binary STL files (*.stl)'
-    surface = 'Surface models (*.off *.gts *.stl *.neu *.smesh *.vtp *.vtk)'
+    surface = 'Surface models (*.off *.gts *.stl *.smesh *.vtp *.vtk)'
     tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
     vtk = 'All VTK types (*.vtk *.vtp)'
     vtp = 'vtkPolyData file (*.vtp)'
@@ -1867,16 +1867,23 @@ def autoName(clas):
 def prefixDict(d,prefix=''):
     """Prefix all the keys of a dict with the given prefix.
 
-    - `d`: a dict where all the keys are strings.
-    - `prefix`: a string
+    Parameters
+    ----------
+    d: dict
+        A dict where all keys are strings.
+    prefix: str
+        A string to prepend to all keys in the dict.
 
-    The return value is a dict with all the items of d, but where the
-    keys have been prefixed with the given string.
+    Returns
+    -------
+    dict
+        A dict with the same contents as the input, but where all keys
+        have been prefixed with the given prefix string.
 
-    Example:
-
-    >>> prefixDict({'a':0,'b':1},'p_') == { 'p_a': 0, 'p_b': 1 }
-    True
+    Examples
+    --------
+    >>> prefixDict({'a':0,'b':1},'p_')
+    {'p_a': 0, 'p_b': 1}
     """
     return dict([ (prefix+k, d[k]) for k in d ])
 
@@ -1884,20 +1891,28 @@ def prefixDict(d,prefix=''):
 def subDict(d,prefix='',strip=True):
     """Return a dict with the items whose key starts with prefix.
 
-    - `d`: a dict where all the keys are strings.
-    - `prefix`: a string
-    - `strip`: if True (default), the prefix is stripped from the keys.
+    Parameters
+    ----------
+    d: dict
+        A dict where all the keys are strings.
+    prefix: str
+        The string that is to be found at the start of the keys.
+    strip: bool
+        If True (default), the prefix is stripped from the keys.
 
-    The return value is a dict with all the items from d whose key starts
-    with prefix. The keys in the returned dict will have the prefix
-    stripped off, unless strip=False is specified.
+    Returns
+    -------
+    dict
+        A dict with all the items from ``d`` whose key starts
+        with ``prefix``. The keys in the returned dict will have the prefix
+        stripped off, unless strip=False is specified.
 
-    Example:
-
-    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_') == {'a': 0, 'b': 2}
-    True
-    >>> subDict({'p_a':0,'q_a':1,'p_b':2},'p_',strip=False) == {'p_a': 0, 'p_b': 2}
-    True
+    Examples
+    --------
+    >>> subDict({'p_a':0,'q_a':1,'p_b':2}, 'p_')
+    {'a': 0, 'b': 2}
+    >>> subDict({'p_a':0,'q_a':1,'p_b':2}, 'p_', strip=False)
+    {'p_a': 0, 'p_b': 2}
     """
     if strip:
         return dict([ (k.replace(prefix, '', 1), d[k]) for k in d if k.startswith(prefix) ])
@@ -1908,15 +1923,28 @@ def subDict(d,prefix='',strip=True):
 def selectDict(d, keys, remove=False):
     """Return a dict with the items whose key is in keys.
 
-    - `d`: a dict.
-    - `keys`: a set of key values, can be a list or another dict.
-    - `remove`: if True, the selected keys are removed from the input dict.
+    Parameters
+    ----------
+    d: dict
+        The dict to select items from.
+    keys: set of str
+        The keys to select from ``d``. This can be a set or list of key
+        values, or another dict, or any object having the ``key in object``
+        interface.
+    remove: bool
+        If True, the selected keys are removed from the input dict.
 
-    Returns a dict with all the items from d whose key is in keys.
-    See :func:`removeDict` for the complementary operation.
+    Returns
+    -------
+    dict
+        A dict with all the items from ``d`` whose key is in ``keys``.
 
-    Example:
+    See Also
+    --------
+    removeDict: the complementary operation, returns items not in ``keys``.
 
+    Examples
+    --------
     >>> d = dict([(c,c*c) for c in range(4)])
     >>> selectDict(d,[2,0])
     {0: 0, 2: 4}
@@ -1936,17 +1964,28 @@ def selectDict(d, keys, remove=False):
 
 
 def removeDict(d, keys):
-    """Remove a set of keys from a dict.
+    """Return a dict with the specified keys removed.
 
-    - `d`: a dict
-    - `keys`: a set of key values
+    Parameters
+    ----------
+    d: dict
+        The dict to select items from.
+    keys: set of str
+        The keys to select from ``d``. This can be a set or list of key
+        values, or another dict, or any object having the ``key in object``
+        interface.
 
-    The return value is a dict with all the items from `d` whose key
-    is not in `keys`.
-    This is the complementary operation of selectDict.
+    Returns
+    -------
+    dict
+        A dict with all the items from ``d`` whose key is not in ``keys``.
 
-    Example:
+    See Also
+    --------
+    selectDict: the complementary operation returning the items in ``keys``
 
+    Examples
+    --------
     >>> d = dict([(c,c*c) for c in range(6)])
     >>> removeDict(d,[4,0])
     {1: 1, 2: 4, 3: 9, 5: 25}
@@ -2132,20 +2171,7 @@ def defaultMonoFont():
 ###########################################################################
 
 
-def currentScript():
-    """Return the text of the script in execution, if any.
-
-    If a script file is currently being executed, returns the text of that
-    script, else returns an empty string.
-    """
-    if pf.scriptMode == 'script' and Path(pf.scriptName).exists():
-        return open(pf.scriptName).read()
-    else:
-        return ''
-
-
-def procInfo(title):
-    print(title)
+def procInfo():
     print('module name: %s' %  __name__)
     print('parent process: %s' % os.getppid())
     print('process id: %s' % os.getpid())
@@ -2356,5 +2382,6 @@ def fileSize(fn):
 # unPrefixFiles: use: [ f.relative_to(prefix) for f in files ]
 # fileName: use: dir / (name+ext)
 # fileSuffix: use Path.filetype
+# currentScript
 
 ### End

@@ -242,7 +242,7 @@ def settings():
                 _I('showapploaderrors', text='Show Application Load Error Traceback', tooltip='If checked, a traceback of exceptions occurring at Application Load time will be output. If unchecked, such exceptions will be suppressed, and the application will not run.'),
                 _I('openlastproj', text="Reload last project on startup"),
                 _I('check_print', text="Check scripts for the use of the print statement"),
-                _I('plot2d', text="Prefered 2D plot library", choices=['gnuplot', 'matplotlib']),
+                _I('plot2d', text="Prefered 2D plot library", choices=['matplotlib', 'gnuplot']),
                 ],
                ),
             _T('Startup', [

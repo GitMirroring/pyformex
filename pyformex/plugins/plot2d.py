@@ -30,63 +30,124 @@ from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex import utils
-from pyformex.arraytools import *
+from pyformex import arraytools as at
 
 
-def showStepPlot(x,y,label='',title=None,plot2d_system=None):
-    """Show a step plot of x,y data.
+plot2d_system = None
+plots = []
+
+
+def init_plot2d_system(plot2d=None):
+    global plt, plot2d_system
+    if plot2d_system is not None and plot2d == plot2d_system:
+        # already initialised
+        pass
+    else:
+        # need initialisation
+        plot2d = pf.cfg['plot2d']
+        if utils.hasModule(plot2d):
+            if plot2d == 'gnuplot':
+                import Gnuplot as plt
+            elif plot2d == 'qwt':
+                # currently not supported
+                #from gui.Qwt5.qplt import *
+                plot2d = None
+            elif plot2d == 'matplotlib':
+                import matplotlib.pyplot as plt
+        else:
+            plot2d = None
+            pf.error("I can not draw the plot because I could not load the requested 2d plot library '%s' for your Python version (%s). You need to install one of the supported plot libraries and/or set the appropriate preference in your pyFormex configuration file or via the Settings->Settings Dialog menu item." % (plot2d_system,2 if pf.PY2 else 3))
+
+    plot2d_system = plot2d
+    return plot2d_system
+
+
+def showStepPlot(x,y,xlabel='',ylabel='',label='',title=None):
+    """
+    Show a step plot of x,y data.
 
     """
+    if plot2d_system is None and init_plot2d_system() is None:
+        return
+
     if title is None:
-        title = 'pyFormex step plot: %s' % label
+        title = 'TriSurface statistics plot: %s' % label
     maxlen = min(len(x), len(y))
     x = x[:maxlen]
     y = y[:maxlen]
 
-    if plot2d_system is None:
-        plot2d_system = pf.cfg['plot2d']
-        if not utils.hasModule(plot2d_system):
-            pf.error("I can not draw the requested plot. You need to install one of the supported plotting libraries (python-gnuplot or python-matplotlib) and set the appropriate preference in you pyformex configuration file or via the Settings->Settings Dialog menu item.")
-            return
-
     if plot2d_system == 'gnuplot':
-        import Gnuplot
-        data = Gnuplot.Data(x, y, title=label, with_='steps')
-        g = Gnuplot.Gnuplot(persist=1)
+        data = plt.Data(x, y, title=label, with_='steps')
+        g = plt.Gnuplot(persist=0)
+        plots.append(g)
+        if xlabel:
+            g.xlabel(xlabel)
+        if ylabel:
+            g.ylabel(ylabel)
         g.title(title)
         g.plot(data)
 
-    elif plot2d_system == 'qwt':
-        pass
-        #from gui.Qwt5.qplt import *
-
     elif plot2d_system == 'matplotlib':
-        import matplotlib.pyplot as plt
+        g = plt.figure() # create new fig
+        plots.append(g)
+        #plt.close() # close the current figure (if any)
         plt.step(x, y, where='post', label=label)
+        if xlabel:
+            plt.xlabel(xlabel)
+        if ylabel:
+            plt.ylabel(ylabel)
         plt.title(title)
         plt.legend()
         plt.show()
 
 
-def showHistogram(x,y,label,cumulative=False,plot2d_system=None):
-    """Show a histogram of x,y data.
+def showHistogram(x,y,cumulative=False,xlabel='',ylabel='',label='',title=''):
+    """
+    Show a histogram of x,y data.
 
     """
     if cumulative:
         fill = y[-1]
     else:
         fill = y[0]
-    y = growAxis(y, len(x)-len(y), fill=fill)
-    showStepPlot(x, y, label, plot2d_system=plot2d_system)
+    y = at.growAxis(y, len(x)-len(y), fill=fill)
+    if cumulative:
+        ysum = y[-1]
+    else:
+        ysum = y.sum()
+    ylabel = 'occurrences (total=%s)' % ysum
+    showStepPlot(x, y, xlabel=xlabel, ylabel=ylabel, label=label, title=title)
 
 
 def createHistogram(data,cumulative=False,**kargs):
-    """Create a histogram from data
+    """
+    Create a histogram from data
 
     """
-    y, x = histogram(data,**kargs)
+    y, x = at.histogram(data,**kargs)
     if cumulative:
         y = y.cumsum()
     return y, x
+
+
+def closeAllPlots():
+    while plots:
+        p = plots.pop(0)
+        if plot2d_system == 'gnuplot':
+            p.close()
+        elif plot2d_system == 'matplotlib':
+            plt.close(p)
+
+
+
+if __name__ == '__draw__':
+
+    mi = 0
+    ma = 10
+    n = 100
+    x = np.arange(mi,ma)
+    y = np.random.randint(mi,ma,n)
+    title = "%s random numbers in range(%s,%s)" % (n,mi,ma)
+    showHistogram(x,y,xlabel='values',title=title)
 
 # End

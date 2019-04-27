@@ -31,7 +31,8 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Finite element meshes in pyFormex.
+"""
+Finite element meshes in pyFormex.
 
 This module defines the Mesh class, which can be used to describe discrete
 geometrical models like those used in Finite Element models.
@@ -55,27 +56,47 @@ from pyformex.geometry import Geometry
 ##############################################################
 
 class Mesh(Geometry):
-    """A Mesh is a discrete geometrical model defined by nodes and elements.
+    """
+    A Mesh is a discrete geometrical model defined by nodes and elements.
 
-    In the Mesh geometrical data model, the coordinates of all the points
+    The Mesh class is one of the two basic geometrical models in pyFormex,
+    the other one being the :class:`Formex`. Both classes have a lot in
+    common: they represent a collection of geometrical entities of the same
+    type (e.g., lines, or triangles, ...). The geometrical entities are
+    also called 'elements', and the number of elements in the Mesh is
+    :meth:`nelems`. The :term:`plexitude` (the number of points in an
+    element) of a Mesh is found from :meth:`nplex`. Each point has
+    ``ndim=3`` coordinates. While in a :class:`Formex` all these points
+    are stored in an array with shape (nelems, nplex, 3), the :class:`Mesh`
+    stores the information in two arrays: the coordinates of all the points
     are gathered in a single twodimensional array with shape (ncoords,3).
     The individual geometrical elements are then described by indices into
-    this coordinates array.
+    that array: we call that the connectivity, with shape (nelems, nplex).
 
-    This model has some advantages over the Formex data model (which stores
-    all the points of all the elements by their coordinates):
+    This model has some advantages over the :class:`Formex` data model:
 
-    - a more compact storage, because coordinates of coinciding points are
-      not repeated,
-    - faster connectivity related algorithms.
+    - a more compact storage, because coordinates of coinciding points
+      require only be stored once (and we usually call the points
+      :term:`nodes`);
+    - the single storage of coinciding points represents the notion
+      of connections between elements (a :class:`Formex` to the contrary
+      is always a loose collection of elements);
+    - connectivity related algorithms are generally faster;
+    - the connectivity info also allows easy identification of geometric
+      subentities (entities of a lower :term:`level`, like the border
+      lines of a surface).
 
     The downside is that geometry generating and replicating algorithms are
     often far more complex and possibly slower.
 
-    In pyFormex we therefore mostly use the Formex data model when creating
-    geometry, but when we come to the point of needing connectivity related
-    algorithms or exporting the geometry to file (and to other programs),
-    a Mesh data model may be more adequate.
+    In pyFormex we therefore mostly use the Formex data model when creating,
+    copying and replicating geometry, but when we come to the point of needing
+    connectivity related algorithms or exporting the geometry to file (and to
+    other programs), a Mesh data model usually becomes more appropriate.
+    A :class:`Formex can be converted into a Mesh with the :meth:`Formex.toMesh`
+    method, while the :meth:`Mesh.toFormex` method performs the inverse
+    conversion.
+
 
     Parameters
     ----------
@@ -186,6 +207,35 @@ class Mesh(Geometry):
               [0 2 3]]
     >>> M.nelems(), M.ncoords(), M.nplex(), M.level(), M.elName()
     (2, 4, 3, 2, 'tri3')
+
+    And here is a line Mesh converted from of a Formex:
+
+    >>> M1 = Formex('l:11').toMesh()
+    >>> print(M1.report())
+    Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2
+      BBox: [ 0.  0.  0.], [ 2.  0.  0.]    Size: [ 2.  0.  0.]
+      Coords: [[ 0.  0.  0.]
+               [ 1.  0.  0.]
+               [ 2.  0.  0.]]
+      Elems: [[0 1]
+              [1 2]]
+
+    Indexing returns the full coordinate set of the element(s):
+
+    >>> M1[0]
+    Coords([[ 0.,  0.,  0.],
+            [ 1.,  0.,  0.]])
+
+    The Mesh class inherits from :class:`Geometry` and therefore has
+    all the coordinate transform methods defined there readily
+    available:
+
+    >>> M2 = M1.rotate(90)
+    >>> print(M2.coords)
+    [[ 0.  0.  0.]
+     [ 0.  1.  0.]
+     [ 0.  2.  0.]]
+
     """
     ###################################################################
     ## DEVELOPERS: ATTENTION
@@ -201,6 +251,7 @@ class Mesh(Geometry):
     ###################################################################
 
 
+    # TODO: remove this when docstring for __getitem__ has been moved above
     _special_members_ = [ '__getitem__' ]
     _exclude_members_ = [ 'matchLowerEntitiesMesh', 'matchFaces' ]
 
@@ -208,7 +259,9 @@ class Mesh(Geometry):
 
 
     def __init__(self,coords=None,elems=None,prop=None,eltype=None):
-        """Initialize a new Mesh."""
+        """
+        Initialize a new Mesh.
+        """
         Geometry.__init__(self)
         self.coords = self.elems = self.prop = None
         self.ndim = -1
@@ -258,7 +311,10 @@ class Mesh(Geometry):
 
 
     def __getattribute__(self, name):
-        """This is temporarily here to warn people about the eltype removal"""
+        # TODO: remove this warning after last -2 release
+        """
+        This is temporarily here to warn people about the eltype removal.
+        """
         if name == 'eltype':
             utils.warn("warn_mesh_removed_eltype")
 
@@ -267,10 +323,20 @@ class Mesh(Geometry):
 
 
     def _set_coords(self, coords):
-        """Replace the current coords with new ones.
+        """
+        Replace the current coords with new ones.
 
-        Returns a Mesh or subclass exactly like the current except
-        for the position of the coordinates.
+        Parameters
+        ----------
+        coords: Coords
+             A Coords with same shape as self.coords.
+
+        Returns
+        -------
+        Mesh
+           A Mesh (or subclass) instance with same connectivity, eltype
+           and properties as the current, but with possible changes in the
+           coordinates of the nodes.
         """
         if isinstance(coords, Coords) and coords.shape == self.coords.shape:
             M = self.__class__(coords, self.elems, prop=self.prop, eltype=self.elType())
@@ -281,20 +347,22 @@ class Mesh(Geometry):
 
 
     def setType(self,eltype=None):
-        """Set the eltype from a character string.
+        """
+        Set the eltype from a character string.
 
         Parameters
         ----------
         eltype: str or :class:`~elements.ElementType`, optional
             The element type to be set in the ``elems`` Connectivity.
+            It is either the name of one of the ElementTypes defined in
+            elements.py, or one of the ElementType classes.
+            The plexitude of the ElementType should match the plexitude
+            of the Mesh.
 
-        This allows the user to change the element type of the Mesh.
-        The input is a character string with the name of one of the element
-        defined in elements.py. The function will only allow to set a type
-        matching the plexitude of the Mesh.
-
+        Note
+        ----
         This method is seldom needed, because the applications should
-        normally set the element type at Mesh/Connectivity creation time.
+        normally set the element type at Mesh or Connectivity creation time.
         """
         if eltype is None and hasattr(self.elems, 'eltype'):
             eltype = self.elems.eltype
@@ -305,7 +373,17 @@ class Mesh(Geometry):
 
 
     def elType(self):
-        """Return the element type of the Mesh.
+        """
+        Return the element type of the Mesh.
+
+        Returns
+        -------
+        :class:`~elements.ElementType` subclass
+            The ElementType of the Mesh.
+
+        See Also
+        --------
+        elName: returns the name of the ElementType.
 
         Examples
         --------
@@ -316,7 +394,17 @@ class Mesh(Geometry):
 
 
     def elName(self):
-        """Return the element name of the Mesh.
+        """
+        Return the element name of the Mesh.
+
+        Returns
+        -------
+        str
+            The name of the ElementType of the Mesh.
+
+        See Also
+        --------
+        elType: returns the ElementType subclass itself
 
         Examples
         --------
@@ -327,11 +415,17 @@ class Mesh(Geometry):
 
 
     def setNormals(self,normals=None):
-        """Set/Remove the normals of the mesh.
+        """
+        Set/Remove the normals of the mesh.
 
-        For rendering purposes, it is possible to store a set of normals
-        inside the Mesh object. If the user has better values than the
-        automatically generated ones, this can be used to override them.
+        Parameters
+        ----------
+        normals: float :term:`array_like`
+            A float array of shape (ncoords,3) or (nelems,nplex,3).
+            If provided, this will set these normals for use in
+            rendering, overriding the automatically computed ones.
+            If None, this will clear any previously set user normals.
+
         """
         from pyformex import geomtools as gt
         if normals is None:
@@ -346,31 +440,38 @@ class Mesh(Geometry):
         self.normals = normals
 
 
+    # TODO: this docstring is useless: it should go to the Mesh docstring.
     def __getitem__(self, i):
-        """Return element i of the Mesh.
+        """
+        Return element i of the Mesh.
 
         This allows addressing element i of Mesh M as M[i].
-        The return value is an array with the coordinates of all the points
-        of the element. M[i][j] then will return the coordinates of node j
-        of element i.
-        This also allows to change the individual coordinates or nodes, by
-        an assignment like  M[i][j] = [1.,0.,0.].
+
+        Parameters
+        ----------
+        i: :term:`index`
+            The index of the element(s) to return. This can be a single
+            element number, a slice, or an array with a list of numbers.
+
+        Returns
+        -------
+        Coords
+            A Coords with a shape (nplex, 3), or if multiple elements are
+            requested, a shape (nelements, nplex, 3), holding the
+            coordinates of all points of the requested elements.
+
+        Notes
+        -----
+        This is normally used in an expression as ``M[i]``, which will
+        return the element i. Then ``M[i][j]`` will return the coordinates
+        of node j of element i.
         """
         return self.coords[self.elems[i]]
 
 
-    def __setitem__(self, i, val):
-        """Change element i of the Mesh.
-
-        This allows changing all the coordinates of an element by direct
-        assignment such as M[i] = [[1.,0.,0.], ...]. The user should make sure
-        that the data match the plexitude of the element.
-        """
-        self.coords[i] = val
-
-
     def __setstate__(self, state):
-        """Set the object from serialized state.
+        """
+        Set the object from serialized state.
 
         This allows to read back old pyFormex Project files where the Mesh
         class did not set element type yet.
@@ -399,11 +500,16 @@ class Mesh(Geometry):
 
 
     def ndim(self):
+        """
+        Returns the dimensionality of the global coordinate space.
+        Currently, this always returns 3.
+        """
         return 3
 
 
     def level(self):
-        """Return the level of the elements in the Mesh.
+        """
+        Return the level of the elements in the Mesh.
 
         Returns
         -------
@@ -415,17 +521,26 @@ class Mesh(Geometry):
 
 
     def nelems(self):
-        """Return the number of elements in the Mesh"""
+        """
+        Return the number of elements in the Mesh. This is the first
+        dimension of the :attr:`elems` array.
+        """
         return self.elems.shape[0]
 
 
     def nplex(self):
-        """Return the plexitude of the elements in the Mesh"""
+        """
+        Return the plexitude of the elements in the Mesh. This is the
+        second dimension of the :attr:`elems` array.
+        """
         return self.elems.shape[1]
 
 
     def ncoords(self):
-        """Return the number of nodes in the Mesh"""
+        """
+        Return the number of nodes in the Mesh. This is the first
+        dimension of the :attr:`~mesh.Mesh.coords` array.
+        """
         return self.coords.shape[0]
 
     nnodes = ncoords
@@ -433,15 +548,26 @@ class Mesh(Geometry):
 
 
     def shape(self):
+        """
+        Return the shape of the :attr:`elems` array.
+        """
         return self.elems.shape
 
 
     def nedges(self):
-        """Return the number of edges.
+        """
+        Return the number of edges.
 
-        This returns the number of rows that would be in getEdges(),
-        without actually constructing the edges.
-        The edges are not fused!
+        Returns
+        -------
+        int
+            The number of rows that would be returned by :meth:`getEdges`,
+            without actually constructing the edges.
+
+        Notes
+        -----
+        This is the total number of edges for all elements.
+        Edges shared by multiple elements are counted multiple times.
         """
         try:
             return self.nelems() * self.elType().nedges()
@@ -450,23 +576,33 @@ class Mesh(Geometry):
 
 
     def info(self):
-        """Return short info about the Mesh.
+        """
+        Return short info about the Mesh.
 
-        This includes only the shape of the coords and elems arrays.
+        Returns
+        -------
+        str
+            A string with info about the shape of the
+            :attr:`~mesh.Mesh.coords` and :attr:`elems` attributes.
         """
         return "coords" + str(self.coords.shape) + "; elems" + str(self.elems.shape)
 
+
+    #TODO: We should add an option here to let numpy print the full tables.
     def report(self,full=True):
-        """Create a report on the Mesh shape and size.
+        """
+        Create a report on the Mesh shape and size.
 
         The report always contains the number of nodes, number of elements,
         plexitude, dimensionality, element type, bbox and size.
         If full==True(default), it also contains the nodal coordinate
         list and element connectivity table. Because the latter can be rather
-        bulky, they can be switched off. (Though numpy will limit the printed
-        output).
+        bulky, they can be switched off.
 
-        TODO: We should add an option here to let numpy print the full tables.
+        Note
+        ----
+        NumPy normally limits the printed output. You will have to change
+        numpy settings to actually print the full arrays.
         """
         bb = self.bbox()
         s = """Mesh: nnodes: %s, nelems: %s, nplex: %s, level: %s, eltype: %s
@@ -479,7 +615,8 @@ class Mesh(Geometry):
 
 
     def __str__(self):
-        """Format a Mesh in a string.
+        """
+        Format a Mesh in a string.
 
         This creates a detailed string representation of a Mesh,
         containing the report() and the lists of nodes and elements.
@@ -488,7 +625,8 @@ class Mesh(Geometry):
 
 
     def shallowCopy(self,prop=None):
-        """Return a shallow copy.
+        """
+        Return a shallow copy.
 
         Parameters
         ----------
@@ -510,7 +648,8 @@ class Mesh(Geometry):
 
 
     def toFormex(self):
-        """Convert a Mesh to a Formex.
+        """
+        Convert a Mesh to a Formex.
 
         Returns
         -------
@@ -518,12 +657,23 @@ class Mesh(Geometry):
             A Formex equivalent with the calling Mesh. The Formex inherits
             the element property numbers and eltype from the Mesh.
             Drawing attributes and Fields are not transfered though.
+
+        Examples
+        --------
+        >>> M = Mesh([[0,0,0],[1,0,0]],[[0,1],[1,0]],eltype='line2')
+        >>> M.toFormex()
+        Formex([[[ 0.,  0.,  0.],
+                 [ 1.,  0.,  0.]],
+        <BLANKLINE>
+                [[ 1.,  0.,  0.],
+                 [ 0.,  0.,  0.]]])
         """
         return Formex(self.coords[self.elems], self.prop, self.elName())
 
 
     def toMesh(self):
-        """Convert to a Mesh.
+        """
+        Convert to a Mesh.
 
         Returns
         -------
@@ -535,7 +685,8 @@ class Mesh(Geometry):
 
 
     def toSurface(self):
-        """Convert a Mesh to a TriSurface.
+        """
+        Convert a Mesh to a TriSurface.
 
         Only Meshes of level 2 (surface) and 3 (volume) can be converted to a
         TriSurface. For a level 3 Mesh, the border Mesh is taken first.
@@ -544,7 +695,7 @@ class Mesh(Geometry):
 
         Returns
         -------
-        :class:`~trisurface.TriSurface`
+        :class:`TriSurface`
             A TriSurface corresponding with the input Mesh. If that has
             eltype 'tri3', the resulting TriSurface is fully equivalent.
             Otherwise, a triangular approximation is returned.
@@ -568,15 +719,16 @@ class Mesh(Geometry):
 
 
     def toCurve(self,connect=False):
-        """Convert a Mesh to a Curve.
+        """
+        Convert a Mesh to a Curve.
 
         If the element type is one of 'line*' types, the Mesh is converted
         to a Curve. The type of the returned Curve is dependent on the
         element type of the Mesh:
 
-        - 'line2': PolyLine,
-        - 'line3': BezierSpline (degree 2),
-        - 'line4': BezierSpline (degree 3)
+        - 'line2': :class:`PolyLine`,
+        - 'line3': :class:`BezierSpline` (degree 2),
+        - 'line4': :class:`BezierSpline` (degree 3)
 
         If connect is False, this is equivalent to ::
 
@@ -609,7 +761,8 @@ class Mesh(Geometry):
 
 
     def centroids(self):
-        """Return the centroids of all elements of the Mesh.
+        """
+        Return the centroids of all elements of the Mesh.
 
         The centroid of an element is the point with coordinates
         equal to the average of those of all nodes of the element.
@@ -635,11 +788,15 @@ class Mesh(Geometry):
 
 
     def bboxes(self):
-        """Returns the bboxes of all elements in the Mesh.
+        """
+        Returns the bboxes of all elements in the Mesh.
 
-        Returns a coords with shape (nelems,2,3). Along the axis 1
-        are stored the minimal and maximal values of the Coords
-        in each of the elements of the Mesh.
+        Returns
+        -------
+        float array (nelems,2,3).
+            An array with the minimal and maximal values of the
+            coordinates of the nodes of each element, stored along
+            the 1-axis.
         """
         return self.coords[self.elems].bboxes()
 
@@ -649,7 +806,8 @@ class Mesh(Geometry):
 
 
     def getLowerEntities(self,level=-1,unique=False):
-        """Get the entities of a lower dimensionality.
+        """
+        Get the entities of a lower dimensionality.
 
         If the element type is defined in the :mod:`elements` module,
         this returns a Connectivity table with the entities of a lower
@@ -730,12 +888,8 @@ class Mesh(Geometry):
         This returns only the node numbers that are effectively used in
         the connectivity table. For a compacted Mesh, it is equivalent to
         ``arange(self.nelems)``.
-        This function also stores the result internally so that future
-        requests can return it without the need for computing it again.
         """
-        if self.nodes is None:
-            self.nodes  = unique(self.elems)
-        return self.nodes
+        return unique(self.elems)
 
 
     def getPoints(self):
@@ -1140,7 +1294,14 @@ class Mesh(Geometry):
 
     # BV: DO WE NEED THE nparts ?
     def partitionByConnection(self,level=0,startat=0,sort='number',nparts=-1):
-        """Detect the connected parts of a Mesh.
+        """
+        Detect the connected parts of a Mesh.
+
+        The Mesh is partitioned in parts in which all elements are
+        connected. Two elements are connected if it is possible to draw a
+        continuous line from a point in one element to a point in
+        the other element without leaving the Mesh.
+
 
         Parameters:
 
@@ -1156,10 +1317,6 @@ class Mesh(Geometry):
         The remainder of the parameters are like in
         :meth:`frontWalk`.
 
-        The Mesh is partitioned in parts in which all elements are
-        connected. Two elements are connected if it is possible to draw a
-        continuous (poly)line from a point in one element to a point in
-        the other element without leaving the Mesh.
         The partitioning is returned as a integer array having a value
         for each element corresponding to the part number it belongs to.
 

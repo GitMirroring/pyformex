@@ -610,6 +610,10 @@ def _show_dist():
 
 def _close_stats_dia():
     global _stat_dia
+    # close any created 2d plots
+    from ..plugins import plot2d
+    plot2d.closeAllPlots()
+    # close the dialog
     if _stat_dia:
         try:
             _stat_dia.close()

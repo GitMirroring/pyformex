@@ -93,7 +93,7 @@ uselib = True
 check_print = True
 
 # prefered system for creating 2d plots
-plot2d = 'gnuplot'
+plot2d = 'matplotlib'
 
 
 [warnings]
