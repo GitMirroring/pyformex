@@ -366,7 +366,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def __init__(self,*args,**kargs):
         """Initialize an empty canvas."""
-        QtOpenGL.QGLWidget.__init__(self,*args)
+        # QtOpenGL.QGLWidget.__init__(self,*args)
+        QtOpenGL.QGLWidget.__init__(self, QtOpenGL.QGLFormat(QtOpenGL.QGL.SampleBuffers), *args)
         if pf.options.debuglevel & pf.DEBUG.OPENGL:
             pf.debug("QtCanvas.__init__:\n"+OpenGLFormat(self.format()),pf.DEBUG.OPENGL)
         # Define our private signals
