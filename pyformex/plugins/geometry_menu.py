@@ -292,7 +292,7 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
     nobj = 0
     filename = Path(filename)
     if filetype is None:
-        filetype = filename.filetype
+        filetype = filename.filetype()
 
     if filetype in ['pzf']:
         res = ask("Include the current camera/canvas settings?",["No","Camera only","Full Canvas Layout"])
