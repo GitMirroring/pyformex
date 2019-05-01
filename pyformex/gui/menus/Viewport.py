@@ -323,15 +323,16 @@ def drawOptions(d={}):
     A dictionary may be specified to override the current defaults.
     """
     draw.setDrawOptions(d)
-    print(pf.canvas.drawoptions)
+    #print(pf.canvas.drawoptions)
     res = draw.askItems(store=pf.canvas.drawoptions, items=[
         _I('view', choices=['None']+views.viewNames(), tooltip="Camera viewing direction"),
         _I('bbox', choices=['auto', 'last'], tooltip="Automatically focus/zoom on the last drawn object(s)"),
         _I('clear_', tooltip="Clear the canvas on each drawing action"),
         _I('shrink', tooltip="Shrink all elements to make their borders better visible"),
-        _I('shrink_factor'),
-#        _I('marksize'),
-        ], enablers=[('shrink', True, 'shrink_factor')]
+        _I('shrink_factor', tooltip="Shrink factor to use when shrink mode is active"),
+        _I('wait', tooltip="Activate the draw lock, guaranteeing the rendering will be visible for some time ('drawdelay')"),
+        _I('silent', tooltip="Silently ignore non-drawable objects"),
+        ],
     )
     if not res:
         return
@@ -411,7 +412,7 @@ MenuData = (_('&Viewport'), [
     (_('Line&Width'), setLineWidth),
     (_('&Canvas Size'), setCanvasSize),
     (_('&Canvas Settings'), canvasSettings),
-    (_('&Global Draw Options'), drawOptions),
+    (_('&Draw Options'), drawOptions),
     (_('&Camera Settings'), cameraSettings),
     (_('&OpenGL Settings'), openglSettings),
     (_('&Redraw'), draw.redraw),
