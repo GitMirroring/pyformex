@@ -1336,8 +1336,7 @@ def startGUI(args):
     # Quit application if last window closed
     pf.app.lastWindowClosed.connect(pf.app.quit)
 
-    # Check if we have DRI
-    pf.debug("Setting OpenGL format", pf.DEBUG.OPENGL)
+    # Set OpenGL format and check if we have DRI
     dri = hasDRI()
 
     # Check for existing pyFormex processes

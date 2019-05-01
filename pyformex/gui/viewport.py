@@ -132,13 +132,14 @@ def setOpenGLFormat():
        --dri   : use the Direct Rendering Infrastructure, if available
        --nodri : do not use the DRI
        --opengl : set the opengl version
+       --(no)multisample
     """
     global opengl_format
-    pf.debug("Get OpenGL Format", pf.DEBUG.OPENGL)
     fmt = QtOpenGL.QGLFormat.defaultFormat()
     if pf.options.debuglevel & pf.DEBUG.OPENGL:
-        pf.debug("Got OpenGL Format", pf.DEBUG.OPENGL)
-        pf.debug(OpenGLFormat(fmt), pf.DEBUG.OPENGL)
+        pf.debug(OpenGLVersions(fmt), pf.DEBUG.OPENGL)
+    if pf.options.debuglevel & pf.DEBUG.OPENGL:
+        pf.debug("Inital " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
     if pf.options.dri is not None:
         fmt.setDirectRendering(pf.options.dri)
     if pf.options.opengl:
@@ -148,22 +149,47 @@ def setOpenGLFormat():
         except:
             pass
 
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
-        pf.debug("Set OpenGL Format", pf.DEBUG.OPENGL)
-        pf.debug(OpenGLFormat(fmt), pf.DEBUG.OPENGL)
+    if True: #pf.options.multisample:
+        fmt.setSampleBuffers(True)
     QtOpenGL.QGLFormat.setDefaultFormat(fmt)
     #QtOpenGL.QGLFormat.setOverlayFormat(fmt)
     #fmt.setDirectRendering(False)
     opengl_format = fmt
     if pf.options.debuglevel & pf.DEBUG.OPENGL:
-        pf.debug(OpenGLFormat(fmt), pf.DEBUG.OPENGL)
+        pf.debug("Set " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
     return fmt
+
 
 def getOpenGLContext():
     ctxt = QtOpenGL.QGLContext.currentContext()
     if ctxt is not None:
         printOpenGLContext(ctxt)
     return ctxt
+
+
+def OpenGLFormat(fmt=None):
+    """Report information about the OpenGL format."""
+    if fmt is None:
+        fmt = opengl_format
+    flags = fmt.openGLVersionFlags()
+    s = [ "OpenGL Format",
+          "OpenGL: %s" % fmt.hasOpenGL(),
+          "OpenGl Version: %s.%s (%x)" % (fmt.majorVersion(), fmt.minorVersion(), int(flags)),
+          "OpenGLOverlays: %s" % fmt.hasOpenGLOverlays(),
+          "Double Buffer: %s" % fmt.doubleBuffer(),
+          "Depth Buffer: %s" % fmt.depth(),
+          "RGBA: %s" % fmt.rgba(),
+          "Alpha Channel: %s" % fmt.alpha(),
+          "Accumulation Buffer: %s" % fmt.accum(),
+          "Stencil Buffer: %s" % fmt.stencil(),
+          "Stereo: %s" % fmt.stereo(),
+          "Direct Rendering: %s" % fmt.directRendering(),
+          "Overlay: %s" % fmt.hasOverlay(),
+          "Plane: %s" % fmt.plane(),
+          "Multisample Buffers: %s" % fmt.sampleBuffers(),
+    ]
+    return '\n'.join(s)
+
 
 def OpenGLSupportedVersions(flags):
     """Return the supported OpenGL version.
@@ -178,28 +204,12 @@ def OpenGLSupportedVersions(flags):
     return [ (k, bool(int(flags) & int(getattr(flag, k)))) for k in keys ]
 
 
-def OpenGLFormat(fmt=None):
-    """Some information about the OpenGL format."""
+def OpenGLVersions(fmt=None):
+    """Report information about the supported OpenGL versions."""
     if fmt is None:
         fmt = opengl_format
     flags = fmt.openGLVersionFlags()
-    s = [ "OpenGL: %s" % fmt.hasOpenGL(),
-        "OpenGl Version: %s.%s (%x)" % (fmt.majorVersion(), fmt.minorVersion(), int(flags)),
-        "OpenGLOverlays: %s" % fmt.hasOpenGLOverlays(),
-        "Double Buffer: %s" % fmt.doubleBuffer(),
-        "Depth Buffer: %s" % fmt.depth(),
-        "RGBA: %s" % fmt.rgba(),
-        "Alpha Channel: %s" % fmt.alpha(),
-        "Accumulation Buffer: %s" % fmt.accum(),
-        "Stencil Buffer: %s" % fmt.stencil(),
-        "Stereo: %s" % fmt.stereo(),
-        "Direct Rendering: %s" % fmt.directRendering(),
-        "Overlay: %s" % fmt.hasOverlay(),
-        "Plane: %s" % fmt.plane(),
-        "Multisample Buffers: %s" % fmt.sampleBuffers(),
-        ''
-        ]
-    s.append("\nSupported OpenGL versions:")
+    s = [ "Supported OpenGL versions:" ]
     for k, v in OpenGLSupportedVersions(flags):
         s.append("  %s: %s" % (k, v))
     return '\n'.join(s)
@@ -366,10 +376,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def __init__(self,*args,**kargs):
         """Initialize an empty canvas."""
-        # QtOpenGL.QGLWidget.__init__(self,*args)
-        QtOpenGL.QGLWidget.__init__(self, QtOpenGL.QGLFormat(QtOpenGL.QGL.SampleBuffers), *args)
+        QtOpenGL.QGLWidget.__init__(self,*args)
         if pf.options.debuglevel & pf.DEBUG.OPENGL:
             pf.debug("QtCanvas.__init__:\n"+OpenGLFormat(self.format()),pf.DEBUG.OPENGL)
+            # TODO: In case of multisample, report the number of samples here
+
         # Define our private signals
         self.signals = self.Communicate()
         self.CANCEL = self.signals.CANCEL
