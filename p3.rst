@@ -52,6 +52,7 @@ building the accelerator libraries and documentation and running pytests::
 - python3-matplotlib
 - python3-numpy
 - python3-opengl
+- python3-pil
 - python3-pydicom
 - python3-pyside2.qtcore
 - python3-pyside2.qtgui

@@ -54,7 +54,7 @@ def matchNone(regexps,target):
     return matchCount(regexps,target) == 0
 
 
-def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],filtr=None):
+def listTree(path,listdirs=False,topdown=True,sorted=True,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],filtr=None):
     """List all files in path.
 
     If ``dirs==False``, directories are not listed.
@@ -103,11 +103,10 @@ def listTree(path,listdirs=True,topdown=True,sorted=False,excludedirs=[],exclude
 
 # pyFormex documentation (installed in the pyformex tree)
 DOC_FILES = listTree(
-    'pyformex/doc/html',listdirs=False,sorted=True,
+    'pyformex/doc/html',
     excludedirs=['.svn'],
     ) + listTree(
     'pyformex/doc',
-    listdirs=False,sorted=True,
     excludedirs=['.svn','dutch','html'],
     includefiles=[
         'README',
@@ -121,7 +120,7 @@ DOC_FILES = listTree(
 
 # pyFormex data files (installed in the pyformex tree)
 DATA_FILES = listTree(
-    'pyformex/data',listdirs=False,sorted=True,
+    'pyformex/data',
     excludedirs=['.svn','benchmark','ply'],
     excludefiles=['.*\.pyc','.*~$','PTAPE.*'],
     includefiles=[
@@ -146,15 +145,20 @@ DATA_FILES = listTree(
         'xtk_xdat\.gui\.js',
         ],
     ) + listTree(
-    'pyformex/glsl',listdirs=False,sorted=True,
+    'pyformex/glsl',
     includefiles=[
         '.*\.c',
+        ],
+    ) + listTree(
+    'pyformex/fonts',
+    includefiles=[
+        '.*\.png',
         ],
     )
 
 # scripts to install extra programs
 EXTRA_FILES = listTree(
-    'pyformex/extra',listdirs=True,sorted=True,
+    'pyformex/extra',listdirs=True,
     includedirs=[
         'calpy',
         'dxfparser',
@@ -207,31 +211,31 @@ DIST_FILES = [
     'setup.py',
     'setup.cfg',
     ] + \
-    listTree('pyformex',listdirs=False,sorted=True,
-             includedirs=['gui','menus','plugins','opengl','fe'],
+    listTree('pyformex',
+             includedirs=['gui','menus','plugins','opengl','fe','appsdir','scripts'],
              includefiles=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
              excludefiles=['core.py','curvetools.py','backports.py'],
              ) + \
-    listTree('pyformex/freetype',listdirs=False,sorted=True,
+    listTree('pyformex/freetype',
              includedirs=['ft_enums'],
              includefiles=['.*\.py$'],
              ) + \
-    listTree('pyformex/icons',listdirs=False,sorted=True,
+    listTree('pyformex/icons',
              includefiles=['README','.*\.xpm$','.*\.png$']
              ) + \
-    listTree('pyformex/lib',listdirs=False,sorted=True,
+    listTree('pyformex/lib',
              includefiles=['.*\.c$','.*\.py$']
              ) + \
-    listTree('pyformex/bin',listdirs=False,sorted=True,
+    listTree('pyformex/bin',
              excludefiles=['.*~$'],
              ) + \
-    listTree('pyformex/examples',listdirs=False,sorted=True,
+    listTree('pyformex/examples',
              excludedirs=['Demos'],
              excludefiles=['.*\.pyc','.*~$',
                            ],
              includefiles=['[_A-Z].*\.py$','apps.cat','README']
              ) + \
-    listTree('pyformex/vtk_light',listdirs=False,sorted=True,
+    listTree('pyformex/vtk_light',
              includedirs=['util'],
              includefiles=['README','.*\.py$'],
              ) + \

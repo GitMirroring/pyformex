@@ -1970,6 +1970,7 @@ def drawBbox(F,color='black',**kargs):
     return A
 
 
+@utils.warning("warn_drawText")
 def drawText(text,pos,**kargs):
     """Show a text at position pos.
 
@@ -1988,7 +1989,6 @@ def drawText(text,pos,**kargs):
     - any other parameters are passed to :class:`opengl.textext.Text`.
 
     """
-    utils.warn("warn_drawText")
     A = actors.Text(text, pos, **kargs)
     drawActor(A)
     return A

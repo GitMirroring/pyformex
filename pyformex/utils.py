@@ -115,6 +115,10 @@ def warning(message,level=UserWarning,stacklevel=3):
     def decorator(func):
         def wrapper(*_args,**_kargs):
             warn(message,level=level,stacklevel=stacklevel)
+            # For some reason these messages are not auto-appended to
+            # the filters for the currently running program
+            # Therefore we do it here explicitely
+            filterWarning(message,category=level)
             return func(*_args,**_kargs)
         #if level==UserWarning:
         functools.update_wrapper(wrapper,func)
