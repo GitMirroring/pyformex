@@ -1515,6 +1515,7 @@ def draw(F, clear=None, **kargs):
         an 'exploded' view).
     shrink_factor: float
         Overrides the default shrink_factor for the current draw operation.
+        If provided, it forces ``shrink=True``.
     wait: bool
         If True (initial default), the draw action activates
         a locking mechanism for the next draw action, which will only be
@@ -1640,7 +1641,13 @@ def draw(F, clear=None, **kargs):
         kargs['clear_'] = clear
 
     draw_options = [ 'view', 'bbox', 'clear_','shrink', 'shrink_factor',
-                     'allviews' 'wait','silent', 'single', ]
+                     'wait','silent', 'single', ]
+
+    # handle the shrink special case: bool or float
+    if 'shrink' in kargs:
+        if at.isFloat(kargs['shrink']):
+            kargs['shrink_factor'] = kargs['shrink']
+            kargs['shrink'] = True
 
     # Get default drawing options and overwrite with specified values
     opts = Attributes(pf.canvas.drawoptions)
@@ -1795,14 +1802,34 @@ def resetAll():
     wireframe()
 
 
-def shrink(onoff,factor=None):
-    """Set shrinking on or off, and optionally set shrink factor"""
-    data = {'shrink':bool(onoff)}
-    try:
-        data['shrink_factor'] = float(factor)
-    except:
-        pass
-    setDrawOptions(data)
+def setShrink(onoff=None,factor=None):
+    """Set shrink mode on or off, and optionally set shrink factor.
+
+    In shrink mode, all elements are drawn skrinked around their
+    centroid. This results in an exploded view showing individual
+    elements and permitting look through the inter-element gaps to
+    what is behind.
+
+    Parameters
+    ----------
+    onoff: bool, optional
+        If provided, shrink mode is set on (True) or off (False). The
+        default is to toggle the shrink mode.
+    factor: float, optional
+        If provided, sets the default shrink factor to this value.
+        Useful values are in the range 0.0 to 1.0. The initial value
+        is 0.8.
+
+    Notes
+    -----
+    The current shrink status and factor are stored in pf.canvas.drawoptions.
+    """
+    if onoff is None:
+        onoff = not pf.canvas.drawoptions['shrink']
+    d = { 'shrink': bool(onoff) }
+    if factor:
+        d['shrink_factor'] = float(factor)
+    setDrawOptions(d)
 
 
 def _shrink(F, factor):
@@ -2670,6 +2697,11 @@ def loadCanvas(fn=None):
     if fn:
         print("Loading Canvas Settings from '%s'" % fn)
         pf.GUI.viewports.load(fn)
+
+
+@utils.deprecated_by('draw.shrink','draw.setShrink')
+def shrink(onoff,factor=None):
+    return setShrink(onoff,factor)
 
 
 ###########################################################################

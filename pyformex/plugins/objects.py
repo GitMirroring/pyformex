@@ -321,7 +321,6 @@ class DrawableObjects(Objects):
     def __init__(self,**kargs):
         Objects.__init__(self,**kargs)
         self.autodraw = False
-        self.shrink = None
         self.annotations = set() # Active annotations
         self._annotations = {} # Drawn annotations
         self._actors = []
@@ -340,7 +339,7 @@ class DrawableObjects(Objects):
         clear()
         pf.debug("Drawing SELECTION: %s" % self.names, pf.DEBUG.DRAW)
         with busyCursor():
-            self._actors = draw(self.names,clear=False,shrink=self.shrink,wait=False,**kargs)
+            self._actors = draw(self.names,clear=False,wait=False,**kargs)
             for f in self.annotations:
                 pf.debug("Drawing ANNOTATION: %s" % f, pf.DEBUG.DRAW)
                 self.drawAnnotation(f)
@@ -353,7 +352,7 @@ class DrawableObjects(Objects):
         old are drawn in yellow, new in the current color.
         """
         self.draw()
-        draw(self.values, color='yellow', bbox=None, clear=False, shrink=self.shrink, wait=False)
+        draw(self.values, color='yellow', bbox=None, clear=False, wait=False)
 
 
     def undoChanges(self):

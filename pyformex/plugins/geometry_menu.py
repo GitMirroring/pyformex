@@ -32,25 +32,31 @@ in pyFormex.
 from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
-from pyformex import (
-    utils, fileread, filewrite, simple, timer,
-    )
+from pyformex import utils
+from pyformex import fileread
+from pyformex import filewrite
+from pyformex import simple
 
-from pyformex.geometry import Geometry
 from pyformex.geomfile import GeometryFile
-from pyformex.connectivity import Connectivity
-from pyformex.mesh import mergeMeshes
 from pyformex.elements import elementType
 
 from pyformex.gui import menu
 from pyformex.gui.draw import *
 
-from pyformex.plugins import (
-    objects, partition, sectionize, dxf, surface_menu,
-    )
-from pyformex.plugins.saveload import savePZF, loadPZF
+from pyformex.plugins import objects
+from pyformex.plugins import partition
+from pyformex.plugins import sectionize
+from pyformex.plugins import surface_menu
+from pyformex.plugins import saveload
 
 _name_ = 'geometry_menu'
+
+
+# settings for this module
+outline_linewidth = 2
+outline_color = 'red'
+
+
 
 ##################### selection of objects ##########################
 
@@ -72,7 +78,7 @@ def set_selection(clas='geometry'):
     if sel:
         res = sel.ask()
         if res is None:
-            warning('Nothing to select')
+            pf.warning('Nothing to select')
             return
 
         if not sel.names:
@@ -82,12 +88,9 @@ def set_selection(clas='geometry'):
         selection.draw()
 
 
-def shrink():
+def shrinkRedraw():
     """Toggle the shrink mode"""
-    if selection.shrink is None:
-        selection.shrink = 0.8
-    else:
-        selection.shrink = None
+    setShrink()
     selection.draw()
 
 
@@ -150,7 +153,7 @@ def readGeometry(filename,filetype=None):
         res = readGeomFile(filename)
 
     elif filetype == 'pzf':
-        res = loadPZF(filename)
+        res = saveload.loadPZF(filename)
 
     elif filetype in utils.fileTypes('surface'):
         surf = TriSurface.read(filename)
@@ -310,7 +313,7 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
     elif ext in utils.fileExtensions('pzf',compr=compr):
-        savePZF(filename, **obj)
+        saveload.savePZF(filename, **obj)
         nobj = len(obj)
 
     elif ext in utils.fileExtensions('obj',compr=compr) or \
@@ -1050,6 +1053,7 @@ def convertMesh():
             if _merge == 'Each':
                 meshes = [ m.fuse() for m in meshes ]
             elif  _merge == 'All':
+                from pyformex.mesh import mergeMeshes
                 #print(_merge)
                 coords, elems = mergeMeshes(meshes)
                 #print(elems)
@@ -1124,9 +1128,6 @@ def getBorderMesh():
     clear()
     selection.draw()
 
-
-outline_linewidth = 2
-outline_color = 'red'
 
 def addOutline():
     """Draw the outline of the current rendering"""
@@ -1229,7 +1230,7 @@ def create_menu():
             ('&Toggle Bbox', selection.toggleBbox, dict(checkable=True)),
             ('&Toggle Convex Hull', selection.toggleConvexHull, dict(checkable=True)),
             ('&Toggle Convex Hull 2D', selection.toggleConvexHull2D, dict(checkable=True)),
-            ('&Toggle Shrink Mode', shrink, dict(checkable=True)),
+            ('&Toggle Shrink Mode', shrinkRedraw, dict(checkable=True)),
             ("&Toggle Numbers On Top", toggleNumbersOntop),
             ]),
         ("---", None),
