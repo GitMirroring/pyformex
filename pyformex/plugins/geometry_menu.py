@@ -1178,11 +1178,11 @@ def create_menu():
     _init_()
     MenuData = [
         ("&Import ", [
-            (utils.fileDescription('pgf'), importPgf),
-            (utils.fileDescription('pzf')+'(Experimental)', importPzf),
-            (utils.fileDescription('surface'), importSurface),
-            (utils.fileDescription('tetgen'), importTetgen),
-            ("Abaqus/Calculix FE model (*.inp)", importInp),
+            (utils.fileDescription('pzf').replace('z','&z'), importPzf),
+            (utils.fileDescription('pgf').replace('g','&g'), importPgf),
+            ('&'+utils.fileDescription('surface'), importSurface),
+            ('&'+utils.fileDescription('tetgen'), importTetgen),
+            ("&Abaqus/Calculix FE model (*.inp)", importInp),
             ("All known geometry formats", importAny),
             ("Abaqus .inp", [
                 ("&Convert Abaqus .inp file", readInp),
@@ -1195,9 +1195,9 @@ def create_menu():
             ('&Upgrade pyFormex Geometry File', convertGeometryFile, dict(tooltip="Convert a pyFormex Geometry File (.pgf) to the latest format, overwriting the file.")),
             ]),
         ("&Export ", [
-            (utils.fileDescription('pgf'), exportPgf),
-            (utils.fileDescription('pzf')+'(Experimental)', exportPzf),
-            (utils.fileDescription('off'), exportOff),
+            (utils.fileDescription('pzf').replace('z','&z'), exportPzf),
+            (utils.fileDescription('pgf').replace('g','&g'), exportPgf),
+            (utils.fileDescription('off').replace('ob','&ob'), exportOff),
             (utils.fileDescription('obj'), exportObj),
         # commented out because currently broken
         #   (utils.fileDescription('ply'), exportPly),
