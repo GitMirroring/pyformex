@@ -145,6 +145,10 @@ def createParser(prog,description,version):
        action="store", dest="shader", default='',
        help="Force the use of an alternate GPU shader for the OpenGL rendering. If the default selected shader does not work well for your hardware, you can use this option to try one of the alternate shaders. See 'pyformex --detect' for a list of the available shaders.",
        )
+    MO("--nomultisample",
+       action="store_false", dest="multisample", default=True,
+       help="Switch off the use of multisample buffers in OpenGL.",
+       )
     MO("--vtk",
        action="store", dest="vtk", default='default',
        help="Specify which version of python-vtk to use in vtk_itf plugin. The value can be one of: 'standard', 'light', or 'default'. 'standard' is the version as distributed from python-vtk. 'light' is the trimmed vtk6 version as distributed with pyFormex.",

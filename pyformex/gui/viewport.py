@@ -149,7 +149,7 @@ def setOpenGLFormat():
         except:
             pass
 
-    if True: #pf.options.multisample:
+    if pf.options.multisample:
         fmt.setSampleBuffers(True)
     QtOpenGL.QGLFormat.setDefaultFormat(fmt)
     #QtOpenGL.QGLFormat.setOverlayFormat(fmt)
