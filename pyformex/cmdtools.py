@@ -42,14 +42,6 @@ from pyformex import software
 
 ###########################  main  ################################
 
-def filterWarnings():
-    pf.debug("Current warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
-    try:
-        for w in pf.cfg['warnings/filters']:
-            utils.filterWarning(*w)
-    except:
-        pf.debug("Error while processing warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
-
 
 def printcfg(key):
     try:
@@ -265,6 +257,10 @@ def apply_config_changes(cfg):
     if not isinstance(cfg['warnings/filters'], list):
         cfg['warnings/filters'] = []
 
+    for filt in cfg['warnings/filters']:
+        if len(filt) > 2 and filt[2] == 'D':
+            cfg['warnings/filters'].remove(filt)
+
     # Adhoc changes
     if isinstance(cfg['gui/dynazoom'], str):
         cfg['gui/dynazoom'] = [ cfg['gui/dynazoom'], '' ]
@@ -436,6 +432,15 @@ def migrateUserConfig():
     pass
 
 
+def filterWarnings():
+    pf.debug("Current warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
+    try:
+        for w in pf.cfg['warnings/filters']:
+            utils.filterWarning(*w)
+    except:
+        pf.debug("Error while processing warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
+
+
 def activateWarningFilters():
     """Activate the warning filters
 
@@ -463,10 +468,11 @@ pyFormex Warning
         return message
 
     import warnings
-    if pf.cfg['warnings/deprec']:
+    #if pf.cfg['warnings/deprec']:
         # activate DeprecationWarning (since 2.7 default is ignore)
         #warnings.simplefilter('default', DeprecationWarning)
-        pass
+        #TODO: DeprecationWarning should be replaced with FutureWarning
+        #pass
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning

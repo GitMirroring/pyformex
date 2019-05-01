@@ -61,7 +61,7 @@ RE_digits = re.compile(r'(\d+)')
 
 ######### WARNINGS ##############
 
-_warn_category = { 'W': Warning, 'U': UserWarning, 'D':DeprecationWarning }
+_warn_category = { 'W': Warning, 'U': UserWarning, 'F': FutureWarning, 'D':DeprecationWarning }
 
 def saveWarningFilter(message,module='',category=UserWarning):
     pf.debug("Save {} '{}' '{}'".format(category.__name__,message,module), pf.DEBUG.WARNING)
@@ -69,7 +69,7 @@ def saveWarningFilter(message,module='',category=UserWarning):
     oldfilters = pf.prefcfg['warnings/filters']
     newfilters = oldfilters + [(str(message), '', cat)]
     pf.prefcfg.update({'filters':newfilters}, name='warnings')
-    pf.debug("Future warning filters: %s" % pf.prefcfg['warnings/filters'], pf.DEBUG.WARNING)
+    pf.debug("Warning filters: %s" % pf.prefcfg['warnings/filters'], pf.DEBUG.WARNING)
 
 
 def filterWarning(message,module='',category='U',action='ignore'):
@@ -93,7 +93,7 @@ def warn(message,level=UserWarning,stacklevel=3,data=None):
 
 
 def deprec(message,stacklevel=4,data=None):
-    warn(message, level=DeprecationWarning, stacklevel=stacklevel, data=data)
+    warn(message, level=FutureWarning, stacklevel=stacklevel, data=data)
 
 
 def warning(message,level=UserWarning,stacklevel=3):
@@ -115,13 +115,9 @@ def warning(message,level=UserWarning,stacklevel=3):
     def decorator(func):
         def wrapper(*_args,**_kargs):
             warn(message,level=level,stacklevel=stacklevel)
-            # For some reason these messages are not auto-appended to
-            # the filters for the currently running program
-            # Therefore we do it here explicitely
-            filterWarning(str(message),category=level)
             return func(*_args,**_kargs)
-        if level==UserWarning:
-            functools.update_wrapper(wrapper,func)
+        #if level==UserWarning:
+        functools.update_wrapper(wrapper,func)
         return wrapper
     return decorator
 
@@ -129,9 +125,9 @@ def warning(message,level=UserWarning,stacklevel=3):
 def deprecated(message,stacklevel=4):
     """Decorator to deprecate a function
 
-    This is like :func:`warning`, but the level is set to DeprecationWarning.
+    This is like :func:`warning`, but the level is set to FutureWarning.
     """
-    return warning(message,level=DeprecationWarning,stacklevel=stacklevel)
+    return warning(message,level=FutureWarning,stacklevel=stacklevel)
 
 
 def deprecated_by(old,new,stacklevel=4):
@@ -2335,20 +2331,20 @@ def listDirs(path):
 def listFiles(path):
     return Path(path).files()
 
-@deprecated_by('util.splitFilename','Path')
+@deprecated_by('utils.splitFilename','Path')
 def splitFilename(path,*args,**kargs):
     p = Path(path)
     return p.parent, p.stem, p.suffix
 
-@deprecated_by('util.listTree','Path.listTree')
+@deprecated_by('utils.listTree','Path.listTree')
 def listTree(path,*args,**kargs):
     return Path(path).listTree(*args,**kargs)
 
-@deprecated_by('util.tempName','Path.TempFile')
+@deprecated_by('utils.tempName','Path.TempFile')
 def tempName(*args,**kargs):
     return tempfile.mkstemp(*args,**kargs)[1]
 
-@deprecated_by('util.changeExt','Path.with_suffix')
+@deprecated_by('utils.changeExt','Path.with_suffix')
 def changeExt(path,ext,accept_ext=None,reject_ext=None):
     p = Path(path)
     oldext = p.suffix
@@ -2357,19 +2353,19 @@ def changeExt(path,ext,accept_ext=None,reject_ext=None):
     else:
         return str(p.with_suffix(ext))
 
-@deprecated_by('util.normalizeFileType','Path.ftype')
+@deprecated_by('utils.normalizeFileType','Path.ftype')
 def normalizeFileType(ftype):
     return ftype.lower().lstrip('.')
 
-@deprecated_by('util.fileTypeFromExt','Path.ftype or Path.filetype')
+@deprecated_by('utils.fileTypeFromExt','Path.ftype or Path.filetype')
 def fileTypeFromExt(fname):
     return Path(fname).filetype()
 
-@deprecated_by('util.fileTypeComprFromExt','Path.ftype_compr')
+@deprecated_by('utils.fileTypeComprFromExt','Path.ftype_compr')
 def fileTypeComprFromExt(fname):
     return Path(fname).ftype_compr()
 
-@deprecated_by('util.fileSize','Path.size')
+@deprecated_by('utils.fileSize','Path.size')
 def fileSize(fn):
     return Path(fn).size
 
