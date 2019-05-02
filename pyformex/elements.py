@@ -742,7 +742,7 @@ The operation of these methods is as follows:
   which node numbers from the source element should be included. This method
   will usually decrease the plexitude of the elements.
 
-- 'a' (average): Creates new nodes the position of which is computed as
+- 'a' (average): Creates new nodes, the position of which is computed as
   an average of existing nodes. The data field is a list of tuples with
   the numbers of the nodes that should be averaged for each new node. The
   resulting new nodes are added in order at the end of the existing nodes.
@@ -758,7 +758,7 @@ The operation of these methods is as follows:
   field is a list of conversion method names defined for the same element
   (and thus inside the same dictionary). While this could be considered
   an amusement (e.g. used in the Carpetry example), there are serious
-  application for this, e.g. when transforming a Mesh of squares or rectangles
+  applications for this, e.g. when transforming a Mesh of squares or rectangles
   into a Mesh of triangles, by adding one diagonal in each element.
   Results with such a Mesh may however be different dependent on the choice
   of diagonal. The converted Mesh has directional preferences, not present
@@ -860,7 +860,12 @@ Tet15.conversions = {
 }
 Wedge6.conversions = {
     'tet4': 'tet4-11', # tet4-11 is default because tet4-3 is non-conforming
+    # tet4-3 has quad diagonals that meet at the same node
     'tet4-3': [ ('s', [ (0, 1, 2, 3), (1, 2, 3, 4), (2, 3, 4, 5) ]), ],
+    # tet4-3 has no quad diagonals that meet at the same node
+    # this case requires a Steiner point
+    'tet4-8': [ ('a', [ (0, 1, 2, 3, 4, 5), ]),
+                ('s', [ (2, 0, 1, 6), (5, 1, 6, 2), (0, 4, 1, 6), (4, 0, 3, 6), (2, 3, 0, 6), (5, 4, 3, 6), (5, 1, 4, 6), (3, 2, 5, 6) ]), ],
     'tet4-11': [ ('a', [ (0, 1, 4, 3), (1, 2, 5, 4), (0, 2, 5, 3)]),
                  ('s', [ (0, 1, 2, 6), (0, 6, 2, 8), (1, 2, 6, 7), (2, 6, 7, 8), (1, 7, 6, 4), (0, 6, 8, 3), (2, 8, 7, 5), (6, 7, 8, 3), (3, 7, 8, 5), (3, 4, 7, 5), (3, 6, 7, 4)  ]), ],
 }
