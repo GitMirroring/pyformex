@@ -59,9 +59,10 @@ Glossary
         This includes Python style slicing and numpy advanced indexing.
 
     level
-        The dimensionality of a basic geometric entity. Level 0 is a point.
-        Lines (straight or curved) are level 1. Surfaces are level 2.
-        Finally, level 3 are volumetric entities.
+        The dimensionality of a basic geometric entity. The highest level (3)
+        are volumetric entities (cells). Surfaces (and faces of cells) are
+        level 2. Lines (including face edges) are level 1. Finally, points
+        are level 0.
 
     mapping
         A container object that supports arbitrary key lookups. Examples

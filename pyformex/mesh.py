@@ -77,7 +77,7 @@ class Mesh(Geometry):
 
     - a more compact storage, because coordinates of coinciding points
       require only be stored once (and we usually call the points
-      :term:`nodes`);
+      :term:`node` s);
     - the single storage of coinciding points represents the notion
       of connections between elements (a :class:`Formex` to the contrary
       is always a loose collection of elements);
@@ -169,8 +169,8 @@ class Mesh(Geometry):
         to describe the Mesh geometry.
     elems: :class:`~connectivity.Connectivity` (nelems,nplex)
         A Connectivity object, defining the elements of the geometry
-        by indices into the ``coords`` Coords array. All values in elems
-        should be in the range 0 <= value < ncoords.
+        by indices into the :attr:`coords` Coords array. All values in elems
+        should be in the range ``0 <= value < ncoords``.
 
         The Connectivity also stores the element type of the Mesh.
     prop: int array, optional
@@ -809,27 +809,33 @@ class Mesh(Geometry):
         """
         Get the entities of a lower dimensionality.
 
-        If the element type is defined in the :mod:`elements` module,
-        this returns a Connectivity table with the entities of a lower
-        dimensionality. The full list of entities with increasing
-        dimensionality  0,1,2,3 is::
+        Parameters
+        ----------
+        level: int
+            The :term:`level` of the entities to return. If negative,
+            it is a value relative to the level of the caller. If non-negative,
+            it specifies the absolute level. Thus, for a Mesh with a 3D
+            element type, getLowerEntities(-1) returns the faces, while for a
+            2D element type, it returns the edges.
+            For both meshes however, getLowerEntities(+1) returns the edges.
+        unique: bool, optional
+            If True, return only the unique entities.
 
-            ['points', 'edges', 'faces', 'cells' ]
+        Returns
+        -------
+        :class:`~connectivity.Connectivity`
+            A Connectivity defining the lower entities of the specified
+            level in terms of the nodes of the Mesh.
+            By default, all entities for all elements are returned and
+            entities shared by multiple elements will appear multiple times.
+            With ``unique=True`` only the unique ones are returned.
 
-        If level is negative, the dimensionality returned is relative
-        to that of the caller. If it is positive, it is taken absolute.
-        Thus, for a Mesh with a 3D element type, getLowerEntities(-1)
-        returns the faces, while for a 2D element type, it returns the edges.
-        For both meshes however,  getLowerEntities(+1) returns the edges.
+            The return value may be an empty table, if the element type does
+            not have the requested entities (e.g. 'quad4' Mesh does not
+            have entities of level 3).
 
-        By default, all entities for all elements are returned and common
-        entities will appear multiple times. Specifying unique=True will
-        return only the unique ones.
-
-        The return value may be an empty table, if the element type does
-        not have the requested entities (e.g. the 'point' type).
-        If the eltype is not defined, or the requested entity level is
-        outside the range 0..3, the return value is None.
+            If the targeted entity level is outside the range 0..3, the return
+            value is None.
 
         See Also
         --------
@@ -875,9 +881,13 @@ class Mesh(Geometry):
 
 
     def getElems(self):
-        """Get the elems data.
+        """Get the elems table.
 
-        Returns the element connectivity data as stored in the object.
+        Returns
+        -------
+        :class:`~connectivity.Connectivity`
+            The element Connectivity table (the :attr:`elems` attribute).
+
         """
         return self.elems
 
