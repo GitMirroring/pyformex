@@ -1802,31 +1802,38 @@ def resetAll():
     wireframe()
 
 
-def setShrink(onoff=None,factor=None):
-    """Set shrink mode on or off, and optionally set shrink factor.
+def setShrink(shrink=None,factor=None):
+    """Set shrink mode on or off, and optionally the shrink factor.
 
-    In shrink mode, all elements are drawn skrinked around their
+    In shrink mode, all elements are drawn shrinked around their
     centroid. This results in an exploded view showing individual
     elements and permitting look through the inter-element gaps to
     what is behind.
 
     Parameters
     ----------
-    onoff: bool, optional
-        If provided, shrink mode is set on (True) or off (False). The
-        default is to toggle the shrink mode.
-    factor: float, optional
+    shrink: float | bool | None
+        If a float, switches shrink mode on and sets the shrink factor to the
+        provided value. If True, switches on shrink mode with the current
+        shrink factor (pf.canvas.drawoptions['shrink_factor']).
+        If False, switches off shrink mode.
+    factor: float, optional, *deprecated*
         If provided, sets the default shrink factor to this value.
-        Useful values are in the range 0.0 to 1.0. The initial value
-        is 0.8.
 
     Notes
     -----
+    Useful values for the shrink factor are in the range 0.0 to 1.0.
+    The initial value is 0.8.
     The current shrink status and factor are stored in pf.canvas.drawoptions.
     """
-    if onoff is None:
-        onoff = not pf.canvas.drawoptions['shrink']
-    d = { 'shrink': bool(onoff) }
+    if factor is not None:
+        warnings.warn("The use of the 'factor' argument in setShrink is deprecated.")
+    if at.isFloat(shrink):
+        factor = shrink
+        shrink = True
+    elif shrink is None:
+        shrink = not pf.canvas.drawoptions['shrink']
+    d = { 'shrink': bool(shrink) }
     if factor:
         d['shrink_factor'] = float(factor)
     setDrawOptions(d)
