@@ -606,7 +606,14 @@ class Mesh(Geometry):
         """
         bb = self.bbox()
         s = """Mesh: nnodes: %s, nelems: %s, nplex: %s, level: %s, eltype: %s
-  BBox: %s, %s    Size: %s""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
+  BBox: %s, %s
+  Size: %s""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
+        if self.level() == 1:
+            s += "\n  Length: %s" % self.length()
+        elif self.level() == 2:
+            s += "\n  Area: %s" % self.area()
+        elif self.level() == 3:
+            s += "\n  Volume: %s" % self.volume()
 
         if full:
             s += '\n' + at.stringar("  Coords: ",self.coords) + \
