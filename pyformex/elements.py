@@ -730,7 +730,7 @@ Currently, the following step types are defined:
 's' (select)    connectivity list of selected nodes
 'a' (average)   list of tuples of nodes to be averaged
 'v' (via)       string with name of intermediate element type
-'f' (function)  a proper conversion function
+'x' (execute)   the name of a proper conversion function
 'r' (random)    list of conversion method names
 ==============  =============================================
 
@@ -753,6 +753,11 @@ The operation of these methods is as follows:
 - 'v' (via): The conversion is made via an intermediate element type. The source
   Mesh is first converted to this intermediate type, and the result is then
   transformed to the target type.
+
+- 'x' (execute): Calls a function to do the conversion. The function takes
+  the input Mesh as argument and returns the converted Mesh. Currently this
+  function should be a global function in the mesh module. Its name is
+  specified as data in the conversion rule.
 
 - 'r' (random): Chooses a random method between a list of alternatives. The data
   field is a list of conversion method names defined for the same element
@@ -860,9 +865,15 @@ Tet15.conversions = {
 }
 Wedge6.conversions = {
     'tet4': 'tet4-11', # tet4-11 is default because tet4-3 is non-conforming
-    # tet4-3 has quad diagonals that meet at the same node
-    'tet4-3': [ ('s', [ (0, 1, 2, 3), (1, 2, 3, 4), (2, 3, 4, 5) ]), ],
-    # tet4-3 has no quad diagonals that meet at the same node
+    # tet4-3 is a compatible tet4-3 scheme
+    'tet4-3': [ ('x', 'wedge6_tet4'), ],
+    # tet4-3? has quad diagonals that meet at the same node
+    # Here are two (out of six) variants.
+    # The schemes may be incompatible at common quad surfaces
+    # They are normally only used by tet4-3 conversion
+    'tet4-3l': [ ('s', [ (1, 2, 0, 5), (1, 0, 4, 5), (0, 4, 5, 3) ]), ],
+    'tet4-3r': [ ('s', [ (1, 2, 0, 4), (2, 0, 4, 5), (0, 4, 5, 3) ]), ],
+    # tet4-8 has no quad diagonals that meet at the same node
     # this case requires a Steiner point
     'tet4-8': [ ('a', [ (0, 1, 2, 3, 4, 5), ]),
                 ('s', [ (2, 0, 1, 6), (5, 1, 6, 2), (0, 4, 1, 6), (4, 0, 3, 6), (2, 3, 0, 6), (5, 4, 3, 6), (5, 1, 4, 6), (3, 2, 5, 6) ]), ],

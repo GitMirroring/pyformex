@@ -1967,6 +1967,9 @@ class Mesh(Geometry):
             elif steptype == 's':
                 mesh = mesh.selectNodes(stepdata, totype)
 
+            elif steptype == 'x':
+                mesh = globals()[stepdata](mesh)
+
             else:
                 raise ValueError("Unknown conversion step type '%s'" % steptype)
 
@@ -3323,6 +3326,60 @@ def quarterCircle(n1, n2):
     M2 = C0.connect(C1, div=n2)
     return M0+M1+M2
 
+
+def wedge6_roll(elems):
+    """Roll wedge6 elems to make the lowest node of bottom plane the first
+
+    This is a helper function for the :meth:`wedge6_tet4` conversion.
+    """
+    elems = elems.reshape(-1,2,3)
+    r = elems[:,0,:].argmin(axis=-1)
+    elemsout = []
+    for i in range(3):
+        w = where(r==i)[0]
+        if len(w) > 0:
+            els = roll(elems[w],-i,axis=-1)
+            elemsout.append(els)
+    elems = np.concatenate(elemsout)
+    return Connectivity(elems.reshape(-1,6),eltype='wedge6')
+
+
+def wedge6_tet4(M):
+    """Convert a Mesh from wedge6 to tet4
+
+    This converts a 'wedge6' Mesh to 'tet4', by replacing each wedge
+    element with three tets. The conversion ensures that the subdivision
+    of the wedge elements are compatible in the common quad faces of
+    any two wedge elements.
+
+    Parameters
+    ----------
+    M: Mesh
+        A Mesh of eltype 'wedge6'.
+
+    Returns
+    -------
+    Mesh
+        A Mesh of eltype 'tet4' representing the same domain as the
+        input Mesh. The nodes are the same as those of the input Mesh.
+        The number of elements is three times that of the input Mesh.
+        The order of numbering of the elements is dependent on the
+        conversion algorithm.
+    """
+    from pyformex.elements import Wedge6
+
+    # First roll to put lowest node first
+    elems = wedge6_roll(M.elems)
+    M = Mesh(M.coords,elems,eltype='wedge6',prop=M.prop)
+
+    # Now convert to tet4
+    sl,sr = [Wedge6.conversions[c][0][1] for c in ['tet4-3l', 'tet4-3r']]
+    elems = M.elems.reshape(-1,2,3)
+    wl = where(elems[:,0,1] < elems[:,0,2])[0]
+    wr = at.complement(wl,elems.shape[0])
+    Ml = M.select(wl).selectNodes(sl,'tet4')
+    Mr = M.select(wr).selectNodes(sr,'tet4')
+    return Ml+Mr
 
 
 # End
