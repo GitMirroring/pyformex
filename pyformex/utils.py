@@ -837,7 +837,7 @@ def moduleList(package='all'):
         modules = [ m for m in modules if not '.' in m ]
     elif package == 'all':
         # everything except examples
-        modules = [ m for m in modules if not m.startswith('examples') ]
+        modules = [ m for m in modules if not m.startswith('examples.') and not m.startswith('scripts.') ]
     elif package == 'all+ex':
         # everything including examples
         pass
