@@ -223,7 +223,7 @@ class Connectivity(np.ndarray):
 
 
     def __repr__(self):
-        """String representation of a Coords
+        """String representation of a Connectivity
 
         Examples
         --------
@@ -1306,14 +1306,77 @@ class Connectivity(np.ndarray):
         except:
             eltype = None
         if sel.size > 0:
-            return Connectivity(self[:, sel].reshape(-1, sel.nplex()), eltype=eltype)
+            lo = Connectivity(self[:, sel].reshape(-1, sel.nplex()), eltype=eltype)
         else:
-            return Connectivity()
+            lo = Connectivity()
+        return lo
 
 
-    # BV: should we add a 'unique=False' option to create tables of
-    # all intermediate entities without uniquifying?
-    #
+
+    def selectNodes2(self, selector):
+        """Return a :class:`Connectivity` containing subsets of the nodes.
+
+        Parameters
+        ----------
+        selector: int :term:
+            An object that can be converted to a 1-dim or 2-dim
+            int array. Examples are a tuple of local node numbers, or a list
+            of such tuples all having the same length.
+            Each row of `selector` holds a list of the local node numbers that
+            should be retained in the new Connectivity table. As an example,
+            if the Connectivity is plex-3 representing triangles, a selector
+            [[0,1],[1,2],[2,0]] would extract the edges of the triangle.
+
+            If the Connectivity has an element type, selector can also be a
+            single integer specifying one of the hierarchical levels of element
+            entities (See the Element class). In that case the selector is
+            constructed automatically from self.eltype.getEntities(selector).
+
+        Returns
+        -------
+        :class:`Connectivity`
+            A new Connectivity object with shape
+            ``(self.nelems*selector.nelems,selector.nplex)``.
+            Duplicate elements created by the selector are retained.
+            If the selector has an eltype (for example if it is a
+            Connectivity itself), the returned Connectivity will have
+            the same eltype.
+
+        Examples
+        --------
+        >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]],eltype='tri3').selectNodes2(1)
+        (Connectivity([[0, 1],
+                      [1, 2],
+                      [2, 0],
+                      [0, 2],
+                      [2, 1],
+                      [1, 0],
+                      [0, 3],
+                      [3, 2],
+                      [2, 0]], eltype='line2'), Connectivity([[0, 1],
+                      [1, 2],
+                      [2, 0]], eltype='line2'))
+        """
+        from pyformex.elements import elementType
+
+        if at.isInt(selector):
+            if hasattr(self, 'eltype'):
+                sel = elementType(self.eltype).getEntities(selector)
+            else:
+                raise ValueError("Specified an int as selector, but no eltype was defined")
+        else:
+            sel = Connectivity(selector)
+        try:
+            eltype = sel.eltype
+        except:
+            eltype = None
+        if sel.size > 0:
+            lo = Connectivity(self[:, sel].reshape(-1, sel.nplex()), eltype=eltype)
+        else:
+            lo = Connectivity()
+        return lo, sel
+
+
     def insertLevel(self,selector,permutations='all'):
         """Insert an extra hierarchical level in a Connectivity table.
 
@@ -1322,8 +1385,7 @@ class Connectivity(np.ndarray):
         hierarchy.
         For example, if you have volumes defined in function of points,
         you can insert an intermediate level of edges, or faces.
-        Multiple intermediate level entities may be created from each
-        element.
+        Each element may generate multiple instances of the intermediate level.
 
         Parameters
         ----------
@@ -1396,14 +1458,7 @@ class Connectivity(np.ndarray):
         """
         from pyformex.elements import elementType
 
-        if at.isInt(selector):
-            if hasattr(self, 'eltype'):
-                sel = self.eltype.getEntities(selector)
-            else:
-                raise ValueError("Specified an int as selector, but no eltype was defined")
-        else:
-            sel = Connectivity(selector)
-        lo = self.selectNodes(sel)
+        lo, sel = self.selectNodes2(selector)
         if lo.size > 0:
             if sel.testDegenerate().any():
                 LO = lo.copy()
