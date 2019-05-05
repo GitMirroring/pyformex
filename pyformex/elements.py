@@ -34,6 +34,7 @@ from __future__ import absolute_import, division, print_function
 import re
 import numpy as np
 
+from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 from collections import OrderedDict
@@ -217,7 +218,7 @@ class ElementType(object):
         elements. The returned dict may then have multiple entries.
 
         If the requested entity level is outside the range 0..ndim,
-        the return value is None.
+        the return value is an empty Connectivity.
         """
         if level < 0:
             level = self.ndim + level
@@ -1187,6 +1188,207 @@ def printElementTypes(lower=False):
         print("  %s-dimensional elements: %s" % (ndim, elementNames(ndim))        )
 
 
-#printElementTypes()
+#########################################################################
+##  Elems
+############
+
+
+class Elems(Connectivity):
+    """A Connectivity where the eltype is an ElementType subclass.
+
+    This is used to store the connectivity of a Mesh.
+
+
+    >>> C = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
+    >>> C
+    Elems([[0, 1, 2],
+           [0, 1, 3],
+           [0, 5, 3]], eltype=Tri3)
+    >>> C.selectNodes(1,return_sel=True)
+    (Elems([[0, 1],
+           [1, 2],
+           [2, 0],
+           [0, 1],
+           [1, 3],
+           [3, 0],
+           [0, 5],
+           [5, 3],
+           [3, 0]], eltype=Line2), Elems([[0, 1],
+           [1, 2],
+           [2, 0]], eltype=Line2))
+    >>> C.selectNodes([[0,1],[0,2]])
+    Connectivity([[0, 1],
+                  [0, 2],
+                  [0, 1],
+                  [0, 3],
+                  [0, 5],
+                  [0, 3]])
+
+    >>> C.insertLevel([[0,1],[1,2],[2,0]])
+    (Connectivity([[0, 1, 2],
+                  [0, 3, 4],
+                  [5, 6, 4]]), Connectivity([[0, 1],
+                  [1, 2],
+                  [2, 0],
+                  [1, 3],
+                  [3, 0],
+                  [0, 5],
+                  [5, 3]]))
+    >>> Elems([[0,1,2,3]],'quad8').insertLevel(\
+        [[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+    (Connectivity([[0, 1, 2, 2, 2]]), Connectivity([[0, 1, 2],
+                  [1, 2, 3],
+                  [0, 1, 1]]))
+    """
+    def __new__(self,data,eltype):
+        try:
+            eltype = elementType(eltype)
+        except:
+            pass
+        C = Connectivity(data=data,eltype=eltype)
+        if eltype is None:
+            C.eltype = eltype
+        if isinstance(eltype,type) and issubclass(eltype,ElementType):
+            return C.view(self)
+        else:
+            return C
+
+
+    def __repr__(self):
+        """String representation of an Elems"""
+        res = np.ndarray.__repr__(self)
+        res = res.replace(')',", eltype=%s)" % self.eltype.__name__)
+        return res
+
+
+    def selectNodes(self, selector, return_sel=False):
+        """Return a :class:`Connectivity` containing subsets of the nodes.
+
+        Parameters
+        ----------
+        selector: int :term:
+            An object that can be converted to a 1-dim or 2-dim
+            int array. Examples are a tuple of local node numbers, or a list
+            of such tuples all having the same length.
+            Each row of `selector` holds a list of the local node numbers that
+            should be retained in the new Connectivity table. As an example,
+            if the Connectivity is plex-3 representing triangles, a selector
+            [[0,1],[1,2],[2,0]] would extract the edges of the triangle.
+
+            If the Connectivity has an element type, selector can also be a
+            single integer specifying one of the hierarchical levels of element
+            entities (See the Element class). In that case the selector is
+            constructed automatically from self.eltype.getEntities(selector).
+
+        Returns
+        -------
+        :class:`Connectivity`
+            A new Connectivity object with shape
+            ``(self.nelems*selector.nelems,selector.nplex)``.
+            Duplicate elements created by the selector are retained.
+            If the selector has an eltype (for example if it is a
+            Connectivity itself), the returned Connectivity will have
+            the same eltype.
+        """
+        if at.isInt(selector):
+            if hasattr(self, 'eltype'):
+                sel = elementType(self.eltype).getEntities(selector)
+                sel = Elems(sel,sel.eltype)
+            else:
+                raise ValueError("Specified an int as selector, but no eltype was defined")
+        else:
+            sel = Connectivity(selector)
+        if sel.size > 0:
+            lo = Elems(self[:, sel].reshape(-1, sel.nplex()), eltype=sel.eltype)
+        else:
+            lo = Elems(eltype=sel.eltype)
+        if return_sel:
+            return lo, sel
+        else:
+            return lo
+
+
+    def insertLevel(self,selector,permutations='all'):
+        """Insert an extra hierarchical level in a Connectivity table.
+
+        A Connectivity table identifies higher hierarchical entities in
+        function of lower ones. This method inserts an extra level in the
+        hierarchy.
+        For example, if you have volumes defined in function of points,
+        you can insert an intermediate level of edges, or faces.
+        Each element may generate multiple instances of the intermediate level.
+
+        Parameters
+        ----------
+        selector: int :term:
+            An object that can be converted to a 1-dim or 2-dim
+            int array. Examples are a tuple of local node numbers, or a list
+            of such tuples all having the same length.
+            Each row of `selector` holds a list of the local node numbers that
+            should be retained in the new Connectivity table.
+
+            If the Connectivity has an element type, selector can also be a
+            single integer specifying one of the hierarchical levels of element
+            entities (See the Element class). In that case the selector is
+            constructed automatically from self.eltype.getEntities(selector).
+        permutations: str
+            Defines which permutations of the row data are allowed while still
+            considering the rows equal. Equal rows in the intermediate level
+            are collapsed into single items. Possible values are:
+
+            - 'none': no permutations are allowed: rows must match the same date
+              at the same positions.
+            - 'roll': rolling is allowed. Rows that can be transformed into
+              each other by rolling are considered equal;
+            - 'all': any permutation of the same data will be considered an
+              equal row. This is the default.
+
+        Returns
+        -------
+        hi: :class:`Connectivity`
+            A Connecivity defining the original elements
+            in function of the intermediate level ones.
+        lo: :class:`Connectivity`
+            A Connectivity defining the intermediate level
+            items in function of the lowest level ones (the original nodes).
+            If the ``selector`` has an ``eltype`` attribute, then ``lo`` will
+            inherit the same ``eltype`` value.
+
+        The resulting node numbering of the created intermediate entities
+        (the `lo` return value) respects the numbering order of the original
+        elements and the applied the selector, but in case of collapsing
+        duplicate rows, it is undefined which of the collapsed sequences is
+        returned.
+        Because the precise order of the data in the collapsed rows is lost,
+        it is in general not possible to restore the exact original table
+        from the two result tables.
+        See however :meth:`mesh.Mesh.getBorder` for an application where an
+        inverse operation is possible, because the border only contains
+        unique rows.
+
+        See also :meth:`mesh.Mesh.combine`, which is an almost inverse operation
+        for the general case, if the selector is complete.
+        The resulting rows may however be permutations of the original.
+        """
+        from pyformex.elements import elementType
+
+        lo, sel = self.selectNodes(selector,True)
+        if lo.size > 0:
+            if sel.testDegenerate().any():
+                LO = lo.copy()
+                # change the double entries to -1
+                LO[np.where(LO[:, :-1] == LO[:, 1:])] = -1
+            else:
+                LO = lo
+            uniq, uniqid = at.uniqueRowsIndex(LO, permutations=permutations)
+            hi = Connectivity(uniqid.reshape(-1, sel.nelems()))
+            lo = lo[uniq]
+        else:
+            hi = lo = Connectivity()
+        if hasattr(sel, 'eltype') and sel.eltype is not None:
+            lo.eltype = elementType(sel.eltype)
+        return hi, lo
+
+
 
 # End
