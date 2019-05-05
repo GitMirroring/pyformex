@@ -22,7 +22,8 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""track.py
+"""
+track.py
 
 Functions for creating classes with access tracking facilities.
 This can e.g. be use to detect if the contents of a list or dict
@@ -30,24 +31,16 @@ has been changed.
 """
 from __future__ import absolute_import, division, print_function
 
+_attributes_ = ['track_methods']
 
-# List of methods to track. These are the methods that can possibly
-# change the object. Objects of type 'list' and 'dict' are covered.
 track_methods = [
-    '__setitem__',
-    '__setslice__',
-    '__delitem__',
-    'update',
-    'append',
-    'extend',
-    'add',
-    'insert',
-    'pop',
-    'popitem',
-    'remove',
-    'setdefault',
-    '__iadd__'
-    ]
+    '__setitem__', '__setslice__', '__delitem__', 'update', 'append', 'extend',
+    'add', 'insert', 'pop', 'popitem', 'remove', 'setdefault', '__iadd__'
+]
+"""
+List of names of methods that can possibly change an object
+of type dict or list.
+"""
 
 
 def track_decorator(func):
@@ -57,6 +50,7 @@ def track_decorator(func):
     class and then executes the wrapped method.
     Note that the class is passed as the first argument.
     """
+
     def wrapper(*args, **kw):
         """Wrapper function for a class method."""
         #print "NOTIF %s %s" % (func.__name__, id(args[0]))
@@ -67,38 +61,55 @@ def track_decorator(func):
     return wrapper
 
 
-def track_class_factory(cls,methods= track_methods):
+def track_class_factory(cls, name='', methods=track_methods):
     """Create a wrapper class with method tracking facilities.
 
+    Tracking a class counts the number of times any of the specified
+    class methods has been used.
     Given an input class, this will return a class with tracking
     facilities. The tracking occurs on all the specified methods.
-    The default will track all methods which could possibly change
-    a 'list' or a 'dict'.
+    The default will
 
-    The class will get an extra attribute 'hits' counting the number
-    of times one of these methods was called. This value can be reset to
-    zero to track changes after some breakpoint.
+    Parameters
+    ----------
+    cls: class
+        The class to be tracked.
+    name: str, optional
+        The name of the class wrapper. If not provided, the name
+        will be 'Tracked' followed by the capitalized class name.
+    methods: list of str
+        List of class method names that should be taken into account in
+        the tracking. Calls to any of these methods will increment the
+        number of hits.
+        The methods should be owned by the class itself, not by a parent class.
+        The default list will track all methods which could possibly change
+        a 'list' or a 'dict'.
 
-    The methods should be owned by the class itself, not by a parent class.
-    The default list of tracked method will track possible changes in
-    'list' and 'dict' classes.
+    Returns
+    -------
+    class
+        A class wrapping the input class and tracking access to any of
+        the specified methods. The class has an extra attribute 'hits'
+        counting the number accesses to one of these methods.
+        This value can be reset to zero to track changes after some
+        breakpoint.
 
-    Example:
-
-      >>> TrackedDict = track_class_factory(dict)
-      >>> D = TrackedDict({'a':1,'b':2})
-      >>> print(D.hits)
-      0
-      >>> D['c'] = 3
-      >>> print(D.hits)
-      1
-      >>> D.hits = 0
-      >>> print(D.hits)
-      0
-      >>> D.update({'d':1,'b':3})
-      >>> del D['a']
-      >>> print(D.hits)
-      2
+    Examples
+    --------
+    >>> TrackedDict = track_class_factory(dict)
+    >>> D = TrackedDict({'a':1,'b':2})
+    >>> print(D.hits)
+    0
+    >>> D['c'] = 3
+    >>> print(D.hits)
+    1
+    >>> D.hits = 0
+    >>> print(D.hits)
+    0
+    >>> D.update({'d':1,'b':3})
+    >>> del D['a']
+    >>> print(D.hits)
+    2
     """
     new_dct = cls.__dict__.copy()
     if 'hits' in new_dct:
@@ -114,10 +125,14 @@ def track_class_factory(cls,methods= track_methods):
 
 """ % cls.__name__
 
-    return type("track_"+ cls.__name__, (cls,), new_dct)
+    if not name:
+        name = 'Tracked' + cls.__name__.capitalize()
+    return type(name, (cls,), new_dct)
 
 
 TrackedDict = track_class_factory(dict)
+"""A dict with change tracking"""
 TrackedList = track_class_factory(list)
+"""A list with change tracking"""
 
 # End
