@@ -198,7 +198,9 @@ class Mesh(Geometry):
     >>> M = Mesh(coords,elems,eltype='tri3')
     >>> print(M.report())
     Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
-      BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]
+      BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+      Size: [ 1.  1.  0.]
+      Area: 1.0
       Coords: [[ 0.  0.  0.]
                [ 1.  0.  0.]
                [ 1.  1.  0.]
@@ -213,7 +215,9 @@ class Mesh(Geometry):
     >>> M1 = Formex('l:11').toMesh()
     >>> print(M1.report())
     Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2
-      BBox: [ 0.  0.  0.], [ 2.  0.  0.]    Size: [ 2.  0.  0.]
+      BBox: [ 0.  0.  0.], [ 2.  0.  0.]
+      Size: [ 2.  0.  0.]
+      Length: 2.0
       Coords: [[ 0.  0.  0.]
                [ 1.  0.  0.]
                [ 2.  0.  0.]]
@@ -440,7 +444,9 @@ class Mesh(Geometry):
         self.normals = normals
 
 
-    # TODO: this docstring is useless: it should go to the Mesh docstring.
+    # This docstring is shown in the refman because __getitem__
+    # is in _special_members_; it might be better to add this docstring
+    # to the Mesh docstring.
     def __getitem__(self, i):
         """
         Return element i of the Mesh.
@@ -887,6 +893,7 @@ class Mesh(Geometry):
         return ent
 
 
+    @utils.deprecated("The use of Mesh.getElems() is deprecated: use Mesh.elems instead.")
     def getElems(self):
         """Get the elems table.
 
@@ -895,6 +902,9 @@ class Mesh(Geometry):
         :class:`~connectivity.Connectivity`
             The element Connectivity table (the :attr:`elems` attribute).
 
+        Notes
+        -----
+        This is deprecated. Use the :attr:`elems` attribute instead.
         """
         return self.elems
 
@@ -902,9 +912,12 @@ class Mesh(Geometry):
     def getNodes(self):
         """Return the set of unique node numbers in the Mesh.
 
-        This returns only the node numbers that are effectively used in
-        the connectivity table. For a compacted Mesh, it is equivalent to
-        ``arange(self.nelems)``.
+        Returns
+        -------
+        int array
+            The sorted node numbers that are actually used in the connectivity
+            table.
+            For a compacted Mesh, it is equal to ``arange(self.nelems)``.
         """
         return unique(self.elems)
 
@@ -912,9 +925,12 @@ class Mesh(Geometry):
     def getPoints(self):
         """Return the nodal coordinates of the Mesh.
 
-        This returns only those points that are effectively used in
-        the connectivity table. For a compacted Mesh, it is equal to
-        the coords attribute.
+        Returns
+        -------
+        :class:`~coords.Coords`
+            The coordinates of the nodes that are actually used in
+            the connectivity table. For a compacted Mesh, it is equal to
+            the coords attribute.
         """
         return self.coords[self.getNodes()]
 
@@ -922,10 +938,14 @@ class Mesh(Geometry):
     def getEdges(self):
         """Return the unique edges of all the elements in the Mesh.
 
-        This is a convenient function to create a table with the element
-        edges. It is equivalent to ``self.getLowerEntities(1,unique=True)``,
-        but this also stores the result internally so that future
-        requests can return it without the need for computing it again.
+        Returns
+        ------
+        :class:`~connectivity.Connectivity`
+            A connectivity table defining the uniaue element edges in function
+            of the nodes.
+            This is like ``self.getLowerEntities(1,unique=True)``, but
+            the result is stored internally in the Mesh object so that
+            it does not need recomputation on a next call.
         """
         if self.edges is None:
             self.edges = self.elems.insertLevel(1)[1]
@@ -935,16 +955,22 @@ class Mesh(Geometry):
     def getFaces(self):
         """Return the unique faces of all the elements in the Mesh.
 
-        This is a convenient function to create a table with the element
-        faces. It is equivalent to ``self.getLowerEntities(2,unique=True)``,
-        but this also stores the result internally so that future
-        requests can return it without the need for computing it again.
+        Returns
+        -------
+        :class:`~connectivity.Connectivity`
+            A connectivity table defining all the element faces in function
+            of the nodes.
+            This is like ``self.getLowerEntities(2,unique=True)``, but
+            the result is stored internally in the Mesh object so that
+            it does not need recomputation on a next call.
         """
         if self.faces is None:
             self.faces = self.elems.insertLevel(2)[1]
         return self.faces
 
 
+    # TODO: Can this anyhow be different from self.elems or None?
+    # Is there any purpose then on storing it?
     def getCells(self):
         """Return the cells of the elements.
 
@@ -2118,9 +2144,13 @@ class Mesh(Geometry):
         array([0, 1, 2, 4, 5])
         >>> for Mi in M.splitDegenerate(): print(Mi)
         Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4
-          BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]
+          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
+          Size: [ 0.  0.  0.]
+          Area: 0.0
         Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3
-          BBox: [ 0.  0.  0.], [ 0.  0.  0.]    Size: [ 0.  0.  0.]
+          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
+          Size: [ 0.  0.  0.]
+          Area: 0.0
         >>> conn,ind = M.splitDegenerate(return_indices=True)
         >>> print(ind[0],ind[1])
         [3] [0 1 2 5 4]
@@ -2481,7 +2511,9 @@ class Mesh(Geometry):
         >>> M = Mesh(Formex(origin())).extrude(3,0,3)
         >>> print(M)
         Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2
-          BBox: [ 0.  0.  0.], [ 3.  0.  0.]    Size: [ 3.  0.  0.]
+          BBox: [ 0.  0.  0.], [ 3.  0.  0.]
+          Size: [ 3.  0.  0.]
+          Length: 3.0
 
         """
         if isFloat(dir):

@@ -785,7 +785,10 @@ class Formex(Geometry):
         >>> M = F.toMesh()
         >>> print(M)
         Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2
-          BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]
+          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+          Size: [ 1.  1.  0.]
+          Length: 2.0
+
         """
         from pyformex.mesh import Mesh
         x, e = self.coords.fuse(**kargs)
@@ -827,8 +830,10 @@ class Formex(Geometry):
              [ 0.,  0.,  0.]]])
         >>> print(F.toSurface())
         Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
-          BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]
-        """
+          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+          Size: [ 1.  1.  0.]
+          Area: 1.0
+       """
         return self.toMesh().toSurface()
 
 
