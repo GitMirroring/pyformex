@@ -99,8 +99,8 @@ def splitProp(G, name):
     """
     split = G.splitProp(compact=True)
     if split:
-        names = [ '%s-%s' % (name, i) for i in unique(G.prop) ]
-        export2(names,split)
+        names = ['%s-%s' % (name, i) for i in unique(G.prop)]
+        export2(names, split)
 
 
 waiting = True
@@ -110,7 +110,7 @@ def wakeup():
     waiting = False
 
 
-def partition(Fin,prop=0):
+def partition(Fin, prop=0):
     """Interactively partition a Formex.
 
     By default, the parts will get properties 0,1,...

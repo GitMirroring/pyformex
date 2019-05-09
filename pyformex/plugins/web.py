@@ -37,17 +37,17 @@ from pyformex.gui.draw import busyCursor
 
 
 if pf.PY2:
-    def download(url,tgt):
+    def download(url, tgt):
         """Download a file with a known url to tgt.
 
         """
         import urllib
-        urllib.urlretrieve(url,tgt)
+        urllib.urlretrieve(url, tgt)
         fn = Path(tgt).resolve()
         print("File downloaded to %s" % fn)
 
 if pf.PY3:
-    def download(url,tgt):
+    def download(url, tgt):
         """Download a file with a known url to tgt.
 
         """
@@ -58,8 +58,8 @@ if pf.PY3:
 
 def find3ds(fn):
     """List the .3ds files in a zip file"""
-    files = [ Path(f) for f in utils.zipList(fn) ]
-    return [ f for f in files if f.lsuffix == '.3ds' ]
+    files = [Path(f) for f in utils.zipList(fn)]
+    return [f for f in files if f.lsuffix == '.3ds']
 
 
 def show3ds(fn):
@@ -69,11 +69,11 @@ def show3ds(fn):
     """
     fn = Path(fn)
     from pyformex.plugins.vtk_itf import import3ds
-    from pyformex.gui.draw import draw,export
+    from pyformex.gui.draw import draw, export
     name = fn.stem
     geom = import3ds(fn)
     draw(geom)
-    export({name:geom})
+    export({name: geom})
 
 
 def show3dzip(fn):
@@ -84,14 +84,14 @@ def show3dzip(fn):
     print("Zip file %s" % fn)
     for f in find3ds(fn):
         print("Extracting %s" % f)
-        utils.zipExtract(fn,f)
+        utils.zipExtract(fn, f)
         show3ds(f)
 
 
-def download3d(fid,fn):
+def download3d(fid, fn):
     """Download a file from archive3d.net by id number."""
     url = "http://archive3d.net/?a=download&do=get&id=%s" % fid
-    download(url,fn)
+    download(url, fn)
 
 
 def show3d(fid):
@@ -104,7 +104,7 @@ def show3d(fid):
     fn = path / fid
     if not fn.exists():
         with busyCursor():
-            download3d(fid,fn)
+            download3d(fid, fn)
     show3dzip(fn)
 
 

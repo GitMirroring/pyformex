@@ -40,7 +40,7 @@ from pyformex import simple
 
 def hex_mesh():
     nx, ny, nz = 3, 2, 2
-    F = simple.cuboid().replicm((nx, ny,nz))
+    F = simple.cuboid().replicm((nx, ny, nz))
     F += F.trl([nx, ny, 0])
     F += F.trl([2*nx, 2*ny, nz])
     return F.toMesh()
@@ -54,13 +54,13 @@ def quad_mesh():
 def tri_mesh():
     return quad_mesh().convert('tri3')
 
-def hex_mesh_orig(nx=10,ny=10,nz=8):
+def hex_mesh_orig(nx=10, ny=10, nz=8):
     F = simple.cuboid().replicm((nx, ny, nz))
     F += F.trl([nx, ny, nz])
     return F.toMesh()
 
 def hex_mesh_huge():
-    return hex_mesh_orig(20,20,8)
+    return hex_mesh_orig(20, 20, 8)
 
 def quad_mesh_orig():
     F = hex_mesh_orig()
@@ -122,7 +122,7 @@ def run():
         hex_mesh_huge,
         ]
 
-    examplenames = [ f.__name__ for f in examples ]
+    examplenames = [f.__name__ for f in examples]
 
     clear()
 

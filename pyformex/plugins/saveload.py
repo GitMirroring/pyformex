@@ -159,7 +159,7 @@ from pyformex.config import Config
 
 _pzf_version = '1.0'
 
-__all__ = [ 'savePZF', 'loadPZF', 'listPZF', 'listPZFobj' ]
+__all__ = ['savePZF', 'loadPZF', 'listPZF', 'listPZFobj']
 
 
 def dict2Config(d):
@@ -172,12 +172,12 @@ def dict2Config(d):
     C = Config()
     for k in d:
         v = d[k]
-        if isinstance(v,(str,int,np.integer,float,np.floating,tuple,list)):
+        if isinstance(v, (str, int, np.integer, float, np.floating, tuple, list)):
             C[k] = v
-        elif isinstance(v,np.ndarray):
+        elif isinstance(v, np.ndarray):
             C[k] = v.tolist()
         else:
-            raise ValueError("Can not store key '%s' of type '%s' in Config." % (k,type(v)))
+            raise ValueError("Can not store key '%s' of type '%s' in Config." % (k, type(v)))
     return C
 
 
@@ -215,7 +215,7 @@ if pf.PY2:
             return data.encode('utf-8')
         # if this is a list of values, return list of byteified values
         if isinstance(data, list):
-            return [ _byteify(item, ignore_dicts=True) for item in data ]
+            return [_byteify(item, ignore_dicts=True) for item in data]
         # if this is a dictionary, return dictionary of byteified keys and values
         # but only if we haven't already byteified it
         if isinstance(data, dict) and not ignore_dicts:
@@ -253,7 +253,7 @@ if pf.PY2:
 
 
 def Coords_pzf_dict(self):
-    return {'data':self}
+    return {'data': self}
 
 
 def Geometry_pzf_dict(self):
@@ -265,7 +265,7 @@ def Geometry_pzf_dict(self):
     if self.fields:
         for k in self.fields:
             f = self.fields[k]
-            kargs['field__%s__%s' % (f.fldtype,k)] = f.data
+            kargs['field__%s__%s' % (f.fldtype, k)] = f.data
     if self.attrib.keys():
         kargs['attrib'] = json.dumps(self.attrib)
     return kargs
@@ -273,13 +273,13 @@ def Geometry_pzf_dict(self):
 def Formex_pzf_dict(self):
     kargs = Geometry.pzf_dict(self)
     if self.eltype:
-        kargs["%s__%s" % ('eltype',self.eltype)] = []
+        kargs["%s__%s" % ('eltype', self.eltype)] = []
     return kargs
 
 def Mesh_pzf_dict(self):
     kargs = Geometry.pzf_dict(self)
     kargs['elems'] = self.elems
-    kargs["%s__%s" % ('eltype',self.elName())] = []
+    kargs["%s__%s" % ('eltype', self.elName())] = []
     return kargs
 
 def TriSurface_pzf_dict(self):
@@ -327,12 +327,12 @@ def NurbsSurface_pzf_dict(self):
 
 def CoordSys_pzf_dict(self):
     return {
-        'rot' : self.rot,
-        'trl' : self.trl
+        'rot': self.rot,
+        'trl': self.trl
         }
 
 def Config_pzf_dict(self):
-    return { 'settings': str(self) }
+    return {'settings': str(self)}
 
 # Install the above in their classes
 Coords.pzf_dict = Coords_pzf_dict
@@ -349,7 +349,7 @@ Config.pzf_dict = Config_pzf_dict
 
 # Class initializations requiring positional arguments need to be declared here
 Formex.pzf_args = ['coords']
-TriSurface.pzf_args = ['coords','elems']
+TriSurface.pzf_args = ['coords', 'elems']
 
 def save2zip(zipf, namedict):
     """Save a dict to an open zip file
@@ -365,25 +365,25 @@ def save2zip(zipf, namedict):
 
     if sys.version_info >= (3, 6):
         # Since Python 3.6 it is possible to write directly to a ZIP file.
-        def write_text(val,fname,zipf):
+        def write_text(val, fname, zipf):
             force_zip64 = len(val) >= 2**30
             with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
                 fil.write(val)
 
-        def write_array(val,fname,zipf):
+        def write_array(val, fname, zipf):
             force_zip64 = val.nbytes >= 2**30
             with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
                 format.write_array(fil, val)
     else:
         # First write to a tempfile, then store tempfile in the zipf
-        def write_text(val,fname,zipf):
+        def write_text(val, fname, zipf):
             fil = utils.TempFile(prefix='pyformex-', suffix='.tmp')
             fil.write(val)
             fil.flush()
             zipf.write(fil.path, arcname=fname)
             fil.close()
 
-        def write_array(val,fname,zipf):
+        def write_array(val, fname, zipf):
             fil = utils.TempFile(prefix='pyformex-', suffix='.tmp')
             format.write_array(fil, val)
             fil.flush()
@@ -392,19 +392,19 @@ def save2zip(zipf, namedict):
 
 
     for key, val in namedict.items():
-        if isinstance(val,str):
+        if isinstance(val, str):
             fname = key + '.txt'
             if not val.endswith('\n'):
                 val += '\n'
             val = val.encode('latin1')
-            write_text(val,fname,zipf)
+            write_text(val, fname, zipf)
         else:
             fname = key + '.npy'
             val = np.asanyarray(val)
-            write_array(val,fname,zipf)
+            write_array(val, fname, zipf)
 
 
-def savePZF(filename,**kargs):
+def savePZF(filename, **kargs):
     """Save pyFormex objects to a file in PGF format.
 
     Parameters
@@ -441,21 +441,21 @@ def savePZF(filename,**kargs):
             elif k == '_canvas':
                 kargs[k] = pf.GUI.viewports.config()
         o = kargs[k]
-        if hasattr(o,'pzf_dict'):
+        if hasattr(o, 'pzf_dict'):
             clas = o.__class__.__name__
-            d = utils.prefixDict(o.pzf_dict(),'%s__%s__' % (k,clas))
+            d = utils.prefixDict(o.pzf_dict(), '%s__%s__' % (k, clas))
             save_dict.update(d)
         else:
-            print("Object %s of type %s can not (yet) be written to PZF file: skipping." % (k,type(o)))
+            print("Object %s of type %s can not (yet) be written to PZF file: skipping." % (k, type(o)))
 
     # Do not store camera if we store canvas
     if '_canvas' in kargs and '_camera' in kargs:
         del kargs['_camera']
-    print("Saving %s objects to PZF file %s" % (len(save_dict),filename))
+    print("Saving %s objects to PZF file %s" % (len(save_dict), filename))
     print("Contents: %s" % sorted(save_dict.keys()))
-    save_dict['__FORMAT'] = "PZF %s (created by %s)\n" % (_pzf_version,pf.fullVersion())
-    with zipfile.ZipFile(filename,'w') as zip:
-        save2zip(zip,save_dict)
+    save_dict['__FORMAT'] = "PZF %s (created by %s)\n" % (_pzf_version, pf.fullVersion())
+    with zipfile.ZipFile(filename, 'w') as zip:
+        save2zip(zip, save_dict)
 
 
 
@@ -469,7 +469,7 @@ def split_PZF_keys(d):
         if len(s) >= 3:
             name, clas, attr = s[:3]
             if name not in D:
-                D[name] = {'class':clas}
+                D[name] = {'class': clas}
             od = D[name]
             if attr in ('closed',):
                 # existence means True
@@ -485,10 +485,10 @@ def split_PZF_keys(d):
                     od['fields'] = []
                 od['fields'].append(k)
             else:
-                if isinstance(d[k],np.ndarray) and d[k].size == 0:
+                if isinstance(d[k], np.ndarray) and d[k].size == 0:
                     d[k] = None
                 od[attr] = d[k]
-                if pf.PY3 and isinstance(od[attr],np.ndarray) and od[attr].dtype.kind == 'S':
+                if pf.PY3 and isinstance(od[attr], np.ndarray) and od[attr].dtype.kind == 'S':
                     # Convert bytes to unicode in Python3
                     od[attr] = od[attr].astype('U')
                 #print(type(od[attr]))
@@ -503,29 +503,29 @@ def loadPolyLine(**kargs):
     """Create PolyLine from PZF file dict"""
     #print(kargs)
     closed = 'closed' in kargs
-    kargs = utils.selectDict(kargs,['coords'])
-    PL = PolyLine(closed=closed,**kargs)
+    kargs = utils.selectDict(kargs, ['coords'])
+    PL = PolyLine(closed=closed, **kargs)
     return PL
 
 def loadBezierSpline(**kargs):
     """Create BezierSpline from PZF file dict"""
     closed = 'closed' in kargs
-    kargs = utils.selectDict(kargs,['coords'])
-    PL = PolyLine(closed=closed,**kargs)
+    kargs = utils.selectDict(kargs, ['coords'])
+    PL = PolyLine(closed=closed, **kargs)
     return PL
 
-def loadFields(obj,pzfd,fields):
+def loadFields(obj, pzfd, fields):
     """Load fields from PZF file on an object"""
     for f in fields:
         fldtype, fldname = f.split('__')[3:]
         data = pzfd[f]
-        obj.addField(fldtype,data,fldname)
+        obj.addField(fldtype, data, fldname)
 
-def loadAttrib(obj,attrib):
+def loadAttrib(obj, attrib):
     """Load attrib dict on the object"""
     attrib = bytes(attrib)
     d = json_loads(attrib)
-    pf.debug("attribs for %s object: %s" % (obj.__class__.__name__,d),pf.DEBUG.PGF)
+    pf.debug("attribs for %s object: %s" % (obj.__class__.__name__, d), pf.DEBUG.PGF)
     obj.attrib(**d)
 
 
@@ -582,45 +582,45 @@ def loadPZF(fil):
         O = None
         dk = d[k]
         clas = dk.pop('class')
-        print("Loading %s '%s'" % (clas,k))
-        fields = dk.pop('fields',None)
-        attrib = dk.pop('attrib',None)
+        print("Loading %s '%s'" % (clas, k))
+        fields = dk.pop('fields', None)
+        attrib = dk.pop('attrib', None)
         if clas == 'Config':
             if pf.PY3:
-                if isinstance(dk['settings'],bytes):
+                if isinstance(dk['settings'], bytes):
                     dk['settings'] = dk['settings'].decode('latin1')
             O = Config()
             O.read(dk['settings'])
         else:
-            pf.debug(("OK, I've got the clas"),pf.DEBUG.PGF)
-            Clas = globals().get(clas,None)
+            pf.debug(("OK, I've got the clas"), pf.DEBUG.PGF)
+            Clas = globals().get(clas, None)
             if Clas is None:
                 utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
-            args = [ dk.pop(arg) for arg in getattr(Clas,'pzf_args',[]) ]
-            pf.debug("Got %s args, kargs: %s" % (len(args),dk.keys()),pf.DEBUG.PGF)
+            args = [dk.pop(arg) for arg in getattr(Clas, 'pzf_args', [])]
+            pf.debug("Got %s args, kargs: %s" % (len(args), dk.keys()), pf.DEBUG.PGF)
             if clas in []:
                 print(dk)
-            O = Clas(*args,**dk)
+            O = Clas(*args, **dk)
 
         if O is not None:
             if fields:
-                loadFields(O,D,fields)
+                loadFields(O, D, fields)
             if attrib:
-                loadAttrib(O,attrib)
+                loadAttrib(O, attrib)
 
         d[k] = O
     return d
 
 
 def listPZF(filename):
-    with zipfile.ZipFile(filename,'r') as fil:
+    with zipfile.ZipFile(filename, 'r') as fil:
         files = sorted(fil.namelist())
     return files
 
 
 def listPZFobj(filename):
     files = listPZF(filename)
-    special = [ f for f in files if f.startswith('_') ]
+    special = [f for f in files if f.startswith('_')]
 
     names = []
     for k in files:

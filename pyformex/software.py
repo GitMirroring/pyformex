@@ -113,7 +113,7 @@ the_version = {
 # versions of detected external commands
 the_external = {}
 
-def checkVersion(name,version,external=False):
+def checkVersion(name, version, external=False):
     """Checks a version of a program/module.
 
     name is either a module or an external program whose availability has
@@ -139,7 +139,7 @@ def checkVersion(name,version,external=False):
         return -1
 
 
-def hasModule(name,check=False):
+def hasModule(name, check=False):
     """Test if we have the named module available.
 
     Returns a nonzero (version) string if the module is available,
@@ -155,7 +155,7 @@ def hasModule(name,check=False):
         return checkModule(name)
 
 
-def requireModule(name,version=None,comp='ge'):
+def requireModule(name, version=None, comp='ge'):
     """Ensure that the named Python module/version is available.
 
     Checks that the specified module is available, and that its version
@@ -201,8 +201,8 @@ Probably it is not installed on your system.
 
     else:
         if version is not None:
-            op = getattr(operator,comp)
-            if not op(checkVersion(name, version),0):
+            op = getattr(operator, comp)
+            if not op(checkVersion(name, version), 0):
                 errmsg = """..
 
 **Version of module %s (%s) does not meet requirements (%s %s)!**
@@ -218,10 +218,10 @@ def checkAllModules():
     """Check the existence of all known modules.
 
     """
-    [ checkModule(n, quiet=True) for n in known_modules ]
+    [checkModule(n, quiet=True) for n in known_modules]
 
 
-def checkModule(name,ver=(),fatal=False,quiet=False):
+def checkModule(name, ver=(), fatal=False, quiet=False):
     """Check if the named Python module is available, and record its version.
 
     ver is a tuple of:
@@ -273,8 +273,8 @@ def checkModule(name,ver=(),fatal=False,quiet=False):
     if callable(m):
         m = m()
         # if a tuple is returned, turned it into a string
-        if isinstance(m,tuple):
-            m = '.'.join(map(str,m))
+        if isinstance(m, tuple):
+            m = '.'.join(map(str, m))
     # make sure version is a string (e.g. gl2ps uses a float!)
     m = str(m)
     _congratulations(name, m, 'module', fatal, quiet=quiet)
@@ -282,7 +282,7 @@ def checkModule(name,ver=(),fatal=False,quiet=False):
     return m
 
 
-def hasExternal(name,force=False):
+def hasExternal(name, force=False):
     """Test if we have the external command 'name' available.
 
     Returns a nonzero string if the command is available,
@@ -336,11 +336,11 @@ def checkAllExternals():
     Returns a dict with all the known externals, detected or not.
     The detected ones have a non-zero value, usually the version number.
     """
-    [ checkExternal(n, quiet=True) for n in known_externals ]
+    [checkExternal(n, quiet=True) for n in known_externals]
     return the_external
 
 
-def checkExternal(name,command=None,answer=None,quiet=False):
+def checkExternal(name, command=None, answer=None, quiet=False):
     """Check if the named external command is available on the system.
 
     name is the generic command name,
@@ -384,7 +384,7 @@ def checkExternal(name,command=None,answer=None,quiet=False):
     return str(version)
 
 
-def _congratulations(name,version,typ='module',fatal=False,quiet=False,severity=2):
+def _congratulations(name, version, typ='module', fatal=False, quiet=False, severity=2):
     """Report a detected module/program."""
     if version:
         if not quiet:
@@ -399,7 +399,7 @@ def _congratulations(name,version,typ='module',fatal=False,quiet=False,severity=
 
 def Libraries():
     from pyformex.lib import accelerated
-    return [ m.__name__ for m in accelerated ]
+    return [m.__name__ for m in accelerated]
 
 
 def Shaders():
@@ -415,9 +415,9 @@ def Shaders():
     from pyformex import utils
     files = pf.cfg['shaderdir'].listTree(listdirs=False, sorted=True,
         includefiles=['vertex_shader_.*\.c$', 'fragment_shader_.*\.c$'])
-    files = [ f.name for f in files ]
-    vshaders = [ f[14:-2] for f in files if f.startswith('v') ]
-    fshaders = [ f[16:-2] for f in files if f.startswith('f') ]
+    files = [f.name for f in files]
+    vshaders = [f[14:-2] for f in files if f.startswith('v')]
+    fshaders = [f[16:-2] for f in files if f.startswith('f')]
     shaders = set(vshaders) & set(fshaders)
     return sorted(shaders)
 
@@ -450,12 +450,12 @@ def detectedSoftware(all=True):
     return soft
 
 
-def reportSoftware(soft=None,header=None):
+def reportSoftware(soft=None, header=None):
     from pyformex import utils
     notfound = '** Not Found **'
-    def format_dict(d,sort=True):
+    def format_dict(d, sort=True):
         keys = sorted(d.keys()) if sort else d
-        items = [ "  {} ({})".format(k, d[k] if d[k] else notfound) for k in keys ]
+        items = ["  {} ({})".format(k, d[k] if d[k] else notfound) for k in keys]
         return '\n'.join(items)
 
     if soft is None:
@@ -475,7 +475,7 @@ def reportSoftware(soft=None,header=None):
     return s
 
 
-def fmtDict(d,name=None):
+def fmtDict(d, name=None):
     s = str(d)
     out = ''
     if name:
@@ -483,7 +483,7 @@ def fmtDict(d,name=None):
         out += ' = '
     i = j = ind = 0
     while j < len(s):
-        print(i,j,s[i:j+1])
+        print(i, j, s[i:j+1])
         if s[j] == '{':
             out += s[i:j+1]
             ind += 4
@@ -493,7 +493,7 @@ def fmtDict(d,name=None):
     return out
 
 
-def formatDict(d,indent=4):
+def formatDict(d, indent=4):
     """Format a dict in nicely formatted Python source representation.
 
     Each (key,value) pair is formatted on a line of the form::
@@ -509,9 +509,9 @@ def formatDict(d,indent=4):
     """
     s = "{\n"
     for k, v in d.items():
-        s += "%s'%s' : " % (' '*indent,k)
+        s += "%s'%s' : " % (' '*indent, k)
         if isinstance(v, dict):
-            s += formatDict(v,indent+4)
+            s += formatDict(v, indent+4)
         else:
             s += "%r" % v
         s += ",\n"
@@ -523,15 +523,15 @@ import operator
 comparators = {
     '==': operator.__eq__,
     '!=': operator.__ne__,
-    '>' : operator.__gt__,
+    '>': operator.__gt__,
     '>=': operator.__ge__,
-    '<' : operator.__lt__,
+    '<': operator.__lt__,
     '<=': operator.__le__,
     }
 
 re_Required = re.compile('(?P<cmp>(==|!=|([<>]=?)))? *(?P<require>.*)')
 
-def compareVersion(has,want):
+def compareVersion(has, want):
     """Check whether a detected version matches the requirements.
 
     has is the version string detected.
@@ -570,7 +570,7 @@ def compareVersion(has,want):
         comp = '=='
     has = SaneVersion(has)
     want = SaneVersion(want)
-    return comparators[comp](has,want)
+    return comparators[comp](has, want)
 
 
 def checkItem(has, want):
@@ -591,8 +591,8 @@ def checkItem(has, want):
         return 'Too Recent'
 
 
-def checkItem2(has,want):
-    if compareVersion(has,want):
+def checkItem2(has, want):
+    if compareVersion(has, want):
         return 'OK'
     else:
         return 'FAIL'
@@ -600,10 +600,10 @@ def checkItem2(has,want):
 
 def checkDict(has, want):
     """Check that software dict has has the versions required in want"""
-    return [ (k, has[k], want[k], checkItem2(has[k], want[k])) for k in want ]
+    return [(k, has[k], want[k], checkItem2(has[k], want[k])) for k in want]
 
 
-def checkSoftware(req,report=False):
+def checkSoftware(req, report=False):
     """Check that we have the matching components
 
     Returns True or False.
@@ -615,13 +615,13 @@ def checkSoftware(req,report=False):
     for k in req:
         comp.extend(checkDict(soft[k], req[k]))
     print(comp)
-    result = all([ s[3] == 'OK' for s in comp ])
+    result = all([s[3] == 'OK' for s in comp])
     if report:
         s = utils.underlineHeader("%30s %15s %15s %10s\n" % ("Item", "Found", "Required", "OK?"))
         for item in comp:
             s += "%30s %15s %15s %10s\n" % item
         s += "RESULT=%s\n" % ('OK' if result else 'FAIL')
-        return result,s
+        return result, s
     else:
         return result
 
@@ -655,7 +655,7 @@ def config2soft(conf):
     return soft
 
 
-def storeSoftware(soft,fn,mode='pretty'):
+def storeSoftware(soft, fn, mode='pretty'):
     """Store the software collection on file."""
     if mode == 'pretty':
         with open(fn, 'w') as fil:
@@ -672,7 +672,7 @@ def storeSoftware(soft,fn,mode='pretty'):
         pickle.dump(soft, open(fn, 'w'))
 
 
-def readSoftware(fn,mode='python'):
+def readSoftware(fn, mode='python'):
     """Read the software collection from file.
 
     - `mode` = 'pretty': readable, editable
@@ -696,7 +696,7 @@ def readSoftware(fn,mode='python'):
 
 #### execute as pyFormex script for testing ########
 
-if __name__ in ["draw","script"] :
+if __name__ in ["draw", "script"]:
 
     Required = {
         'System': {
@@ -719,7 +719,7 @@ if __name__ in ["draw","script"] :
     print('\n ')
 
     print('CHECK')
-    ok,report = checkSoftware(Required,True)
+    ok, report = checkSoftware(Required, True)
     print(report)
 
     reg = registerSoftware(Required)
@@ -731,7 +731,7 @@ if __name__ in ["draw","script"] :
     print('CHECK REGISTERED')
     print(formatDict(req))
 
-    ok,report = checkSoftware(req,True)
+    ok, report = checkSoftware(req, True)
     print(report)
 
 

@@ -69,10 +69,10 @@ def shape(name):
 
 
 
-def randomPoints(n,bbox=[[0.,0.,0.],[1.,1.,1.]]):
+def randomPoints(n, bbox=[[0., 0., 0.], [1., 1., 1.]]):
     """Create n random points in a specified bbox."""
     bbox = array(bbox)
-    return Coords(at.randomNoise((n,3))).scale(bbox[1]-bbox[0]).trl(bbox[0])
+    return Coords(at.randomNoise((n, 3))).scale(bbox[1]-bbox[0]).trl(bbox[0])
 
 
 def regularGrid(x0, x1, nx, swapaxes=None):
@@ -273,7 +273,7 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2'):
     if r is not None:
         F = F.scale(r)
     if n is not None:
-        F = F.rotate(rotMatrix2([0.,0.,1.],n))
+        F = F.rotate(rotMatrix2([0., 0., 1.], n))
     if c is not None:
         F = F.trl(c)
     return F
@@ -295,10 +295,10 @@ def polygonSector(n):
     """Create one sector of a regular polygon with n sides"""
     if n < 3:
         raise ValueError("n should be at least 3")
-    P0 = Coords([0.,0.,0.])
-    P1 = Coords([1.,0.,0.])
+    P0 = Coords([0., 0., 0.])
+    P1 = Coords([1., 0., 0.])
     P2 = P1.rotate(360./n)
-    return Formex([[P0,P1,P2]])
+    return Formex([[P0, P1, P2]])
 
 
 def triangle():
@@ -323,9 +323,9 @@ def quadraticCurve(x=None, n=8):
     #if x.shape != (3,3):
     #    raise ValueError("Expected a (3,3) shaped array."
     # Interpolation functions in normalized coordinates (-1..1)
-    h = [ lambda x: x*(x-1)/2, lambda x: (1+x)*(1-x), lambda x: x*(1+x)/2 ]
+    h = [lambda x: x*(x-1)/2, lambda x: (1+x)*(1-x), lambda x: x*(1+x)/2]
     t = arange(-n, n+1) / float(n)
-    H = column_stack([ hi(t) for hi in h ])
+    H = column_stack([hi(t) for hi in h])
     return dot(H, x)
 
 
@@ -407,7 +407,7 @@ def sphere2(nx, ny, r=1, bot=-90, top=90):
     return grid.translate([0, bot / s, 1]).spherical(scale=[360. / nx, s, r])
 
 
-@utils.deprecated_by('simple.connectCurves','Mesh.connect')
+@utils.deprecated_by('simple.connectCurves', 'Mesh.connect')
 def connectCurves(curve1, curve2, n):
     """Connect two curves to form a surface.
 
@@ -440,7 +440,7 @@ def sector(r, t, nr, nt, h=0., diag=None):
     """
     r = float(r)
     t = float(t)
-    p = Formex(regularGrid([0., 0., 0.], [r, 0., 0.], [nr, 0, 0],swapaxes=True).reshape(-1, 3))
+    p = Formex(regularGrid([0., 0., 0.], [r, 0., 0.], [nr, 0, 0], swapaxes=True).reshape(-1, 3))
     if h != 0.:
         p = p.shear(2, 0, h / r)
     q = p.rotate(t / nt)

@@ -58,20 +58,20 @@ def run():
     pause()
 
     print('Set a man as triade, right bottom')
-    setTriade(triade='man',pos='rb')
+    setTriade(triade='man', pos='rb')
     pause()
 
     print('Set a cube as triade, left top')
-    cube = Formex(simple.Pattern['cube']).setProp([1,2,1,2,3,3,3,3,1,2,1,2]).centered()
-    setTriade(on=True,pos='lt',triade=cube)
+    cube = Formex(simple.Pattern['cube']).setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
+    setTriade(on=True, pos='lt', triade=cube)
     pause()
 
     print('Use the displayed geometry (F) itself as Triade, left center')
-    setTriade(on=True,pos='lc',triade=F)
+    setTriade(on=True, pos='lc', triade=F)
     pause()
 
     print('Reset the original Triade, center top')
-    setTriade(on=True,pos='ct',triade='axes')
+    setTriade(on=True, pos='ct', triade='axes')
 
 
 if __name__ == '__draw__':

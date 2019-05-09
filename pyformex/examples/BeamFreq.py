@@ -40,7 +40,7 @@ _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import PolyLine,BezierSpline,Curve
+from pyformex.plugins.curve import PolyLine, BezierSpline, Curve
 from pyformex.fe.eigen import *
 from pyformex.fe.beam2d import *
 
@@ -50,7 +50,7 @@ def header(s):
     print('='*10 + s + '='*10)
 
 
-def eigen(K,M,neig,method='subspace'):
+def eigen(K, M, neig, method='subspace'):
     """Compute first neig eigensolutions of (K,M)
 
     K: stiffness matrix (n,n)
@@ -60,7 +60,7 @@ def eigen(K,M,neig,method='subspace'):
     """
     solver = globals()[method]
     header(' '+method+' ')
-    e,x = solver(K,M,neig)
+    e, x = solver(K, M, neig)
     f = sqrt(e)/2/pi
     print("eigenvectors")
     print(x)
@@ -68,19 +68,19 @@ def eigen(K,M,neig,method='subspace'):
     print(e)
     print("frequencies")
     print(f)
-    return f,x
+    return f, x
 
 
-def drawBeam(x,u,d=None,color=black):
+def drawBeam(x, u, d=None, color=black):
     """Draw a deflected beam.
 
     x: [2,3] coordinates of endpoints
     u: [2,3] displacements at endpoints
     d: [2,3] derivatives at endpoints
     """
-    C = BezierSpline(x+u,deriv=d,degree=3)
-    draw(C.approx(ndiv=10),color=color,linewidth=2)
-    draw(C.pointsOn(),color=color)
+    C = BezierSpline(x+u, deriv=d, degree=3)
+    draw(C.approx(ndiv=10), color=color, linewidth=2)
+    draw(C.pointsOn(), color=color)
 
 
 def run():
@@ -93,16 +93,16 @@ def run():
 
     F = Formex('l:1')
     x = Formex('l:1').scale(lt).toCurve().approx(nel).coords
-    u = zeros((nel+1,3))
-    d = zeros((nel+1,3))
+    u = zeros((nel+1, 3))
+    d = zeros((nel+1, 3))
 
     # Create the stiffness and mass matrix
-    K,M = createBeam(lt,nel,addbc=True)
+    K, M = createBeam(lt, nel, addbc=True)
     # Compute the eigenfrquencies and modes
-    f,v = eigen(K,M,neig,method='subspace')
+    f, v = eigen(K, M, neig, method='subspace')
 
     # Compute the theoretical eigenfrequencies (for comparison)
-    fth = cantilever_frequencies(IPE100.rho,IPE100.A,lt,steel.E,IPE100.I)
+    fth = cantilever_frequencies(IPE100.rho, IPE100.A, lt, steel.E, IPE100.I)
     print("theoretical frequencies")
     print(fth)
 
@@ -113,21 +113,21 @@ def run():
 
     for i in range(neig):
         # split deflections and rotations
-        vi = asarray(v[:,i].reshape(-1,2))
+        vi = asarray(v[:, i].reshape(-1, 2))
         # find maximum deflection ( in absolute value)
-        ind = argmax(abs(vi[:,0]))
+        ind = argmax(abs(vi[:, 0]))
         # scale to make maximum = maxu
-        scale = maxu / vi[ind,0]
+        scale = maxu / vi[ind, 0]
         #print("scale = %s" % scale)
         vi *= scale
         # store deflections in u
-        u[:,1] = vi[:,0]
+        u[:, 1] = vi[:, 0]
         # compute direction vectors
-        d = Coords.concatenate([Coords([1.0,0.0,0.0]).rotate(ri) for ri in vi[:,1]/DEG ])
+        d = Coords.concatenate([Coords([1.0, 0.0, 0.0]).rotate(ri) for ri in vi[:, 1]/DEG])
         if separate:
             viewport(i)
             clear()
-        drawBeam(x,u=0.,d=None,color=black)
-        drawBeam(x,u,d,color=pf.canvas.settings.colormap[i+1])
+        drawBeam(x, u=0., d=None, color=black)
+        drawBeam(x, u, d, color=pf.canvas.settings.colormap[i+1])
 
 # End

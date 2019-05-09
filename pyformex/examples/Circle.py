@@ -41,7 +41,7 @@ from pyformex.geomtools import rotationAngle
 def run():
     resetAll()
     delay(1)
-    C = draw(circle(1.,1.),color=red,sticky=True)
+    C = draw(circle(1., 1.), color=red, sticky=True)
     lockCamera()
     for i in [3, 4, 5, 6, 8, 12, 20, 60, 180]:
         draw(circle(360./i, 360./i), clear=True, linewidth=3)
@@ -62,8 +62,8 @@ def run():
 
     # Create circles in the middle of each segment, with normal along the segment
     # begin and end points of segment
-    A = curve.coords[:, 0,:]
-    B = curve.coords[:, 1,:]
+    A = curve.coords[:, 0, :]
+    B = curve.coords[:, 1, :]
     # midpoint and segment director
     C = 0.5*(B+A)
     D = B-A
@@ -74,7 +74,7 @@ def run():
     # diameters varying linearly with the |x| coordinate
     diam = 0.1*h*(2.-abs(C[:, 0]))
     # finally, here are the circles:
-    circles = [ circle().scale(d).rotate(a, r).translate(c) for d, r, a, c in zip(diam, rot, ang, C) ]
+    circles = [circle().scale(d).rotate(a, r).translate(c) for d, r, a, c in zip(diam, rot, ang, C)]
     F = Formex.concatenate(circles).setProp(3)
     draw(F)
 
@@ -92,12 +92,12 @@ def run():
             conn = arange(0, 180, 15)
 
         if res['Connect circles']:
-            G = Formex.concatenate([ connect([c1.select(conn), c2.select(conn)]) for c1, c2 in zip(circles[:-1], circles[1:]) ])
+            G = Formex.concatenate([connect([c1.select(conn), c2.select(conn)]) for c1, c2 in zip(circles[:-1], circles[1:])])
             draw(G)
 
         if res['Create Triangles']:
             conn1 = concatenate([conn[1:], conn[:1]])
-            G = Formex.concatenate([ connect([c1.select(conn), c2.select(conn), c2.select(conn1)]) for c1, c2 in zip(circles[:-1], circles[1:]) ])
+            G = Formex.concatenate([connect([c1.select(conn), c2.select(conn), c2.select(conn1)]) for c1, c2 in zip(circles[:-1], circles[1:])])
             smooth()
             draw(G)
 

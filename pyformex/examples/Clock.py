@@ -41,7 +41,7 @@ from pyformex.gui import QtCore
 class AnalogClock(object):
     """An analog clock built from Formices"""
 
-    def __init__(self,lw=2,mm=0.75,hm=0.85,mh=0.7,hh=0.6, sh=0.9):
+    def __init__(self, lw=2, mm=0.75, hm=0.85, mh=0.7, hh=0.6, sh=0.9):
         """Create an analog clock."""
         self.linewidth = lw
         self.circle = simple.circle()
@@ -66,7 +66,7 @@ class AnalogClock(object):
              color='black', linewidth=0.5*self.linewidth)
 
 
-    def drawTime(self,hrs,min,sec=None):
+    def drawTime(self, hrs, min, sec=None):
         """Draw the clock's hands showing the specified time.
 
         If no seconds are specified, no seconds hand is drawn.
@@ -90,7 +90,7 @@ class AnalogClock(object):
         breakpt("The clock has been stopped!")
 
 
-    def run(self,granularity=1,runtime=100):
+    def run(self, granularity=1, runtime=100):
         """Run the clock for runtime seconds, updating every granularity."""
         if granularity > 0.0:
             self.timer = QtCore.QTimer()
@@ -114,7 +114,7 @@ def run():
     reset()
     C = AnalogClock()
     C.draw()
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
     res = askItems([_I('runtime', 15, text='Run time (seconds)')])
     if res and res['runtime'] > 0:
         C.drawNow()

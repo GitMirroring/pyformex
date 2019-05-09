@@ -39,7 +39,7 @@ from pyformex.gui.colorscale import ColorScale, Palette
 from pyformex.opengl.decors import ColorLegend
 
 input_data = [
-    _H('',[
+    _H('', [
         _I('valrange', text='Value range type', itemtype='select', choices=['Minimum-Medium-Maximum', 'Minimum-Maximum']),
         _I('maxval', 12.0, text='Maximum value'),
         _I('medval', 0.0, text='Medium value'),
@@ -55,7 +55,7 @@ input_data = [
         _I('minexp', 1.0, text='Low exponent'),
         _I('ncolors', 200, text='Number of colors'),
     ]),
-    _H('',[
+    _H('', [
         _T('Grid/Label', [
             _I('ngrid', -1, text='Number of grid intervals'),
             _I('linewidth', 1.5, text='Line width'),
@@ -127,7 +127,7 @@ def show():
 def drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, textcolor, x, y, w, h):
     """Draw a color scale with the specified parameters"""
     CS = ColorScale(palet, minval, maxval, midval=medval, exp=maxexp, exp2=minexp)
-    CLA = ColorLegend(CS, ncolors,x, y, w, h, ngrid=ngrid, linewidth=linewidth, nlabel=nlabel, size=textsize, dec=dec, scale=scale, lefttext=lefttext, textcolor=textcolor)
+    CLA = ColorLegend(CS, ncolors, x, y, w, h, ngrid=ngrid, linewidth=linewidth, nlabel=nlabel, size=textsize, dec=dec, scale=scale, lefttext=lefttext, textcolor=textcolor)
     drawActor(CLA)
 
 

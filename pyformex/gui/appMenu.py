@@ -55,7 +55,7 @@ def sortSets(d):
             d[k] = sorted(d[k])
 
 
-def classify(appdir,pkg,nmax=0):
+def classify(appdir, pkg, nmax=0):
     """Classify the files in submenus according to keywords.
 
     """
@@ -65,13 +65,13 @@ def classify(appdir,pkg,nmax=0):
 
     all_apps = sorted(apps.detect(appdir))
     kat = ['all', 'status', 'level', 'topics', 'techniques']
-    cat = dict([ (k, set()) for k in kat])
-    cat['status'] = [ 'failed', 'checked', 'unchecked' ]
-    cat['level'] = [ 'beginner', 'normal', 'advanced' ]
+    cat = dict([(k, set()) for k in kat])
+    cat['status'] = ['failed', 'checked', 'unchecked']
+    cat['level'] = ['beginner', 'normal', 'advanced']
     print(cat)
     col = {}
 
-    if nmax > 9: # Do not exagerate!
+    if nmax > 9:  # Do not exagerate!
         # split the full collection in alphabetical groups of length nmax
         lbl, grp = splitAlpha(all_apps, nmax)
         cat['all'] = lbl
@@ -83,7 +83,7 @@ def classify(appdir,pkg,nmax=0):
         #col['all'].update([appname])
         try:
             fullname = str(pkg)+'.'+appname
-            app = apps.load(fullname,strict=True)
+            app = apps.load(fullname, strict=True)
             if app is None:
                 raise RuntimeError("App '%s' has no run method" % fullname)
         except:
@@ -94,7 +94,7 @@ def classify(appdir,pkg,nmax=0):
             if hasattr(app, '_'+k):
                 v = getattr(app, '_'+k)
                 if isinstance(v, list):
-                    v = [ vi.lower() for vi in v ]
+                    v = [vi.lower() for vi in v]
                 else:
                     v = v.lower()
                 if k in ['status', 'level']:
@@ -113,7 +113,7 @@ def classify(appdir,pkg,nmax=0):
     return all_apps, kat, cat, col
 
 
-def splitAlpha(strings,n,ignorecase=True):
+def splitAlpha(strings, n, ignorecase=True):
     """Split a series of strings in alphabetic collections.
 
     The strings are split over a series of bins in alphabetical order.
@@ -139,7 +139,7 @@ def splitAlpha(strings,n,ignorecase=True):
     else:
         key = str
     strings = sorted(strings, key=key)
-    mult, bins = multiplicity([ord(key(f[0])) for f in strings ])
+    mult, bins = multiplicity([ord(key(f[0])) for f in strings])
     count = dict(zip(bins, mult))
     cat = []
     grp = []
@@ -153,7 +153,7 @@ def splitAlpha(strings,n,ignorecase=True):
             grp.append(strings[:mtot])
         del strings[:mtot]
 
-    def group(fromchar,tochar,skip=False):
+    def group(fromchar, tochar, skip=False):
         """Take the group from fromchar to tochar, inclusive
 
         fromchar and tochar are characters
@@ -273,9 +273,9 @@ class AppMenu(menu.Menu):
     when you created a new script file.
     """
 
-    def __init__(self,title,dir=None,files=None,mode='app',ext=None,recursive=None,max=0,autoplay=False,toplevel=True,parent=None,before=None,runall=True):
+    def __init__(self, title, dir=None, files=None, mode='app', ext=None, recursive=None, max=0, autoplay=False, toplevel=True, parent=None, before=None, runall=True):
         """Create a menu with pyFormex apps/scripts to play."""
-        pf.debug("New AppMenu %s: dir=%s; files=%s" % (title,dir,files),pf.DEBUG.APPS)
+        pf.debug("New AppMenu %s: dir=%s; files=%s" % (title, dir, files), pf.DEBUG.APPS)
         menu.Menu.__init__(self, title, parent=parent, before=before)
         if dir is None and files is None:
             raise ValueError("At least one of 'dir' or 'files' must be set.")
@@ -336,7 +336,7 @@ class AppMenu(menu.Menu):
         return False
 
 
-    def loadSubmenus(self,dirs=[]):
+    def loadSubmenus(self, dirs=[]):
         if not dirs:
             dirs = self.dir.dirs()
         for d in dirs:
@@ -346,11 +346,11 @@ class AppMenu(menu.Menu):
 
     def getFiles(self):
         """Get a list of scripts in self.dir"""
-        files = [ f for f in self.dir.files() if f[0] not in '._' ]
+        files = [f for f in self.dir.files() if f[0] not in '._']
         if self.ext:
             filtr = lambda s: s.endswith(self.ext)
             n = len(self.ext)
-            files = [ f[:-n] for f in files if filtr(f) ]
+            files = [f[:-n] for f in files if filtr(f)]
 
         files = sorted(self.filterFiles(files))
         return files
@@ -358,8 +358,8 @@ class AppMenu(menu.Menu):
 
     def filterFiles(self, files):
         """Filter a list of scripts"""
-        filtr = lambda s:utils.is_pyFormex(self.fileName(s))
-        files = [ f for f in files if filtr(f) ]
+        filtr = lambda s: utils.is_pyFormex(self.fileName(s))
+        files = [f for f in files if filtr(f)]
 
         if self.max > 0 and len(files) > self.max:
             files = files[:self.max]
@@ -367,7 +367,7 @@ class AppMenu(menu.Menu):
         return files
 
 
-    def loadFiles(self,files=None):
+    def loadFiles(self, files=None):
         """Load the app/script files in this menu"""
         if files is None:
             if self.mode == 'app':
@@ -385,7 +385,7 @@ class AppMenu(menu.Menu):
 
         pf.debug("Found %ss in %s\n%s" % (self.mode.capitalize(), self.dir, self.files), pf.DEBUG.INFO)
 
-        self.my_actions = [ self.insert_action(str(f)) for f in self.files ]
+        self.my_actions = [self.insert_action(str(f)) for f in self.files]
         self.triggered.connect(self.run)
 
         self.current = ""
@@ -451,7 +451,7 @@ class AppMenu(menu.Menu):
             self.runApp(app, play=self.autoplay)
 
 
-    def runApp(self,app,play=True):
+    def runApp(self, app, play=True):
         """Set/Run the specified app.
 
         Set the specified app as the current app,
@@ -469,7 +469,7 @@ class AppMenu(menu.Menu):
             script.runAny(appname)
 
 
-    def runAll(self,startfrom='A',stopat='[',count=-1,recursive=True,random=False):
+    def runAll(self, startfrom='A', stopat='[', count=-1, recursive=True, random=False):
         """Run all apps with a name in the range [startfrom,stopat].
 
         Runs the apps with a name >= `startfrom` and < `stopat`.
@@ -486,26 +486,26 @@ class AppMenu(menu.Menu):
             print("I can only do this in 'App' mode, not 'Script' mode")
             return
 
-        print("%s, %s, %s" % (startfrom,stopat,count))
+        print("%s, %s, %s" % (startfrom, stopat, count))
 
         pf.GUI.enableButtons(pf.GUI.actions, ['Stop'], True)
 
         files = self.files
         if startfrom is not None:
-            files = [ f for f in files if f >= startfrom ]
+            files = [f for f in files if f >= startfrom]
         if stopat is not None:
-            files = [ f for f in files if f < stopat ]
+            files = [f for f in files if f < stopat]
         if random:
             utils.shuffle(files)
         if count >= 0:
             files = files[:count]
 
         tcount = len(files)
-        print("%s %s" % (tcount,files))
+        print("%s %s" % (tcount, files))
 
         if tcount > 0:
             # Run these files
-            print("Running %s applications from '%s'" % (len(files),self.title()))
+            print("Running %s applications from '%s'" % (len(files), self.title()))
             print(files)
             pf.GUI.runallmode = True
             save = widgets.input_timeout
@@ -520,7 +520,7 @@ class AppMenu(menu.Menu):
                     print("Running app '%s'" % f)
                     self.runApp(f)
                     script.breakpt(msg="Breakpoint from runall")
-                    sleep(1)#,msg="EXITREQUESTED: %s" % script.exitrequested)
+                    sleep(1)  # ,msg="EXITREQUESTED: %s" % script.exitrequested)
                     if script.exitrequested:
                         break
                     tcount += 1
@@ -545,7 +545,7 @@ class AppMenu(menu.Menu):
         return tcount
 
 
-    def runAllNext(self,offset=1,count=-1):
+    def runAllNext(self, offset=1, count=-1):
         """Run a sequence of apps, starting with the current plus offset.
 
         If a positive count is specified, at most count scripts
@@ -608,7 +608,7 @@ class AppMenu(menu.Menu):
             self.load()
 
 
-    def add(self,name,strict=True,skipconfig=True):
+    def add(self, name, strict=True, skipconfig=True):
         """Add a new filename to the front of the menu.
 
         This function is used to add app/scripts to the history menus.
@@ -619,7 +619,7 @@ class AppMenu(menu.Menu):
         if strict:
             if self.mode == 'app':
                 appname = self.fullAppName(name)
-                app = apps.load(appname,strict=strict)
+                app = apps.load(appname, strict=strict)
                 if app is None:
                     print("%s is not a pyFormex app!" % appname)
                     return
@@ -641,7 +641,7 @@ class AppMenu(menu.Menu):
             a.setText(str(f))
 
 
-    def _classify(self,nmax=20):
+    def _classify(self, nmax=20):
         """Classify, symlink and reload the scripts"""
         pf.debug("Classifying scripts", pf.DEBUG.APPS)
         if self.dir:
@@ -657,7 +657,7 @@ cat = %r
 #
 col = %r
 #
-""" % (pf.fullVersion(),all_apps, kat, cat, col)
+""" % (pf.fullVersion(), all_apps, kat, cat, col)
             with fn.open('w') as fil:
                 fil.writelines(s)
             print("Created catalog %s" % fn)
@@ -676,7 +676,7 @@ col = %r
 ############### The pyFormex App menu ############################
 
 
-def createAppMenu(mode='app',parent=None,before=None):
+def createAppMenu(mode='app', parent=None, before=None):
     """Create the menu(s) with pyFormex apps
 
     This creates a menu with all examples distributed with pyFormex.
@@ -695,7 +695,7 @@ def createAppMenu(mode='app',parent=None,before=None):
     appmenu = menu.Menu('&%s'%Mode, parent=parent, before=before)
     appmenu.mode = mode
     if mode == 'app':
-        appdirs = [ (d.name, d.path) for d in pf.appdirs ]
+        appdirs = [(d.name, d.path) for d in pf.appdirs]
     else:
         appdirs = pf.cfg['scriptdirs']
 
@@ -704,9 +704,9 @@ def createAppMenu(mode='app',parent=None,before=None):
 
     # Fill in missing default locations : this enables the user
     # to keep the pyFormex installed examples in his config
-    appdirs = [ (d[0], apps.guessDir(*d)) for d in appdirs ]
+    appdirs = [(d[0], apps.guessDir(*d)) for d in appdirs]
     #appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) > 0 ] # may be removed?
-    appdirs = [ d for d in appdirs if d[1].exists() and d[1].is_dir() ]
+    appdirs = [d for d in appdirs if d[1].exists() and d[1].is_dir()]
     for name, path in appdirs:
         pf.debug("Loading menu %s from %s" % (name, path), pf.DEBUG.MENU)
         m = AppMenu(name, path, mode=mode, autoplay=True, parent=appmenu, runall=True)
@@ -715,8 +715,8 @@ def createAppMenu(mode='app',parent=None,before=None):
 
     appmenu.insertItems([
         ('---', None),
-        (_('&Configure %s Paths'%Mode), Settings.setDirs, {'data':'%sdirs'%mode}),
-        (_('&Reload %s Menu'%Mode), reloadMenu, {'data':mode}),
+        (_('&Configure %s Paths'%Mode), Settings.setDirs, {'data': '%sdirs'%mode}),
+        (_('&Reload %s Menu'%Mode), reloadMenu, {'data': mode}),
         ])
     if mode == 'app':
         appmenu.insertItems([
@@ -729,7 +729,7 @@ def createAppMenu(mode='app',parent=None,before=None):
 
 def reloadMenu(mode='app'):
     """Reload the named menu."""
-    name = mode#+'s'
+    name = mode  # +'s'
     menu = pf.GUI.menu.item(name)
     if menu is not None:
         before = pf.GUI.menu.nextitem(name)

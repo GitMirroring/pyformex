@@ -240,6 +240,11 @@ stampstaticdirs: Stamp.staticdir
 	${STAMP} -t$< -i ${STATICDIRS}
 
 
+# Properly format all sources
+autopep8:
+	pyformex --listfiles | xargs autopep8 -i
+
+
 # Create the distribution
 cleandist:
 	mkdir -p ${PKGDIR}

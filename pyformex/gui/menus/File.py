@@ -40,7 +40,7 @@ from ..draw import _I, _G, busyCursor
 ##################### handle project files ##########################
 
 
-def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
+def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'], default=None):
     """Open a (new or old) Project file.
 
     A dialog is presented to ask the user for a Project file name and the
@@ -80,7 +80,7 @@ def openProject(fn=None,exist=False,access=['wr', 'rw', 'w', 'r'],default=None):
 
     # OK, we have all data, now create/open the project
     print("Opening project %s" % fn)
-    with busyCursor(): # loading  may take a while
+    with busyCursor():  # loading  may take a while
         proj = project.Project(fn, access=access, convert=convert, signature=signature, compression=compression, protocol=protocol)
     if proj.signature != signature:
         pf.warning("The project was written with %s, while you are now running %s. If the latter is the newer one, this should probably not cause any problems. Saving is always done in the current format of the running version. Save your project and this message will be avoided on the next reopening." % (proj.signature, signature))
@@ -176,7 +176,7 @@ def setProject(proj):
         _exec = "Execute it"
         res = draw.ask("There is an autoscript stored inside the project.\nIf you received this project file from an untrusted source, you should probably not execute it.", [_ignore, _show, _edit, _exec])
         if res == _show:
-            res = draw.showText(proj._autoscript_)#,actions=[_ignore,_edit,_show])
+            res = draw.showText(proj._autoscript_)  # ,actions=[_ignore,_edit,_show])
             return
         if res == _exec:
             draw.playScript(proj._autoscript_)
@@ -202,7 +202,7 @@ def createProject():
     """
     closeProject()
     proj = openProject(pf.PF.filename, exist=False)
-    if proj is not None: # may be empty
+    if proj is not None:  # may be empty
         setProject(proj)
 
 
@@ -213,7 +213,7 @@ def openExistingProject():
     """
     closeProject()
     proj = openProject(pf.PF.filename, exist=True)
-    if proj is not None: # may be empty
+    if proj is not None:  # may be empty
         setProject(proj)
 
 
@@ -224,10 +224,10 @@ def importProject():
     all or selected data from it into the current project.
     """
     proj = openProject(exist=True, access='r')
-    if proj: # only if non-empty
+    if proj:  # only if non-empty
         keys = proj.contents()
         res = draw.askItems(
-            [   _I('mode', choices=['All', 'Defined', 'Undefined', 'Selected', 'None'], itemtype='radio'),
+            [_I('mode', choices=['All', 'Defined', 'Undefined', 'Selected', 'None'], itemtype='radio'),
                 _I('selected', choices=keys, itemtype='list'),
                 ],
             caption='Select variables to import',
@@ -294,7 +294,7 @@ def saveAsProject():
     #
     # TODO: can we do proj.update(pf.PF) and pf.PF = proj instead ?
     #
-    if proj is not None: # even if empty
+    if proj is not None:  # even if empty
         pf.PF.filename = proj.filename
         pf.PF.gzip = proj.gzip
         pf.PF.access = proj.access
@@ -318,7 +318,7 @@ def clearProject():
     """Clear the contents of the current project."""
     pf.PF.clear()
 
-def closeProject(save=None,clear=None):
+def closeProject(save=None, clear=None):
     """Close the current project, saving it or not.
 
     Parameters:
@@ -370,7 +370,7 @@ def uncompressProjectFile():
 
 ##################### handle script files ##########################
 
-def openScript(fn=None,exist=True,create=False):
+def openScript(fn=None, exist=True, create=False):
     """Open a pyFormex script and set it as the current script.
 
     If no filename is specified, a file selection dialog is started to select
@@ -401,7 +401,7 @@ def openScript(fn=None,exist=True,create=False):
             template = pf.cfg['scripttemplate']
             if template.exists():
                 template.copy(fn)
-        updateSettings({'workdir':fn.parent}, save=True)
+        updateSettings({'workdir': fn.parent}, save=True)
         pf.GUI.setcurfile(fn)
         pf.GUI.scripthistory.add(fn)
         if create:
@@ -465,7 +465,7 @@ def saveImage(multi=False):
             opt.fm = None
         if opt.qu < 0:
             opt.qu = -1
-        updateSettings({'workdir':Path(opt.fn).parent}, save=True)
+        updateSettings({'workdir': Path(opt.fn).parent}, save=True)
         image.save(filename=opt.fn,
                    format=opt.fm,
                    quality=opt.qu,
@@ -529,7 +529,7 @@ def createMovieInteractive():
     glob = names.glob()
 
     res = draw.askItems(
-        [ _I('files', glob),
+        [_I('files', glob),
           _I('encoder', choices=['mencoder', 'convert', 'ffmpeg']),
           _G('Mencoder', [
               _I('fps', 10),
@@ -606,8 +606,8 @@ def multiWebGL():
 
     if draw.the_multiWebGL is not None:
         res = draw.askItems([
-            _I('name',draw.the_multiWebGL.name,text='Name of the scene',tooltip='An empty name will skip the export of the current scene'),
-            _I('finish',False,text='Finish the export'),
+            _I('name', draw.the_multiWebGL.name, text='Name of the scene', tooltip='An empty name will skip the export of the current scene'),
+            _I('finish', False, text='Finish the export'),
             ])
         if res['name']:
             draw.multiWebGL(res['name'])
@@ -646,7 +646,7 @@ def recordSession(stop=0):
     print("Recording your session to file %s" % fn)
     x, y, w, h = pf.GUI.XGeometry()
     cmd = "recordmydesktop -x %s -y %s --width %s --height %s --no-frame -o %s" % (x, y, w, h, fn)
-    P = utils.system(cmd,wait=False)
+    P = utils.system(cmd, wait=False)
     print("Recording pid = %s" % P.pid)
     #
     # TODO: this should be replaced with storing the process P

@@ -53,7 +53,7 @@ def draw_edge_numbers(n):
     F = Formex(S.coords[S.getEdges()])
     return drawNumbers(F, color='green')
 
-def draw_normals(n,avg=False):
+def draw_normals(n, avg=False):
     """Draw the surface normals at centers or averaged normals at the nodes."""
     S = named(n)
     if avg:
@@ -83,11 +83,11 @@ def draw_avg_normals(n):
 class SurfaceObjects(DrawableObjects):
     def __init__(self):
         DrawableObjects.__init__(self, clas=TriSurface)
-    def toggleEdgeNumbers(self,onoff=None):
+    def toggleEdgeNumbers(self, onoff=None):
         self.toggleAnnotation(draw_edge_numbers, onoff)
-    def toggleNormals(self,onoff=None):
+    def toggleNormals(self, onoff=None):
         self.toggleAnnotation(draw_normals, onoff)
-    def toggleAvgNormals(self,onoff=None):
+    def toggleAvgNormals(self, onoff=None):
         self.toggleAnnotation(draw_avg_normals, onoff)
     def set(self, names):
         DrawableObjects.set(self, names)
@@ -98,19 +98,19 @@ selection = SurfaceObjects()
 
 ##################### select, read and write ##########################
 
-def read_Surface(fn,exportName=True):
+def read_Surface(fn, exportName=True):
     print("Reading file %s" % fn)
     t = timer.Timer()
     S = TriSurface.read(fn)
     print("Read surface with %d vertices, %d edges, %d triangles in %s seconds" % (S.ncoords(), S.nedges(), S.nelems(), t.seconds()))
     if exportName:
         name = utils.projectName(fn)
-        export({name:S})
+        export({name: S})
         selection.set([name])
     return S
 
 
-def readSelection(select=True,draw=True,multi=True):
+def readSelection(select=True, draw=True, multi=True):
     """Read a Surface (or list) from asked file name(s).
 
     If select is True (default), this becomes the current selection.
@@ -119,11 +119,11 @@ def readSelection(select=True,draw=True,multi=True):
     fn = askFilename(pf.cfg['workdir'], ['surface', 'all'], multi=multi)
     if fn:
         if not multi:
-            fn = [ fn ]
+            fn = [fn]
         chdir(fn[0])
         names = [utils.projectName(_fn) for _fn in fn]
         with busyCursor():
-            surfaces = [ read_Surface(f, False) for f in fn ]
+            surfaces = [read_Surface(f, False) for f in fn]
             if len(surfaces) > 1:
                 for i, S in enumerate(surfaces):
                     S.setProp(i)
@@ -190,9 +190,9 @@ def toFormex(suffix=''):
 
     newnames = selection.names
     if suffix:
-        newnames = [ n + suffix for n in newnames ]
+        newnames = [n + suffix for n in newnames]
 
-    newvalues = [ named(n).toFormex() for n in newnames ]
+    newvalues = [named(n).toFormex() for n in newnames]
     export2(newnames, newvalues)
 
     if not suffix:
@@ -217,12 +217,12 @@ def fromFormex(suffix=''):
         return
 
     names = formex_menu.selection.names
-    formices = [ named(n) for n in names ]
+    formices = [named(n) for n in names]
     if suffix:
-        names = [ n + suffix for n in names ]
+        names = [n + suffix for n in names]
 
     t = timer.Timer()
-    surfaces =  dict([ (n, TriSurface(F)) for n, F in zip(names, formices) if F.nplex() == 3])
+    surfaces =  dict([(n, TriSurface(F)) for n, F in zip(names, formices) if F.nplex() == 3])
     print("Converted in %s seconds" % t.seconds())
     print(surfaces.keys())
     export(surfaces)
@@ -248,9 +248,9 @@ def toMesh(suffix=''):
 
     newnames = selection.names
     if suffix:
-        newnames = [ n + suffix for n in newnames ]
+        newnames = [n + suffix for n in newnames]
 
-    newvalues = [ named(n).toMesh() for n in newnames ]
+    newvalues = [named(n).toMesh() for n in newnames]
     export2(newnames, newvalues)
 
     if not suffix:
@@ -275,12 +275,12 @@ def fromMesh(suffix=''):
         return
 
     names = geometry_menu.selection.names
-    meshes = [ named(n) for n in names ]
+    meshes = [named(n) for n in names]
     if suffix:
-        names = [ n + suffix for n in names ]
+        names = [n + suffix for n in names]
 
     t = timer.Timer()
-    surfaces =  dict([ (n, TriSurface(M)) for n, M in zip(names, meshes) if M.elName() == 'tri3'])
+    surfaces =  dict([(n, TriSurface(M)) for n, M in zip(names, meshes) if M.elName() == 'tri3'])
     print("Converted in %s seconds" % t.seconds())
     print(surfaces.keys())
     export(surfaces)
@@ -308,7 +308,7 @@ def fixNormals():
     """Fix the normals of the selected surfaces."""
     SL = selection.check()
     if SL:
-        SL = [ S.fixNormals() for S in SL ]
+        SL = [S.fixNormals() for S in SL]
         export2(selection.names, SL)
         selection.draw()
 
@@ -317,7 +317,7 @@ def reverseNormals():
     """Reverse the normals of the selected surfaces."""
     SL = selection.check()
     if SL:
-        SL = [ S.reverse() for S in SL ]
+        SL = [S.reverse() for S in SL]
         export2(selection.names, SL)
         selection.draw()
 
@@ -326,7 +326,7 @@ def removeNonManifold():
     """Remove the nonmanifold edges."""
     SL = selection.check()
     if SL:
-        SL = [ S.removeNonManifold() for S in SL ]
+        SL = [S.removeNonManifold() for S in SL]
         export2(selection.names, SL)
         selection.draw()
 
@@ -340,7 +340,7 @@ def merge():
 
     S = TriSurface.concatenate(SL)
     name = '--merged-surface--'
-    export({name:S})
+    export({name: S})
     selection.set(name)
     selection.draw()
 
@@ -350,7 +350,7 @@ def export_surface(types=['surface', 'gts', 'stl', 'off', 'neu', 'smesh', 'vtp',
     if F:
         if isinstance(types, str):
             ftype = types
-            types = [ types ]
+            types = [types]
         else:
             ftype = None
         fn = askNewFilename(pf.cfg['workdir'], types)
@@ -407,7 +407,7 @@ def createPointsOnSurface():
     S = selection.check(single=True)
     if S:
         P = tools_menu.createPointsOnSurface(S)
-        draw(P,color=red)
+        draw(P, color=red)
         pname = utils.autoName('coords').peek()
         res = askItems([
             _I('name', pname, text='Name for storing the object'),
@@ -416,7 +416,7 @@ def createPointsOnSurface():
             name = res['name']
             if name == pname:
                 utils.autoName('coords').next()
-            export({name:P})
+            export({name: P})
         return P
 
 #
@@ -430,12 +430,12 @@ def showBorder():
             print("The border consists of %s parts" % len(border))
             print("The sorted border edges are: ")
             print('\n'.join([" %s: %s" % (i, b.elems) for i, b in enumerate(border)]))
-            coloredB = [ b.compact().setProp(i+1) for i, b in enumerate(border) ]
+            coloredB = [b.compact().setProp(i+1) for i, b in enumerate(border)]
             draw(coloredB, linewidth=3)
             for i, b in enumerate(coloredB):
                 c = roll(pf.canvas.settings.colormap, i+1, axis=0)
-                drawText(str(i), b.center(), color=c, size=18) # ontop=True)
-            export({'border':coloredB})
+                drawText(str(i), b.center(), color=c, size=18)  # ontop=True)
+            export({'border': coloredB})
         else:
             warning("The surface %s does not have a border" % selection[0])
             forget('border')
@@ -450,7 +450,7 @@ def fillBorders():
     except:
         return
     if B:
-        props = [ b.prop[0] for b in B ]
+        props = [b.prop[0] for b in B]
         dia = Dialog([
             _I('Fill which borders', itemtype='radio', choices=['All', 'One']),
             _I('Filling method', itemtype='radio', choices=['radial', 'border']),
@@ -464,13 +464,13 @@ def fillBorders():
 
             if res['Fill which borders'] == 'One':
                 B = B[:1]
-            fills = [ fillBorder(b, method=res['Filling method']).setProp(i+1) for i, b in enumerate(B) ]
+            fills = [fillBorder(b, method=res['Filling method']).setProp(i+1) for i, b in enumerate(B)]
             if res['merge']:
                 name = selection.names[0]
                 S = named(name)
                 for f in fills:
                     S += f
-                export({name:S})
+                export({name: S})
                 selection.draw()
             else:
                 draw(fills)
@@ -492,7 +492,7 @@ def deleteTriangles():
                 name = selection.names[0]
                 #print name
                 #print S.nelems()
-                export({name:S})
+                export({name: S})
                 selection.draw()
 
 
@@ -527,7 +527,7 @@ def showHistogram(key, val, cumulative):
 
 _stat_dia = None
 
-def showStatistics(key=None,domain=True,dist=False,cumdist=False,clip=None,vmin=None,vmax=None,percentile=False):
+def showStatistics(key=None, domain=True, dist=False, cumdist=False, clip=None, vmin=None, vmax=None, percentile=False):
     """Show the values corresponding with key in the specified mode.
 
     key is one of the keys of SelectableStatsValues
@@ -539,7 +539,7 @@ def showStatistics(key=None,domain=True,dist=False,cumdist=False,clip=None,vmin=
         kargs = {}
         if key == 'Curvature':
             kargs['neighbours'] = _stat_dia.results['neighbours']
-        val = func(S,**kargs)
+        val = func(S, **kargs)
         if key == 'Curvature':
             ind = CurvatureValues.index(_stat_dia.results['curval'])
             val = val[ind]
@@ -632,12 +632,12 @@ def showStatisticsDialog():
     keys = list(SelectableStatsValues.keys())
     _stat_dia = widgets.InputDialog(
         caption='Surface Statistics', items=[
-            _H('',[
+            _H('', [
                 _I('Value', itemtype='vradio', choices=keys),
                 _I('neighbours', text='Curvature Neighbourhood', value=1),
                 _I('curval', text='Curvature Value', itemtype='vradio', choices=CurvatureValues),
             ]),
-            _H('',[
+            _H('', [
                 _I('clip', itemtype='hradio', choices=['None', 'Top', 'Bottom', 'Both']),
                 _I('Clip Mode', itemtype='hradio', choices=['Range', 'Percentile']),
                 _G('Clip Values', checkable=True, items=[
@@ -660,7 +660,7 @@ def showStatisticsDialog():
 def showSurfaceValue(S, txt, val, onEdges):
     """Display a scalar value on the surface or its edges"""
     from pyformex.field import Field
-    print("VAL",val.min(),val.max())
+    print("VAL", val.min(), val.max())
     ## val = nan_to_num(val)
     ## mi, ma = val.min(), val.max()
     ## # Test: replace min with max
@@ -681,10 +681,10 @@ def showSurfaceValue(S, txt, val, onEdges):
     ## CLA = ColorLegend(CS, 100, 10, 20, 30, 200, dec=dec)
     ## decorate(CLA)
     if onEdges:
-        M = Mesh(S.coords,S.getEdges())
+        M = Mesh(S.coords, S.getEdges())
     else:
         M = S
-    fld = Field(M,'elemc',val)
+    fld = Field(M, 'elemc', val)
     drawField(fld)
     drawText(txt, (10, 240), size=18)
 
@@ -738,7 +738,7 @@ def partitionByAngle():
         if res:
             selection.remember()
             t = timer.Timer()
-            p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])#,alt=res['old algorithm'])
+            p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])  # ,alt=res['old algorithm'])
             S = S.setProp(p + res['firstprop'])
             print("Partitioned in %s parts (%s seconds)" % (len(S.propSet()), t.seconds()))
             for p in S.propSet():
@@ -802,7 +802,7 @@ def translateSelection():
     modes = ['Axis direction', 'General direction']
     if FL:
         res = askItems(
-            [   _I('mode', choices=modes),
+            [_I('mode', choices=modes),
                 _I('axis', 0),
                 _I('direction', [1., 0., 0.], itemtype='point'),
                 _I('distance', 1.0),
@@ -955,8 +955,8 @@ def clipAtPlane():
             func = TriSurface.clip
         else:
             func = TriSurface.cclip
-        FL = [ func(F, F.test(nodes=nodes, dir=N, min=P, atol=atol)) for F in FL]
-        FL = [ F.setProp(prop) for F in FL ]
+        FL = [func(F, F.test(nodes=nodes, dir=N, min=P, atol=atol)) for F in FL]
+        FL = [F.setProp(prop) for F in FL]
         export(dict([('%s/clip' % n, F) for n, F in zip(selection, FL)]))
         selection.set(['%s/clip' % n for n in selection])
         selection.draw()
@@ -1049,8 +1049,8 @@ def cutSelectionByPlanes():
             else:
                 Sneg = None
             name = selection.names[0]
-            export({name+"/pos":Spos})
-            export({name+"/neg":Sneg})
+            export({name+"/pos": Spos})
+            export({name+"/neg": Sneg})
             selection.set([name+"/pos", name+"/neg"]+res1)
             selection.draw()
 
@@ -1068,7 +1068,7 @@ def intersectWithPlane():
         suffix = res['Name suffix']
         P = res['Point']
         N = res['Normal']
-        M = [ S.intersectionWithPlane(P, N) for S in FL ]
+        M = [S.intersectionWithPlane(P, N) for S in FL]
         draw(M, color='red')
         export(dict([('%s/%s' % (n, suffix), m) for (n, m) in zip(selection, M)]))
 
@@ -1088,9 +1088,9 @@ def slicer():
         with busyCursor():
             slices = S.slice(dir=axis, nplanes=nslices)
         print("Sliced in %s seconds" % t.seconds())
-        print([ s.nelems() for s in slices ])
-        draw([ s for s in slices if s.nelems() > 0], color='red', bbox='last', view=None)
-        export({'%s/slices' % selection[0]:slices})
+        print([s.nelems() for s in slices])
+        draw([s for s in slices if s.nelems() > 0], color='red', bbox='last', view=None)
+        export({'%s/slices' % selection[0]: slices})
 
 
 def spliner():
@@ -1110,18 +1110,18 @@ def spliner():
         remove_cruft = res['remove_invalid']
         with busyCursor():
             slices = S.slice(dir=axis, nplanes=nslices)
-        print([ s.nelems() for s in slices ])
-        split = [ s.splitProp() for s in slices if s.nelems() > 0 ]
+        print([s.nelems() for s in slices])
+        split = [s.splitProp() for s in slices if s.nelems() > 0]
         split = olist.flatten(split)
-        hasnan = [ isnan(s.coords).any() for s in split ]
+        hasnan = [isnan(s.coords).any() for s in split]
         print(hasnan)
         print(sum(hasnan))
         #print [s.closed for s in split]
-        export({'%s/split' % selection[0]:split})
+        export({'%s/split' % selection[0]: split})
         draw(split, color='blue', bbox='last', view=None)
-        splines = [ BezierSpline(s.coords[s.elems[:, 0]], closed=True) for s in split ]
+        splines = [BezierSpline(s.coords[s.elems[:, 0]], closed=True) for s in split]
         draw(splines, color='red', bbox='last', view=None)
-        export({'%s/splines' % selection[0]:splines})
+        export({'%s/splines' % selection[0]: splines})
 
 
 ##################  Smooth the selected surface #############################
@@ -1131,7 +1131,7 @@ def smooth():
     S = selection.check(single=True)
     if S:
         res = askItems(
-            [ _I('method', 'lowpass', itemtype='select', choices=['lowpass', 'laplace']),
+            [_I('method', 'lowpass', itemtype='select', choices=['lowpass', 'laplace']),
               _I('iterations', 1, min=1),
               _I('lambda_value', 0.5, min=0.0, max=1.0),
               _I('neighbourhood', 1),
@@ -1187,7 +1187,7 @@ def create_volume():
     S = selection.check(single=True)
     if S:
         M = S.tetgen(quality=True)
-        export({'tetmesh':M})
+        export({'tetmesh': M})
         selection.set([])
         from . import geometry_menu as gm
         gm.selection.set(['tetmesh'])
@@ -1197,7 +1197,7 @@ def create_volume():
 def surface2abq():
     S = selection.check(single=True)
     if S:
-        types = [ "Abaqus INP files (*.inp)" ]
+        types = ["Abaqus INP files (*.inp)"]
         fn = askNewFilename(pf.cfg['workdir'], types)
         if fn:
             print("Exporting surface model to %s" % fn)
@@ -1208,7 +1208,7 @@ def surface2abq():
 def volume2abq():
     if PF['volume'] is None:
         return
-    types = [ "Abaqus INP files (*.inp)" ]
+    types = ["Abaqus INP files (*.inp)"]
     fn = askNewFilename(pf.cfg['workdir'], types)
     if fn:
         print("Exporting volume model to %s" % fn)
@@ -1227,7 +1227,7 @@ def show_nodes():
         print("Node %s = %s", (n, nodes[n]))
 
 
-def trim_border(elems,nodes,nb,visual=False):
+def trim_border(elems, nodes, nb, visual=False):
     """Removes the triangles with nb or more border edges.
 
     Returns an array with the remaining elements.
@@ -1239,12 +1239,12 @@ def trim_border(elems,nodes,nb,visual=False):
     nelems = elems.shape[0]
     ntrim = trim.shape[0]
     nkeep = keep.shape[0]
-    print("Selected %s of %s elements, leaving %s" % (ntrim, nelems, nkeep) )
+    print("Selected %s of %s elements, leaving %s" % (ntrim, nelems, nkeep))
 
     if visual and ntrim > 0:
         prop = zeros(shape=(F.nelems(),), dtype=int32)
-        prop[trim] = 2 # red
-        prop[keep] = 1 # yellow
+        prop[trim] = 2  # red
+        prop[keep] = 1  # yellow
         F = Formex(nodes[elems], prop)
         clear()
         draw(F, view='left')
@@ -1329,7 +1329,7 @@ def createCube():
     if res:
         name = res['name']
         S = simple.Cube()
-        export({name:S})
+        export({name: S})
         selection.set([name])
         selection.draw()
 
@@ -1341,7 +1341,7 @@ def createSphere():
         name = res['name']
         ndiv = res['ndiv']
         S = simple.sphere(ndiv)
-        export({name:S})
+        export({name: S})
         selection.set([name])
         selection.draw()
 
@@ -1418,7 +1418,7 @@ def boolean():
         SC = SA.boolean(SB, op=res['operation'].strip()[0],
                         check=res['check self intersection'],
                         verbose=res['verbose'])
-        export({'__auto__':SC})
+        export({'__auto__': SC})
         selection.set('__auto__')
         selection.draw()
 
@@ -1440,7 +1440,7 @@ def intersection():
         SB = pf.PF[res['surface 2']]
         SC = SA.intersection(SB, check=res['check self intersection'],
                              verbose=res['verbose'])
-        export({'__intersection_curve__':SC})
+        export({'__intersection_curve__': SC})
         draw(SC, color=red, linewidth=3)
 
 
@@ -1482,9 +1482,9 @@ def centerline():
             eps = res['Include endpoints']
             grp = res['Group centerlines']
 
-        CL,CLdata = S.centerline(endpoints=eps,groupcl=grp)
-        export({'centerline':CL})
-        export({'centerline_data':CLdata})
+        CL, CLdata = S.centerline(endpoints=eps, groupcl=grp)
+        export({'centerline': CL})
+        export({'centerline_data': CLdata})
         draw(CL, color=red, ontop=True, nolight=True)
 
 
@@ -1502,26 +1502,26 @@ def create_menu():
         ("&Convert to Formex", toFormex),
         ("&Convert from Formex", fromFormex),
         ("&Convert from Mesh", fromMesh),
-        ("&Export",[
+        ("&Export", [
             ("&Export Surface Model", export_surface),
             ("&Export as STL", export_stl),
             ("&Export as WebGL", export_webgl),
         ]),
         ("---", None),
-        ("&Create surface",[
+        ("&Create surface", [
             ('&Cube', createCube),
             ('&Sphere', createSphere),
         ]),
         ("&Merge Selection", merge),
         ("&Create Points on Surface", createPointsOnSurface),
-        ("&Fix problems",[
+        ("&Fix problems", [
             ("&Fix Normals", fixNormals),
             ("&Reverse Normals", reverseNormals),
             ("&Remove NonManifold Edges", removeNonManifold),
         ]),
         #("&Set Property",selection.setProp),
         ("---", None),
-        ("Print &Information",[
+        ("Print &Information", [
             ('&Data Size', printSize),
             ('&Bounding Box', selection.printbbox),
             ('&Surface Type', printType),
@@ -1530,7 +1530,7 @@ def create_menu():
             ('&All Statistics', printStats),
         ]),
         ("&Shrink", toggle_shrink),
-        ("Toggle &Annotations",[
+        ("Toggle &Annotations", [
             ("&Names", selection.toggleNames, dict(checkable=True)),
             ("&Face Numbers", selection.toggleNumbers, dict(checkable=True)),
             ("&Edge Numbers", selection.toggleEdgeNumbers, dict(checkable=True)),
@@ -1541,7 +1541,7 @@ def create_menu():
         ]),
         ("&Statistics", showStatisticsDialog),
         ("---", None),
-        ("&Frontal Methods",[
+        ("&Frontal Methods", [
             ("&Color By Front", colorByFront),
             ("&Partition By Connection", partitionByConnection),
             ("&Partition By Angle", partitionByAngle),
@@ -1552,12 +1552,12 @@ def create_menu():
         #        ("&Fill Holes",fillHoles),
         ("&Delete Triangles", deleteTriangles),
         ("---", None),
-        ("&Transform",[
+        ("&Transform", [
             ("&Scale", scaleSelection),
             ("&Scale non-uniformly", scale3Selection),
             ("&Translate", translateSelection),
             ("&Center", centerSelection),
-            ("&Rotate",[
+            ("&Rotate", [
                 ("&Around Global Axis", rotateGlobal),
                 ("&Around Parallel Axis", rotateParallel),
                 ("&Around Central Axis", rotateCentral),
@@ -1565,7 +1565,7 @@ def create_menu():
             ]),
             ("&Roll Axes", rollAxes),
         ]),
-        ("&Clip/Cut",[
+        ("&Clip/Cut", [
             ("&Clip", clipSelection),
             ("&Clip At Plane", clipAtPlane),
             ("&Cut With Plane", cutWithPlane),
@@ -1578,7 +1578,7 @@ def create_menu():
         ("&Refine", refine),
         ("&Undo Last Changes", selection.undoChanges),
         ("---", None),
-        ('&GTS functions',[
+        ('&GTS functions', [
             ('&Check surface', check),
             ('&Split surface', split),
             ("&Coarsen surface", coarsen),
@@ -1588,7 +1588,7 @@ def create_menu():
             ("&Intersection curve of two surfaces", intersection),
             #          ("&Voxelize the volume inside a surface", voxelize),
         ]),
-        ('&VMTK functions',[
+        ('&VMTK functions', [
             ('&Quality remesh surface', remesh),
             ("&Compute centerline", centerline),
         ]),

@@ -188,7 +188,7 @@ def convertDXF(text):
         Vertices.append([x, y, z])
 
 
-    l = {'Line':Line, 'Arc':Arc, 'Circle':Circle, 'Polyline':Polyline, 'EndPolyline':EndPolyline, 'Vertex':Vertex}
+    l = {'Line': Line, 'Arc': Arc, 'Circle': Circle, 'Polyline': Polyline, 'EndPolyline': EndPolyline, 'Vertex': Vertex}
     execSource(text, l)
     EndEntity()
     return Entities
@@ -197,17 +197,17 @@ def convertDXF(text):
 def collectByType(entities):
     """Collect the dxf entities by type."""
     coll = {}
-    types = { type(i) for i in entities }
+    types = {type(i) for i in entities}
     print("DXF collection:")
     for t in types:
         n = t.__name__
-        cn = [ i for i in entities if isinstance(i, t) ]
+        cn = [i for i in entities if isinstance(i, t)]
         print("  items of type %s: %s" % (n, len(cn)))
         coll[n] = cn
     return coll
 
 
-def toLines(coll,chordal=0.01,arcdiv=None):
+def toLines(coll, chordal=0.01, arcdiv=None):
     """Convert the dxf entities in a dxf collection to a plex-2 Formex
 
     This converts Lines, Arcs and PolyLines to plex-2 elements and collects
@@ -217,10 +217,10 @@ def toLines(coll,chordal=0.01,arcdiv=None):
     """
     Lines = []
     for k, v in coll.items():
-        if k in [ 'Line', 'PolyLine' ]:
-            Lines.extend([ a.toFormex() for a in v ] )
+        if k in ['Line', 'PolyLine']:
+            Lines.extend([a.toFormex() for a in v])
         elif k == 'Arc':
-            Lines.extend([ a.toFormex(chordal=chordal, ndiv=arcdiv) for a in v ])
+            Lines.extend([a.toFormex(chordal=chordal, ndiv=arcdiv) for a in v])
     return Formex.concatenate(Lines)
 
 
@@ -233,7 +233,7 @@ class DxfExporter(object):
     This class provides a minimum of functionality.
     """
 
-    def __init__(self,filename,terminator='\n'):
+    def __init__(self, filename, terminator='\n'):
         """Open a file for export in DXF format.
 
         No check is done that the file has a '.dxf' extension.
@@ -290,7 +290,7 @@ class DxfExporter(object):
         self.out(8, layer)
 
 
-    def vertex(self,x,layer=0):
+    def vertex(self, x, layer=0):
         """Export a vertex.
 
         x is a (3,) shaped array
@@ -301,7 +301,7 @@ class DxfExporter(object):
             self.out(10*(i+1), x[i])
 
 
-    def line(self,x,layer=0):
+    def line(self, x, layer=0):
         """Export a line.
 
         x is a (2,3) shaped array
@@ -313,7 +313,7 @@ class DxfExporter(object):
                 self.out(10*(i+1)+j, x[j][i])
 
 
-    def polyline(self,x,layer=0):
+    def polyline(self, x, layer=0):
         """Export a polyline.
 
         x is a (nvertices,3) shaped array
@@ -325,7 +325,7 @@ class DxfExporter(object):
         self.out(0, 'SEQEND')
 
 
-    def arc(self,C,R,a,layer=0):
+    def arc(self, C, R, a, layer=0):
         """Export an arc.
 
         """

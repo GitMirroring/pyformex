@@ -58,19 +58,19 @@ class AnalyticalCurve(object):
     - `closed`: bool. Specifies whether the resulting curve should be
       closed.
     """
-    def __init__(self,func,trange,args=(),closed=False):
+    def __init__(self, func, trange, args=(), closed=False):
         self._func = func
         self._range = trange
         self._args = args
         self._closed = closed
-    def points(self,n,trange=None):
+    def points(self, n, trange=None):
         """Compute n points anlong the curve"""
         if trange is None:
             trange = self._range
         if self._closed:
             n += 1
         t = trange[0] + (trange[1]-trange[0])*arange(n)/float(n-1)
-        return Coords(column_stack(self._func(t,*self._args)))
+        return Coords(column_stack(self._func(t, *self._args)))
 
 
 def Viviani(t):
@@ -86,32 +86,32 @@ def Lemniscate(t):
 
     t ranges between 0 and 360
     """
-    return [ cos(t/2), sin(t)/2, 0*t ]
+    return [cos(t/2), sin(t)/2, 0*t]
 
 def Tschirnhausen(t):
-    return [ 1-3*t**2, t*(3-t**2), 0*t ]
+    return [1-3*t**2, t*(3-t**2), 0*t]
 
 
 def Lissajous(t, a, d):
-    return [ sin(a*t+d), sin(t), 0*t ]
+    return [sin(a*t+d), sin(t), 0*t]
 
 
 
 def Hypocycloid(t, k):
-    return [ (k-1)*cos(t) + cos((k-1)*t),
+    return [(k-1)*cos(t) + cos((k-1)*t),
              (k-1)*sin(t) - sin((k-1)*t),
-             0*t ]
+             0*t]
 
 
 
 def Epicycloid(t, k):
-    return [ (k+1)*cos(t) - cos((k+1)*t),
+    return [(k+1)*cos(t) - cos((k+1)*t),
              (k+1)*sin(t) - sin((k+1)*t),
-             0*t ]
+             0*t]
 
 
 def Trochoid(t, l):
-    return [ t-l*sin(t), 1-l*cos(t), 0*t ]
+    return [t-l*sin(t), 1-l*cos(t), 0*t]
 
 
 def Cycloid(t):
@@ -119,9 +119,9 @@ def Cycloid(t):
 
 
 def Spirograph(t, k, l):
-    return [ (1-k)*cos(t) + k*l*cos((1-k)/k*t),
+    return [(1-k)*cos(t) + k*l*cos((1-k)/k*t),
              (1-k)*sin(t) - k*l*sin((1-k)/k*t),
-             0*t ]
+             0*t]
 
 
 def Involute(t):
@@ -141,8 +141,8 @@ def Curve(func, trange, args, closed, degree, npoints):
     return N
 
 
-def drawCurve(*args,**kargs):
-    draw(Curve(*args),**kargs)
+def drawCurve(*args, **kargs):
+    draw(Curve(*args), **kargs)
     drawText(args[0].__name__, (80, y0), size=18, color=kargs.get('color', None))
 
 

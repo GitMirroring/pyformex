@@ -39,14 +39,14 @@ _techniques = ['color', 'random']
 
 from pyformex.gui.draw import *
 
-nstars = 200 # number of stars
-minpoints = 5 # minimum number of points in the stars
-maxpoints = 15# maximum number of points in the stars
-noise = 0.2 # relative amplitude of noise in the shape of the star
-displ = sqrt(nstars)*3.0 # relative displacement of the stars
-maxrot = 70. # maximum rotation angle (in degrees)
+nstars = 200  # number of stars
+minpoints = 5  # minimum number of points in the stars
+maxpoints = 15  # maximum number of points in the stars
+noise = 0.2  # relative amplitude of noise in the shape of the star
+displ = sqrt(nstars)*3.0  # relative displacement of the stars
+maxrot = 70.  # maximum rotation angle (in degrees)
 
-def star(n,noise=0.,prop=0):
+def star(n, noise=0., prop=0):
     """Create a regular n-pointed star, possibly with noise and properties.
 
     n should be odd and >= 3. With 3 however, the result is a triangle,
@@ -71,7 +71,7 @@ def run():
     ang = random.random((nstars,)) * maxrot
     trl = random.random((nstars, 3)) * displ
     # create the stars
-    Stars = Formex.concatenate([ star(n, noise, i).rotate(a, r).translate(t) for i, n, a, r, t in zip(arange(nstars), npts, ang, rot, trl) ])
+    Stars = Formex.concatenate([star(n, noise, i).rotate(a, r).translate(t) for i, n, a, r, t in zip(arange(nstars), npts, ang, rot, trl)])
     # draw them with random colors
     colors = random.random((nstars, 3))
     clear()

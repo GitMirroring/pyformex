@@ -72,7 +72,7 @@ def esetName(p):
         return p.name
 
 
-def writeNodes(fil,nodes,type,name=None):
+def writeNodes(fil, nodes, type, name=None):
     """Write nodal coordinates.
 
     Type can be 2D or 3D.
@@ -93,7 +93,7 @@ def writeNodes(fil,nodes,type,name=None):
     fil.write('%\n')
 
 
-def writeElems(fil,elems,type,name=None,eid=None,eofs=0,nofs=0):
+def writeElems(fil, elems, type, name=None, eid=None, eofs=0, nofs=0):
     """Write element group of given type.
 
     elems is the list with the element node numbers.
@@ -318,7 +318,7 @@ def fmtMaterial(mat):
 
 
 solid3d_elems = [
-    'HEXA8',]
+    'HEXA8', ]
 
 
 def fmtSections(prop):
@@ -380,7 +380,7 @@ class AstData(object):
 
     """
 
-    def __init__(self,model,prop,nprop=None,eprop=None,steps=[],res=[],out=[],bound=None,type='3D'):
+    def __init__(self, model, prop, nprop=None, eprop=None, steps=[], res=[], out=[], bound=None, type='3D'):
         """Create new AstData."""
         if not isinstance(model, Model) or not isinstance(prop, PropertyDB):
             raise ValueError("Invalid arguments: expected Model and PropertyDB, got %s and %s" % (type(model), type(prop)))
@@ -396,7 +396,7 @@ class AstData(object):
         self.type = type
 
 
-    def writeMesh(self,jobname=None,header=''):
+    def writeMesh(self, jobname=None, header=''):
         """Write a Code Aster mesh file (.mail).
         """
 
@@ -506,7 +506,7 @@ Script: %s
         print("Wrote Code Aster mesh file (.mail) %s" % filename)
 
 
-    def writeComm(self,jobname=None,header=''):
+    def writeComm(self, jobname=None, header=''):
 
 
         global materialswritten

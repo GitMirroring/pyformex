@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """pyFormex compatibility module for Python2.x
 
 The compatibility modules for different Python versions are intended
@@ -48,6 +49,7 @@ _PY2_round = __builtins__['round']
 
 to_str = str
 
+
 def round(number, ndigits=None):
     """Python3 rounding behavior in Python2.
 
@@ -71,7 +73,7 @@ def round(number, ndigits=None):
 
     f = number
     if abs(_PY2_round(f) - f) == 0.5:
-        retAmount = 2.0 * _PY2_round(f / 2.0, ndigits);
+        retAmount = 2.0 * _PY2_round(f / 2.0, ndigits)
     else:
         retAmount = _PY2_round(f, ndigits)
 
@@ -83,12 +85,13 @@ def round(number, ndigits=None):
 
 import cPickle as pickle
 
-def execFile(f,*args,**kargs):
-    return execfile(f,*args,**kargs)
+
+def execFile(f, *args, **kargs):
+    return execfile(f, *args, **kargs)
 
 
-def userInput(*args,**kargs):
-    return raw_input(*args,**kargs)
+def userInput(*args, **kargs):
+    return raw_input(*args, **kargs)
 
 
 # Print a string only in Python3
@@ -98,12 +101,12 @@ def print3(s):
 
 def isFile(o):
     """Test if an object is a file"""
-    return isinstance(o,file)
+    return isinstance(o, file)
 
 
 def isString(o):
     """Test if an object is a string (ascii or unicode)"""
-    return isinstance(o,(str,unicode))
+    return isinstance(o, (str, unicode))
 
 
 def findModuleSource(module):
@@ -120,9 +123,11 @@ def findModuleSource(module):
     if isinstance(module, str):
         path = sys.path
         for i in module.split('.'):
-            path = [imp.find_module(i, path)[1],]
+            path = [
+                imp.find_module(i, path)[1],
+            ]
         path = path[0] if os.path.isdir(path[0]) else os.path.dirname(path[0])
-        fn = os.path.join(path, module.split('.')[-1]+'.py')
+        fn = os.path.join(path, module.split('.')[-1] + '.py')
 
     else:
         fn = module.__file__
@@ -130,5 +135,6 @@ def findModuleSource(module):
             fn = fn[:-1]
 
     return fn
+
 
 # End

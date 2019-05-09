@@ -41,20 +41,20 @@ def run():
     smooth()
     lights(False)
 
-    Rendermode = [ 'wireframe', 'flat', 'smooth' ]
-    Lights = [ False, True ]
-    Shapes = [ '3:012', '4:0123', ]
+    Rendermode = ['wireframe', 'flat', 'smooth']
+    Lights = [False, True]
+    Shapes = ['3:012', '4:0123', ]
 
     color0 = None  # no color: current fgcolor
     color1 = 'red'   # single color
-    color2 = ['red', 'green', 'blue'] # 3 colors: will be repeated
+    color2 = ['red', 'green', 'blue']  # 3 colors: will be repeated
 
     delay(0)
     i=0
     for shape in Shapes:
         F = Formex(shape).replicm((4, 2))
-        color3 = resize(color2, F.shape) # full color
-        for c in [ color0, color1, color2, color3]:
+        color3 = resize(color2, F.shape)  # full color
+        for c in [color0, color1, color2, color3]:
             for mode in Rendermode:
                 clear()
                 renderMode(mode)

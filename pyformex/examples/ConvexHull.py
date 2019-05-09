@@ -53,17 +53,17 @@ def run():
     transparent()
 
     n = 100
-    X = Coords(randomNoise((n,3)))
+    X = Coords(randomNoise((n, 3)))
     draw(X)
 
     try:
         ch = X.convexHull(return_mesh=True)
     except:
         return
-    draw(ch,color=yellow)
+    draw(ch, color=yellow)
 
-    ch2 = [ X.convexHull(i,return_mesh=True).setProp(1+i) for i in range(3) ]
-    draw(ch2,linewidth=3)
+    ch2 = [X.convexHull(i, return_mesh=True).setProp(1+i) for i in range(3)]
+    draw(ch2, linewidth=3)
 
 
 

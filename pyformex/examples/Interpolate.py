@@ -44,10 +44,10 @@ def run():
     clear()
     flat()
 
-    a = Formex([[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [2, 0, 0]]]).setProp([1,2])
-    b = Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]]).setProp([3,4])
+    a = Formex([[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [2, 0, 0]]]).setProp([1, 2])
+    b = Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]]).setProp([3, 4])
     print("Two lines")
-    draw([a,b])
+    draw([a, b])
     drawNumbers(a)
     drawNumbers(b)
 
@@ -61,7 +61,7 @@ def run():
     drawNumbers(c)
 
     pause()
-    d = interpolate(a,b, n, swap=True)
+    d = interpolate(a, b, n, swap=True)
     clear()
     print("Interpolate again with swapped order")
     draw(d)
@@ -70,7 +70,7 @@ def run():
 
     pause()
     f = c.subdivide(n)
-    f.setProp((1,3))
+    f.setProp((1, 3))
     clear()
     print("Subdivide the set of lines")
     draw(f)

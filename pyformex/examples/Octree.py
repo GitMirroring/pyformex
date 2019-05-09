@@ -53,7 +53,7 @@ def run():
 
     sf = sphere3(20, 20, bot=-90, top=90).scale(10).toMesh()
 
-    levels = octree(sf,return_levels=True)
+    levels = octree(sf, return_levels=True)
 
     A = draw(sf, color='yellow',)
     zoomAll()

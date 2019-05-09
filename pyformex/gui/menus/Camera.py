@@ -33,83 +33,83 @@ from pyformex.gui.guifunc import viewport_function
 from pyformex.plugins.cameratools import showCameraTool
 
 @viewport_function
-def zoomIn(*args,**kargs):
+def zoomIn(*args, **kargs):
         pass
 @viewport_function
-def zoomOut(*args,**kargs):
+def zoomOut(*args, **kargs):
         pass
 @viewport_function
-def dollyIn(*args,**kargs):
+def dollyIn(*args, **kargs):
         pass
 @viewport_function
-def dollyOut(*args,**kargs):
+def dollyOut(*args, **kargs):
         pass
 @viewport_function
-def panLeft(*args,**kargs):
+def panLeft(*args, **kargs):
         pass
 @viewport_function
-def panRight(*args,**kargs):
+def panRight(*args, **kargs):
         pass
 @viewport_function
-def panDown(*args,**kargs):
+def panDown(*args, **kargs):
         pass
 @viewport_function
-def panUp(*args,**kargs):
+def panUp(*args, **kargs):
         pass
 @viewport_function
-def transLeft(*args,**kargs):
+def transLeft(*args, **kargs):
         pass
 @viewport_function
-def transRight(*args,**kargs):
+def transRight(*args, **kargs):
         pass
 @viewport_function
-def transDown(*args,**kargs):
+def transDown(*args, **kargs):
         pass
 @viewport_function
-def transUp(*args,**kargs):
+def transUp(*args, **kargs):
         pass
 @viewport_function
-def rotLeft(*args,**kargs):
+def rotLeft(*args, **kargs):
         pass
 @viewport_function
-def rotRight(*args,**kargs):
+def rotRight(*args, **kargs):
         pass
 @viewport_function
-def rotDown(*args,**kargs):
+def rotDown(*args, **kargs):
         pass
 @viewport_function
-def rotUp(*args,**kargs):
+def rotUp(*args, **kargs):
         pass
 @viewport_function
-def twistRight(*args,**kargs):
+def twistRight(*args, **kargs):
         pass
 @viewport_function
-def twistLeft(*args,**kargs):
+def twistLeft(*args, **kargs):
         pass
 @viewport_function
-def lockCamera(*args,**kargs):
+def lockCamera(*args, **kargs):
         pass
 @viewport_function
-def unlockCamera(*args,**kargs):
+def unlockCamera(*args, **kargs):
         pass
 @viewport_function
-def reportCamera(*args,**kargs):
+def reportCamera(*args, **kargs):
         pass
 @viewport_function
-def zoomAll(*args,**kargs):
+def zoomAll(*args, **kargs):
         pass
 @viewport_function
-def zoomRectangle(*args,**kargs):
+def zoomRectangle(*args, **kargs):
         pass
 @viewport_function
-def saveCamera(*args,**kargs):
+def saveCamera(*args, **kargs):
         pass
 @viewport_function
-def loadCamera(*args,**kargs):
+def loadCamera(*args, **kargs):
         pass
 
 
-MenuData = (_('&Camera'),[
+MenuData = (_('&Camera'), [
     (_('&LocalAxes'), draw.setLocalAxes),
     (_('&GlobalAxes'), draw.setGlobalAxes),
     (_('&Projection'), toolbar.setProjection),

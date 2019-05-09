@@ -256,13 +256,13 @@ class Mesh(Geometry):
 
 
     # TODO: remove this when docstring for __getitem__ has been moved above
-    _special_members_ = [ '__getitem__' ]
-    _exclude_members_ = [ 'matchLowerEntitiesMesh', 'matchFaces' ]
+    _special_members_ = ['__getitem__']
+    _exclude_members_ = ['matchLowerEntitiesMesh', 'matchFaces']
 
-    fieldtypes = ['node','elemc','elemn']
+    fieldtypes = ['node', 'elemc', 'elemn']
 
 
-    def __init__(self,coords=None,elems=None,prop=None,eltype=None):
+    def __init__(self, coords=None, elems=None, prop=None, eltype=None):
         """
         Initialize a new Mesh.
         """
@@ -289,7 +289,7 @@ class Mesh(Geometry):
             try:
                 # initialize from a single object
                 if isinstance(coords, Coords):
-                    M = Mesh(coords,arange(coords.ncoords()))
+                    M = Mesh(coords, arange(coords.ncoords()))
                 elif isinstance(coords, Mesh):
                     M = coords
                 else:
@@ -350,7 +350,7 @@ class Mesh(Geometry):
             raise ValueError("Invalid reinitialization of %s coords" % self.__class__)
 
 
-    def setType(self,eltype=None):
+    def setType(self, eltype=None):
         """
         Set the eltype from a character string.
 
@@ -418,7 +418,7 @@ class Mesh(Geometry):
         return self.elType().name()
 
 
-    def setNormals(self,normals=None):
+    def setNormals(self, normals=None):
         """
         Set/Remove the normals of the mesh.
 
@@ -595,7 +595,7 @@ class Mesh(Geometry):
 
 
     #TODO: We should add an option here to let numpy print the full tables.
-    def report(self,full=True):
+    def report(self, full=True):
         """
         Create a report on the Mesh shape and size.
 
@@ -622,8 +622,8 @@ class Mesh(Geometry):
             s += "\n  Volume: %s" % self.volume()
 
         if full:
-            s += '\n' + at.stringar("  Coords: ",self.coords) + \
-                 '\n' + at.stringar("  Elems: ",self.elems)
+            s += '\n' + at.stringar("  Coords: ", self.coords) + \
+                 '\n' + at.stringar("  Elems: ", self.elems)
         return s
 
 
@@ -637,7 +637,7 @@ class Mesh(Geometry):
         return self.report(False)
 
 
-    def shallowCopy(self,prop=None):
+    def shallowCopy(self, prop=None):
         """
         Return a shallow copy.
 
@@ -731,7 +731,7 @@ class Mesh(Geometry):
         return TriSurface(obj)
 
 
-    def toCurve(self,connect=False):
+    def toCurve(self, connect=False):
         """
         Convert a Mesh to a Curve.
 
@@ -757,12 +757,12 @@ class Mesh(Geometry):
                 elems = connectedLineElems(self.elems)
                 if len(elems)!=1:
                     # BV: We should return all connected parts
-                    raise ValueError("Can not convert a Mesh to a single continuos curve" )
+                    raise ValueError("Can not convert a Mesh to a single continuos curve")
                 else:
                     elems=elems[0]
                     closed = elems[-1, -1] == elems[0, 0]
                     # BV: This should be done without conversion to Formex
-                    return Mesh(self.coords,elems,eltype=self.elType()).toFormex().toCurve(closed=closed)
+                    return Mesh(self.coords, elems, eltype=self.elType()).toFormex().toCurve(closed=closed)
 
 
             else:
@@ -818,7 +818,7 @@ class Mesh(Geometry):
     ## Entity selection and mesh traversal ##
 
 
-    def getLowerEntities(self,level=-1,unique=False):
+    def getLowerEntities(self, level=-1, unique=False):
         """
         Get the entities of a lower dimensionality.
 
@@ -989,7 +989,7 @@ class Mesh(Geometry):
 
         This can only be used with a Mesh of level >= 1.
         """
-        return Mesh(self.coords,self.getEdges())
+        return Mesh(self.coords, self.getEdges())
 
 
     def faceMesh(self):
@@ -997,7 +997,7 @@ class Mesh(Geometry):
 
         This can only be used with a Mesh of level >= 2.
         """
-        return Mesh(self.coords,self.getFaces())
+        return Mesh(self.coords, self.getFaces())
 
 
     def getElemEdges(self):
@@ -1015,7 +1015,7 @@ class Mesh(Geometry):
         return self.elem_edges
 
 
-    def getFreeEntities(self,level=-1,return_indices=False):
+    def getFreeEntities(self, level=-1, return_indices=False):
         """Return the border of the Mesh.
 
         Returns a Connectivity table with the free entities of the
@@ -1052,7 +1052,7 @@ class Mesh(Geometry):
         return brd, column_stack([enr, fnr])
 
 
-    def getFreeEntitiesMesh(self,level=-1,compact=True):
+    def getFreeEntitiesMesh(self, level=-1, compact=True):
         """Return a Mesh with lower entities.
 
         Returns a Mesh representing the lower entities of the specified
@@ -1075,7 +1075,7 @@ class Mesh(Geometry):
         return M
 
 
-    def getBorder(self,return_indices=False):
+    def getBorder(self, return_indices=False):
         """Return the border of the Mesh.
 
         This returns a Connectivity table with the border of the Mesh.
@@ -1094,7 +1094,7 @@ class Mesh(Geometry):
         return self.getFreeEntities(level=-1, return_indices=return_indices)
 
 
-    def getBorderMesh(self,compact=True):
+    def getBorderMesh(self, compact=True):
         """Return a Mesh with the border elements.
 
         The returned Mesh is of the next lower hierarchical level and
@@ -1154,7 +1154,7 @@ class Mesh(Geometry):
         return self.cselect(brd)
 
 
-    def getFreeEdgesMesh(self,compact=True):
+    def getFreeEdgesMesh(self, compact=True):
         """Return a Mesh with the free edge elements.
 
         The returned Mesh is of the hierarchical level 1 (no mather what
@@ -1174,7 +1174,7 @@ class Mesh(Geometry):
 
 
     @utils.warning("mesh_connectedTo")
-    def connectedTo(self,entities,level=0):
+    def connectedTo(self, entities, level=0):
         """Select the elements connected to specific lower entities.
 
         `entities`: int or :term:`array_like`, int. Entity selector.
@@ -1195,7 +1195,7 @@ class Mesh(Geometry):
         pass
 
 
-    def adjacentTo(self,elements,level=0):
+    def adjacentTo(self, elements, level=0):
         """Select the elements adjacent to the specified elements.
 
         `elements`: int or :term:`array_like`, int. Element selector.
@@ -1212,7 +1212,7 @@ class Mesh(Geometry):
         return np.unique(elems.adjacentElements(elements))
 
 
-    def reachableFrom(self,elements,level=0):
+    def reachableFrom(self, elements, level=0):
         """Select the elements reachable from the specified elements.
 
         - `elements`: int or :term:`array_like`, int. Element selector.
@@ -1229,7 +1229,7 @@ class Mesh(Geometry):
 #############################################################################
     # Adjacency #
 
-    def adjacency(self,level=0,diflevel=-1):
+    def adjacency(self, level=0, diflevel=-1):
         """Create an element adjacency table.
 
         Two elements are said to be adjacent if they share a lower
@@ -1264,7 +1264,7 @@ class Mesh(Geometry):
         return elems.adjacency()
 
 
-    def frontWalk(self,level=0,startat=0,frontinc=1,partinc=1,maxval=-1):
+    def frontWalk(self, level=0, startat=0, frontinc=1, partinc=1, maxval=-1):
         """Visit all elements using a frontal walk.
 
         In a frontal walk a forward step is executed simultanuously from all
@@ -1312,7 +1312,7 @@ class Mesh(Geometry):
         return self.adjacency(level).frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
 
 
-    def maskedEdgeFrontWalk(self,mask=None,startat=0,frontinc=1,partinc=1,maxval=-1):
+    def maskedEdgeFrontWalk(self, mask=None, startat=0, frontinc=1, partinc=1, maxval=-1):
         """Perform a front walk over masked edge connections.
 
         This is like frontWalk(level=1), but allows to specify a mask to
@@ -1336,7 +1336,7 @@ class Mesh(Geometry):
 
 
     # BV: DO WE NEED THE nparts ?
-    def partitionByConnection(self,level=0,startat=0,sort='number',nparts=-1):
+    def partitionByConnection(self, level=0, startat=0, sort='number', nparts=-1):
         """
         Detect the connected parts of a Mesh.
 
@@ -1379,7 +1379,7 @@ class Mesh(Geometry):
         return p
 
 
-    def splitByConnection(self,level=0,startat=0,sort='number'):
+    def splitByConnection(self, level=0, startat=0, sort='number'):
         """Split the Mesh into connected parts.
 
         The parameters `level` and `startat` are like in
@@ -1395,7 +1395,7 @@ class Mesh(Geometry):
         return self.splitProp(p)
 
 
-    def largestByConnection(self,level=0):
+    def largestByConnection(self, level=0):
         """Return the largest connected part of the Mesh.
 
         This is equivalent with, but more efficient than ::
@@ -1406,7 +1406,7 @@ class Mesh(Geometry):
         return self.clip(p==0)
 
 
-    def growSelection(self,sel,mode='node',nsteps=1):
+    def growSelection(self, sel, mode='node', nsteps=1):
         """Grow a selection of a surface.
 
         `p` is a single element number or a list of numbers.
@@ -1417,12 +1417,12 @@ class Mesh(Geometry):
         - 'node' : include all elements that have a node in common,
         - 'edge' : include all elements that have an edge in common.
         """
-        level = {'node':0,'edge':1}[mode]
+        level = {'node': 0, 'edge': 1}[mode]
         p = self.frontWalk(level=level, startat=sel, maxval=nsteps)
         return where(p>=0)[0]
 
 
-    def partitionByAngle(self,**kargs):
+    def partitionByAngle(self, **kargs):
         """Partition a level-2 Mesh by the angle between adjacent elements.
 
         The Mesh is partitioned in parts bounded by the sharp edges in the
@@ -1512,7 +1512,7 @@ class Mesh(Geometry):
             return []
 
         ML = self.splitByConnection(1, sort='')
-        nm = [ intersect1d(Mi.elems, Mj.elems) for Mi, Mj in combinations(ML, 2) ]
+        nm = [intersect1d(Mi.elems, Mj.elems) for Mi, Mj in combinations(ML, 2)]
         return unique(concat(nm))
 
 
@@ -1538,8 +1538,8 @@ class Mesh(Geometry):
 
         elems = self.getElemEdges()
         p = self.partitionByConnection(2, sort='')
-        eL = [ elems[p==i] for i in unique(p) ]
-        nm = [ intersect1d(ei, ej) for ei, ej in combinations(eL, 2) ]
+        eL = [elems[p==i] for i in unique(p)]
+        nm = [intersect1d(ei, ej) for ei, ej in combinations(eL, 2)]
         return unique(concat(nm))
 
 
@@ -1558,11 +1558,11 @@ class Mesh(Geometry):
             return []
 
         ML = self.splitByConnection(2, sort='')
-        nm = [ intersect1d(Mi.elems, Mj.elems) for Mi, Mj in combinations(ML, 2) ]
+        nm = [intersect1d(Mi.elems, Mj.elems) for Mi, Mj in combinations(ML, 2)]
         return unique(concat(nm))
 
 
-    def fuse(self,parts=None,nodes=None,**kargs):
+    def fuse(self, parts=None, nodes=None, **kargs):
         """Fuse the nodes of a Meshes.
 
         Nodes that are within the tolerance limits of each other
@@ -1586,25 +1586,25 @@ class Mesh(Geometry):
             if nodes is None:
                 coords, index = self.coords.fuse(**kargs)
             else:
-                keep = at.complement(nodes,self.nnodes())
+                keep = at.complement(nodes, self.nnodes())
                 coords, fusindex = self.coords[nodes].fuse(**kargs)
-                coords = Coords.concatenate([self.coords[keep],coords])
-                index = -ones(self.nnodes(),dtype=Int)
-                index[keep] = arange(len(keep),dtype=Int)
+                coords = Coords.concatenate([self.coords[keep], coords])
+                index = -ones(self.nnodes(), dtype=Int)
+                index[keep] = arange(len(keep), dtype=Int)
                 index[nodes] = len(keep) + fusindex
             return self.__class__(coords, index[self.elems], prop=self.prop, eltype=self.elType())
         else:
-            parts = checkArray(parts,(self.nelems(),),'i')
+            parts = checkArray(parts, (self.nelems(),), 'i')
             ML = self.splitProp(parts)
             if parts.min() >= 0:
                 n = (unique(parts) < 0).sum()
             else:
                 n = 0
-            ML = ML[:n] + [ M.fuse(**kargs) for M in ML[n:] ]
-            return Mesh.concatenate(ML,fuse=False)
+            ML = ML[:n] + [M.fuse(**kargs) for M in ML[n:]]
+            return Mesh.concatenate(ML, fuse=False)
 
 
-    def matchCoords(self,coords,**kargs):
+    def matchCoords(self, coords, **kargs):
         """Match nodes of coords with nodes of self.
 
         coords can be a Coords or a Mesh object
@@ -1620,10 +1620,10 @@ class Mesh(Geometry):
         """
         if not(isinstance(coords, Coords)):
             coords=coords.coords
-        return self.coords.match(coords,**kargs)
+        return self.coords.match(coords, **kargs)
 
 
-    def matchCentroids(self, mesh,**kargs):
+    def matchCentroids(self, mesh, **kargs):
         """Match elems of Mesh with elems of self.
 
         self and Mesh are same eltype meshes
@@ -1631,15 +1631,15 @@ class Mesh(Geometry):
 
         Elems are matched by their centroids.
         """
-        c = Mesh(self.centroids(), arange(self.nelems() ))
-        mc = Mesh(mesh.centroids(), arange(mesh.nelems() ))
-        return c.matchCoords(mc,**kargs)
+        c = Mesh(self.centroids(), arange(self.nelems()))
+        mc = Mesh(mesh.centroids(), arange(mesh.nelems()))
+        return c.matchCoords(mc, **kargs)
 
 
     # BV: I'm not sure that we need this. Looks like it can or should
     # be replaced with a method applied on the BorderMesh
     #~ FI It has been tested on quad4-quad4, hex8-quad4, tet4-tri3
-    def matchLowerEntitiesMesh(self,mesh,level=-1):
+    def matchLowerEntitiesMesh(self, mesh, level=-1):
         """_Match lower entity of mesh with the lower entity of self.
 
         self and Mesh can be same eltype meshes or different eltype but of the
@@ -1662,7 +1662,7 @@ class Mesh(Geometry):
         hiinv = hiinv[c]
         hpos = findFirst(c, hi).reshape(hi.shape)
         enr =  unique(hiinv[hiinv >= 0])  # element number
-        fnr=column_stack(where(hpos!=-1)) # face number
+        fnr=column_stack(where(hpos!=-1))  # face number
         return enr, fnr
 
     def matchFaces(self, mesh):
@@ -1679,7 +1679,7 @@ class Mesh(Geometry):
         return enr, fnr
 
 
-    def compact(self,return_index=False):
+    def compact(self, return_index=False):
         """Remove unconnected nodes and renumber the mesh.
 
         Returns a mesh where all nodes that are not used in any
@@ -1725,8 +1725,8 @@ class Mesh(Geometry):
 
         """
         if self.nelems() == 0:
-            ret = self.__class__(Coords(),self.elems)
-            nodes = array([],dtype=Int)
+            ret = self.__class__(Coords(), self.elems)
+            nodes = array([], dtype=Int)
         else:
             elems, nodes = self.elems.renumber()
             if elems is self.elems:
@@ -1742,12 +1742,12 @@ class Mesh(Geometry):
                 ret = self.__class__(coords, elems, prop=self.prop, eltype=self.elType())
 
         if return_index:
-            return ret,nodes
+            return ret, nodes
         else:
             return ret
 
 
-    def _select(self,selected,compact=True):
+    def _select(self, selected, compact=True):
         """Return a Mesh only holding the selected elements.
 
         This is the low level select method. The normal user interface
@@ -1762,7 +1762,7 @@ class Mesh(Geometry):
         return M
 
 
-    def avgNodes(self,nodsel,wts=None):
+    def avgNodes(self, nodsel, wts=None):
         """Create average nodes from the existing nodes of a mesh.
 
         `nodsel` is a local node selector as in :meth:`selectNodes`
@@ -1790,7 +1790,7 @@ class Mesh(Geometry):
         return self.coords[elems].mean(axis=1)
 
 
-    def addNodes(self,newcoords,eltype=None):
+    def addNodes(self, newcoords, eltype=None):
         """Add new nodes to elements.
 
         `newcoords` is an `(nelems,nnod,3)` or`(nelems*nnod,3)` array of
@@ -1804,7 +1804,7 @@ class Mesh(Geometry):
         return Mesh(coords, elems, self.prop, eltype)
 
 
-    def addMeanNodes(self,nodsel,eltype=None):
+    def addMeanNodes(self, nodsel, eltype=None):
         """Add new nodes to elements by averaging existing ones.
 
         `nodsel` is a local node selector as in :meth:`selectNodes`
@@ -1817,7 +1817,7 @@ class Mesh(Geometry):
         return self.addNodes(newcoords, eltype)
 
 
-    def selectNodes(self,nodsel,eltype=None):
+    def selectNodes(self, nodsel, eltype=None):
         """Return a mesh with subsets of the original nodes.
 
         `nodsel` is an object that can be converted to a 1-dim or 2-dim
@@ -1833,12 +1833,12 @@ class Mesh(Geometry):
         return Mesh(self.coords, elems, prop=prop, eltype=eltype)
 
 
-    @utils.deprecated_by('Mesh.withProp','Mesh.selectProp')
+    @utils.deprecated_by('Mesh.withProp', 'Mesh.selectProp')
     def withProp(self, val):
         return self.selectProp(val, compact=False)
 
 
-    @utils.deprecated_by('Mesh.withoutProp','Mesh.cselectProp')
+    @utils.deprecated_by('Mesh.withoutProp', 'Mesh.cselectProp')
     def withoutProp(self, val):
         return self.cselectProp(val, compact=False)
 
@@ -1860,7 +1860,7 @@ class Mesh(Geometry):
         return hi.hits(nodes=entities)
 
 
-    def splitRandom(self,n,compact=True):
+    def splitRandom(self, n, compact=True):
         """Split a Mesh in n parts, distributing the elements randomly.
 
         Returns a list of n Mesh objects, constituting together the same
@@ -1871,13 +1871,13 @@ class Mesh(Geometry):
         off for efficiency reasons.
         """
         sel = random.randint(0, n, (self.nelems()))
-        return [ self.select(sel==i, compact=compact) for i in range(n) if i in sel ]
+        return [self.select(sel==i, compact=compact) for i in range(n) if i in sel]
 
 
 ###########################################################################
     ## simple mesh transformations ##
 
-    def reverse(self,sel=None):
+    def reverse(self, sel=None):
         """Return a Mesh where the elements have been reversed.
 
         Reversing an element has the following meaning:
@@ -1913,7 +1913,7 @@ class Mesh(Geometry):
         return self.__class__(self.coords, elems, prop=self.prop, eltype=self.elType())
 
 
-    def reflect(self,dir=0,pos=0.0,reverse=True,**kargs):
+    def reflect(self, dir=0, pos=0.0, reverse=True, **kargs):
         """Reflect the coordinates in one of the coordinate directions.
 
         Parameters:
@@ -1936,7 +1936,7 @@ class Mesh(Geometry):
         return M
 
 
-    def convert(self,totype,fuse=False,verbose=False):
+    def convert(self, totype, fuse=False, verbose=False):
         """Convert a Mesh to another element type.
 
         Converting a Mesh from one element type to another can only be
@@ -1965,7 +1965,7 @@ class Mesh(Geometry):
         # totype is a string !
         #
         if verbose:
-            print("Convert Mesh from %s to %s" % (self.elName(),totype))
+            print("Convert Mesh from %s to %s" % (self.elName(), totype))
 
 
         if totype == self.elName():
@@ -2019,7 +2019,7 @@ class Mesh(Geometry):
         for the current element type.
         """
         ml = self.splitRandom(len(choices), compact=False)
-        ml = [ m.convert(c) for m, c in zip(ml, choices) ]
+        ml = [m.convert(c) for m, c in zip(ml, choices)]
         prop = self.prop
         if prop is not None:
             prop = concatenate([m.prop for m in ml])
@@ -2033,7 +2033,7 @@ class Mesh(Geometry):
 
     ## TODO:
     ## - mesh_wts and mesh_els functions should be moved to elements.py
-    def subdivide(self,*ndiv,**kargs):
+    def subdivide(self, *ndiv, **kargs):
         """Subdivide the elements of a Mesh.
 
         Note
@@ -2092,11 +2092,11 @@ class Mesh(Geometry):
 
 
     @utils.warning('mesh_reduce_degenerate')
-    def reduceDegenerate(self,*arg,**kargs):
+    def reduceDegenerate(self, *arg, **kargs):
         return self.splitDegenerate(**kargs)
 
 
-    def splitDegenerate(self,reduce=True,return_indices=False):
+    def splitDegenerate(self, reduce=True, return_indices=False):
         """Split a Mesh in non-degenerate and degenerate elements.
 
         Splits a Mesh in non-degenerate elements and degenerate elements,
@@ -2163,17 +2163,17 @@ class Mesh(Geometry):
         """
         if reduce is False:
             deg = self.elems.testDegenerate()
-            ML = [ self.select(~deg, compact=False),
-                   self.select(deg, compact=False) ]
+            ML = [self.select(~deg, compact=False),
+                   self.select(deg, compact=False)]
             if return_indices:
-                ind = [ np.where(~deg)[0], np.where(deg)[0] ]
+                ind = [np.where(~deg)[0], np.where(deg)[0]]
 
         else:
             target = None if reduce is True else reduce
-            conn,ind = self.elems.reduceDegenerate(target,return_indices=True)
-            ML = [ Mesh(self.coords,e) for e in conn ]
+            conn, ind = self.elems.reduceDegenerate(target, return_indices=True)
+            ML = [Mesh(self.coords, e) for e in conn]
             if self.prop is not None:
-                ML = [ M.setProp(self.prop[i]) for M,i in zip(ML,ind) ]
+                ML = [M.setProp(self.prop[i]) for M, i in zip(ML, ind)]
 
         if return_indices:
             return ML, ind
@@ -2193,7 +2193,7 @@ class Mesh(Geometry):
         return self.select(~deg, compact=False)
 
 
-    def removeDuplicate(self,permutations='all'):
+    def removeDuplicate(self, permutations='all'):
         """Remove the duplicate elements from a Mesh.
 
         Duplicate elements are elements that consist of the same nodes.
@@ -2217,10 +2217,10 @@ class Mesh(Geometry):
         Mesh
             A Mesh with all duplicate elements removed.
         """
-        return self.select(at.uniqueRows(self.elems,permutations))
+        return self.select(at.uniqueRows(self.elems, permutations))
 
 
-    def renumber(self,order='elems'):
+    def renumber(self, order='elems'):
         """Renumber the nodes of a Mesh in the specified order.
 
         Parameters
@@ -2260,7 +2260,7 @@ class Mesh(Geometry):
         return self.__class__(self.coords[order], newnrs[self.elems], prop=self.prop, eltype=self.elType())
 
 
-    def reorder(self,order='nodes'):
+    def reorder(self, order='nodes'):
         """Reorder the elements of a Mesh.
 
         Parameters
@@ -2293,7 +2293,7 @@ class Mesh(Geometry):
     #
     # Should we create some general 'masked mesh' class?
     #
-    def connectedElements(self,startat,mask,level=0):
+    def connectedElements(self, startat, mask, level=0):
         """Return the elements reachable from startat.
 
         Finds the elements which can be reached from startat by walking along
@@ -2330,7 +2330,7 @@ class Mesh(Geometry):
             return []
 
         startat = findFirst(mask, startat)
-        return mask[self.select(mask).reachableFrom(startat,level=level)]
+        return mask[self.select(mask).reachableFrom(startat, level=level)]
 
 
 ##############################################################
@@ -2338,7 +2338,7 @@ class Mesh(Geometry):
     # Connection, Extrusion, Sweep, Revolution
     #
 
-    def connect(self,coordslist,div=1,degree=1,loop=False,eltype=None):
+    def connect(self, coordslist, div=1, degree=1, loop=False, eltype=None):
         """Connect a sequence of topologically congruent Meshes into a hypermesh.
 
         Parameters:
@@ -2416,11 +2416,11 @@ class Mesh(Geometry):
             if isinstance(coordslist[0], Mesh):
                 if sum([c.elType() != self.elType() for c in coordslist]):
                     raise ValueError("All Meshes in the list should have same element type")
-                clist = [ c.coords for c in coordslist ]
+                clist = [c.coords for c in coordslist]
             else:
                 clist = coordslist
         elif isinstance(coordslist, Mesh):
-            clist = [ self.coords, coordslist.coords ]
+            clist = [self.coords, coordslist.coords]
             if degree == 2:
                 raise ValueError("This only works for linear connection")
             ## BV: Any reason why this would not work??
@@ -2446,7 +2446,7 @@ class Mesh(Geometry):
             div=[div]
 
         # now we should have list of: ints, tuples or floatlists
-        div = [ at.smartSeed(divi)[1:] for divi in div ]
+        div = [at.smartSeed(divi)[1:] for divi in div]
         # check length
         nsteps = (len(clist)-1) // degree
         if len(div) == 1:
@@ -2463,7 +2463,7 @@ class Mesh(Geometry):
         # Concatenate the coordinates
         if degree == 1:
             # We do not have a 2nd degree interpolation yet
-            x = [ Coords.interpolate(xi, xj, d).reshape(-1, 3) for xi, xj, d in zip(clist[:-1], clist[1:], div) ]
+            x = [Coords.interpolate(xi, xj, d).reshape(-1, 3) for xi, xj, d in zip(clist[:-1], clist[1:], div)]
             clist = clist[:1] + x
         x = Coords.concatenate(clist)
 
@@ -2481,7 +2481,7 @@ class Mesh(Geometry):
         return M
 
 
-    def extrude(self,div,dir=0,length=1.,degree=1,eltype=None):
+    def extrude(self, div, dir=0, length=1., degree=1, eltype=None):
         """Extrude a Mesh along a straight line.
 
         The Mesh is extruded over a given length in the given direction.
@@ -2526,11 +2526,11 @@ class Mesh(Geometry):
         x0 = self.coords
         x1 = x0.trl(dir, length)
         dx = x1-x0
-        x = [x0 + ti*dx for ti in t ]
+        x = [x0 + ti*dx for ti in t]
         return self.connect(x, degree=degree, eltype=eltype)
 
 
-    def revolve(self,n,axis=0,angle=360.,around=None,loop=False,eltype=None):
+    def revolve(self, n, axis=0, angle=360., around=None, loop=False, eltype=None):
         """Revolve a Mesh around an axis.
 
         Returns a new Mesh obtained by revolving the given Mesh
@@ -2540,11 +2540,11 @@ class Mesh(Geometry):
         into volumes.
         """
         angles = arange(n+1) * angle / n
-        seq = [ self.coords.rotate(angle=a, axis=axis, around=around) for a in angles ]
+        seq = [self.coords.rotate(angle=a, axis=axis, around=around) for a in angles]
         return self.connect(seq, loop=loop, eltype=eltype)
 
 
-    def sweep(self,path,eltype=None,**kargs):
+    def sweep(self, path, eltype=None, **kargs):
         """Sweep a mesh along a path, creating an extrusion
 
         Parameters:
@@ -2564,11 +2564,11 @@ class Mesh(Geometry):
         can be any 3D curve.
         """
         loop = path.closed
-        seq = path.sweep2(self.coords,**kargs)
-        return self.connect(seq, eltype=eltype,loop=loop)
+        seq = path.sweep2(self.coords, **kargs)
+        return self.connect(seq, eltype=eltype, loop=loop)
 
 
-    def smooth(self, iterations=1, lamb=0.5, k=0.1, edg=True, exclnod=[], exclelem=[],weight=None):
+    def smooth(self, iterations=1, lamb=0.5, k=0.1, edg=True, exclnod=[], exclelem=[], weight=None):
         """Return a smoothed mesh.
 
         Smoothing algorithm based on lowpass filters.
@@ -2611,8 +2611,8 @@ class Mesh(Geometry):
 
         if exclnod == 'border':
             exclnod = unique(self.getBorder())
-            k = 0. #k can be zero because it cannot shrink
-            edg = False #there is no border edge
+            k = 0.  # k can be zero because it cannot shrink
+            edg = False  # there is no border edge
         if exclnod == 'inner':
             exclnod = delete(arange(self.ncoords()), unique(self.getBorder()))
         exclelemnod = unique(self.elems[exclelem])
@@ -2623,11 +2623,11 @@ class Mesh(Geometry):
         if edg:
             externals = resize(False, self.ncoords())
             expoints = unique(self.getFreeEntities())
-            if len(expoints) not in [0,self.ncoords() ]:
+            if len(expoints) not in [0, self.ncoords()]:
                 externals[expoints] = True
                 a = adj[externals].ravel()
                 inpoints = delete(arange(self.ncoords()), expoints)
-                a[findFirst(inpoints,a) != -1] = -2
+                a[findFirst(inpoints, a) != -1] = -2
                 adj[externals] = a.reshape(adj[externals].shape)
             else:
                 print('Failed to recognize external points.\nShrinkage may be considerable.')
@@ -2645,8 +2645,8 @@ class Mesh(Geometry):
         w = w.reshape(adj.shape[0], adj.shape[1], 1)
         c = self.coords.copy()
         for i in range(iterations):
-            c[incl] = (1.-lamb)*c[incl]  + lamb*(w[incl] *c[adj][incl] ).sum(1)
-            c[incl] = (1.-mu)*c[incl]  + mu*(w[incl] *c[adj][incl] ).sum(1)
+            c[incl] = (1.-lamb)*c[incl]  + lamb*(w[incl] *c[adj][incl]).sum(1)
+            c[incl] = (1.-mu)*c[incl]  + mu*(w[incl] *c[adj][incl]).sum(1)
         return self.__class__(c, self.elems, prop=self.prop, eltype=self.elType())
 
 
@@ -2664,7 +2664,7 @@ class Mesh(Geometry):
 
 
     @classmethod
-    def concatenate(clas,meshes,fuse=True,**kargs):
+    def concatenate(clas, meshes, fuse=True, **kargs):
         """Concatenate a list of meshes of the same plexitude and eltype
 
         All Meshes in the list should have the same plexitude.
@@ -2689,13 +2689,13 @@ class Mesh(Geometry):
             else:
                 return m.prop
 
-        meshes = [ m for m in meshes if m.nplex() > 0 ]
-        nplex = { m.nplex() for m in meshes }
+        meshes = [m for m in meshes if m.nplex() > 0]
+        nplex = {m.nplex() for m in meshes}
         if len(nplex) > 1:
             raise ValueError("Cannot concatenate meshes with different plexitude: %s" % str(nplex))
-        eltype = { m.elType() for m in meshes }
+        eltype = {m.elType() for m in meshes}
         if len(eltype) > 1:
-            raise ValueError("Cannot concatenate meshes with different eltype: %s" % [ m.elName() for m in meshes ])
+            raise ValueError("Cannot concatenate meshes with different eltype: %s" % [m.elName() for m in meshes])
 
         # Keep the available props
         prop = [m.prop for m in meshes if m.prop is not None]
@@ -2706,7 +2706,7 @@ class Mesh(Geometry):
         else:
             prop = concatenate(prop)
 
-        coords, elems = mergeMeshes(meshes,fuse=fuse,**kargs)
+        coords, elems = mergeMeshes(meshes, fuse=fuse, **kargs)
         elems = concatenate(elems, axis=0)
         return clas(coords, elems, prop=prop, eltype=eltype.pop())
 
@@ -2714,7 +2714,7 @@ class Mesh(Geometry):
     # Test and clipping functions
 
 
-    def test(self,nodes='all',dir=0,min=None,max=None,atol=0.):
+    def test(self, nodes='all', dir=0, min=None, max=None, atol=0.):
         """Flag elements having nodal coordinates between min and max.
 
         This function is very convenient in clipping a Mesh in a specified
@@ -2768,7 +2768,7 @@ class Mesh(Geometry):
         return asarray(T)
 
 
-    def clipAtPlane(self,p,n,nodes='any',side='+'):
+    def clipAtPlane(self, p, n, nodes='any', side='+'):
         """Return the Mesh clipped at plane (p,n).
 
         This is a convenience function returning the part of the Mesh
@@ -2831,9 +2831,9 @@ class Mesh(Geometry):
         from pyformex.geomtools import levelVolumes
 
         base_elem = {
-            1:'line2',
-            2:'tri3',
-            3:'tet4'
+            1: 'line2',
+            2: 'tri3',
+            3: 'tet4'
             }
 
         try:
@@ -2852,7 +2852,7 @@ class Mesh(Geometry):
 
         V = levelVolumes(M.coords[M.elems])
         if V is not None and M != self:
-            V = array([ V[where(M.prop==i)[0]].sum() for i in range(self.nelems()) ])
+            V = array([V[where(M.prop==i)[0]].sum() for i in range(self.nelems())])
         return V
 
 
@@ -2968,32 +2968,32 @@ class Mesh(Geometry):
 ##########################################
     ## Deprecated ##
 
-    @utils.deprecated_by('Mesh.nodalToElement','Field.convert')
+    @utils.deprecated_by('Mesh.nodalToElement', 'Field.convert')
     def nodalToElement(self, val):
         return val[self.elems].mean(axis=1)
 
 
-    @utils.deprecated_by('Mesh.getLowerEntitiesSelector','Element.getEntities')
-    def getLowerEntitiesSelector(self,level=-1):
+    @utils.deprecated_by('Mesh.getLowerEntitiesSelector', 'Element.getEntities')
+    def getLowerEntitiesSelector(self, level=-1):
         return self.elType().getEntities(level)
 
 
 ##########################################
     ## Allow drawing ##
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
 
         if self.nelems() == 0:
             return None
 
         from pyformex.opengl.drawable import GeomActor
-        return GeomActor(self,**kargs)
+        return GeomActor(self, **kargs)
 
 
 ######################## Functions #####################
 
 
-def mergeNodes(nodes,fuse=True,**kargs):
+def mergeNodes(nodes, fuse=True, **kargs):
     """Merge all the nodes of a list of node sets.
 
     Merging the nodes creates a single Coords object containing all nodes,
@@ -3022,12 +3022,12 @@ def mergeNodes(nodes,fuse=True,**kargs):
         coords, index = coords.fuse(**kargs)
     else:
         index = arange(coords.shape[0])
-    n = array([0] + [ x.npoints() for x in nodes ]).cumsum()
-    ind = [ index[f:t] for f, t in zip(n[:-1], n[1:]) ]
+    n = array([0] + [x.npoints() for x in nodes]).cumsum()
+    ind = [index[f:t] for f, t in zip(n[:-1], n[1:])]
     return coords, ind
 
 
-def mergeMeshes(meshes,fuse=True,**kargs):
+def mergeMeshes(meshes, fuse=True, **kargs):
     """Merge all the nodes of a list of Meshes.
 
     Each item in meshes is a Mesh instance.
@@ -3042,9 +3042,9 @@ def mergeMeshes(meshes,fuse=True,**kargs):
     Setting fuse=False will merely concatenate all the mesh.coords, but
     not fuse them.
     """
-    coords = [ m.coords for m in meshes ]
-    elems = [ m.elems for m in meshes ]
-    coords, index = mergeNodes(coords,fuse,**kargs)
+    coords = [m.coords for m in meshes]
+    elems = [m.elems for m in meshes]
+    coords, index = mergeNodes(coords, fuse, **kargs)
     return coords, [Connectivity(i[e], eltype=e.eltype) for i, e in zip(index, elems)]
 
 
@@ -3067,12 +3067,12 @@ def line2_wts(seed0):
            [ 1.  ,  0.  ]])
     """
     wts = at.gridpoints(seed0)
-    return column_stack([wts,1-wts])
+    return column_stack([wts, 1-wts])
 
 
 def line2_els(nx):
     #n = nx+1
-    els = [ array([0, 1]) + i for i in range(nx) ]
+    els = [array([0, 1]) + i for i in range(nx)]
     return row_stack(els)
 
 
@@ -3088,8 +3088,8 @@ def tri3_wts(ndiv):
 
 def tri3_els(ndiv):
     n = ndiv+1
-    els1 = [ row_stack([ array([0, 1, n-j]) + i for i in range(ndiv-j) ]) + j * n - j*(j-1)//2 for j in range(ndiv) ]
-    els2 = [ row_stack([ array([1, 1+n-j, n-j]) + i for i in range(ndiv-j-1) ]) + j * n - j*(j-1)//2 for j in range(ndiv-1) ]
+    els1 = [row_stack([array([0, 1, n-j]) + i for i in range(ndiv-j)]) + j * n - j*(j-1)//2 for j in range(ndiv)]
+    els2 = [row_stack([array([1, 1+n-j, n-j]) + i for i in range(ndiv-j-1)]) + j * n - j*(j-1)//2 for j in range(ndiv-1)]
     elems = row_stack(els1+els2)
 
     return elems
@@ -3120,7 +3120,7 @@ def quad4_els(nx, ny):
     The node numbers vary first in the x, then in the y direction.
     """
     n = nx+1
-    els = [ row_stack([ array([0, 1, n+1, n]) + i for i in range(nx) ]) + j * n for j in range(ny) ]
+    els = [row_stack([array([0, 1, n+1, n]) + i for i in range(nx)]) + j * n for j in range(ny)]
     return row_stack(els)
 
 
@@ -3191,7 +3191,7 @@ def hex8_els(nx, ny, nz):
 
     """
     n = nz+1
-    els = [row_stack([row_stack([asarray([array([0, 1, n+1, n]) + k for k in range(nz) ])+i * n for i  in range(nx) ])]) +j * (n*(nx+1)) for j in range(ny+1)]
+    els = [row_stack([row_stack([asarray([array([0, 1, n+1, n]) + k for k in range(nz)])+i * n for i  in range(nx)])]) +j * (n*(nx+1)) for j in range(ny+1)]
     els = concatenate([row_stack(els[:-1]), row_stack(els[1:])], axis=1)
     return els
 
@@ -3206,7 +3206,7 @@ def rectangle(L=1., W=1., nl=1, nw=1):
     return quadgrid(nl, nw).resized([L, W, 1.0])
 
 
-def rectangleWithHole(L,W,r,nr,nl,nw=None,e0=0.0,eltype='quad4'):
+def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0, eltype='quad4'):
     """Create a quarter of rectangle with a central circular hole.
 
     Parameters:
@@ -3231,7 +3231,7 @@ def rectangleWithHole(L,W,r,nr,nl,nw=None,e0=0.0,eltype='quad4'):
     F2 = Formex([[[L, 0.]], [[L, W/2.]], [[L, W]], [[L/2., W]], [[0., W]]])
     F1 = F0.interpolate(F2, div=[0.5])
     FL = [F0, F1, F2]
-    X0, X1, X2 = [ F.coords.reshape(-1, 3) for F in FL ]
+    X0, X1, X2 = [F.coords.reshape(-1, 3) for F in FL]
     trf0 = Coords([X0[0], X2[0], X2[2], X0[2], X1[0], X2[1], X1[2], X0[1], X1[1]])
     trf1 = Coords([X0[2], X2[2], X2[4], X0[4], X1[2], X2[3], X1[4], X0[3], X1[3]])
 
@@ -3264,7 +3264,7 @@ def quadrilateral(x, n1, n2):
     return M
 
 
-def continuousCurves(c0,c1):
+def continuousCurves(c0, c1):
     """Make sure the two curves are continuous.
 
     Ensures that the end point of curve c0 and the start point of curve c1
@@ -3274,7 +3274,7 @@ def continuousCurves(c0,c1):
     c0.coords[-1] = c1.coords[0] = 0.5 * (c0.coords[-1] + c1.coords[0])
 
 
-def triangleQuadMesh(P0,C0,n,P0wgt=1.0):
+def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
     """Create a quad Mesh over a triangular region
 
     The triangle can have a single non-straight edge. The domain is
@@ -3293,17 +3293,17 @@ def triangleQuadMesh(P0,C0,n,P0wgt=1.0):
     from pyformex.plugins.curve import PolyLine
     # Make sure we have PolyLines
     C = [
-        PolyLine([P0,C0.coords[0]]),
+        PolyLine([P0, C0.coords[0]]),
         C0.approx(),
-        PolyLine([C0.coords[-1],P0]),
+        PolyLine([C0.coords[-1], P0]),
         ]
     # Make sure the end points are connected
-    ( continuousCurves(C[i],C[(i+1)%3]) for i in range(3) )
+    (continuousCurves(C[i], C[(i+1)%3]) for i in range(3))
     # Number of divisions along each side
     n = array(n)
-    nt = array([n[0]+n[2],n[1]+n[0],n[2]+n[1]])
+    nt = array([n[0]+n[2], n[1]+n[0], n[2]+n[1]])
     # Divide the three sides
-    C = [C[i].approx(nseg=nt[i],equidistant=True) for i in range(3)]
+    C = [C[i].approx(nseg=nt[i], equidistant=True) for i in range(3)]
     # Split the curves in two parts
     C = [C[i].split(n[i]) for i in range(3)]
     # Create the center point
@@ -3311,12 +3311,12 @@ def triangleQuadMesh(P0,C0,n,P0wgt=1.0):
     if P0wgt > 0.0:
         P1 = (3.*P1 + P0wgt*P0) / (3.+P0wgt)
     # Create the central PolyLines
-    D = [PolyLine([C[i][1].coords[0],P1]).approx(nseg=n[(i+1)%3],equidistant=True)  for i in range(3)]
+    D = [PolyLine([C[i][1].coords[0], P1]).approx(nseg=n[(i+1)%3], equidistant=True)  for i in range(3)]
     # Create the submeshes
-    M = [ Ci.toMesh().connect(Di.toMesh(),div=ni) for Ci,Di,ni in [
-        (C[0][0],D[2],n[1]),
-        (C[1][0],D[0],n[2]),
-        (C[1][1],D[2].reverse(),n[2]),
+    M = [Ci.toMesh().connect(Di.toMesh(), div=ni) for Ci, Di, ni in [
+        (C[0][0], D[2], n[1]),
+        (C[1][0], D[0], n[2]),
+        (C[1][1], D[2].reverse(), n[2]),
         ]]
     # Concatenate Meshes
     return Mesh.concatenate(M)
@@ -3371,16 +3371,16 @@ def wedge6_roll(elems):
 
     This is a helper function for the :meth:`wedge6_tet4` conversion.
     """
-    elems = elems.reshape(-1,2,3)
-    r = elems[:,0,:].argmin(axis=-1)
+    elems = elems.reshape(-1, 2, 3)
+    r = elems[:, 0, :].argmin(axis=-1)
     elemsout = []
     for i in range(3):
         w = where(r==i)[0]
         if len(w) > 0:
-            els = roll(elems[w],-i,axis=-1)
+            els = roll(elems[w], -i, axis=-1)
             elemsout.append(els)
     elems = np.concatenate(elemsout)
-    return Connectivity(elems.reshape(-1,6),eltype='wedge6')
+    return Connectivity(elems.reshape(-1, 6), eltype='wedge6')
 
 
 def wedge6_tet4(M):
@@ -3409,15 +3409,15 @@ def wedge6_tet4(M):
 
     # First roll to put lowest node first
     elems = wedge6_roll(M.elems)
-    M = Mesh(M.coords,elems,eltype='wedge6',prop=M.prop)
+    M = Mesh(M.coords, elems, eltype='wedge6', prop=M.prop)
 
     # Now convert to tet4
-    sl,sr = [Wedge6.conversions[c][0][1] for c in ['tet4-3l', 'tet4-3r']]
-    elems = M.elems.reshape(-1,2,3)
-    wl = where(elems[:,0,1] < elems[:,0,2])[0]
-    wr = at.complement(wl,elems.shape[0])
-    Ml = M.select(wl).selectNodes(sl,'tet4')
-    Mr = M.select(wr).selectNodes(sr,'tet4')
+    sl, sr = [Wedge6.conversions[c][0][1] for c in ['tet4-3l', 'tet4-3r']]
+    elems = M.elems.reshape(-1, 2, 3)
+    wl = where(elems[:, 0, 1] < elems[:, 0, 2])[0]
+    wr = at.complement(wl, elems.shape[0])
+    Ml = M.select(wl).selectNodes(sl, 'tet4')
+    Mr = M.select(wr).selectNodes(sr, 'tet4')
     return Ml+Mr
 
 

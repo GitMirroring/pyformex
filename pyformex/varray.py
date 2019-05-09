@@ -399,7 +399,7 @@ class Varray(object):
         """
         if at.isInt(i):
             return self.row(i)
-        elif isinstance(i,tuple):
+        elif isinstance(i, tuple):
             raise ValueError("Varray does not accept tuples as index (yet).")
         else:
             return self.select(i)
@@ -546,7 +546,7 @@ class Varray(object):
         return Varray([sorted(row) for row in self])
 
 
-    def removeFlat(self,ind):
+    def removeFlat(self, ind):
         """Remove the nelement with flat index i
 
         Parameters
@@ -568,11 +568,11 @@ class Varray(object):
         Varray([[], [1], [0, 2, 4], [0]])
         """
         srt = np.unique(ind)
-        data = self.data[at.complement(srt,len(self.data))]
+        data = self.data[at.complement(srt, len(self.data))]
         ind = self.ind.copy()
         for i in srt[::-1]:
             ind[ind>i] -= 1
-        return Varray(data,ind)
+        return Varray(data, ind)
 
 
 
@@ -634,7 +634,7 @@ class Varray(object):
         return [r.tolist() for r in self]
 
 
-    def inverse(self,expand=False):
+    def inverse(self, expand=False):
         """Return the inverse of a Varray.
 
         The inverse of a Varray is again a Varray. Values k on a row i will
@@ -669,7 +669,7 @@ class Varray(object):
           [4]
         <BLANKLINE>
         """
-        return inverseIndex(self,expand=expand)
+        return inverseIndex(self, expand=expand)
 
 
     def __repr__(self):

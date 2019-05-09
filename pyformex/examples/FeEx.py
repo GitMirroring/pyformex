@@ -56,7 +56,7 @@ PDB = None
 
 # check for existing results
 feresult_base = 'FeResult'
-feresults = [ k for k in pf.PF.keys() if k.startswith(feresult_base) ]
+feresults = [k for k in pf.PF.keys() if k.startswith(feresult_base)]
 if feresults:
     name = utils.hsorted(feresults)[-1]
 else:
@@ -74,7 +74,7 @@ def resetData():
 
 
 def saveData():
-    export({'FeEx-parts':parts,'FeEx-model':model,'FeEx-propdb':PDB})
+    export({'FeEx-parts': parts, 'FeEx-model': model, 'FeEx-propdb': PDB})
 
 
 def reset():
@@ -110,7 +110,7 @@ def storeData(res):
         k = 'P%s' % i
         if k in res:
              P[i].xy = res[k]
-    for k in [ 'nx','ny','eltype','isopar' ]:
+    for k in ['nx', 'ny', 'eltype', 'isopar']:
         if k in res:
             globals()[k] = res[k]
 
@@ -130,12 +130,12 @@ def createRectPart(res=None):
             ])
     if res:
         storeData(res)
-        x,y = P.x, P.y
+        x, y = P.x, P.y
         if x[0] > x[2]:
             x[0], x[2] = x[2], x[0]
         if y[0] > y[2]:
             y[0], y[2] = y[2], y[0]
-        diag = {'quad':'', 'tri-u':'u', 'tri-d':'d'}[eltype]
+        diag = {'quad': '', 'tri-u': 'u', 'tri-d': 'd'}[eltype]
         M = rectangle(nx, ny, x[2]-x[0], y[2]-y[0], diag=diag).toMesh().trl([x[0], y[0], 0])
         addPart(M)
 
@@ -147,7 +147,7 @@ def createQuadPart(res=None):
 
     if res is None:
         res = askItems([
-            _I('isopar',isopar,choices=['quad4','quad8','quad9'],tooltip='Isoparametric model'),
+            _I('isopar', isopar, choices=['quad4', 'quad8', 'quad9'], tooltip='Isoparametric model'),
             _I('P0', P[0], itemtype='point', ndim=2, tooltip='First corner'),
             _I('P1', P[1], itemtype='point', ndim=2, tooltip='Second corner'),
             _I('P2', P[2], itemtype='point', ndim=2, tooltip='Third corner'),
@@ -161,13 +161,13 @@ def createQuadPart(res=None):
             _I('ny', ny),
             _I('eltype', eltype, itemtype='radio', choices=['quad', 'tri-u', 'tri-d']),
             ], enablers=[
-                ('isopar','quad8','P4','P5','P6','P7'),
-                ('isopar','quad9','P4','P5','P6','P7','P8'),
+                ('isopar', 'quad8', 'P4', 'P5', 'P6', 'P7'),
+                ('isopar', 'quad9', 'P4', 'P5', 'P6', 'P7', 'P8'),
                 ])
     if res:
         storeData(res)
-        diag = {'quad':'', 'tri-u':'u', 'tri-d':'d'}[eltype]
-        xold = Coords(getattr(elements,isopar.capitalize()).vertices)
+        diag = {'quad': '', 'tri-u': 'u', 'tri-d': 'd'}[eltype]
+        xold = Coords(getattr(elements, isopar.capitalize()).vertices)
         np = int(isopar[-1])
         xnew = P[:np]
         M = rectangle(nx, ny, 1., 1., diag=diag).toMesh().isopar(isopar, xnew, xold)
@@ -181,7 +181,7 @@ def addPart(M):
     part = M.setProp(n)
     parts.append(part)
     partname = 'part-%s'%n
-    export({partname:part})
+    export({partname: part})
     geometry_menu.selection.names.append(partname)
     geometry_menu.selection.draw()
 
@@ -216,7 +216,7 @@ def createModel():
     global model, PDB
     model = Model(*mergeMeshes(parts))
     PDB = PropertyDB()
-    export({'FeEx-parts':parts,'FeEx-model':model,'FeEx-propdb':PDB})
+    export({'FeEx-parts': parts, 'FeEx-model': model, 'FeEx-propdb': PDB})
     drawModel()
 
 
@@ -227,10 +227,10 @@ def drawModel(offset=0):
     flatwire()
     transparent(True)
     clear()
-    meshes =  [ Mesh(model.coords, e, eltype='quad4') for e in model.elems ]
+    meshes =  [Mesh(model.coords, e, eltype='quad4') for e in model.elems]
     draw(meshes, color='yellow')
-    drawNumbers(Formex(model.coords),color=red,offset=offset)
-    [ drawNumbers(m,prefix='%s-'%i) for i,m in enumerate(meshes) ]
+    drawNumbers(Formex(model.coords), color=red, offset=offset)
+    [drawNumbers(m, prefix='%s-'%i) for i, m in enumerate(meshes)]
     zoomAll()
 
 
@@ -316,9 +316,9 @@ def setMaterial():
     removeHighlight()
     hicolor('purple')
     res = askItems(autoprefix=True, items=[
-        _G('Material', [ _I(k, material[k]) for k in [
+        _G('Material', [_I(k, material[k]) for k in [
             'name', 'young_modulus', 'poisson_ratio', 'density']]),
-        _G('Section', [ _I(k, section[k]) for k in [
+        _G('Section', [_I(k, section[k]) for k in [
             'name', 'sectiontype', 'thickness']]),
         _I('reduced_integration', False),
         ])
@@ -405,7 +405,7 @@ def deleteAllCLoads():
 
 # Edge loads
 
-edge_load = {'x':0., 'y':0.}
+edge_load = {'x': 0., 'y': 0.}
 
 def setELoad():
     """Pick the edges with load condition."""
@@ -415,8 +415,8 @@ def setELoad():
     removeHighlight()
     edge_load = askItems([
         ('step', step),
-        ('x', edge_load['x'], {'text':'x-load'}),
-        ('y', edge_load['y'], {'text':'y-load'}),
+        ('x', edge_load['x'], {'text': 'x-load'}),
+        ('y', edge_load['y'], {'text': 'y-load'}),
         ])
     if edge_load:
         K = pickEdges()
@@ -456,19 +456,19 @@ def createAbaqusInput():
         fn += '.inp'
 
     print(nsteps)
-    steps = [ Step(time=[1., 1., 0.01, 1.], tags=['Step-%s'%i]) for i in range(1, nsteps+1) ]
+    steps = [Step(time=[1., 1., 0.01, 1.], tags=['Step-%s'%i]) for i in range(1, nsteps+1)]
 
     print(steps)
 
     proc = ask('Intended FEA processor:', ['Abaqus', 'Calculix'])
     if proc == 'Abaqus':
-        res = [ Result(kind='NODE', keys=['U', 'COORD']),
+        res = [Result(kind='NODE', keys=['U', 'COORD']),
                 Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES'),
                 Result(kind='ELEMENT', keys=['SINV'], pos='AVERAGED AT NODES'),
                 Result(kind='ELEMENT', keys=['SF'], pos='AVERAGED AT NODES'),
                 ]
     else:
-        res = [ Result(kind='NODE', keys=['U', 'COORD']),
+        res = [Result(kind='NODE', keys=['U', 'COORD']),
                 Result(kind='ELEMENT', keys=['S']),
                 Result(kind='ELEMENT', keys=['SINV']),
                 Result(kind='ELEMENT', keys=['SF']),
@@ -524,9 +524,9 @@ def createCalixInput():
 
     nnodes = model.coords.shape[0]
     nelems = model.celems[-1]
-    nplex = [ e.shape[1] for e in model.elems ]
+    nplex = [e.shape[1] for e in model.elems]
     if min(nplex) != max(nplex):
-        print([ e.shape for e in model.elems ])
+        print([e.shape for e in model.elems])
         warning("All parts should have same element type")
         return
     nodel = nplex[0]
@@ -585,7 +585,7 @@ plane
             nod = arange(model.nnodes)
         else:
             nod = array(p.set)
-        fil.write('\n'.join([ bnd % i for i in nod+1 ]))
+        fil.write('\n'.join([bnd % i for i in nod+1]))
         fil.write('\n')
     fil.write('\n')
     fil.write("""print bcon 3
@@ -601,7 +601,7 @@ plane
 array mat    %s 4
 """ % len(mats))
     print(mats)
-    fil.write('\n'.join([ "%.4e "*4 % tuple(m) for m in mats]))
+    fil.write('\n'.join(["%.4e "*4 % tuple(m) for m in mats]))
     fil.write('\n\n')
     fil.write("""print mat 3
                            $$$$$$$$$$$$$$$$$$$$$$$
@@ -624,7 +624,7 @@ elements elems-%s matnr-%s  %s %s 1
 
     #########################
     # Nodal Loads
-    cloads = [ p for p in PDB.getProp('n', attr=['cload']) ]
+    cloads = [p for p in PDB.getProp('n', attr=['cload'])]
     fil.write("""text 3 1
                            $$$$$$$$$$$$$$$$$$$$
                            $$  NODAL  LOADS  $$
@@ -647,7 +647,7 @@ loads f bcon 1
 
     #########################
     # Distributed loads
-    eloads = [ p for p in PDB.getProp('e', attr=['eload']) ]
+    eloads = [p for p in PDB.getProp('e', attr=['eload'])]
     if len(eloads) > 0:
         fil.write("""text 4 1
                            $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -657,7 +657,7 @@ loads f bcon 1
 """)
         # get the data from database, group by group
         for igrp in range(len(model.elems)):
-            geloads = [ p for p in eloads if p.group==igrp ]
+            geloads = [p for p in eloads if p.group==igrp]
             neloads = len(geloads)
             loaddata = []
             fil.write("array randen integer   %s 4 0 1\n" % neloads)
@@ -760,7 +760,7 @@ stop
             resfile = filnam.with_suffix('.flavia.res')
             DB = flavia.readFlavia(meshfile, resfile)
             postproc_menu.setDB(DB)
-            export({name:DB})
+            export({name: DB})
             if showInfo("The results have been exported as %s\nYou can now use the postproc menu to display results" % name, actions=['Cancel', 'OK']) == 'OK':
                 postproc_menu.selection.set(name)
                 postproc_menu.selectDB(DB)
@@ -769,7 +769,7 @@ stop
 
 ##############################################################################
 
-def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
+def runCalpyAnalysis(jobname=None, verbose=False, flavia=False):
     """Create data for Calpy analysis module and run Calpy on the data.
 
     While we could write an analysis file in the Calpy format and then
@@ -824,8 +824,8 @@ def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
     calpyModel = femodel.FeModel(2, "elast", "Plane_Stress")
     calpyModel.nnodes = model.coords.shape[0]
     calpyModel.nelems = model.celems[-1]
-    print([ e.shape for e in model.elems ])
-    nplex = [ e.shape[1] for e in model.elems ]
+    print([e.shape for e in model.elems])
+    nplex = [e.shape[1] for e in model.elems]
     if min(nplex) != max(nplex):
         warning("All parts should have same element type")
         return
@@ -839,7 +839,7 @@ def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
 
     # Boundary conditions
     bcon = zeros((calpyModel.nnodes, 2), dtype=int32)
-    bcon[:, 2:6] = 1 # leave only ux and uy
+    bcon[:, 2:6] = 1  # leave only ux and uy
     for p in PDB.getProp(kind='n', attr=['bound']):
         bnd = where(p.bound)[0]
         if p.set is None:
@@ -947,8 +947,8 @@ def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
     # plane.addBoundaryLoads. We have to do this operation per element group.
     # The group number is stored in the property record.
     ngroups = model.ngroups()
-    s = [ "" ] * ngroups
-    nb = [ 0 ] * ngroups
+    s = [""] * ngroups
+    nb = [0] * ngroups
     for p in PDB.getProp('e', attr=['eload']):
         lc = loadcaseFromTag(p)-1  # calpy loadcases start from 0
         xload = yload = 0.
@@ -986,7 +986,7 @@ def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
     ############ Solve the system of equations ##########
     v = calpyModel.SolveSystem(s, f)
     print("Calpy analysis has finished --- Runtime was %s seconds." % (time.clock()-starttime))
-    displ = fe_util.selectDisplacements (v, bcon)
+    displ = fe_util.selectDisplacements(v, bcon)
     if verbose:
         print("Displacements", displ)
 
@@ -999,18 +999,18 @@ def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
 
         print("Results for load case %d" %(lc+1))
         print("Displacements")
-        aprint(displ[:,:, lc], header=['x', 'y'], numbering=True)
+        aprint(displ[:, :, lc], header=['x', 'y'], numbering=True)
 
         if flavia:
             flavia.WriteResultsHeader(res, '"Displacement" "Elastic Analysis"', lc+1, 'Vector OnNodes')
-            flavia.WriteResults(res, displ[:,:, lc])
+            flavia.WriteResults(res, displ[:, :, lc])
 
         stresn = count = None
         i = 0
         for e, P in zip(model.elems, PlaneGrp):
             i += 1
             #P.debug = 1
-            stresg = P.StressGP (v[:, lc], mats)
+            stresg = P.StressGP(v[:, lc], mats)
             if verbose:
                 print("elem group %d" % i)
                 print("GP Stress\n", stresg)
@@ -1049,12 +1049,12 @@ def runCalpyAnalysis(jobname=None,verbose=False,flavia=False):
     for lc in range(calpyModel.nloads):
         DB.Increment(lc, 0)
         d = zeros((calpyModel.nnodes, 3))
-        d[:, :2] = displ[:,:, lc]
+        d[:, :2] = displ[:, :, lc]
         DB.R['U'] = d
         DB.R['S'] = stresn
     postproc_menu.setDB(DB)
     name = feresult_name.next()
-    export({name:DB})
+    export({name: DB})
 
     print("STEPS:", DB.getSteps())
     print("INCS:", DB.getIncs(DB.getSteps()[0]))
@@ -1180,7 +1180,7 @@ def show_menu():
 def close_menu():
     """Close the menu."""
     m = pf.GUI.menu.item('FeEx')
-    if m :
+    if m:
         m.remove()
 
 def reload_menu():

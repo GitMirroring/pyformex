@@ -38,24 +38,24 @@ def Pos(widget):
     p = widget.pos()
     return p.x(), p.y()
 
-def relPos(w,parent=None):
+def relPos(w, parent=None):
     """Return the position of a widget relative to a parent.
 
     If no parent is specified, it is taken as the GUI main window.
     """
     if parent is None:
         parent = pf.GUI
-    x,y = 0,0
+    x, y = 0, 0
     while w != parent:
         #print(w)
-        dx,dy = w.x(),w.y()
+        dx, dy = w.x(), w.y()
         x += dx
         y += dy
         #print("rel pos = %s, %s; abs pos = %s, %s" % (dx,dy,x,y))
         w = w.parent()
         if not w:
             break
-    return x,y
+    return x, y
 
 def MaxSize(*args):
     """Return the maximum of a list of sizes"""
@@ -65,9 +65,9 @@ def MinSize(*args):
     """Return the maximum of a list of sizes"""
     return min([i[0] for i in args]), min([i[1] for i in args])
 
-def printpos(w,t=None):
+def printpos(w, t=None):
     print("%s %s x %s" % (t, w.x(), w.y()))
-def sizeReport(w,t=None):
+def sizeReport(w, t=None):
     return "%s %s x %s" % (t, w.width(), w.height())
 
 

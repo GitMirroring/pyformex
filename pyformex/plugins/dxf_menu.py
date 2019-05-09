@@ -45,7 +45,7 @@ from pyformex.plugins.curve import *
 
 _name_ = 'dxf_menu'
 
-def importDxf(convert=False,keep=False):
+def importDxf(convert=False, keep=False):
     """Import a DXF file.
 
     The user is asked for the name of a .DXF file. Depending on the
@@ -111,9 +111,9 @@ def importDxfText(text=None):
         parts = dxf.convertDXF(text)
         print("Imported %s entities" % len(parts))
         coll = dxf.collectByType(parts)
-        parts = [ p for p in parts if not isinstance(p, types.FunctionType) ]
+        parts = [p for p in parts if not isinstance(p, types.FunctionType)]
         print("Kept %s entities of type Arc, Line, PolyLine" % len(parts))
-    export({'_dxf_import_':parts,'_dxf_sel_':parts})
+    export({'_dxf_import_': parts, '_dxf_sel_': parts})
     wireframe()
     drawDxf(zoom=True)
     return parts
@@ -128,7 +128,7 @@ def pickParts(filter=None):
     #print selection
     try:
         selection = selection[-1]
-        export ({'_last_selection_':selection})
+        export({'_last_selection_': selection})
         print("Selected entities: %s" % selection)
         return selection
     except:
@@ -147,7 +147,7 @@ def pickSelection():
         if selection is None:
             break
         parts = olist.select(parts, selection)
-        export({'_dxf_sel_':parts})
+        export({'_dxf_sel_': parts})
     drawDxf(zoom=True)
 
 
@@ -161,7 +161,7 @@ def printSelection():
     selection = pickParts()
     if selection is None:
         return
-    selection = [ s for s in selection if s < len(parts) ]
+    selection = [s for s in selection if s < len(parts)]
     print("Selected entities: %s" % selection)
     for p in olist.select(parts, selection):
         print("PART %s: %s" % (p.prop, p))
@@ -288,7 +288,7 @@ def splitArcs():
                 _I('split_angle', (a[0]+a[1])/2)])
             if res:
                 asp = res['split_angle']
-                newp = [ Arc(center=p._center, radius=p.radius, angles=ap).setProp(p.prop) for ap in [ (a[0], asp), (asp, a[1]) ] ]
+                newp = [Arc(center=p._center, radius=p.radius, angles=ap).setProp(p.prop) for ap in [(a[0], asp), (asp, a[1])]]
                 print("NEW: %s" % len(newp))
                 parts[i:i+1] = newp
         print("# of parts: %s" % len(parts))
@@ -317,7 +317,7 @@ def splitLines():
             if res:
                 asp = res['split parameter value']
                 xm = (1.0-asp) * x0 + asp * x1
-                newp = [ Line([x0, xm]).setProp(p.prop), Line([xm, x1]).setProp(p.prop) ]
+                newp = [Line([x0, xm]).setProp(p.prop), Line([xm, x1]).setProp(p.prop)]
                 print("NEW: %s" % len(newp))
                 parts[i:i+1] = newp
         print("# of parts: %s" % len(parts))
@@ -326,7 +326,7 @@ def splitLines():
 
 def endPoints(parts):
     """Find the end points of all parts"""
-    ep = Coords.concatenate([ p.coords[[0, -1]] for p in parts ])
+    ep = Coords.concatenate([p.coords[[0, -1]] for p in parts])
     endpoints, ind = ep.fuse()
     ind = Connectivity(ind.reshape(-1, 2))
     return endpoints, ind
@@ -344,7 +344,7 @@ def convertToFormex():
     if not parts:
         return
     res = askItems(
-        [  _I('method', choices=['chordal error', 'fixed number'], tooltip="What method should be used to approximate the Arcs by straight line segments."),
+        [_I('method', choices=['chordal error', 'fixed number'], tooltip="What method should be used to approximate the Arcs by straight line segments."),
            _I('chordal', 0.01),
            _I('ndiv', 8),
            ],
@@ -364,7 +364,7 @@ def convertToFormex():
         print(coll)
         lines = dxf.toLines(coll, chordal=chordal, arcdiv=ndiv)
         print("Number of lines: %s" % lines.nelems())
-        export({'_dxf_lines_':lines})
+        export({'_dxf_lines_': lines})
 
         clear()
         draw(lines)
@@ -399,7 +399,7 @@ def toggleBif():
 
 
 
-def drawParts(zoom=True,showpoints=None,shownumbers=None,showbif=None):
+def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
     """Draw parts"""
     parts = named('_dxf_sel_')
     if not parts:
@@ -416,7 +416,7 @@ def drawParts(zoom=True,showpoints=None,shownumbers=None,showbif=None):
     if shownumbers:
         nrs = array([p.prop for p in parts])
         X = Coords.concatenate([p.pointsAt([0.5])[0] for p in parts])
-        drawMarks(X, nrs, color=blue)#,color=nrs)
+        drawMarks(X, nrs, color=blue)  # ,color=nrs)
     if showpoints:
         endpoints, ind = endPoints(parts)
         draw(endpoints)
@@ -498,7 +498,7 @@ def show_menu():
 def close_menu():
     """Close the menu."""
     m = pf.GUI.menu.item('Dxf')
-    if m :
+    if m:
         m.remove()
 
 def reload_menu():

@@ -61,7 +61,7 @@ class X_truss(object):
                      o-----o-----o--               o-----o-----o--
     """
 
-    def __init__(self,n_mod,mod_length,height,diagonals_connected=True,interior_verticals=True):
+    def __init__(self, n_mod, mod_length, height, diagonals_connected=True, interior_verticals=True):
         """Creates an X-shaped truss.
 
         The truss has n_mod modules, each of length mod_length and height.
@@ -136,7 +136,7 @@ def run():
     wireframe()
     reset()
     delay(1)
-    def example(diag=True,vert=True):
+    def example(diag=True, vert=True):
         truss = X_truss(12, 2.35, 2.65, diag, vert)
 
         truss.bot.setProp(3)

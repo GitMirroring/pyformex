@@ -89,16 +89,16 @@ if pf.PY3:
     class Unpickler(pickle.Unpickler):
         """Customized Unpickler class"""
 
-        def __init__(self,f,try_resolve=True):
+        def __init__(self, f, try_resolve=True):
             """Initialize the Unpickler"""
-            pickle.Unpickler.__init__(self,f,encoding='latin1')
+            pickle.Unpickler.__init__(self, f, encoding='latin1')
             self.try_resolve = try_resolve
             if not try_resolve:
                 pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
 
-        def find_class(self,module,name):
-            pf.debug("FIND MODULE %s NAME %s" % (module,name), pf.DEBUG.PROJECT)
-            clas = pickle.Unpickler.find_class(self,module,name)
+        def find_class(self, module, name):
+            pf.debug("FIND MODULE %s NAME %s" % (module, name), pf.DEBUG.PROJECT)
+            clas = pickle.Unpickler.find_class(self, module, name)
             if not clas:
                 clas = find_class(module, name)
             return clas
@@ -106,7 +106,7 @@ if pf.PY3:
 
 if pf.PY2 and not pf.sphinx:
     default_protocol = pickle.HIGHEST_PROTOCOL
-    def Unpickler(f,try_resolve=True):
+    def Unpickler(f, try_resolve=True):
         """Create an Unpickler object"""
         unpickler = pickle.Unpickler(f)
         if try_resolve:
@@ -243,7 +243,7 @@ class Project(TrackedDict):
     latest_format = 3
 
 
-    def __init__(self,filename=None,access='wr',convert=True,signature=_signature_,compression=5,binary=True,data={},protocol=default_protocol,**kargs):
+    def __init__(self, filename=None, access='wr', convert=True, signature=_signature_, compression=5, binary=True, data={}, protocol=default_protocol, **kargs):
         """Create a new project."""
         if 'create' in kargs:
             utils.warn("warn_project_create")
@@ -258,7 +258,7 @@ class Project(TrackedDict):
         #print("DEBUG PROJECT: access %s gzip %s mode %s" % (self.access,self.gzip, self.mode))
         if protocol is None:
             protocol = default_protocol
-        self.protocol = min(protocol,pickle.HIGHEST_PROTOCOL) \
+        self.protocol = min(protocol, pickle.HIGHEST_PROTOCOL) \
             if self.mode == 'b' else 0
 
         TrackedDict.__init__(self)
@@ -270,7 +270,7 @@ class Project(TrackedDict):
             self.update(data)
         if filename and access=='w':
             # destroy existing contents
-            open(filename,'w').close()
+            open(filename, 'w').close()
         pf.debug("INITIAL hits = %s" % self.hits, pf.DEBUG.PROJECT)
 
 
@@ -295,7 +295,7 @@ class Project(TrackedDict):
         return dict([(k, v) for k, v in zip(store_attr, store_vals) if v is not None])
 
 
-    def save(self,quiet=False):
+    def save(self, quiet=False):
         """Save the project to file."""
         if self.filename is None:
             pf.debug("Not saving because no Project file opened", pf.DEBUG.PROJECT)
@@ -325,7 +325,7 @@ class Project(TrackedDict):
         self.hits = 0
 
 
-    def readHeader(self,quiet=False):
+    def readHeader(self, quiet=False):
         """Read the header from a project file.
 
         Tries to read the header from different legacy formats,
@@ -339,7 +339,7 @@ class Project(TrackedDict):
         f = open(self.filename, 'rb')
         fpos = f.tell()
         s = f.readline()
-        pf.debug("Project Header: %s" % s,pf.DEBUG.PROJECT)
+        pf.debug("Project Header: %s" % s, pf.DEBUG.PROJECT)
         # Try subsequent formats
         try:
             # newest format has header in text format
@@ -372,7 +372,7 @@ class Project(TrackedDict):
         return f
 
 
-    def load(self,try_resolve=True,quiet=False):
+    def load(self, try_resolve=True, quiet=False):
         """Load a project from file.
 
         The loaded definitions will update the current project.
@@ -401,7 +401,7 @@ class Project(TrackedDict):
             self.update(p)
 
 
-    def convert(self,filename=None):
+    def convert(self, filename=None):
         """Convert an old format project file.
 
         The project file is read, and if successfull, is immediately

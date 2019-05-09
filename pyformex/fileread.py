@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """Read geometry from file in a whole number of formats.
 
 This module defines basic routines to read geometrical data
@@ -43,7 +44,6 @@ from pyformex.coords import Coords
 from pyformex.mesh import Mesh
 from pyformex import utils
 
-
 # Global variables used by some funnctions
 filename = None
 mode = None
@@ -54,7 +54,7 @@ offset = None
 def getParams(line):
     """Strip the parameters from a comment line"""
     s = line.split()
-    d = {'mode': s.pop(0),'filename': s.pop(0)}
+    d = {'mode': s.pop(0), 'filename': s.pop(0)}
     d.update(zip(s[::2], s[1::2]))
     return d
 
@@ -80,7 +80,7 @@ def readEsets(fil):
     for line in fil:
         s = line.strip('\n').split()
         if len(s) == 4:
-            data.append(s[:1]+ [int(i) for i in s[1:]])
+            data.append(s[:1] + [int(i) for i in s[1:]])
     return data
 
 
@@ -122,7 +122,7 @@ def extractMeshes(d):
     """
     x = d['coords']
     e = d['elems']
-    M = [ Mesh(x, ei) for ei in e ]
+    M = [Mesh(x, ei) for ei in e]
     return M
 
 
@@ -165,7 +165,9 @@ def readInpFile(filename):
             for e in part['elems']:
                 print("Orig els %s" % e[1])
                 print("Trl els %s" % nodpos[e[1]])
-            elems = [ Connectivity(nodpos[e], eltype=t) for (t, e) in part['elems'] ]
+            elems = [
+                Connectivity(nodpos[e], eltype=t) for (t, e) in part['elems']
+            ]
             print('ELEM TYPES: %s' % [e.eltype for e in elems])
             fem[part['name']] = fe.Model(coords, elems)
         except:
@@ -186,9 +188,9 @@ def read_off(fn):
             print("%s is not an OFF file!" % fn)
             return None, None
         nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
-        nodes = np.fromfile(file=fil, dtype=at.Float, count=3*nnodes, sep=' ')
+        nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
         # elems have number of vertices + 3 vertex numbers
-        elems = np.fromfile(file=fil, dtype=np.int32, count=4*nelems, sep=' ')
+        elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
     print("Read %d nodes and %d elems" % (nnodes, nelems))
     return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
 
@@ -203,13 +205,21 @@ def read_gts(fn):
         header = fil.readline().split()
         ncoords, nedges, nfaces = [int(i) for i in header[:3]]
         if len(header) >= 7 and header[6].endswith('Binary'):
-            raise RuntimeError("We can not read binary GTS format yet. See https://savannah.nongnu.org/bugs/index.php?38608. Maybe you should recompile the extra/gts commands.")
-            sep=''
+            raise RuntimeError(
+                "We can not read binary GTS format yet. See https://savannah.nongnu.org/bugs/index.php?38608. Maybe you should recompile the extra/gts commands."
+            )
+            sep = ''
         else:
-            sep=' '
-        coords = np.fromfile(fil, dtype=at.Float, count=3*ncoords, sep=sep).reshape(-1, 3)
-        edges = np.fromfile(fil, dtype=np.int32, count=2*nedges, sep=' ').reshape(-1, 2) - 1
-        faces = np.fromfile(fil, dtype=np.int32, count=3*nfaces, sep=' ').reshape(-1, 3) - 1
+            sep = ' '
+        coords = np.fromfile(
+            fil, dtype=at.Float, count=3 * ncoords, sep=sep
+        ).reshape(-1, 3)
+        edges = np.fromfile(
+            fil, dtype=np.int32, count=2 * nedges, sep=' '
+        ).reshape(-1, 2) - 1
+        faces = np.fromfile(
+            fil, dtype=np.int32, count=3 * nfaces, sep=' '
+        ).reshape(-1, 3) - 1
     print("Read %d coords, %d edges, %d faces" % (ncoords, nedges, nfaces))
     if coords.shape[0] != ncoords or \
        edges.shape[0] != nedges or \
@@ -234,10 +244,10 @@ def read_stl_bin(fn):
         coordinates of the vertices.
 
     """
+
     def addTriangle(i):
         x[i] = np.fromfile(file=fil, dtype=at.Float, count=12).reshape(4, 3)
         fil.read(2)
-
 
     print("Reading binary .STL %s" % fn)
     fil = open(fn, 'rb')
@@ -247,7 +257,7 @@ def read_stl_bin(fn):
     i = head.find('COLOR=')
     if i >= 0 and i <= 70:
         print("HAS COLOR")
-        color = np.fromstring(head[i+6:i+10], dtype=np.uint8, count=4)
+        color = np.fromstring(head[i + 6:i + 10], dtype=np.uint8, count=4)
     else:
         color = None
 
@@ -255,7 +265,7 @@ def read_stl_bin(fn):
     print("Number of triangles: %s" % ntri)
     x = np.zeros((ntri, 4, 3), dtype=at.Float)
     #nbytes = 12*4 + 2
-    [ addTriangle(it) for it in range(ntri) ]
+    [addTriangle(it) for it in range(ntri)]
     print("Finished reading binary stl")
     x = Coords(x)
     if color is not None:
@@ -264,7 +274,7 @@ def read_stl_bin(fn):
     return x, color
 
 
-def read_gambit_neutral(fn,eltype='tri'):
+def read_gambit_neutral(fn, eltype='tri'):
     """Read a triangular/hexahedral surface mesh in Gambit neutral format.
 
     eltype = 'tri' for triangular, 'hex' for hexahedral mesh.
@@ -277,11 +287,11 @@ def read_gambit_neutral(fn,eltype='tri'):
         nplex = 3
     elif eltype == 'hex':
         ext = '-hex'
-        nplex= 8
+        nplex = 8
     else:
         raise ValueError("Invalid eltype %s" % eltype)
 
-    scr = pf.cfg['bindir'] / 'gambit-neu'+ext
+    scr = pf.cfg['bindir'] / 'gambit-neu' + ext
     utils.command("%s '%s'" % (scr, fn))
     nodesf = fn.with_suffix('.nodes')
     elemsf = fn.with_suffix('.elems')
@@ -290,12 +300,12 @@ def read_gambit_neutral(fn,eltype='tri'):
     if eltype == 'hex':
         # convert to pyFormex numbering order
         elems = elems[:, (0, 1, 3, 2, 4, 5, 7, 6)]
-    return nodes, elems-1
+    return nodes, elems - 1
 
 
 #TODO: deprecate this
 def read_gambit_neutral_hex(fn):
-    return read_gambit_neutral_hex(fn,eltype='hex')
+    return read_gambit_neutral_hex(fn, eltype='hex')
 
 
 # End

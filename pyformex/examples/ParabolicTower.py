@@ -46,7 +46,7 @@ f = concatenate([
     [[[g(i), i, i], [g(i+1), i-1, i+1]],
      [[g(i), i, i], [g(i+1), i+1, i+1]],
      [[g(i+1), i-1, i+1], [g(i+1), i+1, i+1]]]
-    for i in range(n) ])
+    for i in range(n)])
 F = Formex(f, [3, 0, 1]).replic(m, 2, dir=1)
 T = F.cylindrical(scale=[1, 360./(2*m), d])
 

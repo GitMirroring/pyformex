@@ -104,32 +104,32 @@ from pyformex.formex import *
 class Line(object):
     def __init__(self, P, n=None):
         if n is None:
-            if isinstance(P,Line):
+            if isinstance(P, Line):
                 self.data = P.data
                 return
-            elif not isinstance(P,tuple):
-                P = checkArray(P,shape=(-1,2,3))
-                P[:,1,:] -= P[:,0,:]
+            elif not isinstance(P, tuple):
+                P = checkArray(P, shape=(-1, 2, 3))
+                P[:, 1, :] -= P[:, 0, :]
                 self.data = P
                 return
-            elif isinstance(P,tuple):
+            elif isinstance(P, tuple):
                 P, n = P
-        P = checkArray(P,shape=(-1,3))
-        n = checkArray(n,shape=(P.shape[0],3))
-        self.data = stack([P,n],axis=1)
+        P = checkArray(P, shape=(-1, 3))
+        n = checkArray(n, shape=(P.shape[0], 3))
+        self.data = stack([P, n], axis=1)
 
 
     @property
     def p(self):
-        return self.data[:,0,:]
+        return self.data[:, 0, :]
 
     @property
     def n(self):
-        return self.data[:,1,:]
+        return self.data[:, 1, :]
 
     def toFormex(self):
         P = self.data.copy()
-        P[:,1,:] += P[:,0,:]
+        P[:, 1, :] += P[:, 0, :]
         return Formex(P)
 
 
@@ -166,8 +166,8 @@ def pointsAtSegments(S, t):
 
     Returns an array with the points at parameter values t.
     """
-    q0 = S[..., 0,:]
-    q1 = S[..., 1,:]
+    q0 = S[..., 0, :]
+    q1 = S[..., 1, :]
     return pointsAtLines(q0, q1-q0, t)
 
 
@@ -176,7 +176,7 @@ def pointsAtSegments(S, t):
 #
 
 
-def intersectLineWithLine(q1,m1,q2,m2,mode='all',times=False):
+def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
     """Find the common perpendicular of lines (q1,m1) and lines (q2,m2)
 
     Return the intersection points of lines (q1,m1) and lines (q2,m2)
@@ -287,7 +287,7 @@ def intersectLineWithLine(q1,m1,q2,m2,mode='all',times=False):
         return pointsAtLines(q1, m1, t1), pointsAtLines(q2, m2, t2)
 
 
-def intersectLineWithPlane(q,m,p,n,mode='all',times=False):
+def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
     """Find the intersection of lines (q,m) and planes (p,n)
 
     Return the intersection points of lines (q,m) and planes (p,n).
@@ -334,10 +334,10 @@ def intersectLineWithPlane(q,m,p,n,mode='all',times=False):
     [[ 2. 0. 0.]
      [ 0. 3. 0.]]
     """
-    q = checkArray(q,(-1,3),'f','i')
-    m = checkArray(m,(-1,3),'f','i')
-    p = checkArray(p,(-1,3),'f','i')
-    n = checkArray(n,(-1,3),'f','i')
+    q = checkArray(q, (-1, 3), 'f', 'i')
+    m = checkArray(m, (-1, 3), 'f', 'i')
+    p = checkArray(p, (-1, 3), 'f', 'i')
+    n = checkArray(n, (-1, 3), 'f', 'i')
 
     errh = seterr(divide='ignore', invalid='ignore')
     if mode == 'all':
@@ -355,15 +355,15 @@ def intersectLineWithPlane(q,m,p,n,mode='all',times=False):
         return pointsAtLines(q, m, t)
 
 
-def intersectionTimesLWP(q,m,p,n,mode='all'):
-    return intersectLineWithPlane(q,m,p,n,mode,times=True)
+def intersectionTimesLWP(q, m, p, n, mode='all'):
+    return intersectLineWithPlane(q, m, p, n, mode, times=True)
 
 
-def intersectionPointsLWP(q,m,p,n,mode='all'):
-    return intersectLineWithPlane(q,m,p,n,mode)
+def intersectionPointsLWP(q, m, p, n, mode='all'):
+    return intersectLineWithPlane(q, m, p, n, mode)
 
 
-def intersectionTimesSWP(S,p,n,mode='all'):
+def intersectionTimesSWP(S, p, n, mode='all'):
     """Return the intersection of line segments S with planes (p,n).
 
     This is like intersectionTimesLWP, but the lines are defined by two points
@@ -382,12 +382,12 @@ def intersectionTimesSWP(S,p,n,mode='all'):
     such that the intersection points are given by
     `(1-t)*S[...,0,:] + t*S[...,1,:]`.
     """
-    q0 = S[..., 0,:]
-    q1 = S[..., 1,:]
+    q0 = S[..., 0, :]
+    q1 = S[..., 1, :]
     return intersectionTimesLWP(q0, q1-q0, p, n, mode)
 
 
-def intersectionSWP(S,p,n,mode='all',return_all=False,atol=0.):
+def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
     """Return the intersection points of line segments S with planes (p,n).
 
     Parameters:
@@ -452,7 +452,7 @@ def intersectionSWP(S,p,n,mode='all',return_all=False,atol=0.):
         return t, x, wl, wt
 
 
-def intersectionPointsSWP(S,p,n,mode='all',return_all=False,atol=0.):
+def intersectionPointsSWP(S, p, n, mode='all', return_all=False, atol=0.):
     """Return the intersection points of line segments S with planes (p,n) within tolerance atol.
 
     This is like :func:`intersectionSWP` but does not return the parameter
@@ -467,7 +467,7 @@ def intersectionPointsSWP(S,p,n,mode='all',return_all=False,atol=0.):
         return res[1:]
 
 
-def intersectionTimesLWT(q,m,F,mode='all'):
+def intersectionTimesLWT(q, m, F, mode='all'):
     """Return the intersection of lines (q,m) with triangles F.
 
     Parameters:
@@ -483,11 +483,11 @@ def intersectionTimesLWT(q,m,F,mode='all'):
     Returns a (nq,nF) shaped (`mode=all`) array of parameter values t,
       such that the intersection points are given q+tm.
     """
-    Fn = cross(F[..., 1,:]-F[..., 0,:], F[..., 2,:]-F[..., 1,:])
-    return intersectionTimesLWP(q, m, F[..., 0,:], Fn, mode)
+    Fn = cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
+    return intersectionTimesLWP(q, m, F[..., 0, :], Fn, mode)
 
 
-def intersectionPointsLWT(q,m,F,mode='all',return_all=False):
+def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
     """Return the intersection points of lines (q,m) with triangles F.
 
     Parameters:
@@ -521,10 +521,10 @@ def intersectionPointsLWT(q,m,F,mode='all',return_all=False):
             # If so, we should move this into distanceFromLine
             #
 ##            d = distanceFromLine(c,(q,m),mode).transpose() # this is much slower for large arrays
-            d = row_stack([ distanceFromLine(c, ([q[i]],[m[i]]), mode) for i in range(q.shape[0]) ])
+            d = row_stack([distanceFromLine(c, ([q[i]], [m[i]]), mode) for i in range(q.shape[0])])
             wl, wt = where(d<=r)
         elif mode == 'pair':
-            d = distanceFromLine(c, (q,m), mode)
+            d = distanceFromLine(c, (q, m), mode)
             wl = wt = where(d<=r)[0]
         if wl.size == 0:
             return empty((0, 3,), dtype=float), wl, wt
@@ -546,7 +546,7 @@ def intersectionPointsLWT(q,m,F,mode='all',return_all=False):
         return x
 
 
-def intersectionTimesSWT(S,F,mode='all'):
+def intersectionTimesSWT(S, F, mode='all'):
     """Return the intersection of lines segments S with triangles F.
 
     Parameters:
@@ -562,11 +562,11 @@ def intersectionTimesSWT(S,F,mode='all'):
     such that the intersection points are given by
     `(1-t)*S[...,0,:] + t*S[...,1,:]`.
     """
-    Fn = cross(F[..., 1,:]-F[..., 0,:], F[..., 2,:]-F[..., 1,:])
-    return intersectionTimesSWP(S, F[..., 0,:], Fn, mode)
+    Fn = cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
+    return intersectionTimesSWP(S, F[..., 0, :], Fn, mode)
 
 
-def intersectionPointsSWT(S,F,mode='all',return_all=False):
+def intersectionPointsSWT(S, F, mode='all', return_all=False):
     """Return the intersection points of lines segments S with triangles F.
 
     Parameters:
@@ -599,7 +599,7 @@ def intersectionPointsSWT(S,F,mode='all',return_all=False):
             #
 ##            d = distanceFromLine(c,S,mode).transpose() # this is much slower for large arrays
             mode = 'pair'
-            d = row_stack([ distanceFromLine(c, S[i], mode) for i in range(S.shape[0]) ])
+            d = row_stack([distanceFromLine(c, S[i], mode) for i in range(S.shape[0])])
             wl, wt = where(d<=r)
         elif mode == 'pair':
             d = distanceFromLine(c, S, mode)
@@ -619,7 +619,7 @@ def intersectionPointsSWT(S,F,mode='all',return_all=False):
         return x
 
 
-def intersectionPointsPWP(p1,n1,p2,n2,p3,n3,mode='all'):
+def intersectionPointsPWP(p1, n1, p2, n2, p3, n3, mode='all'):
     """Return the intersection points of planes (p1,n1), (p2,n2) and (p3,n3).
 
     Parameters:
@@ -650,7 +650,7 @@ def intersectionPointsPWP(p1,n1,p2,n2,p3,n3,mode='all'):
     return (dot1*cross23+dot2*cross31+dot3*cross12)/denom
 
 
-def intersectionLinesPWP(p1,n1,p2,n2,mode='all'):
+def intersectionLinesPWP(p1, n1, p2, n2, mode='all'):
     """Return the intersection lines of planes (p1,n1) and (p2,n2).
 
     Parameters:
@@ -701,7 +701,7 @@ def intersectionSphereSphere(R, r, d):
     ## intersectionPointsPOL    -> projectPointOnLine
 
 
-def projectPointOnPlane(X,p,n,mode='all'):
+def projectPointOnPlane(X, p, n, mode='all'):
     """Return the projection of points X on planes (p,n).
 
     Parameters:
@@ -746,7 +746,7 @@ def projectPointOnPlane(X,p,n,mode='all'):
     return pointsAtLines(X, n, t)
 
 
-def projectPointOnPlaneTimes(X,p,n,mode='all'):
+def projectPointOnPlaneTimes(X, p, n, mode='all'):
     """Return the projection of points X on planes (p,n).
 
     This is like :meth:`projectPointOnPlane` but instead of returning
@@ -777,7 +777,7 @@ def projectPointOnPlaneTimes(X,p,n,mode='all'):
         return (dotpr(p, n) - dotpr(X, n)) / dotpr(n, n)
 
 
-def projectPointOnLine(X,p,n,mode='all'):
+def projectPointOnLine(X, p, n, mode='all'):
     """Return the projection of points X on lines (p,n).
 
     Parameters:
@@ -820,7 +820,7 @@ def projectPointOnLine(X,p,n,mode='all'):
     return pointsAtLines(p, n, t)
 
 
-def projectPointOnLineTimes(X,p,n,mode='all'):
+def projectPointOnLineTimes(X, p, n, mode='all'):
     """Return the projection of points X on lines (p,n).
 
     This is like :meth:`projectPointOnLine` but instead of returning
@@ -858,7 +858,7 @@ def projectPointOnLineTimes(X,p,n,mode='all'):
 
 # TODO: we should extend the method of Coords.distanceFromLine
 
-def distanceFromLine(X,lines,mode='all'):
+def distanceFromLine(X, lines, mode='all'):
     """Return the distance of points X from lines (p,n).
 
     Parameters:
@@ -901,13 +901,13 @@ def distanceFromLine(X,lines,mode='all'):
     """
     lines = Line(lines)
     if mode == 'all':
-        return column_stack(X.distanceFromLine(p,n) for p,n in zip(lines.p,lines.n))
+        return column_stack(X.distanceFromLine(p, n) for p, n in zip(lines.p, lines.n))
     else:
         Y = projectPointOnLine(X, lines.p, lines.n, mode)
         return at.length(Y-X)
 
 
-def pointNearLine(X,p,n,atol,nproc=1):
+def pointNearLine(X, p, n, atol, nproc=1):
     """Find the points from X that are near to lines (p,n).
 
     Finds the points from X that are closer than atol to any of the lines (p,n).
@@ -931,18 +931,18 @@ def pointNearLine(X,p,n,atol,nproc=1):
     """
     if isFloat(atol):
          atol = [atol]*len(X)
-    atol = checkArray1D(atol,kind=None,allow=None,size=len(X))
+    atol = checkArray1D(atol, kind=None, allow=None, size=len(X))
     if nproc == 1:
-        ip = [ where(X.distanceFromLine(pi,ni) < atol)[0] for pi,ni in zip(p,n) ]
+        ip = [where(X.distanceFromLine(pi, ni) < atol)[0] for pi, ni in zip(p, n)]
         return ip
-    args = multi.splitArgs((X,p,n,atol),mask=(0,1,1,0),nproc=nproc)
+    args = multi.splitArgs((X, p, n, atol), mask=(0, 1, 1, 0), nproc=nproc)
     tasks = [(pointNearLine, a) for a in args]
     res = multi.multitask(tasks, nproc)
     from pyformex import olist
     return olist.concatenate(res)
 
 
-def faceDistance(X,Fp,return_points=False):
+def faceDistance(X, Fp, return_points=False):
     """Compute the closest perpendicular distance to a set of triangles.
 
     X is a (nX,3) shaped array of points.
@@ -963,7 +963,7 @@ def faceDistance(X,Fp,return_points=False):
     # Compute normals on the faces
     Fn = cross(Fp[:, 1]-Fp[:, 0], Fp[:, 2]-Fp[:, 1])
     # Compute projection of points X on facets F
-    Y = projectPointOnPlane(X, Fp[:, 0,:], Fn)
+    Y = projectPointOnPlane(X, Fp[:, 0, :], Fn)
     # Find intersection points Y inside the facets
     inside = insideTriangle(Fp, Y)
     pid = where(inside)[0]
@@ -987,7 +987,7 @@ def faceDistance(X,Fp,return_points=False):
     return OKpid, OKdist
 
 
-def edgeDistance(X,Ep,return_points=False):
+def edgeDistance(X, Ep, return_points=False):
     """Compute the closest perpendicular distance of points X to a set of edges.
 
     X is a (nX,3) shaped array of points.
@@ -1031,7 +1031,7 @@ def edgeDistance(X,Ep,return_points=False):
     return OKpid, OKdist
 
 
-def vertexDistance(X,Vp,return_points=False):
+def vertexDistance(X, Vp, return_points=False):
     """Compute the closest distance of points X to a set of vertices.
 
     X is a (nX,3) shaped array of points.
@@ -1107,14 +1107,14 @@ def hexVolume(x):
     [ 1.]
 
     """
-    x = checkArray(x,shape=(-1,8,3),kind='f')
-    x71 = x[...,6,:] - x[...,1,:]
-    x60 = x[...,7,:] - x[...,0,:]
-    x72 = x[...,6,:] - x[...,3,:]
-    x30 = x[...,2,:] - x[...,0,:]
-    x50 = x[...,5,:] - x[...,0,:]
-    x74 = x[...,6,:] - x[...,4,:]
-    return (vectorTripleProduct(x71+x60,x72,x30) + vectorTripleProduct(x60,x72+x50,x74) + vectorTripleProduct(x71,x50,x74+x30)) / 12
+    x = checkArray(x, shape=(-1, 8, 3), kind='f')
+    x71 = x[..., 6, :] - x[..., 1, :]
+    x60 = x[..., 7, :] - x[..., 0, :]
+    x72 = x[..., 6, :] - x[..., 3, :]
+    x30 = x[..., 2, :] - x[..., 0, :]
+    x50 = x[..., 5, :] - x[..., 0, :]
+    x74 = x[..., 6, :] - x[..., 4, :]
+    return (vectorTripleProduct(x71+x60, x72, x30) + vectorTripleProduct(x60, x72+x50, x74) + vectorTripleProduct(x71, x50, x74+x30)) / 12
 
 
 def levelVolumes(x):
@@ -1162,7 +1162,7 @@ def inertialDirections(x):
     return Iaxes[i], sizes[i]
 
 
-def smallestDirection(x,method='inertia',return_size=False):
+def smallestDirection(x, method='inertia', return_size=False):
     """Return the direction of the smallest dimension of a Coords
 
     - `x`: a Coords-like array
@@ -1175,7 +1175,7 @@ def smallestDirection(x,method='inertia',return_size=False):
     if method == 'inertia':
         # The idea is to take the smallest dimension in a coordinate
         # system aligned with the global axes.
-        N,sizes=inertialDirections(x)
+        N, sizes=inertialDirections(x)
         if return_size:
             return N[0], sizes[0]
         else:
@@ -1201,7 +1201,7 @@ def smallestDirection(x,method='inertia',return_size=False):
         return N
 
 
-def largestDirection(x,return_size=False):
+def largestDirection(x, return_size=False):
     """Return the direction of the largest dimension of a Coords.
 
     - `x`: a Coords-like array
@@ -1210,7 +1210,7 @@ def largestDirection(x,return_size=False):
       else, only return the direction vector.
     """
     x = x.reshape(-1, 3)
-    N,sizes = inertialDirections(x)
+    N, sizes = inertialDirections(x)
     if return_size:
         return N[2], sizes[2]
     else:
@@ -1229,12 +1229,12 @@ def distance(X, Y):
     Returns an (nX,nT) shaped array with the distances between all points of
     X and Y.
     """
-    X = asarray(X).reshape(-1,3)
-    Y = asarray(Y).reshape(-1,3)
+    X = asarray(X).reshape(-1, 3)
+    Y = asarray(Y).reshape(-1, 3)
     return at.length(X[:, newaxis]-Y)
 
 
-def closest(X,Y=None,return_dist=False):
+def closest(X, Y=None, return_dist=False):
     """Find the point of Y closest to each of the points of X.
 
     Parameters:
@@ -1257,7 +1257,7 @@ def closest(X,Y=None,return_dist=False):
     if Y is None:
         dist = distance(X, X)   # Compute all distances
         ar = arange(X.shape[0])
-        dist[ar,ar] = dist.max()+1.
+        dist[ar, ar] = dist.max()+1.
     else:
         dist = distance(X, Y)   # Compute all distances
     ind = dist.argmin(-1)       # Locate the smallest distances
@@ -1326,7 +1326,7 @@ def polygonNormals(x):
     if x.shape[1] < 3:
         #raise ValueError("Cannot compute normals for plex-2 elements"
         n = zeros_like(x)
-        n[:,:, 2] = -1.
+        n[:, :, 2] = -1.
         return n
 
     ni = arange(x.shape[1])
@@ -1338,7 +1338,7 @@ def polygonNormals(x):
     return n
 
 
-def averageNormals(coords,elems,atNodes=False,treshold=None):
+def averageNormals(coords, elems, atNodes=False, treshold=None):
     """Compute average normals at all points of elems.
 
     coords is a (ncoords,3) array of nodal coordinates.
@@ -1353,7 +1353,7 @@ def averageNormals(coords,elems,atNodes=False,treshold=None):
         # TODO: AVERAGE NORMALS THRESHOLD IS NOT IMPLEMENTED!
         pass
     normals = polygonNormals(coords[elems])
-    normals,cnt = nodalSum(normals, elems, coords.shape[0])
+    normals, cnt = nodalSum(normals, elems, coords.shape[0])
     # No need to take average, since we are going to normalize anyway
     normals = at.normalize(normals)
     if not atNodes:
@@ -1393,14 +1393,14 @@ def triangleInCircle(x):
     # find intersection => center point of incircle
     center = intersectLineWithLine(x[:, 0], b0, x[:, 1], b1, mode='pair')[0]
     # find distance to any side => radius
-    radius = distanceFromLine(center,(x[:,0], v[:,0]),mode='pair')
+    radius = distanceFromLine(center, (x[:, 0], v[:, 0]), mode='pair')
     # normals
     normal = cross(v[:, 0], v[:, 1])
     normal /= at.length(normal).reshape(-1, 1)
     return radius, center, normal
 
 
-def triangleCircumCircle(x,bounding=False):
+def triangleCircumCircle(x, bounding=False):
     """Compute the circumcircles of the triangles x
 
     x is a Coords array with shape (ntri,3,3) representing ntri triangles.
@@ -1471,13 +1471,13 @@ def triangleObtuse(x):
     return (vv[:, 0] > vv[:, 1]+vv[:, 2]) + (vv[:, 1] > vv[:, 2]+vv[:, 0]) + (vv[:, 2] > vv[:, 0]+vv[:, 1])
 
 
-@utils.deprecated_by('geomtools.lineIntersection','geomtools.intersectLineWithLine')
+@utils.deprecated_by('geomtools.lineIntersection', 'geomtools.intersectLineWithLine')
 def lineIntersection(P0, N0, P1, N1):
     """Finds the intersection of 2 (sets of) lines.
 
     This relies on the lines being pairwise coplanar.
     """
-    Y0,Y1 = intersectLineWithLine(P0,N0,P1,N1,mode='pair')
+    Y0, Y1 = intersectLineWithLine(P0, N0, P1, N1, mode='pair')
     return Y0
 
 
@@ -1499,7 +1499,7 @@ def displaceLines(A, N, C, d):
     return A + d*v, N
 
 
-def segmentOrientation(vertices,vertices2=None,point=None):
+def segmentOrientation(vertices, vertices2=None, point=None):
     """Determine the orientation of a set of line segments.
 
     vertices and vertices2 are matching sets of points.
@@ -1526,7 +1526,7 @@ def segmentOrientation(vertices,vertices2=None,point=None):
     return orient
 
 
-def rotationAngle(A,B,m=None,angle_spec=DEG):
+def rotationAngle(A, B, m=None, angle_spec=DEG):
     """Return rotation angles and vectors for rotations of A to B.
 
     A and B are (n,3) shaped arrays where each line represents a vector.
@@ -1546,9 +1546,9 @@ def rotationAngle(A,B,m=None,angle_spec=DEG):
     if m is None:
         A = at.normalize(A)
         B = at.normalize(B)
-        n = cross(A, B) # vectors perpendicular to A and B
+        n = cross(A, B)  # vectors perpendicular to A and B
         t = at.length(n) == 0.
-        if t.any(): # some vectors A and B are parallel
+        if t.any():  # some vectors A and B are parallel
             if A.shape[0] >=  B.shape[0]:
                 temp = A[t]
             else:
@@ -1630,11 +1630,11 @@ def baryCoords(S, P):
         P = P.reshape(-1, 1, 3)
     elif P.shape[1] != S.shape[0] and P.shape[1] != 1:
         raise ValueError("Second dimension of P should be first dimension of S or 1.")
-    S = S.transpose(1, 0, 2) # (nplex,nel,3)
+    S = S.transpose(1, 0, 2)  # (nplex,nel,3)
     vp = P - S[0]
     vs = S[1:] - S[:1]
-    A = dotpr(vs[:, newaxis], vs[newaxis]) # (nplex-1,nplex-1,nel)
-    b = dotpr(vp[newaxis], vs[:, newaxis]) # (nplex-1,npts,nel)
+    A = dotpr(vs[:, newaxis], vs[newaxis])  # (nplex-1,nplex-1,nel)
+    b = dotpr(vp[newaxis], vs[:, newaxis])  # (nplex-1,npts,nel)
     #import timer
     #T = timer.Timer()
     t = solveMany(A, b)
@@ -1650,7 +1650,7 @@ def baryCoords(S, P):
     return t
 
 
-def insideSimplex(BC,bound=True):
+def insideSimplex(BC, bound=True):
     """Check if points are in simplexes.
 
     BC is an array of barycentric coordinates (along the first axis),
@@ -1665,7 +1665,7 @@ def insideSimplex(BC,bound=True):
 
 
 
-def insideTriangle(x,P,method='bary'):
+def insideTriangle(x, P, method='bary'):
     """Checks whether the points P are inside triangles x.
 
     x is a Coords array with shape (ntri,3,3) representing ntri triangles.
@@ -1681,8 +1681,8 @@ def insideTriangle(x,P,method='bary'):
     else:
         # Older, slower algorithm
         # TODO: This can be removed?
-        xP = x[newaxis, ...] - P[:,:, newaxis,:]
-        xx = [ cross(xP[:,:, i], xP[:,:, j]) for (i, j) in ((0, 1), (1, 2), (2, 0)) ]
+        xP = x[newaxis, ...] - P[:, :, newaxis, :]
+        xx = [cross(xP[:, :, i], xP[:, :, j]) for (i, j) in ((0, 1), (1, 2), (2, 0))]
         xy = (xx[0]*xx[1]).sum(axis=-1)
         yz = (xx[1]*xx[2]).sum(axis=-1)
         d = dstack([xy, yz])

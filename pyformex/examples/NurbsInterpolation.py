@@ -51,28 +51,28 @@ point_sets = {
 #        (11.0,),
 #    ],
     'pt_9.3': [
-        ( 3.9,-6.4),
-        ( 4.0,-5.2),
-        ( 5.3,-3.5),
-        ( 8.0,-4.2),
-        ( 9.4,-5.6),
-        (10.7,-5.3),
-        (12.2,-5.5),
+        (3.9, -6.4),
+        (4.0, -5.2),
+        (5.3, -3.5),
+        (8.0, -4.2),
+        (9.4, -5.6),
+        (10.7, -5.3),
+        (12.2, -5.5),
     ],
     'pt_9.7': [
-        (-12.1,-8.6),
-        (-12.1,-7.8),
-        (-12.1,-4.9),
-        (-12.1,-4.0),
-        (-10.7,-2.6),
-        (- 9.3,-2.6),
-        (- 8.6,-3.3),
-        (- 8.6,-4.0),
-        (- 8.6,-4.8),
-        (- 7.9,-5.6),
-        (- 7.2,-5.6),
-        (- 4.4,-5.6),
-        (- 3.5,-5.6),
+        (-12.1, -8.6),
+        (-12.1, -7.8),
+        (-12.1, -4.9),
+        (-12.1, -4.0),
+        (-10.7, -2.6),
+        (- 9.3, -2.6),
+        (- 8.6, -3.3),
+        (- 8.6, -4.0),
+        (- 8.6, -4.8),
+        (- 7.9, -5.6),
+        (- 7.2, -5.6),
+        (- 4.4, -5.6),
+        (- 3.5, -5.6),
     ],
 }
 
@@ -99,7 +99,7 @@ point_patterns = [
 point_ids = utils.hsorted(point_sets.keys()) + point_patterns
 
 
-def drawNurbs(points,degree,strategy,Clear=False):
+def drawNurbs(points, degree, strategy, Clear=False):
     if Clear:
         clear()
 
@@ -130,13 +130,13 @@ def close():
 def show():
     dialog.acceptData()
     res = dialog.results
-    export({'_Nurbs_data_':res})
+    export({'_Nurbs_data_': res})
     drawNurbs(**res)
 
 def showAll():
     dialog.acceptData()
     res = dialog.results
-    export({'_Nurbs_data_':res})
+    export({'_Nurbs_data_': res})
     for points in point_ids:
         print(res)
         res['points'] = points
@@ -153,7 +153,7 @@ def timeOut():
 
 
 data_items = [
-    _I('points', text='Point set', choices=point_ids ),
+    _I('points', text='Point set', choices=point_ids),
     _I('degree', 3),
     _I('strategy', 0.5),
     _I('Clear', True),
@@ -163,7 +163,7 @@ data_items = [
 def run():
     global dialog
     clear()
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
     linewidth(2)
     flat()
 

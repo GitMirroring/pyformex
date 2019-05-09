@@ -37,13 +37,13 @@ from pyformex.gui.draw import *
 
 from numpy.random import rand
 
-setDrawOptions({'clear':True, 'bbox':'auto'})
-linewidth(2) # The linewidth option is not working nyet
+setDrawOptions({'clear': True, 'bbox': 'auto'})
+linewidth(2)  # The linewidth option is not working nyet
 
-geom_mode = [ 'Formex', 'Mesh' ]
-plexitude = [ 1, 2, 3, 4, 5, 6, 8 ]
-element_type = [ 'auto', 'tet4', 'wedge6', 'hex8' ]
-color_mode = [ 'none', 'single', 'element', 'vertex' ]
+geom_mode = ['Formex', 'Mesh']
+plexitude = [1, 2, 3, 4, 5, 6, 8]
+element_type = ['auto', 'tet4', 'wedge6', 'hex8']
+color_mode = ['none', 'single', 'element', 'vertex']
 
 # The points used for a single element of plexitude 1..8
 Points = {

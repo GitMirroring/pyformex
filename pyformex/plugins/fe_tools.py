@@ -49,10 +49,10 @@ class IsotropicElasticity(object):
        E, G, nu, K, lmbda, mu, D
     """
 
-    def __init__(self,E=None,G=None,nu=None,K=None,lmbda=None,mu=None,D=None):
+    def __init__(self, E=None, G=None, nu=None, K=None, lmbda=None, mu=None, D=None):
 
         # convert None values to float
-        E,G,nu,K,lmbda,mu,D = [ float(var) if var is not None else None for var in  [E,G,nu,K,lmbda,mu,D] ]
+        E, G, nu, K, lmbda, mu, D = [float(var) if var is not None else None for var in  [E, G, nu, K, lmbda, mu, D]]
 
         if G is None and mu is not None:
             G = mu
@@ -95,7 +95,7 @@ class IsotropicElasticity(object):
         if K is not None:
             G = (3.*K*E)/(9*K-E)
 
-        self._E, self._G = E,G
+        self._E, self._G = E, G
 
 
     @property
@@ -120,7 +120,7 @@ class IsotropicElasticity(object):
 
     @property
     def lmbda(self):
-        E,G = self._E,self._G
+        E, G = self._E, self._G
         return G*(E-2*G) / (3*G-E)
 
     @property
@@ -128,7 +128,7 @@ class IsotropicElasticity(object):
         return self._G
 
     def __str__(self):
-        return "E = %s; G=mu=%s; nu=%s; K=%s; lmbda=%s; D=%s" % (self.E,self.G,self.nu,self.K,self.lmbda,self.D)
+        return "E = %s; G=mu=%s; nu=%s; K=%s; lmbda=%s; D=%s" % (self.E, self.G, self.nu, self.K, self.lmbda, self.D)
 
 
 class UniaxialStrain(object):
@@ -154,10 +154,10 @@ class UniaxialStrain(object):
     Internally, the data are stored as stretch values.
     """
 
-    def __init__(self,data,type):
+    def __init__(self, data, type):
         """Initialize the UniaxialStrain"""
 
-        data = checkArray(data,shape=(-1,),kind='f')
+        data = checkArray(data, shape=(-1,), kind='f')
         if type == 'nominal':
             data = data + 1.
         elif type == 'log':
@@ -186,11 +186,11 @@ class UniaxialStrain(object):
 
     def green(self):
         """Return the strain data as Green strains"""
-        return 0.5 * ( self.data * self.data - 1.0 )
+        return 0.5 * (self.data * self.data - 1.0)
 
     def almansi(self):
         """Return the strain data as Almansi strains"""
-        return 0.5 * ( 1. - 1. / (self.data * self.data) )
+        return 0.5 * (1. - 1. / (self.data * self.data))
 
 
 class UniaxialStress(object):
@@ -221,12 +221,12 @@ class UniaxialStress(object):
     Internally, the data are stored as Cauchy stress.
     """
 
-    def __init__(self,data,type,strain,straintype=None):
+    def __init__(self, data, type, strain, straintype=None):
         """Initialize the UniaxialStress"""
 
-        data = checkArray(data,shape=(-1,),kind='f')
-        if not isinstance(strain,UniaxialStrain):
-            strain = UniaxialStrain(strain,straintype)
+        data = checkArray(data, shape=(-1,), kind='f')
+        if not isinstance(strain, UniaxialStrain):
+            strain = UniaxialStrain(strain, straintype)
         stretch = strain.stretch()
         if type == 'nominal':
             data = data * stretch
@@ -249,7 +249,7 @@ class UniaxialStress(object):
 
 
 # maybe move this to the amplitude class?
-def smoothAmp(a,n=50):
+def smoothAmp(a, n=50):
     """ Compute a single abaqus smooth amplitude.
 
     Parameters:
@@ -257,13 +257,13 @@ def smoothAmp(a,n=50):
     -`n`: int. number of of intervals for the time variable
     """
 
-    tc=np.linspace(a[0,0],a[1,0],n)
-    eps=(tc-a[0,0])/ (a[1,0]-a[0,0])
-    amp= a[0,1] + (a[1,1]-a[0,1]) *  eps**3 * (10.-15.*eps+6.*eps**2.)
-    return np.column_stack([tc,amp])
+    tc=np.linspace(a[0, 0], a[1, 0], n)
+    eps=(tc-a[0, 0])/ (a[1, 0]-a[0, 0])
+    amp= a[0, 1] + (a[1, 1]-a[0, 1]) *  eps**3 * (10.-15.*eps+6.*eps**2.)
+    return np.column_stack([tc, amp])
 
 
-def ampSequence(a,n=100,f=smoothAmp):
+def ampSequence(a, n=100, f=smoothAmp):
     """ Compute a final amplitude from a sequence of amplitudes.
 
     Parameters:
@@ -272,13 +272,13 @@ def ampSequence(a,n=100,f=smoothAmp):
     -`f`: function of the amplitude
     """
 
-    amp= np.empty((0,2))
+    amp= np.empty((0, 2))
     for i  in range(len(a)-1):
-        amp=np.concatenate([amp,f(a[i:i+2],n=n)],axis=0)
+        amp=np.concatenate([amp, f(a[i:i+2], n=n)], axis=0)
     return amp
 
 
-def transverseShear(E,nu,c,type='generalized'):
+def transverseShear(E, nu, c, type='generalized'):
     """ Compute the shear stiffness for beam and shell element theory
     for a homogeneous beams/shells made of a linear, orthotropic elastic material.
 
@@ -298,31 +298,31 @@ def transverseShear(E,nu,c,type='generalized'):
     sections and returns a list [shear stiffness, shear stiffness,  slenderness compensation factor ]
     (See abaqus documentation for meanings and usage).
     """
-    k = {'arbitrary':1.0,\
-        'box':0.44,\
-        'circular':0.89,\
-        'elbow':0.85,\
-        'generalized':1.0,\
-        'hexagonal':0.53,\
-        'i' :0.44,\
-        't' :0.44,\
-        'l':1.0,\
-        'meshed':1.0,\
-        'nonlinear':1.0,\
-        'pipe':0.53,\
-        'rectangular':0.85,\
-        'thick pipe1':0.53,\
-        'thick pipe2':0.89,\
-        'trapezoidal':0.822,\
+    k = {'arbitrary': 1.0,\
+        'box': 0.44,\
+        'circular': 0.89,\
+        'elbow': 0.85,\
+        'generalized': 1.0,\
+        'hexagonal': 0.53,\
+        'i': 0.44,\
+        't': 0.44,\
+        'l': 1.0,\
+        'meshed': 1.0,\
+        'nonlinear': 1.0,\
+        'pipe': 0.53,\
+        'rectangular': 0.85,\
+        'thick pipe1': 0.53,\
+        'thick pipe2': 0.89,\
+        'trapezoidal': 0.822,\
         'shell': 5/6.}
 
     if np.asarray(E).size == 1:
-        E = [E,E]
+        E = [E, E]
 
     sh = []
     for  em in E:
-        G = IsotropicElasticity(E=em,nu=nu).G
-        sh.append(k[type]*c*G) # Actual transverse shear stiffness
+        G = IsotropicElasticity(E=em, nu=nu).G
+        sh.append(k[type]*c*G)  # Actual transverse shear stiffness
 
     if type != 'shell':
         sh.append(k[type]/(2.*(1.+nu)))  # default slenderness compensation factor, has sense only for beam elements

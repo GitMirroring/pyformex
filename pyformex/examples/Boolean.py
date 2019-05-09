@@ -38,7 +38,7 @@ from pyformex.connectivity import connectedLineElems
 from pyformex.trisurface import fillBorder
 
 
-def splitAlongPath(path,mesh,atol=0.0):
+def splitAlongPath(path, mesh, atol=0.0):
     '''
     Given split mesh into opposite regions along a closed path matching coords of mesh
     '''
@@ -59,7 +59,7 @@ def drawResults(**res):
         I = F.boolean(G, op, verbose=verbose)
         if split:
             path = F.intersection(G, verbose=verbose)
-            I = splitAlongPath(path.toMesh(), I.fuse(atol=0).compact()) # with atol = 0 removes repeted nodes which may results after boolean operation
+            I = splitAlongPath(path.toMesh(), I.fuse(atol=0).compact())  # with atol = 0 removes repeted nodes which may results after boolean operation
     else:
         I = F.intersection(G, verbose=verbose)
     clear()
@@ -107,11 +107,11 @@ def run():
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
     F = TriSurface(F).setProp(3).close(method='planar').fixNormals().fuse().compact()
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
-    export({'F':F,'G':G})
+    export({'F': F, 'G': G})
     draw([F, G])
 
     _items =\
-        [ _I('op', text='Operation', choices=[
+        [_I('op', text='Operation', choices=[
             '+ (Union)',
             '- (Difference)',
             '* Intersection',
@@ -122,7 +122,7 @@ def run():
         ]
     _enablers = [('op', '+ (Union)', 'split'),
         ('op', '- (Difference)', 'split'),
-        ('op', '* Intersection', 'split'),]
+        ('op', '* Intersection', 'split'), ]
 
     dialog = Dialog(
         items=_items,

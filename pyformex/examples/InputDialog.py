@@ -91,7 +91,7 @@ input_special = [
         _I('point4', [0., 0., 0.], itemtype='point'),
         _I('point5', [0., 0., 0.], itemtype='point'),
        ], maxwidth=500),
-    _I('final text',''),
+    _I('final text', ''),
     ]
 
 input_tabgroup = [
@@ -159,7 +159,7 @@ def run():
                     caption='InputDialog',
                     actions = [('Close', close), ('Show', show)],
                     default='Show',
-                    scroll=True, size=(0.75,0.85)
+                    scroll=True, size=(0.75, 0.85)
     )
 
     # Examples style requires a timeout action

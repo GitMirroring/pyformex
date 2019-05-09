@@ -48,23 +48,23 @@ class FontOutline(object):
     """A class for font outlines.
 
     """
-    def __init__(self,filename,size):
+    def __init__(self, filename, size):
         """Initialize a FontTexture"""
         #Geometry.__init__(self)
-        print("Creating FontTexture(%s) in size %s" % (filename,size))
+        print("Creating FontTexture(%s) in size %s" % (filename, size))
         face = ft.Face(str(filename))
         face.set_char_size(int(size*64))
         if not face.is_fixed_width:
             raise RuntimeError("Font is not monospace")
         self.face = face
 
-    def outline(self,c):
+    def outline(self, c):
         """Return the outlines for glyph i"""
-        self.face.load_char( c, ft.FT_LOAD_RENDER | ft.FT_LOAD_FORCE_AUTOHINT )
+        self.face.load_char(c, ft.FT_LOAD_RENDER | ft.FT_LOAD_FORCE_AUTOHINT)
         return self.face.glyph.outline
 
 
-def pointsToContour(points,tags):
+def pointsToContour(points, tags):
     if tags[0] & 1 == 0:
         raise ValueError("First point should be on curve!")
     elems = []
@@ -74,17 +74,17 @@ def pointsToContour(points,tags):
         if elem:
             elem.append(i)
             if len(elem) > 4:
-                raise ValueError("Too many points (%s) in stroke %s" % (len(elem),len(elems)))
+                raise ValueError("Too many points (%s) in stroke %s" % (len(elem), len(elems)))
             elems.append(elem)
 
-    for i,t in enumerate(tags):
+    for i, t in enumerate(tags):
         if t & 1:
             store()
             elem = []
         elem.append(i)
     i = 0
     store()
-    return Contour(Coords(points),elems)
+    return Contour(Coords(points), elems)
 
 
 def outlineToCurve(outline):
@@ -92,7 +92,7 @@ def outlineToCurve(outline):
     i = 0
     for k in outline.contours:
         j = k+1
-        C = pointsToContour(outline.points[i:j],outline.tags[i:j])
+        C = pointsToContour(outline.points[i:j], outline.tags[i:j])
         print(C.elems)
         i = j
         out.append(C)
@@ -106,7 +106,7 @@ def drawChar(c):
     C = O[0]
     print("nparts: %s" % C.nparts)
     print(C.stroke((C.nparts)-1))
-    draw(O,clear=True)
+    draw(O, clear=True)
     #draw(C.approx())
     X = Coords(CO.points)
     draw(X)
@@ -119,7 +119,7 @@ def callback(item):
 
 def setFont(default):
     global font
-    font = FontOutline(default,24)
+    font = FontOutline(default, 24)
 
 
 def run():
@@ -127,10 +127,10 @@ def run():
     default = utils.defaultMonoFont()
     setFont(default)
 
-    choices = [ chr(i) for i in range(32,127) ]
+    choices = [chr(i) for i in range(32, 127)]
     res = askItems([
-        _I('font',choices=fonts,value=default,onselect=setFont),
-        _I('char',itemtype='hpush',choices=choices,value='@',func=callback,count=16),
+        _I('font', choices=fonts, value=default, onselect=setFont),
+        _I('char', itemtype='hpush', choices=choices, value='@', func=callback, count=16),
         ])
     if not res:
         return

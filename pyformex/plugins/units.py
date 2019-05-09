@@ -90,7 +90,7 @@ class UnitsSystem(object):
 
     """
 
-    def __init__(self,system='international'):
+    def __init__(self, system='international'):
         self.units = self.Predefined(system)
         self.units['model'] = 'm'
         self.units['problem'] = 'international'
@@ -168,7 +168,7 @@ class UnitsSystem(object):
         returns: ``['m', 'kg', 'float']``
         """
         if isinstance(ent, list):
-            return [ self.Get(e) for e in ent ]
+            return [self.Get(e) for e in ent]
         else:
             if ent in self.units:
                 return self.units[ent]

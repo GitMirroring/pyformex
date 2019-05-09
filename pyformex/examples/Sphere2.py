@@ -59,7 +59,7 @@ def run():
         clear()
         bb = bbox([b, s])
         draw(b, bbox=bb, wait=False)
-        draw(s, bbox=bb)#,color='random')
+        draw(s, bbox=bb)  # ,color='random')
         nx = int(m*nx)
         ny = int(m*ny)
         sleep(2)

@@ -126,7 +126,7 @@ def esetName(p):
 ## and should be written to file by the caller.
 ###############################################
 
-def fmtData2d(data,linesep='\n'):
+def fmtData2d(data, linesep='\n'):
     """Format 2D data.
 
     `data`: list.
@@ -144,7 +144,7 @@ def fmtData2d(data,linesep='\n'):
     return linesep.join([fmtData1d(d) for d in data])
 
 
-def fmtData(data,linesep='\n'):
+def fmtData(data, linesep='\n'):
     """Format the data section
 
     If data is a list of tuples, or data is a 2D array, each item/row of
@@ -162,13 +162,13 @@ def fmtData(data,linesep='\n'):
     3, 4.0, last
 
     """
-    if (isinstance(data,list) and isinstance(data[0],tuple)) or (isinstance(data,ndarray) and data.ndim==2) :
-        return fmtData2d(data,linesep=linesep)
+    if (isinstance(data, list) and isinstance(data[0], tuple)) or (isinstance(data, ndarray) and data.ndim==2):
+        return fmtData2d(data, linesep=linesep)
     else:
-        return fmtData1d(data,linesep=linesep)
+        return fmtData1d(data, linesep=linesep)
 
 
-def fmtKeyword(keyword,options='',data=None,extra='',*args,**kargs):
+def fmtKeyword(keyword, options='', data=None, extra='', *args, **kargs):
     """Format any keyword block in INP file.
 
     - `keyword`: string, keyword command, possibly including options
@@ -186,7 +186,7 @@ def fmtKeyword(keyword,options='',data=None,extra='',*args,**kargs):
 
     """
     out = '*'
-    out += ', '.join([ str(v).upper() for v in (keyword,) + args ])
+    out += ', '.join([str(v).upper() for v in (keyword,) + args])
     if kargs:
         out += fmtOptions(**kargs)
     if options:
@@ -207,13 +207,13 @@ def fmtKeyword(keyword,options='',data=None,extra='',*args,**kargs):
     return out
 
 
-def fmtOption(key,value):
+def fmtOption(key, value):
     """Format a single option.
 
     """
-    key = key.replace('_',' ').upper()
+    key = key.replace('_', ' ').upper()
     value = "=%s" % value if value else ''
-    return ", %s%s" % (key,value)
+    return ", %s%s" % (key, value)
 
 
 def fmtOptions(**kargs):
@@ -238,7 +238,7 @@ def fmtOptions(**kargs):
     , VAR A=123.0, VAR B=123., VAR C
 
     """
-    return ''.join([ fmtOption(k,v) for k,v in kargs.items() ])
+    return ''.join([fmtOption(k, v) for k, v in kargs.items()])
 
 
 class Command(object):
@@ -286,16 +286,16 @@ class Command(object):
       <BLANKLINE>
 
     """
-    def __init__(self,cmd,*args,**kargs):
+    def __init__(self, cmd, *args, **kargs):
         """Initialize the Command"""
         self.cmd = '*' + str(cmd).upper()
         self.data = None
         self.options = ''
         self.extra = ''
-        self.add(*args,**kargs)
+        self.add(*args, **kargs)
 
 
-    def add(self,*args,**kargs):
+    def add(self, *args, **kargs):
         """Add more parts to the Command.
 
         This method takes all the parameters as the initializer,
@@ -311,7 +311,7 @@ class Command(object):
         if 'options' in kargs:
             options = kargs['options']
             del kargs['options']
-            if isinstance(options,str):
+            if isinstance(options, str):
                 if len(options) > 0 and options[0] != ',':
                     self.options += ', '
                 self.options += options
@@ -319,12 +319,12 @@ class Command(object):
         if 'extra' in kargs:
             extra = kargs['extra']
             del kargs['extra']
-            if isinstance(extra,str):
+            if isinstance(extra, str):
                 self.extra += extra
 
         if args:
             self.cmd += ', '
-            self.cmd += ', '.join([ str(v).upper() for v in args ])
+            self.cmd += ', '.join([str(v).upper() for v in args])
         if kargs:
             self.cmd += fmtOptions(**kargs)
 
@@ -383,7 +383,7 @@ def fmtComment(text=None):
     <BLANKLINE>
 
     """
-    out = utils.prefixText(utils.versaText(text),"**")
+    out = utils.prefixText(utils.versaText(text), "**")
     if not out.endswith('\n'):
         out += '\n'
     return out
@@ -569,7 +569,7 @@ def fmtMaterial(mat):
     if set(mat.keys()) == {'name'}:
         return ''
 
-    out = Command('MATERIAL',name=mat.name).out
+    out = Command('MATERIAL', name=mat.name).out
 
     #print(type(mat))
     #print(mat.default_factory)
@@ -578,8 +578,8 @@ def fmtMaterial(mat):
         out += Command('USER DEFINED FIELD').out
 
     if mat.depvar is not None:
-        data = [ (mat.depvar[0],)] + mat.depvar[1:]
-        out += Command('DEPVAR',data=data).out
+        data = [(mat.depvar[0],)] + mat.depvar[1:]
+        out += Command('DEPVAR', data=data).out
 
     # Default elasticity type
     if mat.elasticity is None:
@@ -621,7 +621,7 @@ def fmtMaterial(mat):
                 print('For hyperelastic material, %s model, the number of constants is not checked' % model)
 
             if mconst != nconst:
-                raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst,mconst,model))
+                raise ValueError("Wrong number of material constants (%s) for order (%s) of hyperelastic material, %s model" % (nconst, mconst, model))
 
         # add the temperature constant
 
@@ -629,21 +629,21 @@ def fmtMaterial(mat):
                 temp = 0.0
             else:
                 temp = float(mat.temp)
-            constants = np.concatenate([constants,[temp]])
+            constants = np.concatenate([constants, [temp]])
 
-        cmd = Command('HYPERELASTIC',mat.model)
+        cmd = Command('HYPERELASTIC', mat.model)
         if order is not None:
             cmd.add(N=order)
         if mat.testdata is not None:
             cmd.add(TEST_DATA_INPUT='')
 
     elif elasticity == 'anisotropic hyperelastic':
-        cmd = Command('ANISOTROPIC HYPERELASTIC',mat.model)
+        cmd = Command('ANISOTROPIC HYPERELASTIC', mat.model)
         if mat.localdir is not None:
             cmd.add(LOCAL_DIRECTIONS=mat.localdir)
 
     elif elasticity == 'user':
-        cmd = Command('USER MATERIAL',CONSTANTS=len(constants))
+        cmd = Command('USER MATERIAL', CONSTANTS=len(constants))
 
     elif elasticity is not None:
         cmd = Command(elasticity)
@@ -658,23 +658,23 @@ def fmtMaterial(mat):
 
     if elasticity == 'hyperelastic':
         if mat.testdata is not None:
-            cmd = Command('%s TEST DATA'%mat.testdata[0],data=mat.testdata[1])
+            cmd = Command('%s TEST DATA'%mat.testdata[0], data=mat.testdata[1])
             if len(mat.testdata) == 3:
                 cmd.add(SMOOTH=mat.testdata[2])
             out += cmd.out
 
 
     if mat.density is not None:
-        out += Command('DENSITY',data=[float(mat.density)]).out
+        out += Command('DENSITY', data=[float(mat.density)]).out
 
     if mat.plastic is not None:
         mat.plastic = asarray(mat.plastic)
         if mat.plastic.ndim != 2:
             raise ValueError("Plastic data should be 2-dim array")
-        out += Command('PLASTIC',data=mat.plastic).out
+        out += Command('PLASTIC', data=mat.plastic).out
 
     if mat.damping is not None:
-        alpha,beta = mat.damping
+        alpha, beta = mat.damping
         cmd = Command('DAMPING')
         if alpha:
             cmd.add(ALPHA=alpha)
@@ -817,7 +817,7 @@ element_library = dict(
         'C3D8', 'C3D8I', 'C3D8H', 'C3D8R', 'C3D8RH', 'C3D10',
         'C3D10H', 'C3D10M', 'C3D10MH',
         'C3D15', 'C3D15H',
-        'C3D20', 'C3D20H', 'C3D20R', 'C3D20RH',],
+        'C3D20', 'C3D20H', 'C3D20R', 'C3D20RH', ],
     rigid = [
         'R2D2', 'RB2D2', 'RB3D2', 'RAX2', 'R3D3', 'R3D4',
         ],
@@ -826,7 +826,7 @@ element_library = dict(
 
 def elementClass(eltype):
     """Find the general element class for Abaqus eltype"""
-    for k,v in element_library.items():
+    for k, v in element_library.items():
         if eltype.upper() in v:
             return k
     return ''
@@ -839,7 +839,7 @@ def elementClass(eltype):
 #########################################################
 
 
-def fmtSolidSection(section ,setname):
+def fmtSolidSection(section, setname):
     """Format a solid section for the named element set.
 
     Parameters:
@@ -865,12 +865,12 @@ def fmtSolidSection(section ,setname):
       <BLANKLINE>
 
     """
-    cmd = Command('SOLID SECTION',ELSET=setname,MATERIAL=section.matname,options=section.options,extra=section.extra)
+    cmd = Command('SOLID SECTION', ELSET=setname, MATERIAL=section.matname, options=section.options, extra=section.extra)
 
     if section.orientation is not None:
         cmd.add(ORIENTATION=section.orientation.name)
     if section.thickness is not None:
-        cmd.add(data=[ float(section.thickness) ])
+        cmd.add(data=[float(section.thickness)])
 
     return cmd.out
 
@@ -891,7 +891,7 @@ def fmtShellSection(section, setname):
     - poisson (opt): ?? CLASH WITH MATERIAL ??
     - thicknessmodulus (opt):
     """
-    cmd = Command('SHELL SECTION',ELSET=setname,MATERIAL=section.matname,options=section.options,extra=section.extra)
+    cmd = Command('SHELL SECTION', ELSET=setname, MATERIAL=section.matname, options=section.options, extra=section.extra)
 
     if section.offset is not None:
         cmd.add(offset=section.offset)
@@ -900,12 +900,12 @@ def fmtShellSection(section, setname):
     if section.poisson is not None:
         cmd.add(poisson=float(section.poisson))
     if section.thickness is not None:
-        cmd.add(data=[ float(section.thickness) ])
+        cmd.add(data=[float(section.thickness)])
 
     out = cmd.out
 
     if section.transverseshearstiffness is not None:
-        out += Command('TRANSVERSE SHEAR STIFFNESS',data=section.transverseshearstiffness).out
+        out += Command('TRANSVERSE SHEAR STIFFNESS', data=section.transverseshearstiffness).out
 
     return out
 
@@ -920,7 +920,7 @@ def fmtMembraneSection(section, setname):
     - thickness: float
 
     """
-    cmd = Command('MEMBRANE SECTION',ELSET=setname,MATERIAL=section.matname,data = [ float(section.thickness) ],options=section.options,extra=section.extra)
+    cmd = Command('MEMBRANE SECTION', ELSET=setname, MATERIAL=section.matname, data = [float(section.thickness)], options=section.options, extra=section.extra)
     return cmd.out
 
 
@@ -934,7 +934,7 @@ def fmtSurfaceSection(section, setname):
     - density (opt): float
 
     """
-    cmd = Command('SURFACE SECTION',ELSET=setname)
+    cmd = Command('SURFACE SECTION', ELSET=setname)
     if section.density:
         cmd.add(density=float(section.density))
     return cmd.out
@@ -966,7 +966,7 @@ def fmtBeamSection(section, setname):
     if section.matname is None:
         return fmtGeneralBeamSection(section, setname)
 
-    cmd = Command('BEAM SECTION',ELSET=setname,MATERIAL=section.matname,SECTION=section.sectiontype,data=section.data,options=section.options,extra=section.extra)
+    cmd = Command('BEAM SECTION', ELSET=setname, MATERIAL=section.matname, SECTION=section.sectiontype, data=section.data, options=section.options, extra=section.extra)
 
     if section.poisson is not None:
         cmd.add(POISSON=section.poisson)
@@ -974,7 +974,7 @@ def fmtBeamSection(section, setname):
     out = cmd.out
 
     if section.transverseshearstiffness is not None:
-        out += Command('TRANSVERSE SHEAR STIFFNESS',data=section.transverseshearstiffness).out
+        out += Command('TRANSVERSE SHEAR STIFFNESS', data=section.transverseshearstiffness).out
 
     return out
 
@@ -1026,11 +1026,11 @@ def fmtGeneralBeamSection(section, setname):
     sectiontype = section.sectiontype.upper()
     if section.data is None:
         if sectiontype == 'CIRC':
-            data = ( section.radius, )
+            data = (section.radius, )
         elif sectiontype == 'RECT':
-            data = ( section.width, section.height)
+            data = (section.width, section.height)
         elif sectiontype == 'GENERAL':
-            data = ( section.cross_section, section.moment_inertia_11, section.moment_inertia_12, section.moment_inertia_22, section.torsional_constant )
+            data = (section.cross_section, section.moment_inertia_11, section.moment_inertia_12, section.moment_inertia_22, section.torsional_constant)
         else:
             raise ValueError("For sectiontype '%s', a data field should be specified.")
         data = [data]
@@ -1038,17 +1038,17 @@ def fmtGeneralBeamSection(section, setname):
         if section.orientation is not None:
             data.append(section.orientation)
         else:
-            data.append( (' ',) )
+            data.append((' ',))
 
         if section.shear_modulus is None and section.poisson_ratio is not None:
             section.shear_modulus = section.young_modulus / 2. / (1.+float(section.poisson_ratio))
-        data.append( (section.young_modulus, section.shear_modulus) )
+        data.append((section.young_modulus, section.shear_modulus))
 
     else:
         # User should specify all data
         data = section.data
 
-    cmd = Command('BEAM GENERAL SECTION',ELSET=setname,SECTION=sectiontype,data=data,options=section.options,extra=section.extra)
+    cmd = Command('BEAM GENERAL SECTION', ELSET=setname, SECTION=sectiontype, data=data, options=section.options, extra=section.extra)
 
     if section.density:
         cmd.add(density=section.density)
@@ -1056,12 +1056,12 @@ def fmtGeneralBeamSection(section, setname):
     out = cmd.out
 
     if section.transverseshearstiffness is not None:
-        out += Command('TRANSVERSE SHEAR STIFFNESS',data=[section.transverseshearstiffness]).out
+        out += Command('TRANSVERSE SHEAR STIFFNESS', data=[section.transverseshearstiffness]).out
 
     return out
 
 
-def fmtFrameSection(section,setname):
+def fmtFrameSection(section, setname):
     """Format a frame section for the named element set.
 
     Parameters: see `func:fmtSolidSection`.
@@ -1098,7 +1098,7 @@ def fmtFrameSection(section,setname):
     sectiontype = section.sectiontype.upper()
     if section.data is None:
         if sectiontype == 'GENERAL':
-            data = ( section.cross_section, section.moment_inertia_11, section.moment_inertia_12, section.moment_inertia_22, section.torsional_constant )
+            data = (section.cross_section, section.moment_inertia_11, section.moment_inertia_12, section.moment_inertia_22, section.torsional_constant)
         else:
             raise ValueError("For sectiontype '%s', a data field should be specified.")
         data = [data]
@@ -1106,27 +1106,27 @@ def fmtFrameSection(section,setname):
         if section.orientation is not None:
             data.append(section.orientation)
         else:
-            data.append( (' ',) )
+            data.append((' ',))
 
         if section.shear_modulus is None and section.poisson_ratio is not None:
             section.shear_modulus = section.young_modulus / 2. / (1.+float(section.poisson_ratio))
-        data.append( (section.young_modulus, section.shear_modulus) )
+        data.append((section.young_modulus, section.shear_modulus))
 
     else:
         # User should specify all data
         data = section.data
 
-    cmd = Command('FRAME SECTION',ELSET=setname,SECTION=sectiontype,data=data,options=section.options,extra=section.extra)
+    cmd = Command('FRAME SECTION', ELSET=setname, SECTION=sectiontype, data=data, options=section.options, extra=section.extra)
 
     if section.density:
         cmd.add(density=float(section.density))
     if section.yield_stress:
-        cmd.add('plastic defaults',yield_stress=float(section.yield_stress))
+        cmd.add('plastic defaults', yield_stress=float(section.yield_stress))
 
     return cmd.out
 
 
-def fmtTrussSection(section,setname):
+def fmtTrussSection(section, setname):
     """Format a truss section for the named element set.
 
     Parameters: see `func:fmtSolidSection`.
@@ -1160,7 +1160,7 @@ def fmtTrussSection(section,setname):
     else:
         cross_section = float(section.cross_section)
 
-    cmd = Command('SOLID SECTION',ELSET=setname,MATERIAL=section.matname,data=[cross_section],options=section.options,extra=section.extra)
+    cmd = Command('SOLID SECTION', ELSET=setname, MATERIAL=section.matname, data=[cross_section], options=section.options, extra=section.extra)
     return cmd.out
 
 
@@ -1177,7 +1177,7 @@ def fmtConnectorSection(section, setname):
     - elimination (opt): 'NO' (default), 'YES'
 
     """
-    cmd = Command('CONNECTOR SECTION',ELSET=setname,data=[section.sectiontype],options=section.options,extra=section.extra)
+    cmd = Command('CONNECTOR SECTION', ELSET=setname, data=[section.sectiontype], options=section.options, extra=section.extra)
 
     if section.behavior is not None:
         cmd.add(behavior=section.behavior)
@@ -1202,7 +1202,7 @@ def fmtSpringOrDashpot(eltype, section, setname):
       per relative velocity.
 
     """
-    cmd = Command(eltype,elset=setname,data=['\n%s' % float(section.stiffness)],options=section.options,extra=section.extra)
+    cmd = Command(eltype, elset=setname, data=['\n%s' % float(section.stiffness)], options=section.options, extra=section.extra)
     return cmd.out
 
 
@@ -1216,7 +1216,7 @@ def fmtDashpotSection(section, setname):
     return fmtSpringOrDashpot("DASHPOT", section, setname)
 
 
-def fmtMassSection(section,setname):
+def fmtMassSection(section, setname):
     """Format a section of type mass.
 
     Parameters: see `func:fmtSolidSection`
@@ -1226,11 +1226,11 @@ def fmtMassSection(section,setname):
     - mass: float: mass magnitude
 
     """
-    cmd = Command('MASS',elset=setname,data=[float(section.mass)],options=section.options,extra=section.extra)
+    cmd = Command('MASS', elset=setname, data=[float(section.mass)], options=section.options, extra=section.extra)
     return cmd.out
 
 
-def fmtInertiaSection(section,setname):
+def fmtInertiaSection(section, setname):
     """Format a section of type inertia.
 
     Parameters: see `func:fmtSolidSection`
@@ -1240,11 +1240,11 @@ def fmtInertiaSection(section,setname):
     - inertia: list of six floats: [I11, I22, I33, I12, I13, I23]
 
     """
-    cmd = Command('ROTARY INERTIA',elset=setname,data=[float(v) for v in section.inertia],options=section.options,extra=section.extra)
+    cmd = Command('ROTARY INERTIA', elset=setname, data=[float(v) for v in section.inertia], options=section.options, extra=section.extra)
     return cmd.out
 
 
-def fmtRigidSection(section,setname):
+def fmtRigidSection(section, setname):
     """Format rigid body sectiontype.
 
     Parameters: see `func:fmtSolidSection`
@@ -1260,7 +1260,7 @@ def fmtRigidSection(section,setname):
     if isInt(refnode):
         refnode += + 1  # increment for Abaqus base 1 node numbering
 
-    cmd = Command('RIGID BODY',elset=setname,refnode=section.refnode,options=section.options,extra=section.extra)
+    cmd = Command('RIGID BODY', elset=setname, refnode=section.refnode, options=section.options, extra=section.extra)
     if section.density is not None:
         cmd.add(density=section.density)
     if section.thickness is not None:
@@ -1275,13 +1275,13 @@ def fmtRigidSection(section,setname):
 #########################################################
 
 
-def fmtTransform(csys,setname):
+def fmtTransform(csys, setname):
     """Format a coordinate transfor for the given set.
 
     - `setname` is the name of a node set
     - `csys` is a CoordSystem.
     """
-    cmd = Command('TRANSFORM',nset=setname,type=csys.sys,data=csys.data)
+    cmd = Command('TRANSFORM', nset=setname, type=csys.sys, data=csys.data)
     return cmd.out
 
 
@@ -1309,7 +1309,7 @@ def fmtOrientation(prop):
                 data += tuple(p.b)
         else:
             data=p.data
-        out += fmtKeyword(cmd,options=p.options, data=data, extra=p.extra)
+        out += fmtKeyword(cmd, options=p.options, data=data, extra=p.extra)
 
     return out
 
@@ -1368,9 +1368,9 @@ def fmtSurface(prop):
         cmd = "SURFACE, NAME=%s" % (p.name)
         if p.surftype:
             cmd += ", TYPE=%s" % (p.surftype)
-        out += fmtKeyword(cmd,options=p.options)
-        if isinstance(p.set,str):
-            p.set = asarray([p.set]) # handles single string for set name
+        out += fmtKeyword(cmd, options=p.options)
+        if isinstance(p.set, str):
+            p.set = asarray([p.set])  # handles single string for set name
         for i, e in enumerate(p.set):
             if e.dtype.kind != 'S':
                 e += 1
@@ -1424,7 +1424,7 @@ def fmtSurfaceInteraction(prop):
     out = ''
     for p in prop:
 
-        if type(p) != Interaction: # Kept for compatibility, working with example in fmtContactPair
+        if type(p) != Interaction:  # Kept for compatibility, working with example in fmtContactPair
             out += "*Surface Interaction, name=%s\n" % (p.name)
             if p.cross_section is not None:
                 out += "%s\n" % p.cross_section
@@ -1434,7 +1434,7 @@ def fmtSurfaceInteraction(prop):
                 else:
                     out += "*FRICTION\n%s\n" % float(p.friction)
 
-        else: # changed on 040216, NOT yet working with all option (see example in fmtContactPair)
+        else:  # changed on 040216, NOT yet working with all option (see example in fmtContactPair)
             # deepcopy of propertyDB with interaction fails
             out += "*Surface Interaction, name=%s\n" % (p.name)
             if p.cross_section is not None:
@@ -1533,20 +1533,20 @@ def fmtContact(prop):
 
     if contact=='GENERAL':
 
-        out = fmtKeyword('CONTACT',prop.options)
-        out += fmtKeyword('CONTACT INCLUSIONS',data=prop.include)
+        out = fmtKeyword('CONTACT', prop.options)
+        out += fmtKeyword('CONTACT INCLUSIONS', data=prop.include)
         if 'exclude' in prop:
-            out += fmtKeyword('CONTACT EXCLUSIONS',data=prop.exclude)
+            out += fmtKeyword('CONTACT EXCLUSIONS', data=prop.exclude)
         data = prop.include
-        if not isinstance(data,list):
-            data = [ data ]
-        data = [ d + (prop.interaction,) for d in data ]
-        out += fmtKeyword('CONTACT PROPERTY ASSIGNMENT',data=data)
+        if not isinstance(data, list):
+            data = [data]
+        data = [d + (prop.interaction,) for d in data]
+        out += fmtKeyword('CONTACT PROPERTY ASSIGNMENT', data=data)
 
     elif contact=='PAIR':
 
         options = fmtOptions(interaction=prop.interaction)
-        out = fmtKeyword('CONTACT PAIR'+options,options=prop.options,data=prop.include)
+        out = fmtKeyword('CONTACT PAIR'+options, options=prop.options, data=prop.include)
 
     else:
         raise ValueError('Invalid value for contact parameter')
@@ -1728,15 +1728,15 @@ def fmtEquation(prop):
 
     """
     nofs = 1
-    data = [ (len(prop.equation),) ]
+    data = [(len(prop.equation),)]
     for i in prop.equation:
         if isInt(i[0]):
             node = i[0] + nofs
         else:
             node = i[0]
         dof = i[1] + 1
-        data.append( (node,dof,i[2]) )
-    cmd = Command('EQUATION',data=data)
+        data.append((node, dof, i[2]))
+    cmd = Command('EQUATION', data=data)
     return cmd.out
 
 
@@ -1748,7 +1748,7 @@ def fmtInertia(prop):
     - inertia : inertia tensor i11, i22, i33, i12, i13, i23
     - set : name of the element set on which inertia is applied
     """
-    cmd = Command('ROTARY INERTIA',elset=prop.name,data=prop.inertia)
+    cmd = Command('ROTARY INERTIA', elset=prop.name, data=prop.inertia)
     return cmd.out
 
 
@@ -1808,7 +1808,7 @@ def fmtBoundary(prop):
         for b in prop.bound:
             dof = b[0]+1
             data.append((setname, dof, dof, b[1]))
-    cmd = Command('BOUNDARY',data=data,options=prop.options,extra=prop.extra)
+    cmd = Command('BOUNDARY', data=data, options=prop.options, extra=prop.extra)
     if prop.op is not None:
         cmd.add(op=prop.op)
     if prop.ampl is not None:
@@ -1851,18 +1851,18 @@ def writeSection(fil, prop):
         section.matname = mat.name
 
     elclass = elementClass(eltype)
-    formatter = globals().get("fmt"+elclass.capitalize()+'Section',"fmtAnySection")
+    formatter = globals().get("fmt"+elclass.capitalize()+'Section', "fmtAnySection")
     if not callable(formatter):
         pf.warning('Sorry, element type %s is not yet supported' % eltype)
         return
 
-    fil.write(formatter(section,setname))
+    fil.write(formatter(section, setname))
 
 ## The following output sections with possibly
 ## large data sets are written directly to file
 ################################################
 
-def writeNodes(fil,nodes,name='Nall',nofs=1):
+def writeNodes(fil, nodes, name='Nall', nofs=1):
     """Write nodal coordinates.
 
     The nodes are added to the named node set.
@@ -1884,11 +1884,11 @@ def writeNodes(fil,nodes,name='Nall',nofs=1):
 # TODO: Shouldn't the key be the Abaqus element name??
 #
 AbqConnectivity = {
-    'tet10': (0,1,2,3,4,7,5,6,9,8)
+    'tet10': (0, 1, 2, 3, 4, 7, 5, 6, 9, 8)
     }
 
 
-def writeElems(fil,elems,type,name='Eall',eid=None,eofs=1,nofs=1):
+def writeElems(fil, elems, type, name='Eall', eid=None, eofs=1, nofs=1):
     """Write element group of given type.
 
     elems is the list with the element node numbers.
@@ -1911,7 +1911,7 @@ def writeElems(fil,elems,type,name='Eall',eid=None,eofs=1,nofs=1):
     writeSet(fil, 'ELSET', 'Eall', [name])
 
 
-def writeSet(fil,type,name,set,ofs=1):
+def writeSet(fil, type, name, set, ofs=1):
     """Write a named set of nodes or elements (type=NSET|ELSET)
 
     `set` : an ndarray. `set` can be a list of node/element numbers,
@@ -1926,7 +1926,7 @@ def writeSet(fil,type,name,set,ofs=1):
         for i in set:
             fil.write('%s\n' % i)
     else:
-        for i,j in enumerate(set+ofs):
+        for i, j in enumerate(set+ofs):
             fil.write("%d," % j)
             if not fl:
                 fl = True
@@ -1938,7 +1938,7 @@ def writeSet(fil,type,name,set,ofs=1):
 
 
 
-def writeDistribution(fil,prop):
+def writeDistribution(fil, prop):
     """Write a distribution table.
 
     Parameters:
@@ -1964,19 +1964,19 @@ def writeDistribution(fil,prop):
 
     """
 
-    nameTable = prop.name+'_TABLE' # automatically create a distribution table name
+    nameTable = prop.name+'_TABLE'  # automatically create a distribution table name
     cmd = 'DISTRIBUTION TABLE, NAME=%s' %nameTable
-    fil.write(fmtKeyword(cmd,data=prop.format))
+    fil.write(fmtKeyword(cmd, data=prop.format))
 
-    cmd = 'DISTRIBUTION, NAME=%s, LOCATION=%s, TABLE=%s'%(prop.name,prop.location,nameTable)
-    fil.write(fmtKeyword(cmd,options=prop.options,data=prop.table))
+    cmd = 'DISTRIBUTION, NAME=%s, LOCATION=%s, TABLE=%s'%(prop.name, prop.location, nameTable)
+    fil.write(fmtKeyword(cmd, options=prop.options, data=prop.table))
 
 #
 # TODO: should we remove option of specifying nonzero bound values?
 #
 
 
-def writeDisplacements(fil,prop,btype):
+def writeDisplacements(fil, prop, btype):
     """Write prescribed displacements, velocities or accelerations
 
     Parameters:
@@ -2012,7 +2012,7 @@ def writeDisplacements(fil,prop,btype):
             cmd += ", OP=%s" % p.op
         if p.ampl is not None:
             cmd += ", AMPLITUDE=%s" % p.ampl
-        fil.write(fmtKeyword(cmd,options=p.options))
+        fil.write(fmtKeyword(cmd, options=p.options))
 
         data = p[btype[:5]]
         if data:
@@ -2024,7 +2024,7 @@ def writeDisplacements(fil,prop,btype):
             fil.write(p.extra)
 
 
-def fmtLoad(key,prop):
+def fmtLoad(key, prop):
     """Format a load input block.
 
     Parameters:
@@ -2058,17 +2058,17 @@ def fmtLoad(key,prop):
 
     if cmd == 'CLOAD':
         setname = nsetName(prop)
-        data = [ (setname, v[0]+1, v[1]) for v in prop.cload ]
+        data = [(setname, v[0]+1, v[1]) for v in prop.cload]
 
     elif cmd == 'DLOAD':
         setname = esetName(prop)
-        if isinstance(prop.dload,ElemLoad):
+        if isinstance(prop.dload, ElemLoad):
             data = [setname, prop.dload.label, prop.dload.value]
         else:
             data = prop.dload
 
     elif cmd == 'DSLOAD':
-        if isinstance(prop.dload,ElemLoad):
+        if isinstance(prop.dload, ElemLoad):
             data = [setname, prop.dsload.label, prop.dsload.value]
         else:
             data = prop.dsload
@@ -2078,7 +2078,7 @@ def fmtLoad(key,prop):
     if 'ampl' in prop:
         cmd += ", AMPLITUDE=%s" % prop.ampl
 
-    return fmtKeyword(cmd,prop.options,data,prop.extra)
+    return fmtKeyword(cmd, prop.options, data, prop.extra)
 
 
 #######################################################
@@ -2124,16 +2124,16 @@ class Interaction(Dict):
     def __init__(self, name, friction=None, surfacebehavior=None, surfaceinteraction=None, extra=None):
         utils.warn('warn_Interaction_changed')
 
-        Dict.__init__(self,Dict.returnNone)
+        Dict.__init__(self, Dict.returnNone)
         self.name = name
 
         self.friction=None
         if friction is not None:
-            if isinstance(friction,dict):
+            if isinstance(friction, dict):
                 self.friction=friction
             else:
-                if isinstance(friction,(int,float)):
-                    friction=asarray([friction],float)
+                if isinstance(friction, (int, float)):
+                    friction=asarray([friction], float)
                 self.friction=Dict()
                 self.friction.data=friction
 
@@ -2170,7 +2170,7 @@ def writeAmplitude(fil, prop):
 
     for p in prop:
         cmd = "AMPLITUDE, NAME=%s" % (p.name)
-        fil.write(fmtKeyword(cmd,p.options,asarray(p.amplitude.data).ravel()))
+        fil.write(fmtKeyword(cmd, p.options, asarray(p.amplitude.data).ravel()))
 
 ### Output requests ###################################
 # Output: goes to the .odb file (for postprocessing with Abaqus/CAE)
@@ -2178,9 +2178,9 @@ def writeAmplitude(fil, prop):
 #######################################################
 
 
-def writeNodeResult(fil,kind,keys,set='Nall',output='FILE',freq=1,
-                    globalaxes=False,lastmode=None,
-                    summary=False,total=False):
+def writeNodeResult(fil, kind, keys, set='Nall', output='FILE', freq=1,
+                    globalaxes=False, lastmode=None,
+                    summary=False, total=False):
     """ Write a request for nodal result output to the .fil or .dat file.
 
     - `keys`: a list of NODE output identifiers
@@ -2205,7 +2205,7 @@ def writeNodeResult(fil,kind,keys,set='Nall',output='FILE',freq=1,
     easily call it with a `Results` dict as arguments.'
     """
     if isinstance(set, str) or isInt(set):
-        set = [ set ]
+        set = [set]
     for i in set:
         if isInt(i):
             setname = Nset(str(i))
@@ -2228,9 +2228,9 @@ def writeNodeResult(fil,kind,keys,set='Nall',output='FILE',freq=1,
             fil.write("%s\n" % key)
 
 
-def writeElemResult(fil,kind,keys,set='Eall',output='FILE',freq=1,
+def writeElemResult(fil, kind, keys, set='Eall', output='FILE', freq=1,
                     pos=None,
-                    summary=False,total=False):
+                    summary=False, total=False):
     """ Write a request for element result output to the .fil or .dat file.
 
     - `keys`: a list of ELEMENT output identifiers
@@ -2262,7 +2262,7 @@ def writeElemResult(fil,kind,keys,set='Eall',output='FILE',freq=1,
     easily call it with a Results dict as arguments
     """
     if isinstance(set, str) or isInt(set):
-        set = [ set ]
+        set = [set]
     for i in set:
         if isInt(i):
             setname = Eset(str(i))
@@ -2283,7 +2283,7 @@ def writeElemResult(fil,kind,keys,set='Eall',output='FILE',freq=1,
             fil.write("%s\n" % key)
 
 
-def writeFileOutput(fil,resfreq=1,timemarks=False):
+def writeFileOutput(fil, resfreq=1, timemarks=False):
     """Write the FILE OUTPUT command for Abaqus/Explicit"""
     fil.write("*FILE OUTPUT, NUMBER INTERVAL=%s" % resfreq)
     if timemarks:
@@ -2351,7 +2351,7 @@ class Output(Dict):
 
     """
 
-    def __init__(self,kind='',vars='PRESELECT',set=None,typeset=None,type='FIELD',options='',extra='',variable=None,keys=None,*args,**kargs):
+    def __init__(self, kind='', vars='PRESELECT', set=None, typeset=None, type='FIELD', options='', extra='', variable=None, keys=None, *args, **kargs):
         """ Create a new output request."""
         if keys is not None or variable is not None:
             utils.warn('warn_Output_changed')
@@ -2360,7 +2360,7 @@ class Output(Dict):
             if variable is not None:
                 vars = variable
 
-        Dict.__init__(self,{'kind':'','otype':type.upper(),'vars':vars,'options':options,'extra':extra,'args':args,'kargs':kargs})
+        Dict.__init__(self, {'kind': '', 'otype': type.upper(), 'vars': vars, 'options': options, 'extra': extra, 'args': args, 'kargs': kargs})
         if kind:
             kind = kind.upper()
             if kind == 'N':
@@ -2372,18 +2372,18 @@ class Output(Dict):
                 if kind in ['NODE']:
                     set = "Nall"
                     typeset = 'nset'
-                if kind in ['ELEMENT','ENERGY']:
+                if kind in ['ELEMENT', 'ENERGY']:
                     set = "Eall"
                     typeset = 'elset'
             elif set is not None and typeset is None:
                 if kind in ['NODE']:
                     typeset = 'NSET'
-                if kind in ['ELEMENT','ENERGY']:
+                if kind in ['ELEMENT', 'ENERGY']:
                     typeset = 'ELSET'
 
             if not isinstance(set, list):
-                set = [ set ]
-            self.update({'kind':kind,'set':set,'typeset':typeset})
+                set = [set]
+            self.update({'kind': kind, 'set': set, 'typeset': typeset})
 
 
     def fmt(self):
@@ -2392,22 +2392,22 @@ class Output(Dict):
         Return a string with the formatted output command.
         """
         if self.kind == '':
-            cmd = Command('OUTPUT',*self.args,options=self.options,extra=self.extra,**self.kargs)
+            cmd = Command('OUTPUT', *self.args, options=self.options, extra=self.extra, **self.kargs)
             if self.otype:
                 cmd.add(self.otype)
-                if isinstance(self.vars,str):
+                if isinstance(self.vars, str):
                     cmd.add(variable=self.vars)
             out = str(cmd)
 
 
-        elif self.kind in ['NODE','ELEMENT','CONTACT','ENERGY']:
+        elif self.kind in ['NODE', 'ELEMENT', 'CONTACT', 'ENERGY']:
             out = ''
             for setname in self.set:
-                cmd = Command('%s OUTPUT' % self.kind,options=self.options,extra=self.extra)
-                if self.kind in ['NODE', 'CONTACT','ELEMENT', 'ENERGY']:
+                cmd = Command('%s OUTPUT' % self.kind, options=self.options, extra=self.extra)
+                if self.kind in ['NODE', 'CONTACT', 'ELEMENT', 'ENERGY']:
                     if setname is not None:
-                        cmd.add(options='%s=%s'%(self.typeset.upper(),setname))
-                if isinstance(self.vars,str):
+                        cmd.add(options='%s=%s'%(self.typeset.upper(), setname))
+                if isinstance(self.vars, str):
                     cmd.add(variable=self.vars)
                 else:
                     cmd.add(data = self.vars)
@@ -2444,14 +2444,14 @@ class Result(Dict):
     nintervals = 1
     timemarks = False
 
-    def __init__(self,kind,keys,set=None,output='FILE',freq=1,time=False,
+    def __init__(self, kind, keys, set=None, output='FILE', freq=1, time=False,
                  **kargs):
         """Create new result request."""
         kind = kind[0].upper()
         if set is None:
             set = "%sall" % kind
-        Dict.__init__(self, {'keys':keys,'kind':kind,'set':set,'output':output,
-                            'freq':freq})
+        Dict.__init__(self, {'keys': keys, 'kind': kind, 'set': set, 'output': output,
+                            'freq': freq})
         self.update(dict(**kargs))
 
 
@@ -2542,12 +2542,12 @@ class Step(Dict):
 
     """
 
-    analysis_types = [ 'STATIC', 'DYNAMIC', 'EXPLICIT', \
-                       'PERTURBATION', 'BUCKLE', 'RIKS', 'ANNEAL' ]
+    analysis_types = ['STATIC', 'DYNAMIC', 'EXPLICIT', \
+                       'PERTURBATION', 'BUCKLE', 'RIKS', 'ANNEAL']
 
-    def __init__(self,analysis='STATIC',time=[0., 0., 0., 0.],nlgeom=False,
-                 heading=None,tags=None,name=None,out=[],res=[],
-                 options=None,analysisOptions=None,extra=None):
+    def __init__(self, analysis='STATIC', time=[0., 0., 0., 0.], nlgeom=False,
+                 heading=None, tags=None, name=None, out=[], res=[],
+                 options=None, analysisOptions=None, extra=None):
         """Create a new analysis step."""
 
         self.analysis = analysis.upper()
@@ -2556,7 +2556,7 @@ class Step(Dict):
         if not self.analysis in Step.analysis_types:
             raise ValueError('analysis should be one of %s' % analysis_types)
         if isinstance(time, float):
-            time = [ 0., time, 0., 0. ]
+            time = [0., time, 0., 0.]
         self.time = time
 
         if analysis == 'RIKS':
@@ -2576,7 +2576,7 @@ class Step(Dict):
         self.extra = extra
 
 
-    def write(self,fil,propDB,out=[],res=[],resfreq=1,timemarks=False):
+    def write(self, fil, propDB, out=[], res=[], resfreq=1, timemarks=False):
         """Write a simulation step.
 
         propDB is the properties database to use.
@@ -2636,21 +2636,21 @@ class Step(Dict):
             for p in prop:
                 fil.write(fmtBoundary(p))
 
-        for btype in [ 'displacement', 'velocity', 'acceleration' ]:
+        for btype in ['displacement', 'velocity', 'acceleration']:
             shorttype = btype[:5]
             prop = propDB.getProp('n', tag=self.tags, attr=[shorttype])
             if prop:
                 print("  Writing step prescribed %s" % btype)
                 writeDisplacements(fil, prop, btype)
 
-        for kind,attr in [ ('n','cload'), ('e','dload'), ('','dsload') ]:
+        for kind, attr in [('n', 'cload'), ('e', 'dload'), ('', 'dsload')]:
             prop = propDB.getProp(kind, tag=self.tags, attr=[attr])
             if prop:
                 print("  Writing step data: %s" % attr.upper())
                 for p in prop:
-                    fil.write(fmtLoad(attr,p))
+                    fil.write(fmtLoad(attr, p))
 
-        prop = propDB.getProp(tag=self.tags,attr=['keyword'])
+        prop = propDB.getProp(tag=self.tags, attr=['keyword'])
         if prop:
             print("Writing general keywords")
             for p in prop:
@@ -2665,9 +2665,9 @@ class Step(Dict):
 
         for i in res + self.res:
             if i.kind == 'N':
-                writeNodeResult(fil,**i)
+                writeNodeResult(fil, **i)
             elif i.kind == 'E':
-                writeElemResult(fil,**i)
+                writeElemResult(fil, **i)
         fil.write("*END STEP\n")
 
 
@@ -2694,7 +2694,7 @@ class AbqData(object):
     - `extra` : string to be added at model level.
     """
 
-    def __init__(self,model,prop,nprop=None,eprop=None,steps=[],res=[],out=[],initial=None,eofs=1,nofs=1,extra=''):
+    def __init__(self, model, prop, nprop=None, eprop=None, steps=[], res=[], out=[], initial=None, eofs=1, nofs=1, extra=''):
         """Create new AbqData."""
         if not isinstance(model, Model) or not isinstance(prop, PropertyDB):
             raise ValueError("Invalid arguments: expected Model and PropertyDB, got %s and %s" % (type(model), type(prop)))
@@ -2712,7 +2712,7 @@ class AbqData(object):
         self.extra = extra
 
 
-    def write(self,jobname=None,group_by_eset=True,group_by_group=False,subsets=True,comment=None,header='',create_part=False):
+    def write(self, jobname=None, group_by_eset=True, group_by_group=False, subsets=True, comment=None, header='', create_part=False):
         """Write an Abaqus input (INP) file.
 
         - `jobname`: relative or absolute path name of the exported Abaqus INP
@@ -2808,7 +2808,7 @@ Script: %s
                     for i, elnrs, els in zip(range(len(gl)), gl, elems):
 
                         if els.eltype in AbqConnectivity:
-                            els = els[:,AbqConnectivity[els.eltype]]
+                            els = els[:, AbqConnectivity[els.eltype]]
                         nels = len(els)
                         # Translate element connectivity to Abaqus order
 
@@ -2881,7 +2881,7 @@ Script: %s
         prop = self.prop.getProp('', attr=['amplitude'])
         if prop:
             print("Writing amplitudes")
-            writeAmplitude(fil,prop)
+            writeAmplitude(fil, prop)
 
         prop = self.prop.getProp('', attr=['orientation'])
         if prop:
@@ -2952,7 +2952,7 @@ Script: %s
 ## Some convenience functions
 ##################################################
 
-def exportMesh(filename,mesh,eltype,header=''):
+def exportMesh(filename, mesh, eltype, header=''):
     """Export a finite element mesh in Abaqus .inp format.
 
     This is a convenience function to quickly export a mesh to Abaqus
@@ -2974,7 +2974,7 @@ def exportMesh(filename,mesh,eltype,header=''):
         else:
             mesh = mesh.splitProp(compact=False)
         eofs = 1
-        for im,m in enumerate(mesh):
+        for im, m in enumerate(mesh):
             writeElems(fil, m.elems, eltype, name='ESET%s'%im, eofs=eofs, nofs=1)
             eofs += m.nelems()
     print("Abaqus file %s written." % filename)

@@ -38,7 +38,7 @@ def run():
     # This example is fully annotated with comments in the message board
     # First we define a function to display a Formex and then wait for the user
     # to click the Step button
-    def show(F,view='front',clearscr=True):
+    def show(F, view='front', clearscr=True):
         if clearscr:
             clear()
         draw(F, view=view)
@@ -109,7 +109,7 @@ def run():
             [6, 2, 2, 4],
             [6, 2, 2, 8],
             [12, 1, 2, -2],
-            [12, 1, 2, 2] ]:
+            [12, 1, 2, 2]]:
             show(scallop(n, f, c, r), None)
 
     elif howmany == 'Custom':

@@ -24,6 +24,7 @@
 
 # This is the only pyFormex module that is imported by the main script,
 # so this is the place to put startup code
+
 """pyFormex main module
 
 This module contains the main function of pyFormex, which is run by the
@@ -54,39 +55,47 @@ def printcfg(key):
 def remove_pyFormex(pyformexdir, executable):
     """Remove the pyFormex installation."""
     if not executable.stem == 'pyformex':
-        print("""
+        print(
+            """
 ############ ERROR!
 The --remove option can only be executed from the pyformex command.
 Use the command: pyformex --remove.
-""")
+"""
+        )
         return
 
     if pf.installtype == 'D':
-        print("""
+        print(
+            """
 ############ ERROR!
 It looks like this version of pyFormex was installed from a distribution
 .deb package. You should use your distribution's package tools to remove
 this pyFormex installation.
-""")
+"""
+        )
         return
 
     if pf.installtype in 'SG':
-        print("""
+        print(
+            """
 ############ ERROR!
 It looks like you are running pyFormex directly from a source tree at
 %s. I will not remove it.
 If you have enough privileges, you can just remove the whole source tree
 from the file system.
-""" % pyformexdir)
+""" % pyformexdir
+        )
         return
 
     if not pyformexdir.is_absolute():
-        print("""
+        print(
+            """
 ############ ERROR!
 The pyFormex installation path is not an absolute path. Probably you are
 executing this command from inside a pyFormex source directory.
 The 'pyformex --remove' command should be executed from outside the source.
-""")
+"""
+        )
         return
 
     # If we get here, this is probably an install from tarball release
@@ -96,7 +105,9 @@ The 'pyformex --remove' command should be executed from outside the source.
     prefixdir = pyformexdir.commonpath('/usr/local')
     #print(pyformexdir, prefixdir)
     bindir = prefixdir / 'bin'
-    egginfo = pyformexdir.with_name("pyformex-%s.egg-info" % (pf.__version__.replace('-', '_')))
+    egginfo = pyformexdir.with_name(
+        "pyformex-%s.egg-info" % (pf.__version__.replace('-', '_'))
+    )
     print("egginfo = %s" % egginfo)
     script = bindir / 'pyformex'
     print("script = %s" % script)
@@ -109,11 +120,11 @@ The 'pyformex --remove' command should be executed from outside the source.
     if pf.PY3:
         this = '3'
         other = '2'
-    cmd = '%s -%s --whereami' % (script,other)
+    cmd = '%s -%s --whereami' % (script, other)
     P = utils.system(cmd)
-    if P.sta==0:
+    if P.sta == 0:
         out = P.out.split('\n')
-        if out[0]==pf.fullVersion() and '(R)' in out[2]:
+        if out[0] == pf.fullVersion() and '(R)' in out[2]:
             # Also remove other?
             pass
         else:
@@ -121,38 +132,46 @@ The 'pyformex --remove' command should be executed from outside the source.
     else:
         other = ''
 
-    scripts = [ script ] + glob.glob(script+'-*')
-    gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth' ]
-    scripts += [ bindir / g for g in gtsexe ]
-    scripts = [ p for p in scripts if p.exists() ]
+    scripts = [script] + glob.glob(script + '-*')
+    gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth']
+    scripts += [bindir / g for g in gtsexe]
+    scripts = [p for p in scripts if p.exists()]
     datadir = prefixdir / 'share'
     #print("datadir = %s" % datadir)
-    data = [ datadir / 'man/man1' / f for f in [
-        'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
-        'gtscoarsen.1', 'gtsinside.1', 'gtsrefine.1', 'gtsset.1',
-        'gtssmooth.1']]
-    data += [ datadir / f for f in [
-        'applications/pyformex.desktop',
-        'pixmaps/pyformex-64x64.png',
-        'pixmaps/pyformex.xpm',
-        ]]
-    data = [ p for p in data if p.exists() ]
+    data = [
+        datadir / 'man/man1' / f for f in [
+            'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
+            'gtscoarsen.1', 'gtsinside.1', 'gtsrefine.1', 'gtsset.1',
+            'gtssmooth.1'
+        ]
+    ]
+    data += [
+        datadir / f for f in [
+            'applications/pyformex.desktop',
+            'pixmaps/pyformex-64x64.png',
+            'pixmaps/pyformex.xpm',
+        ]
+    ]
+    data = [p for p in data if p.exists()]
     other_files = scripts + data
     #print(other_files)
 
     if other:
-        print("""
+        print(
+            """
 ############ NOTE!
 I found a Python2 and a Python3 installation of %s
 If you continue the removal, I will only remove the Python%s version.
 Afterwards, your Python%s version will still run. You can remove that
 with the command 'pyformex -%s --remove'.
-""" % (pf.fullVersion(),this,other,other))
+""" % (pf.fullVersion(), this, other, other)
+        )
         do_other = 'KEEP'
     else:
         do_other = 'REMOVE'
 
-    print("""
+    print(
+        """
 ############ BEWARE!
 This procedure will:
 - %s the complete Python%s pyFormex installation in %s,
@@ -165,10 +184,11 @@ You need proper permissions to actually delete the files.
 After succesful removal, you will not be able to run this pyFormex again,
 unless you re-install it.
 """ % (
-    'REMOVE', this, pyformexdir,
-    do_other, ', '.join([ p.name for p in scripts ]), bindir,
-    do_other, ', '.join([ p.name for p in data ]), datadir
-    ))
+            'REMOVE', this, pyformexdir, do_other, ', '.join(
+                [p.name for p in scripts]
+            ), bindir, do_other, ', '.join([p.name for p in data]), datadir
+        )
+    )
 
     s = pf.userInput("Are you sure you want to remove pyFormex? yes/NO: ")
     if s == 'yes':
@@ -176,7 +196,6 @@ unless you re-install it.
         pyformexdir.removeTree()
         if egginfo.exists():
             egginfo.unlink()
-
 
         if other == '':
             print("Removing other files: %s" % other_files)
@@ -208,25 +227,24 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    pf.debug("savePreferences to: %s" % pf.preffile,pf.DEBUG.CONFIG)
+    pf.debug("savePreferences to: %s" % pf.preffile, pf.DEBUG.CONFIG)
     if pf.preffile is None:
         return
 
     # Create the user conf dir
     #try:
-    pf.preffile.parent.mkdir(parents=True,exist_ok=True)
+    pf.preffile.parent.mkdir(parents=True, exist_ok=True)
     #except:
     #    print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
     #    return
 
-#     print("""
-# ############################
-# ## Currently I can not save the preferences in the new format!
-# ## After all, this is a development version ;)
-# ###############################################################
-# """)
-#     return
-
+    #     print("""
+    # ############################
+    # ## Currently I can not save the preferences in the new format!
+    # ## After all, this is a development version ;)
+    # ###############################################################
+    # """)
+    #     return
 
     # Currently erroroneously processed, therefore not saved
     del pf.prefcfg['render/light0']
@@ -234,7 +252,7 @@ def savePreferences():
     del pf.prefcfg['render/light2']
     del pf.prefcfg['render/light3']
 
-    pf.debug("="*60, pf.DEBUG.CONFIG)
+    pf.debug("=" * 60, pf.DEBUG.CONFIG)
     pf.debug("!!!Saving config:\n%s" % pf.prefcfg, pf.DEBUG.CONFIG)
 
     try:
@@ -245,7 +263,7 @@ def savePreferences():
         res = "Could not save"
         raise
     pf.debug("%s preferences to file %s" % (res, pf.preffile), pf.DEBUG.CONFIG)
-    return res=="Saved"
+    return res == "Saved"
 
 
 def apply_config_changes(cfg):
@@ -263,16 +281,16 @@ def apply_config_changes(cfg):
 
     # Adhoc changes
     if isinstance(cfg['gui/dynazoom'], str):
-        cfg['gui/dynazoom'] = [ cfg['gui/dynazoom'], '' ]
+        cfg['gui/dynazoom'] = [cfg['gui/dynazoom'], '']
 
     for i in range(8):
-        t = "render/light%s"%i
+        t = "render/light%s" % i
         try:
             cfg[t] = dict(cfg[t])
         except:
             pass
 
-    for d in [ 'scriptdirs', 'appdirs' ]:
+    for d in ['scriptdirs', 'appdirs']:
         if d in cfg:
             scriptdirs = []
             for i in cfg[d]:
@@ -288,7 +306,7 @@ def apply_config_changes(cfg):
         ('gui/history', 'gui/scripthistory'),
         ('raiseapploadexc', 'showapploaderrors'),
         ('webgl/xtkscript', 'webgl/script'),
-        ]:
+    ]:
         if old in cfg:
             if new not in cfg:
                 cfg[new] = cfg[old]
@@ -296,11 +314,19 @@ def apply_config_changes(cfg):
 
     # Delete settings
     for key in [
-        'input/timeout', 'filterwarnings',
-        'render/ambient', 'render/diffuse', 'render/specular', 'render/emission',
-        'render/material', 'canvas/propcolors', 'Save changes', 'canvas/bgmode',
-        'canvas/bgcolor2', '_save_',
-        ]:
+        'input/timeout',
+        'filterwarnings',
+        'render/ambient',
+        'render/diffuse',
+        'render/specular',
+        'render/emission',
+        'render/material',
+        'canvas/propcolors',
+        'Save changes',
+        'canvas/bgmode',
+        'canvas/bgcolor2',
+        '_save_',
+    ]:
         if key in cfg:
             print("DELETING CONFIG VARIABLE %s" % key)
             del cfg[key]
@@ -327,16 +353,16 @@ def run_pytest(modules):
         pass
     testpath = pf.cfg['testdir']
     print("TESTPATH={}".format(testpath))
-    args = [ '--maxfail', '10' ]
+    args = ['--maxfail', '10']
     if not modules:
-        pytest.main(args+[testpath])
+        pytest.main(args + [testpath])
     else:
         print("Running pytests for modules %s" % modules)
         for m in modules:
             path = Path(*m.split('.'))
             path = testpath / path.with_name("test_{}.py".format(path.name))
             if path.exists():
-                pytest.main(args+[path])
+                pytest.main(args + [path])
             else:
                 print("No such test module: %s" % path)
 
@@ -356,7 +382,7 @@ def list_modules(pkgs=['all']):
       An empty list is interpreted as ['all'].
     """
     modules = []
-    if pkgs==[]:
+    if pkgs == []:
         pkgs = ['all']
     for subpkg in pkgs:
         modules.extend(utils.moduleList(subpkg))
@@ -380,7 +406,7 @@ def doctest_module(module):
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return doctest.testmod(mod,optionflags=doctest.NORMALIZE_WHITESPACE)
+        return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE)
 
 
 def run_doctest(modules):
@@ -398,20 +424,20 @@ def run_doctest(modules):
     numpy's floating point print precision is set to two decimals.
     """
     import numpy
-    if utils.checkVersion('numpy','1.14') < 0:
+    if utils.checkVersion('numpy', '1.14') < 0:
         # does not have the legacy argument
-        numpy.set_printoptions(precision=2,suppress=True)
+        numpy.set_printoptions(precision=2, suppress=True)
     else:
-        numpy.set_printoptions(precision=2,suppress=True,legacy='1.13')
+        numpy.set_printoptions(precision=2, suppress=True, legacy='1.13')
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
     if not modules:
         modules = ['all']
     for mod in modules:
-        if mod in ['core','all'] or mod.endswith('.'):
-            todo = utils.moduleList(mod.replace('.',''))
+        if mod in ['core', 'all'] or mod.endswith('.'):
+            todo = utils.moduleList(mod.replace('.', ''))
         else:
-            todo = [ mod ]
+            todo = [mod]
         for m in todo:
             try:
                 result = doctest_module(m)
@@ -419,8 +445,7 @@ def run_doctest(modules):
                 result = "FAIL"
                 pf.debug(e, pf.DEBUG.DOCTEST)
 
-            print("Module {}: {}".format(m,result))
-
+            print("Module {}: {}".format(m, result))
 
 
 def migrateUserConfig():
@@ -433,12 +458,18 @@ def migrateUserConfig():
 
 
 def filterWarnings():
-    pf.debug("Current warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
+    pf.debug(
+        "Current warning filters: %s" % pf.cfg['warnings/filters'],
+        pf.DEBUG.WARNING
+    )
     try:
         for w in pf.cfg['warnings/filters']:
             utils.filterWarning(*w)
     except:
-        pf.debug("Error while processing warning filters: %s" % pf.cfg['warnings/filters'], pf.DEBUG.WARNING)
+        pf.debug(
+            "Error while processing warning filters: %s" %
+            pf.cfg['warnings/filters'], pf.DEBUG.WARNING
+        )
 
 
 def activateWarningFilters():
@@ -448,7 +479,7 @@ def activateWarningFilters():
     from pyformex import messages
     filterWarnings()
 
-    def _format_warning(message,category,filename,lineno,line=None):
+    def _format_warning(message, category, filename, lineno, line=None):
         """Replace the default warnings.formatwarning
 
         This allows the warnings being called using a simple mnemonic
@@ -469,10 +500,10 @@ pyFormex Warning
 
     import warnings
     #if pf.cfg['warnings/deprec']:
-        # activate DeprecationWarning (since 2.7 default is ignore)
-        #warnings.simplefilter('default', DeprecationWarning)
-        #TODO: DeprecationWarning should be replaced with FutureWarning
-        #pass
+    # activate DeprecationWarning (since 2.7 default is ignore)
+    #warnings.simplefilter('default', DeprecationWarning)
+    #TODO: DeprecationWarning should be replaced with FutureWarning
+    #pass
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning

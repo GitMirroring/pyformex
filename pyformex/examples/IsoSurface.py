@@ -40,14 +40,14 @@ from pyformex.plugins import isosurface as sf
 from pyformex.plugins import imagearray as ia
 
 
-def loadImage(file,grey=True):
+def loadImage(file, grey=True):
     """Load a grey image into a numpy array"""
     im = ia.image2array(file)
     return im
 
 
-def loadImages(files,glmode=True):
-    images = [ loadImage(f) for f in files ]
+def loadImages(files, glmode=True):
+    images = [loadImage(f) for f in files]
     images = dstack(images)
     if images.dtype.kind == 'u':
         images = images/255.
@@ -80,7 +80,7 @@ def run():
         print(files)
 
         # skip some files?
-        res = askItems([('file_step',1)])
+        res = askItems([('file_step', 1)])
         if not res:
             return
 
@@ -103,7 +103,7 @@ def run():
         # level at which the isosurface is computed
         res = askItems([
             _I('isolevel', 0.5),
-            _I('algorithm', itemtype='hradio',choices=['cubes','tetrahedrons']),
+            _I('algorithm', itemtype='hradio', choices=['cubes', 'tetrahedrons']),
             ])
         if not res:
             return
@@ -117,7 +117,7 @@ def run():
     else:
         # data space: create a grid to visualize
         if ack("Large model (takes some time)?"):
-            nx, ny, nz = 100, 150, 200 # for time testing
+            nx, ny, nz = 100, 150, 200  # for time testing
         else:
             nx, ny, nz = 6, 8, 10
         F = elements.Hex8.toFormex().repm([nz, ny, nx]).setProp(1)
@@ -149,8 +149,8 @@ def run():
         print("Got %s triangles in %s seconds" % (len(tri), sec))
         if len(tri) > 0:
             S = TriSurface(tri).scale(scale[::-1])
-            draw(S,color=blue,bkcolor=red)
-            export({'isosurf':S})
+            draw(S, color=blue, bkcolor=red)
+            export({'isosurf': S})
 
 
 # The following is to make it work as a script

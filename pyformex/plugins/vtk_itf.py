@@ -40,7 +40,7 @@ from numpy import *
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import software,utils,warning
+from pyformex import software, utils, warning
 from pyformex import arraytools as at
 # TODO: CoordinateSystem is deprecated! Remove/replace it
 from pyformex.coordsys import CoordinateSystem
@@ -120,16 +120,16 @@ from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy, get_numpy_array_t
 #~ http://davis.lbl.gov/Manuals/VTK-4.5/vtkCellType_8h-source.html
 
 VTUtypes = {
-    'point' : vtk.VTK_VERTEX,
-    'line2' : vtk.VTK_LINE,
-    'tri3'  : vtk.VTK_TRIANGLE,
-    'quad4' : vtk.VTK_QUAD,
-    'tet4'  : vtk.VTK_TETRA,
+    'point': vtk.VTK_VERTEX,
+    'line2': vtk.VTK_LINE,
+    'tri3': vtk.VTK_TRIANGLE,
+    'quad4': vtk.VTK_QUAD,
+    'tet4': vtk.VTK_TETRA,
     'wedge6': vtk.VTK_WEDGE,
-    'hex8'  : vtk.VTK_HEXAHEDRON,
+    'hex8': vtk.VTK_HEXAHEDRON,
     }
 
-def SetInput(vtkobj,data):
+def SetInput(vtkobj, data):
     """ Select SetInput method according to the vtk version. After version 5
     vtkObjects need the input through SetInputData, before version 6 it was called
     SetInput.
@@ -146,7 +146,7 @@ def SetInput(vtkobj,data):
 
 
 #FI to check when it fails and with which versions
-def AddInput(vtkobj,data):
+def AddInput(vtkobj, data):
     """ Select AddInput method according to the vtk version. After version 5
     vtkObjects need the input through AddInputData, before version 6 it was called
     AddInput.
@@ -182,7 +182,7 @@ def getNtype(a):
     """Converts the  data type from a  vtk to a numpy array """
     return get_numpy_array_type(a.GetDataType())
 
-def array2VTK(a,vtype=None):
+def array2VTK(a, vtype=None):
     """Convert a numpy array to a vtk array
 
     Parameters:
@@ -193,9 +193,9 @@ def array2VTK(a,vtype=None):
     """
     if vtype is None:
         vtype = getVTKtype(a)
-    return numpy_to_vtk(np.asarray(a, order='C'), deep=1, array_type=vtype) # .copy() # deepcopy array conversion for C like array of vtk, it is necessary to avoid memry data loss
+    return numpy_to_vtk(np.asarray(a, order='C'), deep=1, array_type=vtype)  # .copy() # deepcopy array conversion for C like array of vtk, it is necessary to avoid memry data loss
 
-def array2N(a,ntype=None):
+def array2N(a, ntype=None):
     """Convert a vtk array to a numpy array
 
     Parameters:
@@ -225,7 +225,7 @@ def cleanVPD(vpd):
     Returns the cleaned vtkPolydata.
     """
     cleaner = vtk.vtkCleanPolyData()
-    cleaner = SetInput(cleaner,vpd)
+    cleaner = SetInput(cleaner, vpd)
     cleaner = Update(cleaner)
     return  cleaner.GetOutput()
 
@@ -251,7 +251,7 @@ def coords2VTK(coords):
     # creating  vtk coords
     pts = vtk.vtkPoints()
     vtype = pts.GetData().GetDataType()
-    coordsv = array2VTK(coords,vtype) # .copy() # deepcopy array conversion for C like array of vtk, it is necessary to avoid memry data loss
+    coordsv = array2VTK(coords, vtype)  # .copy() # deepcopy array conversion for C like array of vtk, it is necessary to avoid memry data loss
     pts.SetNumberOfPoints(len(coords))
     pts.SetData(coordsv)
     return pts
@@ -263,14 +263,14 @@ def elems2VTK(elems):
     Nelems = len(elems)
     Ncxel = len(elems[0])
     elmsv = np.concatenate([Ncxel*ones(Nelems).reshape(-1, 1), elems], axis=1)
-    elmsv = array2VTK(elmsv,vtk.vtkIdTypeArray().GetDataType())
+    elmsv = array2VTK(elmsv, vtk.vtkIdTypeArray().GetDataType())
     # set vtk Cell data
     datav = vtk.vtkCellArray()
     datav.SetCells(Nelems, elmsv)
     return datav
 
 
-def convert2VPD(M,clean=False):
+def convert2VPD(M, clean=False):
     """Convert pyFormex data to vtkPolyData.
 
     Convert a pyFormex Mesh or Coords or open PolyLine object into vtkPolyData.
@@ -288,7 +288,7 @@ def convert2VPD(M,clean=False):
 
     Returns a vtkPolyData.
     """
-    pf.debug('STARTING CONVERSION FOR DATA OF TYPE %s '%type(M),pf.DEBUG.VTK)
+    pf.debug('STARTING CONVERSION FOR DATA OF TYPE %s '%type(M), pf.DEBUG.VTK)
 
     if isinstance(M, Formex):
         M = M.toMesh()
@@ -300,40 +300,40 @@ def convert2VPD(M,clean=False):
         if M.closed == True:
             raise ValueError('only an OPEN polyline can be convert to a vtkPolyData. Convert a closed polyline into a line2 Mesh.')
         M = M.toMesh()
-        elems = arange(M.ncoords()).reshape(1, -1) #a polyline in vtk has one single element
+        elems = arange(M.ncoords()).reshape(1, -1)  # a polyline in vtk has one single element
     elif isinstance(M, Mesh):
         elems = M.elems
     else:
         raise ValueError('conversion of %s type to vtkPolyData is not yet supported'%type(M))
 
     plex = elems.shape[1]
-    vpd = vtk.vtkPolyData()# create a vtkPolyData variable
-    pts = coords2VTK(M.coords)# creating  vtk coords
+    vpd = vtk.vtkPolyData()  # create a vtkPolyData variable
+    pts = coords2VTK(M.coords)  # creating  vtk coords
     vpd.SetPoints(pts)
-    datav = elems2VTK(elems)# create vtk connectivity as vtkCellArray
+    datav = elems2VTK(elems)  # create vtk connectivity as vtkCellArray
 
-    if M.nplex() == 1:#point mesh
+    if M.nplex() == 1:  # point mesh
         try:
-            pf.debug("setting VERTS for data with %s maximum number of point for cell "%plex,pf.DEBUG.VTK)
+            pf.debug("setting VERTS for data with %s maximum number of point for cell "%plex, pf.DEBUG.VTK)
             vpd.SetVerts(datav)
         except:
             raise ValueError("Error in saving  VERTS")
-    elif M.nplex() == 2:#line2 mesh or polyline
+    elif M.nplex() == 2:  # line2 mesh or polyline
         try:
-            pf.debug("setting LINES for data with %s maximum number of point for cell "%plex,pf.DEBUG.VTK)
+            pf.debug("setting LINES for data with %s maximum number of point for cell "%plex, pf.DEBUG.VTK)
             vpd.SetLines(datav)
         except:
             raise  ValueError("Error in saving  LINES")
-    else:#polygons
+    else:  # polygons
         try:
-            pf.debug("setting POLYS for data with %s maximum number of point for cell "%plex,pf.DEBUG.VTK)
+            pf.debug("setting POLYS for data with %s maximum number of point for cell "%plex, pf.DEBUG.VTK)
             vpd.SetPolys(datav)
         except:
             raise ValueError("Error in saving  POLYS")
 
-    if M.prop is not None: # convert prop numbers into vtk array
+    if M.prop is not None:  # convert prop numbers into vtk array
         vtype = vtk.vtkIntArray().GetDataType()
-        vprop = array2VTK(M.prop,vtype)
+        vprop = array2VTK(M.prop, vtype)
         vprop.SetName('prop')
         vpd.GetCellData().AddArray(vprop)
 
@@ -362,9 +362,9 @@ def convert2VTU(M):
     vtu.SetPoints(pts)
     vtu.SetCells(vtuCellType, datav)
 
-    if M.prop is not None: # convert prop numbers into vtk array
+    if M.prop is not None:  # convert prop numbers into vtk array
         vtype = vtk.vtkIntArray().GetDataType()
-        vprop = array2VTK(M.prop,vtype)
+        vprop = array2VTK(M.prop, vtype)
         vprop.SetName('prop')
         vtu.GetCellData().AddArray(vprop)
 
@@ -385,7 +385,7 @@ def convertVPD2Triangles(vpd):
     Returns
     """
     triangles = vtk.vtkTriangleFilter()
-    triangles = SetInput(triangles,vpd)
+    triangles = SetInput(triangles, vpd)
     triangles = Update(triangles)
     return triangles.GetOutput()
 
@@ -399,7 +399,7 @@ def coordsFromVTK(vtkpoints):
     return coords
 
 
-def convertFromVPD(vpd,samePlex=True):
+def convertFromVPD(vpd, samePlex=True):
     """Convert a vtkPolyData into pyFormex objects.
 
     Parameters:
@@ -422,101 +422,101 @@ def convertFromVPD(vpd,samePlex=True):
     fielddata = celldata = pointdata = dict()
 
     if vpd is None:
-        pf.debug('The vtkPolyData is None',pf.DEBUG.VTK)
+        pf.debug('The vtkPolyData is None', pf.DEBUG.VTK)
         return [coords, cells, polys, lines, verts], fielddata, celldata, pointdata
 
     # getting points coords
     if  vpd.GetPoints().GetData().GetNumberOfTuples():
         coords = Coords(array2N(vpd.GetPoints().GetData()))
-        pf.debug('Saved points coordinates array',pf.DEBUG.VTK)
+        pf.debug('Saved points coordinates array', pf.DEBUG.VTK)
 
     vtkdtype = vpd.GetDataObjectType()
     # getting Cells
-    if vtkdtype not in [0]: # this list need to be updated according to the data type
+    if vtkdtype not in [0]:  # this list need to be updated according to the data type
         if  vpd.GetCells().GetData().GetNumberOfTuples():
             if samePlex == True:
                 Nplex = vpd.GetCells().GetMaxCellSize()
                 cells = array2N(vpd.GetCells().GetData()).reshape(-1, Nplex+1)[:, 1:]
-                pf.debug('Saved cells connectivity array',pf.DEBUG.VTK)
+                pf.debug('Saved cells connectivity array', pf.DEBUG.VTK)
             else:
-                cells =  Varray(array2N(vpd.GetCells().GetData()))#vtkCellArray to varray
-                pf.debug('Saved cells connectivity varray',pf.DEBUG.VTK)
+                cells =  Varray(array2N(vpd.GetCells().GetData()))  # vtkCellArray to varray
+                pf.debug('Saved cells connectivity varray', pf.DEBUG.VTK)
 
     # getting Strips
-    if vtkdtype not in [4]: # this list need to be updated according to the data type
+    if vtkdtype not in [4]:  # this list need to be updated according to the data type
         if vpd.GetStrips().GetData().GetNumberOfTuples():
             utils.warn("VTK_strips")
             vpd = convertVPD2Triangles(vpd)
 
     # getting Polygons
-    if vtkdtype not in [4]: # this list need to be updated according to the data type
+    if vtkdtype not in [4]:  # this list need to be updated according to the data type
         if  vpd.GetPolys().GetData().GetNumberOfTuples():
             if samePlex == True:
                 Nplex = vpd.GetPolys().GetMaxCellSize()
                 polys = array2N(vpd.GetPolys().GetData()).reshape(-1, Nplex+1)[:, 1:]
-                pf.debug('Saved cells connectivity array',pf.DEBUG.VTK)
+                pf.debug('Saved cells connectivity array', pf.DEBUG.VTK)
             else:
-                polys =  Varray(array2N(vpd.GetPolys().GetData()))#vtkCellArray to varray
-                pf.debug('Saved cells connectivity varray',pf.DEBUG.VTK)
+                polys =  Varray(array2N(vpd.GetPolys().GetData()))  # vtkCellArray to varray
+                pf.debug('Saved cells connectivity varray', pf.DEBUG.VTK)
 
     # getting Lines
-    if vtkdtype not in [4]: # this list need to be updated according to the data type
+    if vtkdtype not in [4]:  # this list need to be updated according to the data type
         if  vpd.GetLines().GetData().GetNumberOfTuples():
             if samePlex == True:
                 Nplex = vpd.GetLines().GetMaxCellSize()
                 lines = array2N(vpd.GetLines().GetData()).reshape(-1, Nplex+1)[:, 1:]
-                pf.debug('Saved lines connectivity array',pf.DEBUG.VTK)
+                pf.debug('Saved lines connectivity array', pf.DEBUG.VTK)
             else:
-                lines =  Varray(array2N(vpd.GetLines().GetData()))#this is the case of polylines
-                pf.debug('Saved lines connectivity varray',pf.DEBUG.VTK)
+                lines =  Varray(array2N(vpd.GetLines().GetData()))  # this is the case of polylines
+                pf.debug('Saved lines connectivity varray', pf.DEBUG.VTK)
 
     # getting Vertices
-    if vtkdtype not in [4]: # this list need to be updated acoorind to the data type
+    if vtkdtype not in [4]:  # this list need to be updated acoorind to the data type
         if  vpd.GetVerts().GetData().GetNumberOfTuples():
             Nplex = vpd.GetVerts().GetMaxCellSize()
             verts = array2N(vpd.GetVerts().GetData()).reshape(-1, Nplex+1)[:, 1:]
-            pf.debug('Saved verts connectivity array',pf.DEBUG.VTK)
+            pf.debug('Saved verts connectivity array', pf.DEBUG.VTK)
 
     def builddatadict(data):
         """It helps finding empty and non-empty array data (field, cell and point)
         """
         arraynm = [data.GetArrayName(i) for i in range(data.GetNumberOfArrays())]
         #first get the None data
-        emptyarraynm = [an for an in arraynm if data.GetArray(an) is None ]
+        emptyarraynm = [an for an in arraynm if data.GetArray(an) is None]
         emptydata = [data.GetArray(an) for an in emptyarraynm]
         emptydata = dict(zip(emptyarraynm, emptydata))
         #then get the non-None data (ie. with an array)
-        arraynm = [an for an in arraynm if data.GetArray(an) is not None ]
+        arraynm = [an for an in arraynm if data.GetArray(an) is not None]
         okdata = [array2N(data.GetArray(an)) for an in arraynm]
         okdata = dict(zip(arraynm, okdata))
         #now merge the empty and non-empty data
         okdata.update(emptydata)
-        pf.debug('Non-empty Data Arrays:%s'% arraynm,pf.DEBUG.VTK)
-        pf.debug('Empty Data Arrays:%s'% emptyarraynm,pf.DEBUG.VTK)
+        pf.debug('Non-empty Data Arrays:%s'% arraynm, pf.DEBUG.VTK)
+        pf.debug('Empty Data Arrays:%s'% emptyarraynm, pf.DEBUG.VTK)
         return okdata
 
     # getting Fields
     if vpd.GetFieldData().GetNumberOfArrays():
         fielddata = vpd.GetFieldData()
-        pf.debug('*Field Data Arrays',pf.DEBUG.VTK)
+        pf.debug('*Field Data Arrays', pf.DEBUG.VTK)
         fielddata = builddatadict(fielddata)
 
     # getting cells data
     if vpd.GetCellData().GetNumberOfArrays():
         celldata = vpd.GetCellData()
-        pf.debug('*Cell Data Arrays',pf.DEBUG.VTK)
+        pf.debug('*Cell Data Arrays', pf.DEBUG.VTK)
         celldata = builddatadict(celldata)
 
     # getting points data
     if vpd.GetPointData().GetNumberOfArrays():
         pointdata = vpd.GetPointData()
-        pf.debug('*Point Data Arrays',pf.DEBUG.VTK)
+        pf.debug('*Point Data Arrays', pf.DEBUG.VTK)
         pointdata = builddatadict(pointdata)
 
     return [coords, cells, polys, lines, verts], fielddata, celldata, pointdata
 
 
-def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writernm=None):
+def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True, writernm=None):
     """Write a Mesh in .vtp or .vtk file format.
 
     - `fn`: a filename with .vtp or .vtk extension.
@@ -560,7 +560,7 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
     if writernm is None:
         if ftype == '.vtp':
             writer = vtk.vtkXMLPolyDataWriter()
-            lvtk = convert2VPD(mesh, clean=True) # also clean=False?
+            lvtk = convert2VPD(mesh, clean=True)  # also clean=False?
         elif ftype == '.vtk':
             writer = vtk.vtkDataSetWriter()
             lvtk = convert2VTU(mesh)
@@ -568,43 +568,43 @@ def writeVTP(fn,mesh,fielddata={},celldata={},pointdata={},checkMesh=True,writer
             raise ValueError('extension not recongnized')
     elif writernm == 'vtkPolyDataWriter':
             writer = vtk.vtkPolyDataWriter()
-            lvtk = convert2VPD(mesh, clean=True) # also clean=False?
+            lvtk = convert2VPD(mesh, clean=True)  # also clean=False?
 
-    if mesh.prop is not None: # convert prop numbers into vtk array
+    if mesh.prop is not None:  # convert prop numbers into vtk array
         vtype = vtk.vtkIntArray().GetDataType()
-        vtkprop = array2VTK(mesh.prop,vtype)
+        vtkprop = array2VTK(mesh.prop, vtype)
         vtkprop.SetName('prop')
         lvtk.GetCellData().AddArray(vtkprop)
-    for k in fielddata.keys(): # same numbering of mesh.elems??
+    for k in fielddata.keys():  # same numbering of mesh.elems??
         vtype = vtk.vtkDoubleArray().GetDataType()
         if fielddata[k].shape[0]!=mesh.nelems():
             print((fielddata[k].shape,))
             utils.warn("warn_writevtp_shape")
-        vtkdata = array2VTK(fielddata[k],vtype)
+        vtkdata = array2VTK(fielddata[k], vtype)
         vtkdata.SetName(k)
         lvtk.GetFieldData().AddArray(vtkdata)
-    for k in celldata.keys(): # same numbering of mesh.elems
+    for k in celldata.keys():  # same numbering of mesh.elems
         vtype = vtk.vtkDoubleArray().GetDataType()
         if celldata[k].shape[0]!=mesh.nelems():
             utils.warn("warn_writevtp_shape")
-        vtkdata = array2VTK(celldata[k],vtype)
+        vtkdata = array2VTK(celldata[k], vtype)
         vtkdata.SetName(k)
         lvtk.GetCellData().AddArray(vtkdata)
-    for k in pointdata.keys(): # same numbering of mesh.coords
+    for k in pointdata.keys():  # same numbering of mesh.coords
         vtype = vtk.vtkDoubleArray().GetDataType()
-        if pointdata[k].shape[0]!=mesh.ncoords(): # mesh should be clean!!
+        if pointdata[k].shape[0]!=mesh.ncoords():  # mesh should be clean!!
             print((pointdata[k].shape, mesh.ncoords()))
             utils.warn("warn_writevtp_shape2")
-        vtkdata = array2VTK(pointdata[k],vtype)
+        vtkdata = array2VTK(pointdata[k], vtype)
         vtkdata.SetName(k)
         lvtk.GetPointData().AddArray(vtkdata)
     #~ print(('************lvtk', lvtk))
-    writer = SetInput(writer,lvtk)
+    writer = SetInput(writer, lvtk)
     writer.SetFileName(fn)
     writer.Write()
 
 
-def writeVTPmany(fn,items):
+def writeVTPmany(fn, items):
     """Writes many objects in vtp or vtk file format.
 
     item can be a list of items supported by convert2VPD (mesh of coords, line2, tri3 and quad4)
@@ -623,14 +623,14 @@ def writeVTPmany(fn,items):
         writer = vtk.vtkDataSetWriter()
         apd = vtk.vtkAppendFilter()
         vtkitems = [convert2VTU(M=m) for m in items]
-    [AddInput(apd,lvtk) for lvtk in vtkitems]
+    [AddInput(apd, lvtk) for lvtk in vtkitems]
     vtkobj = apd.GetOutput()
-    writer = SetInput(writer,vtkobj)
+    writer = SetInput(writer, vtkobj)
     writer.SetFileName(fn)
     writer.Write()
 
 
-def readVTKObject(fn,samePlex=True, readernm=None):
+def readVTKObject(fn, samePlex=True, readernm=None):
     """Read a vtp/vtk file
 
     Read a vtp/vtk file and return coords, list of elems, and a dict of arrays.
@@ -681,7 +681,7 @@ def readVTKObject(fn,samePlex=True, readernm=None):
     reader = Update(reader)
     if reader.GetErrorCode()!=0:
         utils.warn('the default vtk reader %s raised an error, please specify an alternative reader: %s'%(readernm, allreadersnm))
-    vpd = reader.GetOutput() # vtk object
+    vpd = reader.GetOutput()  # vtk object
     if vpd is None:
         utils.warn('vpd is undefined (None),  please check vtk filename and vtk reader')
     pf.debug('file %s read with vtk reader: %s'%(fn, readernm),)
@@ -689,7 +689,7 @@ def readVTKObject(fn,samePlex=True, readernm=None):
 
 
 
-def pointInsideObject(S,P,tol=0.,check_surface=True):
+def pointInsideObject(S, P, tol=0., check_surface=True):
     """vtk function to test which of the points P are inside surface S
 
     Test which of the points pts are inside the surface surf.
@@ -710,7 +710,7 @@ def pointInsideObject(S,P,tol=0.,check_surface=True):
     vps = convert2VPD(S, clean=False)
 
     enclosed_pts = vtk.vtkSelectEnclosedPoints()
-    enclosed_pts = SetInput(enclosed_pts,vpp)
+    enclosed_pts = SetInput(enclosed_pts, vpp)
     enclosed_pts.SetTolerance(tol)
     # according to the documentation SetSurfaceData in VTK 7 is only
     # used in vtkSelectEnclosedPoints. A general function is not needed
@@ -725,11 +725,11 @@ def pointInsideObject(S,P,tol=0.,check_surface=True):
     enclosed_pts.Complete()
     del enclosed_pts
     if inside_arr is None:
-        return zeros(P.shape[0],dtype='bool')
+        return zeros(P.shape[0], dtype='bool')
     return array2N(inside_arr, 'bool')
 
 
-def inside(surf,pts,tol='auto'):
+def inside(surf, pts, tol='auto'):
     """Test which of the points pts are inside the surface surf.
 
     Parameters:
@@ -749,7 +749,7 @@ def inside(surf,pts,tol='auto'):
     return where(pointInsideObject(surf, pts, tol))[0]
 
 
-def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorder=False):
+def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, reorder=False):
     """Compute the intersection of surf with lines.
 
     Parameters:
@@ -773,8 +773,8 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
     from pyformex.formex import connect
     from pyformex.gui.draw import draw
 
-    q = asarray(q).reshape(-1,3)
-    q2 = asarray(q2).reshape(-1,3)
+    q = asarray(q).reshape(-1, 3)
+    q2 = asarray(q2).reshape(-1, 3)
 
     if method=='line':
         # expand the segments to ensure to be in the bbox of self.
@@ -787,7 +787,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
         # The subdivision is NECESSARY as the implicit function do not work well with vtkLines with low resolution
         #giving rounded corners of the box function or no lines in return. the values of 20 minimum points per line within the
         # target bbox has been chosen after various resolution tests
-        lines = connect([q,q2],eltype='line2')
+        lines = connect([q, q2], eltype='line2')
         off = lines.toMesh().lengths().min()
 
         bbl = principalBbox(lines)
@@ -798,19 +798,19 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
         nsub=int(2*(1+2*(d+off)/off/bbs.sizes().max()))
 
         lines = lines.shrink((d+off)/off).toMesh().setProp(prop='range').subdivide(nsub)
-        verts = vtkCut(lines,implicitdata=bbs.toSurface(),method='surface')
+        verts = vtkCut(lines, implicitdata=bbs.toSurface(), method='surface')
 
         if verts is None:
             return
 
-        idprops = at.inverseIndex(verts.prop[...,newaxis])
-        idprops = idprops[(idprops==-1).sum(axis=1)==0,:]
+        idprops = at.inverseIndex(verts.prop[..., newaxis])
+        idprops = idprops[(idprops==-1).sum(axis=1)==0, :]
 
         if idprops.shape[0]!=q.shape[0]:
             pf.warning('Not all lines were clipped')
 
-        q = verts.coords[verts.elems[idprops[:,0]]].squeeze().reshape(-1,3)
-        q2 = verts.coords[verts.elems[idprops[:,1]]].squeeze().reshape(-1,3)
+        q = verts.coords[verts.elems[idprops[:, 0]]].squeeze().reshape(-1, 3)
+        q2 = verts.coords[verts.elems[idprops[:, 1]]].squeeze().reshape(-1, 3)
 
 
 
@@ -831,14 +831,14 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
     cellidstmp = [vtk.vtkIdList() for i in range(q.shape[0])]
     ptstmp = [vtk.vtkPoints() for i in range(q.shape[0])]
 
-    [loc.IntersectWithLine(q[i], q2[i], ptstmp[i], cellidstmp[i] ) for i in range(q.shape[0])]
+    [loc.IntersectWithLine(q[i], q2[i], ptstmp[i], cellidstmp[i]) for i in range(q.shape[0])]
 
     loc.FreeSearchStructure()
     del loc
 
-    [[cellids.append(cellidstmp[i].GetId(j)) for j in range(cellidstmp[i].GetNumberOfIds())] for i in range(q.shape[0]) ]
-    [[lineids.append(i) for j in range(cellidstmp[i].GetNumberOfIds())] for i in range(q.shape[0]) ]
-    [[pts.append(ptstmp[i].GetData().GetTuple3(j)) for j in range(ptstmp[i].GetData().GetNumberOfTuples())] for i in range(q.shape[0]) ]
+    [[cellids.append(cellidstmp[i].GetId(j)) for j in range(cellidstmp[i].GetNumberOfIds())] for i in range(q.shape[0])]
+    [[lineids.append(i) for j in range(cellidstmp[i].GetNumberOfIds())] for i in range(q.shape[0])]
+    [[pts.append(ptstmp[i].GetData().GetTuple3(j)) for j in range(ptstmp[i].GetData().GetNumberOfTuples())] for i in range(q.shape[0])]
 
     cellids=asarray(cellids)
     lineids=asarray(lineids)
@@ -846,9 +846,9 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
 
     if closest:
         d = at.length((pts-q[lineids]))
-        ind = ma.masked_values(at.inverseIndex(lineids.reshape(-1,1)),-1)
-        d = ma.array(d[ind],mask=ind<0).argmin(axis=1)
-        ind = ind[arange(ind.shape[0]),d].compressed()
+        ind = ma.masked_values(at.inverseIndex(lineids.reshape(-1, 1)), -1)
+        d = ma.array(d[ind], mask=ind<0).argmin(axis=1)
+        ind = ind[arange(ind.shape[0]), d].compressed()
         pts = pts[ind]
         lineids = lineids[ind]
         cellids = cellids[ind]
@@ -857,7 +857,7 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
 
     # This option has been tested only with closest=True
     if reorder:
-        hitsxline = at.inverseIndex(lineids.reshape(-1,1))
+        hitsxline = at.inverseIndex(lineids.reshape(-1, 1))
         j = j[hitsxline[where(hitsxline>-1)]]
         lineids = lineids[hitsxline[where(hitsxline>-1)]]
         cellids = cellids[hitsxline[where(hitsxline>-1)]]
@@ -865,9 +865,9 @@ def intersectionWithLines(self,q,q2,method='line',atol=1e-5,closest=False,reorde
 
 
     if method=='line':
-        lineids=verts.prop[idprops[:,0]][lineids]
+        lineids=verts.prop[idprops[:, 0]][lineids]
 
-    return pts,column_stack([j,lineids,cellids])
+    return pts, column_stack([j, lineids, cellids])
 
 
 def convertTransform4x4FromVtk(transform):
@@ -876,7 +876,7 @@ def convertTransform4x4FromVtk(transform):
     Convert a vtk transformation instance vtkTrasmorm into a 4x4 transformation
     matrix array
     """
-    trMat4x4 = [[ transform.GetMatrix().GetElement(r, c) for c in range(4)] for r in range(4)]
+    trMat4x4 = [[transform.GetMatrix().GetElement(r, c) for c in range(4)] for r in range(4)]
     return asarray(trMat4x4)
 
 
@@ -901,11 +901,11 @@ def transform(source, trMat4x4):
     vtksource = convert2VPD(source)
     trMat4x4 = convertTransform4x4ToVtk(trMat4x4)
     transformFilter = vtk.vtkTransformPolyDataFilter()
-    transformFilter = SetInput(transformFilter,vtksource)
+    transformFilter = SetInput(transformFilter, vtksource)
     transformFilter.SetTransform(trMat4x4)
     transformFilter = Update(transformFilter)
     coords = coordsFromVTK(transformFilter.GetOutput().GetPoints())
-    if isinstance(source,Coords):
+    if isinstance(source, Coords):
         return coords
     else:
         sourceout=source.copy()
@@ -913,7 +913,7 @@ def transform(source, trMat4x4):
         return sourceout
 
 
-def _vtkCutter(self,vtkif):
+def _vtkCutter(self, vtkif):
     """Cut a Mesh with a vtk implicit function.
 
     Parameters:
@@ -933,26 +933,26 @@ def _vtkCutter(self,vtkif):
     vtkobj = convert2VTU(self)
     cutter = vtk.vtkCutter()
     cutter.SetCutFunction(vtkif)
-    cutter = SetInput(cutter,vtkobj)
+    cutter = SetInput(cutter, vtkobj)
     cutter = Update(cutter)
     cutter = cutter.GetOutput()
-    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata=convertFromVPD(cutter,samePlex=True)
+    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata=convertFromVPD(cutter, samePlex=True)
 
     prop=None
     if 'prop' in celldata:
         prop = celldata['prop']
 
-    if verts is not None: #self was a line mesh
+    if verts is not None:  # self was a line mesh
         return Mesh(coords, verts).setProp(prop)
-    elif lines is not None: #self was a surface mesh
+    elif lines is not None:  # self was a surface mesh
         return Mesh(coords, lines).setProp(prop)
-    elif polys is not None: #self was a volume mesh
+    elif polys is not None:  # self was a volume mesh
         return Mesh(coords, polys).setProp(prop)
     else:
-        return None #no intersection found
+        return None  # no intersection found
 
 
-def _vtkClipper(self,vtkif, insideout):
+def _vtkClipper(self, vtkif, insideout):
     """Clip a Mesh with a vtk implicit function.
 
     Parameters:
@@ -974,7 +974,7 @@ def _vtkClipper(self,vtkif, insideout):
     find a way to use only this.
     This functions should not be used by the user.
     """
-    from pyformex.elements import Tet4,_default_eltype
+    from pyformex.elements import Tet4, _default_eltype
 
     if self.elType().ndim <= 2:
         vtkobj = convert2VPD(self)
@@ -982,20 +982,20 @@ def _vtkClipper(self,vtkif, insideout):
         vtkobj = convert2VTU(self)
 
     clipper = vtk.vtkClipDataSet()
-    clipper = SetInput(clipper,vtkobj)
+    clipper = SetInput(clipper, vtkobj)
     clipper.SetClipFunction(vtkif)
     clipper.SetInsideOut(int(insideout))
     clipper = Update(clipper)
     clipper = clipper.GetOutput()
-    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = convertFromVPD(vpd=clipper,samePlex=False)
+    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = convertFromVPD(vpd=clipper, samePlex=False)
 
     prop = None
     if 'prop' in celldata:
         prop = celldata['prop']
 
     m = []
-    ulens,lens=cells.sameLength()
-    for c,ul,l in zip(cells.split(),ulens,lens):
+    ulens, lens=cells.sameLength()
+    for c, ul, l in zip(cells.split(), ulens, lens):
         if self.elType().ndim == 3 and ul == 4:
             eltype = Tet4
         else:
@@ -1004,7 +1004,7 @@ def _vtkClipper(self,vtkif, insideout):
             else:
                 raise ValueError('Unexpected element type: please report it to developers!')
 
-        m.append(Mesh(coords, c,eltype=eltype))
+        m.append(Mesh(coords, c, eltype=eltype))
         if prop is not None:
             m[-1].setProp(prop[l])
     return m
@@ -1017,7 +1017,7 @@ def _vtkPlane(p, n):
     plane.SetNormal(n)
     return plane
 
-def _vtkPlanes(p,n):
+def _vtkPlanes(p, n):
     """ Set a vtkPlanes implicit function.
 
      Parameters:
@@ -1037,7 +1037,7 @@ def _vtkSurfacePlanes(self):
     """ Convert a convex closed manifold surface into vtkPlanes"""
     if self.isClosedManifold() and self.isConvexManifold():
         raise warning('The input should be a convex closed manifold TriSurface. Results may be incorrect.')
-    return _vtkPlanes(p=self.centroids(),n=self.areaNormals()[1])
+    return _vtkPlanes(p=self.centroids(), n=self.areaNormals()[1])
 
 
 def _vtkSphere(c, r):
@@ -1070,10 +1070,10 @@ def trf2CS(CS, angle_spec=at.DEG):
         return False
     if isOrthogonal(CS) == False:
         raise ValueError('the coordinate system is not orthogonal')
-    sz = at.length(CS[:3]-CS[3])#axes`s length
-    j = [3, 0, 2]#z,x,o
+    sz = at.length(CS[:3]-CS[3])  # axes`s length
+    j = [3, 0, 2]  # z,x,o
     mat, t = at.trfmat(CoordinateSystem()[j], CS[j])
-    rx, ry, rz = at.cardanAngles(mat,angle_spec)
+    rx, ry, rz = at.cardanAngles(mat, angle_spec)
     return sz, rx, ry, rz, t
 
 
@@ -1109,12 +1109,12 @@ def _vtkBox(p=None, trMat4x4=None):
             box.SetTransform(vtkMat4x4)
             return box
     elif p is not None:
-        if isinstance(p,Mesh):
+        if isinstance(p, Mesh):
             p = p.toFormex()
-        if isinstance(p,Formex):
+        if isinstance(p, Formex):
             p = p.points()[[1, 3, 4, 0]]
         L, r0, r1, r2, trv = trf2CS(p)
-        box = vtkBox()# vtk equivalent of simple.cuboid(xmin=xmin,xmax=xmax)
+        box = vtkBox()  # vtk equivalent of simple.cuboid(xmin=xmin,xmax=xmax)
         box.SetXMin([0., 0., 0.])
         box.SetXMax(L)
         trans = vtk.vtkTransform()
@@ -1157,26 +1157,26 @@ def vtkCut(self, implicitdata, method=None):
     If there is no intersection returns None.
     """
     if method=='plane':
-        p,n = implicitdata
-        return _vtkCutter(self,_vtkPlane(p,n))
+        p, n = implicitdata
+        return _vtkCutter(self, _vtkPlane(p, n))
     elif method=='sphere':
-        c,r = implicitdata
-        return _vtkCutter(self,_vtkSphere(c, r))
+        c, r = implicitdata
+        return _vtkCutter(self, _vtkSphere(c, r))
     elif method=='box':
         box = implicitdata
-        return _vtkCutter(self,_vtkBox(box))
+        return _vtkCutter(self, _vtkBox(box))
     elif method=='boxplanes':
         box = implicitdata
-        return _vtkCutter(self,_vtkBoxPlanes(box))
+        return _vtkCutter(self, _vtkBoxPlanes(box))
     elif method=='boxplanes':
         utils.warn('warn_vtkboxplanes_removed')
         raise ValueError('method boxplanes has been removed, use surface')
         # TODO this has to be removed
     elif method=='surface':
         s = implicitdata
-        return _vtkCutter(self,_vtkSurfacePlanes(s))
+        return _vtkCutter(self, _vtkSurfacePlanes(s))
     elif method is None:
-        return _vtkCutter(self,implicitdata)
+        return _vtkCutter(self, implicitdata)
     else:
         raise ValueError('implicit object for cutting not well specified')
 
@@ -1214,26 +1214,26 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
     locations.
     """
     if method=='plane':
-        p,n = implicitdata
-        return _vtkClipper(self,_vtkPlane(p,n),insideout)
+        p, n = implicitdata
+        return _vtkClipper(self, _vtkPlane(p, n), insideout)
     elif method=='sphere':
-        c,r = implicitdata
-        return _vtkClipper(self,_vtkSphere(c, r),insideout)
+        c, r = implicitdata
+        return _vtkClipper(self, _vtkSphere(c, r), insideout)
     elif method=='box':
         box = implicitdata
-        return _vtkClipper(self,_vtkBox(box),insideout)
+        return _vtkClipper(self, _vtkBox(box), insideout)
     elif method=='boxplanes':
         utils.warn('warn_vtkboxplanes_removed')
         # TODO this has to be removed
         raise ValueError('method boxplanes has been removed, use surface')
     elif method=='planes':
-        p,n = implicitdata
-        return _vtkClipper(self,_vtkPlanes(p,n),insideout)
+        p, n = implicitdata
+        return _vtkClipper(self, _vtkPlanes(p, n), insideout)
     elif method=='surface':
         s = implicitdata
-        return _vtkClipper(self,_vtkSurfacePlanes(s),insideout)
+        return _vtkClipper(self, _vtkSurfacePlanes(s), insideout)
     elif method is None:
-        return _vtkClipper(self,implicitdata,insideout)
+        return _vtkClipper(self, implicitdata, insideout)
     else:
         raise ValueError('implicit object for cutting not well specified')
 
@@ -1242,7 +1242,7 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
 # TODO
 # - verify against vmtkDistanceOfPoints
 # - add the multiprocessing option like vmtkDistanceOfPoints
-def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False):
+def distance(self, ref, normals=None, loctol=1e-3, normtol=1e-5, return_cellids=False):
     """Computes the distance of object from a reference object ref
 
     Parameters:
@@ -1262,8 +1262,8 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     """
     point = zeros([3])
 
-    self = convert2VPD(self,clean=False)
-    ref = convert2VPD(ref,clean=False)
+    self = convert2VPD(self, clean=False)
+    ref = convert2VPD(ref, clean=False)
     npts = self.GetNumberOfPoints()
 
     if normals is not None:
@@ -1271,7 +1271,7 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     else:
         normals=vtk.vtkPolyDataNormals()
         normals.ComputeCellNormalsOn()
-        normals=SetInput(normals,ref)
+        normals=SetInput(normals, ref)
         normals = Update(normals)
         normals = normals.GetOutput().GetCellData().GetNormals()
 
@@ -1282,19 +1282,19 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     loc.BuildLocator()
     loc=Update(loc)
 
-    dist=[[],[],[]]
+    dist=[[], [], []]
     cellnids=[]
     nxcell=[]
     hitcellid=[]
 
     for i in range(npts):
-        self.GetPoint(i,point)
+        self.GetPoint(i, point)
         celltmp = vtk.vtkGenericCell()
         cellidtmp = vtk.mutable(0)
         subid = vtk.mutable(0)
         disttmp = vtk.mutable(0.)
         closestPoint = zeros([3])
-        loc.FindClosestPoint(point,closestPoint,celltmp,cellidtmp,subid,disttmp)
+        loc.FindClosestPoint(point, closestPoint, celltmp, cellidtmp, subid, disttmp)
 
         distanceVector = closestPoint-point
         distance = at.length(distanceVector)
@@ -1314,15 +1314,15 @@ def distance(self,ref,normals=None,loctol=1e-3,normtol=1e-5,return_cellids=False
     hitcellid = asarray(hitcellid)
 
     if normals is not None:
-        dist[2][where(at.dotpr(nxcell,dist[1])<=normtol)] *= -1
+        dist[2][where(at.dotpr(nxcell, dist[1])<=normtol)] *= -1
 
     dist=[asarray(d) for d in dist]
     if not(return_cellids):
         return dist
     else:
-        return dist,cellnids
+        return dist, cellnids
 
-def meshQuality(self,measure):
+def meshQuality(self, measure):
     """Compute the quality of the elements using a given metric.
 
     Parameters:
@@ -1346,16 +1346,16 @@ def meshQuality(self,measure):
     """
     vtkobj = convert2VTU(self)
     quality = vtk.vtkMeshQuality()
-    quality = SetInput(quality,vtkobj)
+    quality = SetInput(quality, vtkobj)
     elname = re.split("\d+", self.elName())[0].capitalize()
-    if elname == 'Tri' :
-        elname ='Triangle' # only exception
+    if elname == 'Tri':
+        elname ='Triangle'  # only exception
     eval('quality.Set' + elname + 'QualityMeasureTo' + measure +'()')
     quality = Update(quality)
     return array2N(quality.GetOutput().GetCellData().GetArray('Quality'))
 
 
-def octree(surf,tol=0.0,npts=1,return_levels = False):
+def octree(surf, tol=0.0, npts=1, return_levels = False):
     """Compute the octree structure of the surface.
 
     Returns the octree structure of surf according to the maximum
@@ -1387,8 +1387,8 @@ def octree(surf,tol=0.0,npts=1,return_levels = False):
     for lf in range(loc.GetNumberOfLeafNodes()):
         bds = zeros(6)
         loc.GetRegionBounds(lf, bds)
-        bds = bds.reshape(3,2).T
-        region = cuboid(bds[0],bds[1],)
+        bds = bds.reshape(3, 2).T
+        region = cuboid(bds[0], bds[1],)
         ptsinregion.append(loc.GetPointsInRegion(lf).GetNumberOfTuples())
         regions.append(region.coords[0])
 
@@ -1411,12 +1411,12 @@ def octree(surf,tol=0.0,npts=1,return_levels = False):
     loc.FreeSearchStructure()
     del loc
 
-    return regions,pfrep
+    return regions, pfrep
 
 
 
 
-def delaunay2D(object, alpha=0.0, tol=0.001,offset = 1.25, bound_tri=False,constraints=None):
+def delaunay2D(object, alpha=0.0, tol=0.001, offset = 1.25, bound_tri=False, constraints=None):
     """Constructs a 2D Delaunay triangulation from a Coords object or a Geometry.
 
     Parameters:
@@ -1443,7 +1443,7 @@ def delaunay2D(object, alpha=0.0, tol=0.001,offset = 1.25, bound_tri=False,const
     combinations of triangles, lines, and vertices.
     """
     chull = vtk.vtkDelaunay2D()
-    chull = SetInput(chull,convert2VPD(object))
+    chull = SetInput(chull, convert2VPD(object))
     chull.SetAlpha(alpha)
     chull.SetTolerance(tol)
     chull.SetOffset(offset)
@@ -1451,22 +1451,22 @@ def delaunay2D(object, alpha=0.0, tol=0.001,offset = 1.25, bound_tri=False,const
     if constraints is not None:
         raise NotImplementedError
     chull = Update(chull)
-    chull=convertFromVPD(chull.GetOutput(),samePlex=False)
+    chull=convertFromVPD(chull.GetOutput(), samePlex=False)
     coords=chull[0][0]
     elems=chull[0][2].split()
-    eltyps=['point','line2','tri3']
+    eltyps=['point', 'line2', 'tri3']
     meshes=[]
     for els in elems:
-        meshes.append(Mesh(coords,els, eltype=eltyps[els.shape[1]-1] ))
+        meshes.append(Mesh(coords, els, eltype=eltyps[els.shape[1]-1]))
     return meshes
 
 
-@utils.deprecated_by('convexHull','delaunay3D')
+@utils.deprecated_by('convexHull', 'delaunay3D')
 def convexHull(object):
     pass
 
 
-def delaunay3D(object, alpha=0.0, tol=0.001,offset=2.5, bound_tri=False):
+def delaunay3D(object, alpha=0.0, tol=0.001, offset=2.5, bound_tri=False):
     """Constructs a 3D Delaunay triangulation from a Coords object or a Geometry.
 
     Parameters:
@@ -1488,19 +1488,19 @@ def delaunay3D(object, alpha=0.0, tol=0.001,offset=2.5, bound_tri=False):
     """
 
     chull = vtk.vtkDelaunay3D()
-    chull = SetInput(chull,convert2VPD(object))
+    chull = SetInput(chull, convert2VPD(object))
     chull.SetAlpha(alpha)
     chull.SetTolerance(tol)
     chull.SetOffset(offset)
     chull.SetBoundingTriangulation(bound_tri)
     chull = Update(chull)
-    chull=convertFromVPD(chull.GetOutput(),samePlex=False)
+    chull=convertFromVPD(chull.GetOutput(), samePlex=False)
     coords=chull[0][0]
     elems=chull[0][1].split()
-    eltyps=['point','line2','tri3','tet4']
+    eltyps=['point', 'line2', 'tri3', 'tet4']
     meshes=[]
     for els in elems:
-        meshes.append(Mesh(coords,els, eltype=eltyps[els.shape[1]-1] ))
+        meshes.append(Mesh(coords, els, eltype=eltyps[els.shape[1]-1]))
     return meshes
 
 def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
@@ -1514,12 +1514,12 @@ def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
     """
     from pyformex.trisurface import TriSurface
 
-    vpd = convert2VPD(self, clean=True)#convert pyFormex surface to vpd
+    vpd = convert2VPD(self, clean=True)  # convert pyFormex surface to vpd
     vpd = convertVPD2Triangles(vpd)
     vpd = cleanVPD(vpd)
 
     filter = vtk.vtkDecimatePro()
-    filter = SetInput(filter,vpd)
+    filter = SetInput(filter, vpd)
     filter.SetTargetReduction(targetReduction)
     filter.SetBoundaryVertexDeletion(boundaryVertexDeletion)
     filter.PreserveTopologyOn()
@@ -1528,8 +1528,8 @@ def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
     vpd = filter.GetOutput()
     vpd = cleanVPD(vpd)
 
-    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata=convertFromVPD(vpd)#convert vpd to pyFormex surface
-    pf.debug(('%d faces decimated into %d triangles'%(self.nelems(), len(polys))),pf.DEBUG.VTK)
+    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata=convertFromVPD(vpd)  # convert vpd to pyFormex surface
+    pf.debug(('%d faces decimated into %d triangles'%(self.nelems(), len(polys))), pf.DEBUG.VTK)
     return TriSurface(coords, polys)
 
 
@@ -1543,18 +1543,18 @@ def coarsenPolyLine(self, target=0.5):
 
     Returns a PolyLine with a reduced number of points.
     """
-    vpd = convert2VPD(self, clean=True)#convert pyFormex PolyLine to vpd
+    vpd = convert2VPD(self, clean=True)  # convert pyFormex PolyLine to vpd
     vpd = cleanVPD(vpd)
     filter = vtk.vtkDecimatePolylineFilter()
-    filter = SetInput(filter,vpd)
+    filter = SetInput(filter, vpd)
     filter.SetTargetReduction(target)
 
     filter = Update(filter)
     vpd = filter.GetOutput()
     vpd = cleanVPD(vpd)
 
-    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata=convertFromVPD(vpd)#convert vpd to pyFormex surface
-    pf.debug(('%d coords decimated into %d coords'%(self.ncoords()-1, len(lines))),pf.DEBUG.VTK)
+    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata=convertFromVPD(vpd)  # convert vpd to pyFormex surface
+    pf.debug(('%d coords decimated into %d coords'%(self.ncoords()-1, len(lines))), pf.DEBUG.VTK)
     return PolyLine(coords)
 
 
@@ -1577,7 +1577,7 @@ def findElemContainingPoint(self, pts):
     cellLocator.SetDataSet(vpd)
     cellLocator.BuildLocator()
     cellids = array([cellLocator.FindCell(pts[i]) for i in range(len(pts))])
-    pf.debug('%d (of %d) points have not been found inside any cell'%(sum(cellids==-1), len(pts)),pf.DEBUG.VTK)
+    pf.debug('%d (of %d) points have not been found inside any cell'%(sum(cellids==-1), len(pts)), pf.DEBUG.VTK)
     return cellids
 
 
@@ -1591,11 +1591,11 @@ def read_vtk_surface(fn):
     else:
         raise "Both polys and cells are in file %s"%fn
     if 'prop' in celldata.keys():
-        kargs = {'prop':celldata['prop']}
+        kargs = {'prop': celldata['prop']}
     return TriSurface(*data)
 
 
-def readOBJ(fn,samePlex=True):
+def readOBJ(fn, samePlex=True):
     """Import a surface from a .obj file.
 
     Parameters:
@@ -1606,7 +1606,7 @@ def readOBJ(fn,samePlex=True):
     reader.SetFileName(fn)
     reader = Update(reader)
     vpd = reader.GetOutput()
-    return convertFromVPD(vpd,samePlex=samePlex)
+    return convertFromVPD(vpd, samePlex=samePlex)
 
 
 def import3ds(fn, vtkcolor='color'):
@@ -1638,9 +1638,9 @@ def import3ds(fn, vtkcolor='color'):
             act.GetNextPart()
         else:
             act.GetBounds()
-        propOfActor = act.GetProperty()#print (dir(propOfActor))#print list the methods to extract the 3ds such as camera settings and colors.
+        propOfActor = act.GetProperty()  # print (dir(propOfActor))#print list the methods to extract the 3ds such as camera settings and colors.
         if vtkcolor == 'color':
-            col = propOfActor.GetColor()#also camera and other things can be extracted!!
+            col = propOfActor.GetColor()  # also camera and other things can be extracted!!
         elif vtkcolor == 'specular':
             col = propOfActor.GetSpecularColor()
         else:
@@ -1648,11 +1648,11 @@ def import3ds(fn, vtkcolor='color'):
         obj = act.GetMapper()
         obj = obj.GetInputAsDataSet()
         obj = Update(obj)
-        [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = convertFromVPD(vpd=obj,samePlex=True)
+        [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = convertFromVPD(vpd=obj, samePlex=True)
         m = Mesh(coords, polys)
         m.attrib(color=col)
         ML.append(m)
-    pf.debug('model contains %d objects with a total of %d triangles'%(len(ML), Mesh.concatenate(ML).nelems()),pf.DEBUG.VTK)
+    pf.debug('model contains %d objects with a total of %d triangles'%(len(ML), Mesh.concatenate(ML).nelems()), pf.DEBUG.VTK)
     return ML
 
 

@@ -51,7 +51,7 @@ def splitFloat(s):
     return None
 
 
-def readData(s,type,strict=False):
+def readData(s, type, strict=False):
     """Read data from a line matching the 'type' specification.
 
     This is a powerful function for reading, interpreting and converting
@@ -128,7 +128,7 @@ def readAsciiTable(fn, header=True):
     if header==False:
         h=asarray(h, dtype=float)
         data=append(h, data)
-        return None, data.reshape (-1, len(h) )
+        return None, data.reshape(-1, len(h))
     if header==True:
         data = data.reshape((-1, len(h)))
     return h, data
@@ -144,10 +144,10 @@ def writeAsciiTable(fn, h, d, fmtdata='e'):
         3)fmtdata is 'd' , the data are written as integers,
         4) otherwise, the fmt is specified (e.g. fmtdata='d f f d'). In this case, there should be as many fmt as data columns"""
     fil=open(fn, 'w')
-    ncol= len(h)-1#number of columns-1
+    ncol= len(h)-1  # number of columns-1
     fmtH = '%s'+ncol*' %s' + '\n'
-    fil.write(fmtH %(tuple(h )))#header
-    if fmtdata is None:fmtdata='e'
+    fil.write(fmtH %(tuple(h)))  # header
+    if fmtdata is None: fmtdata='e'
     if fmtdata=='e':
         fmtD = '%e'+ncol*' %e' + '\n'
     elif fmtdata=='f':
@@ -161,7 +161,7 @@ def writeAsciiTable(fn, h, d, fmtdata='e'):
             sdt=sdt+' %'+t
         fmtD=sdt+'\n'
     for ld in d:
-        fil.write(fmtD % (tuple(ld)))#line of data
+        fil.write(fmtD % (tuple(ld)))  # line of data
     fil.close()
 
 

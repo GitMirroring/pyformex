@@ -132,7 +132,7 @@ def saneColor(color=None):
     # Convert to array
     try:
         # REMOVED THE SQUEEZE: MAY BREAK SOME THINGS !!!
-        color = np.asarray(color)#.squeeze()
+        color = np.asarray(color)  # .squeeze()
         if color.dtype.kind == 'f' and color.shape[-1] == 3 or color.shape[-1] == 4:
             # Looks like we have a sane color array
             return color.astype(np.float32)
@@ -171,7 +171,7 @@ def saneColorArray(color, shape):
     return color
 
 
-def saneColorSet(color=None,colormap=None,shape=(1,)):
+def saneColorSet(color=None, colormap=None, shape=(1,)):
     """Return a sane set of colors.
 
     A sane set of colors is one that guarantees correct use by the

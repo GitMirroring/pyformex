@@ -70,7 +70,7 @@ def loadImage(fn):
 
     diag = currentDialog()
     if diag:
-        diag.updateData({'nx':w,'ny':h})
+        diag.updateData({'nx': w, 'ny': h})
 
     maxsiz = 40000.
     if w*h > maxsiz:

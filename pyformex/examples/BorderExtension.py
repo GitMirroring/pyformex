@@ -69,11 +69,11 @@ def run():
 
     if ack("Convert extensions to 'tri3' and add to surface?"):
         # convert extensions to 'tri3'
-        BL = [ B.setProp(i+1).convert('tri3') for i, B in enumerate(BL) ]
+        BL = [B.setProp(i+1).convert('tri3') for i, B in enumerate(BL)]
         T = TriSurface.concatenate([S]+BL).fixNormals()
         clear()
         draw(T)
-        export({'T':T})
+        export({'T': T})
 
 
 if __name__ == '__draw__':

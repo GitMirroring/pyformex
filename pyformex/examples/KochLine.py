@@ -50,15 +50,15 @@ def run():
     wireframe()
     view('front')
     linewidth(2)
-    n = 6 # number of generations
+    n = 6  # number of generations
 
     # We use the lima module to create six generations of the Koch line
-    F = [ Formex(lima("F", {"F":"F*F//F*F"}, i,
-                      { 'F' : 'fd();', '*' : 'ro(60);', '/' : 'ro(-60);' }), i)
-          for i in range(n) ]
+    F = [Formex(lima("F", {"F": "F*F//F*F"}, i,
+                      {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}), i)
+          for i in range(n)]
 
     # scale each Formex individually to obtain same length
-    sc = [ 3**(-i) for i in range(n) ]
+    sc = [3**(-i) for i in range(n)]
     sz = sc[0]/3.
     F = [F[i].scale(sc[i]) for i in range(n)]
 

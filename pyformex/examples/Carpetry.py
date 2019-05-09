@@ -64,7 +64,7 @@ def run():
     M = Formex(origin()).extrude(nx, 0).extrude(ny, 1).toMesh().setProp(1)
 
     V = surface_menu.SelectableStatsValues
-    possible_keys = [ k for k in V.keys() if not V[k][1] ][:-1]
+    possible_keys = [k for k in V.keys() if not V[k][1]][:-1]
     nkeys = len(possible_keys)
 
     maxconv = 6
@@ -98,7 +98,7 @@ def run():
         func = V[key][0]
         S = TriSurface(M)
         val = func(S)
-        export({'surface':S})
+        export({'surface': S})
         surface_menu.selection.set(['surface'])
         surface_menu.showSurfaceValue(S, str(conversions), val, False)
         for a in pf.canvas.scene.decorations+pf.canvas.scene.annotations:
@@ -115,8 +115,8 @@ def run():
             #canvasSize(720,576)
             print("running interactively")
             res = askItems([
-                _I('n',1,text='Number of carpets'),
-                _I('save',False,text='Save images'),
+                _I('n', 1, text='Number of carpets'),
+                _I('save', False, text='Save images'),
                 ])
             if not res:
                 return

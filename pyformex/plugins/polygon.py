@@ -80,7 +80,7 @@ class Polygon(Geometry):
     While the Coords are 3d, only the first 2 components are used.
     """
 
-    def __init__(self,border,normal=2,holes=[]):
+    def __init__(self, border, normal=2, holes=[]):
         """Initialize a Polygon instance"""
         Geometry.__init__(self)
         self.prop = None
@@ -89,7 +89,7 @@ class Polygon(Geometry):
     # implement abstractmethods
     def nelems(self):
         return 1
-    def _select(self,sel,compact=False):
+    def _select(self, sel, compact=False):
         return self
 
 
@@ -187,7 +187,7 @@ class Polygon(Geometry):
                     return TriSurface(x, tri[:itri])
                 i = (j - 1) % n
                 k = (j + 1) % n
-                newtri = [ e[i], e[j], e[k]]
+                newtri = [e[i], e[j], e[k]]
                 # remove the point j of triangle i,j,k
                 # recompute adjacent angles of edge i,k
                 ii = (i-1) % n
@@ -239,7 +239,7 @@ class Polygon(Geometry):
 if __name__ == '__draw__':
 
 
-    def randomPL(n=5,r=0.7,noise=0.0):
+    def randomPL(n=5, r=0.7, noise=0.0):
         x = randomNoise((n), r*3., 3.)
         y = sorted(randomNoise((n), 0., 360.))
         #y = y[::-1] # reverse
@@ -247,7 +247,7 @@ if __name__ == '__draw__':
         X = Coords(column_stack([x, y, z])).cylindrical().addNoise(noise)
         return PolyLine(X, closed=True)
 
-    def readPL(n=5,r=0.7,noise=0.0):
+    def readPL(n=5, r=0.7, noise=0.0):
         fn = askFilename()
         if not fn:
             return None

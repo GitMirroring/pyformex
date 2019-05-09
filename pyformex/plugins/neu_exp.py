@@ -68,7 +68,7 @@ def writeElems(fil, elems):
     """
     shape = elems.shape[1]
     # Library to define the gambit element type number
-    gamb_el_library = {#'line2':1, #Edge
+    gamb_el_library = {  # 'line2':1, #Edge
                         'quad4': 2,  #Quadrilateral
                         'tri3': 3,  #Triangle
                         'hex8': 4,  #Brick
@@ -86,12 +86,12 @@ def writeElems(fil, elems):
         elems = elems[:, (0, 1, 3, 2, 4, 5, 7, 6)]
         fmt = '%8d %2d %2d %8d%8d%8d%8d%8d%8d%8d\n               %8d\n'
     elif gamb_shape==6:  # tet-4
-        elems = elems[:, (0,2,3,1)]
+        elems = elems[:, (0, 2, 3, 1)]
         fmt = '%8d %2d %2d %8d%8d%8d%8d\n'
 
     fil.write('      ELEMENTS/CELLS 2.4.6\n')
-    for i,e in enumerate(elems+nofs):
-        fil.write(fmt%((i+eofs,gamb_shape,shape)+tuple(e)))
+    for i, e in enumerate(elems+nofs):
+        fil.write(fmt%((i+eofs, gamb_shape, shape)+tuple(e)))
     fil.write('ENDOFSECTION\n')
 
 
@@ -160,9 +160,9 @@ def writeBCsets(fil, bcsets, elgeotype):
     for the description of the neu file syntax.
     """
     if  elgeotype==4:
-        py2neuHF = asarray([3,1,0,2,4,5])#hex faces numbering conversion (pyformex to gambit neu)
+        py2neuHF = asarray([3, 1, 0, 2, 4, 5])  # hex faces numbering conversion (pyformex to gambit neu)
     elif  elgeotype==6:
-        py2neuHF = asarray([1,3,2,0])# tet faces numbering conversion (pyformex to gambit neu)
+        py2neuHF = asarray([1, 3, 2, 0])  # tet faces numbering conversion (pyformex to gambit neu)
 
     if bcsets is not None:
         for k in bcsets:
@@ -170,11 +170,11 @@ def writeBCsets(fil, bcsets, elgeotype):
             fil.write('BOUNDARY CONDITIONS 2.4.6\n')
             val = bcsets[k]
             val[:, 1]=py2neuHF[val[:, 1]]
-            val+=fofs#faces are counted starting from 1
-            fil.write('%32s       1%8d       0%8d\n'%(k, len(val), 6))#patchname, 0/1 is node/face,nr of faces, 0,
+            val+=fofs  # faces are counted starting from 1
+            fil.write('%32s       1%8d       0%8d\n'%(k, len(val), 6))  # patchname, 0/1 is node/face,nr of faces, 0,
             #type of BC (6 = ELEMENT_SIDE : OK if you import the neu file in fluent)
             for v in val:
-                txt='%10d%5d%5d\n'%(v[0], elgeotype, v[1])#elem nr, el type (4 is hex, 6 is tet), face nr
+                txt='%10d%5d%5d\n'%(v[0], elgeotype, v[1])  # elem nr, el type (4 is hex, 6 is tet), face nr
                 fil.write(txt)
             fil.write('ENDOFSECTION\n')
 

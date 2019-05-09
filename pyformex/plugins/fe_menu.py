@@ -70,8 +70,8 @@ def readModel(fn):
 def importModel(fn=None):
     if fn:
         if isString(fn):
-            fn = [ fn ]
-        fn = [ Path(f) for f in fn ]
+            fn = [fn]
+        fn = [Path(f) for f in fn]
     else:
         fn = askFilename(".", "*nodes.txt", multi=True)
 
@@ -81,8 +81,8 @@ def importModel(fn=None):
     for i, f in enumerate(fn):
         x, e = readModel(f)
         modelname = f.stem.replace('.nodes', '')
-        F = Formex(x[e], i)#,eltype='hex8')
-        export({modelname:F})
+        F = Formex(x[e], i)  # ,eltype='hex8')
+        export({modelname: F})
         formex_menu.selection.append(modelname)
 
     formex_menu.selection.draw()

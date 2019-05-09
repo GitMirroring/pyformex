@@ -95,14 +95,14 @@ def run():
 
     draw(C.coords)
     drawNumbers(C.coords)
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
 
     cmap = colormap() * 2
     n = min(len(C.coords), len(cmap))
-    dmax = 7 # maximum Nurbs degree we can draw in OpenGL
+    dmax = 7  # maximum Nurbs degree we can draw in OpenGL
     for d in range(1, n):
         print("Degree %s" % d)
-        c = cmap[ (d-1) % len(cmap) ] # wrap around if color map is too short
+        c = cmap[(d-1) % len(cmap)]  # wrap around if color map is too short
         N = NurbsCurve(C.coords, degree=d)
         if d <= dmax:
             draw(N, color=c)

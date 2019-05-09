@@ -90,7 +90,7 @@ dialog_items = [
    ]
 
 
-def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:0):
+def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 0):
     """Perform a spiral transformation on a coordinate array"""
     theta = X[..., dir[0]]
     r = rfunc(theta) + X[..., dir[1]]
@@ -101,7 +101,7 @@ def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:0):
     return Coords(X)
 
 
-def drawSpiralCurves(PL,nwires,color1,color2=None):
+def drawSpiralCurves(PL, nwires, color1, color2=None):
     if color2 is None:
         color2 = color1
     # Convert to Formex, because that has a rosette() method
@@ -114,7 +114,7 @@ def drawSpiralCurves(PL,nwires,color1,color2=None):
 
 def createCrossSection():
     CS = Formex(cross_sections[cross_section])
-    if cross_rotate :
+    if cross_rotate:
         CS = CS.rotate(cross_rotate)
     if cross_scale:
         CS = CS.scale(cross_scale)
@@ -136,13 +136,13 @@ def createSpiralCurve(turns, nmod):
 
     rf = rfunc_defs[rfunc]
     if spiral3d:
-        zf = lambda x : spiral3d * rf(x)
+        zf = lambda x: spiral3d * rf(x)
     else:
-        zf = lambda x : 0.0
+        zf = lambda x: 0.0
 
     S = spiral(F.coords, [0, 1, 2], rf, zf)
 
-    PL = curve.PolyLine(S[:, 0,:])
+    PL = curve.PolyLine(S[:, 0, :])
 
     return PL
 

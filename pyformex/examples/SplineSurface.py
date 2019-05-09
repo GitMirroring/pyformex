@@ -77,7 +77,7 @@ from pyformex.plugins.curve import *
 ##############################################################################
 
 
-def rollCurvePoints(curve,n=1):
+def rollCurvePoints(curve, n=1):
     """Roll the points of a closed curve.
 
     Rolls the points of a curve forward over n positions. Thus point 0
@@ -97,7 +97,7 @@ def rollCurvePoints(curve,n=1):
         raise ValueError("Expected a closed PolyLine or BezierSpline.")
 
 
-def alignCurvePoints(curve,axis=1,max=True):
+def alignCurvePoints(curve, axis=1, max=True):
     """Roll the points of a closed curved according to some rule.
 
     The points of a closed curve are rotated thus that the starting (and
@@ -125,13 +125,13 @@ class SplineSurface(object):
     Two sets of parametric curves can be drawn: in u and in v direction.
     """
 
-    def __init__(self,curves=None,nu=0,coords=None):
+    def __init__(self, curves=None, nu=0, coords=None):
         self.curves = curves
         self.grid = None
         self.ccurves = None
-        closed = [ c.closed for c in self.curves ]
+        closed = [c.closed for c in self.curves]
         self.uclosed = sum(closed) > 0
-        errors = [ c.closed != self.uclosed for c in self.curves ]
+        errors = [c.closed != self.uclosed for c in self.curves]
         if sum(errors) > 0:
             raise ValueError("Either ALL or NONE of the curves should be closed.")
         if nu <= 0:
@@ -143,12 +143,12 @@ class SplineSurface(object):
         return bbox(self.curves)
 
 
-    def createGrid(self,nu,nv=None):
+    def createGrid(self, nu, nv=None):
         print("Creating grid %s x %s" % (nu, nv))
         if nv is None:
             nv = self.curves[0].nparts
 
-        CA = [ C.approx(nseg=nu) for C in self.curves ]
+        CA = [C.approx(nseg=nu) for C in self.curves]
         print("Curves have %s points" % CA[0].coords.shape[0])
         print("There are %s curves" % len(CA))
         if not self.uclosed:
@@ -159,11 +159,11 @@ class SplineSurface(object):
 
 
     def vCurves(self):
-        return [ BezierSpline(self.grid[:, i,:], curl=0.375) for i in range(self.grid.shape[1]) ]
+        return [BezierSpline(self.grid[:, i, :], curl=0.375) for i in range(self.grid.shape[1])]
 
 
     def uCurves(self):
-        return [ BezierSpline(self.grid[i,:,:], curl=0.375) for i in range(self.grid.shape[0]) ]
+        return [BezierSpline(self.grid[i, :, :], curl=0.375) for i in range(self.grid.shape[0])]
 
 
     def approx(self, nu, nv):
@@ -171,18 +171,18 @@ class SplineSurface(object):
         draw(CL, color=red)
 
 
-    def actor(self,**kargs):
-        return [ draw(c,**kargs) for c in self.curves ]
+    def actor(self, **kargs):
+        return [draw(c, **kargs) for c in self.curves]
 
 
-def gridToMesh(grid,closed=False):
+def gridToMesh(grid, closed=False):
     """Convert a Grid Surface to a Quad Mesh"""
     nu = grid.shape[1]
     nv = grid.shape[0] -1
-    elems = array([[ 0, 1, nu+1, nu ]])
+    elems = array([[0, 1, nu+1, nu]])
     if closed:
         elems = concatenate([(elems+i) for i in range(nu-1)], axis=0)
-        elems = concatenate([elems, [[ nu-1, 0, nu, 2*nu-1]]], axis=0)
+        elems = concatenate([elems, [[nu-1, 0, nu, 2*nu-1]]], axis=0)
     else:
         #drawNumbers(self.grid.reshape(-1,3))
         #print elems
@@ -211,9 +211,9 @@ def createCircles(n):
     """
     C = circle()
     t = arange(n+1) /float(n)
-    CL = [ C.scale([1., a, 0.]) for a in 0.5 + arange(n+1) /float(n) ]
-    CL = [ Ci.rot(a, 2) for Ci, a in zip(CL, arange(n+1)/float(n)*45.) ]
-    CL = [ Ci.trl(2, a) for Ci, a in zip(CL, arange(n+1)/float(n)*4.) ]
+    CL = [C.scale([1., a, 0.]) for a in 0.5 + arange(n+1) /float(n)]
+    CL = [Ci.rot(a, 2) for Ci, a in zip(CL, arange(n+1)/float(n)*45.)]
+    CL = [Ci.trl(2, a) for Ci, a in zip(CL, arange(n+1)/float(n)*4.)]
     return CL
 
 
@@ -233,7 +233,7 @@ def createPowerCurves(nu, nv):
     print(powers)
     powers = exp(powers)
     print(powers)
-    CL = [ C.map1(1, lambda x:sy*(x/sx)**e, 0).map1(2, lambda x:sz*(x/sx)**e, 1) for e in powers ]
+    CL = [C.map1(1, lambda x:sy*(x/sx)**e, 0).map1(2, lambda x:sz*(x/sx)**e, 1) for e in powers]
     return CL
 
 
@@ -258,14 +258,14 @@ def removeInvalid(CL):
     of curves.
     """
     nc = len(CL)
-    CL = [ Ci for Ci in CL if not isnan(Ci.coords).any() ]
+    CL = [Ci for Ci in CL if not isnan(Ci.coords).any()]
     nd = len(CL)
     if nc > nd:
         print("Removed %s invalid curves, leaving %s" % (nc-nd, nd))
     return CL
 
 
-def area(C,nroll=0):
+def area(C, nroll=0):
     """Compute area inside spline
 
     The curve is supposed to be in the (x,y) plane.
@@ -325,7 +325,7 @@ def run():
     CL = removeInvalid(CL)
 
     if reverse:
-        areas = [ area(Ci, nroll) for Ci in CL ]
+        areas = [area(Ci, nroll) for Ci in CL]
         print(areas)
         for i, a in enumerate(areas):
             if a < 0.0:
@@ -343,23 +343,23 @@ def run():
             #return
 
     draw(CL)
-    export({'splines':CL})
-    print("Number of points in the curves:", [ Ci.coords.shape[0] for Ci in CL])
+    export({'splines': CL})
+    print("Number of points in the curves:", [Ci.coords.shape[0] for Ci in CL])
 
     PL = [Ci.approx(ndiv=1) for Ci in CL]
 
     createPL = False
     if createPL:
-        export({'polylines':PL})
+        export({'polylines': PL})
         draw(PL, color=red)
-        print("Number of points in the PolyLines:", [ Ci.coords.shape[0] for Ci in PL])
+        print("Number of points in the PolyLines:", [Ci.coords.shape[0] for Ci in PL])
 
 
     S = SplineSurface(CL, nu)
     M = gridToMesh(S.grid, closed = S.uclosed)
-    M.attrib(name='quadsurface',color=yellow, bkcolor='steelblue')
+    M.attrib(name='quadsurface', color=yellow, bkcolor='steelblue')
     draw(M)
-    export({'quadsurface':M})
+    export({'quadsurface': M})
 
     if refine:
         clear()
@@ -367,7 +367,7 @@ def run():
         S = SplineSurface(S.vCurves(), nv)
         N = gridToMesh(S.grid, closed = S.uclosed)
         draw(N, color=magenta, bkcolor='olive')
-        export({'quadsurface-1':N})
+        export({'quadsurface-1': N})
 
     zoomAll()
 

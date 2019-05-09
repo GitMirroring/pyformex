@@ -36,8 +36,8 @@ from pyformex.gui.draw import *
 
 def run():
     clear()
-    yf = [ 0.0, 0.2, 1.2, 2.2, 3.2, 4.2, 4.5 ] # y of nodes in frame columns
-    a = Formex([[[0.0, y]] for y in yf ])
+    yf = [0.0, 0.2, 1.2, 2.2, 3.2, 4.2, 4.5]  # y of nodes in frame columns
+    a = Formex([[[0.0, y]] for y in yf])
     b = connect([a, a], bias=[0, 1]).translate([0.5, 0.0, 0.0])
     b.setProp(3)
     c = b.reflect(0)
@@ -49,9 +49,9 @@ def run():
     frame = col.translate([-4.0, 0.0, 0.0]) + col.translate([+4.0, 0.0, 0.0])
 
     # Dakligger
-    h0 = 1.2 # hoogte in het midden
-    h1 = 0.5 # hoogte aan het einde
-    xd = [ 0, 0.6 ] + [ 0.6+i*1.2 for i in range(5)] # hor. positie knopen
+    h0 = 1.2  # hoogte in het midden
+    h1 = 0.5  # hoogte aan het einde
+    xd = [0, 0.6] + [0.6+i*1.2 for i in range(5)]  # hor. positie knopen
     ko = Formex([[[x, 0.0]] for x in xd])
     ond = connect([ko, ko], bias=[0, 1])
     bov = ond.translate(1, h0).shear(1, 0, (h1-h0)/xd[-1])

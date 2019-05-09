@@ -67,14 +67,14 @@ def run():
     clear()
     ML = R.fuse().splitDegenerate()
     # keep only the non-empty meshes
-    ML = [ m for m in ML if m.nelems() > 0 ]
+    ML = [m for m in ML if m.nelems() > 0]
     print("After splitting: %s meshes:" % len(ML))
     for m in ML:
         print("  %s elements of type %s" % (m.nelems(), m.elName()))
     draw(ML)
 
     # show wedge elements in other color
-    ML = [ Mi.setProp(i+4) for i, Mi in enumerate(ML) ]
+    ML = [Mi.setProp(i+4) for i, Mi in enumerate(ML)]
     clear()
     draw(ML)
 

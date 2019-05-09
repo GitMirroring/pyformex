@@ -67,8 +67,8 @@ def drawImage(grid, base, patch):
     grid is a Formex with px*py Quad8 elements.
     Each element of grid will be filled by a kx*ky patch of colors.
     """
-    mT = [ patch.isopar('quad8', x, base) for x in grid.coords ]
-    return [ draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip (mT, pcolor)]
+    mT = [patch.isopar('quad8', x, base) for x in grid.coords]
+    return [draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip(mT, pcolor)]
 
 
 def run():
@@ -108,7 +108,7 @@ def run():
 
     globals().update(res)
 
-    nx, ny = px*kx, py*ky # pixels
+    nx, ny = px*kx, py*ky  # pixels
     print('The image is reconstructed with %d x %d pixels'%(nx, ny))
 
     F = Formex('4:0123').replicm((nx, ny)).centered()
@@ -131,7 +131,7 @@ def run():
 
     try:
         ratioYX = float(hpic)/wpic
-        mH = mH.scale(ratioYX, 1) # Keep original aspect ratio
+        mH = mH.scale(ratioYX, 1)  # Keep original aspect ratio
     except:
         pass
 
@@ -153,9 +153,9 @@ def run():
     if pts.npoints() < mH0.coords.npoints():
         # translate the points that miss the surface in projection
         # over the maximum distance of projected points (in -z direction)
-        x = mH0.coords.reshape(-1,3)
+        x = mH0.coords.reshape(-1, 3)
         d = length(x[ind] - pts)
-        x = x.trl(v,-d.max())
+        x = x.trl(v, -d.max())
         # fill in the projected points
         x[ind] = pts
         pts = x

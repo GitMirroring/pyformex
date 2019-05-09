@@ -44,7 +44,7 @@ filename = getcfg('datadir') / 'horse.off'
 def getData():
     """Ask input data from the user."""
     dia = Dialog(
-        [ _G('Surface', [
+        [_G('Surface', [
             _I('surface', 'file', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename', filter='surface', exist=True),
             _I('grade', 8),
@@ -61,8 +61,8 @@ def getData():
             _I('nproc', 1,),
           ],
         enablers = [
-            ( 'surface', 'file', 'filename', ),
-            ( 'surface', 'sphere', 'grade', ),
+            ('surface', 'file', 'filename', ),
+            ('surface', 'sphere', 'grade', ),
             ],
         )
     if 'Inside_data' in pf.PF:
@@ -140,7 +140,7 @@ def testInside(S, P, method, nproc, atol):
         #print("METH %s" % method)
         tasks = [(inside, (S, d, method, atol)) for d in datablocks]
         ind = multitask(tasks, nproc)
-        ind = concatenate([ i+s for i, s in zip(ind, shift)])
+        ind = concatenate([i+s for i, s in zip(ind, shift)])
 
     print("%sinside: %s points / %s faces: found %s inside points in %s seconds" % (method, P.shape[0], S.nelems(), len(ind), t.seconds()))
 

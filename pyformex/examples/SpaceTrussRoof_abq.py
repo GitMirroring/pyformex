@@ -42,12 +42,12 @@ def run():
     #Data
     ###################
 
-    dx = 1800 # Modular size [mm]
+    dx = 1800  # Modular size [mm]
     ht = 900  # Deck height [mm]
     nx = 4     # number of bottom deck modules in x direction
     ny = 5   # number of bottom deck modules in y direction
 
-    q = -0.005 #distributed load [N/mm^2]
+    q = -0.005  # distributed load [N/mm^2]
 
 
     #############
@@ -113,7 +113,7 @@ def run():
     P.nodeProp(set=edge, cload = [0, 0, Q/2, 0, 0, 0])
     P.nodeProp(set=support, bound = [1, 1, 1, 0, 0, 0])
 
-    circ20 = ElemSection(section={'name':'circ20','sectiontype':'Circ','radius':10, 'cross_section':314.159}, material={'name':'S500', 'young_modulus':210000, 'shear_modulus':81000, 'poisson_ratio':0.3, 'yield_stress' : 500,'density':0.000007850})
+    circ20 = ElemSection(section={'name': 'circ20', 'sectiontype': 'Circ', 'radius': 10, 'cross_section': 314.159}, material={'name': 'S500', 'young_modulus': 210000, 'shear_modulus': 81000, 'poisson_ratio': 0.3, 'yield_stress': 500, 'density': 0.000007850})
 
     # example of how to set the element type by set
     P.elemProp(set=topbar, section=circ20, eltype='T3D2')
@@ -141,8 +141,8 @@ def run():
     ###################
 
     step = Step(
-        out = [ Output(type='field') ],
-        res = [ Result(kind='element', keys=['S']),
+        out = [Output(type='field')],
+        res = [Result(kind='element', keys=['S']),
                 Result(kind='node', keys=['U'])
                 ]
         )

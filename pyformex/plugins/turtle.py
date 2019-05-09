@@ -85,7 +85,7 @@ def pop():
     pos, step, angle = save.pop(-1)
 
 
-def fd(d=None,connect=True):
+def fd(d=None, connect=True):
     """Move forward over a step `d`, with or without drawing.
 
     The direction is the current direction.
@@ -97,7 +97,7 @@ def fd(d=None,connect=True):
     global pos, step, angle, list
     if d:
         step = d
-    p = [ pos[0] + step * cosd(angle), pos[1] + step * sind(angle) ]
+    p = [pos[0] + step * cosd(angle), pos[1] + step * sind(angle)]
     if connect:
         list.append([pos, p])
     pos = p
@@ -134,7 +134,7 @@ def an(a):
     angle = a
 
 
-def play(scr,glob=None):
+def play(scr, glob=None):
     """Play all the commands in the script `scr`
 
     The script is a string of turtle commands, where each command

@@ -35,7 +35,7 @@ _techniques = ['programming', 'widgets', 'globals']
 
 from pyformex.gui.draw import *
 
-def torus(m,n,surface=True):
+def torus(m, n, surface=True):
     """Create a torus with m cells along big circle and n cells along small."""
     if surface:
         C = Formex([[[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[1, 0, 0], [1, 1, 0], [0, 1, 0]]], [1, 3])

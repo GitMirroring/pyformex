@@ -55,7 +55,7 @@ else:
 #
 
 
-def writeData(fil,data,sep='',fmt=None,end=''):
+def writeData(fil, data, sep='', fmt=None, end=''):
     """Write an array of numerical data to an open file.
 
     Parameters:
@@ -88,8 +88,8 @@ def writeData(fil,data,sep='',fmt=None,end=''):
       value is a newline character.
     """
     kind = data.dtype.kind
-    if isinstance(fmt,dict):
-        fmt = fmt.get(kind,None)
+    if isinstance(fmt, dict):
+        fmt = fmt.get(kind, None)
     if not fmt or  '%' not in fmt:
         data.tofile(fil, sep)
     else:
@@ -104,7 +104,7 @@ def writeData(fil,data,sep='',fmt=None,end=''):
         fil.write(end)
 
 
-def writeIData(data,fil,fmt,ind=1):
+def writeIData(data, fil, fmt, ind=1):
     """Write an indexed array of numerical data to an open file.
 
     ind = i: autoindex from i
@@ -163,10 +163,10 @@ def writeOBJ(fn, mesh, name=None):
       Mesh has an .attrib.name, that name will be used.
     """
     from pyformex.plugins.export import ObjFile
-    if name is None and hasattr(mesh,'attrib'):
+    if name is None and hasattr(mesh, 'attrib'):
         name = mesh.attrib.name
     with ObjFile(fn) as fil:
-        fil.write(mesh,name)
+        fil.write(mesh, name)
 
 
 def writePLY(fn, mesh, comment=None):
@@ -180,7 +180,7 @@ def writePLY(fn, mesh, comment=None):
     """
     from pyformex.plugins.export import PlyFile
     with PlyFile(fn) as fil:
-        fil.write(mesh,comment)
+        fil.write(mesh, comment)
 
 
 # Output of surface file formats
@@ -212,7 +212,7 @@ def writeGTS(fn, coords, edges, faces):
 
 # Output of surface file formats
 
-def writeSTL(f,x,n=None,binary=False,color=None):
+def writeSTL(f, x, n=None, binary=False, color=None):
     """Write a collection of triangles to an STL file.
 
     Parameters:
@@ -244,7 +244,7 @@ def writeSTL(f,x,n=None,binary=False,color=None):
         write_stl_asc(f, x)
 
 
-def write_stl_bin(fn,x,color=None):
+def write_stl_bin(fn, x, color=None):
     """Write a binary stl.
 
     Parameters:
@@ -283,7 +283,7 @@ def write_stl_bin(fn,x,color=None):
         print("Number of triangles: %s" % ntri)
         np.array(ntri).astype(np.int32).tofile(fil)
         x = x.astype(np.float32)
-        [ addTriangle(i) for i in range(ntri) ]
+        [addTriangle(i) for i in range(ntri)]
     print("Finished writing binary STL, %s bytes" % fn.size())
 
 

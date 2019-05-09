@@ -35,7 +35,7 @@ from pyformex.gui import widgets
 
 ################### General Button Functions ###########
 
-def addButton(toolbar,tooltip,icon,func,repeat=False,toggle=False,checked=False,icon0=None,enabled=True):
+def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False, checked=False, icon0=None, enabled=True):
     """Add a button to a toolbar.
 
     - `toolbar`: the toolbar where the button will be added
@@ -90,17 +90,17 @@ def addActionButtons(toolbar):
     from pyformex.gui.menus import File
     action = {}
     avail_buttons = [
-        ( "Play", "next", draw.play, False ),
-        ( "ReRun", "rerun", draw.replay, False ),
+        ("Play", "next", draw.play, False),
+        ("ReRun", "rerun", draw.replay, False),
         ## ( "Step", "nextstop", draw.step, False ),
-        ( "Continue", "ff", draw.fforward, False ),
-        ( "Stop", "stop", draw.raiseExit, False ),
-        ( "Edit", "pencil", File.editApp, False ),
-        ( "Info", "info", draw.showDoc, False ),
+        ("Continue", "ff", draw.fforward, False),
+        ("Stop", "stop", draw.raiseExit, False),
+        ("Edit", "pencil", File.editApp, False),
+        ("Info", "info", draw.showDoc, False),
         ]
     # Filter configured buttons
     show_buttons = pf.cfg['gui/actionbuttons']
-    show_buttons = [ b for b in avail_buttons if b[0].lower() in show_buttons ]
+    show_buttons = [b for b in avail_buttons if b[0].lower() in show_buttons]
     for name, icon, func, enabled in show_buttons:
         action[name] = addButton(toolbar, '', icon, func, enabled=enabled)
     return action
@@ -118,25 +118,25 @@ def addCameraButtons(toolbar):
     # optional:
     #  3 : REPEAT  (default True)
     from pyformex.gui.menus import Camera
-    buttons = [ [ "Rotate left", "rotleft", Camera.rotLeft ],
-                [ "Rotate right", "rotright", Camera.rotRight ],
-                [ "Rotate up", "rotup", Camera.rotUp ],
-                [ "Rotate down", "rotdown", Camera.rotDown ],
-                [ "Twist left", "twistleft", Camera.twistLeft ],
-                [ "Twist right", "twistright", Camera.twistRight ],
-                [ "Translate left", "left", Camera.panLeft ],
-                [ "Translate right", "right", Camera.panRight ],
-                [ "Translate down", "down", Camera.panDown ],
-                [ "Translate up", "up", Camera.panUp ],
-                [ "Zoom Out", "zoomout", Camera.dollyOut ],
-                [ "Zoom In", "zoomin", Camera.dollyIn ],
-                [ "Zoom Rectangle", "zoomrect", Camera.zoomRectangle, False ],
-                [ "Zoom All", "zoomall", Camera.zoomAll, False ],
+    buttons = [["Rotate left", "rotleft", Camera.rotLeft],
+                ["Rotate right", "rotright", Camera.rotRight],
+                ["Rotate up", "rotup", Camera.rotUp],
+                ["Rotate down", "rotdown", Camera.rotDown],
+                ["Twist left", "twistleft", Camera.twistLeft],
+                ["Twist right", "twistright", Camera.twistRight],
+                ["Translate left", "left", Camera.panLeft],
+                ["Translate right", "right", Camera.panRight],
+                ["Translate down", "down", Camera.panDown],
+                ["Translate up", "up", Camera.panUp],
+                ["Zoom Out", "zoomout", Camera.dollyOut],
+                ["Zoom In", "zoomin", Camera.dollyIn],
+                ["Zoom Rectangle", "zoomrect", Camera.zoomRectangle, False],
+                ["Zoom All", "zoomall", Camera.zoomAll, False],
                 ]
     for but in buttons:
         icon = widgets.pyformexIcon(but[1])
         a = toolbar.addAction(icon, but[0], but[2])
-        b = toolbar.children()[-1] # Get the QToolButton for the last action
+        b = toolbar.children()[-1]  # Get the QToolButton for the last action
         if len(but) < 4 or but[3]:
             b.setAutoRepeat(True)
             b.setAutoRepeatDelay(500)
@@ -157,9 +157,9 @@ def addCameraButtons(toolbar):
 
 
 class Toggle(object):
-    def __init__(self,state=False):
+    def __init__(self, state=False):
         self.state = state
-    def toggle(self,onoff=None):
+    def toggle(self, onoff=None):
         if onoff is None:
             onoff = not self.state
         self.state = onoff
@@ -167,7 +167,7 @@ class Toggle(object):
 
 
 class ViewportToggleButton(object):
-    def __init__(self,toolbar,tooltip,icon,func,attr,checked=False,icon0=None):
+    def __init__(self, toolbar, tooltip, icon, func, attr, checked=False, icon0=None):
         self.button = addButton(toolbar, tooltip, icon, func, toggle=True, icon0=icon0)
         self.attr = attr
 
@@ -179,7 +179,7 @@ class ViewportToggleButton(object):
             self.setChecked(vp.settings[self.attr])
         pf.GUI.processEvents()
 
-    def toggle(self,attr,state=None):
+    def toggle(self, attr, state=None):
         """Update the corresponding viewport attribute.
 
         This does not update the button state.
@@ -190,7 +190,7 @@ class ViewportToggleButton(object):
         pf.GUI.processEvents()
 
 
-def toggleButton(attr,state=None):
+def toggleButton(attr, state=None):
     """Update the corresponding viewport attribute.
 
     This does not update the button state.
@@ -226,7 +226,7 @@ def updateViewportButtons(vp):
 
 ################# Wire Button ###############
 
-wire_button = None # the toggle wire button
+wire_button = None  # the toggle wire button
 
 def addWireButton(toolbar):
     global wire_button
@@ -258,7 +258,7 @@ def updateWireButton():
 
 ################# Transparency Button ###############
 
-transparency_button = None # the toggle transparency button
+transparency_button = None  # the toggle transparency button
 
 def addTransparencyButton(toolbar):
     global transparency_button
@@ -312,9 +312,9 @@ def updateNormalsButton(state=True):
 
 ################# Perspective Button ###############
 
-perspective_button = None # the toggle perspective button
+perspective_button = None  # the toggle perspective button
 
-def togglePerspective(mode=None): # Called by the button, not by user
+def togglePerspective(mode=None):  # Called by the button, not by user
     vp = pf.GUI.viewports.current
     if mode is None:
         mode = not vp.camera.perspective
@@ -351,9 +351,9 @@ def setProjection():
 # The shrink button currently does not redraw, it only sets the default
 # shrink factor and clears the viewport
 #
-shrink_button = None # the toggle shrink button
+shrink_button = None  # the toggle shrink button
 
-def toggleShrink(): # Called by the button
+def toggleShrink():  # Called by the button
     from pyformex.gui import draw
     mode = draw.DrawOptions.get('shrink', None)
     if mode is None:
@@ -376,7 +376,7 @@ def setShrink(mode):
 
 ################# Timeout Button ###############
 
-timeout_button = None # the timeout toggle button
+timeout_button = None  # the timeout toggle button
 
 def toggleTimeout(onoff=None):
     if onoff is None:

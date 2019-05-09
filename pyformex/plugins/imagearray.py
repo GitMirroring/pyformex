@@ -50,7 +50,7 @@ if gui.bindings == 'pyside2':
 # Import/export images using PIL
 
 
-def image2array(filename,mode=None,flip=True):
+def image2array(filename, mode=None, flip=True):
     """
     Read an image file into a numpy array.
 
@@ -82,7 +82,7 @@ def image2array(filename,mode=None,flip=True):
     return im
 
 
-def array2image(ar,filename):
+def array2image(ar, filename):
     """
     Save an image stored in a numpy array to file.
 
@@ -114,7 +114,7 @@ def image2string(filename):
 ####################################################################
 # Handle images using QImage
 
-def resizeImage(image,w=0,h=0):
+def resizeImage(image, w=0, h=0):
     """
     Load and optionally resize a QImage.
 
@@ -147,7 +147,7 @@ def resizeImage(image,w=0,h=0):
     return image
 
 
-def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
+def qimage2numpy(image, resize=(0, 0), order='RGBA', flip=True, indexed=None):
     """
     Transform a QImage to a :class:`numpy.ndarray`.
 
@@ -226,9 +226,9 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
     ===============   ======================   ======================
 
     """
-    image = resizeImage(image,*resize)
+    image = resizeImage(image, *resize)
 
-    pf.debug("IMAGE FORMAT %s" % image.format(),pf.DEBUG.IMAGE)
+    pf.debug("IMAGE FORMAT %s" % image.format(), pf.DEBUG.IMAGE)
 
     if indexed:
         image = image.convertToFormat(QImage.Format_Indexed8)
@@ -242,7 +242,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
         if gui.bindings == 'pyqt4':
             buf = buf.asstring(image.numBytes())
         ar = np.frombuffer(buf, dtype='ubyte', count=image.numBytes()).reshape(h, w, 4)
-        idx = [ 'BGRA'.index(c) for c in order ]
+        idx = ['BGRA'.index(c) for c in order]
         ar = ar[..., idx]
         ct = None
 
@@ -250,7 +250,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
         ct = np.array(image.colorTable(), dtype=np.uint32)
         #print("IMAGE FORMAT is INDEXED with %s colors" % ct.shape[0])
         ct = ct.view(np.uint8).reshape(-1, 4)
-        idx = [ 'BGRA'.index(c) for c in order ]
+        idx = ['BGRA'.index(c) for c in order]
         ct = ct[..., idx]
         buf = image.bits()
         if gui.bindings == 'pyqt4':
@@ -263,7 +263,7 @@ def qimage2numpy(image,resize=(0, 0),order='RGBA',flip=True,indexed=None):
                 # with a width that is a multiple of 8. Here we strip
                 # off the padding pixels of the QImage buffer to the
                 # reported width.
-                ar = ar[:,:w]
+                ar = ar[:, :w]
 
         if ar.size != w*h:
             # This should no longer happen, since we have now adjusted
@@ -380,7 +380,7 @@ def rgb2qimage(rgb):
         return result
 
 
-def qimage2glcolor(image,resize=(0, 0)):
+def qimage2glcolor(image, resize=(0, 0)):
     """
     Convert a bitmap image to corresponding OpenGL colors.
 
@@ -448,7 +448,7 @@ def saveGreyImage(a, f, flip=True):
     This stores the image as an RGB image with equal values for all
     three color components.
     """
-    a = at.checkArray(a,ndim=2,kind='u',allow='i').astype(np.uint8)
+    a = at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
     c = np.flipud(a)
     c = np.dstack([c, c, c])
     im = numpy2qimage(c)
@@ -499,7 +499,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
             pass
 
 
-        def __init__(self,files,zsort=True,reverse=False):
+        def __init__(self, files, zsort=True, reverse=False):
             """Initialize the DicomStack."""
             # defer import for startup efficiency
             import pydicom
@@ -526,9 +526,9 @@ if utils.checkModule('pydicom') or pf.sphinx:
                     raise
 
             if zsort:
-                ok.sort(key=lambda obj:obj.origin[2], reverse=reverse)
+                ok.sort(key=lambda obj: obj.origin[2], reverse=reverse)
 
-            self.ok, self.rejected = ok,rejected
+            self.ok, self.rejected = ok, rejected
 
 
 
@@ -539,12 +539,12 @@ if utils.checkModule('pydicom') or pf.sphinx:
 
         def files(self):
             """Return the list of accepted filenames"""
-            return [ obj.fn for obj in self.ok ]
+            return [obj.fn for obj in self.ok]
 
 
         def rejected(self):
             """Return the list of rejected filenames"""
-            return [ obj.fn for obj in self.rejected ]
+            return [obj.fn for obj in self.rejected]
 
 
         def pspacing(self):
@@ -555,7 +555,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
 
             Returns: a float array of shape (nfiles,3).
             """
-            return np.array([ obj.spacing for obj in self.ok ])
+            return np.array([obj.spacing for obj in self.ok])
 
 
         def origin(self):
@@ -565,7 +565,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
 
             Returns: a float array of shape (nfiles,3).
             """
-            return np.array([ obj.origin for obj in self.ok ])
+            return np.array([obj.origin for obj in self.ok])
 
 
         def zvalues(self):
@@ -575,14 +575,14 @@ if utils.checkModule('pydicom') or pf.sphinx:
 
             Returns: a float array of shape (nfiles).
             """
-            return np.array([ obj.origin[2] for obj in self.ok ])
+            return np.array([obj.origin[2] for obj in self.ok])
 
 
         def zspacing(self):
             """Check for constant slice spacing."""
             zval = self.zvalues()
             zdif = zval[1:] - zval[:-1]
-            if np.allclose(zdif,zdif[0]):
+            if np.allclose(zdif, zdif[0]):
                 self.spacingz = zdif[0]
             else:
                 self.spacingz = None
@@ -592,29 +592,29 @@ if utils.checkModule('pydicom') or pf.sphinx:
         def spacing(self):
             """Return uniform spacing parameters, if uniform."""
             pspacing = self.pspacing()
-            if np.allclose(pspacing[:,0],pspacing[0,0]) and \
-               np.allclose(pspacing[:,1],pspacing[0,1]):
+            if np.allclose(pspacing[:, 0], pspacing[0, 0]) and \
+               np.allclose(pspacing[:, 1], pspacing[0, 1]):
                 self.spacingp = pspacing[0]
                 if self.zspacing():
-                    return np.concatenate([self.spacingp,[self.spacingz]])
+                    return np.concatenate([self.spacingp, [self.spacingz]])
             return None
 
 
-        def image(self,i):
+        def image(self, i):
             """Return the image at index i"""
             return self.ok[i].image
 
 
-        def pixar(self,raw=False):
+        def pixar(self, raw=False):
             """Return the DicomStack as an array
 
             Returns all images in a single array. This is only succesful
             if all accepted images have the same size.
             """
             if raw:
-                data = np.dstack([ obj.image for obj in self.ok ])
+                data = np.dstack([obj.image for obj in self.ok])
             else:
-                 data = np.dstack([ obj.image*obj.slope+obj.intercept for obj in self.ok ])
+                 data = np.dstack([obj.image*obj.slope+obj.intercept for obj in self.ok])
             return data
 
 

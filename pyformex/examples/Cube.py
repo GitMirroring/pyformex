@@ -85,8 +85,8 @@ def showCube(base, color):
     else:
         cube = cube_quad
     cube = cube(color)
-    draw(cube,clear=True)
-    export({'cube':cube})
+    draw(cube, clear=True)
+    export({'cube': cube})
 #    zoomAll()
 
 
@@ -115,8 +115,8 @@ def run():
             bases = baseshape
             colors = colormode
         else:
-            bases = [ res['Base'] ]
-            colors = [ res['Color'] ]
+            bases = [res['Base']]
+            colors = [res['Color']]
 
         for base in bases:
             lights(False)

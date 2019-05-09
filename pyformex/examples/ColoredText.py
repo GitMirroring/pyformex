@@ -74,7 +74,7 @@ def run():
     TA = None
 
 
-    for i,s in enumerate(size):
+    for i, s in enumerate(size):
         TB = drawText(T[t[i]], a[i], font=fonts[f[i]], size=s, color=list(colors[i]))
         sleep(0.5)
         breakpt()

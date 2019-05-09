@@ -47,7 +47,7 @@ def min(A):
     return asarray(A).min(axis=-1)
 
 
-def frameScale(nframes=10,cycle='up',shape='linear'):
+def frameScale(nframes=10, cycle='up', shape='linear'):
     """Return a sequence of scale values between -1 and +1.
 
     ``nframes`` : the number of steps between 0 and -1/+1 values.
@@ -67,9 +67,9 @@ def frameScale(nframes=10,cycle='up',shape='linear'):
       ``'sine'``: sinusoidal scaling
     """
     s = arange(nframes+1)
-    if cycle in [ 'updown', 'revert' ]:
+    if cycle in ['updown', 'revert']:
         s = concatenate([s, fliplr(s[:-1].reshape((1, -1)))[0]])
-    if cycle in [ 'revert' ]:
+    if cycle in ['revert']:
         s = concatenate([s, -fliplr(s[:-1].reshape((1, -1)))[0]])
     return s.astype(float)/nframes
 

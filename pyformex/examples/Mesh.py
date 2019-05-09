@@ -101,7 +101,7 @@ def run():
 
     clear()
     m = a.toMesh().setProp(1)
-    export({'mesh':m})
+    export({'mesh': m})
     draw(m)
     drawNumbers(m)
     pause(msg="%s elements" % m.nelems())
@@ -134,7 +134,7 @@ def run():
     pause(msg="%s unique faces" % e.nelems())
 
     e = Mesh(m.coords, m.getBorder()).setProp(4)
-    export({'border':e})
+    export({'border': e})
     clear()
     draw(e)
     drawNumbers(e)

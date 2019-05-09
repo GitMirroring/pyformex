@@ -64,7 +64,7 @@ def run():
     draw(e)
     sleep(1)
 
-    g = e.mapd(2, lambda d:f*sqrt((m+1)**2-d**2), e.center(), [0, 1])
+    g = e.mapd(2, lambda d: f*sqrt((m+1)**2-d**2), e.center(), [0, 1])
     clear()
     draw(g)
 

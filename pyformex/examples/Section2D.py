@@ -83,7 +83,7 @@ def run():
     clear()
     flat()
     reset()
-    examples = { 'Square': square_example,
+    examples = {'Square': square_example,
                  'Rectangle': rectangle_example,
                  'Circle': circle_example,
                  'CloseLoop': close_loop_example,

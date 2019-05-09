@@ -32,14 +32,14 @@ from __future__ import absolute_import, division, print_function
 #### Set the Formex and Mesh actor method ####
 
 def _set_actors():
-    def actor(self,**kargs):
+    def actor(self, **kargs):
 
         if self.nelems() == 0:
             return None
 
         from pyformex.opengl.drawable import Actor
 
-        return Actor(self,**kargs)
+        return Actor(self, **kargs)
 
     from pyformex import formex
     formex.Formex.actor = actor

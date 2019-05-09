@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """pyFormex, a free program for creating and manipulating 3D geometry.
 
 pyFormex is a powerful tool for generating, manipulating, transforming and
@@ -42,7 +43,7 @@ from __future__ import absolute_import, division, print_function
 # This has to be done *before* importing pyformex, so it
 # can only be done here.
 
-import sys,os
+import sys, os
 #print("Initial sys.path: %s" % sys.path)
 _bindir = sys.path[0]
 #print("bindir: %s" % _bindir)
@@ -54,7 +55,6 @@ _bindir = sys.path[0]
 if _bindir.endswith('pyformex'):
     sys.path[0] = os.path.dirname(_bindir)
 #print("Final sys.path: %s" % sys.path)
-
 
 try:
     import pyformex as pf

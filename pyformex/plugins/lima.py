@@ -32,13 +32,13 @@ from pyformex.plugins import turtle
 class Lima(object):
     """A class for operations on Lindenmayer Systems."""
 
-    def __init__(self,axiom="",rules={}):
+    def __init__(self, axiom="", rules={}):
         self.axiom = axiom
         self.product = axiom
         self.rule = rules
         self.gen = 0
 
-    def status (self):
+    def status(self):
         """Print the status of the Lima"""
         print("Lima status:")
         print("  Axiom: %s" % self.axiom)
@@ -46,11 +46,11 @@ class Lima(object):
         print("  Generation: %d" % self.gen)
         print("  Product: %s" % self.product)
 
-    def addRule (self, atom, product):
+    def addRule(self, atom, product):
         """Add a new rule (or overwrite an existing)"""
         self.rule[atom] = product
 
-    def translate (self,rule,keep=False):
+    def translate(self, rule, keep=False):
         """Translate the product by the specified rule set.
 
         If keep=True is specified, atoms that do not have a translation
@@ -65,13 +65,13 @@ class Lima(object):
             product += rule.get(c, default)
         return product
 
-    def grow (self, ngen=1):
+    def grow(self, ngen=1):
         for gen in range(ngen):
             self.product = self.translate(self.rule, keep=True)
             self.gen += 1
         return self.product
 
-def lima(axiom,rules,level,turtlecmds,glob=None):
+def lima(axiom, rules, level, turtlecmds, glob=None):
     """Create a list of connected points using a Lindenmayer system.
 
     axiom is the initial string,
@@ -93,9 +93,9 @@ def lima(axiom,rules,level,turtlecmds,glob=None):
 
 if __name__ == '__main__':
     def test():
-        TurtleRules = { 'F' : 'fd();', '*' : 'ro(60);', '/' : 'ro(-60);' }
-        print(lima("F", {"F":"F*F//F*F"}, 1, { 'F' : 'fd();', '*' : 'ro(60);', '/' : 'ro(-60);' }))
-        print(lima("F", {"F":"F*F//F*F"}, 2, { 'F' : 'fd();', '*' : 'ro(60);', '/' : 'ro(-60);' })                   )
+        TurtleRules = {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}
+        print(lima("F", {"F": "F*F//F*F"}, 1, {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}))
+        print(lima("F", {"F": "F*F//F*F"}, 2, {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}))
 
     test()
     test()

@@ -22,6 +22,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 #
+
 """Framework for multi-processing in pyFormex
 
 This module contains some functions to perform multiprocessing inside
@@ -29,7 +30,6 @@ pyFormex in a unified way.
 
 """
 from __future__ import absolute_import, division, print_function
-
 
 import pyformex as pf
 from pyformex import zip
@@ -39,7 +39,7 @@ from multiprocessing import Pool, cpu_count, Process, Queue
 import numpy as np
 
 
-def splitArgs(args,mask=None,nproc=-1,close=False):
+def splitArgs(args, mask=None, nproc=-1, close=False):
     """Split data blocks over multiple processors.
 
     Parameters:
@@ -86,8 +86,11 @@ def splitArgs(args,mask=None,nproc=-1,close=False):
     if nproc < 0:
         nproc = cpu_count()
     if mask is None:
-        mask = [ isinstance(a,np.ndarray) for a in args ]
-    split = [ splitar(a,nproc,close=close) if m else [ a ] * nproc for a,m in zip(args,mask) ]
+        mask = [isinstance(a, np.ndarray) for a in args]
+    split = [
+        splitar(a, nproc, close=close) if m else [a] * nproc
+        for a, m in zip(args, mask)
+    ]
     return list(zip(*split))
 
 
@@ -100,7 +103,7 @@ def dofunc(arg):
     return func(*args)
 
 
-def multitask(tasks,nproc=-1):
+def multitask(tasks, nproc=-1):
     """Perform tasks in parallel.
 
     Runs a number of tasks in parallel over a number of subprocesses.
@@ -121,9 +124,10 @@ def multitask(tasks,nproc=-1):
         nproc = min(len(tasks), cpu_count())
 
     pf.debug("Multiprocessing using %s processors" % nproc, pf.DEBUG.MULTI)
-#    if pf.scriptMode == 'script':
+    #    if pf.scriptMode == 'script':
     if __name__ == '__draw__':
-        if pf.warning("""..
+        if pf.warning(
+            """..
 
 Multiprocessing in 'script' mode
 ================================
@@ -132,7 +136,9 @@ You are trying to use multiprocessing while running in 'script' mode.
 Multiprocessing in 'script' mode may cause pyFormex to hang indefinitely.
 We strongly advice you to cancel the operation now and to run your
 application in 'app' mode. Multiprocessing runs fine in 'app' mode.
-""", actions=['Cancel', 'I know the risks and insist on continuing']) == 'Cancel':
+""",
+            actions=['Cancel', 'I know the risks and insist on continuing']
+        ) == 'Cancel':
             return
 
     pool = Pool(nproc)
@@ -142,6 +148,7 @@ application in 'app' mode. Multiprocessing runs fine in 'app' mode.
 
 
 ### Following is an alternative using Queues
+
 
 def worker(input, output):
     """Helper function for the multitask function.
@@ -161,7 +168,7 @@ def worker(input, output):
         output.put(result)
 
 
-def multitask2(tasks,nproc=-1):
+def multitask2(tasks, nproc=-1):
     """Perform tasks in parallel.
 
     Runs a number of tasks in parallel over a number of subprocesses.
@@ -194,7 +201,7 @@ def multitask2(tasks,nproc=-1):
         Process(target=worker, args=(task_queue, done_queue)).start()
 
     # Get results
-    res = [ done_queue.get() for i in range(len(tasks)) ]
+    res = [done_queue.get() for i in range(len(tasks))]
 
     # Tell child processes to stop
     for i in range(nproc):

@@ -74,8 +74,8 @@ def formatDict(d):
         for k, v in d.items():
             if isString(v):
                 s += "%s = %r\n" % (k, v)
-            elif isinstance(v,Path):
-                s += "%s = Path('%s')\n" % (k,v)
+            elif isinstance(v, Path):
+                s += "%s = Path('%s')\n" % (k, v)
             else:
                 s += "%s = %s\n" % (k, v)
     return s
@@ -238,7 +238,7 @@ class Config(Dict):
 
     _filename = None
 
-    def __init__(self,data={},default=Dict.returnNone):
+    def __init__(self, data={}, default=Dict.returnNone):
         """Creates a new Config instance.
 
         The configuration can be initialized with a dictionary, or
@@ -254,7 +254,7 @@ class Config(Dict):
         Config._filename = None
 
 
-    def update(self,data={},name=None,removeLocals=False):
+    def update(self, data={}, name=None, removeLocals=False):
         """Add a dictionary to the Config object.
 
         The data, if specified, should be a valid Python dict.
@@ -292,7 +292,7 @@ class Config(Dict):
         raise RuntimeError('Error in %s line %d:\n%s' % (where, lineno, line))
 
 
-    def load(self,filename,debug=False):
+    def load(self, filename, debug=False):
         """Read a configuration from a file in Config format.
 
         Parameters
@@ -308,12 +308,12 @@ class Config(Dict):
         """
         Config._filename = Path(filename)
         with Config._filename.open('r') as fil:
-            self.read(fil,debug=debug)
+            self.read(fil, debug=debug)
         Config._filename = None
         return self
 
 
-    def read(self,txt,debug=False):
+    def read(self, txt, debug=False):
         """Read a configuration from a file or text
 
         `txt` is a sequence of strings. Any type that allows a loop like
@@ -403,9 +403,9 @@ class Config(Dict):
         """
         i = key.rfind('/')
         if i == -1:
-            self.update({key:val})
+            self.update({key: val})
         else:
-            self.update({key[i+1:]:val}, key[:i])
+            self.update({key[i+1:]: val}, key[:i])
 
 
     def __getitem__(self, key):
@@ -458,7 +458,7 @@ class Config(Dict):
         s = ''
         for k, v in self.items():
             if not isinstance(v, Dict):
-                s += formatDict({k:v})
+                s += formatDict({k: v})
         for k, v in self.items():
             if isinstance(v, Dict):
                 s += "\n[%s]\n" % k
@@ -466,7 +466,7 @@ class Config(Dict):
         return s
 
 
-    def write(self,filename,
+    def write(self, filename,
               header="# Config written by pyFormex    -*- PYTHON -*-\n\n",
               trailer="\n# End of config\n"):
         """Write the config to the given file
@@ -489,7 +489,7 @@ class Config(Dict):
         return filename
 
 
-    def keys(self,descend=True):
+    def keys(self, descend=True):
         """Return the keys in the config.
 
         By default this descends one level of Dicts.

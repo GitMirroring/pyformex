@@ -45,26 +45,26 @@ def run():
     X = pattern('0214412214')
     print(X)
 
-    def drawCurveWithPoints(C,color=black,linewidth=1):
-        draw(C,color=color,linewidth=linewidth)
-        draw(C.coords,color=color)
-        drawNumbers(C.coords,color=color)
+    def drawCurveWithPoints(C, color=black, linewidth=1):
+        draw(C, color=color, linewidth=linewidth)
+        draw(C.coords, color=color)
+        drawNumbers(C.coords, color=color)
 
     C = BezierSpline(control=X)
     drawCurveWithPoints(C)
 
     if ack('Split?'):
 
-        CL = C.splitAt([0.3,1.7,2.5])
-        for i,c in  enumerate(CL):
-            drawCurveWithPoints(c,color=i+1,linewidth=3)
+        CL = C.splitAt([0.3, 1.7, 2.5])
+        for i, c in  enumerate(CL):
+            drawCurveWithPoints(c, color=i+1, linewidth=3)
             print("======= PART %s ========" % i)
             print(c.coords)
 
     else:
 
-        D = C.insertPointsAt([0.3,1.7,2.5])
-        drawCurveWithPoints(D,color=red,linewidth=3)
+        D = C.insertPointsAt([0.3, 1.7, 2.5])
+        drawCurveWithPoints(D, color=red, linewidth=3)
         print(D.coords)
 
 

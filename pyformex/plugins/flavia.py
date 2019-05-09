@@ -85,7 +85,7 @@ def readMesh(fn):
         else:
             print(line)
     elems, props = [m[0] for m in meshes], [m[1] for m in meshes]
-    maxnod = max([ e.max() for e in elems])
+    maxnod = max([e.max() for e in elems])
     coords = coords[:maxnod+1]
     return coords, elems, props, ndim
 
@@ -234,7 +234,7 @@ if __name__ == '__draw__':
     DB1 = FeResult()
     print(DB1.datasize)
 
-    for key in [ 'U0', 'U1', 'U2', 'U3']:
+    for key in ['U0', 'U1', 'U2', 'U3']:
         v = DB.getres(key)
         if v is not None:
             print("%s: %s" % (key, v.shape))

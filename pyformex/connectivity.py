@@ -45,7 +45,7 @@ from pyformex.adjacency import Adjacency
 ##   class Connectivity
 ##
 #########################
-#
+
 
 class Connectivity(np.ndarray):
     #
@@ -131,9 +131,9 @@ class Connectivity(np.ndarray):
 
     """
 
-    _exclude_members_ = [ 'reorderNodes' ]
+    _exclude_members_ = ['reorderNodes']
 
-    def __new__(self,data=[],dtyp=None,copy=False,nplex=0,eltype=None):
+    def __new__(self, data=[], dtyp=None, copy=False, nplex=0, eltype=None):
         """Create a new Connectivity object."""
         if isinstance(data, Connectivity):
             if nplex == 0:
@@ -218,7 +218,8 @@ class Connectivity(np.ndarray):
                 np.ndarray.__setstate__(self, state)
                 print("WARNING: Connectivity was restored without element type!")
             except:
-                print("I could not unpickle the Connectivity, neither in old not new format")
+                print("I could not unpickle the Connectivity,"
+                      " neither in old nor new format")
                 raise
 
 
@@ -236,9 +237,9 @@ class Connectivity(np.ndarray):
         # This is not needed for doctests, but is needed for
         # normal output
         if self.dtype == at.Int:
-            res = res.replace(', dtype=int32','')
+            res = res.replace(', dtype=int32', '')
         if self.eltype is not None:
-            res = res.replace(')',", eltype='%s')" % self.eltype)
+            res = res.replace(')', ", eltype='%s')" % self.eltype)
         return res
 
 
@@ -312,8 +313,8 @@ class Connectivity(np.ndarray):
         s = "Connectivity %s, eltype=%s" % (self.shape, self.eltype)
         return s + '\n' + np.ndarray.__str__(self)
 
-############### Detecting degenerates and duplicates ##############
 
+    ############### Detecting degenerates and duplicates ##############
 
     def testDegenerate(self):
         """Flag the degenerate elements (rows).
@@ -392,7 +393,7 @@ class Connectivity(np.ndarray):
         return self[~self.testDegenerate()]
 
 
-    def reduceDegenerate(self,target=None,return_indices=False):
+    def reduceDegenerate(self, target=None, return_indices=False):
         """Reduce degenerate elements to lower plexitude elements.
 
         This will try to reduce the degenerate elements of the Connectivity
@@ -468,15 +469,15 @@ class Connectivity(np.ndarray):
         """
         from pyformex.elements import elementType
         if self.eltype is None:
-           return [ self ]
+           return [self]
 
         eltype = elementType(self.eltype)
         if not hasattr(eltype, 'degenerate'):
-            return [ self ]
+            return [self]
 
         degen = self.testDegenerate()
         if not degen.any():
-            return [ self ]
+            return [self]
 
         # get all reductions for this eltype
         strategies = eltype.degenerate
@@ -485,7 +486,7 @@ class Connectivity(np.ndarray):
         if target is not None:
             s = strategies.get(target, [])
             if s:
-                strategies = {target:s}
+                strategies = {target: s}
             else:
                 strategies = {}
 
@@ -493,8 +494,8 @@ class Connectivity(np.ndarray):
             return [self]
 
         # non-degenerate: keep
-        conn = [ self[~degen] ]
-        ind = [ np.where(~degen)[0] ]
+        conn = [self[~degen]]
+        ind = [np.where(~degen)[0]]
 
         # degenerate: reduce
         e = self[degen]
@@ -502,7 +503,7 @@ class Connectivity(np.ndarray):
 
         for totype in strategies:
 
-            ids = np.array([],dtype=at.Int)
+            ids = np.array([], dtype=at.Int)
             elems = []
 
             for conditions, selector in strategies[totype]:
@@ -511,7 +512,7 @@ class Connectivity(np.ndarray):
                 sel = np.where(w)[0]
                 if len(sel) > 0:
                     elems.append(e[sel][:, selector])
-                    ids = np.concatenate([ids,i[sel]])
+                    ids = np.concatenate([ids, i[sel]])
                     # remove the reduced elems from e
                     e = e[~w]
                     i = i[~w]
@@ -536,7 +537,7 @@ class Connectivity(np.ndarray):
             return conn
 
 
-    def findDuplicate(self,permutations='all'):
+    def findDuplicate(self, permutations='all'):
         """Find duplicate rows in the Connectivity.
 
         Parameters
@@ -575,10 +576,10 @@ class Connectivity(np.ndarray):
         Varray([[0, 2], [1], [3], [4]])
 
         """
-        return at.equalRows(self,permutations=permutations)
+        return at.equalRows(self, permutations=permutations)
 
 
-    def listDuplicate(self,permutations='all'):
+    def listDuplicate(self, permutations='all'):
         """Return a list with the numbers of the duplicate elements.
 
         Returns
@@ -597,11 +598,11 @@ class Connectivity(np.ndarray):
         array([2])
 
         """
-        ind, ok = at.findEqualRows(self,permutations=permutations)
+        ind, ok = at.findEqualRows(self, permutations=permutations)
         return np.sort(ind[~ok])
 
 
-    def listUnique(self,permutations='all'):
+    def listUnique(self, permutations='all'):
         """Return a list with the numbers of the unique elements.
 
         Returns
@@ -626,10 +627,10 @@ class Connectivity(np.ndarray):
         array([0, 1, 3, 4])
 
         """
-        return at.uniqueRows(self,permutations=permutations)
+        return at.uniqueRows(self, permutations=permutations)
 
 
-    def removeDuplicate(self,permutations='all'):
+    def removeDuplicate(self, permutations='all'):
         """Remove duplicate elements from a Connectivity list.
 
         By default, duplicates are elements that consist of the same set of
@@ -662,7 +663,7 @@ class Connectivity(np.ndarray):
         return self[self.listUnique(permutations)]
 
 
-    def reorder(self,order='nodes'):
+    def reorder(self, order='nodes'):
         """Reorder the elements of a Connectivity in a specified order.
 
         This does not actually reorder the elements itself, but returns
@@ -689,7 +690,7 @@ class Connectivity(np.ndarray):
             - 'random': the elements are randomly renumbered.
             - 'reverse': the elements are renumbered in reverse order.
 
-       	Returns
+        Returns
         -------
         1-dim int array
             Int array with a permutation of ``arange(self.nelems()``, such that
@@ -728,13 +729,13 @@ class Connectivity(np.ndarray):
             order = random.permutation(self.nelems())
         else:
             order = np.asarray(order)
-            if not (order.dtype.kind == 'i' and \
+            if not (order.dtype.kind == 'i' and
                     (np.sort(order) == np.arange(order.size)).all()):
                 raise ValueError("order should be a permutation of range(%s)" % self.nelems())
         return order
 
 
-    def renumber(self,start=0):
+    def renumber(self, start=0):
         """Renumber the nodes to a consecutive integer range.
 
         The node numbers in the table are changed thus that they
@@ -792,7 +793,7 @@ class Connectivity(np.ndarray):
         return elems, nodes
 
 
-    def inverse(self,expand=True):
+    def inverse(self, expand=True):
         """Return the inverse index of a Connectivity table.
 
         Returns
@@ -814,7 +815,7 @@ class Connectivity(np.ndarray):
         """
         if self.inv is None or self.flags.writeable:
             if self.size > 0:
-                self.inv = at.inverseIndex(self,expand=expand)
+                self.inv = at.inverseIndex(self, expand=expand)
             else:
                 self.inv = Connectivity()
             self.flags.writeable = False
@@ -840,7 +841,7 @@ class Connectivity(np.ndarray):
         return (r>=0).sum(axis=1)
 
 
-    def connectedTo(self,nodes,return_ncon=False):
+    def connectedTo(self, nodes, return_ncon=False):
         """Check if the elements are connected to the specified nodes.
 
         Parameters
@@ -869,7 +870,7 @@ class Connectivity(np.ndarray):
 
         """
         nodes = at.checkArray1D(nodes, kind='i')
-        nodes = np.intersect1d(nodes, self) #remove unconnected nodes
+        nodes = np.intersect1d(nodes, self)  # remove unconnected nodes
         inv = self.inverse()
         ad = inv[nodes]
         ad = ad[ad>=0]
@@ -917,7 +918,7 @@ class Connectivity(np.ndarray):
         return res
 
 
-    def adjacency(self,kind='e',mask=None):
+    def adjacency(self, kind='e', mask=None):
         """Create a table of adjacent items.
 
         This creates an element adjacency table or node adjacency table
@@ -984,7 +985,7 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,],[2,3]]).adjacency('e')
         Adjacency([], shape=(2, 0))
         """
-        adj = getattr(self,kind+'adj')
+        adj = getattr(self, kind+'adj')
         if adj is not None:
             # We already computed it
             return adj
@@ -997,14 +998,14 @@ class Connectivity(np.ndarray):
                 inv[mask] = -1
             if self.size <= 4000000:
                 # do in one step
-                adj = _elem_adj(inv,self,True)
+                adj = _elem_adj(inv, self, True)
             else:
                 # use multiprocessing
-                adj = _elem_adj_multi(inv,self,nproc=4)
+                adj = _elem_adj_multi(inv, self, nproc=4)
                 maxcols = max([a.shape[1] for a in adj])
-                adj = [at.growAxis(a,maxcols-a.shape[1],axis=1,fill=-1)
+                adj = [at.growAxis(a, maxcols-a.shape[1], axis=1, fill=-1)
                        for a in adj]
-                adj = np.concatenate(adj,axis=0)
+                adj = np.concatenate(adj, axis=0)
 
         elif kind == 'n':
             adj = np.concatenate([np.where(inv>=0, self[:, i][inv], inv)
@@ -1016,12 +1017,12 @@ class Connectivity(np.ndarray):
         # Store the adjacency, because it is expensive to compute
         # True for eadj, don'tknow for nadj
         self.flags.writeable = True
-        setattr(self,kind+'adj',adj)
+        setattr(self, kind+'adj', adj)
         self.flags.writeable = False
         return adj
 
 
-    def adjacentElements(self,els,mask=None):
+    def adjacentElements(self, els, mask=None):
         """Compute adjacent elements.
 
         This creates an element adjacency table or node adjacency table.
@@ -1074,22 +1075,22 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements(1)
         array([[0, 3]])
         """
-        els = at.checkArray1D(els,kind='i')
+        els = at.checkArray1D(els, kind='i')
         nels = els.shape[0]
         if nels <= 0:
-            return np.array([],dtype=at.Int)
+            return np.array([], dtype=at.Int)
         inv = self.inverse()
-        #print(inv)
+        # print(inv)
         if mask is not None:
             mask = at.complement(mask, inv.shape[0])
             inv[mask] = -1
-        #print(inv[self[els]])
+        # print(inv[self[els]])
         adj = inv[self[els]].reshape((nels, -1))
-        adj[adj == els.reshape(nels, -1)] = -1 # remove the element itself
+        adj[adj == els.reshape(nels, -1)] = -1  # remove the element itself
         adj.sort(axis=1)
-        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1 #remove duplicate items
+        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1  # remove duplicate items
         adj.sort(axis=1)
-        maxc = adj.max(axis=0) # find maximum per column
+        maxc = adj.max(axis=0)  # find maximum per column
         adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
         return adj
 
@@ -1099,7 +1100,7 @@ class Connectivity(np.ndarray):
     # TODO: This is still much slower that Adjacency.frontwalk
     #   Maybe we should just remove this (or else implement in C)
 
-    def frontGenerator(self,startat=0,frontinc=1,partinc=1):
+    def frontGenerator(self, startat=0, frontinc=1, partinc=1):
         """Generator function returning the frontal elements.
 
         This is a generator function and is normally not used directly,
@@ -1163,7 +1164,7 @@ class Connectivity(np.ndarray):
             #nodes = np.unique(np.asarray(self[elems]))
             #elems = self.connectedTo(nodes)
             elems = np.unique(self.adjacentElements(elems))
-            while elems[0] < 0: # There should only be one -1
+            while elems[0] < 0:  # There should only be one -1
                 elems = elems[1:]
             # Remove already done
             elems = np.setdiff1d(elems, np.where(p>=0)[0])
@@ -1178,7 +1179,7 @@ class Connectivity(np.ndarray):
                 prop += partinc
 
 
-    def frontWalk(self,startat=0,frontinc=1,partinc=1,maxval=-1):
+    def frontWalk(self, startat=0, frontinc=1, partinc=1, maxval=-1):
         """Walks through the elements by their node front.
 
         A frontal walk is executed starting from the given element(s).
@@ -1214,14 +1215,15 @@ class Connectivity(np.ndarray):
         >>> print(C.frontWalk())
         [0 1 1 2 4 5]
         """
-        for p in self.frontGenerator(startat=startat, frontinc=frontinc, partinc=partinc):
+        for p in self.frontGenerator(
+                startat=startat, frontinc=frontinc, partinc=partinc):
             if maxval >= 0:
                 if p.max() >= maxval:
                     break
         return p
 
 
-    def front(self,startat=0,add=False):
+    def front(self, startat=0, add=False):
         """Returns the elements of the first node front.
 
         Parameters
@@ -1377,7 +1379,7 @@ class Connectivity(np.ndarray):
         return lo, sel
 
 
-    def insertLevel(self,selector,permutations='all'):
+    def insertLevel(self, selector, permutations='all'):
         """Insert an extra hierarchical level in a Connectivity table.
 
         A Connectivity table identifies higher hierarchical entities in
@@ -1516,7 +1518,7 @@ class Connectivity(np.ndarray):
         for i in range(elems.shape[1]):
             flags = (elems[:, i, 1] != elems1[:, i, 0]) * (elems[:, i, 1] != elems1[:, i, 1])
             elems[flags, i] = np.roll(elems[flags, i], 1, axis=1)
-        return Connectivity(elems[:,:, 0])
+        return Connectivity(elems[:, :, 0])
 
 
     def resolve(self):
@@ -1543,7 +1545,7 @@ class Connectivity(np.ndarray):
                       [2, 3]])
 
         """
-        ind = [ i for i in combinations(range(self.nplex()), 2) ]
+        ind = [i for i in combinations(range(self.nplex()), 2)]
         hi, lo = self.insertLevel(ind)
         lo.sort(axis=1)
         ind = at.sortByColumns(lo)
@@ -1551,7 +1553,7 @@ class Connectivity(np.ndarray):
 
 
     # BV: UNTESTED !
-    def reorderNodes(schemes,reverse=False):
+    def reorderNodes(schemes, reverse=False):
         """_Convert Connectivity to/from foreign node numbering schemes.
 
         The order in which the element's nodes are numbered internally in
@@ -1665,7 +1667,8 @@ class Connectivity(np.ndarray):
                       [4, 6, 7]])
 
         """
-        return Connectivity(np.concatenate([self+i*inc for i in range(n)]), eltype=self.eltype)
+        return Connectivity(
+            np.concatenate([self+i*inc for i in range(n)]), eltype=self.eltype)
 
     # TODO: Make this an ElementType method?
 
@@ -1719,7 +1722,8 @@ class Connectivity(np.ndarray):
                 eltype = self.eltype.name()
             except:
                 eltype = None
-            raise ValueError("I don't know how to extrude a Connectivity of eltype '%s' in degree %s" % (eltype, degree))
+            raise ValueError("I don't know how to extrude a Connectivity"
+                             "of eltype '%s' in degree %s" % (eltype, degree))
         # create hypermesh Connectivity
         elems = np.concatenate([self+i*nnod for i in range(degree+1)], axis=-1)
         # Reorder nodes if necessary
@@ -1732,7 +1736,7 @@ class Connectivity(np.ndarray):
     # class and static methods #
 
     @staticmethod
-    def connect(clist,nodid=None,bias=None,loop=False):
+    def connect(clist, nodid=None, bias=None, loop=False):
         """Connect nodes from multiple Connectivity objects.
 
         Parameters
@@ -1799,13 +1803,13 @@ class Connectivity(np.ndarray):
             raise TypeError('Connectivity.connect(): first argument should be a list of Connectivities')
 
         if not nodid:
-            nodid = [ 0 for i in range(m) ]
+            nodid = [0 for i in range(m)]
         if not bias:
-            bias = [ 0 for i in range(m) ]
+            bias = [0 for i in range(m)]
         if loop:
-            n = max([ clist[i].nelems() for i in range(m) ])
+            n = max([clist[i].nelems() for i in range(m)])
         else:
-            n = min([ clist[i].nelems() - bias[i] for i in range(m) ])
+            n = min([clist[i].nelems() - bias[i] for i in range(m)])
         f = np.zeros((n, m), dtype=at.Int)
         for i, j, k in zip(range(m), nodid, bias):
             v = clist[i][k:k+n, j]
@@ -1818,7 +1822,7 @@ class Connectivity(np.ndarray):
 ############################################################################
 
 # BV: This could become one of the schemes of Connectivity.reorder
-def _findConnectedLineElems(elems,disconnect=None):
+def _findConnectedLineElems(elems, disconnect=None):
     """Find a single path of connected line elems.
 
     This function is intended as a helper function for
@@ -1926,17 +1930,17 @@ def _findConnectedLineElems(elems,disconnect=None):
     ie = 0
     je = 0
     rev = False
-    k = elems[0][0] # remember startpoint
+    k = elems[0][0]  # remember startpoint
     while True:
         # Store an element that has been found ok
         if rev:
             srt[ie] = elems[je, ::-1]
-            ind[ie] = ( je, -1 )
+            ind[ie] = (je, -1)
         else:
             srt[ie] = elems[je]
-            ind[ie] = ( je, +1 )
-        elems[je] = -1 # Done with this one
-        j = srt[ie][-1] # remember endpoint
+            ind[ie] = (je, +1)
+        elems[je] = -1  # Done with this one
+        j = srt[ie][-1]  # remember endpoint
         if j == k or (disconnect is not None and j in disconnect):
             break
         ie += 1
@@ -1956,17 +1960,17 @@ def _findConnectedLineElems(elems,disconnect=None):
                 j, k = k, j
                 # reverse the table (colums and rows)
                 srt[:ie] = srt[ie-1::-1, ::-1].copy()  # copy needed!!
-                ind[:ie] = ind[ie-1::-1].copy() # rows only
-                ind[:ie, 1] *= -1 # change sign of 2nd column
+                ind[:ie] = ind[ie-1::-1].copy()  # rows only
+                ind[:ie, 1] *= -1  # change sign of 2nd column
         je = w[0][0]
-        rev = w[-1][0] > 0 #check if the target node is the first or last
+        rev = w[-1][0] > 0  # check if the target node is the first or last
 
     return srt, ind
 
 
 # BV: this could become a Connectivity function splitByConnection
 
-def connectedLineElems(elems,disconnect=None,return_indices=False):
+def connectedLineElems(elems, disconnect=None, return_indices=False):
     """Partition a collection of line segments into connected polylines.
 
     Parameters
@@ -2065,12 +2069,12 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
                   [2, 0, 3]]), \
     Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]
     """
-    elems = Connectivity(elems).copy() # make copy to avoid side effects
-    elnrs =  np.arange(elems.shape[0]) # needed to return indices
+    elems = Connectivity(elems).copy()  # make copy to avoid side effects
+    elnrs = np.arange(elems.shape[0])   # needed to return indices
     parts = []
     chains = []
     while elems.size != 0:
-        loop, ind = _findConnectedLineElems(elems,disconnect)
+        loop, ind = _findConnectedLineElems(elems, disconnect)
         ind[:, 0] = elnrs[ind[:, 0]]
         parts.append(loop[(loop!=-1).any(axis=1)])
         chains.append(ind[(loop!=-1).any(axis=1)])
@@ -2078,10 +2082,10 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
         elems = elems[todo]
         elnrs = elnrs[todo]
     # sort according to decreasing number of elements
-    nel = [ p.nelems() for p in parts ]
+    nel = [p.nelems() for p in parts]
     srt = np.argsort(nel)[::-1]
-    parts = [ parts[i] for i in srt ]
-    chains = [ chains[i] for i in srt ]
+    parts = [parts[i] for i in srt]
+    chains = [chains[i] for i in srt]
     if return_indices:
         return parts, chains
     else:
@@ -2089,17 +2093,17 @@ def connectedLineElems(elems,disconnect=None,return_indices=False):
 
 # Private functions for adjacency multiprocessing
 
-def _elem_adj(inv,els,check):
+def _elem_adj(inv, els, check):
     """Return elem adj for (part of) the elements"""
     adj = inv[els].reshape((els.shape[0], -1))
-    return Adjacency(adj,check_max=check)
+    return Adjacency(adj, check_max=check)
 
-def _elem_adj_multi(inv,els,nproc=-1):
+def _elem_adj_multi(inv, els, nproc=-1):
     from pyformex import multi
     datablocks = at.splitar(els, nproc)
     datalen = [0] + [d.shape[0] for d in datablocks]
     shift = np.array(datalen[:-1]).cumsum()
-    tasks = [(_elem_adj, (inv, e, False)) for e,s in zip (datablocks,shift)]
+    tasks = [(_elem_adj, (inv, e, False)) for e, s in zip(datablocks, shift)]
     return multi.multitask(tasks, nproc=nproc)
 
 # End

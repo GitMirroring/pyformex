@@ -255,8 +255,8 @@ class Geometry(abstractbaseclass):
         doc ="""Return the ``%s`` property of the ``coords`` attribute of the Geometry object.
 
         See :attr:`coords.Coords.%s` for details.
-""" % (funcname,funcname)
-        return property(lambda s: getattr(s.coords,funcname), doc=doc)
+""" % (funcname, funcname)
+        return property(lambda s: getattr(s.coords, funcname), doc=doc)
 
 
     def _coords_property3(func):
@@ -267,12 +267,12 @@ class Geometry(abstractbaseclass):
         funcname = func.__name__
         print(func.__code__.co_firstlineno)
         @property
-        def newf(self,*args,**kargs):
+        def newf(self, *args, **kargs):
             """Call the Coords %s method on the coords attribute"""
-            return getattr(self.coords,funcname)
+            return getattr(self.coords, funcname)
         #newf.__name__ = func.__name__
         newf.fget.__doc__ ="""NEWDOC"""
-        print(newf.fget.__code__.co_firstlineno)# = func.__code__.co_firstlineno
+        print(newf.fget.__code__.co_firstlineno)  # = func.__code__.co_firstlineno
         return newf
 
 
@@ -363,9 +363,9 @@ class Geometry(abstractbaseclass):
         This is a decorator function.
         """
         coords_func = getattr(Coords, func.__name__)
-        def newf(self,*args,**kargs):
+        def newf(self, *args, **kargs):
             """Call the Coords %s method on the coords attribute"""
-            return coords_func(self.coords,*args,**kargs)
+            return coords_func(self.coords, *args, **kargs)
         newf.__name__ = func.__name__
         newf.__doc__ ="""Call :meth:`~coords.Coords.%s` method on the ``coords`` attribute of the Geometry object.
 
@@ -383,7 +383,7 @@ class Geometry(abstractbaseclass):
     def center(self):
         pass
     @_coords_method
-    def bboxPoint(self,*args,**kargs):
+    def bboxPoint(self, *args, **kargs):
         pass
     @_coords_method
     def centroid(self):
@@ -401,35 +401,35 @@ class Geometry(abstractbaseclass):
     def bboxes(self):
         pass
     @_coords_method
-    def inertia(self,*args,**kargs):
+    def inertia(self, *args, **kargs):
         pass
     @_coords_method
-    def principalCS(self,*args,**kargs):
+    def principalCS(self, *args, **kargs):
         pass
     @_coords_method
     def principalSizes(self):
         pass
     @_coords_method
-    def distanceFromPlane(self,*args,**kargs):
+    def distanceFromPlane(self, *args, **kargs):
         pass
     @_coords_method
-    def distanceFromLine(self,*args,**kargs):
+    def distanceFromLine(self, *args, **kargs):
         pass
     @_coords_method
-    def distanceFromPoint(self,*args,**kargs):
+    def distanceFromPoint(self, *args, **kargs):
         pass
     @_coords_method
-    def directionalSize(self,*args,**kargs):
+    def directionalSize(self, *args, **kargs):
         pass
     @_coords_method
-    def directionalWidth(self,*args,**kargs):
+    def directionalWidth(self, *args, **kargs):
         pass
     @_coords_method
-    def directionalExtremes(self,*args,**kargs):
+    def directionalExtremes(self, *args, **kargs):
         pass
 
 
-    def convexHull(self,dir=None,return_mesh=True):
+    def convexHull(self, dir=None, return_mesh=True):
         """Return the convex hull of a Geometry.
 
         This is the :meth:`~coords.Coords.convexHull` applied to the
@@ -441,10 +441,10 @@ class Geometry(abstractbaseclass):
         Mesh
             The convex hull of the geometry.
         """
-        return self.coords.convexHull(dir,return_mesh)
+        return self.coords.convexHull(dir, return_mesh)
 
 
-    def testBbox(self,bb,dirs=(0,1,2),nodes='any',atol=0.):
+    def testBbox(self, bb, dirs=(0, 1, 2), nodes='any', atol=0.):
         """Test which part of a Formex or Mesh is inside a given bbox.
 
         The Geometry object needs to have a :meth:`test` method,
@@ -467,7 +467,7 @@ class Geometry(abstractbaseclass):
             The array flags the elements that are inside the given
             bounding box.
         """
-        test = [ self.test(nodes=nodes, dir=i, min=bb[0][i], max=bb[1][i], atol=atol) for i in dirs ]
+        test = [self.test(nodes=nodes, dir=i, min=bb[0][i], max=bb[1][i], atol=atol) for i in dirs]
         return np.stack(test).all(axis=0)
 
 
@@ -479,9 +479,9 @@ class Geometry(abstractbaseclass):
         This is a decorator function.
         """
         coords_func = getattr(Coords, func.__name__)
-        def newf(self,*args,**kargs):
+        def newf(self, *args, **kargs):
             """Apply a transformation to the coords attribute"""
-            return self._set_coords(coords_func(self.coords,*args,**kargs))
+            return self._set_coords(coords_func(self.coords, *args, **kargs))
         newf.__name__ = func.__name__
         newf.__doc__ ="""Apply the :class:`~coords.Coords.%s` transformation to the Geometry object.
 
@@ -490,10 +490,10 @@ class Geometry(abstractbaseclass):
         return newf
 
     @_coords_transform
-    def scale(self,*args,**kargs):
+    def scale(self, *args, **kargs):
         pass
 
-    def resized(self,size=1.,tol=1.e-5):
+    def resized(self, size=1., tol=1.e-5):
         """Return a copy of the Geometry scaled to the given size.
 
         size can be a single value or a list of three values for the
@@ -510,100 +510,100 @@ class Geometry(abstractbaseclass):
 
 
     @_coords_transform
-    def adjust(self,*args,**kargs):
+    def adjust(self, *args, **kargs):
         pass
     @_coords_transform
-    def translate(self,*args,**kargs):
+    def translate(self, *args, **kargs):
         pass
     @_coords_transform
-    def centered(self,*args,**kargs):
+    def centered(self, *args, **kargs):
         pass
     @_coords_transform
-    def align(self,*args,**kargs):
+    def align(self, *args, **kargs):
         pass
     @_coords_transform
-    def rotate(self,*args,**kargs):
+    def rotate(self, *args, **kargs):
         pass
     @_coords_transform
-    def shear(self,*args,**kargs):
+    def shear(self, *args, **kargs):
         pass
     @_coords_transform
-    def reflect(self,*args,**kargs):
+    def reflect(self, *args, **kargs):
         pass
     @_coords_transform
-    def affine(self,*args,**kargs):
+    def affine(self, *args, **kargs):
         pass
     @_coords_transform
-    def toCS(self,*args,**kargs):
+    def toCS(self, *args, **kargs):
         pass
     @_coords_transform
-    def fromCS(self,*args,**kargs):
+    def fromCS(self, *args, **kargs):
         pass
     @_coords_transform
-    def transformCS(self,*args,**kargs):
+    def transformCS(self, *args, **kargs):
         pass
     @_coords_transform
-    def position(self,*args,**kargs):
+    def position(self, *args, **kargs):
         pass
     @_coords_transform
-    def cylindrical(self,*args,**kargs):
+    def cylindrical(self, *args, **kargs):
         pass
     @_coords_transform
-    def hyperCylindrical(self,*args,**kargs):
+    def hyperCylindrical(self, *args, **kargs):
         pass
     @_coords_transform
-    def toCylindrical(self,*args,**kargs):
+    def toCylindrical(self, *args, **kargs):
         pass
     @_coords_transform
-    def spherical(self,*args,**kargs):
+    def spherical(self, *args, **kargs):
         pass
     @_coords_transform
-    def superSpherical(self,*args,**kargs):
+    def superSpherical(self, *args, **kargs):
         pass
     @_coords_transform
-    def toSpherical(self,*args,**kargs):
+    def toSpherical(self, *args, **kargs):
         pass
     @_coords_transform
-    def circulize(self,*args,**kargs):
+    def circulize(self, *args, **kargs):
         pass
     @_coords_transform
-    def bump(self,*args,**kargs):
+    def bump(self, *args, **kargs):
         pass
     @_coords_transform
-    def flare(self,*args,**kargs):
+    def flare(self, *args, **kargs):
         pass
     @_coords_transform
-    def map(self,*args,**kargs):
+    def map(self, *args, **kargs):
         pass
     @_coords_transform
-    def map1(self,*args,**kargs):
+    def map1(self, *args, **kargs):
         pass
     @_coords_transform
-    def mapd(self,*args,**kargs):
+    def mapd(self, *args, **kargs):
         pass
     @_coords_transform
-    def copyAxes(self,*args,**kargs):
+    def copyAxes(self, *args, **kargs):
         pass
     @_coords_transform
-    def swapAxes(self,*args,**kargs):
+    def swapAxes(self, *args, **kargs):
         pass
     @_coords_transform
-    def rollAxes(self,*args,**kargs):
+    def rollAxes(self, *args, **kargs):
         pass
     @_coords_transform
-    def projectOnPlane(self,*args,**kargs):
+    def projectOnPlane(self, *args, **kargs):
         pass
     @_coords_transform
-    def projectOnSphere(self,*args,**kargs):
+    def projectOnSphere(self, *args, **kargs):
         pass
     @_coords_transform
-    def projectOnCylinder(self,*args,**kargs):
+    def projectOnCylinder(self, *args, **kargs):
         pass
     @_coords_transform
-    def isopar(self,*args,**kargs):
+    def isopar(self, *args, **kargs):
         pass
     @_coords_transform
-    def addNoise(self,*args,**kargs):
+    def addNoise(self, *args, **kargs):
         pass
 
     rot = rotate
@@ -616,7 +616,7 @@ class Geometry(abstractbaseclass):
     #
     ##########################################################################
 
-    def setProp(self,prop=None):
+    def setProp(self, prop=None):
         """Create or destroy the property array for the Geometry.
 
         A property array is a 1-dim integer array with length equal
@@ -666,7 +666,7 @@ class Geometry(abstractbaseclass):
         if prop is None:
             self.prop = None
         else:
-            if isinstance(prop,str):
+            if isinstance(prop, str):
                 if prop == 'range':
                     prop = np.arange(self.nelems())
             self.prop = self.toProp(prop)
@@ -704,7 +704,7 @@ class Geometry(abstractbaseclass):
         called from :meth:`setProp`.
 
         """
-        prop = at.checkArray1D(prop,kind='i',allow='u')
+        prop = at.checkArray1D(prop, kind='i', allow='u')
         return np.resize(prop, (self.nelems(),)).astype(at.Int)
 
 
@@ -735,7 +735,7 @@ class Geometry(abstractbaseclass):
 
         """
         if self.prop is None:
-            return np.array([],dtype=at.Int)
+            return np.array([], dtype=at.Int)
         else:
             return np.unique(self.prop)
 
@@ -798,7 +798,7 @@ class Geometry(abstractbaseclass):
 
 
     @abstractmethod
-    def _select(self,sel,compact=False):
+    def _select(self, sel, compact=False):
         """Low level selection
 
         This is an abstract method and has to be reimplemented by the
@@ -808,7 +808,7 @@ class Geometry(abstractbaseclass):
 
 
     @utils.warning("warn_select_changed")
-    def select(self,sel,compact=False):
+    def select(self, sel, compact=False):
         """Select some element(s) from a Geometry.
 
         Parameters
@@ -845,7 +845,7 @@ class Geometry(abstractbaseclass):
 
 
     @utils.warning("warn_select_changed")
-    def cselect(self,sel,compact=False):
+    def cselect(self, sel, compact=False):
         """Return the Geometry with the selected elements removed.
 
         Parameters
@@ -972,7 +972,7 @@ class Geometry(abstractbaseclass):
             return self.cselect(self.whereProp(prop), compact=compact)
 
 
-    def splitProp(self,prop=None,compact=True):
+    def splitProp(self, prop=None, compact=True):
         """Partition a Geometry according to the values in prop.
 
         Parameters
@@ -1001,7 +1001,7 @@ class Geometry(abstractbaseclass):
         if prop is None:
             split = []
         else:
-            split = [ self.select(prop==p,compact=compact) for p in np.unique(prop) ]
+            split = [self.select(prop==p, compact=compact) for p in np.unique(prop)]
         return List(split)
 
 
@@ -1017,13 +1017,13 @@ class Geometry(abstractbaseclass):
 
         If the Geometry has no Fields, an empty dict is returned.
         """
-        if hasattr(self,'_fields'):
+        if hasattr(self, '_fields'):
             return self._fields
         else:
             return {}
 
 
-    def addField(self,fldtype,data,fldname):
+    def addField(self, fldtype, data, fldname):
         """Add :class:`~field.Field` data to the :class:`Geometry`.
 
         Field data are scalar or vectorial data defined over the
@@ -1063,22 +1063,22 @@ class Geometry(abstractbaseclass):
         """
         from pyformex.field import Field
 
-        if not hasattr(self,'fieldtypes') or fldtype not in self.fieldtypes:
-            raise ValueError("Can not add field of type '%s' to a %s" % (fldtype,self.__class__.__name__))
+        if not hasattr(self, 'fieldtypes') or fldtype not in self.fieldtypes:
+            raise ValueError("Can not add field of type '%s' to a %s" % (fldtype, self.__class__.__name__))
 
-        fld = Field(self,fldtype,data,fldname)
+        fld = Field(self, fldtype, data, fldname)
         return self._add_field(fld)
 
 
-    def _add_field(self,field):
+    def _add_field(self, field):
         """Low level function to add a Field"""
-        if not hasattr(self,'_fields'):
+        if not hasattr(self, '_fields'):
             self._fields = OrderedDict()
         self._fields[field.fldname] = field
         return field
 
 
-    def getField(self,fldname):
+    def getField(self, fldname):
         """Get the data field with the specified name.
 
         Parameters
@@ -1097,7 +1097,7 @@ class Geometry(abstractbaseclass):
             return self.fields[fldname]
 
 
-    def delField(self,fldname):
+    def delField(self, fldname):
         """Delete the Field with the specified name.
 
         Parameters
@@ -1114,7 +1114,7 @@ class Geometry(abstractbaseclass):
             del self.fields[fldname]
 
 
-    def convertField(self,fldname,totype,toname):
+    def convertField(self, fldname, totype, toname):
         """Convert the data field with the specified name to another type.
 
         Parameters
@@ -1138,7 +1138,7 @@ class Geometry(abstractbaseclass):
             Returns None if the original data field does not exist.
         """
         if fldname in self.fields:
-            fld = self.fields[fldname].convert(totype,toname)
+            fld = self.fields[fldname].convert(totype, toname)
             return self._add_field(fld)
 
 
@@ -1154,8 +1154,8 @@ class Geometry(abstractbaseclass):
         """
         return '\n'.join([
             "Field '%s', fldtype '%s', dtype %s, shape %s" % \
-            (f.fldname,f.fldtype,f.data.dtype,f.data.shape) \
-            for f in self.fields.values() ])
+            (f.fldname, f.fldtype, f.data.dtype, f.data.shape) \
+            for f in self.fields.values()])
 
 
     ##########################################################################
@@ -1164,7 +1164,7 @@ class Geometry(abstractbaseclass):
     #
     ##########################################################################
 
-    def write(self,filename,sep=' ',mode='w', **kargs):
+    def write(self, filename, sep=' ', mode='w', **kargs):
         """Write a Geometry to a PGF file.
 
         This writes the Geometry to a pyFormex Geometry File (PGF) with
@@ -1182,7 +1182,7 @@ class Geometry(abstractbaseclass):
 
 
     @classmethod
-    def read(clas,filename):
+    def read(clas, filename):
         """Read a Geometry from a PGF file.
 
         This reads a single object (the object) from a PGF file
@@ -1196,7 +1196,7 @@ class Geometry(abstractbaseclass):
 
         """
         from pyformex.script import readGeomFile
-        res = readGeomFile(filename,1)
+        res = readGeomFile(filename, 1)
         return next(iter(res.values()))
 
 

@@ -52,7 +52,7 @@ def help(page=None):
     else:
         browser = pf.cfg['viewer']
     print([browser, page])
-    utils.system([browser, page],wait=False)
+    utils.system([browser, page], wait=False)
 
 
 def catchAndDisplay(expression):
@@ -207,7 +207,7 @@ def searchText():
         ])
 
     if res:
-        out = utils.grepSource(relative=False,**res)
+        out = utils.grepSource(relative=False, **res)
         draw.showText(out, mono=True, modal=False)
 
 
@@ -228,11 +228,11 @@ def searchIndex():
 
 
 
-DocsMenuData = [(k, help, {'data':str(v)}) for k, v in pf.cfg['help/docs']]
-Docs2MenuData = [(k, draw.showFile, {'data':str(v)}) for k, v in pf.cfg['help/docs2']]
-LinksMenuData = [(k, showURL, {'data':v}) for k, v in pf.cfg['help/links']]
+DocsMenuData = [(k, help, {'data': str(v)}) for k, v in pf.cfg['help/docs']]
+Docs2MenuData = [(k, draw.showFile, {'data': str(v)}) for k, v in pf.cfg['help/docs2']]
+LinksMenuData = [(k, showURL, {'data': v}) for k, v in pf.cfg['help/links']]
 
-MenuData = (_('&Help'),[
+MenuData = (_('&Help'), [
     DocsMenuData[0],
     ('---', None),
     ] + DocsMenuData[1:] + [
@@ -269,7 +269,7 @@ def DevLinksMenuData():
         ('re-structured text (reST)', 'http://docutils.sourceforge.net/rst.html')
         ]
     # Note : all option values are files or urls
-    return [(k, showFileOrURL, {'data':str(v)}) for k, v in developer]
+    return [(k, showFileOrURL, {'data': str(v)}) for k, v in developer]
 
 
 ################### extra software installers ##################
@@ -306,7 +306,7 @@ if pf.installtype in 'SG':
         ])
 
     MenuData[1].append((_('&Install Externals'), [
-        (_('dxfparser'), install_dxfparser, {'tooltip':"Install dxfparser: requires libdxflib-dev!"}),
+        (_('dxfparser'), install_dxfparser, {'tooltip': "Install dxfparser: requires libdxflib-dev!"}),
         (_('postabq'), install_postabq),
         (_('gts'), install_gts),
         ]))

@@ -53,7 +53,7 @@ def askSlices(bb):
         dx =  (xmax-xmin) / nslices
         x = arange(nslices+1) * dx
         N = unitVector(axis)
-        P = [ bb[0]+N*s for s in x ]
+        P = [bb[0]+N*s for s in x]
         return P, N, totalrot
     else:
         return None
@@ -83,7 +83,7 @@ def run():
     F = S.toFormex()
     G = []
     old = seterr(all='ignore')
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
 
     clear()
     A = None
@@ -91,7 +91,7 @@ def run():
         F1, F = F.cutWithPlane(p, -n)
         if F1.nelems() > 0:
             F1.setProp(i)
-        G = [ g.rot(a, around=p) for g in G ]
+        G = [g.rot(a, around=p) for g in G]
         G.append(F1)
         #clear()
         B = draw([F, G])

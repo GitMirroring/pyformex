@@ -53,16 +53,16 @@ class Texture(object):
     #max_texture_units = GL.glGetIntegerv(GL.GL_MAX_TEXTURE_UNITS)
     #active_textures =
 
-    def __init__(self,image,mode=1,format=GL.GL_RGBA,texformat=GL.GL_RGBA):
+    def __init__(self, image, mode=1, format=GL.GL_RGBA, texformat=GL.GL_RGBA):
         self.texid = None
-        if isinstance(image,(str,unicode)):
+        if isinstance(image, (str, unicode)):
             from pyformex.plugins.imagearray import image2array
             image = image2array(image, 'RGBA')
         else:
             image = np.asarray(image)
         s = "Texture: type %s, size %s" % (image.dtype, image.shape)
         image = np.require(image, dtype='ubyte', requirements='C')
-        pf.debug(s+"; Converted to: type %s, size %s" % (image.dtype, image.shape),pf.DEBUG.IMAGE)
+        pf.debug(s+"; Converted to: type %s, size %s" % (image.dtype, image.shape), pf.DEBUG.IMAGE)
         # if len(image.shape) != 3 or image.shape[2] != 4:
         #     raise ValueError("Invalid texture array shape: expected (ny, nx, 4)")
         ny, nx = image.shape[:2]
@@ -83,15 +83,15 @@ class Texture(object):
         self.mode = mode
 
 
-    def activate(self,mode=None,filtr=0):
+    def activate(self, mode=None, filtr=0):
         """Render-time texture environment setup"""
         if mode is None:
             mode = self.mode
-        texmode = { 0: GL.GL_REPLACE,
+        texmode = {0: GL.GL_REPLACE,
                     1: GL.GL_MODULATE,
                     2: GL.GL_DECAL,
                     }[mode]
-        texfiltr = { 0: GL.GL_NEAREST,
+        texfiltr = {0: GL.GL_NEAREST,
                      1: GL.GL_LINEAR,
                      }[filtr]
 

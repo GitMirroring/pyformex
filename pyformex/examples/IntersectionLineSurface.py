@@ -51,16 +51,16 @@ def run():
     S = sphere(nsphere)
 
     #Creating the points to define the intersecting lines
-    R = regularGrid([0., 0., 0.],[0., 1., 1.],[1, nquad, nquad])
+    R = regularGrid([0., 0., 0.], [0., 1., 1.], [1, nquad, nquad])
     L0 = Coords(R.reshape(-1, 3)).trl([-2., -1./2, -1./2]).fuse()[0]
     L1 = L0.trl([4., 0., 0.])
 
-    P,X = S.intersectionWithLines(q=L0,q2=L1,method='line',  atol=1e-5)
+    P, X = S.intersectionWithLines(q=L0, q2=L1, method='line',  atol=1e-5)
 
     # Retrieving the index of the points and the correspending lines and hit triangles
-    id_pts = X[:,0]
-    id_intersected_line = X[:,1]
-    id_hit_triangle = X[:,2]
+    id_pts = X[:, 0]
+    id_intersected_line = X[:, 1]
+    id_hit_triangle = X[:, 2]
 
     hitsxline = inverseIndex(id_intersected_line.reshape(-1, 1))
     Nhitsxline = (hitsxline>-1).sum(axis=1)
@@ -69,16 +69,16 @@ def run():
     hittriangles = id_hit_triangle[hitsxline[where(hitsxline>-1)]]
 
 
-    colors = ['red','green','blue','cyan']
-    [draw(Formex([[p0,p1]]) , color=c,linewidth=2,alpha=0.7) for p0,p1,c in zip(L0,L1,colors)]
+    colors = ['red', 'green', 'blue', 'cyan']
+    [draw(Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7) for p0, p1, c in zip(L0, L1, colors)]
 
     id=0
-    for icolor,nhits in enumerate(Nhitsxline):
+    for icolor, nhits in enumerate(Nhitsxline):
         for i in range(nhits):
-            draw(P[ptsok][id], color=colors[icolor],marksize=5,alpha=1)
-            draw(S.select([hittriangles[id]]),ontop=True, color=colors[icolor])
+            draw(P[ptsok][id], color=colors[icolor], marksize=5, alpha=1)
+            draw(S.select([hittriangles[id]]), ontop=True, color=colors[icolor])
             id+=1
-    draw(S,alpha=0.3)
+    draw(S, alpha=0.3)
 
 
 

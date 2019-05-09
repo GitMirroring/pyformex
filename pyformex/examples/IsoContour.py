@@ -36,7 +36,7 @@ from pyformex.gui.draw import *
 from pyformex.plugins.isosurface import isoline
 
 def run():
-    global filename # because we set it before updating globals
+    global filename  # because we set it before updating globals
     resetAll()
     clear()
     # Set default image filename
@@ -46,7 +46,7 @@ def run():
     res = askItems([
         _I('filename', filename, text='Image file', itemtype='filename', filter='img', exist=True, preview=viewer),
         viewer,
-        _I('value',None, choices=['luminance','intensity','red','green','blue']),
+        _I('value', None, choices=['luminance', 'intensity', 'red', 'green', 'blue']),
         _I('n', 10, text='Number of isocontours'),
         _I('levelmin', 0.0, text='Minimum level value'),
         _I('levelmax', 1.0, text='Maximum level value'),
@@ -63,12 +63,12 @@ def run():
     from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
     image = resizeImage(filename, 0, 0)
     nx, ny = image.width(), image.height()
-    print("Image size: %s x %s" % (nx,ny))
+    print("Image size: %s x %s" % (nx, ny))
     color, colortable = qimage2glcolor(image)
-    color = color.reshape(ny,nx,3)
+    color = color.reshape(ny, nx, 3)
     #color = color[130:176,100:146] # uncomment to pick a part from the image
-    ny,nx = color.shape[:2]   # pixels move fastest in x-direction!
-    color = color.reshape(-1,3)
+    ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
+    color = color.reshape(-1, 3)
     F = Formex('1:0').replicm((nx, ny))
     FA = draw(F, color=color, colormap=colortable, nolight=True)
     FA.alpha = 0.5
@@ -78,21 +78,21 @@ def run():
     elif value == 'intensity':
         data = FA.color.sum(axis=-1) / 3
     elif value == 'red':
-        data = FA.color[...,0]
+        data = FA.color[..., 0]
     elif value == 'green':
-        data = FA.color[...,1]
+        data = FA.color[..., 1]
     elif value == 'blue':
-        data = FA.color[...,2]
-    data = data.reshape(ny,nx)
+        data = FA.color[..., 2]
+    data = data.reshape(ny, nx)
 
-    levels = levelmin + arange(1,n) * (levelmax-levelmin) / n # change levels to adjust number and position of contours
+    levels = levelmin + arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
     #print(levels)
     pf.canvas.settings.colormap = pf.refcfg.canvas.colormap[:npalette]
     transparent()
-    for col,level in enumerate(levels):
-        seg = isoline(data,level,nproc=-1)
+    for col, level in enumerate(levels):
+        seg = isoline(data, level, nproc=-1)
         C = Formex(seg)
-        draw(C,color=col,linewidth=3)
+        draw(C, color=col, linewidth=3)
 
     if alpha == 0.0:
         undraw(FA)

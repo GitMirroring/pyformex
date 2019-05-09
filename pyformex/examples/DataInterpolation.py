@@ -44,7 +44,7 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'advanced'
-_topics = [ 'mesh', 'postprocess']
+_topics = ['mesh', 'postprocess']
 _techniques = ['calpy', 'color']
 
 from pyformex.gui.draw import *
@@ -75,12 +75,12 @@ def run():
     #draw(M,color=yellow)
 
     # Create the Mesh interpolator
-    gprule = (3,1) # integration rule: minimum (1,1),  maximum (5,5)
+    gprule = (3, 1)  # integration rule: minimum (1,1),  maximum (5,5)
     Q = calpy_itf.QuadInterpolator(M.nelems(), M.nplex(), gprule)
 
     # Define some random data at the GP.
     # We use 3 data per GP, because we will use the data directly as colors
-    ngp = prod(gprule) # number of datapoints per element
+    ngp = prod(gprule)  # number of datapoints per element
     data = random.rand(M.nelems(), ngp, 3)
     print("Number of data points per element: %s" % ngp)
     print("Original element data: %s" % str(data.shape))

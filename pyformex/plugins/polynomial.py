@@ -61,7 +61,7 @@ class Polynomial(object):
     [ -1.  11.   5.]
     """
 
-    def __init__(self,exp,coeff=None):
+    def __init__(self, exp, coeff=None):
         """Create an n-d polynomial"""
         self.exp = at.checkArray(exp, kind='i', ndim=2)
         if coeff is None:
@@ -103,7 +103,7 @@ class Polynomial(object):
         """
         x = at.checkArray(x, (-1, self.ndim), 'f', 'i')
         maxd = self.degrees()
-        mon = [ at.powers(x[:, j], maxd[j]) for j in range(self.ndim) ]
+        mon = [at.powers(x[:, j], maxd[j]) for j in range(self.ndim)]
         terms = [[mon[j][e[j]] for j in range(self.ndim)] for e in self.exp]
         terms = np.dstack([np.column_stack([mon[j][e[j]] for j in range(self.ndim)]) for e in self.exp])
         return terms.prod(axis=1)
@@ -120,7 +120,7 @@ class Polynomial(object):
         """
         x = at.checkArray(x, (-1, self.ndim), 'f', 'i')
         symbol = 'xyz'
-        g = dict([(symbol[i], x[:, i]) for i in range(self.ndim) ])
+        g = dict([(symbol[i], x[:, i]) for i in range(self.ndim)])
         atoms = self.atoms(symbol)
         aa = np.zeros((len(x), len(atoms)), at.Float)
         for k, a in enumerate(atoms):
@@ -138,19 +138,19 @@ class Polynomial(object):
         return (self.coeff*terms).sum(axis=-1)
 
 
-    def atoms(self,symbol='xyz'):
+    def atoms(self, symbol='xyz'):
         """Return a human representation of the monomials"""
-        return [ monomial(e, symbol) for e in self.exp ]
+        return [monomial(e, symbol) for e in self.exp]
 
 
-    def human(self,symbol='xyz'):
+    def human(self, symbol='xyz'):
         """Return a human representation"""
         mon = self.atoms(symbol)
-        mon = [ str(c)+'*'+m if c != 1 else m for c, m in zip(self.coeff, mon)]
+        mon = [str(c)+'*'+m if c != 1 else m for c, m in zip(self.coeff, mon)]
         return ' + '.join(mon).replace('*1', '').replace('+ -', '-')
 
 
-def polynomial(atoms,x,y=0,z=0):
+def polynomial(atoms, x, y=0, z=0):
     """Build a matrix of functions of coords.
 
     - `atoms`: a list of text strings representing a mathematical function of
@@ -166,7 +166,7 @@ def polynomial(atoms,x,y=0,z=0):
     return aa
 
 
-def monomial(exp,symbol='xyz'):
+def monomial(exp, symbol='xyz'):
     """Compute the monomials for the given exponents
 
     - `exp`: a tuple of integer exponents
@@ -182,7 +182,7 @@ def monomial(exp,symbol='xyz'):
 
     """
     factor = lambda sym, exp: '1' if exp == 0 else sym if exp == 1 else sym+'**'+str(exp)
-    factors = [ factor(symbol[i], j) for i, j in enumerate(exp) ]
+    factors = [factor(symbol[i], j) for i, j in enumerate(exp)]
     # Join and sanitize (note we do not have '**1')
     return '*'.join(factors).replace('1*', '').replace('*1', '')
 

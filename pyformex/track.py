@@ -1,4 +1,3 @@
-#
 ##
 ##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -22,8 +21,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""
-track.py
+"""track.py
 
 Functions for creating classes with access tracking facilities.
 This can e.g. be use to detect if the contents of a list or dict
@@ -53,7 +51,7 @@ def track_decorator(func):
 
     def wrapper(*args, **kw):
         """Wrapper function for a class method."""
-        #print "NOTIF %s %s" % (func.__name__, id(args[0]))
+        # print "NOTIF %s %s" % (func.__name__, id(args[0]))
         args[0].hits += 1
         return func(*args, **kw)
 
@@ -131,8 +129,6 @@ def track_class_factory(cls, name='', methods=track_methods):
 
 
 TrackedDict = track_class_factory(dict)
-"""A dict with change tracking"""
 TrackedList = track_class_factory(list)
-"""A list with change tracking"""
 
 # End

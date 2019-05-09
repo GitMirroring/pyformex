@@ -95,7 +95,7 @@ def run():
     draw([topplate, botplate])
 
     # model is completely drawn, keep fixed bbox
-    setDrawOptions({'bbox':'last','marksize':8})
+    setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the model
     M = Model(meshes=[Bol, topplate, botplate])
@@ -197,7 +197,7 @@ def run():
     for p in P.getProp(''):
         print(p)
 
-    out = [ Output(type='history'),
+    out = [Output(type='history'),
             Output(type='field'),
             ]
 
@@ -207,7 +207,7 @@ def run():
     # - the stresses averaged at the nodes
     # - the principal stresses and stress invariants in the elements of part B.
     # (add output='PRINT' to get the results printed in the .dat file)
-    res = [ Result(kind='NODE', keys=['U']),
+    res = [Result(kind='NODE', keys=['U']),
             Result(kind='ELEMENT', keys=['S'], set='Bol'),
             Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES', set='Bol'),
             Result(kind='ELEMENT', keys=['SP', 'SINV'], set='Bol'),

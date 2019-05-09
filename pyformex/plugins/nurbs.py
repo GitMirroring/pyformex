@@ -130,10 +130,10 @@ class Coords4(np.ndarray):
 
         if w is not None:
             if normalize:
-                ar[...,:3] /= w
+                ar[..., :3] /= w
             else:
                 # Insert weight
-                ar[...,3] = w
+                ar[..., 3] = w
 
         # Transform 'subarr' from an ndarray to our new subclass.
         ar = ar.view(cls)
@@ -220,7 +220,7 @@ class Coords4(np.ndarray):
         return self.toCoords().bbox()
 
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
         """Graphical representation"""
         return self.toCoords().actor()
 
@@ -234,8 +234,8 @@ class Geometry4(object):
         """Initialize a Geometry4"""
         self.attrib = Attributes()
 
-    def scale(self,*args,**kargs):
-        self.coords[..., :3] = Coords(self.coords[..., :3]).scale(*args,**kargs)
+    def scale(self, *args, **kargs):
+        self.coords[..., :3] = Coords(self.coords[..., :3]).scale(*args, **kargs)
         return self
 
 
@@ -280,15 +280,15 @@ class KnotVector(object):
 
     """
 
-    def __init__(self,data=None,val=None,mul=None):
+    def __init__(self, data=None, val=None, mul=None):
         """Initialize a KnotVector"""
         if data is not None:
-            data = at.checkArray(data,(-1,),'f','i')
-            val,inv = np.unique(data,return_inverse=True)
-            mul,bins = at.multiplicity(inv)
+            data = at.checkArray(data, (-1,), 'f', 'i')
+            val, inv = np.unique(data, return_inverse=True)
+            mul, bins = at.multiplicity(inv)
         else:
-            val = at.checkArray(val,(-1,),'f','i')
-            mul = at.checkArray(mul,val.shape,'i')
+            val = at.checkArray(val, (-1,), 'f', 'i')
+            mul = at.checkArray(mul, val.shape, 'i')
         self.val = val
         self.mul = mul
         self.csum = self.mul.cumsum() - 1
@@ -306,7 +306,7 @@ class KnotVector(object):
 
     def values(self):
         """Return the full list of knot values"""
-        return np.concatenate([ [v]*m for v,m in zip(self.val,self.mul) ])
+        return np.concatenate([[v]*m for v, m in zip(self.val, self.mul)])
 
 
     def __str__(self):
@@ -315,21 +315,21 @@ class KnotVector(object):
         # the format method makes doctests fail.
         # We should check if we can set precision for all .format operations
         #return "KnotVector: " + ", ".join(["{}({})".format(v,m) for v,m in zip(self.val,self.mul)])
-        return "KnotVector: " + ", ".join(["%s(%s)" % (v,m) for v,m in zip(self.val,self.mul)])
+        return "KnotVector: " + ", ".join(["%s(%s)" % (v, m) for v, m in zip(self.val, self.mul)])
 
 
-    def index(self,u):
+    def index(self, u):
         """Find the index of knot value u.
 
         If the value does not exist, a ValueError is raised.
         """
-        w = np.where(np.isclose(self.val,u))[0]
+        w = np.where(np.isclose(self.val, u))[0]
         if len(w) <= 0:
             raise ValueError("The value %s does not appear in the KnotVector" % u)
         return w[0]
 
 
-    def mult(self,u):
+    def mult(self, u):
         """Return the multiplicity of knot value u.
 
         Returns an int with the multiplicity of the knot value u, or 0 if
@@ -342,7 +342,7 @@ class KnotVector(object):
             return 0
 
 
-    def span(self,u):
+    def span(self, u):
         """Find the (first) index of knot value u in the full knot values vector.
 
         If the value does not exist, a ValueError is raised.
@@ -360,14 +360,14 @@ class KnotVector(object):
 #        return self.val[ind]
 #
 
-    def __getitem__(self,i):
+    def __getitem__(self, i):
         """Return knot i.
 
         Returns the knot with the index i, taking into account
         the multiplicity of the knots.
         """
-        if isinstance(i,slice):
-            i = np.arange(i.start,i.stop,i.step)
+        if isinstance(i, slice):
+            i = np.arange(i.start, i.stop, i.step)
         i %= self.nknots()
         ind = self.csum.searchsorted(i)
         return self.val[ind]
@@ -378,7 +378,7 @@ class KnotVector(object):
 
         Changing the copy will not change the original.
         """
-        return KnotVector(val=self.val,mul=self.mul)
+        return KnotVector(val=self.val, mul=self.mul)
 
 
     def reverse(self):
@@ -391,10 +391,10 @@ class KnotVector(object):
 
         """
         val = self.val.min() + self.val.max() - self.val
-        return KnotVector(val=val[::-1],mul=self.mul[::-1])
+        return KnotVector(val=val[::-1], mul=self.mul[::-1])
 
 
-def genKnotVector(nctrl,degree,blended=True,closed=False):
+def genKnotVector(nctrl, degree, blended=True, closed=False):
     """Compute sensible knot vector for a Nurbs curve.
 
     A knot vector is a sequence of non-decreasing parametric values. These
@@ -439,8 +439,8 @@ def genKnotVector(nctrl,degree,blended=True,closed=False):
         nval = nknots
         if not closed:
             nval -= 2*degree
-        val = at.uniformParamValues(nval-1) # Returns nval values!
-        mul = np.ones(nval,dtype=at.Int)
+        val = at.uniformParamValues(nval-1)  # Returns nval values!
+        mul = np.ones(nval, dtype=at.Int)
         if not closed:
             mul[0] = mul[-1] = degree+1
     else:
@@ -448,10 +448,10 @@ def genKnotVector(nctrl,degree,blended=True,closed=False):
         if nparts*degree+1 != nctrl:
             raise ValueError("Discrete knot vectors can only be used if the number of control points is a multiple of the degree, plus one.")
         val = np.arange(nparts+1).astype(at.Float)
-        mul = np.ones(nparts+1,dtype=at.Int) * degree
+        mul = np.ones(nparts+1, dtype=at.Int) * degree
         mul[0] = mul[-1] = degree+1
 
-    return KnotVector(val=val,mul=mul)
+    return KnotVector(val=val, mul=mul)
 
 
 class NurbsCurve(Geometry4):
@@ -499,12 +499,12 @@ class NurbsCurve(Geometry4):
 #      nparts = (ncontrol-1) // degree
 #      nintern =
 #
-    def __init__(self,control,degree=None,wts=None,knots=None,closed=False,blended=True):
+    def __init__(self, control, degree=None, wts=None, knots=None, closed=False, blended=True):
         Geometry4.__init__(self)
         self.closed = closed
         nctrl = len(control)
         if knots is not None:
-            if not isinstance(knots,KnotVector):
+            if not isinstance(knots, KnotVector):
                 knots = KnotVector(knots)
             nknots = knots.nknots()
 
@@ -588,7 +588,7 @@ class NurbsCurve(Geometry4):
         value for which the curve is defined.
         """
         p = self.degree
-        return [self.knotu[p],self.knotu[-1-p]]
+        return [self.knotu[p], self.knotu[-1-p]]
 
 
     def isClamped(self):
@@ -606,7 +606,7 @@ class NurbsCurve(Geometry4):
         A uniform knot vector has a constant spacing between the knot values.
         """
         d = self.knotu.val[1:] - self.knotu.val[:-1]
-        return np.isclose(d[1:],d[0]).all()
+        return np.isclose(d[1:], d[0]).all()
 
 
     def isRational(self):
@@ -617,8 +617,8 @@ class NurbsCurve(Geometry4):
 
         Returns True for a rational curve, False for a polygonal curve.
         """
-        w = self.coords[:,3]
-        return not np.isclose(w[1:],w[0]).all()
+        w = self.coords[:, 3]
+        return not np.isclose(w[1:], w[0]).all()
 
 
     def isBlended(self):
@@ -652,7 +652,7 @@ class NurbsCurve(Geometry4):
 %s,
   %s
   urange = %s
-"""  % ( self.degree, len(self.coords), self.nknots(), self.closed, self.isClamped(), self.isUniform(), self.isRational(), self.coords, self.knotu, self.urange())
+"""  % (self.degree, len(self.coords), self.nknots(), self.closed, self.isClamped(), self.isUniform(), self.isRational(), self.coords, self.knotu, self.urange())
 
 
 
@@ -661,7 +661,7 @@ class NurbsCurve(Geometry4):
 
         Changing the copy will not change the original.
         """
-        return NurbsCurve(control=self.coords.copy(),degree=self.degree,knots=self.knotu.copy(),closed=self.closed)
+        return NurbsCurve(control=self.coords.copy(), degree=self.degree, knots=self.knotu.copy(), closed=self.closed)
 
 
     def pointsAt(self, u):
@@ -696,7 +696,7 @@ class NurbsCurve(Geometry4):
         return pts
 
 
-    def derivs(self,u,d=1):
+    def derivs(self, u, d=1):
         """Returns the points and derivatives up to d at parameter values u
 
         Parameters:
@@ -748,7 +748,7 @@ class NurbsCurve(Geometry4):
         return pts
 
 
-    def frenet(self,u):
+    def frenet(self, u):
         """Compute Frenet vectors, curvature and torsion at parameter values u
 
         Parameters:
@@ -773,11 +773,11 @@ class NurbsCurve(Geometry4):
         - `t`: torsion of the curve (nu)
 
         """
-        derivs = self.derivs(u,3)
-        return frenet(derivs[1],derivs[2],derivs[3])
+        derivs = self.derivs(u, 3)
+        return frenet(derivs[1], derivs[2], derivs[3])
 
 
-    def curvature(self,u,torsion=False):
+    def curvature(self, u, torsion=False):
         """Compute Frenet vectors, curvature and torsion at parameter values u
 
         Parameters:
@@ -799,14 +799,14 @@ class NurbsCurve(Geometry4):
         torsion at parameter values `u`.
 
         """
-        T,N,B,k,t = self.frenet(u)
+        T, N, B, k, t = self.frenet(u)
         if torsion:
-            return k,t
+            return k, t
         else:
             return k
 
 
-    def knotPoints(self,multiple=False):
+    def knotPoints(self, multiple=False):
         """Returns the points at the knot values.
 
         If multiple is True, points are returned with their multiplicity.
@@ -861,18 +861,18 @@ class NurbsCurve(Geometry4):
 
         """
         # get actual multiplicities
-        m = np.array([ self.knotu.mult(ui) for ui in val ])
+        m = np.array([self.knotu.mult(ui) for ui in val])
         # compute missing multiplicities
         mul = mul - m
         if (mul > 0).any():
             # list of knots to insert
-            u = [ [ui]*mi for ui,mi in zip(val,mul) if mi > 0 ]
+            u = [[ui]*mi for ui, mi in zip(val, mul) if mi > 0]
             return self.insertKnots(np.concatenate(u))
         else:
             return self
 
 
-    def subCurve(self,u1,u2):
+    def subCurve(self, u1, u2):
         """Extract the subcurve between parameter values u1 and u2
 
         Parameters:
@@ -884,14 +884,14 @@ class NurbsCurve(Geometry4):
         """
         p = self.degree
         # Make sure we have the knots
-        N = self.requireKnots([u1,u2],[p+1,p+1])
+        N = self.requireKnots([u1, u2], [p+1, p+1])
         j1 = N.knotu.index(u1)
         j2 = N.knotu.index(u2)
-        knots = KnotVector(val=N.knotu.val[j1:j2+1],mul=N.knotu.mul[j1:j2+1])
+        knots = KnotVector(val=N.knotu.val[j1:j2+1], mul=N.knotu.mul[j1:j2+1])
         k1 = N.knotu.span(u1)
         nctrl = knots.nknots() - p - 1
         ctrl = N.coords[k1:k1+nctrl]
-        return NurbsCurve(control=ctrl,degree=p,knots=knots,closed=self.closed)
+        return NurbsCurve(control=ctrl, degree=p, knots=knots, closed=self.closed)
 
 
     def clamp(self):
@@ -913,8 +913,8 @@ class NurbsCurve(Geometry4):
 
         else:
             p = self.degree
-            u1, u2 = self.knotu.val[[p,-1-p]]
-            return self.subCurve(u1,u2)
+            u1, u2 = self.knotu.val[[p, -1-p]]
+            return self.subCurve(u1, u2)
 
 
     def unclamp(self):
@@ -933,8 +933,8 @@ class NurbsCurve(Geometry4):
         """
         if self.isClamped():
             from pyformex.lib.nurbs_e import curveUnclamp
-            P,U = curveUnclamp(self.coords,self.knotu.values())
-            return NurbsCurve(control=P,degree=self.degree,knots=U,closed=self.closed)
+            P, U = curveUnclamp(self.coords, self.knotu.values())
+            return NurbsCurve(control=P, degree=self.degree, knots=U, closed=self.closed)
 
         else:
             return self
@@ -958,7 +958,7 @@ class NurbsCurve(Geometry4):
     decompose = unblend
 
 
-    def toCurve(self,force_Bezier=False):
+    def toCurve(self, force_Bezier=False):
         """Convert a (nonrational) NurbsCurve to a BezierSpline or PolyLine.
 
         This decomposes the curve in a chain of Bezier curves and converts
@@ -983,9 +983,9 @@ class NurbsCurve(Geometry4):
         X = nurbs.curveDecompose(ctrl, knots)
         X = Coords4(X).toCoords()
         if self.degree > 1 or force_Bezier:
-            return curve.BezierSpline(control=X,degree=self.degree,closed=self.closed)
+            return curve.BezierSpline(control=X, degree=self.degree, closed=self.closed)
         else:
-            return curve.PolyLine(X,closed=self.closed)
+            return curve.PolyLine(X, closed=self.closed)
 
 
     def toBezier(self):
@@ -1022,17 +1022,17 @@ class NurbsCurve(Geometry4):
         P = self.coords.astype(np.double)
         Uv = self.knotu.val.astype(np.double)
         Um = self.knotu.mul.astype(at.Int)
-        t,newP,newU = nurbs.curveKnotRemove(P,Uv,Um,i,m,tol)
+        t, newP, newU = nurbs.curveKnotRemove(P, Uv, Um, i, m, tol)
 
         if t > 0:
-            print("Removed the knot value %s %s times" % (u,t))
+            print("Removed the knot value %s %s times" % (u, t))
             return NurbsCurve(newP, degree=self.degree, knots=newU, closed=self.closed)
         else:
             print("Can not remove the knot value %s" % u)
             return self
 
 
-    def removeAllKnots(self,tol=1.e-5):
+    def removeAllKnots(self, tol=1.e-5):
         """Remove all removable knots
 
         Parameters:
@@ -1049,7 +1049,7 @@ class NurbsCurve(Geometry4):
             print(N)
             for u in N.knotu.val:
                 print("Removing %s" % u)
-                NN = N.removeKnot(u,m=-1,tol=tol)
+                NN = N.removeKnot(u, m=-1, tol=tol)
                 if NN is N:
                     print("Can not remove")
                     continue
@@ -1083,7 +1083,7 @@ class NurbsCurve(Geometry4):
         P = self.coords.astype(np.double)
         U = self.knotu.values()
 
-        newP,newU,nh,mh = nurbs.curveDegreeElevate(P, U, t)
+        newP, newU, nh, mh = nurbs.curveDegreeElevate(P, U, t)
 
         return NurbsCurve(newP, degree=self.degree+t, knots=newU, closed=self.closed)
 
@@ -1108,10 +1108,10 @@ class NurbsCurve(Geometry4):
 
         N = self
         while t > 0:
-            newP,newU,nh,mh,maxerr = curveDegreeReduce(N.coords, N.knots)
+            newP, newU, nh, mh, maxerr = curveDegreeReduce(N.coords, N.knots)
             #newP,newU,nh,mh = nurbs.curveDegreeReduce(N.coords, N.knots)
             N = NurbsCurve(newP, degree=self.degree-1, knots=newU, closed=self.closed)
-            print("Reduced to degree %s with maxerr = %s" % (N.degree,maxerr))
+            print("Reduced to degree %s with maxerr = %s" % (N.degree, maxerr))
             t -= 1
 
         return N
@@ -1138,14 +1138,14 @@ class NurbsCurve(Geometry4):
         The algorithm is based on the from The Nurbs Book.
 
         """
-        P = at.checkArray(P,(3,),'f','i')
+        P = at.checkArray(P, (3,), 'f', 'i')
 
         # Determine start value from best match of nseed+1 points
-        umin,umax = self.knotu.val[[0,-1]]
-        u = at.uniformParamValues(nseed+1,umin,umax)
+        umin, umax = self.knotu.val[[0, -1]]
+        u = at.uniformParamValues(nseed+1, umin, umax)
         pts = self.pointsAt(u)
         i = pts.distanceFromPoint(P).argmin()
-        u0,P0 = u[i],pts[i]
+        u0, P0 = u[i], pts[i]
         #print("Start at point %s : %s" % (u0,P0))
 
         # Apply Newton's method to minimize distance
@@ -1153,19 +1153,19 @@ class NurbsCurve(Geometry4):
         ui = u0
         while i < maxit:
             i += 1
-            C = self.derivs([ui],2)
-            C0,C1,C2 = C[:,0]
+            C = self.derivs([ui], 2)
+            C0, C1, C2 = C[:, 0]
             CP = (C0-P)
-            CPxCP = np.dot(CP,CP)
-            C1xCP = np.dot(C1,CP)
-            C1xC1 = np.dot(C1,C1)
+            CPxCP = np.dot(CP, CP)
+            C1xCP = np.dot(C1, CP)
+            C1xC1 = np.dot(C1, C1)
             eps1sq = eps1*eps1
             eps2sq = eps2*eps2
             # Check convergence
             chk1 = CPxCP <= eps1sq
             chk2 = C1xCP / C1xC1 / CPxCP <= eps2sq
 
-            uj = ui - np.dot(C1,CP) / ( np.dot(C2,CP) + np.dot(C1,C1) )
+            uj = ui - np.dot(C1, CP) / (np.dot(C2, CP) + np.dot(C1, C1))
             # ensure that parameter stays in range
             if self.closed:
                 while uj < umin:
@@ -1193,10 +1193,10 @@ class NurbsCurve(Geometry4):
         if i == maxit:
             print("Convergence not reached after %s iterations" % maxit)
 
-        return u0,P0
+        return u0, P0
 
 
-    def approx(self,ndiv=None,nseg=None,**kargs):
+    def approx(self, ndiv=None, nseg=None, **kargs):
         """Return a PolyLine approximation of the Nurbs curve
 
         If no `nseg` is given, the curve is approximated by a PolyLine
@@ -1210,8 +1210,8 @@ class NurbsCurve(Geometry4):
         from pyformex.plugins.curve import PolyLine
         if ndiv is None:
             ndiv = self.N_approx
-        umin,umax = self.urange()
-        u = at.uniformParamValues(ndiv,umin,umax)
+        umin, umax = self.urange()
+        u = at.uniformParamValues(ndiv, umin, umax)
         PL = PolyLine(self.pointsAt(u))
         if nseg is not None:
             u = PL.atLength(nseg)
@@ -1219,12 +1219,12 @@ class NurbsCurve(Geometry4):
         return PL
 
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
         """Graphical representation"""
         from pyformex.opengl.actors import Actor
         G = self.approx(ndiv=100).toFormex()
         G.attrib(**self.attrib)
-        return Actor(G,**kargs)
+        return Actor(G, **kargs)
 
 
     def reverse(self):
@@ -1263,7 +1263,7 @@ class NurbsSurface(Geometry4):
 
     """
 
-    def __init__(self,control,degree=(None, None),wts=None,knots=(None, None),closed=(False, False),blended=(True, True)):
+    def __init__(self, control, degree=(None, None), wts=None, knots=(None, None), closed=(False, False), blended=(True, True)):
         """Initialize the NurbsSurface.
 
         """
@@ -1276,7 +1276,7 @@ class NurbsSurface(Geometry4):
             control.deNormalize(wts.reshape(wts.shape[-1], 1))
 
         for d in range(2):
-            nctrl = control.shape[1-d] # BEWARE! the order of the nodes
+            nctrl = control.shape[1-d]  # BEWARE! the order of the nodes
             deg = degree[d]
             kn = knots[d]
             bl = blended[d]
@@ -1332,7 +1332,7 @@ class NurbsSurface(Geometry4):
         value u for which the curve is defined.
         """
         p = self.degree[0]
-        return [self.knotu[p],self.knotu[-1-p]]
+        return [self.knotu[p], self.knotu[-1-p]]
 
 
     def vrange(self):
@@ -1342,7 +1342,7 @@ class NurbsSurface(Geometry4):
         value v for which the curve is defined.
         """
         p = self.degree[1]
-        return [self.knotv[p],self.knotv[-1-p]]
+        return [self.knotv[p], self.knotv[-1-p]]
 
 
     def bbox(self):
@@ -1427,7 +1427,7 @@ class NurbsSurface(Geometry4):
         return pts
 
 
-    def approx(self,ndiv=None,**kargs):
+    def approx(self, ndiv=None, **kargs):
         """Return a Quad4 Mesh approximation of the Nurbs surface
 
         Parameters:
@@ -1438,32 +1438,32 @@ class NurbsSurface(Geometry4):
         if ndiv is None:
             ndiv = self.N_approx
         if at.isInt(ndiv):
-            ndiv = (ndiv,ndiv)
-        udiv,vdiv = ndiv
-        umin,umax = self.urange()
-        vmin,vmax = self.vrange()
-        u = at.uniformParamValues(udiv,umin,umax)
-        v = at.uniformParamValues(udiv,umin,umax)
-        uv = np.ones((udiv+1,vdiv+1,2))
-        uv[:,:,0] *= u
-        uv[:,:,1] *= v.reshape(-1,1)
-        coords = self.pointsAt(uv.reshape(-1,2))
-        elems = quad4_els(udiv,vdiv)
-        return Mesh(coords,elems,eltype='quad4')
+            ndiv = (ndiv, ndiv)
+        udiv, vdiv = ndiv
+        umin, umax = self.urange()
+        vmin, vmax = self.vrange()
+        u = at.uniformParamValues(udiv, umin, umax)
+        v = at.uniformParamValues(udiv, umin, umax)
+        uv = np.ones((udiv+1, vdiv+1, 2))
+        uv[:, :, 0] *= u
+        uv[:, :, 1] *= v.reshape(-1, 1)
+        coords = self.pointsAt(uv.reshape(-1, 2))
+        elems = quad4_els(udiv, vdiv)
+        return Mesh(coords, elems, eltype='quad4')
 
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
         """Graphical representation"""
         from pyformex.opengl.actors import Actor
         G = self.approx(ndiv=100)
         G.attrib(**self.attrib)
-        return Actor(G,**kargs)
+        return Actor(G, **kargs)
 
 
 ################################################################
 
 
-def globalInterpolationCurve(Q,degree=3,strategy=0.5):
+def globalInterpolationCurve(Q, degree=3, strategy=0.5):
     """Create a global interpolation NurbsCurve.
 
     Given an ordered set of points Q, the globalInterpolationCurve
@@ -1517,7 +1517,7 @@ def globalInterpolationCurve(Q,degree=3,strategy=0.5):
     return NurbsCurve(P, knots=U, degree=degree)
 
 
-def NurbsCircle(O=[0.,0.,0.],r=1.0,X=[1.,0.,0.],Y=[0.,1.,0.],ths=0.,the=360.):
+def NurbsCircle(O=[0., 0., 0.], r=1.0, X=[1., 0., 0.], Y=[0., 1., 0.], ths=0., the=360.):
     """Create a NurbsCurve representing a perfect circle or arc.
 
     Parameters:
@@ -1537,32 +1537,32 @@ def NurbsCircle(O=[0.,0.,0.],r=1.0,X=[1.,0.,0.],Y=[0.,1.,0.],ths=0.,the=360.):
     # Get the number of arcs
     narcs = int(np.ceil(theta/90.))
     n = 2*narcs   # n+1 control points
-    O,X,Y = ( at.checkArray(x,(3,),'f','i') for x in (O,X,Y) )
+    O, X, Y = (at.checkArray(x, (3,), 'f', 'i') for x in (O, X, Y))
     dths = ths*at.DEG
     dtheta = theta*at.DEG/narcs
-    w1 = np.cos(dtheta/2.) # base angle
+    w1 = np.cos(dtheta/2.)  # base angle
     # Initialize start values
     P0 = O + r*np.cos(dths)*X + r*np.sin(dths)*Y
     T0 = -np.sin(ths)*X + np.cos(ths)*Y
-    Pw = np.zeros((n+1,4),dtype=at.Float)
+    Pw = np.zeros((n+1, 4), dtype=at.Float)
     Pw[0] = Coords4(P0)
     index = 0
     angle = ths*at.DEG
     # create narcs segments
-    for i in range(1,narcs+1):
+    for i in range(1, narcs+1):
         angle += dtheta
         P2 = O + r*np.cos(angle)*X + r*np.sin(angle)*Y
         Pw[index+2] = Coords4(P2)
         T2 = -np.sin(angle)*X + np.cos(angle)*Y
-        P1,P1b = gt.intersectLineWithLine(P0,T0,P2,T2)
+        P1, P1b = gt.intersectLineWithLine(P0, T0, P2, T2)
         Pw[index+1] = Coords4(P1) * w1
-        Pw[index+1,3] = w1
+        Pw[index+1, 3] = w1
         index += 2
         if i < narcs:
-            P0,T0 = P2,T2
+            P0, T0 = P2, T2
     # Load the knot vector
     j= 2*narcs+1
-    U = np.zeros((j+3,),dtype=at.Float)
+    U = np.zeros((j+3,), dtype=at.Float)
     for i in range(3):
         U[i] = 0.
         U[i+j] = 1.
@@ -1576,7 +1576,7 @@ def NurbsCircle(O=[0.,0.,0.],r=1.0,X=[1.,0.,0.],Y=[0.,1.,0.],ths=0.,the=360.):
         U[5] = U[6] = 0.5
         U[7] = U[8] = 0.75
 
-    return NurbsCurve(control=Pw,degree=2,knots=U)
+    return NurbsCurve(control=Pw, degree=2, knots=U)
 
 
 def toCoords4(x):
@@ -1613,7 +1613,7 @@ def pointsOnBezierCurve(P, u):
     n = P.shape[0]-1
     return Coords.concatenate([
         (nurbs.allBernstein(n, ui).reshape(1, -1, 1) * P).sum(axis=1)
-        for ui in u ], axis=0)
+        for ui in u], axis=0)
 
 
 def deCasteljau(P, u):
@@ -1658,10 +1658,10 @@ def splitBezierCurve(P, u):
     C = deCasteljau(P, u)
     L = np.stack([x[0] for x in C])
     R = np.stack([x[-1] for x in C[::-1]])
-    return L,R
+    return L, R
 
 
-def frenet(d1,d2,d3=None):
+def frenet(d1, d2, d3=None):
     """Compute Frenet vectors, curvature and torsion.
 
     Parameters:
@@ -1700,7 +1700,7 @@ def frenet(d1,d2,d3=None):
     e3 = np.cross(e1, e2)
     #m = at.dotpr(np.cross(d1, d2), e3)
     #print "m",m
-    m = np.cross(d1,d2)
+    m = np.cross(d1, d2)
     k = at.length(m) / l**3
     if d3 is None:
         return e1, e2, e3, k

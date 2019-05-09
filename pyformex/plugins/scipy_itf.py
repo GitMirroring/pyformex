@@ -63,9 +63,9 @@ def convexHull(points):
     software.requireModule('scipy', '0.12.0')
     from scipy.spatial import ConvexHull
 
-    points = at.checkArray(points,ndim=2,kind='f')
+    points = at.checkArray(points, ndim=2, kind='f')
     ndim = points.shape[1]
-    if ndim not in [2,3]:
+    if ndim not in [2, 3]:
         raise ValueError('Expected 2D or 3D coordinate array')
 
     try:
@@ -73,6 +73,6 @@ def convexHull(points):
     except:
         hull = []
 
-    return Connectivity(hull,nplex=ndim,eltype='tri3' if ndim==3 else 'line2')
+    return Connectivity(hull, nplex=ndim, eltype='tri3' if ndim==3 else 'line2')
 
 # End

@@ -44,14 +44,14 @@ filename = getcfg('datadir') / 'horse.off'
 
 def getData():
     """Ask input data from the user."""
-    store = pf.PF.get('_Voxelize_data_',{
-        'surface':'file',
-        'filename':filename,
-        'grade':8,
-        'resolution':100,
+    store = pf.PF.get('_Voxelize_data_', {
+        'surface': 'file',
+        'filename': filename,
+        'grade': 8,
+        'resolution': 100,
     })
-    res = askItems(caption="Voxelize example",store=store,items=[
-        _G('Model',[
+    res = askItems(caption="Voxelize example", store=store, items=[
+        _G('Model', [
             _I('surface', choices=['file', 'sphere']),
             _I('filename', text='Image file', itemtype='filename', filter='surface', exist=True),
             _I('grade', 8),
@@ -61,8 +61,8 @@ def getData():
             ]),
         ],
         enablers = [
-        ( 'surface', 'file', 'filename', ),
-        ( 'surface', 'sphere', 'grade', ),
+        ('surface', 'file', 'filename', ),
+        ('surface', 'sphere', 'grade', ),
         ],
     )
     if res:
@@ -70,7 +70,7 @@ def getData():
     return res
 
 
-def createSurface(surface,filename,grade,**kargs):
+def createSurface(surface, filename, grade, **kargs):
     """Create and draw a closed surface from input data
 
     """
@@ -106,15 +106,15 @@ def saveGreyImage(a, f, flip=True):
       downwards, use flip=False.
 
     """
-    a = at.checkArray(a,ndim=2,kind='u',allow='i').astype(np.uint8)
-    array2image(a,f)
+    a = at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
+    array2image(a, f)
     # c = np.flipud(a)
     # c = np.dstack([c, c, c])
     # im = numpy2qimage(c)
     # im.save(f)
 
 
-def saveScan(scandata,surface,filename,showimages=False,**kargs):
+def saveScan(scandata, surface, filename, showimages=False, **kargs):
     """Save the scandata for the surface"""
     dirname = askDirname(caption="Directory where to store the images")
     if not dirname:
@@ -155,7 +155,7 @@ def run():
 
     if S:
         nmax = res['resolution']
-        vox,P = S.voxelize(nmax,return_formex=True)
+        vox, P = S.voxelize(nmax, return_formex=True)
         scale = P.sizes() / array(vox.shape)
         origin = P.bbox()[0]
         print("Box size: %s" % P.sizes())
@@ -164,7 +164,7 @@ def run():
         print("Origin: %s" % P.bbox()[0])
         draw(P, marksize=5)
         transparent()
-        saveScan(vox,showimages=True,**res)
+        saveScan(vox, showimages=True, **res)
 
 
 # The following is to make it work as a script

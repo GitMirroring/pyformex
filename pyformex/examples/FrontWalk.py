@@ -61,15 +61,15 @@ def run():
     p2 = M.frontWalk(startat=e2)
 
     # Walk 3: start at elements and nodes, but the nodes start 1 step later
-    q = M.frontWalk(startat=e0, maxval=1) # single step from elements e0
+    q = M.frontWalk(startat=e0, maxval=1)  # single step from elements e0
     eq = where(q==1)[0]  # find the first next front
     e3 = concatenate([eq, e1])
     p3 = M.frontWalk(startat=e3) + 1  # add 1 to account for first step
     p3[e0] = 0
 
     # Draw all 4 cases
-    c = [ p0, p1, p2, p3 ]
-    cm = [ gradColor(ci.max()) for ci in c ]
+    c = [p0, p1, p2, p3]
+    cm = [gradColor(ci.max()) for ci in c]
 
     smoothwire()
     view('front')

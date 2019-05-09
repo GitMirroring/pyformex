@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """pyFormex compatibility module for Python3.x
 
 The compatibility modules for different Python versions are intended
@@ -49,23 +50,25 @@ if (sys.hexversion & 0xFFFF0000) == 0x03010000:
 
     # Python 3.1 has no callable(), let's define it here
     import collections
+
     def callable(f):
         return isinstance(f, collections.Callable)
-    __builtins__['callable'] = callable
 
+    __builtins__['callable'] = callable
 
 zip = __builtins__['zip']
 round = __builtins__['round']
 __builtins__['unicode'] = str
+
 
 def to_str(s):
     """Silently convert bytes to str.
 
     The input is either str or bytes. The output is always str.
     """
-    if isinstance(s,str):
+    if isinstance(s, str):
         return s
-    elif isinstance(s,bytes):
+    elif isinstance(s, bytes):
         return bytes.decode(s)
     else:
         raise valueError("Input should be str or bytes")
@@ -76,27 +79,27 @@ def to_str(s):
 import pickle
 
 
-def execFile(f,*args,**kargs):
-    return exec(compile(open(f,'r').read(), f, 'exec'),*args,**kargs)
+def execFile(f, *args, **kargs):
+    return exec(compile(open(f, 'r').read(), f, 'exec'), *args, **kargs)
 
 
-def userInput(*args,**kargs):
-    return input(*args,**kargs)
+def userInput(*args, **kargs):
+    return input(*args, **kargs)
 
 
 # Print a string only in Python3
 print3 = print
 
+
 def isFile(o):
     """Test if an object is a file"""
     import io
-    return isinstance(o,io.IOBase)
+    return isinstance(o, io.IOBase)
 
 
 def isString(o):
     """Test if an object is a string (ascii or unicode)"""
-    return isinstance(o,(str,bytes))
-
+    return isinstance(o, (str, bytes))
 
 
 def findModuleSource(module):
@@ -117,7 +120,6 @@ def findModuleSource(module):
     else:
         spec = module.__spec__
     return spec.origin
-
 
 
 # End

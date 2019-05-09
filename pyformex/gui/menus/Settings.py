@@ -37,7 +37,7 @@ from pyformex.cmdtools import savePreferences
 from pyformex.gui.draw import _I, _G, _H, _T
 
 
-def updateSettings(res,save=None):
+def updateSettings(res, save=None):
     """Update the current settings (store) with the values in res.
 
     res is a dictionary with configuration values.
@@ -62,7 +62,7 @@ def updateSettings(res,save=None):
     # a set to uniquely register updatefunctions
     todo = set([])
     for k in res:
-        if k.startswith('_'): # skip temporary variables
+        if k.startswith('_'):  # skip temporary variables
             continue
 
         changed = False
@@ -116,9 +116,9 @@ def settings():
     from pyformex.elements import elementNames
 
     dia = None
-    _actionbuttons = [ 'play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info' ]
+    _actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info']
 
-    gui_console_options = { 'b':'Message board only','c':'Console only', 'bc':'Message board and Console' }
+    gui_console_options = {'b': 'Message board only', 'c': 'Console only', 'bc': 'Message board and Console'}
 
     def close():
         dia.close()
@@ -129,8 +129,8 @@ def settings():
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
         res['gui/console'] = utils.inverseDict(gui_console_options)[res['gui/console']]
-        res['gui/plugins'] = [ p for p in ok_plugins if ok_plugins[p]]
-        res['gui/actionbuttons'] = [ t for t in _actionbuttons if res['_gui/%sbutton'%t ] ]
+        res['gui/plugins'] = [p for p in ok_plugins if ok_plugins[p]]
+        res['gui/actionbuttons'] = [t for t in _actionbuttons if res['_gui/%sbutton'%t]]
         if res['webgl/script'] == 'custom':
             res['webgl/script'] = res['_webgl_script']
         if res['webgl/guiscript'] == 'custom':
@@ -147,7 +147,7 @@ def settings():
     def changeDirs(dircfg):
         """dircfg is a config variable that is a list of dirs"""
         setDirs(dircfg)
-        dia.updateData({dircfg:pf.cfg[dircfg]})
+        dia.updateData({dircfg: pf.cfg[dircfg]})
 
     def changeScriptDirs():
         changeDirs('scriptdirs')
@@ -158,7 +158,7 @@ def settings():
     mouse_settings = autoSettings(['gui/rotfactor', 'gui/panfactor', 'gui/zoomfactor', 'gui/autozoomfactor', 'gui/dynazoom', 'gui/wheelzoom', 'gui/wheelzoomfactor'])
 
     # Use _ to avoid adding these items in the config
-    plugin_items = [ _I('_plugins/'+name, name in pf.cfg['gui/plugins'], text=text) for name, text in plugins.pluginMenus() ]
+    plugin_items = [_I('_plugins/'+name, name in pf.cfg['gui/plugins'], text=text) for name, text in plugins.pluginMenus()]
 
     bindings_choices = ('any',) + gui.BINDINGS
     bindings_current = pf.cfg['gui/bindings'].lower()
@@ -172,7 +172,7 @@ def settings():
 
     toolbartip = "Currently, changing the toolbar position will only be in effect when you restart pyFormex"
     toolbars = [
-        _I('gui/%s'%t, pf.cfg['gui/%s'%t], text=getattr(pf.GUI, t).windowTitle(), choices=['left', 'right', 'top', 'bottom'], itemtype='radio', tooltip=toolbartip) for t in [ 'camerabar', 'modebar', 'viewbar' ]
+        _I('gui/%s'%t, pf.cfg['gui/%s'%t], text=getattr(pf.GUI, t).windowTitle(), choices=['left', 'right', 'top', 'bottom'], itemtype='radio', tooltip=toolbartip) for t in ['camerabar', 'modebar', 'viewbar']
         ]
     # Use _ to avoid adding these items in the config
     actionbuttons = [
@@ -198,7 +198,7 @@ def settings():
     if pf.installtype == 'G':
         fewgl_dir = pf.pyformexdir.parent / "fewgl"
         if fewgl_dir.exists():
-            scripts += [ (fewgl_dir / f).as_uri() for f in ['fewgl.js','fewgl_debug.js'] ]
+            scripts += [(fewgl_dir / f).as_uri() for f in ['fewgl.js', 'fewgl_debug.js']]
     scripts.append('custom')
     guiscripts = [
         pf.cfg['webgl/guiscript'],
@@ -226,7 +226,7 @@ def settings():
         caption='pyFormex Settings',
         store=pf.cfg,
         scroll=True,        # This has huge input pages
-        size=(0.6,0.9),
+        size=(0.6, 0.9),
         buttonsattop=True,  # Put buttons at top
         items=[
             _T('General', [
@@ -255,7 +255,7 @@ def settings():
             _T('GUI', [
                 _G('Appearance', appearance),
                 _G('Components', toolbars + [
-                    _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio', choices=['xy','xz'],tooltip="Axes defining the front view"),
+                    _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio', choices=['xy', 'xz'], tooltip="Axes defining the front view"),
                 ] + actionbuttons + [
                     _I('gui/console', gui_console_options[pf.cfg['gui/console']], itemtype='hradio', choices=list(gui_console_options.values()), text="Board"),
                     _I('gui/redirect', pf.cfg['gui/redirect']),
@@ -277,7 +277,7 @@ def settings():
                 _I('draw/picksize', pf.cfg['draw/picksize']),
                 _I('draw/disable_depth_test', pf.cfg['draw/disable_depth_test'], text='Disable depth testing for transparent actors'),
                 _I('render/avgnormaltreshold', pf.cfg['render/avgnormaltreshold']),
-                _I('_info_00_','', itemtype='info', text='Changes to the options below will only become effective after restarting pyFormex!'),
+                _I('_info_00_', '', itemtype='info', text='Changes to the options below will only become effective after restarting pyFormex!'),
                 _I('draw/quadline', text='Draw as quadratic lines', itemtype='list', check=True, choices=elementNames(1), tooltip='Line elements checked here will be drawn as quadratic lines whenever possible.'),
                 _I('draw/quadsurf', text='Draw as quadratic surfaces', itemtype='list', check=True, choices=elementNames(2)+elementNames(3), tooltip='Surface and volume elements checked here will be drawn as quadratic surfaces whenever possible.'),
                 ]),
@@ -300,7 +300,7 @@ def settings():
 
 
 
-def askConfigPreferences(items,prefix=None,store=None):
+def askConfigPreferences(items, prefix=None, store=None):
     """Ask preferences stored in config variables.
 
     Items in list should only be keys. store is usually a dictionary, but
@@ -318,8 +318,8 @@ def askConfigPreferences(items,prefix=None,store=None):
     if store is None:
         store = pf.cfg
     if prefix:
-        items = [ '%s/%s' % (prefix, i) for i in items ]
-    itemlist = [ _I(i, store[i]) for i in items ] + [
+        items = ['%s/%s' % (prefix, i) for i in items]
+    itemlist = [_I(i, store[i]) for i in items] + [
         _I('_save_', True, text='Save changes')
         ]
     res = widgets.InputDialog(itemlist, 'Config Dialog', pf.GUI).getResults()
@@ -334,7 +334,7 @@ def set_mat_value(field):
     val = field.value()
     vp = pf.GUI.viewports.current
     mat = vp.material
-    mat.setValues(**{key:val})
+    mat.setValues(**{key: val})
     #print vp.material
     #vp.resetLighting()
     vp.update()
@@ -352,7 +352,7 @@ def setRendering():
     def set_render_value(field):
         key = field.name()
         val = field.value()
-        updateSettings({key:val}, save=False)
+        updateSettings({key: val}, save=False)
         vp = pf.GUI.viewports.current
         vp.resetLighting()
         vp.update()
@@ -386,7 +386,7 @@ def setRendering():
             matdata = utils.subDict(dia.results, 'material/')
             # Currently, set both in cfg and Material db
             pf.cfg['material/%s' % matname] = matdata
-            pf.GUI.materials[matname] = canvas.Material(matname,**matdata)
+            pf.GUI.materials[matname] = canvas.Material(matname, **matdata)
 
             for i in range(4):
                 key = 'light/light%s' % i
@@ -433,14 +433,14 @@ def setRendering():
             light_items.append(items)
 
         items = [
-            _I('render/mode', vp.rendermode, text='Rendering Mode', itemtype='select', choices=draw.renderModes()),#,onselect=enableLightParams),
+            _I('render/mode', vp.rendermode, text='Rendering Mode', itemtype='select', choices=draw.renderModes()),  # ,onselect=enableLightParams),
             _I('render/lighting', vp.settings.lighting, text='Use Lighting'),
             _I('render/ambient', vp.lightprof.ambient, itemtype='slider', min=0, max=100, scale=0.01, func=set_render_value, text='Global Ambient Lighting'),
 
             _G('light', text='Lights', items=light_items),
             _I('render/material', vp.material.name, text='Material', choices=matnames, onselect=updateLightParams),
             _G('material', text='Material Parameters', items=[
-                _I(a, text=a, value=getattr(mat, a), itemtype='slider', min=0, max=100, scale=0.01, func=set_mat_value) for a in [ 'ambient', 'diffuse', 'specular', 'emission'] ] + [
+                _I(a, text=a, value=getattr(mat, a), itemtype='slider', min=0, max=100, scale=0.01, func=set_mat_value) for a in ['ambient', 'diffuse', 'specular', 'emission']] + [
                 _I(a, text=a, value=getattr(mat, a), itemtype='slider', min=1, max=128, scale=1., func=set_mat_value) for a in ['shininess']
                 ]),
             ]
@@ -486,7 +486,7 @@ def setDirs(dircfg):
         appMenu.reloadMenu(mode=dircfg[:-4])
 
 
-def addAppdir(path,name=None,dircfg='appdirs'):
+def addAppdir(path, name=None, dircfg='appdirs'):
     """Add a path to the appdirs"""
     from pyformex.gui import appMenu
     if path.is_dir():
@@ -534,7 +534,7 @@ def createDirsDialog(dircfg):
         if row > 0:
             a, b = _table.model()._data[row-1:row+1]
             _table.model()._data[row-1:row+1] = b, a
-        _table.setFocus() # For some unkown reason, this seems needed to
+        _table.setFocus()  # For some unkown reason, this seems needed to
                           # immediately update the widget
         _table.update()
         pf.app.processEvents()
@@ -563,13 +563,13 @@ def createDirsDialog(dircfg):
 
 
 def setDebug():
-    options = [ o for o in dir(pf.DEBUG) if o[0] != '_' ]
+    options = [o for o in dir(pf.DEBUG) if o[0] != '_']
     options.remove('ALL')
     options.remove('NONE')
-    values = [ getattr(pf.DEBUG, o) for o in options ]
-    items = [ _I(o, bool(pf.options.debuglevel & v)) for o, v in zip(options, values) ]
+    values = [getattr(pf.DEBUG, o) for o in options]
+    items = [_I(o, bool(pf.options.debuglevel & v)) for o, v in zip(options, values)]
     n = (len(options)+1) // 2
-    cols = [ _H('col',items[:n]), _H('col',items[n:]), ]
+    cols = [_H('col', items[:n]), _H('col', items[n:]), ]
     res = draw.askItems(cols)
     if res:
         print(res)
@@ -582,9 +582,9 @@ def setDebug():
 
 
 def setOptions():
-    options = [ 'redirect', 'debuglevel', 'rst2html']
-    options = [ o for o in options if hasattr(pf.options, o) ]
-    items = [ _I(o, getattr(pf.options, o)) for o in options ]
+    options = ['redirect', 'debuglevel', 'rst2html']
+    options = [o for o in options if hasattr(pf.options, o)]
+    items = [_I(o, getattr(pf.options, o)) for o in options]
     res = draw.askItems(items)
     if res:
         print(res)

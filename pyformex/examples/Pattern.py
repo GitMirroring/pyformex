@@ -45,7 +45,7 @@ def run():
     draw(grid)
     linewidth(3)
     FA = None
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
     for n, p in simple.Pattern.items():
         print("%s = %s" % (n, p))
         FB = draw(Formex(p), bbox=None, color='red')

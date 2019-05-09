@@ -55,7 +55,7 @@ def intersection(F1, F2):
 
     from pyformex import geomtools as gt
 
-    errh = seterr(divide='ignore', invalid='ignore') # ignore division errors
+    errh = seterr(divide='ignore', invalid='ignore')  # ignore division errors
     q1 = F1[:, 0]
     m1 = F1[:, 1]-F1[:, 0]
     q2 = F2[:, 0]
@@ -65,7 +65,7 @@ def intersection(F1, F2):
     t1, t2 = gt.intersectLineWithLine(q1, m1, q2, m2, mode='all', times=True)
     X1 = pointsAtLines(q1[:, newaxis], m1[:, newaxis], t1)
     X2 = pointsAtLines(q2, m2, t2)
-    seterr(**errh) # reactivate division errors
+    seterr(**errh)  # reactivate division errors
 
     # Keep intersecting segments
     inside = (t1>=0.0)*(t1<=1.0)*(t2>=0.0)*(t2<=1.0)

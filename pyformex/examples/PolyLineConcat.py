@@ -55,26 +55,26 @@ def run():
     # Create a PolyLine
     C = Formex('l:15').toCurve()
     # Create a list of three polylines with x-offset
-    CL = List([ C.trl(0,i*3.) for i in range(3) ])
+    CL = List([C.trl(0, i*3.) for i in range(3)])
     draw(CL)
 
     # 2.
     # Use a short name for the PolyLine.concatenate method
     catcrv = C.concatenate
     # Concatenate the PolyLines to a single one
-    CL1 = catcrv(CL).trl(1,-2)
+    CL1 = catcrv(CL).trl(1, -2)
     draw(CL1)
 
     # 3.
     # Reverse the middle curve
     CL[1] = CL[1].reverse()
     # Concatenate again
-    CL2 = catcrv(CL).trl(1,-4)
+    CL2 = catcrv(CL).trl(1, -4)
     draw(CL2)
 
     # 4.
     # Concatenate with `smart=True`
-    CL3 = catcrv(CL,smart=True).trl(1,-6)
+    CL3 = catcrv(CL, smart=True).trl(1, -6)
     draw(CL3)
 
 

@@ -31,14 +31,14 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'
-_topics = ['geometry','rendering']
-_techniques = ['outline','contour']
+_topics = ['geometry', 'rendering']
+_techniques = ['outline', 'contour']
 
 from pyformex.gui.draw import *
 
 import pyformex as pf
 
-def outlineBox(F,axis,dmin,dmax):
+def outlineBox(F, axis, dmin, dmax):
     """Construct an outlinebox from an outline curve
 
     F is a plex-2 Formex obtained from Canvas.outline()
@@ -47,11 +47,11 @@ def outlineBox(F,axis,dmin,dmax):
     instance of the outline: one to the minimal z-value, one to the
     maximal z-value.
     """
-    G1 = F.trl(axis,dmin)
-    G2 = F.trl(axis,dmax)
-    draw([G1,G2],color=green)
-    H = connect([G1,G1,G2,G2],nodid=[0,1,1,0])
-    draw(H,color='orange')
+    G1 = F.trl(axis, dmin)
+    G2 = F.trl(axis, dmax)
+    draw([G1, G2], color=green)
+    H = connect([G1, G1, G2, G2], nodid=[0, 1, 1, 0])
+    draw(H, color='orange')
 
 
 def run():
@@ -61,16 +61,16 @@ def run():
     S = TriSurface.read(getcfg('datadir') / 'horse.off')
     perspective(False)
     SA = draw(S)
-    setDrawOptions(view='cur',bbox=None)
+    setDrawOptions(view='cur', bbox=None)
     pause()
 
-    G = pf.canvas.outline(size=[-1,2000])
-    draw(G,color=red)
+    G = pf.canvas.outline(size=[-1, 2000])
+    draw(G, color=red)
     pause()
 
     axis = G.attrib.axis
-    dmin,dmax = S.directionalSize(axis)
-    outlineBox(G,axis,dmin,dmax)
+    dmin, dmax = S.directionalSize(axis)
+    outlineBox(G, axis, dmin, dmax)
     perspective()
 
 

@@ -27,7 +27,7 @@
 from __future__ import absolute_import, division, print_function
 
 import numpy as np
-from numpy import int32,float32
+from numpy import int32, float32
 from OpenGL import GL
 from OpenGL.arrays.vbo import VBO
 
@@ -46,8 +46,8 @@ from pyformex import utils
 
 ### Drawable Objects ###############################################
 
-def size_report(s,a):
-    print('%s: size %s; shape %s; type %s' % (s,a.size,a.shape,a.dtype))
+def size_report(s, a):
+    print('%s: size %s; shape %s; type %s' % (s, a.size, a.shape, a.dtype))
 
 def glObjType(nplex):
     if nplex <= 3:
@@ -208,7 +208,7 @@ class Drawable(Attributes):
                 self.objectColor = self.color
             elif self.color.ndim == 2:
                 self.useObjectColor = 0
-                self.vertexColor = at.multiplex(self.color, self.object.nplex(),axis=-2,warn=False)
+                self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
                 #pf.debug("Multiplexing colors: %s -> %s " % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL)
             elif self.color.ndim == 3:
                 self.useObjectColor = 0
@@ -221,10 +221,10 @@ class Drawable(Attributes):
                         self.alpha = 0.5
                     if self.vertexColor.shape[-1] == 3:
                         # Expand to 4 !!!
-                        self.vertexColor = at.growAxis(self.vertexColor,1,fill=self.alpha)
+                        self.vertexColor = at.growAxis(self.vertexColor, 1, fill=self.alpha)
                 self.cbo = VBO(self.vertexColor.astype(float32))
                 if pf.options.shader == 'alpha':
-                    size_report("Created cbo VBO",self.cbo)
+                    size_report("Created cbo VBO", self.cbo)
 
         self.rgbamode = self.useObjectColor == 0 and self.vertexColor.shape[-1] == 4
 
@@ -243,7 +243,7 @@ class Drawable(Attributes):
         #    print("CBO DATA %s\n" % self.name,self.cbo.data)
 
 
-    def changeVertexColor(self,color):
+    def changeVertexColor(self, color):
         """Change the vertex color buffer of the object.
 
         This is experimental!!!
@@ -253,16 +253,16 @@ class Drawable(Attributes):
             return
         if pf.options.shader == 'alpha':
         #if color.size != self.cbo.size:
-            size_report('color',color)
-            size_report('cbo',self.cbo)
+            size_report('color', color)
+            size_report('cbo', self.cbo)
             print(self.cbo.size / color.size)
-            print("Can not change vertex color from shape %s to shape %s" % (str(self.cbo.shape),str(color.shape)))
+            print("Can not change vertex color from shape %s to shape %s" % (str(self.cbo.shape), str(color.shape)))
             #return
         self.vertexColor = self.color
         self.cbo = VBO(color.astype(float32))
         if pf.options.shader == 'alpha':
             print("Replace cbo with")
-            size_report('cbo',self.cbo)
+            size_report('cbo', self.cbo)
 
 
     def prepareTexture(self):
@@ -270,7 +270,7 @@ class Drawable(Attributes):
         if self.useTexture == 1:
             if self.texcoords.ndim == 2:
                 #curshape = self.texcoords.shape
-                self.texcoords = at.multiplex(self.texcoords, self.object.nelems(),axis=-3,warn=False)
+                self.texcoords = at.multiplex(self.texcoords, self.object.nelems(), axis=-3, warn=False)
                 #print("Multiplexing texture coords: %s -> %s " % (curshape, self.texcoords.shape))
         self.tbo = VBO(self.texcoords.astype(float32))
         self.texture.activate()
@@ -306,14 +306,14 @@ class Drawable(Attributes):
 
         if self.offset3d is not None:
             offset = renderer.camera.toNDC(self.offset3d)
-            offset[...,2] = 0.
-            offset += (1.,1.,0.)
+            offset[..., 2] = 0.
+            offset += (1., 1., 0.)
 
             #print(self.rendertype)
             #print("OFFSET=",offset)
             #print("COORDS=",self.vbo.data)
             if offset.shape == (3,):
-                renderer.shader.uniformVec3('offset3',offset)
+                renderer.shader.uniformVec3('offset3', offset)
             elif offset.ndim > 1:
                 self.obo = VBO(offset.astype(float32))
                 #self.obo = VBO(self._default_dict_.fcoords+offset)
@@ -334,10 +334,10 @@ class Drawable(Attributes):
             # position of the (0,0,0) point after rotation.
             #
             rot = renderer.camera.modelview.rot
-            x = np.dot(self._fcoords.reshape(-1,3),rot).reshape(self._fcoords.shape)
-            x[:,:,0] += self.x
-            x[:,:,1] += self.y
-            x[:,:,2] = 0
+            x = np.dot(self._fcoords.reshape(-1, 3), rot).reshape(self._fcoords.shape)
+            x[:, :, 0] += self.x
+            x[:, :, 1] += self.y
+            x[:, :, 2] = 0
             self.vbo = VBO(x)
 
 
@@ -452,7 +452,7 @@ class Drawable(Attributes):
     def __str__(self):
         keys = sorted(set(self.keys()) - set(('_default_dict_',)))
         print("Keys %s" % keys)
-        out = utils.formatDict(utils.selectDict(self,keys))
+        out = utils.formatDict(utils.selectDict(self, keys))
         print(out)
         return out
 
@@ -490,7 +490,7 @@ class BaseActor(Attributes):
 
     """
 
-    def __init__(self,**kargs):
+    def __init__(self, **kargs):
         """Initialize the BaseActor class."""
         # TODO: Check if we can make pf.canvas.drawoptions a Dict
         # (and thus a default_factory)
@@ -499,11 +499,11 @@ class BaseActor(Attributes):
             self.update(**kargs)
             self.setLineWidth(self.linewidth)
             self.setLineStipple(self.linestipple)
-            self.setColor(self.color,self.colormap)
+            self.setColor(self.color, self.colormap)
             self.setTexture(self.texture)
 
 
-    def __eq__(self,x):
+    def __eq__(self, x):
         """Compare BaseActor class instances
 
         Because the BaseActor is dict which may contain very
@@ -530,7 +530,7 @@ class BaseActor(Attributes):
         """Set the linewidth of the Drawable."""
         self.linestipple = saneLineStipple(linestipple)
 
-    def setColor(self,color=None,colormap=None,ncolors=1):
+    def setColor(self, color=None, colormap=None, ncolors=1):
         """Set the color of the Drawable."""
         self.color, self.colormap = saneColorSet(color, colormap, shape=(ncolors,))
 
@@ -571,7 +571,7 @@ class Actor(BaseActor):
     # default names for the actors
     defaultname = utils.NameSequence('object_0')
 
-    def __init__(self,obj,**kargs):
+    def __init__(self, obj, **kargs):
 
         BaseActor.__init__(self)
 
@@ -580,7 +580,7 @@ class Actor(BaseActor):
             raise ValueError("Object is of type %s.\nCan only render Mesh, Formex and objects that can be converted to Formex" % type(obj))
         self.object = obj
 
-        if isinstance(obj, Mesh): # should we store coords, elems and eltype?
+        if isinstance(obj, Mesh):  # should we store coords, elems and eltype?
             coords = obj.coords.astype(float32)
             elems = obj.elems.astype(int32)
             eltype = obj.elName()
@@ -613,7 +613,7 @@ class Actor(BaseActor):
         self.update(kargs)
         # Implement the default color='prop' if no color is set and
         # the object has props
-        if self.color is None and hasattr(obj,'prop'):
+        if self.color is None and hasattr(obj, 'prop'):
             self.color = 'prop'
         if self.rendertype is None:
             self.rendertype = 0
@@ -696,7 +696,7 @@ class Actor(BaseActor):
     @property
     def ndim(self):
         """Return the dimensionality of the object."""
-        return self.eltype.ndim if self.eltype else min(self.object.nplex(),2)
+        return self.eltype.ndim if self.eltype else min(self.object.nplex(), 2)
 
 
     @property
@@ -774,7 +774,7 @@ class Actor(BaseActor):
                     self.bkcolor = None
 
         self.setAlpha(self.alpha, self.bkalpha)
-        self.setTexture(self.texture,self.texcoords,self.texmode)
+        self.setTexture(self.texture, self.texcoords, self.texmode)
         self.setLineWidth(self.linewidth)
         self.setLineStipple(self.linestipple)
 
@@ -840,7 +840,7 @@ class Actor(BaseActor):
         return np.arange(nelems*nplex).reshape(nelems, nplex)
 
 
-    def subElems(self,nsel=None,esel=None):
+    def subElems(self, nsel=None, esel=None):
         """Create an index for the drawable subelems
 
         This index always refers to the full coords (fcoords).
@@ -886,7 +886,7 @@ class Actor(BaseActor):
                 # Draw front and back at once, without culling
                 # Beware: this does not work with different front/back color
                 # as our Drawable currently has only one color
-                D = Drawable(self,subelems=elems,name=name,cullface='',drawface=0)
+                D = Drawable(self, subelems=elems, name=name, cullface='', drawface=0)
                 self.drawable.append(D)
 
             else:
@@ -894,11 +894,11 @@ class Actor(BaseActor):
                 # Draw both back and front sides, with culling
                 # First the back sides (they are more remote from eye)
 
-                D = Drawable(self,subelems=elems,name=self.name+"_back",cullface='front',drawface=-1)
+                D = Drawable(self, subelems=elems, name=self.name+"_back", cullface='front', drawface=-1)
                 self.drawable.append(D)
 
                 # Then the front sides, using same ibo
-                D = Drawable(self,subelems=elems,name=self.name+"_front",cullface='back',drawface=1,ibo=D.ibo)
+                D = Drawable(self, subelems=elems, name=self.name+"_front", cullface='back', drawface=1, ibo=D.ibo)
                 self.drawable.append(D)
 
         else:
@@ -960,7 +960,7 @@ class Actor(BaseActor):
 
         Remove the highlight (whether full or partial) from the actor.
         """
-        self.highlight = 0 # Full highlight
+        self.highlight = 0  # Full highlight
         if self._highlight:   # Partial highlight
             if self._highlight in self.drawable:
                 self.drawable.remove(self._highlight)
@@ -975,18 +975,18 @@ class Actor(BaseActor):
         self.highlight = 1
 
 
-    def addHighlightElements(self,sel=None):
+    def addHighlightElements(self, sel=None):
         """Add a highlight for the selected elements. Default is all."""
         self.removeHighlight()
         #print("ESEL",sel)
         # Can we move this into eltype after creating polygon element?
         if self.ndim >= 2:
-            elems = self.subElems(nsel=self.faces,esel=sel)
+            elems = self.subElems(nsel=self.faces, esel=sel)
         elif self.ndim == 1:
-            elems = self.subElems(nsel=self.edges,esel=sel)
+            elems = self.subElems(nsel=self.edges, esel=sel)
         elif self.ndim == 0:
             # a point mesh
-            elems = self.subElems(nsel=[[0]],esel=sel)
+            elems = self.subElems(nsel=[[0]], esel=sel)
         #print("ELEMS",elems)
         self._highlight = Drawable(self,
                                    subelems=elems,
@@ -999,7 +999,7 @@ class Actor(BaseActor):
         self.drawable.insert(0, self._highlight)
 
 
-    def addHighlightPoints(self,sel=None):
+    def addHighlightPoints(self, sel=None):
         """Add a highlight for the selected points. Default is all."""
         self.removeHighlight()
         vbo = VBO(self.object.points())
@@ -1008,7 +1008,7 @@ class Actor(BaseActor):
         self.drawable.insert(0, self._highlight)
 
 
-    def okColor(self,color,colormap=None):
+    def okColor(self, color, colormap=None):
         """Compute a color usable by the shader.
 
         The shader (currently) only supports 3*float type of colors:
@@ -1044,7 +1044,7 @@ class Actor(BaseActor):
         return color
 
 
-    def setAlpha(self,alpha,bkalpha=None):
+    def setAlpha(self, alpha, bkalpha=None):
         """Set the Actors alpha value."""
         try:
             self.alpha = self.bkalpha = float(alpha)
@@ -1056,10 +1056,10 @@ class Actor(BaseActor):
         except:
             pass
         if self.opak is None:
-            self.opak = (self.alpha == 1.0) and (self.bkalpha == 1.0 )
+            self.opak = (self.alpha == 1.0) and (self.bkalpha == 1.0)
 
 
-    def setTexture(self,texture,texcoords=None,texmode=None):
+    def setTexture(self, texture, texcoords=None, texmode=None):
         """Set the texture data of the Drawable."""
         self.useTexture = 0
         if texture is not None:
@@ -1073,12 +1073,12 @@ class Actor(BaseActor):
             if texture is not None:
                 if texcoords is None:
                     if (self.eltype is not None and self.eltype.ndim == 2):
-                        texcoords = np.array(self.eltype.vertices[...,:2])
+                        texcoords = np.array(self.eltype.vertices[..., :2])
                     else:
                         print("Texture not allowed for eltype %s" % self.eltype)
                         self.texture = self.texcoords = None
                         return
-                if texcoords.shape[-2:] != (self.eltype.nplex(),2):
+                if texcoords.shape[-2:] != (self.eltype.nplex(), 2):
                     print(self.eltype.nplex())
                     print("Shape of texcoords does not match: %s" % str(texcoords.shape))
                     texcoords = texture = None
@@ -1124,7 +1124,7 @@ class Actor(BaseActor):
             obj.render(renderer)
 
 
-    def inside(self,camera,rect=None,mode='actor',sel='any',return_depth=False):
+    def inside(self, camera, rect=None, mode='actor', sel='any', return_depth=False):
         """Test whether the actor is rendered inside rect of camera.
 
         Parameters:
@@ -1157,7 +1157,7 @@ class Actor(BaseActor):
         """
         ins = camera.inside(self.object.points(), rect, return_depth)
         if return_depth:
-            ins,depth = ins
+            ins, depth = ins
             #print("INS,DEPTHS",ins,depth)
 
         if mode == 'point':
@@ -1166,10 +1166,10 @@ class Actor(BaseActor):
                 depth = depth[ok]
 
         else:
-            if mode in ['element','actor']:
-                if isinstance(self.object,Mesh):
+            if mode in ['element', 'actor']:
+                if isinstance(self.object, Mesh):
                     elems = self.elems
-                elif isinstance(self.object,Formex):
+                elif isinstance(self.object, Formex):
                     elems = self.fullElems()
                 else:
                     raise ValueError("Element picking on objects of type %s is not implemented" % type(self.object))
@@ -1208,8 +1208,8 @@ class Actor(BaseActor):
 
     def __str__(self):
         keys = sorted(set(self.keys()) - set(('drawable',)))
-        s = utils.formatDict(utils.selectDict(self,keys))
-        for i,d in enumerate(self.drawable):
+        s = utils.formatDict(utils.selectDict(self, keys))
+        for i, d in enumerate(self.drawable):
             s += "** Drawable %s **\n" % i
             s += d.__str__()
         return s

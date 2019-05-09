@@ -37,7 +37,7 @@ import numpy as np
 #
 # This should probably be moved to polynomial
 #
-def evaluate(atoms,x,y=0,z=0):
+def evaluate(atoms, x, y=0, z=0):
     """Build a matrix of functions of coords.
 
     - `atoms`: a list of text strings representing a mathematical function of
@@ -53,7 +53,7 @@ def evaluate(atoms,x,y=0,z=0):
     return aa
 
 
-def exponents(n,layout='lag'):
+def exponents(n, layout='lag'):
     """Create tuples of polynomial exponents.
 
     This function creates the exponents of polynomials in 1 to 3 dimensions
@@ -114,7 +114,7 @@ def exponents(n,layout='lag'):
             if len(n) > 2:
                 #print(exp.sum(axis=-1))
                 #print(n[0] + len(n) - 1)
-                npts = 8 + 12*(n[0] - 1) # minimal number of points
+                npts = 8 + 12*(n[0] - 1)  # minimal number of points
                 sdeg = n[0] + 1
                 ok = exp.sum(axis=-1) <= sdeg
                 if ok.sum() < npts:
@@ -124,7 +124,7 @@ def exponents(n,layout='lag'):
                     ok1 = (exp == n[0]).sum(axis=-1) <= 1
                     ok = ok*ok1
             else:
-                npts = 4 + 4*(n[0] - 1) # minimal number of points
+                npts = 4 + 4*(n[0] - 1)  # minimal number of points
                 ok = exp.sum(axis=-1) <= n[0] + 1
             if ok.sum() < npts:
                 raise ValueError("No solution for eltype %s %s" % (layout, n))
@@ -134,7 +134,7 @@ def exponents(n,layout='lag'):
     return exp
 
 
-def interpoly(n,layout='lag'):
+def interpoly(n, layout='lag'):
     """Create an interpolation polynomial
 
     parameters are like for exponents.
@@ -204,7 +204,7 @@ class Isopar(object):
                 eltype = Isopar.isodata_alias[eltype]
         if eltype not in Isopar.isodata:
             s = eltype.split('-')
-            if s[0] in [ 'lag', 'tri', 'bor', 'ser' ]:
+            if s[0] in ['lag', 'tri', 'bor', 'ser']:
                 n = [int(v) for v in s[1:]]
                 #
                 # It might be better to just store (ndim,atoms)

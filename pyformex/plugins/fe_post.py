@@ -80,7 +80,7 @@ class FeResult(object):
     re_Skey = re.compile("S[0-5]")
     re_Ukey = re.compile("U[0-2]")
 
-    def __init__(self,name=_name_,datasize={'U':3,'S':6,'COORD':3}):
+    def __init__(self, name=_name_, datasize={'U': 3, 'S': 6, 'COORD': 3}):
         self.name = name
         self.datasize = datasize.copy()
         self.about = {'creator': pf.Version(),
@@ -110,10 +110,10 @@ class FeResult(object):
             return len(data)
 
     def Abqver(self, version):
-        self.about.update({'abqver':version})
+        self.about.update({'abqver': version})
 
     def Date(self, date, time):
-        self.about.update({'abqdate':date,'abqtime':time})
+        self.about.update({'abqdate': date, 'abqtime': time})
 
     def Size(self, nelems, nnodes, length):
         self.nelems = nelems
@@ -132,9 +132,9 @@ class FeResult(object):
             self.datasize['U'] = 6
 
     def Heading(self, head):
-        self.about.update({'heading':head})
+        self.about.update({'heading': head})
 
-    def Node(self,nr,coords,normal=None):
+    def Node(self, nr, coords, normal=None):
         self.nodid[self.nodnr] = nr
         nn = len(coords)
         self.nodes[self.nodnr][:nn] = coords
@@ -170,7 +170,7 @@ class FeResult(object):
         self.step = None
         self.inc = None
 
-    def Increment(self,step,inc,**kargs):
+    def Increment(self, step, inc, **kargs):
         """Add a new step/increment to the database.
 
         This method can be used to add a new increment to an existing step,
@@ -216,7 +216,7 @@ class FeResult(object):
         else:
             self.R[key][nodid-1][:len(data)] = data
 
-    def ElemHeader(self,**kargs):
+    def ElemHeader(self, **kargs):
         self.hdr = dict(**kargs)
 
     def ElemOutput(self, key, data):
@@ -233,14 +233,14 @@ class FeResult(object):
             self.step = None
             self.inc = None
             self.R = None
-        export({self.name:self, self._name_:self})
+        export({self.name: self, self._name_: self})
         print("Read %d nodes, %d elements" % (self.nnodes, self.nelems))
         if self.res is None:
             print("No results")
         else:
             print("Steps: %s" % list(self.res.keys()))
 
-    def do_nothing(*arg,**kargs):
+    def do_nothing(*arg, **kargs):
         """A do nothing function to stand in for as yet undefined functions."""
         pass
 
@@ -250,7 +250,7 @@ class FeResult(object):
     Displacements = do_nothing
     Unknown = do_nothing
 
-    def setStepInc(self,step,inc=1):
+    def setStepInc(self, step, inc=1):
         """Set the database pointer to a given step,inc pair.
 
         This sets the step and inc attributes to the given values, and puts
@@ -312,7 +312,7 @@ class FeResult(object):
             self.setStepInc(step, inc)
 
 
-    def getres(self,key,domain='nodes'):
+    def getres(self, key, domain='nodes'):
         """Return the results of the current step/inc for given key.
 
         The key may include a component to return only a single column

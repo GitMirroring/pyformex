@@ -89,7 +89,7 @@ class Process(subprocess.Popen):
 
     gracetime = 2
 
-    def __init__(self,cmd,timeout,wait,**kargs):
+    def __init__(self, cmd, timeout, wait, **kargs):
 
         self.cmd = cmd
 
@@ -101,7 +101,7 @@ class Process(subprocess.Popen):
         if shell and 'executable' not in kargs:
             kargs['executable'] = os.environ['SHELL']
 
-        for f in [ 'stdin', 'stdout', 'stderr' ]:
+        for f in ['stdin', 'stdout', 'stderr']:
             if f not in kargs or kargs[f] is None:
                 kargs[f] = subprocess.PIPE
             elif f in kargs and isinstance(kargs[f], str):
@@ -114,7 +114,7 @@ class Process(subprocess.Popen):
 
         try:
             self.failed = False
-            subprocess.Popen.__init__(self,cmd,**kargs)
+            subprocess.Popen.__init__(self, cmd, **kargs)
         except:
             self.failed = True
             # Set a return code to mark the process finished
@@ -124,7 +124,7 @@ class Process(subprocess.Popen):
         self.out = self.err = None
         self.timeout = self.timedout = False
         # Should we provide non-run mode??
-        self.run(timeout,wait)
+        self.run(timeout, wait)
 
 
     @property
@@ -132,7 +132,7 @@ class Process(subprocess.Popen):
         return self.returncode
 
 
-    def run(self,timeout=None,wait=True):
+    def run(self, timeout=None, wait=True):
         """Run a Process, optionally with timeout.
 
         Parameters:
@@ -175,7 +175,7 @@ class Process(subprocess.Popen):
                     err = err.decode(encoding='UTF-8')
                 except:
                     pass
-            self.out, self.err = out,err
+            self.out, self.err = out, err
             #pf.debug("Command output %s %s" % (type(out),type(err)),pf.DEBUG.UNICODE)
 
         if t:

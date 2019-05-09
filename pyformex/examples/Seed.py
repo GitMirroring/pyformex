@@ -32,7 +32,7 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'normal'
 _topics = ['meshing']
-_techniques = ['seed','dialog','fslider', 'undraw']
+_techniques = ['seed', 'dialog', 'fslider', 'undraw']
 
 from pyformex.gui.draw import *
 
@@ -52,9 +52,9 @@ def create_globals():
     global base, seed_ticks, x
     n = 40
     baseline = Formex('l:1')
-    ticks = Formex('l:4').scale(0.1).replicate(n+1,step=1./n)
-    base = List([baseline,ticks])
-    seed_ticks = Formex('l:2').scale(0.1).replicate(n+1,step=1./n)
+    ticks = Formex('l:4').scale(0.1).replicate(n+1, step=1./n)
+    base = List([baseline, ticks])
+    seed_ticks = Formex('l:2').scale(0.1).replicate(n+1, step=1./n)
     x = unitDivisor(n)
 
 
@@ -68,26 +68,26 @@ def show_base():
     lockCamera()
 
 
-def redraw(e0,e1=None):
+def redraw(e0, e1=None):
     """Redraw seeds with new value for e0,e1"""
     global SA, saved_e
     if e1 is None:
         e1 = e0
-    saved_e = (e0,e1)
-    seeds = unitAttractor(x,e0,e1)
-    print("e0=%s, e1=%s: %s" % (e0,e1,seeds))
-    seed_ticks.coords.x = seeds.reshape(-1,1)
-    SB = draw(seed_ticks,color=red)
+    saved_e = (e0, e1)
+    seeds = unitAttractor(x, e0, e1)
+    print("e0=%s, e1=%s: %s" % (e0, e1, seeds))
+    seed_ticks.coords.x = seeds.reshape(-1, 1)
+    SB = draw(seed_ticks, color=red)
     undraw(SA)
     SA = SB
 
 
 def do_slider(fld):
-    fld.setEnabled(False) # Avoid a stream of events we can't handle
+    fld.setEnabled(False)  # Avoid a stream of events we can't handle
     if fld.name() == 'e0':
-        redraw(fld.value(),saved_e[1])
+        redraw(fld.value(), saved_e[1])
     elif fld.name() == 'e1':
-        redraw(saved_e[0],fld.value())
+        redraw(saved_e[0], fld.value())
     fld.setEnabled(True)
 
 
@@ -96,7 +96,7 @@ def show():
     dialog.acceptData()
     e0 = dialog.results['e0']
     e1 = dialog.results['e1']
-    redraw(e0,e1)
+    redraw(e0, e1)
 
 
 def close():
@@ -126,7 +126,7 @@ def create_dialog():
             _I('e0', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02, func=do_slider, tooltip='Attractor force to 0.0'),
             _I('e1', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02, func=do_slider, tooltip='Attractor force to 1.0'),
         ],
-        actions = [  ('Close', close),
+        actions = [('Close', close),
                      ('Show', show)
         ],
         default = 'Show',
@@ -135,15 +135,15 @@ def create_dialog():
     dialog.timeout = timeOut
     dialog.show()
     size = dialog.size()
-    w,h = size.width(), size.height()
-    dialog.resize(2*w,h)
+    w, h = size.width(), size.height()
+    dialog.resize(2*w, h)
 
 
 def run():
     """Show the uniform seeds and the seed dialog"""
     create_globals()
     show_base()
-    redraw(0.,0.)
+    redraw(0., 0.)
     create_dialog()
     scriptLock(__file__)
 

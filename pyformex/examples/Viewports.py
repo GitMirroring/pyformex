@@ -89,7 +89,7 @@ def run():
     viewport(3)
     G = F.cutWithPlane([0., 0., 0.], [-1., 0., 0.], side='+')
     clear()
-    draw(G) # this draws in the 4 viewports !
+    draw(G)  # this draws in the 4 viewports !
     pf.GUI.viewports.updateAll()
 
     pause(msg='NEXT: DONE')

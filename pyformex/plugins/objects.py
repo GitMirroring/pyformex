@@ -46,7 +46,7 @@ class Objects(object):
     objects can be changed and the changes can be undone.
     """
 
-    def __init__(self,clas=None,like=None,filter=None,namelist=[]):
+    def __init__(self, clas=None, like=None, filter=None, namelist=[]):
         """Create a new selection of objects.
 
         If a filter is given, only objects passing it will be accepted.
@@ -80,12 +80,12 @@ class Objects(object):
         This will also store the current values of the variables.
         """
         if isinstance(names, str):
-            names = [ names ]
-        self.names = [ s for s in names if isinstance(s, str) ]
+            names = [names]
+        self.names = [s for s in names if isinstance(s, str)]
         self.values = [named(s) for s in self.names]
 
 
-    def append(self,name,value=None):
+    def append(self, name, value=None):
         """Add a name,value to a selection.
 
         If no value is given, its current value is used.
@@ -95,7 +95,7 @@ class Objects(object):
         if value is None:
             value = named(name)
         else:
-            export({name:value})
+            export({name: value})
         self.values.append(value)
 
 
@@ -122,7 +122,7 @@ class Objects(object):
         self.set(self.listAll())
 
 
-    def remember(self,copy=False):
+    def remember(self, copy=False):
         """Remember the current values of the variables in selection.
 
         If copy==True, the values are copied, so that the variables' current
@@ -150,7 +150,7 @@ class Objects(object):
         export2(self.names, self.values)
 
 
-    def check(self,single=False,warn=True):
+    def check(self, single=False, warn=True):
         """Check that we have a current selection.
 
         Returns the list of Objects corresponding to the current selection.
@@ -159,7 +159,7 @@ class Objects(object):
         If there is no selection, or more than one in case of single==True,
         an error message is displayed and None is returned
         """
-        self.names = [ n for n in self.names if n in pf.PF ]
+        self.names = [n for n in self.names if n in pf.PF]
         if len(self.names) == 0:
             if warn:
                 warning("No %sobjects were selected" % self.object_type())
@@ -183,7 +183,7 @@ class Objects(object):
         return OrderedDict(zip(self.names, self.check(warn=False)))
 
 
-    def ask(self,mode='multi'):
+    def ask(self, mode='multi'):
         """Show the names of known objects and let the user select one or more.
 
         mode can be set to'single' to select a single item.
@@ -225,7 +225,7 @@ class Objects(object):
 
     def keep(self):
         """Remove everything except the selection from the globals."""
-        forget([ n for n in self.listAll() if not n in self.names ])
+        forget([n for n in self.listAll() if not n in self.names])
 
 
     def printNames(self):
@@ -318,15 +318,15 @@ class DrawableObjects(Objects):
       No annotation functions are activated by default.
 
     """
-    def __init__(self,**kargs):
-        Objects.__init__(self,**kargs)
+    def __init__(self, **kargs):
+        Objects.__init__(self, **kargs)
         self.autodraw = False
-        self.annotations = set() # Active annotations
-        self._annotations = {} # Drawn annotations
+        self.annotations = set()  # Active annotations
+        self._annotations = {}  # Drawn annotations
         self._actors = []
 
 
-    def ask(self,mode='multi'):
+    def ask(self, mode='multi'):
         """Interactively sets the current selection."""
         new = Objects.ask(self, mode)
         if new is not None:
@@ -334,12 +334,12 @@ class DrawableObjects(Objects):
         return new
 
 
-    def draw(self,**kargs):
+    def draw(self, **kargs):
         from pyformex.gui.draw import busyCursor
         clear()
         pf.debug("Drawing SELECTION: %s" % self.names, pf.DEBUG.DRAW)
         with busyCursor():
-            self._actors = draw(self.names,clear=False,wait=False,**kargs)
+            self._actors = draw(self.names, clear=False, wait=False, **kargs)
             for f in self.annotations:
                 pf.debug("Drawing ANNOTATION: %s" % f, pf.DEBUG.DRAW)
                 self.drawAnnotation(f)
@@ -361,7 +361,7 @@ class DrawableObjects(Objects):
         self.draw()
 
 
-    def toggleAnnotation(self,f,onoff=None):
+    def toggleAnnotation(self, f, onoff=None):
         """Toggle the display of an annotation On or Off.
 
         If given, onoff is True or False.
@@ -382,7 +382,7 @@ class DrawableObjects(Objects):
 
     def drawAnnotation(self, f):
         """Draw some annotation for the current selection."""
-        self._annotations[f] = [ f(n) for n in self.names ]
+        self._annotations[f] = [f(n) for n in self.names]
 
 
     def removeAnnotation(self, f):
@@ -396,7 +396,7 @@ class DrawableObjects(Objects):
             del self._annotations[f]
 
 
-    def editAnnotations(self,ontop=None):
+    def editAnnotations(self, ontop=None):
         """Edit the annotation properties
 
         Currently only changes the ontop attribute for all drawn
@@ -405,7 +405,7 @@ class DrawableObjects(Objects):
 
         """
         for f in self._annotations.values():
-            if ontop in [ True, False, '' ]:
+            if ontop in [True, False, '']:
                 if not isinstance(f, list):
                    f = [f]
                 for a in f:
@@ -431,21 +431,21 @@ class DrawableObjects(Objects):
     def hasBbox(self):
         return self.hasAnnotation(draw_bbox)
 
-    def toggleNames(self,onoff=None):
+    def toggleNames(self, onoff=None):
         self.toggleAnnotation(draw_object_name, onoff)
-    def toggleNumbers(self,onoff=None):
+    def toggleNumbers(self, onoff=None):
         self.toggleAnnotation(draw_elem_numbers, onoff)
-    def toggleNodeNumbers(self,onoff=None):
+    def toggleNodeNumbers(self, onoff=None):
         self.toggleAnnotation(draw_node_numbers, onoff)
-    def toggleFreeEdges(self,onoff=None):
+    def toggleFreeEdges(self, onoff=None):
         self.toggleAnnotation(draw_free_edges, onoff)
-    def toggleNodes(self,onoff=None):
+    def toggleNodes(self, onoff=None):
         self.toggleAnnotation(draw_nodes, onoff)
-    def toggleBbox(self,onoff=None):
+    def toggleBbox(self, onoff=None):
         self.toggleAnnotation(draw_bbox, onoff)
 
 
-    def setProp(self,prop=None):
+    def setProp(self, prop=None):
         """Set the property of the current selection.
 
         prop should be a single integer value or None.

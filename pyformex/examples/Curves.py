@@ -41,10 +41,10 @@ from pyformex.plugins.nurbs import *
 from collections import OrderedDict
 
 
-ctype_color = [ 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white' ]
-point_color = [ 'black', 'white' ]
+ctype_color = ['red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white']
+point_color = ['black', 'white']
 
-open_or_closed = { True:'A closed', False:'An open' }
+open_or_closed = {True: 'A closed', False: 'An open'}
 
 TA = None
 
@@ -59,7 +59,7 @@ curvetypes = [
 
 
 
-def drawCurve(ctype,dset,closed,degree,endcond,curl,nseg,chordal,method,approx,extend,scale=None,cutWP=False,frenet=False,avgdir=True,upvector=None,sweep=False):
+def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method, approx, extend, scale=None, cutWP=False, frenet=False, avgdir=True, upvector=None, sweep=False):
     global S, TA
     P = dataset[dset]
     text = "%s %s with %s points" % (open_or_closed[closed], ctype.lower(), len(P))
@@ -78,7 +78,7 @@ def drawCurve(ctype,dset,closed,degree,endcond,curl,nseg,chordal,method,approx,e
         S = NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
         directions = False
     elif ctype == 'NurbsCurve':
-        S = NurbsCurve(P, closed=closed)#,blended=closed)
+        S = NurbsCurve(P, closed=closed)  # ,blended=closed)
         scale = None
         directions = False
         drawtype = 'Curve'
@@ -88,14 +88,14 @@ def drawCurve(ctype,dset,closed,degree,endcond,curl,nseg,chordal,method,approx,e
 
     im = curvetypes.index(ctype)
     print("%s control points" % S.coords.shape[0])
-    draw(S.approx(),color=black)
+    draw(S.approx(), color=black)
 
     if approx:
         print(method)
         if method == 'chordal':
             nseg = None
 
-        PL = S.approx(nseg=nseg,chordal=chordal,equidistant=method=='equidistant')
+        PL = S.approx(nseg=nseg, chordal=chordal, equidistant=method=='equidistant')
 
         if cutWP:
             PC = PL.cutWithPlane([0., 0.42, 0.], [0., 1., 0.])
@@ -121,12 +121,12 @@ def drawCurve(ctype,dset,closed,degree,endcond,curl,nseg,chordal,method,approx,e
             drawVectors(X, N, size=1., nolight=True, color='yellow')
             drawVectors(X, B, size=1., nolight=True, color='cyan')
 
-    if sweep and isinstance(C,Curve):
+    if sweep and isinstance(C, Curve):
         F = Formex('l:b').mirror(2)
         draw(F)
         F = C.sweep(F.scale(0.05*C.dsize()))
         smoothwire()
-        draw(F,color=red,mode='smoothwire')
+        draw(F, color=red, mode='smoothwire')
 
 
 dataset = [
@@ -144,18 +144,18 @@ dataset = [
     Coords([[0., 1., 0.], [0., 0., 0.], [0., 0., 0.], [1., 0., 0.]]),
     Coords([[0., 0., 0.], [1., 0., 0.], [1., 1., 1.], [0., 1., 0.]]).scale(3),
     Coords([
-[  1.49626994, 30.21483994,  17.10247993],
-[  9.15044022, 27.19248009, 15.05076027],
-[ 15.75351048, 24.26766014, 12.36573982],
-[ 13.35517025, 17.80452919,  9.27042007],
-[ 31.15517044, 18.58106995,  0.63323998],
-[ 27.05437088, -0.60475999, -2.6461401 ],
-[  7.66548014, -12.33625031, 17.51568985],
-[ -3.34934998, -12.35941029, 28.64728928],
-[ -9.86301041, -10.66467953, 38.48815918],
-[ -19.86301041, -10.66467953, 0.],
-[ -19.86301041, 10.66467953, 0.],
-[ -19.86301041, 10.66467953, 10.],
+[1.49626994, 30.21483994,  17.10247993],
+[9.15044022, 27.19248009, 15.05076027],
+[15.75351048, 24.26766014, 12.36573982],
+[13.35517025, 17.80452919,  9.27042007],
+[31.15517044, 18.58106995,  0.63323998],
+[27.05437088, -0.60475999, -2.6461401],
+[7.66548014, -12.33625031, 17.51568985],
+[-3.34934998, -12.35941029, 28.64728928],
+[-9.86301041, -10.66467953, 38.48815918],
+[-19.86301041, -10.66467953, 0.],
+[-19.86301041, 10.66467953, 0.],
+[-19.86301041, 10.66467953, 10.],
 ]),
     ]
 
@@ -167,7 +167,7 @@ _items = [
     _I('Curl', 1./3.),
     _I('EndCurvatureZero', False),
     _G('Approximation', [
-        _I('Method', choices=['chordal','parametric','equidistant']),
+        _I('Method', choices=['chordal', 'parametric', 'equidistant']),
         _I('Chordal', 0.01),
         _I('Nseg', 4),
         ], checked=False),
@@ -194,7 +194,7 @@ _enablers = [
 
 
 clear()
-setDrawOptions({'bbox':'auto','view':'front'})
+setDrawOptions({'bbox': 'auto', 'view': 'front'})
 linewidth(2)
 flat()
 
@@ -222,17 +222,17 @@ def show(all=False):
     if res['AutoUpVector']:
         res['UpVector'] = None
     globals().update(res)
-    export({'_Curves_data_':res})
+    export({'_Curves_data_': res})
     if Clear:
         clear()
     if all:
         Types = curvetypes
     else:
         Types = [CurveType]
-    setDrawOptions({'bbox':'auto'})
+    setDrawOptions({'bbox': 'auto'})
     for Type in Types:
         drawCurve(Type, int(DataSet), Closed, Degree, EndCurvatureZero, Curl, Nseg, Chordal, Method, Approximation, [ExtendAtStart, ExtendAtEnd], Scale, CutWithPlane, FrenetFrame, AvgDirections, UpVector, Sweep)
-        setDrawOptions({'bbox':None})
+        setDrawOptions({'bbox': None})
 
 def showAll():
     show(all=True)

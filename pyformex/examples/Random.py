@@ -55,7 +55,7 @@ def run():
     resetAll()
     flat()
     delay(2)
-    setDrawOptions({'clear':True})
+    setDrawOptions({'clear': True})
     npoints = 30
     p = random.randint(0, 7, (npoints,))
     P = Formex(random.random((npoints, 1, 3)), p)

@@ -37,7 +37,7 @@ _techniques = ['dialog', 'elements']
 
 from pyformex.gui.draw import *
 
-from pyformex.elements import elementType,elementNames
+from pyformex.elements import elementType, elementNames
 from pyformex.mesh import Mesh
 from pyformex import utils
 from pyformex import olist
@@ -90,7 +90,7 @@ def showElement(eltype, options):
     elif options['Draw as'] == 'Border':
         M = M.getBorderMesh()
 
-    draw(M.coords)#,color=None,wait=False)
+    draw(M.coords)  # ,color=None,wait=False)
     drawNumbers(M.coords, color=None)
 
 
@@ -120,7 +120,7 @@ def run():
     res = askItems(
         store=res,
         items=[
-            _I('Element Type', choices=['All',]+ElemList),
+            _I('Element Type', choices=['All', ]+ElemList),
             _I('Deformed', itemtype='bool'),
             _I('Mirrored', itemtype='radio', choices=['No', 'x', 'y', 'z']),
             _I('Draw as', itemtype='radio', choices=['Mesh', 'Formex', 'Border']),

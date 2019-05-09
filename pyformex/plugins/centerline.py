@@ -126,7 +126,7 @@ def voronoiInner(fn):
     centers = circumcenter(nodes, elems)[0]
     #check if circumcenter falls within the geomety described by the surface
     ie = column_stack([((nodes[elems[:, j]] - centers[:])*NP[elems[:, j]]).sum(axis=-1) for j in [0, 1, 2, 3]])
-    ie = ie[:,:]>=0
+    ie = ie[:, :]>=0
     w = where(ie.all(1))[0]
     elemsInner = elems[w]
     nodesVorInner = centers[w]
@@ -136,7 +136,7 @@ def voronoiInner(fn):
     return nodesVorInner, radii
 
 
-def selectMaxVor(nodesVor,radii,r1=1.,r2=2.,q=0.7,maxruns=-1):
+def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
     """Select the local maxima of the voronoi spheres.
 
     Description of the procedure:
@@ -205,7 +205,7 @@ def connectVorNodes(nodes, radii):
         for j in w:
             connections = append(connections, i)
             connections = append(connections, j)
-    connections = Connectivity(connections.reshape(-1, 2),eltype='line2')
+    connections = Connectivity(connections.reshape(-1, 2), eltype='line2')
     return connections.removeDuplicate()
 
 

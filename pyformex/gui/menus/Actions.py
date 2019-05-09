@@ -110,7 +110,7 @@ def printLastCommand():
     print(utils.lastCommandReport())
 
 
-MenuData = (_('&Actions'),[
+MenuData = (_('&Actions'), [
     (_('&Play'), draw.play),
     (_('&Rerun'), draw.replay),
     ## (_('&Step'),draw.step),

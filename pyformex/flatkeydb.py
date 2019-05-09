@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """Flat Text File Database.
 
 A simple database stored as a flat text file.
@@ -68,9 +69,9 @@ def splitKeyValue(s, key_sep):
     """
     n = s.find(key_sep)
     if n >= 0:
-        return ( s[:n], s[n+len(key_sep):] )
+        return (s[:n], s[n + len(key_sep):])
     else:
-        return ( s, '' )
+        return (s, '')
 
 
 def ignore_error(dummy):
@@ -84,6 +85,7 @@ def ignore_error(dummy):
 
 # The Flat text file database class
 class FlatDB(dict):
+
     """A database stored as a dictionary of dictionaries.
 
     Each record is a dictionary where keys and values are just strings.
@@ -155,11 +157,17 @@ class FlatDB(dict):
     Overriding is done by changing the instance attibute.
     """
 
-    def __init__(self, req_keys=[], comment = '#', key_sep = '=',
-                 beginrec = 'beginrec', endrec = 'endrec',
-                 strip_blanks = True, strip_quotes = True,
-                 check_func = None,
-                 ):
+    def __init__(
+        self,
+        req_keys=[],
+        comment='#',
+        key_sep='=',
+        beginrec='beginrec',
+        endrec='endrec',
+        strip_blanks=True,
+        strip_quotes=True,
+        check_func=None,
+    ):
         """Initialize a new (empty) database."""
 
         dict.__init__(self)
@@ -175,7 +183,6 @@ class FlatDB(dict):
         if self.check_func and not callable(check_func):
             raise TypeError("FlatDB: check_func should be callable")
 
-
     def newRecord(self):
         """Returns a new (empty) record.
 
@@ -185,11 +192,9 @@ class FlatDB(dict):
         """
         return {}.fromkeys(self.req_keys)
 
-
     def checkKeys(self, record):
         """Check that record has the required keys."""
         return all([k in record for k in self.req_keys])
-
 
     def checkRecord(self, record):
         """Check a record.
@@ -202,11 +207,11 @@ class FlatDB(dict):
         This method can safely be overriden in subclasses.
         """
         OK = isinstance(record, dict) and self.checkKeys(record) and (
-            self.check_func is None or self.check_func(record) )
+            self.check_func is None or self.check_func(record)
+        )
         if not OK:
             self.record_error_handler(record)
         return OK
-
 
     def record_error_handler(self, record):
         """Error handler called when a check error on record is discovered.
@@ -216,7 +221,6 @@ class FlatDB(dict):
         """
         raise ValueError("FlatDB: invalid record : %s" % record)
 
-
     def key_error_handler(self, key):
         """Error handler called when a duplicate key is found.
 
@@ -224,7 +228,6 @@ class FlatDB(dict):
         This method can safely be overriden in subclasses.
         """
         raise ValueError("FlatDB: duplicate key : '%s'" % key)
-
 
     def __setitem__(self, key, record):
         """Sets the record with specified primary key (if record is valid).
@@ -236,7 +239,6 @@ class FlatDB(dict):
             record[self.key] = key
             dict.__setitem__(self, key, record)
 
-
     def insert(self, record):
         """Insert a record to the database, overwriting existing records.
 
@@ -246,7 +248,6 @@ class FlatDB(dict):
         the same primary key.
         """
         self.__setitem__(record[self.key], record)
-
 
     def append(self, record):
         """Add a record to the database.
@@ -259,7 +260,6 @@ class FlatDB(dict):
             self.key_error_handler(record[self.key])
         else:
             self.insert(record)
-
 
     def splitKeyValue(self, line):
         """Split a line in key,value pair.
@@ -276,7 +276,6 @@ class FlatDB(dict):
         if self.strip_quotes:
             value = unQuote(value)
         return (key, value)
-
 
     def parseLine(self, line):
         """Parse a line of the flat database file.
@@ -337,7 +336,6 @@ class FlatDB(dict):
             return 0
         return 0
 
-
     def parse(self, lines, ignore=False, filename=None):
         """Read a database from text.
 
@@ -353,9 +351,11 @@ class FlatDB(dict):
         for line in lines:
             linenr += 1
             if self.parseLine(line) != 0 and not ignore:
-                raise RuntimeError("FlatDB: error while reading line %d of database (File: %s)\n%s" % (linenr, filename, self.error_msg))
+                raise RuntimeError(
+                    "FlatDB: error while reading line %d of database (File: %s)\n%s"
+                    % (linenr, filename, self.error_msg)
+                )
                 break
-
 
     def readFile(self, filename, ignore=False):
         """Read a database from file.
@@ -365,7 +365,7 @@ class FlatDB(dict):
         If ignore is True, all lines that are not between a (beginrec,endrec)
         pair are simply ignored. Default is to raise a RuntimeError.
         """
-        infile=None
+        infile = None
         try:
             infile = open(filename, 'r')
             lines = infile.readlines()
@@ -375,8 +375,7 @@ class FlatDB(dict):
 
         self.parse(lines, ignore, filename)
 
-
-    def writeFile(self,filename,mode='w',header=None):
+    def writeFile(self, filename, mode='w', header=None):
         """Write the database to a text file.
 
         Default mode is 'w'. Use 'a' to append to the file.
@@ -387,39 +386,38 @@ class FlatDB(dict):
         if isinstance(header, str):
             outfile.writelines(header)
         for record in self.values():
-            s = self.beginrec+'\n'
+            s = self.beginrec + '\n'
             for (k, v) in record.items():
                 s += "  %s%s%s\n" % (k, self.key_sep, v)
-            s += self.endrec+'\n'
+            s += self.endrec + '\n'
             outfile.writelines(s)
         if isinstance(outfile, file):
             outfile.close()
-
 
     def match(self, key, value):
         """Return a list of records matching key=value.
 
         This returns a list of primary keys of the matching records.
         """
-        return [ i for i in self.keys() if key in self[i] and
-                 self[i][key] == value ]
-
+        return [
+            i for i in self.keys() if key in self[i] and self[i][key] == value
+        ]
 
 
 if __name__ == '__main__':
 
     db = FlatDB(['aa'])
-    db.append({'aa':'bb'})
-    db.append({'aa':'cc'})
+    db.append({'aa': 'bb'})
+    db.append({'aa': 'cc'})
     print(db)
     print(db['bb'])
-    db[1] = { 'aa':'dd'}
+    db[1] = {'aa': 'dd'}
     print(db)
     print(len(db))
 
     mat = FlatDB(['name'], beginrec='material', endrec='endmaterial')
     mat.readFile('data/materials.db')
-    mat.append({'name':'concrete', 'junk':''})
+    mat.append({'name': 'concrete', 'junk': ''})
     print(mat)
 
     mat.writeFile('materials.copy')
@@ -428,14 +426,14 @@ if __name__ == '__main__':
         print(mat[i])
     mat = FlatDB(req_keys=['name'], beginrec='material', endrec='endmaterial')
     mat.readFile('data/materials.db')
-    mat.append({'name':'concrete'})
+    mat.append({'name': 'concrete'})
     try:
-        mat.append({'junk':'concrete'})
+        mat.append({'junk': 'concrete'})
     except:
         print("Could not append record without 'name' field")
     print(mat)
     mat.key_error_handler = ignore_error
-    mat.append({'name':'concrete'})
+    mat.append({'name': 'concrete'})
     print(mat)
 
     # Variant without endmarker

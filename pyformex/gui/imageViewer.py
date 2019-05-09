@@ -53,7 +53,7 @@ class ImageViewer(QtWidgets.QMainWindow):
     - `path`: string: the full path to the image to be initially displayed.
     """
 
-    def __init__(self,parent=None,path=None):
+    def __init__(self, parent=None, path=None):
         QtGui.QMainWindow.__init__(self)
 
         self.parent = parent
@@ -80,7 +80,7 @@ class ImageViewer(QtWidgets.QMainWindow):
             self.openfile(path)
 
 
-    def openfile(self,filename=None):
+    def openfile(self, filename=None):
         if filename is None:
             filename = self.filename
             if filename is None:

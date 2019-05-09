@@ -31,7 +31,7 @@ These classes do not necessarily implement all features of the specified
 formats. They are usually fitted to export and sometimes imports simple
 mesh format geometries.
 """
-from __future__ import absolute_import,division, print_function
+from __future__ import absolute_import, division, print_function
 
 import sys
 import pyformex as pf
@@ -70,7 +70,7 @@ class ObjFile(object):
         self.fil.close()
 
 
-    def write(self,mesh,name=None):
+    def write(self, mesh, name=None):
         """Write a mesh to file in .obj format.
 
         `mesh` is a Mesh instance or another object having compatible
@@ -84,7 +84,7 @@ class ObjFile(object):
 
         # element code: p(oint), l(ine) or f(ace)
         nplex = mesh.elems.shape[1]
-        code = { 1:'p', 2:'l' }.get(nplex, 'f')
+        code = {1: 'p', 2: 'l'}.get(nplex, 'f')
         s = code+(' %s'*nplex)+'\n'
         for e in mesh.elems+1:   # .obj format starts at 1
             self.fil.write(s % tuple(e))
@@ -131,7 +131,7 @@ comment .ply file written by %s
         self.fil.close()
 
 
-    def write(self,mesh,comment=None,color_table= None):
+    def write(self, mesh, comment=None, color_table= None):
         """Write a mesh to file in .ply format.
 
         Parameters:
@@ -155,7 +155,7 @@ comment .ply file written by %s
         coords = mesh.coords.astype('object')
         els = mesh.elems.astype('object')
         nplex = mesh.elems.shape[1]
-        el_type = {2:'edge'}.get(nplex, 'face')
+        el_type = {2: 'edge'}.get(nplex, 'face')
         vcol_type = ecol_type = ''
         if el_type == 'edge':
             eprop_type = """property int vertex1
@@ -168,7 +168,7 @@ property int vertex2
         if color_table is not None:
             color_location, color_table = color_table
             if not(np.issubclass_(color_table.dtype.type, np.integer)):
-                color_table = (255*color_table.clip(0.,1.)).astype(np.integer)
+                color_table = (255*color_table.clip(0., 1.)).astype(np.integer)
             # float can be added but they are implemented yet
             cprop_type = {}.get(color_table.dtype, 'uchar')
             cprop_types = """property %s red
@@ -193,7 +193,7 @@ property float z
         for v in coords:
             self.fil.write('%s '*coords.shape[1]%tuple(v) +'\n')
 
-        code = {2:'' }.get(nplex, '%s '%nplex)
+        code = {2: ''}.get(nplex, '%s '%nplex)
         s = code+('%s '*els.shape[1])+'\n'
         for e in els:
             self.fil.write(s % tuple(e))

@@ -46,7 +46,7 @@ class ItemList(list):
 
     def add(self, item):
         """Add an item or a list thereof to a ItemList."""
-        if isinstance(item, (tuple,list)):
+        if isinstance(item, (tuple, list)):
             self.extend(item)
         else:
             self.append(item)
@@ -63,8 +63,8 @@ class ItemList(list):
           Sticky items are items having an attribute sticky=True.
 
         """
-        if not isinstance(items,(tuple,list)):
-            items = [ items ]
+        if not isinstance(items, (tuple, list)):
+            items = [items]
         for a in items:
             if a in self:
                 self.remove(a)
@@ -97,7 +97,7 @@ class ItemList(list):
         if sticky:
             del self[:]
         else:
-            self[:] = [ a for a in self if (hasattr(a,'sticky') and a.sticky) ]
+            self[:] = [a for a in self if (hasattr(a, 'sticky') and a.sticky)]
 
 
 
@@ -113,7 +113,7 @@ class Scene(object):
     Annotations. It can also have a background.
     """
 
-    def __init__(self,canvas=None):
+    def __init__(self, canvas=None):
         """Initialize an empty scene with default settings."""
         self.canvas = canvas
         self.actors = ItemList(self)
@@ -168,7 +168,7 @@ class Scene(object):
         self._bbox = sane_bbox(coords.bbox(bb))
 
 
-    def changeMode(self,canvas,mode=None):
+    def changeMode(self, canvas, mode=None):
         """This function is called when the rendering mode is changed
 
         This method should be called to update the actors on a rendering
@@ -186,8 +186,8 @@ class Scene(object):
         an item to the scene, because it makes sure that each item is added
         to the proper list.
         """
-        if isinstance(actor, (tuple,list)):
-            [ self.addAny(a) for a in actor ]
+        if isinstance(actor, (tuple, list)):
+            [self.addAny(a) for a in actor]
         elif isinstance(actor, Actor):
             if abs(actor.rendertype) == 1:
                 self.annotations.add(actor)
@@ -199,7 +199,7 @@ class Scene(object):
                 self.actors.add(actor)
             actor.prepare(self.canvas)
             actor.changeMode(self.canvas)
-            self._bbox = None #coords.bbox([actor,self.bbox])
+            self._bbox = None  # coords.bbox([actor,self.bbox])
 
 
     def removeAny(self, actor):
@@ -210,8 +210,8 @@ class Scene(object):
         itemlist can also be a single item instead of a list.
         If None is specified, all items from all lists will be removed.
         """
-        if isinstance(actor, (tuple,list)):
-            [ self.removeAny(a) for a in actor ]
+        if isinstance(actor, (tuple, list)):
+            [self.removeAny(a) for a in actor]
         elif isinstance(actor, Actor):
             if abs(actor.rendertype) == 1:
                 self.annotations.delete(actor)
@@ -232,7 +232,7 @@ class Scene(object):
         """
         print(id(obj))
         print([id(a.object) for a in self.actors])
-        return [ a for a in self.actors if a.object is obj ]
+        return [a for a in self.actors if a.object is obj]
 
 
     def removeDrawn(self, obj):
@@ -243,7 +243,7 @@ class Scene(object):
         self.removeAny(self.drawn(obj))
 
 
-    def clear(self,sticky=False):
+    def clear(self, sticky=False):
         """Clear the whole scene"""
         self.actors.clear(sticky)
         self.annotations.clear(sticky)
@@ -258,7 +258,7 @@ class Scene(object):
     ##         obj.highlight = 1
 
 
-    def removeHighlight(self,actors=None):
+    def removeHighlight(self, actors=None):
         """Remove the highlight from the actors in the list.
 
         If no actors list is specified, all the highlights are removed.
@@ -271,7 +271,7 @@ class Scene(object):
 
     def highlighted(self):
         """List highlighted actors"""
-        return [ a for a in self.actors if a.highlighted() ]
+        return [a for a in self.actors if a.highlighted()]
 
 
     def removeHighlighted(self):

@@ -41,8 +41,8 @@ from __future__ import absolute_import, division, print_function
 from pyformex import utils
 import pyformex.arraytools as at
 
-
 ##############################################################
+
 
 class Field(object):
 
@@ -198,27 +198,31 @@ class Field(object):
 
     _autoname = utils.autoName('Field')
 
-
-    def __init__(self,geometry,fldtype,data,fldname=None):
+    def __init__(self, geometry, fldtype, data, fldname=None):
         """Initialize a Field.
 
         """
-        if not hasattr(geometry,'fieldtypes') or fldtype not in geometry.fieldtypes:
-            raise ValueError("Can not add field of type '%s' to a %s" % (fldtype,geometry.__class__.__name__))
+        if not hasattr(
+            geometry, 'fieldtypes'
+        ) or fldtype not in geometry.fieldtypes:
+            raise ValueError(
+                "Can not add field of type '%s' to a %s" %
+                (fldtype, geometry.__class__.__name__)
+            )
 
         if fldtype == 'node':
-            datashape = (geometry.nnodes(),-1)
+            datashape = (geometry.nnodes(), -1)
         elif fldtype == 'elemc':
-            datashape = (geometry.nelems(),-1)
+            datashape = (geometry.nelems(), -1)
         elif fldtype == 'elemn':
-            datashape = (geometry.nelems(),geometry.nplex(),-1)
+            datashape = (geometry.nelems(), geometry.nplex(), -1)
         elif fldtype == 'elemg':
-            datashape = (geometry.nelems(),-1,-1)
+            datashape = (geometry.nelems(), -1, -1)
 
         scalar = len(data.shape) < len(datashape)
         if scalar:
             datashape = datashape[:-1]
-        data = at.checkArray(data,shape=datashape)
+        data = at.checkArray(data, shape=datashape)
 
         if fldname is None:
             fldname = next(Field._autoname)
@@ -230,8 +234,7 @@ class Field(object):
         self.data = data
         self.scalar = scalar
 
-
-    def comp(self,i):
+    def comp(self, i):
         """Return the data component i of a vectorial Field.
 
         Parameters:
@@ -245,10 +248,9 @@ class Field(object):
         if self.scalar:
             return self.data
         else:
-            return self.data[:,i]
+            return self.data[:, i]
 
-
-    def convert(self,totype,toname=None):
+    def convert(self, totype, toname=None):
         """Convert a Field to another type.
 
         Parameters:
@@ -271,28 +273,35 @@ class Field(object):
                 if totype == 'elemn':
                     data = self.data[self.geometry.elems]
                 elif totype == 'elemc':
-                    return self.convert('elemn').convert('elemc',toname)
+                    return self.convert('elemn').convert('elemc', toname)
             elif self.fldtype == 'elemn':
                 if totype == 'elemc':
                     data = self.data.mean(axis=1)
                 elif totype == 'node':
-                    data = at.nodalAvg(self.data,self.geometry.elems,self.geometry.nnodes())
+                    data = at.nodalAvg(
+                        self.data, self.geometry.elems, self.geometry.nnodes()
+                    )
             elif self.fldtype == 'elemc':
                 if totype == 'elemn':
-                    data = at.multiplex(self.data,self.geometry.nplex(),axis=1)
+                    data = at.multiplex(
+                        self.data, self.geometry.nplex(), axis=1
+                    )
                 elif totype == 'node':
-                    return self.convert('elemn').convert('node',toname)
+                    return self.convert('elemn').convert('node', toname)
 
         if data is None:
-            raise ValueError("Can not convert %s field data from '%s' to '%s'" % (self.geometry.__class__.__name__,self.fldtype,totype))
+            raise ValueError(
+                "Can not convert %s field data from '%s' to '%s'" %
+                (self.geometry.__class__.__name__, self.fldtype, totype)
+            )
 
-        return Field(self.geometry,totype,data,toname)
-
+        return Field(self.geometry, totype, data, toname)
 
     def __str__(self):
         s = "Field '%s', type '%s', shape %s, nnodes=%s, nelems=%s, nplex=%s\n" % \
-            ( self.fldname,self.fldtype,self.data.shape,self.geometry.nnodes(),
-              self.geometry.nelems(),self.geometry.nplex(),)
+            (self.fldname, self.fldtype, self.data.shape, self.geometry.nnodes(),
+              self.geometry.nelems(), self.geometry.nplex(),)
         return s + str(self.data)
+
 
 # End

@@ -47,16 +47,16 @@ class BboxActor(Actor):
     A bounding box is a hexaeder in global axes. The hexaeder is
     drawn in wireframe mode with default color black.
     """
-    def __init__(self,bbox,**kargs):
+    def __init__(self, bbox, **kargs):
         F = simple.cuboid(*bbox)
-        Actor.__init__(self,F,mode='wireframe',lighting=False,opak=True,**kargs)
+        Actor.__init__(self, F, mode='wireframe', lighting=False, opak=True, **kargs)
 
 
 class Rectangle(Actor):
     """A 2D-rectangle on the canvas."""
-    def __init__(self,x1,y1,x2,y2,**kargs):
-        F = Formex([[[x1,y1],[x2,y1],[x2,y2],[x1,y2]]])
-        Actor.__init__(self,F,rendertype=2,**kargs)
+    def __init__(self, x1, y1, x2, y2, **kargs):
+        F = Formex([[[x1, y1], [x2, y1], [x2, y2], [x1, y2]]])
+        Actor.__init__(self, F, rendertype=2, **kargs)
 
 
 class Line(Actor):
@@ -68,9 +68,9 @@ class Line(Actor):
       endpoints of the line
     - `kargs`: keyword arguments to be passed to the :class:`Actor`.
     """
-    def __init__(self,x1,y1,x2,y2,**kargs):
-        F = Formex([[[x1,y1],[x2,y2]]])
-        Actor.__init__(self,F,rendertype=2,**kargs)
+    def __init__(self, x1, y1, x2, y2, **kargs):
+        F = Formex([[[x1, y1], [x2, y2]]])
+        Actor.__init__(self, F, rendertype=2, **kargs)
 
 
 class Lines(Actor):
@@ -83,18 +83,18 @@ class Lines(Actor):
     - `kargs`: keyword arguments to be passed to the :class:`Actor`.
 
     """
-    def __init__(self,data,color=None,linewidth=None,**kargs):
+    def __init__(self, data, color=None, linewidth=None, **kargs):
         """Initialize a Lines."""
         F = Formex(data)
-        Actor.__init__(self,F,rendertype=2,**kargs)
+        Actor.__init__(self, F, rendertype=2, **kargs)
 
 
 class Grid2D(Actor):
     """A 2D-grid on the canvas."""
-    def __init__(self,x1,y1,x2,y2,nx=1,ny=1,lighting=False,rendertype=2,**kargs):
-        F = Formex([[[x1,y1],[x1,y2]]]).replic(nx+1,step=float(x2-x1)/nx,dir=0) + \
-            Formex([[[x1,y1],[x2,y1]]]).replic(ny+1,step=float(y2-y1)/ny,dir=1)
-        Actor.__init__(self,F,rendertype=rendertype,lighting=lighting,**kargs)
+    def __init__(self, x1, y1, x2, y2, nx=1, ny=1, lighting=False, rendertype=2, **kargs):
+        F = Formex([[[x1, y1], [x1, y2]]]).replic(nx+1, step=float(x2-x1)/nx, dir=0) + \
+            Formex([[[x1, y1], [x2, y1]]]).replic(ny+1, step=float(y2-y1)/ny, dir=1)
+        Actor.__init__(self, F, rendertype=rendertype, lighting=lighting, **kargs)
 
 
 class ColorLegend(Actor):
@@ -159,10 +159,10 @@ class ColorLegend(Actor):
     The `ColorScale` example script provides opportunity to experiment with
     different settings.
     """
-    def __init__(self,colorscale,ncolors,x,y,w,h,ngrid=0,linewidth=None,nlabel=-1,size=18,font=None,textcolor=None,dec=2,scale=0,lefttext=False,**kargs):
+    def __init__(self, colorscale, ncolors, x, y, w, h, ngrid=0, linewidth=None, nlabel=-1, size=18, font=None, textcolor=None, dec=2, scale=0, lefttext=False, **kargs):
         """Initialize the ColorLegend."""
         from pyformex.gui import colorscale as cs
-        self.cl = cs.ColorLegend(colorscale,ncolors)
+        self.cl = cs.ColorLegend(colorscale, ncolors)
         self.x = float(x)
         self.y = float(y)
         self.w = float(w)
@@ -180,17 +180,17 @@ class ColorLegend(Actor):
             else:
                 self.nlabel = ncolors
         self.dec = dec   # number of decimals
-        self.scale = 10 ** scale # scale all numbers with 10**scale
+        self.scale = 10 ** scale  # scale all numbers with 10**scale
         self.lefttext = lefttext
         self.xgap = 4  # hor. gap between color bar and labels
         self.ygap = 4  # (min) vert. gap between labels
 
-        F = simple.rectangle(1,ncolors,self.w,self.h).trl([self.x,self.y,0.])
-        Actor.__init__(self,F,rendertype=2,lighting=False,color=self.cl.colors,**kargs)
+        F = simple.rectangle(1, ncolors, self.w, self.h).trl([self.x, self.y, 0.])
+        Actor.__init__(self, F, rendertype=2, lighting=False, color=self.cl.colors, **kargs)
 
         if self.ngrid > 0:
-            F = simple.rectangle(1,self.ngrid,self.w,self.h).trl([self.x,self.y,0.])
-            G = Actor(F,rendertype=2,lighting=False,color=colors.black,linewidth=self.linewidth,mode='wireframe')
+            F = simple.rectangle(1, self.ngrid, self.w, self.h).trl([self.x, self.y, 0.])
+            G = Actor(F, rendertype=2, lighting=False, color=colors.black, linewidth=self.linewidth, mode='wireframe')
             self.children.append(G)
 
         # labels
@@ -200,20 +200,20 @@ class ColorLegend(Actor):
 
             if font is None:
                 font = FontTexture.default()
-            elif isinstance(font,(str,unicode)):
-                font = FontTexture(font,size)
+            elif isinstance(font, (str, unicode)):
+                font = FontTexture(font, size)
             self.font = font
             fh = self.font.height
-            pf.debug("FONT HEIGHT %s" % fh,pf.DEBUG.DRAW)
+            pf.debug("FONT HEIGHT %s" % fh, pf.DEBUG.DRAW)
 
             if textcolor is None:
                 textcolor = pf.canvas.settings['fgcolor']
 
             if self.lefttext:
-                x = F.coords[0,0,0] - self.xgap
+                x = F.coords[0, 0, 0] - self.xgap
                 gravity = 'W'
             else:
-                x = F.coords[0,1,0] + self.xgap
+                x = F.coords[0, 1, 0] + self.xgap
                 gravity = 'E'
 
             # minimum label distance
@@ -226,21 +226,21 @@ class ColorLegend(Actor):
                 self.nlabel = int(self.h/dh)
                 da = self.h / self.nlabel
 
-            vals = cs.ColorLegend(colorscale,self.nlabel).limits
+            vals = cs.ColorLegend(colorscale, self.nlabel).limits
             #print("VALS",vals)
 
             ypos = self.y + da * np.arange(self.nlabel+1)
 
             yok = self.y - 0.01*dh
-            for (y,v) in zip (ypos,vals):
+            for (y, v) in zip(ypos, vals):
                 #print(y,v,yok)
                 if y >= yok:
-                    t = textext.Text(("%%.%df" % self.dec) % (v*self.scale), (x,y), size=size, gravity=gravity, color=textcolor)
+                    t = textext.Text(("%%.%df" % self.dec) % (v*self.scale), (x, y), size=size, gravity=gravity, color=textcolor)
                     self.children.append(t)
                     yok = y + dh
 
 
-def Grid(nx=(1, 1, 1),ox=(0.0, 0.0, 0.0),dx=(1.0, 1.0, 1.0),lines='b',planes='b',linecolor=colors.black,planecolor=colors.white,alpha=0.3,**kargs):
+def Grid(nx=(1, 1, 1), ox=(0.0, 0.0, 0.0), dx=(1.0, 1.0, 1.0), lines='b', planes='b', linecolor=colors.black, planecolor=colors.white, alpha=0.3, **kargs):
     """Creates a (set of) grid(s) in (some of) the coordinate planes.
 
     Parameters:
@@ -269,42 +269,42 @@ def Grid(nx=(1, 1, 1),ox=(0.0, 0.0, 0.0),dx=(1.0, 1.0, 1.0),lines='b',planes='b'
     P = []
     L = []
     for i in range(3):
-        n0,n1,n2 = np.roll(nx,i)
-        d0,d1,d2 = np.roll(dx,i)
+        n0, n1, n2 = np.roll(nx, i)
+        d0, d1, d2 = np.roll(dx, i)
         if n0*n1:
             if planes != 'n':
-                M = simple.rectangle(b=n0*d0,h=n1*d1)
+                M = simple.rectangle(b=n0*d0, h=n1*d1)
                 if n2:
                     if planes == 'b':
-                        M = M.replic(2,dir=2,step=n2*d2)
+                        M = M.replic(2, dir=2, step=n2*d2)
                     elif planes == 'a':
-                        M = M.replic(n2+1,dir=2,step=d2)
+                        M = M.replic(n2+1, dir=2, step=d2)
                 P.append(M.rollAxes(-i).toMesh())
             if lines != 'n':
-                M = Formex('l:1').scale(n0*d0).replic(n1+1,dir=1,step=d1) + \
-                    Formex('l:2').scale(n1*d1).replic(n0+1,dir=0,step=d0)
+                M = Formex('l:1').scale(n0*d0).replic(n1+1, dir=1, step=d1) + \
+                    Formex('l:2').scale(n1*d1).replic(n0+1, dir=0, step=d0)
                 if n2:
                     if lines == 'b':
-                        M = M.replic(2,dir=2,step=n2*d2)
+                        M = M.replic(2, dir=2, step=n2*d2)
                     elif lines == 'a':
-                        M = M.replic(n2+1,dir=2,step=d2)
+                        M = M.replic(n2+1, dir=2, step=d2)
 
                 L.append(M.rollAxes(-i).toMesh())
 
     if P:
         M = Mesh.concatenate(P)
-        M.attrib(name='__grid_planes__',mode='flat',lighting=False,color=planecolor,alpha=alpha,**kargs)
+        M.attrib(name='__grid_planes__', mode='flat', lighting=False, color=planecolor, alpha=alpha, **kargs)
         G.append(M)
     if L:
         M = Mesh.concatenate(L)
-        M.attrib(name='__grid_lines__',mode='flat',lighting=False,color=linecolor,alpha=0.6,**kargs)
+        M.attrib(name='__grid_lines__', mode='flat', lighting=False, color=linecolor, alpha=0.6, **kargs)
         G.append(M)
 
     return G.trl(ox)
 
 
-__all__ = [ 'BboxActor', 'Rectangle', 'Line', 'Lines', 'Grid2D', 'ColorLegend',
-            'Grid' ]
+__all__ = ['BboxActor', 'Rectangle', 'Line', 'Lines', 'Grid2D', 'ColorLegend',
+            'Grid']
 
 
 # End

@@ -155,7 +155,7 @@ def RunningInCircles():
     F = Formex([[C[i], C[i+1], O] for i in arange(0, 2*N, 2)]).scale([R, R, 0])
     F.setProp([0, 7])
     p = circle(a1=360./N).points()
-    centre = simple.polygonSector(N).rosette(N,360./N).scale(R/3)
+    centre = simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
     centre.setProp(1)
     draw(centre)
     draw(F)
@@ -271,7 +271,7 @@ def MotionInducedBlindness():
     draw(points, color=random.rand(3), marksize=10)
     col=random.rand(3)
     if back=='Tiles':
-        F = shape('plus').replicm((11,11), (3, 3)).translate([-15, -15, 0])
+        F = shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
     elif back=='Structured points':
         F = Formex([[0, 0, 0]]).replicm((30, 30)).translate([-15, -15, 0])
     else:
@@ -476,7 +476,7 @@ illusions = [
     CrazyCircles,
     ]
 
-headers = [ getattr(f, '__doc__').split('\n')[0] for f in illusions ]
+headers = [getattr(f, '__doc__').split('\n')[0] for f in illusions]
 method = OrderedDict(zip(headers, illusions))
 
 # Dialog Actions
@@ -531,7 +531,7 @@ def next():
     dialog.acceptData()
     ill = dialog.results['Illusion']
     i = (method._order.index(ill) + 1) % len(method._order)
-    dialog.updateData({'Illusion':method._order[i]})
+    dialog.updateData({'Illusion': method._order[i]})
     show()
 
 

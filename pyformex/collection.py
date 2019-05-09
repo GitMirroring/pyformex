@@ -21,19 +21,21 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """Tools for handling collections of elements belonging to multiple parts.
 
 This module defines the Collection class.
 """
 from __future__ import absolute_import, division, print_function
 
-
 import pyformex as pf
 import numpy as np
 
 ################# Collection of Actors or Actor Elements ###############
 
+
 class Collection(object):
+
     """A collection  is a set of (int,int) tuples.
 
     The first part of the tuple has a limited number of values and are used
@@ -71,20 +73,18 @@ class Collection(object):
     True
 
     """
-    def __init__(self,object_type=None):
+
+    def __init__(self, object_type=None):
         self.d = {}
         self.obj_type = object_type
-
 
     def __len__(self):
         return len(self.d)
 
-
     def setType(self, obj_type):
         self.obj_type = obj_type
 
-
-    def clear(self,keys=[]):
+    def clear(self, keys=[]):
         if keys:
             for k in keys:
                 k = int(k)
@@ -93,8 +93,7 @@ class Collection(object):
         else:
             self.d = {}
 
-
-    def add(self,data,key=-1):
+    def add(self, data, key=-1):
         """Add new data to the collection.
 
         data can be a 2d array with (key,val) tuples or a 1-d array
@@ -111,14 +110,16 @@ class Collection(object):
                 return
                 return
             else:
-                raise ValueError("Cannot add Collections with different object type")
+                raise ValueError(
+                    "Cannot add Collections with different object type"
+                )
 
         if len(data) == 0:
             return
         data = np.asarray(data)
         if data.ndim == 2:
             for key in np.unique(data[:, 0]):
-                self.add(data[data[:, 0]==key, 1], key)
+                self.add(data[data[:, 0] == key, 1], key)
 
         else:
             key = int(key)
@@ -128,8 +129,7 @@ class Collection(object):
             elif data.size > 0:
                 self.d[key] = data
 
-
-    def set(self,data,key=-1):
+    def set(self, data, key=-1):
         """Set the collection to the specified data.
 
         This is equivalent to clearing the corresponding keys
@@ -138,8 +138,7 @@ class Collection(object):
         self.clear()
         self.add(data, key)
 
-
-    def remove(self,data,key=-1):
+    def remove(self, data, key=-1):
         """Remove data from the collection."""
         if isinstance(data, Collection):
             if data.obj_type == self.obj_type:
@@ -147,12 +146,14 @@ class Collection(object):
                     self.remove(data.d[k], k)
                 return
             else:
-                raise ValueError("Cannot remove Collections with different object type")
+                raise ValueError(
+                    "Cannot remove Collections with different object type"
+                )
 
         data = np.asarray(data)
         if data.ndim == 2:
             for key in np.unique(data[:, 0]):
-                self.remove(data[data[:, 0]==key, 1], key)
+                self.remove(data[data[:, 0] == key, 1], key)
 
         else:
             key = int(key)
@@ -163,16 +164,17 @@ class Collection(object):
                 else:
                     del self.d[key]
             else:
-                pf.debug("Not removing from non-existing selection for actor %s" % key, pf.DEBUG.DRAW)
-
+                pf.debug(
+                    "Not removing from non-existing selection for actor %s" %
+                    key, pf.DEBUG.DRAW
+                )
 
     def __contains__(self, key):
-         """Check whether the collection has an entry for the key.
+        """Check whether the collection has an entry for the key.
 
          This inplements the 'in' operator for a Collection.
          """
-         return key in self.d
-
+        return key in self.d
 
     def __setitem__(self, key, data):
         """Set new values for the given key."""
@@ -183,7 +185,6 @@ class Collection(object):
         else:
             del self.d[key]
 
-
     def __iter__(self):
         """Return an iterator for the Collection
 
@@ -191,28 +192,23 @@ class Collection(object):
         """
         return iter(self.keys())
 
-
     def __getitem__(self, key):
         """Return item with given key."""
         return self.d[key]
-
 
     def get(self, key, default=[]):
         """Return item with given key or default."""
         key = int(key)
         return self.d.get(key, default)
 
-
     def keys(self):
         """Return a sorted array with the keys"""
         keys = sorted(self.d.keys())
         return np.asarray(keys)
 
-
     def items(self):
         """Return an iterator over (key,value) pairs."""
         return self.d.items()
-
 
     def __str__(self):
         if len(self) == 0:
@@ -223,5 +219,6 @@ class Collection(object):
                 s += "%s %s; " % (k, self.d[k])
             s = s.rstrip()
         return s
+
 
 # End

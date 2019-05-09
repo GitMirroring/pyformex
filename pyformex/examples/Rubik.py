@@ -96,7 +96,7 @@ def refresh():
     drawn = draw(cube)
 
 # Rotation definitions
-def turn(x=0,y=0,action=0):
+def turn(x=0, y=0, action=0):
     """Execute a rotation when mouse moved with left button pressed"""
     global busy, x1, y1, element
     if action==PRESS and not busy:
@@ -105,7 +105,7 @@ def turn(x=0,y=0,action=0):
         x1, y1 = x, y
         busy = False
         #element = selectElement(pf.canvas, x, y, 2, 2)
-        C = pick(mode='element',filter='single',oneshot=True)
+        C = pick(mode='element', filter='single', oneshot=True)
         print(C)
         element = C[0]
         if element == [-1]:
@@ -202,7 +202,7 @@ def perm(n=2):
 def fac(x):
     """Return the factorial of x"""
     import functools
-    return functools.reduce(lambda y, z:y*z, list(range(1, x+1)))
+    return functools.reduce(lambda y, z: y*z, list(range(1, x+1)))
 
 # Dialog
 dia = None

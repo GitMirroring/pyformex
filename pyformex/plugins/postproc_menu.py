@@ -48,19 +48,19 @@ class AttributeModel(QtCore.QAbstractTableModel):
     """A model representing the attributes of an object.
 
     """
-    header = [ 'attribute', 'value', 'is a dict', 'has __dict__', '__class__' ]
-    def __init__(self,name,dic=None,parent=None,*args):
-        QtCore.QAbstractItemModel.__init__(self,parent,*args)
+    header = ['attribute', 'value', 'is a dict', 'has __dict__', '__class__']
+    def __init__(self, name, dic=None, parent=None, *args):
+        QtCore.QAbstractItemModel.__init__(self, parent, *args)
         if dic is None:
             dic = gobals()
         self.dic = dic
         self.name = name
         self.obj = dic.get(name, None)
         keys = dir(self.obj)
-        vals = [ str(getattr(self.obj, k)) for k in keys ]
-        isdict = [ isinstance(self.obj, dict) for k in keys ]
-        has_dict = [ hasattr(self.obj, '__dict__') for k in keys ]
-        has_class = [ getattr(self.obj, '__class__') for k in keys ]
+        vals = [str(getattr(self.obj, k)) for k in keys]
+        isdict = [isinstance(self.obj, dict) for k in keys]
+        has_dict = [hasattr(self.obj, '__dict__') for k in keys]
+        has_class = [getattr(self.obj, '__class__') for k in keys]
         self.items = list(zip(keys, vals, isdict, has_dict, has_class))
 
 
@@ -70,12 +70,12 @@ class AttributeModel(QtCore.QAbstractTableModel):
     def columnCount(self, parent):
         return len(self.header)
 
-    def data(self,index,role=QtCore.Qt.DisplayRole):
+    def data(self, index, role=QtCore.Qt.DisplayRole):
         if index.isValid() and role == QtCore.Qt.DisplayRole:
             return self.items[index.row()][index.column()]
         return None
 
-    def headerData(self,col,orientation=QtCore.Qt.Horizontal,role=QtCore.Qt.DisplayRole):
+    def headerData(self, col, orientation=QtCore.Qt.Horizontal, role=QtCore.Qt.DisplayRole):
         if orientation == QtCore.Qt.Horizontal and role == QtCore.Qt.DisplayRole:
             return AttributeModel.header[col]
         return None
@@ -84,16 +84,16 @@ class AttributeModel(QtCore.QAbstractTableModel):
 class DictModel(QtCore.QAbstractTableModel):
     """A model representing a dictionary."""
 
-    header = [ 'key', 'type', 'value' ]
+    header = ['key', 'type', 'value']
 
-    def __init__(self,dic,name,parent=None,*args):
+    def __init__(self, dic, name, parent=None, *args):
 
-        QtCore.QAbstractItemModel.__init__(self,parent,*args)
+        QtCore.QAbstractItemModel.__init__(self, parent, *args)
         self.dic = dic
         self.name = name
         keys = dic.keys()
         vals = dic.values()
-        typs = [ str(type(v)) for v in vals ]
+        typs = [str(type(v)) for v in vals]
         self.items = list(zip(keys, typs, vals))
         #print(self.items)
 
@@ -103,13 +103,13 @@ class DictModel(QtCore.QAbstractTableModel):
     def columnCount(self, parent):
         return len(self.header)
 
-    def data(self,index,role=QtCore.Qt.DisplayRole):
+    def data(self, index, role=QtCore.Qt.DisplayRole):
         if index.isValid() and role == QtCore.Qt.DisplayRole:
             return self.items[index.row()][index.column()]
 
         return None
 
-    def headerData(self,col,orientation=QtCore.Qt.Horizontal,role=QtCore.Qt.DisplayRole):
+    def headerData(self, col, orientation=QtCore.Qt.Horizontal, role=QtCore.Qt.DisplayRole):
         if orientation == QtCore.Qt.Horizontal and role == QtCore.Qt.DisplayRole:
             return DictModel.header[col]
         return None
@@ -118,7 +118,7 @@ class DictModel(QtCore.QAbstractTableModel):
 class Table(QtWidgets.QDialog):
     """A dialog widget to show two-dimensional arrays of items."""
 
-    def __init__(self,datamodel,caption="pyFormex - Table",parent=None,actions=[('OK',)],default='OK'):
+    def __init__(self, datamodel, caption="pyFormex - Table", parent=None, actions=[('OK',)], default='OK'):
         """Create the Table dialog.
 
         data is a 2-D array of items, mith nrow rows and ncol columns.
@@ -177,7 +177,7 @@ def tblIndex():
     p = m.data(m.index(r, c))
     #print(p,p.toString(),p.toBool())
 
-def showattr(name=None,dic=None):
+def showattr(name=None, dic=None):
     """Show the table of field acronyms."""
     global tbl
     if dic is None:
@@ -190,7 +190,7 @@ def showattr(name=None,dic=None):
     tbl = AttributeTable(name, dic, actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
     tbl.show()
 
-def showdict(dic,name=None):
+def showdict(dic, name=None):
     global tbl
     model = DictModel(dic, name)
     tbl = Table(model, caption="Dict '%s'" % name, actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
@@ -205,7 +205,7 @@ def showdict(dic,name=None):
 
 def keys(items):
     """Return the list of keys in items"""
-    return [ i[0] for i in items ]
+    return [i[0] for i in items]
 
 def named_item(items, name):
     """Return the named item"""
@@ -213,7 +213,7 @@ def named_item(items, name):
     return items[n]
 
 
-def showModel(nodes=True,elems=True):
+def showModel(nodes=True, elems=True):
     clear()
     smoothwire()
     lights(False)
@@ -222,7 +222,7 @@ def showModel(nodes=True,elems=True):
     print('Elements in model:')
     for k, v in DB.elems.items():
         print("%s: %s" % (k, len(v)))
-    M = [ Mesh(DB.nodes, el, eltype='quad%d'%el.shape[1], prop=i) for i, el in enumerate(DB.elems.values()) ]
+    M = [Mesh(DB.nodes, el, eltype='quad%d'%el.shape[1], prop=i) for i, el in enumerate(DB.elems.values())]
     if nodes:
         draw([m.coords for m in M], nolight=True)
     if elems:
@@ -230,8 +230,8 @@ def showModel(nodes=True,elems=True):
     zoomAll()
 
 
-def showResults(nodes,elems,displ,text,val,showref=False,dscale=100.,
-                count=1,sleeptime=-1.,symmetric_scale=False):
+def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
+                count=1, sleeptime=-1., symmetric_scale=False):
     """Display a constant or linear field on triangular elements.
 
     nodes is an array with nodal coordinates
@@ -259,15 +259,15 @@ def showResults(nodes,elems,displ,text,val,showref=False,dscale=100.,
             displ = None
 
     if not isinstance(elems, list):
-        elems = [ elems ]
+        elems = [elems]
 
-    print(["ELEMS: %s" % str(el.shape) for el in elems ])
+    print(["ELEMS: %s" % str(el.shape) for el in elems])
     if val is not None:
         print("VAL: %s" % str(val.shape))
 
     # draw undeformed structure
     if showref:
-        ref = [ Mesh(nodes, el, eltype='quad%d'%el.shape[1]) for el in elems ]
+        ref = [Mesh(nodes, el, eltype='quad%d'%el.shape[1]) for el in elems]
         draw(ref, bbox=None, color='green', linewidth=1, mode='wireframe', nolight=True)
 
     # compute the colors according to the values
@@ -287,7 +287,7 @@ def showResults(nodes,elems,displ,text,val,showref=False,dscale=100.,
 
         scalev = [vmin, vmid, vmax]
         if max(scalev) > 0.0:
-            logv = [ abs(a) for a in scalev if a != 0.0 ]
+            logv = [abs(a) for a in scalev if a != 0.0]
             logs = log10(logv)
             logma = int(logs.max())
         else:
@@ -295,7 +295,7 @@ def showResults(nodes,elems,displ,text,val,showref=False,dscale=100.,
             logma = 0
 
         if logma < 0:
-            multiplier = 3 * ((2 - logma) // 3 )
+            multiplier = 3 * ((2 - logma) // 3)
             #print("MULTIPLIER %s" % multiplier)
 
         CS = ColorScale('RAINBOW', vmin, vmax, vmid, 1., 1.)
@@ -328,16 +328,16 @@ def showResults(nodes,elems,displ,text,val,showref=False,dscale=100.,
             dnodes = nodes
         else:
             dnodes = nodes + dsc * displ
-        deformed = [ Mesh(dnodes, el, eltype='quad%d'%el.shape[1]) for el in elems ]
+        deformed = [Mesh(dnodes, el, eltype='quad%d'%el.shape[1]) for el in elems]
         bboxes.append(bbox(deformed))
         # We store the changing parts of the display, so that we can
         # easily remove/redisplay them
         #print(val)
         if val is None:
-            F = [ draw(df, color='blue', view=None, bbox='last', wait=False) for df in deformed ]
+            F = [draw(df, color='blue', view=None, bbox='last', wait=False) for df in deformed]
         else:
             #print([ df.report() + "\nCOLORS %s" % str(cval[el].shape)  for df,el in zip(deformed,elems) ])
-            F = [ draw(df, color=cval[el], view=None, bbox='last', wait=False) for df, el in zip(deformed, elems) ]
+            F = [draw(df, color=cval[el], view=None, bbox='last', wait=False) for df, el in zip(deformed, elems)]
         T = drawText('Deformation scale = %s' % dsc, (200, 10))
 
         # remove the last frame
@@ -356,7 +356,7 @@ def showResults(nodes,elems,displ,text,val,showref=False,dscale=100.,
     animateScenes(frames, count, sleeptime)
 
 
-def animateScenes(scenes,count=1,sleeptime=None):
+def animateScenes(scenes, count=1, sleeptime=None):
     """Animate a series of scenes.
 
     Each scene is a triple of (actors, annots, decors), where each item is
@@ -367,7 +367,7 @@ def animateScenes(scenes,count=1,sleeptime=None):
         delay(sleeptime)
 
     # prepare to remove last scene
-    FA, AA, TA = scenes[-1] # !! not None: that would remove everything !!
+    FA, AA, TA = scenes[-1]  # !! not None: that would remove everything !!
 
     while count > 0:
         count -= 1
@@ -622,7 +622,7 @@ def importCalculix(fn=None):
         ccxdat.readResults(resfile, DB, DB.nnodes, DB.nelems, ngp)
         DB.printSteps()
         name = 'FeResult-%s' % meshfile[:-4]
-        export({name:DB})
+        export({name: DB})
         selection.set([name])
         selectDB(DB)
 
@@ -642,7 +642,7 @@ def importFlavia(fn=None):
     """
     from pyformex.plugins.flavia import readFlavia
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], ['flavia','all'])
+        fn = askFilename(pf.cfg['workdir'], ['flavia', 'all'])
     else:
         fn = Path(fn)
     if fn:
@@ -661,7 +661,7 @@ def importFlavia(fn=None):
 
         ### ok: export and select the DB
         name = fn.with_suffix('.flavia')
-        export({name:db})
+        export({name: db})
         db.printSteps()
         print(db.R)
         print(db.datasize)
@@ -678,7 +678,7 @@ def importDB(fn=None):
         fn = askFilename(pf.cfg['workdir'], 'postproc')
     if fn:
         chdir(fn)
-        sizeM = round(os.stat(fn).st_size * 1.e-6,0)
+        sizeM = round(os.stat(fn).st_size * 1.e-6, 0)
         if sizeM > 10.0 and ask("""
 BEWARE!!!
 
@@ -749,7 +749,7 @@ def show_results(data):
     if elgroup == '--ALL--':
         elems = DB.elems.values()
     else:
-        elems = [ DB.elems[elgroup] ]
+        elems = [DB.elems[elgroup]]
 
     dscale = data['dscale']
     print(DB.step, DB.inc)
@@ -835,7 +835,7 @@ def open_dialog():
     close_dialog()
 
     def set_inc_choices(step):
-        if step: # to avoid an error when called before data set
+        if step:  # to avoid an error when called before data set
             print("  Incs for step %s: %s" % (step, DB.getIncs(int(step))))
             dialog['inc'].setChoices(DB.getIncs(int(step)))
 
@@ -844,7 +844,7 @@ def open_dialog():
             _I('feresult', text='FE Result DB', value='', itemtype='info'),
             _I('step', text='Step', choices=DB.getSteps(), onselect=set_inc_choices),
             _I('inc', text='Increment', choices=[1]),
-            _I('elgroup', text='Element Group', choices=['--ALL--',]),
+            _I('elgroup', text='Element Group', choices=['--ALL--', ]),
             _I('restype', text='Type of result', choices=result_types.values()),
             _I('autoscale', text='Autocalculate deformation scale', value=True),
             _I('dscale', text='Deformation scale', value=100.),
@@ -895,7 +895,7 @@ def open_dialog():
     if selection.check(single=True):
         newdata['feresult'] = selection.names[0]
     if DB:
-        newdata['elgroup'] = ['--ALL--',] + DB.elems.keys()
+        newdata['elgroup'] = ['--ALL--', ] + DB.elems.keys()
     dialog.updateData(newdata)
 
     dialog['step'].setChoices(DB.getSteps())

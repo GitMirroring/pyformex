@@ -59,11 +59,11 @@ from pyformex.gui.signals import *
 # We could do this with the general functions of coords.py,
 # but that would be overkill for this simple 2D vectors
 
-def dotpr (v, w):
+def dotpr(v, w):
     """Return the dot product of vectors v and w"""
     return v[0]*w[0] + v[1]*w[1]
 
-def length (v):
+def length(v):
     """Return the length of the vector v"""
     return math.sqrt(dotpr(v, v))
 
@@ -113,7 +113,7 @@ def modifierName(mod):
         return 'UNKNOWN'
 
 # mouse modifiers used during picking actions
-_PICK_MOVE = [ modifierFlag(i) for i in pf.cfg['gui/mouse_mod_move'] ]
+_PICK_MOVE = [modifierFlag(i) for i in pf.cfg['gui/mouse_mod_move']]
 _PICK_SET = modifierFlag(pf.cfg['gui/mouse_mod_set'])
 _PICK_ADD = modifierFlag(pf.cfg['gui/mouse_mod_add'])
 _PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
@@ -172,7 +172,7 @@ def OpenGLFormat(fmt=None):
     if fmt is None:
         fmt = opengl_format
     flags = fmt.openGLVersionFlags()
-    s = [ "OpenGL Format",
+    s = ["OpenGL Format",
           "OpenGL: %s" % fmt.hasOpenGL(),
           "OpenGl Version: %s.%s (%x)" % (fmt.majorVersion(), fmt.minorVersion(), int(flags)),
           "OpenGLOverlays: %s" % fmt.hasOpenGLOverlays(),
@@ -200,8 +200,8 @@ def OpenGLSupportedVersions(flags):
     version and v is True or False.
     """
     flag = QtOpenGL.QGLFormat.OpenGLVersionFlag
-    keys = [ k for k in dir(flag) if k.startswith('OpenGL') and not k.endswith('None')]
-    return [ (k, bool(int(flags) & int(getattr(flag, k)))) for k in keys ]
+    keys = [k for k in dir(flag) if k.startswith('OpenGL') and not k.endswith('None')]
+    return [(k, bool(int(flags) & int(getattr(flag, k)))) for k in keys]
 
 
 def OpenGLVersions(fmt=None):
@@ -209,7 +209,7 @@ def OpenGLVersions(fmt=None):
     if fmt is None:
         fmt = opengl_format
     flags = fmt.openGLVersionFlags()
-    s = [ "Supported OpenGL versions:" ]
+    s = ["Supported OpenGL versions:"]
     for k, v in OpenGLSupportedVersions(flags):
         s.append("  %s: %s" % (k, v))
     return '\n'.join(s)
@@ -285,7 +285,7 @@ class CursorShapeHandler(object):
     """A class for handling the mouse cursor shape on the Canvas.
 
     """
-    cursor_shape = { 'default': QtCore.Qt.ArrowCursor,
+    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
                      'pick': QtCore.Qt.CrossCursor,
                      'busy': QtCore.Qt.BusyCursor,
                      }
@@ -303,7 +303,7 @@ class CursorShapeHandler(object):
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
-        if func in [ self.mouse_rectangle, self.mouse_pick ]:
+        if func in [self.mouse_rectangle, self.mouse_pick]:
             shape = 'pick'
         else:
             shape = 'default'
@@ -360,13 +360,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     positional arguments are passed to the QtOpenGL.QGLWidget constructor,
     while the keyword arguments are passed to the canvas.Canvas constructor.
     """
-    cursor_shape = { 'default': QtCore.Qt.ArrowCursor,
+    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
                      'pick': QtCore.Qt.CrossCursor,
                      'draw': QtCore.Qt.CrossCursor,
                      'busy': QtCore.Qt.BusyCursor,
                      }
 
-    selection_filters = [ 'none', 'single', 'closest', 'connected', 'closest-connected' ]
+    selection_filters = ['none', 'single', 'closest', 'connected', 'closest-connected']
 
     # private signal class
     class Communicate(QtCore.QObject):
@@ -577,7 +577,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         qim = self.image(w, h, False)
         ar, cm = qimage2numpy(qim)
         if remove_alpha:
-            ar = ar [..., :3]
+            ar = ar[..., :3]
         return ar
 
 
@@ -663,7 +663,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
-        if func in [ self.mouse_rectangle, self.mouse_pick ]:
+        if func in [self.mouse_rectangle, self.mouse_pick]:
             shape = 'pick'
         elif func == self.mouse_draw:
             shape = 'draw'
@@ -1002,7 +1002,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         event3 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1), QtCore.Qt.LeftButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
         event4 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x1, y1), QtCore.Qt.RightButton, QtCore.Qt.RightButton, QtCore.Qt.NoModifier)
         event5 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1), QtCore.Qt.RightButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
-        return [ [event1, event2, event3], [event4, event5] ]
+        return [[event1, event2, event3], [event4, event5]]
 
 
 #################### Interactive drawing ####################################
@@ -1158,7 +1158,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         while not self.drawing_canceled:
             self.wait_drawing()
             if not self.drawing_canceled:
-                if self.edit_mode: # an edit mode from the edit combo was clicked
+                if self.edit_mode:  # an edit mode from the edit combo was clicked
                     if self.edit_mode == 'undo' and self.drawing.size != 0:
                         self.drawing = delete(self.drawing, -1, 0)
                     elif self.edit_mode == 'clear':
@@ -1167,7 +1167,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                         line = asarray([self.drawing[-1, -1], self.drawing[0, 0]])
                         self.drawing = append(self.drawing, line.reshape(-1, 2, 2), 0)
                     self.edit_mode = None
-                else: # a line was drawn interactively
+                else:  # a line was drawn interactively
                     self.drawing = append(self.drawing, self.drawn.reshape(-1, 2, 2), 0)
                 if func:
                     func(self.drawing)
@@ -1277,8 +1277,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         if action == PRESS:
             w, h = self.getSize()
-            self.state = [self.statex-w/2, self.statey-h/2 ]
-            self.stated = length(self.state) < 0.35 * length([w,h])
+            self.state = [self.statex-w/2, self.statey-h/2]
+            self.stated = length(self.state) < 0.35 * length([w, h])
 
         elif action == MOVE:
             w, h = self.getSize()
@@ -1302,10 +1302,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 x0 = [1., 0.]
             dx = [x-self.statex, y-self.statey]        # movement
             b = projection(dx, x0)
-            if abs(b) > 5:
-                if self.stated:
+            if abs(b) > 5:  # only process when the movement is large enough
+                if self.stated:  # mouse action did not start in the corners
                     val = stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
-                    rot =  [ abs(val), -dx[1], dx[0], 0 ]
+                    rot =  [abs(val), -dx[1], dx[0], 0]
                     self.camera.rotate(*rot)
                 self.statex, self.statey = (x, y)
             self.update()
@@ -1483,7 +1483,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     @classmethod
     def has_modifier(clas, e, mod):
-        return ( e.modifiers() & mod ) == mod
+        return (e.modifiers() & mod) == mod
 
     def mousePressEvent(self, e):
         """Process a mouse press event."""
@@ -1530,7 +1530,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     # This is used to break out of a wait status.
     # Events not handled here could also be handled by the toplevel
     # event handler.
-    def keyPressEvent (self, e):
+    def keyPressEvent(self, e):
         # Make the clicked viewport the current one
         pf.GUI.signals.WAKEUP.emit()
         if e.key() == ESC:
@@ -1658,7 +1658,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
         pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
         ##
         ## BEWARE: shared should be positional, settings should be keyword !
-        canv = QtCanvas  (self.parent, shared, settings=settings)
+        canv = QtCanvas(self.parent, shared, settings=settings)
         #print(canv.settings)
         return(canv)
 

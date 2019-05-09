@@ -43,8 +43,8 @@ def run():
     colormode = [None, 'Single', 'Face', 'Full']
     n = len(colormode)
     obj = OrderedDict({})
-    layout(2*n,4)
-    for vp,color in enumerate(colormode):
+    layout(2*n, 4)
+    for vp, color in enumerate(colormode):
         viewport(vp)
         clear()
         reset()
@@ -56,7 +56,7 @@ def run():
     writeGeomFile('test.pgf', obj, sep=' ')
 
     oobj = readGeomFile('test.pgf')
-    for vp,color in enumerate(colormode[:4]):
+    for vp, color in enumerate(colormode[:4]):
         viewport(vp+n)
         clear()
         reset()

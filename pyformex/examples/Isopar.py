@@ -52,8 +52,8 @@ from pyformex import elements
 from pyformex.plugins import isopar
 
 # First and second order elements to be used for geometry, resp. transform
-elems1 = [ elements.Line2, elements.Quad4, elements.Hex8 ]
-elems2 = [ elements.Line3, elements.Quad9, elements.Hex27 ]
+elems1 = [elements.Line2, elements.Quad4, elements.Hex8]
+elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 
 def run():

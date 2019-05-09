@@ -38,7 +38,7 @@ from pyformex import simple
 from pyformex.gui import widgets
 
 
-def cone(r0,r1,h,t=360.,nr=1,nt=24,diag=None):
+def cone(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     """Constructs a Formex which is (a sector of) a
     circle / (truncated) cone / cylinder.
 
@@ -60,13 +60,13 @@ def cone(r0,r1,h,t=360.,nr=1,nt=24,diag=None):
     If diag='up' or diag = 'down', all quads are divided by an up directed
     diagonal and a plex-3 Formex results.
     """
-    B = simple.rectangle(nt, nr, 1., 1., diag=diag) # grid with size 1x1
-    B = B.map(lambda x, y, z:[x, y, r0-y*(r0-r1)]) # translate and tilt it
+    B = simple.rectangle(nt, nr, 1., 1., diag=diag)  # grid with size 1x1
+    B = B.map(lambda x, y, z: [x, y, r0-y*(r0-r1)])  # translate and tilt it
     B = B.scale([t, h, 1.])             # scale to fit parameters
-    return B.cylindrical(dir=[2, 0, 1]) # roll it into a cone
+    return B.cylindrical(dir=[2, 0, 1])  # roll it into a cone
 
 
-def cone1(r0,r1,h,t=360.,nr=1,nt=24,diag=None):
+def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     """Constructs a Formex which is (a sector of) a
     circle / (truncated) cone / cylinder.
 

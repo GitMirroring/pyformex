@@ -46,7 +46,7 @@ def run():
     B = simple.cylinder(2., h, n, 4, diag='u').reverse()
     C = A.reverse()+B+A.trl(2, h)
     S = TriSurface(C)
-    export({'surface':S})
+    export({'surface': S})
 
     clear()
     smoothwire()
