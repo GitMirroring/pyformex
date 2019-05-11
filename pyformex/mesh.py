@@ -49,7 +49,7 @@ from pyformex import arraytools as at
 from pyformex.coords import *
 from pyformex.formex import Formex
 from pyformex.connectivity import Connectivity
-from pyformex.elements import elementType
+from pyformex.elements import elementType, Elems
 from pyformex.geometry import Geometry
 
 
@@ -370,9 +370,10 @@ class Mesh(Geometry):
         """
         if eltype is None and hasattr(self.elems, 'eltype'):
             eltype = self.elems.eltype
-        self.elems.eltype = elementType(eltype, self.nplex())
-        if self.elems.eltype is None:
-            raise ValueError("No element type set for Mesh/Connectivity")
+        self.elems = Elems(self.elems,eltype)
+        # self.elems.eltype = elementType(eltype, self.nplex())
+        # if self.elems.eltype is None:
+        #     raise ValueError("No element type set for Mesh/Connectivity")
         return self
 
 

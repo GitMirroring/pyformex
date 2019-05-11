@@ -1204,18 +1204,28 @@ class Elems(Connectivity):
     Elems([[0, 1, 2],
            [0, 1, 3],
            [0, 5, 3]], eltype=Tri3)
-    >>> C.selectNodes(1,return_sel=True)
-    (Elems([[0, 1],
+    >>> sel = C.levelSelector(1)
+    >>> sel
+    Elems([[0, 1],
            [1, 2],
-           [2, 0],
+           [2, 0]], eltype=Line2)
+    >>> C.selectNodes(sel)
+    Elems([[0, 1],
+          [1, 2],
+          [2, 0],
+          [0, 1],
+          [1, 3],
+          [3, 0],
+          [0, 5],
+          [5, 3],
+          [3, 0]], eltype=Line2)
+    >>> C.selectNodes(Connectivity([[0,1],[0,2]],eltype='line2'))
+    Elems([[0, 1],
+           [0, 2],
            [0, 1],
-           [1, 3],
-           [3, 0],
+           [0, 3],
            [0, 5],
-           [5, 3],
-           [3, 0]], eltype=Line2), Elems([[0, 1],
-           [1, 2],
-           [2, 0]], eltype=Line2))
+           [0, 3]], eltype=Line2)
     >>> C.selectNodes([[0,1],[0,2]])
     Connectivity([[0, 1],
                   [0, 2],
@@ -1223,35 +1233,56 @@ class Elems(Connectivity):
                   [0, 3],
                   [0, 5],
                   [0, 3]])
-
-    >>> C.insertLevel([[0,1],[1,2],[2,0]])
-    (Connectivity([[0, 1, 2],
+    >>> hi, lo = C.insertLevel(1)
+    >>> hi
+    Connectivity([[0, 1, 2],
                   [0, 3, 4],
-                  [5, 6, 4]]), Connectivity([[0, 1],
+                  [5, 6, 4]])
+    >>> lo
+    Elems([[0, 1],
+           [1, 2],
+           [2, 0],
+           [1, 3],
+           [3, 0],
+           [0, 5],
+           [5, 3]], eltype=Line2)
+    >>> hi, lo = C.insertLevel([[0,1],[1,2],[2,0]])
+    >>> hi
+    Connectivity([[0, 1, 2],
+                  [0, 3, 4],
+                  [5, 6, 4]])
+    >>> lo
+    Connectivity([[0, 1],
                   [1, 2],
                   [2, 0],
                   [1, 3],
                   [3, 0],
                   [0, 5],
-                  [5, 3]]))
-    >>> Elems([[0,1,2,3]],'quad8').insertLevel(\
-        [[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
-    (Connectivity([[0, 1, 2, 2, 2]]), Connectivity([[0, 1, 2],
+                  [5, 3]])
+    >>> C = Elems([[0,1,2,3]],'quad4')
+    >>> hi, lo = C.insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+    >>> hi
+    Connectivity([[0, 1, 2, 2, 2]])
+    >>> lo
+    Connectivity([[0, 1, 2],
                   [1, 2, 3],
-                  [0, 1, 1]]))
+                  [0, 1, 1]])
     """
     def __new__(self, data, eltype):
+        """Create a new Elems"""
+        if not isinstance(data,Connectivity):
+            data = Connectivity(data=data, eltype=eltype)
         try:
-            eltype = elementType(eltype)
-        except:
-            pass
-        C = Connectivity(data=data, eltype=eltype)
-        if eltype is None:
-            C.eltype = eltype
-        if isinstance(eltype, type) and issubclass(eltype, ElementType):
-            return C.view(self)
-        else:
-            return C
+            eltype = elementType(eltype,data.nplex())
+        except Exception:
+            raise ValueError("Not a valid eltype: %s" % eltype)
+        if not (isinstance(eltype, type) and issubclass(eltype, ElementType)):
+            raise ValueError("Not a valid eltype: %s" % eltype)
+        if eltype.nplex() != data.nplex():
+            raise ValueError("Data plexitude (%s) != eltype plexitude (%s)" %
+                             (data.nplex(),eltype.nplex()))
+        data.eltype = eltype
+        return data.view(self)
 
 
     def __repr__(self):
@@ -1261,51 +1292,63 @@ class Elems(Connectivity):
         return res
 
 
-    def selectNodes(self, selector, return_sel=False):
-        """Return a :class:`Connectivity` containing subsets of the nodes.
+    def levelSelector(self, level):
+        """Return a selector for lower level entities.
 
         Parameters
         ----------
-        selector: int :term:
-            An object that can be converted to a 1-dim or 2-dim
-            int array. Examples are a tuple of local node numbers, or a list
-            of such tuples all having the same length.
-            Each row of `selector` holds a list of the local node numbers that
-            should be retained in the new Connectivity table. As an example,
-            if the Connectivity is plex-3 representing triangles, a selector
-            [[0,1],[1,2],[2,0]] would extract the edges of the triangle.
-
-            If the Connectivity has an element type, selector can also be a
-            single integer specifying one of the hierarchical levels of element
-            entities (See the Element class). In that case the selector is
-            constructed automatically from self.eltype.getEntities(selector).
+        level: int
+            An specifying one of the hierarchical levels of element
+            entities. See :meth:`Element.getEntities`.
 
         Returns
         -------
-        :class:`Connectivity`
-            A new Connectivity object with shape
+        :class:`Elems`
+            A new Elems object with shape
             ``(self.nelems*selector.nelems,selector.nplex)``.
+        """
+        sel = self.eltype.getEntities(level)
+        return Elems(sel,sel.eltype)
+
+
+    def selectNodes(self, selector):
+        """Return a Connectivity with subsets of the nodes.
+
+        Parameters
+        ----------
+        selector: int | int :term:`array_like`
+            A single int specifies a relative or absolute hierarchical level
+            of element entities (See the Element class). A 2-dim int array
+            selector is then constructed automatically from
+            ``self.eltype.getEntities(selector)``.
+
+            Else, it is a 2-dim int array like (often a
+            :class:`~connectivity.Connectivity` or another :class:`Elems`.
+            Each row of `selector` holds a list of the local node numbers that
+            should be retained in the new Connectivity table.
+
+            As an example, if the Elems is plex-3 representing triangles,
+            a selector [[0,1],[1,2],[2,0]] would extract the edges of the
+            triangle. The same would be obtained with ``selector=-1`` or
+            ``selector=1``.
+
+        Returns
+        -------
+        :class:`Elems` | :class:`~connectivity.Connectivity`
+            An Elems or Connectivity object with eltype equal to that of the
+            selector. This means that if the selector has an eltype that is
+            one of the elements defined in :mod:`elements`, the return type
+            will be Elems, else Connectivity.
+            The shape is ``(self.nelems*selector.nelems,selector.nplex)``.
             Duplicate elements created by the selector are retained.
-            If the selector has an eltype (for example if it is a
-            Connectivity itself), the returned Connectivity will have
-            the same eltype.
         """
         if at.isInt(selector):
-            if hasattr(self, 'eltype'):
-                sel = elementType(self.eltype).getEntities(selector)
-                sel = Elems(sel, sel.eltype)
-            else:
-                raise ValueError("Specified an int as selector, but no eltype was defined")
+            selector = self.levelSelector(selector)
         else:
-            sel = Connectivity(selector)
-        if sel.size > 0:
-            lo = Elems(self[:, sel].reshape(-1, sel.nplex()), eltype=sel.eltype)
-        else:
-            lo = Elems(eltype=sel.eltype)
-        if return_sel:
-            return lo, sel
-        else:
-            return lo
+            selector = Connectivity(selector)
+        lo = Connectivity.selectNodes(self,selector)
+        clas = Elems if lo.eltype is not None else Connectivity
+        return clas(lo, eltype=lo.eltype)
 
 
     def insertLevel(self, selector, permutations='all'):
@@ -1320,17 +1363,16 @@ class Elems(Connectivity):
 
         Parameters
         ----------
-        selector: int :term:
-            An object that can be converted to a 1-dim or 2-dim
-            int array. Examples are a tuple of local node numbers, or a list
-            of such tuples all having the same length.
+        selector: int | int :term:`array_like`
+            A single int specifies a relative or absolute hierarchical level
+            of element entities (See the Element class). A 2-dim int array
+            selector is then constructed automatically from
+            ``self.eltype.getEntities(selector)``.
+
+            Else, it is a 2-dim int array like (often a
+            :class:`~connectivity.Connectivity` or another :class:`Elems`.
             Each row of `selector` holds a list of the local node numbers that
             should be retained in the new Connectivity table.
-
-            If the Connectivity has an element type, selector can also be a
-            single integer specifying one of the hierarchical levels of element
-            entities (See the Element class). In that case the selector is
-            constructed automatically from self.eltype.getEntities(selector).
         permutations: str
             Defines which permutations of the row data are allowed while still
             considering the rows equal. Equal rows in the intermediate level
@@ -1345,14 +1387,14 @@ class Elems(Connectivity):
 
         Returns
         -------
-        hi: :class:`Connectivity`
+        hi: :class:``~connectivity.Connectivity`
             A Connecivity defining the original elements
             in function of the intermediate level ones.
-        lo: :class:`Connectivity`
-            A Connectivity defining the intermediate level
-            items in function of the lowest level ones (the original nodes).
-            If the ``selector`` has an ``eltype`` attribute, then ``lo`` will
-            inherit the same ``eltype`` value.
+        lo: :class:`Elems` | :class:`~connectivity.Connectivity`
+            An Elems or Connectivity object with eltype equal to that of the
+            selector. This means that if the selector has an eltype that is
+            one of the elements defined in :mod:`elements`, the return type
+            will be Elems, else Connectivity.
 
         The resulting node numbering of the created intermediate entities
         (the `lo` return value) respects the numbering order of the original
@@ -1370,25 +1412,13 @@ class Elems(Connectivity):
         for the general case, if the selector is complete.
         The resulting rows may however be permutations of the original.
         """
-        from pyformex.elements import elementType
-
-        lo, sel = self.selectNodes(selector, True)
-        if lo.size > 0:
-            if sel.testDegenerate().any():
-                LO = lo.copy()
-                # change the double entries to -1
-                LO[np.where(LO[:, :-1] == LO[:, 1:])] = -1
-            else:
-                LO = lo
-            uniq, uniqid = at.uniqueRowsIndex(LO, permutations=permutations)
-            hi = Connectivity(uniqid.reshape(-1, sel.nelems()))
-            lo = lo[uniq]
+        if at.isInt(selector):
+            selector = self.levelSelector(selector)
         else:
-            hi = lo = Connectivity()
-        if hasattr(sel, 'eltype') and sel.eltype is not None:
-            lo.eltype = elementType(sel.eltype)
+            selector = Connectivity(selector)
+        hi, lo = Connectivity.insertLevel(self,selector)
+        lo.eltype = selector.eltype
         return hi, lo
-
 
 
 # End
