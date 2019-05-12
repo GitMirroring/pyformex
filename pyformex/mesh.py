@@ -370,10 +370,14 @@ class Mesh(Geometry):
         """
         if eltype is None and hasattr(self.elems, 'eltype'):
             eltype = self.elems.eltype
-        self.elems = Elems(self.elems,eltype)
-        # self.elems.eltype = elementType(eltype, self.nplex())
-        # if self.elems.eltype is None:
-        #     raise ValueError("No element type set for Mesh/Connectivity")
+        try:
+            self.elems = Elems(self.elems,eltype)
+        except:
+            # There are still some places were invalid eltypes are used in Mesh
+            # resort to not checking plexitude
+            self.elems.eltype = elementType(eltype, self.nplex())
+            if self.elems.eltype is None:
+                 raise ValueError("No element type set for Mesh/Connectivity")
         return self
 
 
