@@ -550,7 +550,7 @@ class TriSurface(Mesh):
             state['_areas'] = state['areas']
             del state['areas']
         self.__dict__.update(state)
-        self.setType('tri3')
+        self.eltype = 'tri3'
 
 
 ###########################################################################

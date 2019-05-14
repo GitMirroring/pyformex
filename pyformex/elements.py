@@ -342,7 +342,7 @@ def createElementType(name, doc, ndim, vertices, edges=('', []), faces=('', []),
         ## Element.collection[self._name] = self
 
     C = type(name, (ElementType,), D)
-    _registered_element_types[name] = C
+    _registered_element_types[name.lower()] = C
     return C
 
 #####################################################
@@ -1108,56 +1108,63 @@ _default_facetype = {
     }
 
 
-def elementType(name=None, nplex=-1):
+def elementType(eltype=None, nplex=None):
     """Return the requested element type
 
-    Parameters:
+    Parameters
+    ----------
+    eltype: :class:`ElementType` subclass | str | None
+        The element type or name. If not provided and ``nplex`` is provided,
+        the default element type for that plexitude will be used, if it exists.
+        If a name, it should be the name of one of the registered subclasses
+        of ElementType (case insensitive).
+    nplex: int
+        The :term:`plexitude` of the element. If provided and an eltype was
+        provided, it should match the eltype plexitude. If no eltype was
+        provided, the default element type for this plexitude is returned.
 
-    - `name`: a string (case ignored) with the name of an element.
-      If not specified, or the named element does not exist, the default
-      element for the specified plexitude is returned.
-    - `nplex`: plexitude of the element. If specified and no element name
-      was given, the default element type for this plexitude is returned.
+    Returns
+    -------
+    :class:`ElementType` subclass
+        The ElementType matching the provided eltype and/or nplex
 
-    Returns a subclass of :class:`ElementType`.
+    Raises
+    ------
+    ValueError
+       If neither ``name`` nor ``nplex`` can resolve into an element type.
 
-    Errors:
-
-      If neither `name` nor `nplex` can resolve into an element type,
-      an error is raised.
-
-    Example:
-
-      >>> elementType('tri3').name()
-      'tri3'
-      >>> elementType(nplex=2).name()
-      'line2'
+    Examples
+    --------
+    >>> elementType('tri3')
+    <class 'pyformex.elements.Tri3'>
+    >>> elementType(nplex=2).name()
+    'line2'
+    >>> elementType('QUAD4')
+    <class 'pyformex.elements.Quad4'>
     """
-    eltype = name
+    if isinstance(eltype, type) and issubclass(eltype, ElementType):
+        return eltype
 
-    try:
-        if issubclass(eltype, ElementType):
-            return eltype
-    except:
-        pass
-
-    if eltype in _registered_element_types:
-        return _registered_element_types[eltype]
+    if isinstance(eltype,str):
+        eltype = eltype.lower()
+        if eltype in _registered_element_types:
+            return _registered_element_types[eltype]
 
     if eltype is None:
-        try:
+        if nplex in _default_eltype:
             return _default_eltype[nplex]
-        except:
-            pass
 
-    try:
-        eltype = globals()[name.capitalize()]
-        if issubclass(eltype, ElementType):
-            return eltype
-    except:
-        pass
+    # if eltype == 'plex':
+    #     return "plex%d" % nplex
 
-    raise ValueError("No such element type: %s" % name)
+    # try:
+    #     eltype = globals()[name.capitalize()]
+    #     if issubclass(eltype, ElementType):
+    #         return eltype
+    # except:
+    #     pass
+
+    raise ValueError("No such element type: %s" % eltype)
 
 
 def elementTypes(ndim=None):

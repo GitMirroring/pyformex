@@ -16,7 +16,7 @@
 ##  This program is distributed in the hope that it will be useful,
 ##  but WITHOUT ANY WARRANTY; without even the implied warranty of
 ##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-##  GNU General Public License for more details.
+##  GNU General Public License for more tails.
 ##
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
@@ -302,7 +302,7 @@ class Mesh(Geometry):
             self.coords = Coords(coords)
             if self.coords.ndim != 2:
                 raise ValueError("\nExpected 2D coordinate array, got %s" % self.coords.ndim)
-            self.elems = Connectivity(elems)
+            self.elems = Connectivity(elems,eltype=eltype)
             if self.elems.size > 0 and (
                 self.elems.max() >= self.coords.shape[0] or
                 self.elems.min() < 0):
@@ -310,20 +310,8 @@ class Mesh(Geometry):
         except:
             raise
 
-        self.setType(eltype)
+        self.eltype = eltype  # This sanitizes the eltype
         self.setProp(prop)
-
-
-    def __getattribute__(self, name):
-        # TODO: remove this warning after last -2 release
-        """
-        This is temporarily here to warn people about the eltype removal.
-        """
-        if name == 'eltype':
-            utils.warn("warn_mesh_removed_eltype")
-
-        # Default behaviour
-        return object.__getattribute__(self, name)
 
 
     def _set_coords(self, coords):
@@ -350,7 +338,42 @@ class Mesh(Geometry):
             raise ValueError("Invalid reinitialization of %s coords" % self.__class__)
 
 
-    def setType(self, eltype=None):
+    @property
+    def eltype(self):
+        """
+        Return the element type of the Mesh.
+
+        Returns
+        -------
+        :class:`elements.ElementType` subclass
+            The eltype attribute of the :attr:`elems` attribute.
+
+        Examples
+        --------
+        >>> M = Mesh(eltype='tri3')
+        >>> M.eltype
+        <class 'pyformex.elements.Tri3'>
+        >>> M.eltype = 'line3'
+        >>> M.eltype
+        <class 'pyformex.elements.Line3'>
+        >>> print(M)
+        Mesh: nnodes: 3, nelems: 1, nplex: 3, level: 1, eltype: line3
+        BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+        Size: [ 1.  1.  0.]
+        Length: 1.0
+
+        One cannot set an element type with nonmatching plexitude:
+
+        >>> M.eltype = 'quad4'
+        >>> M.eltype
+        'plex3'
+
+        """
+        return self.elems.eltype
+
+
+    @eltype.setter
+    def eltype(self,eltype):
         """
         Set the eltype from a character string.
 
@@ -365,8 +388,8 @@ class Mesh(Geometry):
 
         Note
         ----
-        This method is seldom needed, because the applications should
-        normally set the element type at Mesh or Connectivity creation time.
+        Setting the eltype sanitizes the eltype stored in the elems attribute
+        and promotes the elems attribute to Elems class.
         """
         if eltype is None and hasattr(self.elems, 'eltype'):
             eltype = self.elems.eltype
@@ -375,12 +398,36 @@ class Mesh(Geometry):
         except:
             # There are still some places were invalid eltypes are used in Mesh
             # resort to not checking plexitude
-            self.elems.eltype = elementType(eltype, self.nplex())
-            if self.elems.eltype is None:
-                 raise ValueError("No element type set for Mesh/Connectivity")
+            self.elems.eltype = 'plex%d' % self.nplex()
+
+
+    def setEltype(self, eltype=None):
+        """
+        Set the eltype from a character string.
+
+        Parameters
+        ----------
+        eltype: str or :class:`~elements.ElementType`, optional
+            The element type to be set in the ``elems`` Connectivity.
+            It is either the name of one of the ElementTypes defined in
+            elements.py, or one of the ElementType classes.
+            The plexitude of the ElementType should match the plexitude
+            of the Mesh.
+
+        Returns
+        -------
+        Mesh
+            The Mesh itself with possibly changed eltype.
+
+        Examples
+        --------
+        >>> Mesh(eltype='tri3').setEltype('line3').eltype
+        <class 'pyformex.elements.Line3'>
+        """
+        self.eltype = eltype
         return self
 
-
+    # TODO: deprecate this in favor of self.eltype
     def elType(self):
         """
         Return the element type of the Mesh.
@@ -402,6 +449,7 @@ class Mesh(Geometry):
         return self.elems.eltype
 
 
+    # TODO: deprecate this in favor of self.eltype.name
     def elName(self):
         """
         Return the element name of the Mesh.
@@ -599,7 +647,7 @@ class Mesh(Geometry):
         return "coords" + str(self.coords.shape) + "; elems" + str(self.elems.shape)
 
 
-    #TODO: We should add an option here to let numpy print the full tables.
+    #TODO: We need an option here to let numpy print the full tables.
     def report(self, full=True):
         """
         Create a report on the Mesh shape and size.
