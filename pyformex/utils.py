@@ -1481,7 +1481,7 @@ class File(object):
             # - compress the resulting file
             gzip(self.tmpname, gzipped=self.name, remove=True, compr=self.compr, level=self.level)
         if self.tmpname and self.delete:
-            removeFile(self.tmpname)
+            Path(self.tmpname).remove()
 
 
     def __exit__(self, exc_type, exc_value, traceback):
@@ -1501,7 +1501,7 @@ class File(object):
                 self.tmpfile.close()
 
             if self.tmpname and self.delete:
-                removeFile(self.tmpname)
+                Path(self.tmpname).remove()
 
             return False
 
