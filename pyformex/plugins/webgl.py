@@ -219,8 +219,9 @@ class WebGL(object):
         self.urlprefix = urlprefix
         self.scenes = []
         if cleanup:
-            p = self.name.parent
-            existing = p.glob(self.name+'.html') + p.glob(self.name+'.js') + p.glob(self.name+'_*.pgf*') + p.glob(self.name+'_*.stl*')
+            existing = []
+            for g in ['*.html', '*.js', '_*.pgf*', '_*.stl*']:
+                existing += (self.name + g).glob()
             print("Removing existing files: %s" % existing)
             for f in existing:
                 f.unlink()
