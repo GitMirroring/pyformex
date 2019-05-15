@@ -112,10 +112,10 @@ class Formex(Geometry):
         1-dim int array with non-negative element property numbers.
         If provided, :meth:`setProp` will be called to assign the
         specified properties.
-    eltype: str or :class:`~elements.ElementType`, optional
+    eltype: str | :class:`~elements.ElementType`, optional
         The element type of the geometric entities (elements).
-        If provided, it should be one of the :class:`~elements.ElementType`
-        subclasses or the element name of such a subclass.
+        If provided, it should be an :class:`~elements.ElementType`
+        instance or the name of such an instance.
         If not provided, the pyFormex default is used when needed and is
         based on the plexitude: 1 = point, 2 = line segment,
         3 = triangle, 4 or more is a polygon.
@@ -551,7 +551,7 @@ class Formex(Geometry):
         --------
         >>> Formex('l:1234').elType()
         >>> Formex('l:1234',eltype='line2').elType()
-        <class 'pyformex.elements.Line2'>
+        ElementType('Line2')
         """
         from pyformex.elements import elementType
         if self.eltype is not None:
@@ -571,7 +571,7 @@ class Formex(Geometry):
 
         See Also
         --------
-        elType: Return the ElementType subclass
+        elType: Return the ElementType
 
         Examples
         --------

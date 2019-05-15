@@ -137,8 +137,8 @@ class Mesh(Geometry):
       both ``coords`` and ``elems``.
 
     - None: If neither ``coords`` nor ``elems`` are specified, but ``eltype``
-      is, a unit sized single element Mesh of the specified ElementType
-      is created.
+      is, a unit sized single element Mesh of the specified
+      :class:`~elements.ElementType` is created.
 
     - Specifying no parameters at all creates an empty Mesh, without any data.
 
@@ -149,11 +149,11 @@ class Mesh(Geometry):
     In case you pass a simple array or list in the ``elems`` parameter,
     an element type is required.
     Finally, the user can specify an eltype to override the one in the
-    Connectivity. It should howver match the plexitude of the connectivity
+    Connectivity. It should however match the plexitude of the connectivity
     data.
 
     ``eltype`` should be one of the :class:`~elements.ElementType`
-    subclasses or the element name of such a subclass.
+    instances or the name of such an instance.
     If required but not provided, the pyFormex default is used, which is
     based on the plexitude: 1 = point, 2 = line segment,
     3 = triangle, 4 or more is a polygon.
@@ -345,17 +345,17 @@ class Mesh(Geometry):
 
         Returns
         -------
-        :class:`elements.ElementType` subclass
+        :class:`elements.ElementType`
             The eltype attribute of the :attr:`elems` attribute.
 
         Examples
         --------
         >>> M = Mesh(eltype='tri3')
         >>> M.eltype
-        <class 'pyformex.elements.Tri3'>
+        ElementType('Tri3')
         >>> M.eltype = 'line3'
         >>> M.eltype
-        <class 'pyformex.elements.Line3'>
+        ElementType('Line3')
         >>> print(M)
         Mesh: nnodes: 3, nelems: 1, nplex: 3, level: 1, eltype: line3
         BBox: [ 0.  0.  0.], [ 1.  1.  0.]
@@ -381,8 +381,8 @@ class Mesh(Geometry):
         ----------
         eltype: str or :class:`~elements.ElementType`, optional
             The element type to be set in the ``elems`` Connectivity.
-            It is either the name of one of the ElementTypes defined in
-            elements.py, or one of the ElementType classes.
+            It is either one of the ElementType instances defined in
+            elements.py, or the name of such an instance.
             The plexitude of the ElementType should match the plexitude
             of the Mesh.
 
@@ -396,8 +396,8 @@ class Mesh(Geometry):
         try:
             self.elems = Elems(self.elems,eltype)
         except:
-            # There are still some places were invalid eltypes are used in Mesh
-            # resort to not checking plexitude
+            # We need this in intermediary states of a Mesh.convert,
+            # where element types are used that are not (yet) defined.
             self.elems.eltype = 'plex%d' % self.nplex()
 
 
@@ -409,8 +409,8 @@ class Mesh(Geometry):
         ----------
         eltype: str or :class:`~elements.ElementType`, optional
             The element type to be set in the ``elems`` Connectivity.
-            It is either the name of one of the ElementTypes defined in
-            elements.py, or one of the ElementType classes.
+            It is either one of the ElementType instances defined in
+            elements.py, or the name of such an instance.
             The plexitude of the ElementType should match the plexitude
             of the Mesh.
 
@@ -422,7 +422,7 @@ class Mesh(Geometry):
         Examples
         --------
         >>> Mesh(eltype='tri3').setEltype('line3').eltype
-        <class 'pyformex.elements.Line3'>
+        ElementType('Line3')
         """
         self.eltype = eltype
         return self
@@ -434,7 +434,7 @@ class Mesh(Geometry):
 
         Returns
         -------
-        :class:`~elements.ElementType` subclass
+        :class:`~elements.ElementType`
             The ElementType of the Mesh.
 
         See Also
@@ -444,7 +444,7 @@ class Mesh(Geometry):
         Examples
         --------
         >>> Formex('4:0123').toMesh().elType()
-        <class 'pyformex.elements.Quad4'>
+        ElementType('Quad4')
         """
         return self.elems.eltype
 
@@ -461,7 +461,7 @@ class Mesh(Geometry):
 
         See Also
         --------
-        elType: returns the ElementType subclass itself
+        elType: returns the ElementType instance
 
         Examples
         --------

@@ -42,52 +42,49 @@ from collections import OrderedDict
 
 e3 = 1./3.
 
-def _sanitize(ent):
-    # input is Connectivity or (eltype,table)
-    # output is Connectivity
-    if isinstance(ent, Connectivity):
-        if hasattr(ent, 'eltype'):
-            return ent
-        else:
-            raise ValueError("Connectivity should have an element type")
-    else:
-        return Connectivity(ent[1], eltype=ent[0])
-
 
 class ElementType(object):
-    """Base class for element type classes.
+    """Element types for Mesh models.
 
-    Element type data are stored in a class derived from ElementType.
-    The derived element type classes contain only static data. No instances
-    of these classes should be created. The base class defines the access
-    methods, which are all class methods.
+    ElementType instances store all data that define a particular geometrical
+    entity type and that can not be derived from the plexitude.
+    The class is mostly a storage of provided (and sanitized) data.
+    All succesfully created elements are stored in a class-owned register,
+    from where they can be looked up by their name.
 
-    Derived classes should be created by calling the function
-    :func:`createElementType`.
 
-    Each element is defined by the following attributes:
+    Parameters
+    ----------
+    name: str
+        The name of the element. Case is ignored. It is stored in the
+        ElementType instance in capitalized form. The key in the register
+        is the name in all lower case. Usually the name has a numeric last
+        part equal to the plexitude of the element, but this is not a
+        requirement.
+    doc: str
+        A short description of the element.
+    ndim: int
+        The dimensionality (:term:`level`) of the element (0..3):
 
-    - `name`: a string. It is capitalized before use, thus all ElementType
-      subclasses have a name starting with an uppercase letter. Usually the
-      name has a numeric last part, equal to the plexitude of the element.
-    - `doc`: a string with a longer description of the lement type.
-    - `ndim`: int (0..3): the dimensionality of the element:
+        - 0: point
+        - 1: line
+        - 2: surface
+        - 3: volume
 
-      - 0: point
-      - 1: line
-      - 2: surface
-      - 3: volume
+    vertices: float :term:`array_like`
+        The natural coordinates of the nodes (nplex,3). This also defines
+        the plexitude (the number of nodes) of the element and the local
+        node numbering: range(nplex).
+    edges: int :term:`array_like`
+        A list of the edges of the element, each defined by 2 or 3 local
+        node numbers.
+    faces: int :term:`array_like`
+        A list of faces, each defined by a list of minimum 3 node
+        numbers.
+    *kargs: keyword arguments
+        Any other keyword arguments are stored in the ElementType as is.
+        See below for some predefined values.
 
-    - `vertices`: the natural coordinates of its vertices,
-    - `edges`: a list of edges, each defined by 2 or 3 node numbers,
-    - `faces`: a list of faces, each defined by a list of minimum 3 node
-      numbers,
-    - `element`: a list of all node numbers
-    - `drawfaces`: a list of faces to be drawn, if different from faces. This
-      is an optional attribute. If defined, it will be used instead of the
-      `faces` attribute to draw the element. This can e.g. be used to draw
-      approximate representations for higher order elements for which there
-      is no correct drawing function.
 
     The vertices of the elements are defined in a unit space [0,1] in each
     axis direction.
@@ -110,6 +107,12 @@ class ElementType(object):
       3-dimensional elements: ['tet4', 'tet10', 'tet14', 'tet15', 'wedge6', 'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
 
     Optional attributes:
+
+    - drawfaces: a list of faces to be drawn, if different from faces.
+      If defined, it will be used instead of the `faces` attribute to
+      draw the element. This can e.g. be used to draw approximate
+      representations for higher order elements for which there
+      is no correct drawing function.
 
     - `conversions`: Defines possible strategies for conversion of the element
       to other element types. It is a dictionary with the target element name
@@ -134,28 +137,56 @@ class ElementType(object):
       different but equivalent conversion paths.
 
     """
+    # Register of the created element types
+    register = OrderedDict()
+
+    ########
+    # Proposed changes in the Element class
+    # =====================================
+    # - nodal coordinates are specified as follows:
+    #   - in symmetry directions: between -1 and +1, centered on 0
+    #   - in non-symmetry directions: between 0 and +1, aligned on 0
+    # - getCoords() : return coords as is
+    # - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all
+    #   directions
+
+    def __init__(self,name, doc, ndim, vertices, edges=('', []), faces=('', []), **kargs):
+        name = name.capitalize()
+        if name in ElementType.register:
+            raise ValueError("Element type %s already exists" % name)
+
+        self._name = name
+        self.doc = str(doc)
+        self.ndim = int(ndim)
+        self.vertices = Coords(vertices)
+        self.edges = self._sanitize(edges)
+        self.faces = self._sanitize(faces)
+
+        D = self.__dict__
+        for a in ['drawedges', 'drawedges2', 'drawfaces', 'drawfaces2', 'drawgl2edges', 'drawgl2faces']:
+            if a in kargs:
+                D[a] = [self._sanitize(e) for e in kargs[a]]
+                del kargs[a]
+
+        # other args are added as-is
+        D.update(kargs)
+
+        # register the element
+        ElementType.register[name.lower()] = self
+
+    # TODO: remove this: just specify a Connectivity?
+    def _sanitize(self,ent):
+        # input is Connectivity or (eltype,table)
+        # output is Connectivity
+        if isinstance(ent, Connectivity):
+            if hasattr(ent, 'eltype'):
+                return ent
+            else:
+                raise ValueError("Connectivity should have an element type")
+        else:
+            return Connectivity(ent[1], eltype=ent[0])
 
 
-## Proposed changes in the Element class
-## =====================================
-
-## - nodal coordinates are specified as follows:
-
-##   - in symmetry directions: between -1 and +1, centered on 0
-##   - in non-symmetry directions: between 0 and +1, aligned on 0
-
-## - getCoords() : return coords as is
-## - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all
-##   directions
-
-    name = None
-    doc = "NO ELEMENT TYPE"
-    ndim = 0
-    vertices = []
-    edges = []
-    faces = []
-
-    @classmethod
     def nplex(self):
         """Return the plexitude of the element"""
         return self.vertices.shape[0]
@@ -163,38 +194,12 @@ class ElementType(object):
     nvertices = nplex
     nnodes = nplex
 
-
-    @classmethod
     def nedges(self):
         return self.edges.nelems()
 
-    @classmethod
     def nfaces(self):
         return self.faces.nelems()
 
-
-    @classmethod
-    def getPoints(self):
-        return self.getEntities(0)
-
-    @classmethod
-    def getEdges(self):
-        return self.getEntities(1)
-
-    @classmethod
-    def getFaces(self):
-        return self.getEntities(2)
-
-    @classmethod
-    def getCells(self):
-        return self.getEntities(3)
-
-    @classmethod
-    def getElement(self):
-        return self.getEntities(self.ndim)
-
-
-    @classmethod
     def getEntities(self, level, reduce=False):
         """Return the type and connectivity table of some element entities.
 
@@ -208,7 +213,7 @@ class ElementType(object):
 
         Thus, for a 3D element type, getEntities(-1) returns the faces,
         while for a 2D element type, it returns the edges.
-        For both types however, getLowerEntities(+1) returns the edges.
+        For both types however, getLowerEntities(1) returns the edges.
 
         The return value is a dict where the keys are element types
         and the values are connectivity tables.
@@ -238,23 +243,32 @@ class ElementType(object):
         elif level == 2:
             return self.faces
 
+    def getPoints(self):
+        return self.getEntities(0)
 
-    @classmethod
+    def getEdges(self):
+        return self.getEntities(1)
+
+    def getFaces(self):
+        return self.getEntities(2)
+
+    def getCells(self):
+        return self.getEntities(3)
+
+    def getElement(self):
+        return self.getEntities(self.ndim)
+
     def getDrawEdges(self, quadratic=False):
         if not hasattr(self, 'drawgl2edges'):
             self.drawgl2edges = self.getEdges().reduceDegenerate()
         return self.drawgl2edges
 
-
-    @classmethod
     def getDrawFaces(self, quadratic=False):
         """Returns the local connectivity for drawing the element's faces"""
         if not hasattr(self, 'drawgl2faces'):
             self.drawgl2faces = self.getFaces().reduceDegenerate()
         return self.drawgl2faces
 
-
-    @classmethod
     def toMesh(self):
         """Convert the element type to a Mesh.
 
@@ -263,8 +277,6 @@ class ElementType(object):
         from pyformex.mesh import Mesh
         return Mesh(self.vertices, self.getElement())
 
-
-    @classmethod
     def toFormex(self):
         """Convert the element type to a Formex.
 
@@ -272,19 +284,15 @@ class ElementType(object):
         """
         return self.toMesh().toFormex()
 
-
-    @classmethod
     def name(self):
         """Return the lowercase name of the element.
 
         For compatibility, name() returns the lower case version of the
         ElementType's name. To get the real name, use the attribute
-        `__name__` or format the ElementType as a string.
+        `_name` or format the ElementType as a string.
         """
-        return self.__name__.lower()
+        return self._name.lower()
 
-
-    @classmethod
     def family(self):
         """Return the element family name.
 
@@ -294,67 +302,27 @@ class ElementType(object):
         m = re.match("[a-z]*", self.name())
         return m[0] if m else ''
 
-
-    @classmethod
     def __str__(self):
-        return self.__name__
+        return self._name
 
-    @classmethod
     def __repr__(self):
-        return "elementType(%s)" % self.__name__
+        return "ElementType('%s')" % self._name
 
-    @classmethod
     def report(self):
-        return "ElementType %s: ndim=%s, nplex=%s, nedges=%s, nfaces=%s" % (self.__name__, self.ndim, self.nplex(), self.nedges(), self.nfaces())
+        return "ElementType %s: ndim=%s, nplex=%s, nedges=%s, nfaces=%s" % (
+            self._name, self.ndim, self.nplex(), self.nedges(), self.nfaces())
 
-
-# all registered element types:
-_registered_element_types = OrderedDict()
-
-
-def createElementType(name, doc, ndim, vertices, edges=('', []), faces=('', []), **kargs):
-    name = name.capitalize()
-    if name in _registered_element_types:
-        raise ValueError("Element type %s already exists" % name)
-
-    #print "\n CREATING ELEMENT TYPE %s\n" % name
-
-    D = dict(
-        __doc__ = '_'+doc,  # block autodoc for generated classed
-        ndim = ndim,
-        vertices = Coords(vertices),
-        edges = _sanitize(edges),
-        faces = _sanitize(faces),
-        )
-
-    for a in ['drawedges', 'drawedges2', 'drawfaces', 'drawfaces2', 'drawgl2edges', 'drawgl2faces']:
-        if a in kargs:
-            D[a] = [_sanitize(e) for e in kargs[a]]
-            del kargs[a]
-
-    # other args are added as-is
-    D.update(kargs)
-    #print "Final class dict:",D
-
-        ## # add the element to the collection
-        ## if self._name in Element.collection:
-        ##     raise ValueError("Can not create duplicate element names"
-        ## Element.collection[self._name] = self
-
-    C = type(name, (ElementType,), D)
-    _registered_element_types[name.lower()] = C
-    return C
 
 #####################################################
 # Define the collection of default pyFormex elements
 
-Point = createElementType(
+Point = ElementType(
     'point', "A single point",
     ndim = 0,
     vertices = [(0.0, 0.0, 0.0)],
     )
 
-Line2 = createElementType(
+Line2 = ElementType(
     'line2', "A 2-node line segment",
     ndim = 1,
     vertices = [(0.0, 0.0, 0.0),
@@ -362,7 +330,7 @@ Line2 = createElementType(
                  ],
     )
 
-Line3 = createElementType(
+Line3 = ElementType(
     'line3', "A 3-node quadratic line segment",
     ndim = 1,
     vertices = [(0.0, 0.0, 0.0),
@@ -372,7 +340,7 @@ Line3 = createElementType(
     drawgl2faces = [('line2', [(0, 1), (1, 2)])],
     )
 
-Line4 = createElementType(
+Line4 = ElementType(
     'line4', "A 4-node cubic line segment",
     ndim = 1,
     vertices = [(0.0, 0.0, 0.0),
@@ -386,7 +354,7 @@ Line4 = createElementType(
 
 ######### 2D ###################
 
-Tri3 = createElementType(
+Tri3 = ElementType(
     'tri3', "A 3-node triangle",
     ndim = 2,
     vertices = [(0.0, 0.0, 0.0),
@@ -396,7 +364,7 @@ Tri3 = createElementType(
     edges = ('line2', [(0, 1), (1, 2), (2, 0)]),
     )
 
-Tri6 = createElementType(
+Tri6 = ElementType(
     'tri6', "A 6-node triangle",
     ndim = 2,
     vertices = [(0.0, 0.0, 0.0),
@@ -414,7 +382,7 @@ Tri6 = createElementType(
 
 Tri6.drawgl2edges = [Tri6.edges.selectNodes(i) for i in Line3.drawgl2faces]
 
-Quad4 = createElementType(
+Quad4 = ElementType(
     'quad4', "A 4-node quadrilateral",
     ndim = 2,
     vertices = [(0.0,  0.0, 0.0),
@@ -426,7 +394,7 @@ Quad4 = createElementType(
     drawgl2faces = [('tri3', [(0, 1, 3), (1, 2, 3)])],
     )
 
-Quad6 = createElementType(
+Quad6 = ElementType(
     'quad6', "A 6-node quadrilateral",
     ndim = 2,
     vertices = Coords.concatenate([
@@ -444,7 +412,7 @@ Quad6 = createElementType(
     drawgl2faces = [('tri3', [(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)])],
     )
 
-Quad8 = createElementType(
+Quad8 = ElementType(
     'quad8', "A 8-node quadratic quadrilateral",
     ndim = 2,
     vertices = Coords.concatenate([
@@ -463,7 +431,7 @@ Quad8 = createElementType(
 
 Quad8.drawgl2edges = [Quad8.edges.selectNodes(i) for i in Line3.drawgl2faces]
 
-Quad9 = createElementType(
+Quad9 = ElementType(
     'quad9', "A 9-node quadratic quadrilateral",
     ndim = 2,
     vertices = Coords.concatenate([
@@ -479,7 +447,7 @@ Quad9 = createElementType(
     )
 
 
-Quad12 = createElementType(
+Quad12 = ElementType(
     'quad12', "A 12-node cubic quadrilateral",
     ndim = 2,
     vertices = Coords.concatenate([
@@ -507,7 +475,7 @@ Quad12.drawgl2edges = [Quad12.edges.selectNodes(i) for i in Line4.drawgl2faces]
 
 ######### 3D ###################
 
-Tet4 = createElementType(
+Tet4 = ElementType(
     'tet4', "A 4-node tetrahedron",
     ndim = 3,
     vertices = [(0.0, 0.0, 0.0),
@@ -521,7 +489,7 @@ Tet4 = createElementType(
     )
 
 
-Tet10 = createElementType(
+Tet10 = ElementType(
     'tet10', "A 10-node tetrahedron",
     ndim = 3,
     vertices = Coords.concatenate([
@@ -541,7 +509,7 @@ Tet10 = createElementType(
 Tet10.drawgl2edges = [Tet10.edges.selectNodes(i) for i in Line3.drawgl2faces]
 
 
-Tet14 = createElementType(
+Tet14 = ElementType(
     'tet14', "A 14-node tetrahedron",
     ndim = 3,
     vertices = Coords.concatenate([
@@ -559,7 +527,7 @@ Tet14 = createElementType(
 Tet14.drawgl2edges = Tet10.drawgl2edges
 
 
-Tet15 = createElementType(
+Tet15 = ElementType(
     'tet15', "A 15-node tetrahedron",
     ndim = 3,
     vertices = Coords.concatenate([
@@ -574,7 +542,7 @@ Tet15 = createElementType(
 Tet15.drawgl2edges = Tet10.drawgl2edges
 
 
-Wedge6 = createElementType(
+Wedge6 = ElementType(
     'wedge6', "A 6-node wedge element",
     ndim = 3,
     vertices = Coords.concatenate([
@@ -593,7 +561,7 @@ Wedge6 = createElementType(
 Wedge6.drawgl2faces = [Wedge6.faces.selectNodes(i).removeDegenerate() for i in Quad4.drawgl2faces]
 
 
-Hex8 = createElementType(
+Hex8 = ElementType(
     'hex8', "An 8-node hexahedron",
     ndim = 3,
     vertices = [(0.0, 0.0, 0.0),
@@ -617,7 +585,7 @@ Hex8 = createElementType(
 Hex8.drawgl2faces = [Hex8.faces.selectNodes(i) for i in Quad4.drawgl2faces]
 
 
-Hex16 = createElementType(
+Hex16 = ElementType(
     'hex16', "A 16-node hexahedron",
     ndim = 3,
     vertices = Coords.concatenate([
@@ -646,7 +614,7 @@ Hex16.drawgl2edges = [Hex16.edges.selectNodes(i).removeDegenerate() for i in Lin
 Hex16.drawgl2faces = [Hex16.faces.selectNodes(i).removeDegenerate() for i in Quad8.drawgl2faces]
 
 
-Hex20 = createElementType(
+Hex20 = ElementType(
     'hex20', "A 20-node hexahedron",
     ndim = 3,
     vertices = Coords.concatenate([
@@ -676,7 +644,7 @@ Hex20.drawgl2faces = [Hex20.faces.selectNodes(i) for i in Quad8.drawgl2faces]
 # WE MIGHT SWITCH OTHER ELEMENTS TO THIS REGULAR SCHEME TOO
 # AND ADD THE RENUMBERING TO THE FE OUTPUT MODULES
 from pyformex.simple import regularGrid
-Hex27 = createElementType(
+Hex27 = ElementType(
     'hex27', "A 27-node hexahedron",
     ndim = 3,
     # !! Add swapaxes=False to silence warning
@@ -1015,7 +983,7 @@ Wedge6.degenerate = {
 # Some exotic elements not meant for Finite Element applications
 # Therefore we only have one of each, with minimal node sets
 
-Octa = createElementType(
+Octa = ElementType(
     'octa',
     """An octahedron: a regular polyhedron with 8 triangular faces.
 
@@ -1045,7 +1013,7 @@ Octa = createElementType(
 
 from pyformex.arraytools import golden_ratio as phi
 
-Icosa = createElementType(
+Icosa = ElementType(
     'icosa',
     """An icosahedron: a regular polyhedron with 20 triangular faces.
 
@@ -1113,11 +1081,11 @@ def elementType(eltype=None, nplex=None):
 
     Parameters
     ----------
-    eltype: :class:`ElementType` subclass | str | None
+    eltype: :class:`ElementType` | str | None
         The element type or name. If not provided and ``nplex`` is provided,
         the default element type for that plexitude will be used, if it exists.
-        If a name, it should be the name of one of the registered subclasses
-        of ElementType (case insensitive).
+        If a name, it should be the name of one of the existing ElementType
+        instances (case insensitive).
     nplex: int
         The :term:`plexitude` of the element. If provided and an eltype was
         provided, it should match the eltype plexitude. If no eltype was
@@ -1125,7 +1093,7 @@ def elementType(eltype=None, nplex=None):
 
     Returns
     -------
-    :class:`ElementType` subclass
+    :class:`ElementType`
         The ElementType matching the provided eltype and/or nplex
 
     Raises
@@ -1136,33 +1104,23 @@ def elementType(eltype=None, nplex=None):
     Examples
     --------
     >>> elementType('tri3')
-    <class 'pyformex.elements.Tri3'>
+    ElementType('Tri3')
     >>> elementType(nplex=2).name()
     'line2'
     >>> elementType('QUAD4')
-    <class 'pyformex.elements.Quad4'>
+    ElementType('Quad4')
     """
-    if isinstance(eltype, type) and issubclass(eltype, ElementType):
+    if isinstance(eltype, ElementType):
         return eltype
 
     if isinstance(eltype,str):
         eltype = eltype.lower()
-        if eltype in _registered_element_types:
-            return _registered_element_types[eltype]
+        if eltype in ElementType.register:
+            return ElementType.register[eltype]
 
     if eltype is None:
         if nplex in _default_eltype:
             return _default_eltype[nplex]
-
-    # if eltype == 'plex':
-    #     return "plex%d" % nplex
-
-    # try:
-    #     eltype = globals()[name.capitalize()]
-    #     if issubclass(eltype, ElementType):
-    #         return eltype
-    # except:
-    #     pass
 
     raise ValueError("No such element type: %s" % eltype)
 
@@ -1173,7 +1131,7 @@ def elementTypes(ndim=None):
     If a value is specified for ndim, only the elements with the matching
     dimensionality are returned.
     """
-    eltypes = list(_registered_element_types.values())
+    eltypes = list(ElementType.register.values())
     if ndim is not None:
         eltypes = [e for e in eltypes if e.ndim == ndim]
     return eltypes
@@ -1283,7 +1241,7 @@ class Elems(Connectivity):
             eltype = elementType(eltype,data.nplex())
         except Exception:
             raise ValueError("Not a valid eltype: %s" % eltype)
-        if not (isinstance(eltype, type) and issubclass(eltype, ElementType)):
+        if not isinstance(eltype, ElementType):
             raise ValueError("Not a valid eltype: %s" % eltype)
         if eltype.nplex() != data.nplex():
             raise ValueError("Data plexitude (%s) != eltype plexitude (%s)" %
@@ -1295,7 +1253,7 @@ class Elems(Connectivity):
     def __repr__(self):
         """String representation of an Elems"""
         res = np.ndarray.__repr__(self)
-        res = res.replace(')', ", eltype=%s)" % self.eltype.__name__)
+        res = res.replace(')', ", eltype=%s)" % self.eltype._name)
         return res
 
 
@@ -1394,7 +1352,7 @@ class Elems(Connectivity):
 
         Returns
         -------
-        hi: :class:``~connectivity.Connectivity`
+        hi: :class:`~connectivity.Connectivity`
             A Connecivity defining the original elements
             in function of the intermediate level ones.
         lo: :class:`Elems` | :class:`~connectivity.Connectivity`
