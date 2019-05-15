@@ -23,6 +23,17 @@
 ##
 #
 
+###
+#
+#  Problems:
+#  - mouse handling is broken
+#
+###
+
+
+
+
+
 """Rubik's cube
 ===============
 

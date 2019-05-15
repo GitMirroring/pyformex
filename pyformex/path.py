@@ -1109,8 +1109,9 @@ class Path(str):
         return sorted([Path(i) for i in glob.glob(self, recursive=recursive)])
 
 
-    def listTree(self, listdirs=False, topdown=True, sorted=False, excludedirs=[],
-                 excludefiles=[], includedirs=[], includefiles=[], symlinks=True):
+    def listTree(self, listdirs=False, topdown=True, sorted=False,
+                 excludedirs=[], excludefiles=[],
+                 includedirs=[], includefiles=[], symlinks=True):
         """
         List recursively all files matching some regular expressions.
 

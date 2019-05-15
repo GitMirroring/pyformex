@@ -21,6 +21,19 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
+###
+#
+#  Problems:
+#  - it blocks the pyFormex event loop, therefore invalid for execution
+#    as script or app
+#  - it does not timeout, therefore invalid for use as example
+#
+#  Considerations:
+#  - does it provide anything extra over pyFormex rendering?
+#
+###
+
 """renderVTK
 
 Create an interactive vtk window. Shows the correct sequence
@@ -36,12 +49,7 @@ _techniques =  ['vtk', 'rendering']
 from pyformex.gui.draw import *
 from pyformex.arraytools import checkArray
 
-
 vtk = None
-###
-#
-#  This gives a flaky user experience
-#
 
 def renderVTK(object, color=[0., 0., 0.], bkg=[1., 1., 1.]):
     """Display an objet in an interactive vtk render window.
