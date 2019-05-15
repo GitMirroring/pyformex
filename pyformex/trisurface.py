@@ -1346,7 +1346,7 @@ Quality: %s .. %s
         """
         n = self.avgVertexNormals()
         coordsNew = self.coords + n*distance
-        return TriSurface(coordsNew, self.getElems(), prop=self.prop)
+        return TriSurface(coordsNew, self.elems, prop=self.prop)
 
 
     def dualMesh(self, method='median'):

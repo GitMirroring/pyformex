@@ -952,8 +952,8 @@ class Mesh(Geometry):
 
         Returns
         -------
-        :class:`~connectivity.Connectivity`
-            The element Connectivity table (the :attr:`elems` attribute).
+        :class:`~elements.Elems`
+            The element connectivity table (the :attr:`elems` attribute).
 
         Notes
         -----
@@ -993,8 +993,8 @@ class Mesh(Geometry):
 
         Returns
         ------
-        :class:`~connectivity.Connectivity`
-            A connectivity table defining the uniaue element edges in function
+        :class:`~elements.Elems`
+            A connectivity table defining the unique element edges in function
             of the nodes.
             This is like ``self.getLowerEntities(1,unique=True)``, but
             the result is stored internally in the Mesh object so that
@@ -1010,7 +1010,7 @@ class Mesh(Geometry):
 
         Returns
         -------
-        :class:`~connectivity.Connectivity`
+        :class:`~elements.Elems`
             A connectivity table defining all the element faces in function
             of the nodes.
             This is like ``self.getLowerEntities(2,unique=True)``, but
@@ -1056,10 +1056,15 @@ class Mesh(Geometry):
     def getElemEdges(self):
         """Defines the elements in function of its edges.
 
-        This returns a Connectivity table with the elements defined in
-        function of the edges. It returns the equivalent of
-        ``self.elems.insertLevel(self.elType().getEntities(1))``
-        but as a side effect it also stores the definition of the edges
+        Returns
+        -------
+        :class:`~elements.Elems`
+            A connectivity table with the elements defined in
+            function of the edges.
+
+        Notes
+        -----
+        As a side effect, this also stores the definition of the edges
         and the returned element to edge connectivity in the attributes
         `edges`, resp. `elem_edges`.
         """
@@ -1069,15 +1074,56 @@ class Mesh(Geometry):
 
 
     def getFreeEntities(self, level=-1, return_indices=False):
-        """Return the border of the Mesh.
+        """Return the free entities of the specified level.
 
-        Returns a Connectivity table with the free entities of the
-        specified level of the Mesh. Free entities are entities
-        that are only connected to a single element.
+        Parameters
+        ----------
+        level: int
+            The :term:`level` of the entities to return. If negative,
+            it is a value relative to the level of the caller. If non-negative,
+            it specifies the absolute level.
+        return_indices: bool
+            If True, also returns an index array (nentities,2) for inverse
+            lookup of the higher entity (column 0) and its local
+            lower entity number (column 1).
 
-        If return_indices==True, also returns an (nentities,2) index
-        for inverse lookup of the higher entity (column 0) and its local
-        lower entity number (column 1).
+        Returns
+        -------
+        :class:`~elements.Elems`
+            A connectivity table with the free entities of the
+            specified level of the Mesh. Free entities are entities
+            that are only connected to a single element.
+
+        See Also
+        --------
+        getFreeEntitiesMesh: return the free entities as a Mesh
+        getBorder: return the free entities of the first lower level
+
+        Examples
+        --------
+        >>> M = Formex('3:.12.34').toMesh()
+        >>> print(M.report())
+        Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
+          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+          Size: [ 1.  1.  0.]
+          Area: 1.0
+          Coords: [[ 0.  0.  0.]
+                   [ 1.  0.  0.]
+                   [ 0.  1.  0.]
+                   [ 1.  1.  0.]]
+          Elems: [[0 1 3]
+                  [3 2 0]]
+        >>> M.getFreeEntities(1)
+        Elems([[0, 1],
+               [1, 3],
+               [3, 2],
+               [2, 0]], eltype=Line2)
+        >>> M.getFreeEntities(1,True)[1]
+        array([[0, 0],
+               [0, 1],
+               [1, 0],
+               [1, 1]])
+
         """
         hi, lo = self.elems.insertLevel(level)
         if hi.size == 0:
@@ -1090,13 +1136,10 @@ class Mesh(Geometry):
         ncon = (hiinv>=0).sum(axis=1)
         isbrd = (ncon<=1)   # < 1 should not occur
         brd = lo[isbrd]
-        #
-        if brd.eltype is None:
-            raise ValueError("THIS ERROR SHOULD NOT OCCUR! CONTACT MAINTAINERS!")
         if not return_indices:
             return brd
 
-        # return indices where the border elements come from
+        # also return indices where the border elements come from
         binv = hiinv[isbrd]
         enr = binv[binv >= 0]  # element number
         a = hi[enr]
@@ -1108,12 +1151,29 @@ class Mesh(Geometry):
     def getFreeEntitiesMesh(self, level=-1, compact=True):
         """Return a Mesh with lower entities.
 
-        Returns a Mesh representing the lower entities of the specified
-        level. If the Mesh has property numbers, the lower entities inherit
-        the property of the element to which they belong.
+        Parameters
+        ----------
+        level: int
+            The :term:`level` of the entities to return. If negative,
+            it is a value relative to the level of the caller. If non-negative,
+            it specifies the absolute level.
+        compact: bool
+            If True (default), the returned Mesh will be compacted. If False,
+            the returned Mesh will contain all the nodes present in the
+            input Mesh.
 
-        By default, the resulting Mesh is compacted. Compaction can be
-        switched off by setting `compact=False`.
+        Returns
+        -------
+        :class:`Mesh`
+            A Mesh containing the lower entities of the specified
+            level. If the Mesh has property numbers, the lower entities inherit
+            the property of the element to which they belong.
+
+        See Also
+        --------
+        getFreeEdgesMesh: return a Mesh with the free entities of the level 1
+        getBorderMesh: return the free entities Mesh of the first lower level
+
         """
         if self.prop is None:
             M = Mesh(self.coords, self.getFreeEntities(level=level))
@@ -1128,18 +1188,57 @@ class Mesh(Geometry):
         return M
 
 
+    def getFreeEdgesMesh(self, compact=True):
+        """Return a Mesh with the free edges.
+
+        Parameters
+        ----------
+        compact: bool
+            If True (default), the returned Mesh will be compacted. If False,
+            the returned Mesh will contain all the nodes present in the
+            input Mesh.
+
+        Returns
+        -------
+        :class:`Mesh`
+            A Mesh containing the free edges of the input Mesh.
+            If the input Mesh has property numbers, the edge elements inherit
+            the property of the element to which they belong.
+
+        See Also
+        --------
+        getFreeEntitiesMesh: return the free entities  Mesh of any lower level
+        getBorderMesh: return the free entities Mesh of level -1
+        """
+        return self.getFreeEntitiesMesh(level=1, compact=compact)
+
+
     def getBorder(self, return_indices=False):
         """Return the border of the Mesh.
 
-        This returns a Connectivity table with the border of the Mesh.
-        The border entities are of a lower hierarchical level than the
-        mesh itself. These entities become part of the border if they
-        are connected to only one element.
+        Border entities are the free entities of the first lower level.
 
-        If return_indices==True, it returns also an (nborder,2) index
-        for inverse lookup of the higher entity (column 0) and its local
-        border part number (column 1).
+        Parameters
+        ----------
+        return_indices: bool
+            If True, also returns an index array (nentities,2) for inverse
+            lookup of the higher entity (column 0) and its local
+            lower entity number (column 1).
 
+        Returns
+        -------
+        :class:`~elements.Elems`
+            A connectivity table with the border entities of the
+            specified level of the Mesh. Free entities are entities
+            that are only connected to a single element.
+
+        See Also
+        --------
+        getFreeEntities: return the free entities of any lower level
+        getBorderMesh: return the border as a Mesh
+
+        Notes
+        -----
         This is a convenient shorthand for ::
 
           self.getFreeEntities(level=-1,return_indices=return_indices)
@@ -1148,16 +1247,25 @@ class Mesh(Geometry):
 
 
     def getBorderMesh(self, compact=True):
-        """Return a Mesh with the border elements.
+        """Return a Mesh representing the border.
 
-        The returned Mesh is of the next lower hierarchical level and
-        contains all the free entitites of that level.
-        If the Mesh has property numbers, the border elements inherit
-        the property of the element to which they belong.
+        Parameters
+        ----------
+        compact: bool
+            If True (default), the returned Mesh will be compacted. If False,
+            the returned Mesh will contain all the nodes present in the
+            input Mesh.
 
-        By default, the resulting Mesh is compacted. Compaction can be
-        switched off by setting `compact=False`.
+        Returns
+        -------
+        :class:`Mesh`
+            A Mesh containing the border of the input Mesh. The level of the
+            Mesh is one less than that of the input Mesh.
+            If the input Mesh has property numbers, the border elements inherit
+            the property of the element to which they belong.
 
+        Notes
+        -----
         This is a convenient shorthand for ::
 
           self.getFreeEntitiesMesh(level=-1,compact=compact)
@@ -1169,36 +1277,48 @@ class Mesh(Geometry):
 
 
     def getBorderElems(self):
-        """Return the elements that are on the border of the Mesh.
+        """Find the elements that are touching the border of the Mesh.
 
-        This returns a list with the numbers of the elements that are on the
-        border of the Mesh. Elements are considered to be at the border if they
-        contain at least one complete element of the border Mesh (i.e. an
-        element of the first lower hierarchical level). Thus, in a volume Mesh,
-        elements only touching the border by a vertex or an edge are not
-        considered border elements.
+        Returns
+        -------
+        int array
+            A list of the numbers of the elements that fully contain at
+            least one of the elements of the border Mesh.
+            Thus, in a volume Mesh, elements only touching the border
+            by a vertex or an edge are not considered border elements.
         """
         brd, ind = self.getBorder(True)
         return unique(ind[:, 0])
 
 
     def getBorderNodes(self):
-        """Return the nodes that are on the border of the Mesh.
+        """Find the nodes that are on the border of the Mesh.
 
-        This returns a list with the numbers of the nodes that are on the
-        border of the Mesh.
+        Returns
+        -------
+        int array
+            A list of the numbers of the nodes that are on the
+            border of the Mesh.
         """
         brd = self.getBorder()
         return unique(brd)
 
 
     def peel(self, nodal=False):
-        """Return a Mesh with the border elements removed.
+        """Remove the border elements from a Mesh.
 
-        If nodal is True all elements connected to a border node are removed.
-        If nodal is False, it is a convenient shorthand for ::
+        Parameters
+        ----------
+        nodal: bool
+            If True, all elements connected to a border node are removed.
+            The default will only remove the elements returned by
+            :meth:`getBorderElems`.
 
-          self.cselect(self.getBorderElems())
+        Returns
+        -------
+        Mesh
+            A Mesh with the border elements removed.
+
         """
         if nodal:
             brd=self.connectedTo(self.getBorderNodes())
@@ -1207,34 +1327,28 @@ class Mesh(Geometry):
         return self.cselect(brd)
 
 
-    def getFreeEdgesMesh(self, compact=True):
-        """Return a Mesh with the free edge elements.
-
-        The returned Mesh is of the hierarchical level 1 (no mather what
-        the level of the parent Mesh is) and contains all the free entitites
-        of that level.
-        If the Mesh has property numbers, the border elements inherit
-        the property of the element to which they belong.
-
-        By default, the resulting Mesh is compacted. Compaction can be
-        switched off by setting `compact=False`.
-
-        This is a convenient shorthand for ::
-
-          self.getFreeEntitiesMesh(level=1,compact=compact)
-        """
-        return self.getFreeEntitiesMesh(level=1, compact=compact)
-
-
+    # TODO: the level parameter here seems useless: how does one know
+    # the indices of the lower level entities??
     @utils.warning("mesh_connectedTo")
     def connectedTo(self, entities, level=0):
-        """Select the elements connected to specific lower entities.
+        """Find the elements connected to specific lower entities.
 
-        `entities`: int or :term:`array_like`, int. Entity selector.
-        `level`: int. Entity level. Default 0 (nodes).
+        Parameters
+        ----------
+        entities: int or int :term:`array_like`.
+            The indices of the lower entities to which connection should
+            exist.
+        level: int
+            The :term:`level` of the entities to which connection should
+            exist. If negative, it is a value relative to the level of the
+            caller. If non-negative, it specifies the absolute level.
+            Default is 0 (nodes).
 
-        Returns a list of the numbers of the elements that contain at
-        least one of the specified lower entities.
+        Returns
+        -------
+        int array
+            A list of the numbers of the elements that contain at
+            least one of the specified lower entities.
         """
         if level == 0:
             elems = self.elems
@@ -1249,14 +1363,26 @@ class Mesh(Geometry):
 
 
     def adjacentTo(self, elements, level=0):
-        """Select the elements adjacent to the specified elements.
+        """Find the elements adjacent to the specified elements.
 
-        `elements`: int or :term:`array_like`, int. Element selector.
-        `level`: int. Entity level used to define adjacency. Default 0 (nodes).
+        Adjacent elements are elements that share some lower entity.
 
-        Returns a list of all the elements in the Mesh adjacent
-        to any of the specified elements. The adjacency is defined
-        over nodes, edges or faces, depending on the `level`.
+        Parameters
+        ----------
+        elements: int or int :term:`array_like`
+            Element numbers to find the adjacent elements for.
+        level: int
+            The :term:`level` of the entities used to define adjacency.
+            If negative, it is a value relative to the level of the
+            caller. If non-negative, it specifies the absolute level.
+            Default is 0 (nodes).
+
+        Returns
+        -------
+        int array
+            A list of the numbers of all the elements in the Mesh that are
+            adjacent to any of the specified elements.
+
         """
         if level == 0:
             elems = self.elems
@@ -1268,13 +1394,26 @@ class Mesh(Geometry):
     def reachableFrom(self, elements, level=0):
         """Select the elements reachable from the specified elements.
 
-        - `elements`: int or :term:`array_like`, int. Element selector.
-        - `level`: int. Specify how elements can be reached:
-          via node (0), edge (1) or face (2).
+        Elements are reachable if one can travel from one of the origin
+        elements to the target, by only following the specified level
+        of connections.
 
-        Returns a list of all the elements in the Mesh reachable from
-        any of the specified elements by walking over entities of the
-        specified level. The list will include the original set of elements.
+        Parameters
+        ----------
+        elements: int or int :term:`array_like`
+            Element number(s) from where to start the walk.
+        level: int
+            The :term:`level` of the entities used to define connections.
+            If negative, it is a value relative to the level of the
+            caller. If non-negative, it specifies the absolute level.
+            Default is 0 (nodes).
+
+        Returns
+        -------
+        int array
+            A list of the numbers of all the elements in the Mesh reachable
+            from any of the specified elements by walking over entities of the
+            specified level. The list will include the original set of elements.
         """
         return where(self.frontWalk(startat=elements, level=level, frontinc=0, partinc=1, maxval=1) == 0)[0]
 
@@ -3029,6 +3168,12 @@ class Mesh(Geometry):
     @utils.deprecated_by('Mesh.getLowerEntitiesSelector', 'Element.getEntities')
     def getLowerEntitiesSelector(self, level=-1):
         return self.elType().getEntities(level)
+
+
+    # 20190514
+    @utils.deprecated_by('Mesh.setType','Mesh.setEltype or Mesh.eltype assignment')
+    def setType(self, eltype):
+        return self.setEltype(eltype)
 
 
 ##########################################
