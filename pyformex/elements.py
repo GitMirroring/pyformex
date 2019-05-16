@@ -12,7 +12,6 @@
 ##  it under the terms of the GNU General Public License as published by
 ##  the Free Software Foundation, either version 3 of the License, or
 ##  (at your option) any later version.
-##
 ##  This program is distributed in the hope that it will be useful,
 ##  but WITHOUT ANY WARRANTY; without even the implied warranty of
 ##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -40,7 +39,12 @@ from pyformex.connectivity import Connectivity
 from collections import OrderedDict
 
 
+# A constant we use a lot
 e3 = 1./3.
+
+# A wrapper around the Connectivity constructor, to simplify element data input
+def Conn(data,eltype):
+    return Connectivity(data,eltype=eltype)
 
 
 class ElementType(object):
@@ -49,8 +53,14 @@ class ElementType(object):
     ElementType instances store all data that define a particular geometrical
     entity type and that can not be derived from the plexitude.
     The class is mostly a storage of provided (and sanitized) data.
-    All succesfully created elements are stored in a class-owned register,
-    from where they can be looked up by their name.
+    All succesfully created elements are stored in the class-owned
+    :attr:`register`, from where they can be looked up by their name.
+
+    Attributes
+    ----------
+    register: dict
+        A dict collecting all the generated ElementType instances with
+        their name in lower case as keys.
 
 
     Parameters
@@ -75,15 +85,39 @@ class ElementType(object):
         The natural coordinates of the nodes (nplex,3). This also defines
         the plexitude (the number of nodes) of the element and the local
         node numbering: range(nplex).
-    edges: int :term:`array_like`
-        A list of the edges of the element, each defined by 2 or 3 local
-        node numbers.
+    edges: Connectivity
+        A connectivity table listing the edges of the element with local
+        node numbers. The Connectivity should have a matching 'line?'
+        eltype. This parameter should be provided for all elements
+        with ``ndim > 1``, and should not be provided when ``ndim`` < 2.
+        The edges should be the conceptually correct edges of the element.
+        If the element has contains edges of different plexitudes, they
+        should be specified with the highest plexitude and degenerate
+        elements should be used for the lower plexitude edges.
     faces: int :term:`array_like`
         A list of faces, each defined by a list of minimum 3 node
         numbers.
     *kargs: keyword arguments
         Any other keyword arguments are stored in the ElementType as is.
         See below for some predefined values.
+    reversed: int :term:`array_like`
+        The order of the nodes for the reversed element.
+    drawgl2faces:
+        a list of faces to be drawn, if different from faces.
+        If defined, it will be used instead of the `faces` attribute to
+        draw the element. This can e.g. be used to draw approximate
+        representations for higher order elements for which there
+        is no correct drawing function.
+    drawgl2edges:
+        A list of edges to be drawn
+    conversions:
+        Defines possible strategies for conversion of the element
+        to other element types. It is a dictionary with the target element name
+        as key, and a list of actions as value. Each action in the list consists
+        of a tuple ( action, data ), where action is one of the action identifier
+        characters defined below, and data are the data needed for this action.
+    extruded:
+    degenerate:
 
 
     The vertices of the elements are defined in a unit space [0,1] in each
@@ -106,19 +140,6 @@ class ElementType(object):
       2-dimensional elements: ['tri3', 'tri6', 'quad4', 'quad6', 'quad8', 'quad9', 'quad12']
       3-dimensional elements: ['tet4', 'tet10', 'tet14', 'tet15', 'wedge6', 'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
 
-    Optional attributes:
-
-    - drawfaces: a list of faces to be drawn, if different from faces.
-      If defined, it will be used instead of the `faces` attribute to
-      draw the element. This can e.g. be used to draw approximate
-      representations for higher order elements for which there
-      is no correct drawing function.
-
-    - `conversions`: Defines possible strategies for conversion of the element
-      to other element types. It is a dictionary with the target element name
-      as key, and a list of actions as value. Each action in the list consists
-      of a tuple ( action, data ), where action is one of the action identifier
-      characters defined below, and data are the data needed for this action.
 
     Conversion actions:
 
@@ -150,22 +171,36 @@ class ElementType(object):
     # - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all
     #   directions
 
-    def __init__(self,name, doc, ndim, vertices, edges=('', []), faces=('', []), **kargs):
+    def __init__(self,name, doc, ndim, vertices, edges=None, faces=None, **kargs):
         name = name.capitalize()
         if name in ElementType.register:
             raise ValueError("Element type %s already exists" % name)
 
         self._name = name
         self.doc = str(doc)
-        self.ndim = int(ndim)
+        if ndim in range(4):
+           self.ndim = int(ndim)
+        else:
+            raise ValueError("ndim should be in range(4)")
         self.vertices = Coords(vertices)
-        self.edges = self._sanitize(edges)
-        self.faces = self._sanitize(faces)
+        if ndim > 1:
+            if (isinstance(edges,Connectivity) and
+                edges.eltype.startswith('line')):
+                self.edges = self._sanitize(edges)
+            else:
+                raise ValueError("Invalid edges data")
+            if ndim > 2:
+                self.faces = self._sanitize(faces)
 
         D = self.__dict__
-        for a in ['drawedges', 'drawedges2', 'drawfaces', 'drawfaces2', 'drawgl2edges', 'drawgl2faces']:
+        # sanitize these valid options
+        for a in ['drawgl2edges', 'drawgl2faces']:
             if a in kargs:
                 D[a] = [self._sanitize(e) for e in kargs[a]]
+                del kargs[a]
+        # reject these obsolete options
+        for a in ['drawedges', 'drawedges2', 'drawfaces', 'drawfaces2']:
+            if a in kargs:
                 del kargs[a]
 
         # other args are added as-is
@@ -313,86 +348,103 @@ class ElementType(object):
             self._name, self.ndim, self.nplex(), self.nedges(), self.nfaces())
 
 
-#####################################################
-# Define the collection of default pyFormex elements
+#############################################
+# The collection of default pyFormex elements
+#############################################
+
+##########
+# ndim = 0
+##########
 
 Point = ElementType(
     'point', "A single point",
     ndim = 0,
     vertices = [(0.0, 0.0, 0.0)],
-    )
+)
+
+##########
+# ndim = 1
+##########
 
 Line2 = ElementType(
     'line2', "A 2-node line segment",
     ndim = 1,
     vertices = [(0.0, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 ],
-    )
+                (1.0, 0.0, 0.0),
+    ],
+)
 
 Line3 = ElementType(
     'line3', "A 3-node quadratic line segment",
     ndim = 1,
     vertices = [(0.0, 0.0, 0.0),
-                 (0.5, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 ],
+                (0.5, 0.0, 0.0),
+                (1.0, 0.0, 0.0),
+    ],
     drawgl2faces = [('line2', [(0, 1), (1, 2)])],
-    )
+)
 
 Line4 = ElementType(
     'line4', "A 4-node cubic line segment",
     ndim = 1,
     vertices = [(0.0, 0.0, 0.0),
-                 (e3, 0.0, 0.0),
-                 (2*e3, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 ],
-    edges = ('line2', [(0, 2), (2, 3), (3, 1)]),
+                (e3, 0.0, 0.0),
+                (2*e3, 0.0, 0.0),
+                (1.0, 0.0, 0.0),
+    ],
     drawgl2faces = [('line2', [(0, 1), (1, 2), (2, 3)])],
-    )
+)
 
-######### 2D ###################
+##########
+# ndim = 2
+##########
+
+#############
+# Family: tri
+##
 
 Tri3 = ElementType(
     'tri3', "A 3-node triangle",
     ndim = 2,
     vertices = [(0.0, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 (0.0, 1.0, 0.0),
-                 ],
-    edges = ('line2', [(0, 1), (1, 2), (2, 0)]),
-    )
+                (1.0, 0.0, 0.0),
+                (0.0, 1.0, 0.0),
+    ],
+    edges = Conn([(0, 1), (1, 2), (2, 0)], 'line2'),
+)
 
 Tri6 = ElementType(
     'tri6', "A 6-node triangle",
     ndim = 2,
     vertices = [(0.0, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 (0.0, 1.0, 0.0),
-                 (0.5, 0.0, 0.0),
-                 (0.5, 0.5, 0.0),
-                 (0.0, 0.5, 0.0),
-                 ],
-    edges = ('line3', [(0, 3, 1), (1, 4, 2), (2, 5, 0)], ),
+                (1.0, 0.0, 0.0),
+                (0.0, 1.0, 0.0),
+                (0.5, 0.0, 0.0),
+                (0.5, 0.5, 0.0),
+                (0.0, 0.5, 0.0),
+    ],
+    edges = Conn([(0, 3, 1), (1, 4, 2), (2, 5, 0)], 'line3'),
     reversed = (2, 1, 0, 4, 3, 5),
-    drawfaces = [('tri3', [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)])],
     drawgl2faces = [('tri3', [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)])],
-    )
-
+    drawgl2edges = [('line2', [(0, 3), (3, 1), (1, 4), (4, 2), (2, 5), (5, 0)])],
+)
 Tri6.drawgl2edges = [Tri6.edges.selectNodes(i) for i in Line3.drawgl2faces]
+
+##############
+# Family: quad
+##
 
 Quad4 = ElementType(
     'quad4', "A 4-node quadrilateral",
     ndim = 2,
     vertices = [(0.0,  0.0, 0.0),
-                 (1.0,  0.0, 0.0),
-                 (1.0,  1.0, 0.0),
-                 (0.0,  1.0, 0.0),
-                 ],
-    edges = ('line2', [(0, 1), (1, 2), (2, 3), (3, 0)], ),
+                (1.0,  0.0, 0.0),
+                (1.0,  1.0, 0.0),
+                (0.0,  1.0, 0.0),
+    ],
+    edges = Conn([(0, 1), (1, 2), (2, 3), (3, 0)], 'line2'),
     drawgl2faces = [('tri3', [(0, 1, 3), (1, 2, 3)])],
-    )
+)
 
 Quad6 = ElementType(
     'quad6', "A 6-node quadrilateral",
@@ -400,17 +452,17 @@ Quad6 = ElementType(
     vertices = Coords.concatenate([
         Quad4.vertices,
         [(0.5,  0.0, 0.0),
-          (0.5,  1.0, 0.0),
-          ]]),
-    edges = ('line3', [(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)]),
+         (0.5,  1.0, 0.0),
+        ]]),
+    edges = Conn([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], 'line3'),
     reversed = (3, 2, 1, 0, 5, 4),
-    drawedges = [('line2', [(1, 2), (3, 0)]),
-                  ('line3', [(0, 4, 1), (2, 5, 3)])
-                  ],
-    drawfaces = [('quad4', [(0, 4, 5, 3), (2, 5, 4, 1)], )],
+    # drawedges = [('line2', [(1, 2), (3, 0)]),
+    #               ('line3', [(0, 4, 1), (2, 5, 3)])
+    #               ],
+    # drawfaces = [('quad4', [(0, 4, 5, 3), (2, 5, 4, 1)], )],
     drawgl2edges = [('line2', [(1, 2), (3, 0), (0, 4), (4, 1), (2, 5), (5, 3)])],
     drawgl2faces = [('tri3', [(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)])],
-    )
+)
 
 Quad8 = ElementType(
     'quad8', "A 8-node quadratic quadrilateral",
@@ -418,17 +470,16 @@ Quad8 = ElementType(
     vertices = Coords.concatenate([
         Quad4.vertices,
         [(0.5,  0.0, 0.0),
-          (1.0,  0.5, 0.0),
-          (0.5,  1.0, 0.0),
-          (0.0,  0.5, 0.0),
-          ]]),
-    edges = ('line3', [(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0), ]),
+         (1.0,  0.5, 0.0),
+         (0.5,  1.0, 0.0),
+         (0.0,  0.5, 0.0),
+        ]]),
+    edges = Conn([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], 'line3'),
     reversed = (3, 2, 1, 0, 6, 5, 4, 7),
-    drawfaces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]), ('quad4', [(4, 5, 6, 7)], )],
+    # drawfaces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]), ('quad4', [(4, 5, 6, 7)], )],
     drawfaces2 = [('quad8', [(0, 1, 2, 3, 4, 5, 6, 7)], )],
     drawgl2faces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6), (4, 5, 6), (4, 6, 7)])],
-    )
-
+)
 Quad8.drawgl2edges = [Quad8.edges.selectNodes(i) for i in Line3.drawgl2faces]
 
 Quad9 = ElementType(
@@ -437,15 +488,14 @@ Quad9 = ElementType(
     vertices = Coords.concatenate([
         Quad8.vertices,
         [(0.5,  0.5, 0.0),
-          ]]),
+        ]]),
     edges = Quad8.edges,
     reversed = (3, 2, 1, 0, 6, 5, 4, 7, 8),
-    drawfaces = [('quad4', [(0, 4, 8, 7), (1, 5, 8, 4), (2, 6, 8, 5), (3, 7, 8, 6)], )],
-    drawfaces2 = [('quad9', [(0, 1, 2, 3, 4, 5, 6, 7, 8)], )],
+    # drawfaces = [('quad4', [(0, 4, 8, 7), (1, 5, 8, 4), (2, 6, 8, 5), (3, 7, 8, 6)], )],
+    # drawfaces2 = [('quad9', [(0, 1, 2, 3, 4, 5, 6, 7, 8)], )],
     drawgl2edges = Quad8.drawgl2edges,
     drawgl2faces = [('tri3', [(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8), (2, 6, 8), (6, 3, 8), (3, 7, 8), (7, 0, 8)])],
-    )
-
+)
 
 Quad12 = ElementType(
     'quad12', "A 12-node cubic quadrilateral",
@@ -453,24 +503,24 @@ Quad12 = ElementType(
     vertices = Coords.concatenate([
         Quad4.vertices,
         [(e3,  0.0, 0.0),
-          (2*e3,  0.0, 0.0),
-          (1.0,   e3, 0.0),
-          (1.0, 2*e3, 0.0),
-          (2*e3,  1.0, 0.0),
-          (e3,  1.0, 0.0),
-          (0.0, 2*e3, 0.0),
-          (0.0,   e3, 0.0),
-          ]]),
-    edges = ('line4', [(0, 4, 5, 1), (1, 6, 7, 2), (2, 8, 9, 3), (3, 10, 11, 0), ]),
+         (2*e3,  0.0, 0.0),
+         (1.0,   e3, 0.0),
+         (1.0, 2*e3, 0.0),
+         (2*e3,  1.0, 0.0),
+         (e3,  1.0, 0.0),
+         (0.0, 2*e3, 0.0),
+         (0.0,   e3, 0.0),
+        ]]),
+    edges = Conn([(0, 4, 5, 1), (1, 6, 7, 2), (2, 8, 9, 3), (3, 10, 11, 0)],
+                 'line4'),
     reversed = (3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 11, 10),
-    drawfaces = [('tri3', [(0, 4, 11), (1, 6, 5), (2, 8, 7), (3, 10, 9),
-                           (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
-                           (4, 6, 8), (8, 10, 4)], )],
+    # drawfaces = [('tri3', [(0, 4, 11), (1, 6, 5), (2, 8, 7), (3, 10, 9),
+    #                        (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
+    #                        (4, 6, 8), (8, 10, 4)], )],
     drawgl2faces = [('tri3', [(0, 4, 11), (1, 6, 5), (2, 8, 7), (3, 10, 9),
-                           (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
-                           (4, 6, 8), (8, 10, 4)])],
-    )
-
+                              (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
+                              (4, 6, 8), (8, 10, 4)])],
+)
 Quad12.drawgl2edges = [Quad12.edges.selectNodes(i) for i in Line4.drawgl2faces]
 
 ######### 3D ###################
@@ -483,7 +533,7 @@ Tet4 = ElementType(
                  (0.0, 1.0, 0.0),
                  (0.0, 0.0, 1.0),
                  ],
-    edges = ('line2', [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)], ),
+    edges = Conn([(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)], 'line2'),
     faces = ('tri3', [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], ),
     reversed = (0, 1, 3, 2),
     )
@@ -501,11 +551,11 @@ Tet10 = ElementType(
           (0.0, 0.5, 0.5),
           (0.5, 0.0, 0.5),
           ]]),
-    edges = ('line3', [(0, 4, 1), (1, 7, 2), (2, 5, 0), (0, 6, 3), (1, 9, 3), (2, 8, 3)],),
+    edges = Conn([(0, 4, 1), (1, 7, 2), (2, 5, 0), (0, 6, 3), (1, 9, 3),
+                  (2, 8, 3)], 'line3'),
     faces = ('tri3', np.array([(0, 2, 1, 5, 7, 4), (0, 1, 3, 4, 9, 6), (0, 3, 2, 6, 8, 5), (1, 2, 3, 7, 8, 9)])[:, [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)]].reshape(-1, 3)),
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7),
     )
-
 Tet10.drawgl2edges = [Tet10.edges.selectNodes(i) for i in Line3.drawgl2faces]
 
 
@@ -523,7 +573,6 @@ Tet14 = ElementType(
     faces = ('tri3', np.array([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11), (0, 3, 2, 6, 8, 5, 12), (1, 2, 3, 2, 7, 8, 13)])[:, [(0, 3, 6), (3, 1, 6), (1, 4, 6), (4, 2, 6), (2, 5, 6), (5, 0, 6)]].reshape(-1, 3)),
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13),
     )
-
 Tet14.drawgl2edges = Tet10.drawgl2edges
 
 
@@ -538,7 +587,6 @@ Tet15 = ElementType(
     faces = Tet14.faces,
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13, 14),
     )
-
 Tet15.drawgl2edges = Tet10.drawgl2edges
 
 
@@ -551,13 +599,13 @@ Wedge6 = ElementType(
           (1.0, 0.0, 1.0),
           (0.0, 1.0, 1.0),
           ]]),
-    edges = ('line2', [(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5), (3, 4), (4, 5), (5, 3)], ),
+    edges = Conn([(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5), (3, 4),
+                  (4, 5), (5, 3)], 'line2'),
     faces = ('quad4', [(0, 2, 1, 1), (3, 4, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)], ),
     reversed = (3, 4, 5, 0, 1, 2),
-    drawfaces = [('tri3', [(0, 2, 1), (3, 4, 5)]),
-                  ('quad4', [(0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)], )],
+    # drawfaces = [('tri3', [(0, 2, 1), (3, 4, 5)]),
+    #               ('quad4', [(0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)], )],
     )
-
 Wedge6.drawgl2faces = [Wedge6.faces.selectNodes(i).removeDegenerate() for i in Quad4.drawgl2faces]
 
 
@@ -573,15 +621,14 @@ Hex8 = ElementType(
                  (1.0, 1.0, 1.0),
                  (0.0, 1.0, 1.0),
                  ],
-    edges = ('line2', [(0, 1), (1, 2), (2, 3), (3, 0),
-                       (4, 5), (5, 6), (6, 7), (7, 4),
-                       (0, 4), (1, 5), (2, 6), (3, 7)], ),
+    edges = Conn([(0, 1), (1, 2), (2, 3), (3, 0),
+                  (4, 5), (5, 6), (6, 7), (7, 4),
+                  (0, 4), (1, 5), (2, 6), (3, 7)], 'line2'),
     faces = ('quad4', [(0, 4, 7, 3), (1, 2, 6, 5),
                         (0, 1, 5, 4), (3, 7, 6, 2),
                         (0, 3, 2, 1), (4, 5, 6, 7)], ),
     reversed = (4, 5, 6, 7, 0, 1, 2, 3),
     )
-
 Hex8.drawgl2faces = [Hex8.faces.selectNodes(i) for i in Quad4.drawgl2faces]
 
 
@@ -599,17 +646,16 @@ Hex16 = ElementType(
          (0.5,  1.0, 1.0),
          (0.0,  0.5, 1.0),
          ]]),
-    edges = ('line3', [(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
-                        (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
-                        (0, 0, 4), (1, 1, 5), (2, 2, 6), (3, 3, 7)], ),
+    edges = Conn([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
+                  (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
+                  (0, 0, 4), (1, 1, 5), (2, 2, 6), (3, 3, 7)], 'line3'),
     faces = ('quad8', [(0, 4, 7, 3, 0, 15, 7, 11), (1, 2, 6, 5, 9, 2, 13, 5),
                         (0, 1, 5, 4, 8, 1, 12, 4), (3, 7, 6, 2, 3, 14, 6, 10),
                         (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)], ),
     reversed= (4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11),
-    drawedges = [Hex8.edges],
-    drawfaces = [Hex8.faces],
+    # drawedges = [Hex8.edges],
+    # drawfaces = [Hex8.faces],
     )
-
 Hex16.drawgl2edges = [Hex16.edges.selectNodes(i).removeDegenerate() for i in Line3.drawgl2faces]
 Hex16.drawgl2faces = [Hex16.faces.selectNodes(i).removeDegenerate() for i in Quad8.drawgl2faces]
 
@@ -624,17 +670,16 @@ Hex20 = ElementType(
          (1.0,  1.0, 0.5),
          (0.0,  1.0, 0.5)
          ]]),
-    edges = ('line3', [(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
-                       (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
-                       (0, 16, 4), (1, 17, 5), (2, 18, 6), (3, 19, 7)],),
+    edges = Conn([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
+                  (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
+                  (0, 16, 4), (1, 17, 5), (2, 18, 6), (3, 19, 7)], 'line3'),
     faces = ('quad8', [(0, 4, 7, 3, 16, 15, 19, 11), (1, 2, 6, 5, 9, 18, 13, 17),
                        (0, 1, 5, 4, 8, 17, 12, 16), (3, 7, 6, 2, 19, 14, 18, 10),
                        (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)], ),
     reversed = (4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11, 16, 17, 18, 19),
 )
-
-Hex20.drawfaces = [Hex20.faces.selectNodes(i) for i in Quad8.drawfaces]
-Hex20.drawfaces2 = [Hex20.faces]
+# Hex20.drawfaces = [Hex20.faces.selectNodes(i) for i in Quad8.drawfaces]
+# Hex20.drawfaces2 = [Hex20.faces]
 Hex20.drawgl2edges = [Hex20.edges.selectNodes(i) for i in Line3.drawgl2faces]
 Hex20.drawgl2faces = [Hex20.faces.selectNodes(i) for i in Quad8.drawgl2faces]
 
@@ -649,14 +694,14 @@ Hex27 = ElementType(
     ndim = 3,
     # !! Add swapaxes=False to silence warning
     vertices = regularGrid([0., 0., 0.], [1., 1., 1.], [2, 2, 2], swapaxes=False).reshape(-1, 3),
-    edges = ('line3', [(0, 1, 2), (6, 7, 8), (18, 19, 20), (24, 25, 26),
-                       (0, 3, 6), (2, 5, 8), (18, 21, 24), (20, 23, 26),
-                       (0, 9, 18), (2, 11, 20), (6, 15, 24), (8, 17, 26)],),
+    edges = Conn([(0, 1, 2), (6, 7, 8), (18, 19, 20), (24, 25, 26),
+                  (0, 3, 6), (2, 5, 8), (18, 21, 24), (20, 23, 26),
+                  (0, 9, 18), (2, 11, 20), (6, 15, 24), (8, 17, 26)], 'line3'),
     faces = ('quad9', [(0, 18, 24, 6, 9, 21, 15, 3, 12), (2, 8, 26, 20, 5, 17, 23, 11, 14),
                        (0, 2, 20, 18, 1, 11, 19, 9, 10), (6, 24, 26, 8, 15, 25, 17, 7, 16),
                        (0, 6, 8, 2, 3, 7, 5, 1, 4), (18, 20, 26, 24, 19, 23, 25, 21, 22), ],),
 )
-Hex27.drawfaces = [Hex27.faces.selectNodes(i) for i in Quad9.drawfaces]
+# Hex27.drawfaces = [Hex27.faces.selectNodes(i) for i in Quad9.drawfaces]
 Hex27.drawgl2edges = [Hex27.edges.selectNodes(i) for i in Line3.drawgl2faces]
 Hex27.drawgl2faces = [Hex27.faces.selectNodes(i) for i in Quad9.drawgl2faces]
 
@@ -1000,10 +1045,9 @@ Octa = ElementType(
                  (0.0, -1.0,  0.0),
                  (0.0,  0.0, -1.0),
                  ],
-    edges = ('line2', [(0, 1),  (1, 3), (3, 4), (4, 0),
-                        (0, 5),  (5, 3), (3, 2), (2, 0),
-                        (1, 2),  (2, 4), (4, 5), (5, 1),
-                        ], ),
+    edges = Conn([(0, 1),  (1, 3), (3, 4), (4, 0),
+                  (0, 5),  (5, 3), (3, 2), (2, 0),
+                  (1, 2),  (2, 4), (4, 5), (5, 1)], 'line2'),
     faces = ('tri3', [(0, 1, 2),  (1, 3, 2), (3, 4, 2), (4, 0, 2),
                        (1, 0, 5),  (3, 1, 5), (4, 3, 5), (0, 4, 5),
                        ], ),
@@ -1035,13 +1079,12 @@ Icosa = ElementType(
                  (-phi, 0.0, 1.0),
                  (-phi, 0.0, -1.0),
                  ],
-    edges = ('line2', [(0, 1),  (0, 8), (1, 8), (0, 10), (1, 10),
-                        (2, 3),  (2, 9), (3, 9), (2, 11), (3, 11),
-                        (4, 5),  (4, 0), (5, 0), (4, 2), (5, 2),
-                        (6, 7),  (6, 1), (7, 1), (6, 3), (7, 3),
-                        (8, 9),  (8, 4), (9, 4), (8, 6), (9, 6),
-                        (10, 11), (10, 5), (11, 5), (10, 7), (11, 7),
-                        ], ),
+    edges = Conn([(0, 1),  (0, 8), (1, 8), (0, 10), (1, 10),
+                  (2, 3),  (2, 9), (3, 9), (2, 11), (3, 11),
+                  (4, 5),  (4, 0), (5, 0), (4, 2), (5, 2),
+                  (6, 7),  (6, 1), (7, 1), (6, 3), (7, 3),
+                  (8, 9),  (8, 4), (9, 4), (8, 6), (9, 6),
+                  (10, 11), (10, 5), (11, 5), (10, 7), (11, 7)], 'line2'),
     faces = ('tri3', [(0, 1, 8),  (1, 0, 10),
                        (2, 3, 11), (3, 2, 9),
                        (4, 5, 0),  (5, 4, 2),
