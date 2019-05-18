@@ -46,18 +46,17 @@ from pyformex import olist
 colors = [black, blue, yellow, red]
 
 def showElement(eltype, options):
-    print(eltype)
     clear()
-    drawText("Element type: %s" %eltype, (100, 200), size=18, color=black)
-    el = elementType(eltype)
-    print(el)
+    M = Mesh(eltype=eltype)
+    print(M.eltype)
 
     if options['Show report']:
-        print(el.report())
+        print(M.report())
 
-    M = el.toMesh()
+    #drawText("Element type: %s" %eltype, (100, 200), size=18, color=black)
 
-    ndim = el.ndim
+    ndim = M.level()
+    print(ndim)
 
     if ndim == 3:
         view('iso')
@@ -90,8 +89,8 @@ def showElement(eltype, options):
     elif options['Draw as'] == 'Border':
         M = M.getBorderMesh()
 
-    draw(M.coords)  # ,color=None,wait=False)
-    drawNumbers(M.coords, color=None)
+    #draw(M.coords)  # ,color=None,wait=False)
+    #drawNumbers(M.coords, color=None)
 
 
     if options['Color setting'] == 'prop':

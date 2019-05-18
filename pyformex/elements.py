@@ -20,13 +20,21 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Definition of elements.
+"""Definition of elements for the :class:`~mesh.Mesh` model
 
-This modules allows for a consistent local numbering scheme of element
-connectivities throughout pyFormex.
+This modules provides local numbering schemes of element
+connectivities for :class:`~mesh.Mesh` models. It allows a consistent
+numbering throughout pyFormex.
 When interfacing with other programs, one should be aware
 that conversions may be necessary. Conversions to/from external programs
-should be done by the interface modules.
+are done by the interface modules.
+
+The module defines the :class:`ElementType` class and a whole slew of its
+instances, which are the element types used in pyFormex.
+Here is also the definition of the :class:`Elems` class, which is a
+specialisation of the :class:`~connectivity.Connectivity` using an
+ElementType instance as the eltype. The Elems class is one of the basic
+data holders in the :class:`Mesh` model.
 """
 from __future__ import absolute_import, division, print_function
 
@@ -37,14 +45,6 @@ from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 from collections import OrderedDict
-
-
-# A constant we use a lot
-e3 = 1./3.
-
-# A wrapper around the Connectivity constructor, to simplify element data input
-def Conn(data,eltype):
-    return Connectivity(data,eltype=eltype)
 
 
 class ElementType(object):
@@ -85,31 +85,49 @@ class ElementType(object):
         The natural coordinates of the nodes (nplex,3). This also defines
         the plexitude (the number of nodes) of the element and the local
         node numbering: range(nplex).
-    edges: Connectivity
+    edges: :class:`~connectivity.Connectivity`
         A connectivity table listing the edges of the element with local
-        node numbers. The Connectivity should have a matching 'line?'
-        eltype. This parameter should be provided for all elements
-        with ``ndim > 1``, and should not be provided when ``ndim`` < 2.
+        node numbers. The eltype of the Connectivity should be the name
+        of an ElementType instance of level 1.
+        *This parameter should be provided if and only if the element is
+        of level 2 or 3.*
         The edges should be the conceptually correct edges of the element.
-        If the element has contains edges of different plexitudes, they
+        If the element contains edges of different plexitudes, they
         should be specified with the highest plexitude and degenerate
         elements should be used for the lower plexitude edges.
-    faces: int :term:`array_like`
-        A list of faces, each defined by a list of minimum 3 node
-        numbers.
+    faces: :class:`~connectivity.Connectivity`
+        A connectivity table listing the faces of the element with local
+        node numbers. The eltype of the Connectivity should be the name
+        of an ElementType instance of level 2.
+        *This parameter should be provided if and only iff the element is
+        of level 3.*
+        The faces should be the conceptually correct faces of the element.
+        If the element contains faces of different plexitudes, they
+        should be specified with the highest plexitude and degenerate
+        elements should be used for the lower plexitude faces.
     *kargs: keyword arguments
         Any other keyword arguments are stored in the ElementType as is.
         See below for some predefined values.
     reversed: int :term:`array_like`
-        The order of the nodes for the reversed element.
-    drawgl2faces:
-        a list of faces to be drawn, if different from faces.
-        If defined, it will be used instead of the `faces` attribute to
-        draw the element. This can e.g. be used to draw approximate
-        representations for higher order elements for which there
-        is no correct drawing function.
-    drawgl2edges:
-        A list of edges to be drawn
+        The order of the nodes for the reversed element. Reversing a line
+        element reverses its parametric direction. Reversing a surface element
+        reverses the direction of the positive normal. Reversing a volume
+        element turns the element inside out (which could possibly be used
+        to represent holes in space).
+    drawgl2faces: :class:`~connectivity.Connectivity`
+        A connectivity defining the entities to be used in rendering
+        the element. This should only be provided if it the rendered geometry
+        should be different from the element itself or from the element
+        ``faces``. This is used to draw approximate renderings of elements
+        for which there is no correct functionality available: linear
+        approximations for higher order elements, triangular subdivisions
+        for quadrilaterals. Note that although the name suggests `faces`,
+        this connectivity can be of any level.
+    drawgl2edges: :class:`~connectivity.Connectivity`
+        A connectivity defining the entities to be used in `wire` rendering
+        of the element. This is like ``drawgl2faces`` but defines the edges
+        to be rendered in the wireframe and smoothwire and flatwire
+        rendering modes.
     conversions:
         Defines possible strategies for conversion of the element
         to other element types. It is a dictionary with the target element name
@@ -184,11 +202,7 @@ class ElementType(object):
             raise ValueError("ndim should be in range(4)")
         self.vertices = Coords(vertices)
         if ndim > 1:
-            if (isinstance(edges,Connectivity) and
-                edges.eltype.startswith('line')):
-                self.edges = self._sanitize(edges)
-            else:
-                raise ValueError("Invalid edges data")
+            self.edges = self._sanitize(edges)
             if ndim > 2:
                 self.faces = self._sanitize(faces)
 
@@ -196,7 +210,8 @@ class ElementType(object):
         # sanitize these valid options
         for a in ['drawgl2edges', 'drawgl2faces']:
             if a in kargs:
-                D[a] = [self._sanitize(e) for e in kargs[a]]
+                #print(kargs[a])
+                D[a] = self._sanitize(kargs[a])
                 del kargs[a]
         # reject these obsolete options
         for a in ['drawedges', 'drawedges2', 'drawfaces', 'drawfaces2']:
@@ -208,18 +223,21 @@ class ElementType(object):
 
         # register the element
         ElementType.register[name.lower()] = self
+        #print(self)
 
-    # TODO: remove this: just specify a Connectivity?
+    # TODO: remove this: just specify an Elems ?
     def _sanitize(self,ent):
-        # input is Connectivity or (eltype,table)
-        # output is Connectivity
-        if isinstance(ent, Connectivity):
+        # input is Elems or Connectivity or (table,eltype)
+        # output is Elems
+        if isinstance(ent, Elems):
+            return ent
+        elif isinstance(ent, Connectivity):
             if hasattr(ent, 'eltype'):
-                return ent
+                return Elems(ent,ent.eltype)
             else:
                 raise ValueError("Connectivity should have an element type")
         else:
-            return Connectivity(ent[1], eltype=ent[0])
+            return Elems(*ent)
 
 
     def nplex(self):
@@ -267,10 +285,10 @@ class ElementType(object):
             return Connectivity()
 
         if level == 0:
-            return Connectivity(np.arange(self.nplex()).reshape((-1, 1)), eltype='point')
+            return Elems(np.arange(self.nplex()).reshape((-1, 1)), eltype=Point)
 
         elif level == self.ndim:
-            return Connectivity(np.arange(self.nplex()).reshape((1, -1)), eltype=self)
+            return Elems(np.arange(self.nplex()).reshape((1, -1)), eltype=self)
 
         elif level == 1:
             return self.edges
@@ -293,16 +311,19 @@ class ElementType(object):
     def getElement(self):
         return self.getEntities(self.ndim)
 
-    def getDrawEdges(self, quadratic=False):
-        if not hasattr(self, 'drawgl2edges'):
-            self.drawgl2edges = self.getEdges().reduceDegenerate()
-        return self.drawgl2edges
-
     def getDrawFaces(self, quadratic=False):
-        """Returns the local connectivity for drawing the element's faces"""
+        """Return the local connectivity for drawing the element's faces"""
         if not hasattr(self, 'drawgl2faces'):
-            self.drawgl2faces = self.getFaces().reduceDegenerate()
+            self.drawgl2faces = self.getFaces()#.reduceDegenerate()
+        print("getDrawFaces %s: %s" % (self,self.drawgl2faces))
         return self.drawgl2faces
+
+    def getDrawEdges(self, quadratic=False):
+        """Return the local connectivity for drawing the element's edges"""
+        if not hasattr(self, 'drawgl2edges'):
+            self.drawgl2edges = self.getEdges()#.reduceDegenerate()
+        print("getDrawEdges %s: %s" % (self,self.drawgl2edges))
+        return self.drawgl2edges
 
     def toMesh(self):
         """Convert the element type to a Mesh.
@@ -348,9 +369,439 @@ class ElementType(object):
             self._name, self.ndim, self.nplex(), self.nedges(), self.nfaces())
 
 
-#############################################
+def elementType(eltype=None, nplex=None):
+    """Return the requested element type
+
+    Parameters
+    ----------
+    eltype: :class:`ElementType` | str | None
+        The element type or name. If not provided and ``nplex`` is provided,
+        the default element type for that plexitude will be used, if it exists.
+        If a name, it should be the name of one of the existing ElementType
+        instances (case insensitive).
+    nplex: int
+        The :term:`plexitude` of the element. If provided and an eltype was
+        provided, it should match the eltype plexitude. If no eltype was
+        provided, the default element type for this plexitude is returned.
+
+    Returns
+    -------
+    :class:`ElementType`
+        The ElementType matching the provided eltype and/or nplex
+
+    Raises
+    ------
+    ValueError
+       If neither ``name`` nor ``nplex`` can resolve into an element type.
+
+    Examples
+    --------
+    >>> elementType('tri3')
+    ElementType('Tri3')
+    >>> elementType(nplex=2).name()
+    'line2'
+    >>> elementType('QUAD4')
+    ElementType('Quad4')
+    """
+    if isinstance(eltype, ElementType):
+        return eltype
+
+    if isinstance(eltype,str):
+        eltype = eltype.lower()
+        if eltype in ElementType.register:
+            return ElementType.register[eltype]
+
+    if eltype is None:
+        if nplex in _default_eltype:
+            return _default_eltype[nplex]
+
+    raise ValueError("No such element type: %s" % eltype)
+
+
+#########################################################################
+##  Elems
+############
+
+
+class Elems(Connectivity):
+    """A Connectivity where the eltype is an ElementType subclass.
+
+    This is used to store the connectivity of a Mesh.
+
+
+    >>> C = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
+    >>> C
+    Elems([[0, 1, 2],
+           [0, 1, 3],
+           [0, 5, 3]], eltype=Tri3)
+    >>> sel = C.levelSelector(1)
+    >>> sel
+    Elems([[0, 1],
+           [1, 2],
+           [2, 0]], eltype=Line2)
+    >>> C.selectNodes(sel)
+    Elems([[0, 1],
+          [1, 2],
+          [2, 0],
+          [0, 1],
+          [1, 3],
+          [3, 0],
+          [0, 5],
+          [5, 3],
+          [3, 0]], eltype=Line2)
+    >>> C.selectNodes(Connectivity([[0,1],[0,2]],eltype='line2'))
+    Elems([[0, 1],
+           [0, 2],
+           [0, 1],
+           [0, 3],
+           [0, 5],
+           [0, 3]], eltype=Line2)
+    >>> C.selectNodes([[0,1],[0,2]])
+    Connectivity([[0, 1],
+                  [0, 2],
+                  [0, 1],
+                  [0, 3],
+                  [0, 5],
+                  [0, 3]])
+    >>> hi, lo = C.insertLevel(1)
+    >>> hi
+    Connectivity([[0, 1, 2],
+                  [0, 3, 4],
+                  [5, 6, 4]])
+    >>> lo
+    Elems([[0, 1],
+           [1, 2],
+           [2, 0],
+           [1, 3],
+           [3, 0],
+           [0, 5],
+           [5, 3]], eltype=Line2)
+    >>> hi, lo = C.insertLevel([[0,1],[1,2],[2,0]])
+    >>> hi
+    Connectivity([[0, 1, 2],
+                  [0, 3, 4],
+                  [5, 6, 4]])
+    >>> lo
+    Connectivity([[0, 1],
+                  [1, 2],
+                  [2, 0],
+                  [1, 3],
+                  [3, 0],
+                  [0, 5],
+                  [5, 3]])
+    >>> C = Elems([[0,1,2,3]],'quad4')
+    >>> hi, lo = C.insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+    >>> hi
+    Connectivity([[0, 1, 2, 2, 2]])
+    >>> lo
+    Connectivity([[0, 1, 2],
+                  [1, 2, 3],
+                  [0, 1, 1]])
+    """
+    def __new__(self, data, eltype):
+        """Create a new Elems"""
+        if not isinstance(data,Connectivity):
+            data = Connectivity(data=data, eltype=eltype)
+        try:
+            eltype = elementType(eltype,data.nplex())
+        except Exception:
+            raise
+#            raise ValueError("Not a valid eltype: %s" % eltype)
+        if not isinstance(eltype, ElementType):
+            raise ValueError("Not a valid eltype: %s" % eltype)
+        if eltype.nplex() != data.nplex():
+            raise ValueError("Data plexitude (%s) != eltype plexitude (%s)" %
+                             (data.nplex(),eltype.nplex()))
+        data.eltype = eltype
+        return data.view(self)
+
+
+    def __repr__(self):
+        """String representation of an Elems"""
+        res = np.ndarray.__repr__(self)
+        res = res.replace(')', ", eltype=%s)" % self.eltype._name)
+        return res
+
+
+    def levelSelector(self, level):
+        """Return a selector for lower level entities.
+
+        Parameters
+        ----------
+        level: int
+            An specifying one of the hierarchical levels of element
+            entities. See :meth:`Element.getEntities`.
+
+        Returns
+        -------
+        :class:`Elems`
+            A new Elems object with shape
+            ``(self.nelems*selector.nelems,selector.nplex)``.
+        """
+        sel = self.eltype.getEntities(level)
+        return Elems(sel,sel.eltype)
+
+
+    def selectNodes(self, selector):
+        """Return a Connectivity with subsets of the nodes.
+
+        Parameters
+        ----------
+        selector: int | int :term:`array_like`
+            A single int specifies a relative or absolute hierarchical level
+            of element entities (See the Element class). A 2-dim int array
+            selector is then constructed automatically from
+            ``self.eltype.getEntities(selector)``.
+
+            Else, it is a 2-dim int array like (often a
+            :class:`~connectivity.Connectivity` or another :class:`Elems`.
+            Each row of `selector` holds a list of the local node numbers that
+            should be retained in the new Connectivity table.
+
+            As an example, if the Elems is plex-3 representing triangles,
+            a selector [[0,1],[1,2],[2,0]] would extract the edges of the
+            triangle. The same would be obtained with ``selector=-1`` or
+            ``selector=1``.
+
+        Returns
+        -------
+        :class:`Elems` | :class:`~connectivity.Connectivity`
+            An Elems or Connectivity object with eltype equal to that of the
+            selector. This means that if the selector has an eltype that is
+            one of the elements defined in :mod:`elements`, the return type
+            will be Elems, else Connectivity.
+            The shape is ``(self.nelems*selector.nelems,selector.nplex)``.
+            Duplicate elements created by the selector are retained.
+        """
+        if at.isInt(selector):
+            selector = self.levelSelector(selector)
+        else:
+            selector = Connectivity(selector)
+        lo = Connectivity.selectNodes(self,selector)
+        clas = Elems if lo.eltype is not None else Connectivity
+        return clas(lo, eltype=lo.eltype)
+
+
+    def insertLevel(self, selector, permutations='all'):
+        """Insert an extra hierarchical level in a Connectivity table.
+
+        A Connectivity table identifies higher hierarchical entities in
+        function of lower ones. This method inserts an extra level in the
+        hierarchy.
+        For example, if you have volumes defined in function of points,
+        you can insert an intermediate level of edges, or faces.
+        Each element may generate multiple instances of the intermediate level.
+
+        Parameters
+        ----------
+        selector: int | int :term:`array_like`
+            A single int specifies a relative or absolute hierarchical level
+            of element entities (See the Element class). A 2-dim int array
+            selector is then constructed automatically from
+            ``self.eltype.getEntities(selector)``.
+
+            Else, it is a 2-dim int array like (often a
+            :class:`~connectivity.Connectivity` or another :class:`Elems`.
+            Each row of `selector` holds a list of the local node numbers that
+            should be retained in the new Connectivity table.
+        permutations: str
+            Defines which permutations of the row data are allowed while still
+            considering the rows equal. Equal rows in the intermediate level
+            are collapsed into single items. Possible values are:
+
+            - 'none': no permutations are allowed: rows must match the same date
+              at the same positions.
+            - 'roll': rolling is allowed. Rows that can be transformed into
+              each other by rolling are considered equal;
+            - 'all': any permutation of the same data will be considered an
+              equal row. This is the default.
+
+        Returns
+        -------
+        hi: :class:`~connectivity.Connectivity`
+            A Connecivity defining the original elements
+            in function of the intermediate level ones.
+        lo: :class:`Elems` | :class:`~connectivity.Connectivity`
+            An Elems or Connectivity object with eltype equal to that of the
+            selector. This means that if the selector has an eltype that is
+            one of the elements defined in :mod:`elements`, the return type
+            will be Elems, else Connectivity.
+
+        The resulting node numbering of the created intermediate entities
+        (the `lo` return value) respects the numbering order of the original
+        elements and the applied the selector, but in case of collapsing
+        duplicate rows, it is undefined which of the collapsed sequences is
+        returned.
+        Because the precise order of the data in the collapsed rows is lost,
+        it is in general not possible to restore the exact original table
+        from the two result tables.
+        See however :meth:`mesh.Mesh.getBorder` for an application where an
+        inverse operation is possible, because the border only contains
+        unique rows.
+
+        See also :meth:`mesh.Mesh.combine`, which is an almost inverse operation
+        for the general case, if the selector is complete.
+        The resulting rows may however be permutations of the original.
+        """
+        if at.isInt(selector):
+            selector = self.levelSelector(selector)
+        else:
+            selector = Connectivity(selector)
+        hi, lo = Connectivity.insertLevel(self,selector)
+        lo.eltype = selector.eltype
+        return hi, lo
+
+
+    def reduceDegenerate(self, target=None, return_indices=False):
+        """Reduce degenerate elements to lower plexitude elements.
+
+        This will try to reduce the degenerate elements of the Connectivity
+        to a lower plexitude. This is only possible if an element type
+        was set in the Connectivity. This function uses the data of
+        the Element database in :mod:`elements` to reduce certain element
+        types to other types depending on the kind of degeneracy.
+
+        Parameters
+        ----------
+        target: str, optional
+            Target element name. If provided, only reductions to that element
+            type are performed. Else, all the target element types for which
+            a reduction scheme is available, will be tried.
+        return_indices: bool, optional
+            If True, also returns the indices of the elements in the
+            input Connectivity that are contained in each of the parts.
+
+        Returns
+        -------
+        conn: list of Connectivity objects
+            A list of Connectivities of which the first one contains
+            the originally non-degenerate elements, the next one(s) contain
+            the reduced elements (per reduced element type) and the last one
+            contains elements that could not be reduced (may be absent).
+            In the following cases a list with only the original is returned:
+
+            - there are no degenerate elements in the Connectivity;
+            - the Connectivity does not have an element type;
+            - the element type of the Connectivity does not have any reduction
+              scheme defined.
+        ind: list of indices, optional
+            Only returned if ``return_indices`` is True: the indices of the
+            elements of ``self`` contained in each item in ``conn``.
+
+        Note
+        ----
+        If the Connectivity is part of a :class:`~mesh.Mesh`, you should
+        use the :meth:`mesh.Mesh.splitDegenerate` method instead, as that
+        will preserve the property numbers in the resulting Meshes.
+
+        The resulting reduced Connectivities may still be degenerate for
+        their own element type.
+
+        See Also
+        --------
+        mesh.Mesh.splitDegenerate: split mesh in non-degenerate and reduced
+
+        Examples
+        --------
+        >>> Connectivity([[0,1,2],[0,1,3]],eltype='line3').reduceDegenerate()
+        [Connectivity([[0, 1, 2],
+                      [0, 1, 3]], eltype='line3')]
+        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2]],eltype='line3')
+        >>> C.reduceDegenerate()
+        [Connectivity([[0, 1, 2],
+                      [0, 3, 2]], eltype='line3'), \
+        Connectivity([[0, 1]], eltype='line2')]
+        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2],[1,1,1],[0,0,2]],eltype='line3')
+        >>> C.reduceDegenerate()
+        [Connectivity([[0, 1, 2],
+                      [0, 3, 2]], eltype='line3'), \
+        Connectivity([[1, 1],
+                      [0, 2],
+                      [0, 1]], eltype='line2')]
+
+        >>> C.reduceDegenerate(return_indices=True)
+        ([Connectivity([[0, 1, 2],
+                      [0, 3, 2]], eltype='line3'), Connectivity([[1, 1],
+                      [0, 2],
+                      [0, 1]], eltype='line2')], \
+        [array([0, 2]), array([3, 4, 1])])
+        """
+        if self.eltype is None:
+           return [self]
+
+        eltype = elementType(self.eltype)
+        if not hasattr(eltype, 'degenerate'):
+            return [self]
+
+        degen = self.testDegenerate()
+        if not degen.any():
+            return [self]
+
+        # get all reductions for this eltype
+        strategies = eltype.degenerate
+
+        # if target, keep only those leading to target
+        if target is not None:
+            s = strategies.get(target, [])
+            if s:
+                strategies = {target: s}
+            else:
+                strategies = {}
+
+        if not strategies:
+            return [self]
+
+        # non-degenerate: keep
+        conn = [self[~degen]]
+        ind = [np.where(~degen)[0]]
+
+        # degenerate: reduce
+        e = self[degen]
+        i = np.where(degen)[0]
+
+        for totype in strategies:
+
+            ids = np.array([], dtype=at.Int)
+            elems = []
+
+            for conditions, selector in strategies[totype]:
+                cond = np.array(conditions)
+                w = (e[:, cond[:, 0]] == e[:, cond[:, 1]]).all(axis=1)
+                sel = np.where(w)[0]
+                if len(sel) > 0:
+                    elems.append(e[sel][:, selector])
+                    ids = np.concatenate([ids, i[sel]])
+                    # remove the reduced elems from e
+                    e = e[~w]
+                    i = i[~w]
+                    if e.nelems() == 0:
+                        break
+
+            if elems:
+                elems = np.concatenate(elems)
+                conn.append(Connectivity(elems, eltype=totype))
+                ind.append(ids)
+
+            if e.nelems() == 0:
+                break
+
+        if e.nelems() > 0:
+            conn.append(e)
+            ind.append(ids)
+
+        if return_indices:
+            return conn, ind
+        else:
+            return conn
+
+
+#######################################################################
 # The collection of default pyFormex elements
 #############################################
+
+
+# A constant we use a lot
+e3 = 1./3.
 
 ##########
 # ndim = 0
@@ -381,7 +832,7 @@ Line3 = ElementType(
                 (0.5, 0.0, 0.0),
                 (1.0, 0.0, 0.0),
     ],
-    drawgl2faces = [('line2', [(0, 1), (1, 2)])],
+    drawgl2faces = Elems([(0, 1), (1, 2)], Line2),
 )
 
 Line4 = ElementType(
@@ -392,7 +843,7 @@ Line4 = ElementType(
                 (2*e3, 0.0, 0.0),
                 (1.0, 0.0, 0.0),
     ],
-    drawgl2faces = [('line2', [(0, 1), (1, 2), (2, 3)])],
+    drawgl2faces = Elems([(0, 1), (1, 2), (2, 3)], Line2),
 )
 
 ##########
@@ -410,7 +861,7 @@ Tri3 = ElementType(
                 (1.0, 0.0, 0.0),
                 (0.0, 1.0, 0.0),
     ],
-    edges = Conn([(0, 1), (1, 2), (2, 0)], 'line2'),
+    edges = Elems([(0, 1), (1, 2), (2, 0)], Line2),
 )
 
 Tri6 = ElementType(
@@ -423,12 +874,12 @@ Tri6 = ElementType(
                 (0.5, 0.5, 0.0),
                 (0.0, 0.5, 0.0),
     ],
-    edges = Conn([(0, 3, 1), (1, 4, 2), (2, 5, 0)], 'line3'),
+    edges = Elems([(0, 3, 1), (1, 4, 2), (2, 5, 0)], Line3),
     reversed = (2, 1, 0, 4, 3, 5),
-    drawgl2faces = [('tri3', [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)])],
-    drawgl2edges = [('line2', [(0, 3), (3, 1), (1, 4), (4, 2), (2, 5), (5, 0)])],
+    drawgl2faces = Elems([(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)], Tri3),
+    drawgl2edges = Elems([(0, 3), (3, 1), (1, 4), (4, 2), (2, 5), (5, 0)], Line2),
 )
-Tri6.drawgl2edges = [Tri6.edges.selectNodes(i) for i in Line3.drawgl2faces]
+Tri6.drawgl2edges = Tri6.edges.selectNodes(Line3.drawgl2faces)
 
 ##############
 # Family: quad
@@ -442,8 +893,8 @@ Quad4 = ElementType(
                 (1.0,  1.0, 0.0),
                 (0.0,  1.0, 0.0),
     ],
-    edges = Conn([(0, 1), (1, 2), (2, 3), (3, 0)], 'line2'),
-    drawgl2faces = [('tri3', [(0, 1, 3), (1, 2, 3)])],
+    edges = Elems([(0, 1), (1, 2), (2, 3), (3, 0)], Line2),
+    drawgl2faces = Elems([(0, 1, 3), (1, 2, 3)], Tri3),
 )
 
 Quad6 = ElementType(
@@ -454,14 +905,15 @@ Quad6 = ElementType(
         [(0.5,  0.0, 0.0),
          (0.5,  1.0, 0.0),
         ]]),
-    edges = Conn([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], 'line3'),
+    edges = Elems([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], Line3),
     reversed = (3, 2, 1, 0, 5, 4),
     # drawedges = [('line2', [(1, 2), (3, 0)]),
     #               ('line3', [(0, 4, 1), (2, 5, 3)])
     #               ],
     # drawfaces = [('quad4', [(0, 4, 5, 3), (2, 5, 4, 1)], )],
-    drawgl2edges = [('line2', [(1, 2), (3, 0), (0, 4), (4, 1), (2, 5), (5, 3)])],
-    drawgl2faces = [('tri3', [(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)])],
+    drawgl2edges = Elems([(1, 2), (3, 0), (0, 4), (4, 1), (2, 5), (5, 3)],
+                         Line2),
+    drawgl2faces = Elems([(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)], Tri3),
 )
 
 Quad8 = ElementType(
@@ -474,13 +926,14 @@ Quad8 = ElementType(
          (0.5,  1.0, 0.0),
          (0.0,  0.5, 0.0),
         ]]),
-    edges = Conn([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], 'line3'),
+    edges = Elems([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], Line3),
     reversed = (3, 2, 1, 0, 6, 5, 4, 7),
     # drawfaces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]), ('quad4', [(4, 5, 6, 7)], )],
-    drawfaces2 = [('quad8', [(0, 1, 2, 3, 4, 5, 6, 7)], )],
-    drawgl2faces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6), (4, 5, 6), (4, 6, 7)])],
+    #drawfaces2 = [('quad8', [(0, 1, 2, 3, 4, 5, 6, 7)], )],
+    drawgl2faces = Elems([(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6),
+                          (4, 5, 6), (4, 6, 7)], Tri3),
 )
-Quad8.drawgl2edges = [Quad8.edges.selectNodes(i) for i in Line3.drawgl2faces]
+Quad8.drawgl2edges = Quad8.edges.selectNodes(Line3.drawgl2faces)
 
 Quad9 = ElementType(
     'quad9', "A 9-node quadratic quadrilateral",
@@ -494,7 +947,8 @@ Quad9 = ElementType(
     # drawfaces = [('quad4', [(0, 4, 8, 7), (1, 5, 8, 4), (2, 6, 8, 5), (3, 7, 8, 6)], )],
     # drawfaces2 = [('quad9', [(0, 1, 2, 3, 4, 5, 6, 7, 8)], )],
     drawgl2edges = Quad8.drawgl2edges,
-    drawgl2faces = [('tri3', [(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8), (2, 6, 8), (6, 3, 8), (3, 7, 8), (7, 0, 8)])],
+    drawgl2faces = Elems([(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8), (2, 6, 8),
+                          (6, 3, 8), (3, 7, 8), (7, 0, 8)], Tri3),
 )
 
 Quad12 = ElementType(
@@ -511,33 +965,36 @@ Quad12 = ElementType(
          (0.0, 2*e3, 0.0),
          (0.0,   e3, 0.0),
         ]]),
-    edges = Conn([(0, 4, 5, 1), (1, 6, 7, 2), (2, 8, 9, 3), (3, 10, 11, 0)],
-                 'line4'),
+    edges = Elems([(0, 4, 5, 1), (1, 6, 7, 2), (2, 8, 9, 3), (3, 10, 11, 0)],
+                  Line4),
     reversed = (3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 11, 10),
     # drawfaces = [('tri3', [(0, 4, 11), (1, 6, 5), (2, 8, 7), (3, 10, 9),
     #                        (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
     #                        (4, 6, 8), (8, 10, 4)], )],
-    drawgl2faces = [('tri3', [(0, 4, 11), (1, 6, 5), (2, 8, 7), (3, 10, 9),
-                              (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
-                              (4, 6, 8), (8, 10, 4)])],
+    drawgl2faces = Elems([(0, 4, 11), (1, 6, 5), (2, 8, 7), (3, 10, 9),
+                         (4, 5, 6), (6, 7, 8), (8, 9, 10), (10, 11, 4),
+                          (4, 6, 8), (8, 10, 4)], Tri3),
 )
-Quad12.drawgl2edges = [Quad12.edges.selectNodes(i) for i in Line4.drawgl2faces]
+Quad12.drawgl2edges = Quad12.edges.selectNodes(Line4.drawgl2faces)
 
 ######### 3D ###################
+
+#############
+# Family: tet
+##
 
 Tet4 = ElementType(
     'tet4', "A 4-node tetrahedron",
     ndim = 3,
-    vertices = [(0.0, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 (0.0, 1.0, 0.0),
-                 (0.0, 0.0, 1.0),
-                 ],
-    edges = Conn([(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)], 'line2'),
-    faces = ('tri3', [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], ),
+    vertices = Coords([(0.0, 0.0, 0.0),
+                       (1.0, 0.0, 0.0),
+                       (0.0, 1.0, 0.0),
+                       (0.0, 0.0, 1.0),
+    ]),
+    edges = Elems([(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)], Line2),
+    faces = Elems([(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], Tri3),
     reversed = (0, 1, 3, 2),
-    )
-
+)
 
 Tet10 = ElementType(
     'tet10', "A 10-node tetrahedron",
@@ -545,36 +1002,41 @@ Tet10 = ElementType(
     vertices = Coords.concatenate([
         Tet4.vertices,
         [(0.5, 0.0, 0.0),
-          (0.0, 0.5, 0.0),
-          (0.0, 0.0, 0.5),
-          (0.5, 0.5, 0.0),
-          (0.0, 0.5, 0.5),
-          (0.5, 0.0, 0.5),
-          ]]),
-    edges = Conn([(0, 4, 1), (1, 7, 2), (2, 5, 0), (0, 6, 3), (1, 9, 3),
-                  (2, 8, 3)], 'line3'),
-    faces = ('tri3', np.array([(0, 2, 1, 5, 7, 4), (0, 1, 3, 4, 9, 6), (0, 3, 2, 6, 8, 5), (1, 2, 3, 7, 8, 9)])[:, [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)]].reshape(-1, 3)),
+         (0.0, 0.5, 0.0),
+         (0.0, 0.0, 0.5),
+         (0.5, 0.5, 0.0),
+         (0.0, 0.5, 0.5),
+         (0.5, 0.0, 0.5),
+        ]]),
+    edges = Elems([(0, 4, 1), (1, 7, 2), (2, 5, 0), (0, 6, 3), (1, 9, 3),
+                   (2, 8, 3)], Line3),
+    faces = Elems(np.array([(0, 2, 1, 5, 7, 4), (0, 1, 3, 4, 9, 6),
+                            (0, 3, 2, 6, 8, 5), (1, 2, 3, 7, 8, 9)])[:, [
+                                (0, 3, 5), (3, 1, 4), (4, 2, 5),
+                                (3, 4, 5)]].reshape(-1, 3), Tri3),
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7),
-    )
-Tet10.drawgl2edges = [Tet10.edges.selectNodes(i) for i in Line3.drawgl2faces]
-
+)
+Tet10.drawgl2edges = Tet10.edges.selectNodes(Line3.drawgl2faces)
 
 Tet14 = ElementType(
     'tet14', "A 14-node tetrahedron",
     ndim = 3,
     vertices = Coords.concatenate([
         Tet10.vertices,
-        [(1./3., 1./3., 0.0),
-          (0.0, 1./3., 1./3.),
-          (1./3., 0.0, 1./3.),
-          (1./3., 1./3., 1./3.),
-          ]]),
+        [(e3, e3, 0.0),
+         (0.0, e3, e3),
+         (e3, 0.0, e3),
+         (e3, e3, e3),
+        ]]),
     edges = Tet10.edges,
-    faces = ('tri3', np.array([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11), (0, 3, 2, 6, 8, 5, 12), (1, 2, 3, 2, 7, 8, 13)])[:, [(0, 3, 6), (3, 1, 6), (1, 4, 6), (4, 2, 6), (2, 5, 6), (5, 0, 6)]].reshape(-1, 3)),
+    faces = Elems(
+        np.array([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11),
+                  (0, 3, 2, 6, 8, 5, 12), (1, 2, 3, 2, 7, 8, 13)])[:, [
+                      (0, 3, 6), (3, 1, 6), (1, 4, 6), (4, 2, 6), (2, 5, 6),
+                      (5, 0, 6)]].reshape(-1, 3), Tri3),
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13),
-    )
-Tet14.drawgl2edges = Tet10.drawgl2edges
-
+    drawgl2edges = Tet10.drawgl2edges,
+)
 
 Tet15 = ElementType(
     'tet15', "A 15-node tetrahedron",
@@ -582,13 +1044,16 @@ Tet15 = ElementType(
     vertices = Coords.concatenate([
         Tet14.vertices,
         [(0.25, 0.25, 0.25),
-          ]]),
+        ]]),
     edges = Tet10.edges,
     faces = Tet14.faces,
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13, 14),
-    )
-Tet15.drawgl2edges = Tet10.drawgl2edges
+    drawgl2edges = Tet10.drawgl2edges,
+)
 
+###############
+# Family: wedge
+##
 
 Wedge6 = ElementType(
     'wedge6', "A 6-node wedge element",
@@ -596,41 +1061,44 @@ Wedge6 = ElementType(
     vertices = Coords.concatenate([
         Tri3.vertices,
         [(0.0, 0.0, 1.0),
-          (1.0, 0.0, 1.0),
-          (0.0, 1.0, 1.0),
-          ]]),
-    edges = Conn([(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5), (3, 4),
-                  (4, 5), (5, 3)], 'line2'),
-    faces = ('quad4', [(0, 2, 1, 1), (3, 4, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)], ),
+         (1.0, 0.0, 1.0),
+         (0.0, 1.0, 1.0),
+        ]]),
+    edges = Elems([(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5), (3, 4),
+                   (4, 5), (5, 3)], 'line2'),
+    faces = Elems([(0, 2, 1, 1), (3, 4, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4),
+                   (0, 3, 5, 2)], Quad4),
     reversed = (3, 4, 5, 0, 1, 2),
     # drawfaces = [('tri3', [(0, 2, 1), (3, 4, 5)]),
     #               ('quad4', [(0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)], )],
-    )
-Wedge6.drawgl2faces = [Wedge6.faces.selectNodes(i).removeDegenerate() for i in Quad4.drawgl2faces]
+)
+Wedge6.drawgl2faces = Wedge6.faces.selectNodes(Quad4.drawgl2faces).removeDegenerate()
 
+#############
+# Family: hex
+##
 
 Hex8 = ElementType(
     'hex8', "An 8-node hexahedron",
     ndim = 3,
-    vertices = [(0.0, 0.0, 0.0),
-                 (1.0, 0.0, 0.0),
-                 (1.0, 1.0, 0.0),
-                 (0.0, 1.0, 0.0),
-                 (0.0, 0.0, 1.0),
-                 (1.0, 0.0, 1.0),
-                 (1.0, 1.0, 1.0),
-                 (0.0, 1.0, 1.0),
-                 ],
-    edges = Conn([(0, 1), (1, 2), (2, 3), (3, 0),
-                  (4, 5), (5, 6), (6, 7), (7, 4),
-                  (0, 4), (1, 5), (2, 6), (3, 7)], 'line2'),
-    faces = ('quad4', [(0, 4, 7, 3), (1, 2, 6, 5),
-                        (0, 1, 5, 4), (3, 7, 6, 2),
-                        (0, 3, 2, 1), (4, 5, 6, 7)], ),
+    vertices = Coords([
+        (0.0, 0.0, 0.0),
+        (1.0, 0.0, 0.0),
+        (1.0, 1.0, 0.0),
+        (0.0, 1.0, 0.0),
+        (0.0, 0.0, 1.0),
+        (1.0, 0.0, 1.0),
+        (1.0, 1.0, 1.0),
+        (0.0, 1.0, 1.0), ]),
+    edges = Elems([(0, 1), (1, 2), (2, 3), (3, 0),
+                   (4, 5), (5, 6), (6, 7), (7, 4),
+                   (0, 4), (1, 5), (2, 6), (3, 7)], Line2),
+    faces = Elems([(0, 4, 7, 3), (1, 2, 6, 5),
+                   (0, 1, 5, 4), (3, 7, 6, 2),
+                   (0, 3, 2, 1), (4, 5, 6, 7)], Quad4),
     reversed = (4, 5, 6, 7, 0, 1, 2, 3),
-    )
-Hex8.drawgl2faces = [Hex8.faces.selectNodes(i) for i in Quad4.drawgl2faces]
-
+)
+Hex8.drawgl2faces = Hex8.faces.selectNodes(Quad4.drawgl2faces)
 
 Hex16 = ElementType(
     'hex16', "A 16-node hexahedron",
@@ -645,20 +1113,20 @@ Hex16 = ElementType(
          (1.0,  0.5, 1.0),
          (0.5,  1.0, 1.0),
          (0.0,  0.5, 1.0),
-         ]]),
-    edges = Conn([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
+        ]]),
+    edges = Elems([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
                   (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
-                  (0, 0, 4), (1, 1, 5), (2, 2, 6), (3, 3, 7)], 'line3'),
-    faces = ('quad8', [(0, 4, 7, 3, 0, 15, 7, 11), (1, 2, 6, 5, 9, 2, 13, 5),
-                        (0, 1, 5, 4, 8, 1, 12, 4), (3, 7, 6, 2, 3, 14, 6, 10),
-                        (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)], ),
+                   (0, 0, 4), (1, 1, 5), (2, 2, 6), (3, 3, 7)], Line3),
+    faces = Elems([(0, 4, 7, 3, 0, 15, 7, 11), (1, 2, 6, 5, 9, 2, 13, 5),
+                   (0, 1, 5, 4, 8, 1, 12, 4), (3, 7, 6, 2, 3, 14, 6, 10),
+                   (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)],
+                  Quad8),
     reversed= (4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11),
-    # drawedges = [Hex8.edges],
-    # drawfaces = [Hex8.faces],
-    )
-Hex16.drawgl2edges = [Hex16.edges.selectNodes(i).removeDegenerate() for i in Line3.drawgl2faces]
-Hex16.drawgl2faces = [Hex16.faces.selectNodes(i).removeDegenerate() for i in Quad8.drawgl2faces]
-
+    drawedges = Hex8.edges,
+    drawfaces = Hex8.faces,
+)
+Hex16.drawgl2edges = Hex16.edges.selectNodes(Line3.drawgl2faces).removeDegenerate()
+Hex16.drawgl2faces = Hex16.faces.selectNodes(Quad8.drawgl2faces).removeDegenerate()
 
 Hex20 = ElementType(
     'hex20', "A 20-node hexahedron",
@@ -669,19 +1137,19 @@ Hex20 = ElementType(
          (1.0,  0.0, 0.5),
          (1.0,  1.0, 0.5),
          (0.0,  1.0, 0.5)
-         ]]),
-    edges = Conn([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
-                  (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
-                  (0, 16, 4), (1, 17, 5), (2, 18, 6), (3, 19, 7)], 'line3'),
-    faces = ('quad8', [(0, 4, 7, 3, 16, 15, 19, 11), (1, 2, 6, 5, 9, 18, 13, 17),
-                       (0, 1, 5, 4, 8, 17, 12, 16), (3, 7, 6, 2, 19, 14, 18, 10),
-                       (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)], ),
-    reversed = (4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11, 16, 17, 18, 19),
+        ]]),
+    edges = Elems([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
+                   (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
+                   (0, 16, 4), (1, 17, 5), (2, 18, 6), (3, 19, 7)], Line3),
+    faces = Elems([(0, 4, 7, 3, 16, 15, 19, 11), (1, 2, 6, 5, 9, 18, 13, 17),
+                   (0, 1, 5, 4, 8, 17, 12, 16), (3, 7, 6, 2, 19, 14, 18, 10),
+                   (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)],
+                  Quad8),
+    reversed = (4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11, 16, 17,
+                18, 19),
 )
-# Hex20.drawfaces = [Hex20.faces.selectNodes(i) for i in Quad8.drawfaces]
-# Hex20.drawfaces2 = [Hex20.faces]
-Hex20.drawgl2edges = [Hex20.edges.selectNodes(i) for i in Line3.drawgl2faces]
-Hex20.drawgl2faces = [Hex20.faces.selectNodes(i) for i in Quad8.drawgl2faces]
+Hex20.drawgl2edges = Hex20.edges.selectNodes(Line3.drawgl2faces)
+Hex20.drawgl2faces = Hex20.faces.selectNodes(Quad8.drawgl2faces)
 
 
 
@@ -693,20 +1161,98 @@ Hex27 = ElementType(
     'hex27', "A 27-node hexahedron",
     ndim = 3,
     # !! Add swapaxes=False to silence warning
-    vertices = regularGrid([0., 0., 0.], [1., 1., 1.], [2, 2, 2], swapaxes=False).reshape(-1, 3),
-    edges = Conn([(0, 1, 2), (6, 7, 8), (18, 19, 20), (24, 25, 26),
+    vertices = regularGrid([0., 0., 0.], [1., 1., 1.], [2, 2, 2],
+                           swapaxes=False).reshape(-1, 3),
+    edges = Elems([(0, 1, 2), (6, 7, 8), (18, 19, 20), (24, 25, 26),
                   (0, 3, 6), (2, 5, 8), (18, 21, 24), (20, 23, 26),
-                  (0, 9, 18), (2, 11, 20), (6, 15, 24), (8, 17, 26)], 'line3'),
-    faces = ('quad9', [(0, 18, 24, 6, 9, 21, 15, 3, 12), (2, 8, 26, 20, 5, 17, 23, 11, 14),
-                       (0, 2, 20, 18, 1, 11, 19, 9, 10), (6, 24, 26, 8, 15, 25, 17, 7, 16),
-                       (0, 6, 8, 2, 3, 7, 5, 1, 4), (18, 20, 26, 24, 19, 23, 25, 21, 22), ],),
+                   (0, 9, 18), (2, 11, 20), (6, 15, 24), (8, 17, 26)], Line3),
+    faces = Elems([(0, 18, 24, 6, 9, 21, 15, 3, 12),
+                   (2, 8, 26, 20, 5, 17, 23, 11, 14),
+                   (0, 2, 20, 18, 1, 11, 19, 9, 10),
+                   (6, 24, 26, 8, 15, 25, 17, 7, 16),
+                   (0, 6, 8, 2, 3, 7, 5, 1, 4),
+                   (18, 20, 26, 24, 19, 23, 25, 21, 22)], Quad9),
 )
-# Hex27.drawfaces = [Hex27.faces.selectNodes(i) for i in Quad9.drawfaces]
-Hex27.drawgl2edges = [Hex27.edges.selectNodes(i) for i in Line3.drawgl2faces]
-Hex27.drawgl2faces = [Hex27.faces.selectNodes(i) for i in Quad9.drawgl2faces]
+Hex27.drawgl2edges = Hex27.edges.selectNodes(Line3.drawgl2faces)
+Hex27.drawgl2faces = Hex27.faces.selectNodes(Quad9.drawgl2faces)
+
+
+##########################################################
+# Some exotic elements not meant for Finite Element applications
+# Therefore we only have one of each, with minimal node sets
+
+Octa = ElementType(
+    'octa',
+    """An octahedron: a regular polyhedron with 8 triangular faces.
+
+    nfaces = 8, nedges = 12, nvertices = 6
+
+    All the faces are equilateral triangles.
+    All points of the octahedron lie on a sphere with unit radius.
+    """,
+    ndim = 3,
+    vertices = [(1.0,  0.0,  0.0),
+                 (0.0,  1.0,  0.0),
+                 (0.0,  0.0,  1.0),
+                 (-1.0,  0.0,  0.0),
+                 (0.0, -1.0,  0.0),
+                 (0.0,  0.0, -1.0),
+                 ],
+    edges = Elems([(0, 1),  (1, 3), (3, 4), (4, 0),
+                  (0, 5),  (5, 3), (3, 2), (2, 0),
+                  (1, 2),  (2, 4), (4, 5), (5, 1)], 'line2'),
+    faces = Elems([(0, 1, 2),  (1, 3, 2), (3, 4, 2), (4, 0, 2),
+                   (1, 0, 5),  (3, 1, 5), (4, 3, 5), (0, 4, 5)], Tri3),
+    reversed = (3, 1, 2, 0, 4, 5),
+)
+
+
+from pyformex.arraytools import golden_ratio as phi
+
+Icosa = ElementType(
+    'icosa',
+    """An icosahedron: a regular polyhedron with 20 triangular faces.
+
+    nfaces = 20, nedges = 30, nvertices = 12
+
+    All points of the icosahedron lie on a sphere with unit radius.
+    """,
+    ndim = 3,
+    vertices = Coords([(0.0, 1.0, phi),
+                       (0.0, -1.0, phi),
+                       (0.0, 1.0, -phi),
+                       (0.0, -1.0, -phi),
+                       (1.0, phi, 0.0),
+                       (-1.0, phi, 0.0),
+                       (1.0, -phi, 0.0),
+                       (-1.0, -phi, 0.0),
+                       (phi, 0.0, 1.0),
+                       (phi, 0.0, -1.0),
+                       (-phi, 0.0, 1.0),
+                       (-phi, 0.0, -1.0),
+    ]),
+    edges = Elems([(0, 1),  (0, 8), (1, 8), (0, 10), (1, 10),
+                  (2, 3),  (2, 9), (3, 9), (2, 11), (3, 11),
+                  (4, 5),  (4, 0), (5, 0), (4, 2), (5, 2),
+                  (6, 7),  (6, 1), (7, 1), (6, 3), (7, 3),
+                  (8, 9),  (8, 4), (9, 4), (8, 6), (9, 6),
+                  (10, 11), (10, 5), (11, 5), (10, 7), (11, 7)], 'line2'),
+    faces = Elems([(0, 1, 8),  (1, 0, 10),
+                   (2, 3, 11), (3, 2, 9),
+                   (4, 5, 0),  (5, 4, 2),
+                   (6, 7, 3),  (7, 6, 1),
+                   (8, 9, 4),  (9, 8, 6),
+                   (10, 11, 7), (11, 10, 5),
+                   (0, 8, 4),  (1, 6, 8),
+                   (0, 5, 10), (1, 10, 7),
+                   (2, 11, 5), (3, 7, 11),
+                   (2, 4, 9),  (3, 9, 6)], Tri3),
+    reversed = (2, 3, 0, 1, 4, 5, 6, 7, 9, 8, 11, 10),
+)
 
 ######################################################################
-########## element type conversions ##################################
+# element type conversions
+##########################
 
 _dev_doc_ = """Element type conversion
 
@@ -1024,81 +1570,6 @@ Wedge6.degenerate = {
     }
 
 
-##########################################################
-# Some exotic elements not meant for Finite Element applications
-# Therefore we only have one of each, with minimal node sets
-
-Octa = ElementType(
-    'octa',
-    """An octahedron: a regular polyhedron with 8 triangular faces.
-
-    nfaces = 8, nedges = 12, nvertices = 6
-
-    All the faces are equilateral triangles.
-    All points of the octahedron lie on a sphere with unit radius.
-    """,
-    ndim = 3,
-    vertices = [(1.0,  0.0,  0.0),
-                 (0.0,  1.0,  0.0),
-                 (0.0,  0.0,  1.0),
-                 (-1.0,  0.0,  0.0),
-                 (0.0, -1.0,  0.0),
-                 (0.0,  0.0, -1.0),
-                 ],
-    edges = Conn([(0, 1),  (1, 3), (3, 4), (4, 0),
-                  (0, 5),  (5, 3), (3, 2), (2, 0),
-                  (1, 2),  (2, 4), (4, 5), (5, 1)], 'line2'),
-    faces = ('tri3', [(0, 1, 2),  (1, 3, 2), (3, 4, 2), (4, 0, 2),
-                       (1, 0, 5),  (3, 1, 5), (4, 3, 5), (0, 4, 5),
-                       ], ),
-    reversed = (3, 1, 2, 0, 4, 5),
-    )
-
-
-from pyformex.arraytools import golden_ratio as phi
-
-Icosa = ElementType(
-    'icosa',
-    """An icosahedron: a regular polyhedron with 20 triangular faces.
-
-    nfaces = 20, nedges = 30, nvertices = 12
-
-    All points of the icosahedron lie on a sphere with unit radius.
-    """,
-    ndim = 3,
-    vertices = [(0.0, 1.0, phi),
-                 (0.0, -1.0, phi),
-                 (0.0, 1.0, -phi),
-                 (0.0, -1.0, -phi),
-                 (1.0, phi, 0.0),
-                 (-1.0, phi, 0.0),
-                 (1.0, -phi, 0.0),
-                 (-1.0, -phi, 0.0),
-                 (phi, 0.0, 1.0),
-                 (phi, 0.0, -1.0),
-                 (-phi, 0.0, 1.0),
-                 (-phi, 0.0, -1.0),
-                 ],
-    edges = Conn([(0, 1),  (0, 8), (1, 8), (0, 10), (1, 10),
-                  (2, 3),  (2, 9), (3, 9), (2, 11), (3, 11),
-                  (4, 5),  (4, 0), (5, 0), (4, 2), (5, 2),
-                  (6, 7),  (6, 1), (7, 1), (6, 3), (7, 3),
-                  (8, 9),  (8, 4), (9, 4), (8, 6), (9, 6),
-                  (10, 11), (10, 5), (11, 5), (10, 7), (11, 7)], 'line2'),
-    faces = ('tri3', [(0, 1, 8),  (1, 0, 10),
-                       (2, 3, 11), (3, 2, 9),
-                       (4, 5, 0),  (5, 4, 2),
-                       (6, 7, 3),  (7, 6, 1),
-                       (8, 9, 4),  (9, 8, 6),
-                       (10, 11, 7), (11, 10, 5),
-                       (0, 8, 4),  (1, 6, 8),
-                       (0, 5, 10), (1, 10, 7),
-                       (2, 11, 5), (3, 7, 11),
-                       (2, 4, 9),  (3, 9, 6),
-                       ], ),
-    reversed = (2, 3, 0, 1, 4, 5, 6, 7, 9, 8, 11, 10),
-    )
-
 
 # list of default element type per plexitude
 _default_eltype = {
@@ -1117,55 +1588,6 @@ _default_facetype = {
     8: 'quad8',
     9: 'quad9',
     }
-
-
-def elementType(eltype=None, nplex=None):
-    """Return the requested element type
-
-    Parameters
-    ----------
-    eltype: :class:`ElementType` | str | None
-        The element type or name. If not provided and ``nplex`` is provided,
-        the default element type for that plexitude will be used, if it exists.
-        If a name, it should be the name of one of the existing ElementType
-        instances (case insensitive).
-    nplex: int
-        The :term:`plexitude` of the element. If provided and an eltype was
-        provided, it should match the eltype plexitude. If no eltype was
-        provided, the default element type for this plexitude is returned.
-
-    Returns
-    -------
-    :class:`ElementType`
-        The ElementType matching the provided eltype and/or nplex
-
-    Raises
-    ------
-    ValueError
-       If neither ``name`` nor ``nplex`` can resolve into an element type.
-
-    Examples
-    --------
-    >>> elementType('tri3')
-    ElementType('Tri3')
-    >>> elementType(nplex=2).name()
-    'line2'
-    >>> elementType('QUAD4')
-    ElementType('Quad4')
-    """
-    if isinstance(eltype, ElementType):
-        return eltype
-
-    if isinstance(eltype,str):
-        eltype = eltype.lower()
-        if eltype in ElementType.register:
-            return ElementType.register[eltype]
-
-    if eltype is None:
-        if nplex in _default_eltype:
-            return _default_eltype[nplex]
-
-    raise ValueError("No such element type: %s" % eltype)
 
 
 def elementTypes(ndim=None):
@@ -1194,239 +1616,6 @@ def printElementTypes(lower=False):
     print("Available Element Types:")
     for ndim in range(4):
         print("  %s-dimensional elements: %s" % (ndim, elementNames(ndim)))
-
-
-#########################################################################
-##  Elems
-############
-
-
-class Elems(Connectivity):
-    """A Connectivity where the eltype is an ElementType subclass.
-
-    This is used to store the connectivity of a Mesh.
-
-
-    >>> C = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
-    >>> C
-    Elems([[0, 1, 2],
-           [0, 1, 3],
-           [0, 5, 3]], eltype=Tri3)
-    >>> sel = C.levelSelector(1)
-    >>> sel
-    Elems([[0, 1],
-           [1, 2],
-           [2, 0]], eltype=Line2)
-    >>> C.selectNodes(sel)
-    Elems([[0, 1],
-          [1, 2],
-          [2, 0],
-          [0, 1],
-          [1, 3],
-          [3, 0],
-          [0, 5],
-          [5, 3],
-          [3, 0]], eltype=Line2)
-    >>> C.selectNodes(Connectivity([[0,1],[0,2]],eltype='line2'))
-    Elems([[0, 1],
-           [0, 2],
-           [0, 1],
-           [0, 3],
-           [0, 5],
-           [0, 3]], eltype=Line2)
-    >>> C.selectNodes([[0,1],[0,2]])
-    Connectivity([[0, 1],
-                  [0, 2],
-                  [0, 1],
-                  [0, 3],
-                  [0, 5],
-                  [0, 3]])
-    >>> hi, lo = C.insertLevel(1)
-    >>> hi
-    Connectivity([[0, 1, 2],
-                  [0, 3, 4],
-                  [5, 6, 4]])
-    >>> lo
-    Elems([[0, 1],
-           [1, 2],
-           [2, 0],
-           [1, 3],
-           [3, 0],
-           [0, 5],
-           [5, 3]], eltype=Line2)
-    >>> hi, lo = C.insertLevel([[0,1],[1,2],[2,0]])
-    >>> hi
-    Connectivity([[0, 1, 2],
-                  [0, 3, 4],
-                  [5, 6, 4]])
-    >>> lo
-    Connectivity([[0, 1],
-                  [1, 2],
-                  [2, 0],
-                  [1, 3],
-                  [3, 0],
-                  [0, 5],
-                  [5, 3]])
-    >>> C = Elems([[0,1,2,3]],'quad4')
-    >>> hi, lo = C.insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
-    >>> hi
-    Connectivity([[0, 1, 2, 2, 2]])
-    >>> lo
-    Connectivity([[0, 1, 2],
-                  [1, 2, 3],
-                  [0, 1, 1]])
-    """
-    def __new__(self, data, eltype):
-        """Create a new Elems"""
-        if not isinstance(data,Connectivity):
-            data = Connectivity(data=data, eltype=eltype)
-        try:
-            eltype = elementType(eltype,data.nplex())
-        except Exception:
-            raise ValueError("Not a valid eltype: %s" % eltype)
-        if not isinstance(eltype, ElementType):
-            raise ValueError("Not a valid eltype: %s" % eltype)
-        if eltype.nplex() != data.nplex():
-            raise ValueError("Data plexitude (%s) != eltype plexitude (%s)" %
-                             (data.nplex(),eltype.nplex()))
-        data.eltype = eltype
-        return data.view(self)
-
-
-    def __repr__(self):
-        """String representation of an Elems"""
-        res = np.ndarray.__repr__(self)
-        res = res.replace(')', ", eltype=%s)" % self.eltype._name)
-        return res
-
-
-    def levelSelector(self, level):
-        """Return a selector for lower level entities.
-
-        Parameters
-        ----------
-        level: int
-            An specifying one of the hierarchical levels of element
-            entities. See :meth:`Element.getEntities`.
-
-        Returns
-        -------
-        :class:`Elems`
-            A new Elems object with shape
-            ``(self.nelems*selector.nelems,selector.nplex)``.
-        """
-        sel = self.eltype.getEntities(level)
-        return Elems(sel,sel.eltype)
-
-
-    def selectNodes(self, selector):
-        """Return a Connectivity with subsets of the nodes.
-
-        Parameters
-        ----------
-        selector: int | int :term:`array_like`
-            A single int specifies a relative or absolute hierarchical level
-            of element entities (See the Element class). A 2-dim int array
-            selector is then constructed automatically from
-            ``self.eltype.getEntities(selector)``.
-
-            Else, it is a 2-dim int array like (often a
-            :class:`~connectivity.Connectivity` or another :class:`Elems`.
-            Each row of `selector` holds a list of the local node numbers that
-            should be retained in the new Connectivity table.
-
-            As an example, if the Elems is plex-3 representing triangles,
-            a selector [[0,1],[1,2],[2,0]] would extract the edges of the
-            triangle. The same would be obtained with ``selector=-1`` or
-            ``selector=1``.
-
-        Returns
-        -------
-        :class:`Elems` | :class:`~connectivity.Connectivity`
-            An Elems or Connectivity object with eltype equal to that of the
-            selector. This means that if the selector has an eltype that is
-            one of the elements defined in :mod:`elements`, the return type
-            will be Elems, else Connectivity.
-            The shape is ``(self.nelems*selector.nelems,selector.nplex)``.
-            Duplicate elements created by the selector are retained.
-        """
-        if at.isInt(selector):
-            selector = self.levelSelector(selector)
-        else:
-            selector = Connectivity(selector)
-        lo = Connectivity.selectNodes(self,selector)
-        clas = Elems if lo.eltype is not None else Connectivity
-        return clas(lo, eltype=lo.eltype)
-
-
-    def insertLevel(self, selector, permutations='all'):
-        """Insert an extra hierarchical level in a Connectivity table.
-
-        A Connectivity table identifies higher hierarchical entities in
-        function of lower ones. This method inserts an extra level in the
-        hierarchy.
-        For example, if you have volumes defined in function of points,
-        you can insert an intermediate level of edges, or faces.
-        Each element may generate multiple instances of the intermediate level.
-
-        Parameters
-        ----------
-        selector: int | int :term:`array_like`
-            A single int specifies a relative or absolute hierarchical level
-            of element entities (See the Element class). A 2-dim int array
-            selector is then constructed automatically from
-            ``self.eltype.getEntities(selector)``.
-
-            Else, it is a 2-dim int array like (often a
-            :class:`~connectivity.Connectivity` or another :class:`Elems`.
-            Each row of `selector` holds a list of the local node numbers that
-            should be retained in the new Connectivity table.
-        permutations: str
-            Defines which permutations of the row data are allowed while still
-            considering the rows equal. Equal rows in the intermediate level
-            are collapsed into single items. Possible values are:
-
-            - 'none': no permutations are allowed: rows must match the same date
-              at the same positions.
-            - 'roll': rolling is allowed. Rows that can be transformed into
-              each other by rolling are considered equal;
-            - 'all': any permutation of the same data will be considered an
-              equal row. This is the default.
-
-        Returns
-        -------
-        hi: :class:`~connectivity.Connectivity`
-            A Connecivity defining the original elements
-            in function of the intermediate level ones.
-        lo: :class:`Elems` | :class:`~connectivity.Connectivity`
-            An Elems or Connectivity object with eltype equal to that of the
-            selector. This means that if the selector has an eltype that is
-            one of the elements defined in :mod:`elements`, the return type
-            will be Elems, else Connectivity.
-
-        The resulting node numbering of the created intermediate entities
-        (the `lo` return value) respects the numbering order of the original
-        elements and the applied the selector, but in case of collapsing
-        duplicate rows, it is undefined which of the collapsed sequences is
-        returned.
-        Because the precise order of the data in the collapsed rows is lost,
-        it is in general not possible to restore the exact original table
-        from the two result tables.
-        See however :meth:`mesh.Mesh.getBorder` for an application where an
-        inverse operation is possible, because the border only contains
-        unique rows.
-
-        See also :meth:`mesh.Mesh.combine`, which is an almost inverse operation
-        for the general case, if the selector is complete.
-        The resulting rows may however be permutations of the original.
-        """
-        if at.isInt(selector):
-            selector = self.levelSelector(selector)
-        else:
-            selector = Connectivity(selector)
-        hi, lo = Connectivity.insertLevel(self,selector)
-        lo.eltype = selector.eltype
-        return hi, lo
 
 
 # End
