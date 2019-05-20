@@ -36,12 +36,13 @@ from pyformex import utils
 utils.warn('The plugins.mesh_ext module is deprecated and will be removed in future. If you need any of its functionality, ask the developers to port it to some other module.')
 
 ##############################################################################
-from pyformex.elements import _default_eltype
+from pyformex.elements import ElementType
 
 # If any of these functions is useful, they should be incorporated in elements
 
 # This is incorrect and insecure
-linearElements = [_default_eltype[k].name() for k in _default_eltype]  # ['line2','tri3','quad4','tet4','wedge6','hex8']
+# BV: Not sure what this should be??
+linearElements = [e.name() for e in ElementType.default.values()] # ['line2','tri3','quad4','tet4','wedge6','hex8']
 
 # This does not work for all elements
 def elNameLinear(elname):

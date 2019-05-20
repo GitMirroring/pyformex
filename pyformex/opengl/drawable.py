@@ -38,7 +38,7 @@ from pyformex.opengl.texture import Texture
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
-from pyformex.elements import elementType, _default_eltype
+from pyformex.elements import ElementType
 from pyformex import geomtools as gt
 from pyformex import arraytools as at
 from pyformex import utils
@@ -595,12 +595,12 @@ class Actor(BaseActor):
             if eltype is None:
                 if obj.nplex() <= 4:
                     # Set default eltype
-                    eltype = _default_eltype[obj.nplex()]
+                    eltype = ElementType.default[obj.nplex()]
 
                 else:
                     raise ValueError("Drawing of Formex with undefined element type and plexitude > 4 is not supported yet")
 
-        self.eltype = elementType(eltype)
+        self.eltype = ElementType.get(eltype)
 
         self.drawable = []
         self.children = []

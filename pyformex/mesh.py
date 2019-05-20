@@ -49,7 +49,7 @@ from pyformex import arraytools as at
 from pyformex.coords import *
 from pyformex.formex import Formex
 from pyformex.connectivity import Connectivity
-from pyformex.elements import elementType, Elems
+from pyformex.elements import ElementType, Elems
 from pyformex.geometry import Geometry
 
 
@@ -280,7 +280,7 @@ class Mesh(Geometry):
 
             else:
                 # Create unit Mesh of specified type
-                el = elementType(eltype)
+                el = ElementType.get(eltype)
                 coords = el.vertices
                 elems = el.getElement()
 
@@ -541,7 +541,7 @@ class Mesh(Geometry):
                 # We acknowledge this eltype, even if it is also stored
                 # in elems. This makes the restore also work for older projects
                 # where eltype was not in elems.
-                elems.eltype = elementType(state['eltype'])
+                elems.eltype = ElementType.get(state['eltype'])
             # Do not store the eltype in the Mesh anymore
             del state['eltype']
         else:
@@ -552,7 +552,7 @@ class Mesh(Geometry):
             else:
                 # Try to set elems eltype from plexitude
                 try:
-                    elems.eltype = elementType(nplex=elems.nplex())
+                    elems.eltype = ElementType.get(nplex=elems.nplex())
                 except:
                     raise ValueError("I can not restore a Mesh without eltype")
         self.__dict__.update(state)

@@ -974,7 +974,7 @@ def _vtkClipper(self, vtkif, insideout):
     find a way to use only this.
     This functions should not be used by the user.
     """
-    from pyformex.elements import Tet4, _default_eltype
+    from pyformex.elements import Tet4, ElementType
 
     if self.elType().ndim <= 2:
         vtkobj = convert2VPD(self)
@@ -999,8 +999,8 @@ def _vtkClipper(self, vtkif, insideout):
         if self.elType().ndim == 3 and ul == 4:
             eltype = Tet4
         else:
-            if ul in _default_eltype.keys():
-                eltype = _default_eltype[ul]
+            if ul in ElementType.default:
+                eltype = ElementType.default[ul]
             else:
                 raise ValueError('Unexpected element type: please report it to developers!')
 

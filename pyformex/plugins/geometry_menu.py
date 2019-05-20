@@ -38,7 +38,6 @@ from pyformex import filewrite
 from pyformex import simple
 
 from pyformex.geomfile import GeometryFile
-from pyformex.elements import elementType
 
 from pyformex.gui import menu
 from pyformex.gui.draw import *
@@ -1028,13 +1027,13 @@ def convertMesh():
         return
 
     meshes = [named(n) for n in selection.names]
-    eltypes = {m.elName() for m in meshes}
-    print("eltypes in selected meshes: %s" % eltypes)
+    eltypes = {m.elType() for m in meshes}
+    print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
         warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
         return
     if len(eltypes) == 1:
-        fromtype = elementType(eltypes.pop())
+        fromtype = eltypes.pop()
         choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions]
         if len(choices) == 0:
             warning("Sorry, can not convert a %s mesh"%fromtype)

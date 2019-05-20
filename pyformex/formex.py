@@ -553,9 +553,9 @@ class Formex(Geometry):
         >>> Formex('l:1234',eltype='line2').elType()
         ElementType('Line2')
         """
-        from pyformex.elements import elementType
+        from pyformex.elements import ElementType
         if self.eltype is not None:
-            return elementType(self.eltype)
+            return ElementType.get(self.eltype,self.nplex())
         else:
             return None
 

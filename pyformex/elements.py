@@ -48,19 +48,13 @@ from collections import OrderedDict
 
 
 class ElementType(object):
-    """Element types for Mesh models.
+    """Element types for :class:`Mesh` models.
 
     ElementType instances store all data that define a particular geometrical
     entity type and that can not be derived from the plexitude.
     The class is mostly a storage of provided (and sanitized) data.
     All succesfully created elements are stored in the class-owned
     :attr:`register`, from where they can be looked up by their name.
-
-    Attributes
-    ----------
-    register: dict
-        A dict collecting all the generated ElementType instances with
-        their name in lower case as keys.
 
 
     Parameters
@@ -85,20 +79,22 @@ class ElementType(object):
         The natural coordinates of the nodes (nplex,3). This also defines
         the plexitude (the number of nodes) of the element and the local
         node numbering: range(nplex).
-    edges: :class:`~connectivity.Connectivity`
+        The vertices of the elements are usually defined in a unit space
+        [0,1] in each axis direction.
+    edges: :class:`Elems`
         A connectivity table listing the edges of the element with local
-        node numbers. The eltype of the Connectivity should be the name
-        of an ElementType instance of level 1.
+        node numbers. The eltype of the Elems should be an ElementType
+        instance of level 1.
         *This parameter should be provided if and only if the element is
         of level 2 or 3.*
         The edges should be the conceptually correct edges of the element.
         If the element contains edges of different plexitudes, they
         should be specified with the highest plexitude and degenerate
         elements should be used for the lower plexitude edges.
-    faces: :class:`~connectivity.Connectivity`
+    faces: :class:`Elems`
         A connectivity table listing the faces of the element with local
-        node numbers. The eltype of the Connectivity should be the name
-        of an ElementType instance of level 2.
+        node numbers. The eltype of the Elems should be an ElementType
+        instance of level 2.
         *This parameter should be provided if and only iff the element is
         of level 3.*
         The faces should be the conceptually correct faces of the element.
@@ -106,15 +102,17 @@ class ElementType(object):
         should be specified with the highest plexitude and degenerate
         elements should be used for the lower plexitude faces.
     *kargs: keyword arguments
-        Any other keyword arguments are stored in the ElementType as is.
-        See below for some predefined values.
+        Other keyword arguments are stored in the ElementType as is.
+        These can also be set after initialization by direct assignment
+        to the instance's attribute. Below are some predefined values
+        used by pyFormex.
     reversed: int :term:`array_like`
         The order of the nodes for the reversed element. Reversing a line
         element reverses its parametric direction. Reversing a surface element
         reverses the direction of the positive normal. Reversing a volume
         element turns the element inside out (which could possibly be used
         to represent holes in space).
-    drawgl2faces: :class:`~connectivity.Connectivity`
+    drawgl2faces: :class:`Elems`
         A connectivity defining the entities to be used in rendering
         the element. This should only be provided if it the rendered geometry
         should be different from the element itself or from the element
@@ -123,61 +121,158 @@ class ElementType(object):
         approximations for higher order elements, triangular subdivisions
         for quadrilaterals. Note that although the name suggests `faces`,
         this connectivity can be of any level.
-    drawgl2edges: :class:`~connectivity.Connectivity`
+    drawgl2edges: :class:`Elems`
         A connectivity defining the entities to be used in `wire` rendering
         of the element. This is like ``drawgl2faces`` but defines the edges
         to be rendered in the wireframe and smoothwire and flatwire
         rendering modes.
-    conversions:
-        Defines possible strategies for conversion of the element
-        to other element types. It is a dictionary with the target element name
-        as key, and a list of actions as value. Each action in the list consists
-        of a tuple ( action, data ), where action is one of the action identifier
-        characters defined below, and data are the data needed for this action.
-    extruded:
+    conversions: dict
+        A dict holding the possible strategies for conversion of the element
+        to other element types. The key is the target element name, possibly
+        extended with an extra string to discriminate between multiple
+        strategies leading to the same element. The value is a list of actions
+        to undertake to get from the initial element type to the target
+        element type. See more details in the section `Element type conversion`
+        below.
+    extruded: dict
+        A dict with data for how to extrude an element to a higher
+        level element. Extrusion increases the level of the element with one,
+        by creating 1 or 2 new planes of nodes in a new direction.
+        The key in the dict is the degree of the extrusion: 1 or 2. The value
+        is a tuple (eltype, nodes), where eltype is the target element type
+        (an existing ElementType instance) and nodes is a list of nodes numbers
+        as they will appear in the new node planes. If nodes is left out of the
+        tuple,  they will be ordered exactly like in the original element.
     degenerate:
 
 
-    The vertices of the elements are defined in a unit space [0,1] in each
-    axis direction.
 
-    The elements guarantee a fixed local numbering scheme of the vertices.
-    One should however not rely on a specific numbering scheme of edges, faces
-    or elements.
-
+    Notes
+    -----
+    The ordering of the ``vertices`` defines a fixed local numbering
+    scheme of the nodes in the element. The ordering of the items in
+    ``edges`` and ``faces`` attributes specify the local numbering of
+    the edges and faces.
     For solid elements, it is guaranteed that the vertices of all faces are
     numbered in a consecutive order spinning positively around the outward
     normal on the face.
 
+    Some of the parameters of an ElementType are instances of :class:`Elems`,
+    but Elems instances contain themselves an :class:`ElementType` instance.
+    Therefore care should be taken not to define circular dependencies.
+    If the ElementType instances are created in order of increasing level,
+    there is no problem with the ``edges`` and ``faces`` parameters, as these
+    are of a lower level than the element itself, and will have been defined
+    before. For other attributes however this might not always be the case.
+    These attributes can then be defined by direct assignment, after the
+    needed ElementTypes have been initialized.
+
+
+    *List of elements*
+
     The list of available element types can be found from:
 
-    >>> printElementTypes()
+    >>> ElementType.listall()
     Available Element Types:
       0-dimensional elements: ['point']
       1-dimensional elements: ['line2', 'line3', 'line4']
-      2-dimensional elements: ['tri3', 'tri6', 'quad4', 'quad6', 'quad8', 'quad9', 'quad12']
-      3-dimensional elements: ['tet4', 'tet10', 'tet14', 'tet15', 'wedge6', 'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
+      2-dimensional elements: ['tri3', 'tri6', 'quad4', 'quad6', 'quad8', \
+        'quad9', 'quad12']
+      3-dimensional elements: ['tet4', 'tet10', 'tet14', 'tet15', 'wedge6', \
+        'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
+
+    **Element type conversion**
+
+    Element type conversion in pyFormex is a powerful feature to transform
+    Mesh type objects. While mostly used to change the element type, there
+    are also conversion types that refine the Mesh.
+
+    Available conversion methods are defined in an attribute `conversion`
+    of the input element type. This attribute should be a dictionary, where
+    the keys are the name of the conversion method and the values describe
+    what steps need be taken to achieve this conversion. The method name
+    should be the name of the target element, optionally followed by a suffix
+    to discriminate between different methods yielding the same target element
+    type.
+    The suffix should always start with a '-'. The part starting at the '-' will
+    be stripped of to set the final target element name.
+
+    E.g., a 'line3' element type is a quadratic line element through three
+    points.
+    There are two available methods to convert it to 'line2' (straight line
+    segments betwee two points), named named 'line2', resp. 'line2-2'.
+    The first will transform a 'line3' element in a single 'line2' between
+    the two endpoints (i.e. the chord of the quadratic element);
+    the second will replace each 'line3' with two straight segments: from
+    first to central node, and from central node to end node.
+
+    The values in the dictionary are a list of execution steps to be performed
+    in the conversion. Each step is a tuple of a single character defining the
+    type of the step, and the data needed by this type of step. The steps are
+    executed one by one to go from the source element type to the target.
+
+    Currently, the following step types are defined:
+
+    ==============  =============================================
+       Type         Data
+    ==============  =============================================
+    's' (select)    connectivity list of selected nodes
+    'a' (average)   list of tuples of nodes to be averaged
+    'v' (via)       string with name of intermediate element type
+    'x' (execute)   the name of a proper conversion function
+    'r' (random)    list of conversion method names
+    ==============  =============================================
+
+    The operation of these methods is as follows:
+
+    - 's' (select): This is the most common conversion type. It selects a set of
+      nodes of the input element, and creates one or more new elements with these
+      nodes. The data field is a list of tuples defining for each created element
+      which node numbers from the source element should be included. This method
+      is typically used to reduce the plexitude of the element.
+
+    - 'a' (average): Creates new nodes, the position of which is computed as
+      an average of existing nodes. The data field is a list of tuples with
+      the numbers of the nodes that should be averaged for each new node. The
+      resulting new nodes are added in order at the end of the existing nodes.
+      If this order is not the proper local node numbering, an 's' step should
+      follow to put the (old and new) nodes in the proper order.
+      This method will usually increase the plexitude of the elements.
+
+    - 'v' (via): The conversion is made via an intermediate element type.
+      The initial element type is first converted to this intermediate type
+      and the result is then transformed to the target type.
+
+    - 'x' (execute): Calls a function to do the conversion. The function takes
+      the input Mesh as argument and returns the converted Mesh. Currently this
+      function should be a global function in the mesh module. Its name is
+      specified as data in the conversion rule.
+
+    - 'r' (random): Chooses a random method between a list of alternatives.
+      The data field is a list of conversion method names defined for the
+      same element (and thus inside the same dictionary).
+      While this could be considered an amusement (e.g. used in the Carpetry
+      example), there are serious applications for this, e.g. when
+      transforming a Mesh of squares or rectangles into a Mesh of triangles,
+      by adding one diagonal in each element.
+      Results with such a Mesh may however be different dependent on the choice
+      of diagonal. The converted Mesh has directional preferences, not present
+      in the original. The Quad4 to Tri3 conversion therefore has the choice to
+      use either 'up' or 'down' diagonals. But a better choice is often the
+      'random' method, which will put the diagonals in a random direction, thus
+      reducing the effect.
 
 
-    Conversion actions:
-
-    - 'm': add new nodes to the element by taking the mean values of existing
-      nodes. data is a list of tuples containing the nodes numbers whose
-      coorrdinates have to be averaged.
-    - 's': select nodes from the existing ones. data is a list of the node
-      numbers to retain in the new element. This can be used to reduce the
-      plexitude but also just to reorder the existing nodes.
-    - 'v': perform a conversion via an intermediate type. data is the name of
-      the intermediate element type. The current element will first be converted
-      to the intermediate type, and then conversion from that type to the
-      target will be attempted.
-    - 'r': randomly choose one of the possible conversions. data is a list of
-      element names. This can e.g. be used to select randomly between
-      different but equivalent conversion paths.
+    Attributes
+    ----------
+    register: dict
+        This class attribute is a dict collecting all the created ElementType
+        instances with their name in lower case as key.
 
     """
     # Register of the created element types
     register = OrderedDict()
+    default = {}
 
     ########
     # Proposed changes in the Element class
@@ -248,35 +343,48 @@ class ElementType(object):
     nnodes = nplex
 
     def nedges(self):
+        """Return the number of edges of the element"""
         return self.edges.nelems()
 
     def nfaces(self):
+        """Return the number of faces of the element"""
         return self.faces.nelems()
 
-    def getEntities(self, level, reduce=False):
+    def getEntities(self, level):
         """Return the type and connectivity table of some element entities.
 
-        The full list of entities with increasing dimensionality  0,1,2,3 is::
+        Parameters
+        ----------
+        level: int
+            The :term:`level` of the entities to return. If negative,
+            it is a value relative to the level of the caller. If non-negative,
+            it specifies the absolute level. Thus, for an ElementType of
+            level 3, getEntities(-1) returns the faces, while for a
+            level 2 ElementType, it returns the edges.
+            In both cases however, getEntities(1) returns the edges.
 
-            ['points', 'edges', 'faces', 'cells' ]
+        Returns
+        -------
+        :class:`Elems` | :class:`Connectivity`
+            The connectivity table and element type of the entities of
+            the specified level. The type is normally Elems.
+            If the requested entity level is outside the range 0..ndim,
+            an empty Connectivity is returned.
 
-        If level is negative, the dimensionality returned is relative
-        to the highest dimensionality (.i.e., that of the element).
-        If it is positive, it is taken absolute.
-
-        Thus, for a 3D element type, getEntities(-1) returns the faces,
-        while for a 2D element type, it returns the edges.
-        For both types however, getLowerEntities(1) returns the edges.
-
-        The return value is a dict where the keys are element types
-        and the values are connectivity tables.
-        If reduce == False: there will be only one connectivity table
-        and it may include degenerate elements.
-        If reduce == True, an attempt is made to reduce the degenerate
-        elements. The returned dict may then have multiple entries.
-
-        If the requested entity level is outside the range 0..ndim,
-        the return value is an empty Connectivity.
+        Examples
+        --------
+        >>> Tri3.getEntities(0)
+        Elems([[0],
+               [1],
+               [2]], eltype=Point)
+        >>> Tri3.getEntities(1)
+        Elems([[0, 1],
+               [1, 2],
+               [2, 0]], eltype=Line2)
+        >>> Tri3.getEntities(2)
+        Elems([[0, 1, 2]], eltype=Tri3)
+        >>> Tri3.getEntities(3)
+        Connectivity([], shape=(0, 1))
         """
         if level < 0:
             level = self.ndim + level
@@ -297,32 +405,35 @@ class ElementType(object):
             return self.faces
 
     def getPoints(self):
+        """Return the level 0 entities"""
         return self.getEntities(0)
 
     def getEdges(self):
+        """Return the level 1 entities"""
         return self.getEntities(1)
 
     def getFaces(self):
+        """Return the level 2 entities"""
         return self.getEntities(2)
 
     def getCells(self):
+        """Return the level 3 entities"""
         return self.getEntities(3)
 
     def getElement(self):
+        """Return the element connectivity: the entity od level self.ndim"""
         return self.getEntities(self.ndim)
 
     def getDrawFaces(self, quadratic=False):
         """Return the local connectivity for drawing the element's faces"""
         if not hasattr(self, 'drawgl2faces'):
             self.drawgl2faces = self.getFaces()#.reduceDegenerate()
-        print("getDrawFaces %s: %s" % (self,self.drawgl2faces))
         return self.drawgl2faces
 
     def getDrawEdges(self, quadratic=False):
         """Return the local connectivity for drawing the element's edges"""
         if not hasattr(self, 'drawgl2edges'):
             self.drawgl2edges = self.getEdges()#.reduceDegenerate()
-        print("getDrawEdges %s: %s" % (self,self.drawgl2edges))
         return self.drawgl2edges
 
     def toMesh(self):
@@ -368,54 +479,102 @@ class ElementType(object):
         return "ElementType %s: ndim=%s, nplex=%s, nedges=%s, nfaces=%s" % (
             self._name, self.ndim, self.nplex(), self.nedges(), self.nfaces())
 
+    @classmethod
+    def list(clas, ndim=None, types=False):
+        """Return a list of available ElementTypes.
 
-def elementType(eltype=None, nplex=None):
-    """Return the requested element type
+        Parameters
+        ----------
+        ndim: int, optional
+            If provided, only return the elements of the specified level.
+        types: bool, optional
+            If True, return ElementType instances. The default is to return
+            element names.
 
-    Parameters
-    ----------
-    eltype: :class:`ElementType` | str | None
-        The element type or name. If not provided and ``nplex`` is provided,
-        the default element type for that plexitude will be used, if it exists.
-        If a name, it should be the name of one of the existing ElementType
-        instances (case insensitive).
-    nplex: int
-        The :term:`plexitude` of the element. If provided and an eltype was
-        provided, it should match the eltype plexitude. If no eltype was
-        provided, the default element type for this plexitude is returned.
+        Returns
+        -------
+        list
+            A list of ElementType names (default) or instances.
 
-    Returns
-    -------
-    :class:`ElementType`
-        The ElementType matching the provided eltype and/or nplex
+        Examples
+        --------
+        >>> ElementType.list()
+        ['point', 'line2', 'line3', 'line4', 'tri3', 'tri6', 'quad4', \
+        'quad6', 'quad8', 'quad9', 'quad12', 'tet4', 'tet10', 'tet14', \
+        'tet15', 'wedge6', 'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
+        >>> ElementType.list(ndim=1)
+        ['line2', 'line3', 'line4']
+        >>> ElementType.list(ndim=1, types=True)
+        [ElementType('Line2'), ElementType('Line3'), ElementType('Line4')]
 
-    Raises
-    ------
-    ValueError
-       If neither ``name`` nor ``nplex`` can resolve into an element type.
+        """
+        eltypes = list(clas.register.values())
+        if ndim is not None:
+            eltypes = [e for e in eltypes if e.ndim == ndim]
+        if types:
+            return eltypes
+        else:
+            return [e.name() for e in eltypes]
 
-    Examples
-    --------
-    >>> elementType('tri3')
-    ElementType('Tri3')
-    >>> elementType(nplex=2).name()
-    'line2'
-    >>> elementType('QUAD4')
-    ElementType('Quad4')
-    """
-    if isinstance(eltype, ElementType):
-        return eltype
+    @classmethod
+    def listall(clas, lower=False):
+        """Print all available element types.
 
-    if isinstance(eltype,str):
-        eltype = eltype.lower()
-        if eltype in ElementType.register:
-            return ElementType.register[eltype]
+        Prints a list of the names of all available element types,
+        grouped by their dimensionality.
+        """
+        print("Available Element Types:")
+        for ndim in range(4):
+            print("  %s-dimensional elements: %s" % (ndim, clas.list(ndim)))
 
-    if eltype is None:
-        if nplex in _default_eltype:
-            return _default_eltype[nplex]
+    @staticmethod
+    def get(eltype=None, nplex=None):
+        """Find the ElementType matching an element name and/or plexitude.
 
-    raise ValueError("No such element type: %s" % eltype)
+        Parameters
+        ----------
+        eltype: :class:`ElementType` | str | None
+            The element type or name. If not provided and ``nplex`` is provided,
+            the default element type for that plexitude will be used, if it exists.
+            If a name, it should be the name of one of the existing ElementType
+            instances (case insensitive).
+        nplex: int
+            The :term:`plexitude` of the element. If provided and an eltype was
+            provided, it should match the eltype plexitude. If no eltype was
+            provided, the default element type for this plexitude is returned.
+
+        Returns
+        -------
+        :class:`ElementType`
+            The ElementType matching the provided eltype and/or nplex
+
+        Raises
+        ------
+        ValueError
+           If neither ``name`` nor ``nplex`` can resolve into an element type.
+
+        Examples
+        --------
+        >>> ElementType.get('tri3')
+        ElementType('Tri3')
+        >>> ElementType.get(nplex=2).name()
+        'line2'
+        >>> ElementType.get('QUAD4')
+        ElementType('Quad4')
+        """
+        if isinstance(eltype, ElementType):
+            return eltype
+
+        if isinstance(eltype,str):
+            eltype = eltype.lower()
+            if eltype in ElementType.register:
+                return ElementType.register[eltype]
+
+        if eltype is None:
+            if nplex in ElementType.default:
+                return ElementType.default[nplex]
+
+        raise ValueError("No such element type: %s" % eltype)
 
 
 #########################################################################
@@ -426,7 +585,8 @@ def elementType(eltype=None, nplex=None):
 class Elems(Connectivity):
     """A Connectivity where the eltype is an ElementType subclass.
 
-    This is used to store the connectivity of a Mesh.
+    This is used to store the connectivity of a :class:`Mesh` instance.
+    It is also used to store some subitems in the :class:`ElementType`.
 
 
     >>> C = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
@@ -449,7 +609,7 @@ class Elems(Connectivity):
           [0, 5],
           [5, 3],
           [3, 0]], eltype=Line2)
-    >>> C.selectNodes(Connectivity([[0,1],[0,2]],eltype='line2'))
+    >>> C.selectNodes(Elems([[0,1],[0,2]],eltype=Line2))
     Elems([[0, 1],
            [0, 2],
            [0, 1],
@@ -503,10 +663,9 @@ class Elems(Connectivity):
         if not isinstance(data,Connectivity):
             data = Connectivity(data=data, eltype=eltype)
         try:
-            eltype = elementType(eltype,data.nplex())
+            eltype = ElementType.get(eltype,data.nplex())
         except Exception:
-            raise
-#            raise ValueError("Not a valid eltype: %s" % eltype)
+            raise ValueError("Not a valid eltype: %s" % eltype)
         if not isinstance(eltype, ElementType):
             raise ValueError("Not a valid eltype: %s" % eltype)
         if eltype.nplex() != data.nplex():
@@ -703,25 +862,25 @@ class Elems(Connectivity):
 
         Examples
         --------
-        >>> Connectivity([[0,1,2],[0,1,3]],eltype='line3').reduceDegenerate()
-        [Connectivity([[0, 1, 2],
-                      [0, 1, 3]], eltype='line3')]
-        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2]],eltype='line3')
+        >>> Elems([[0,1,2],[0,1,3]],eltype=Line3).reduceDegenerate()
+        [Elems([[0, 1, 2],
+               [0, 1, 3]], eltype=Line3)]
+        >>> C = Elems([[0,1,2],[0,1,1],[0,3,2]],eltype='line3')
         >>> C.reduceDegenerate()
-        [Connectivity([[0, 1, 2],
-                      [0, 3, 2]], eltype='line3'), \
+        [Elems([[0, 1, 2],
+               [0, 3, 2]], eltype=Line3), \
         Connectivity([[0, 1]], eltype='line2')]
-        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2],[1,1,1],[0,0,2]],eltype='line3')
+        >>> C = Elems([[0,1,2],[0,1,1],[0,3,2],[1,1,1],[0,0,2]],eltype=Line3)
         >>> C.reduceDegenerate()
-        [Connectivity([[0, 1, 2],
-                      [0, 3, 2]], eltype='line3'), \
+        [Elems([[0, 1, 2],
+               [0, 3, 2]], eltype=Line3), \
         Connectivity([[1, 1],
                       [0, 2],
                       [0, 1]], eltype='line2')]
 
         >>> C.reduceDegenerate(return_indices=True)
-        ([Connectivity([[0, 1, 2],
-                      [0, 3, 2]], eltype='line3'), Connectivity([[1, 1],
+        ([Elems([[0, 1, 2],
+               [0, 3, 2]], eltype=Line3), Connectivity([[1, 1],
                       [0, 2],
                       [0, 1]], eltype='line2')], \
         [array([0, 2]), array([3, 4, 1])])
@@ -729,7 +888,7 @@ class Elems(Connectivity):
         if self.eltype is None:
            return [self]
 
-        eltype = elementType(self.eltype)
+        eltype = ElementType.get(self.eltype)
         if not hasattr(eltype, 'degenerate'):
             return [self]
 
@@ -1250,89 +1409,20 @@ Icosa = ElementType(
     reversed = (2, 3, 0, 1, 4, 5, 6, 7, 9, 8, 11, 10),
 )
 
+############################################
+# list of default element type per plexitude
+ElementType.default = {
+    1: Point,
+    2: Line2,
+    3: Tri3,
+    4: Quad4,
+    6: Wedge6,
+    8: Hex8,
+    }
+
 ######################################################################
 # element type conversions
 ##########################
-
-_dev_doc_ = """Element type conversion
-
-Element type conversion in pyFormex is a powerful feature to transform
-Mesh type objects. While mostly used to change the element type, there
-are also conversion types that refine the Mesh.
-
-Available conversion methods are defined in an attribute `conversion`
-of the input element type. This attribute should be a dictionary, where
-the keys are the name of the conversion method and the values describe
-what steps need be taken to achieve this conversion. The method name
-should be the name of the target element, optionally followed by a suffix
-to discriminate between different methods yielding the same target element type.
-The suffix should always start with a '-'. The part starting at the '-' will
-be stripped of to set the final target element name.
-
-E.g., a 'line3' element type is a quadratic line element through three points.
-There are two available methods to convert it to 'line2' (straight line
-segments betwee two points), named named 'line2', resp. 'line2-2'.
-The first will transform a 'line3' element in a single 'line2' between
-the two endpoints (i.e. the chord of the quadratic element);
-the second will replace each 'line3' with two straight segments: from
-first to central node, and from central node to end node (i.e. the tangents).
-
-The values in the dictionary are a list of execution steps to be performed
-in the conversion. Each step is a tuple of a single character defining the
-type of the step, and the data needed by this type of step. The steps are
-executed one by one to go from the source element type to the target.
-
-Currently, the following step types are defined:
-
-==============  =============================================
-   Type         Data
-==============  =============================================
-'s' (select)    connectivity list of selected nodes
-'a' (average)   list of tuples of nodes to be averaged
-'v' (via)       string with name of intermediate element type
-'x' (execute)   the name of a proper conversion function
-'r' (random)    list of conversion method names
-==============  =============================================
-
-The operation of these methods is as follows:
-
-- 's' (select): This is the most common conversion type. It selects a set of
-  nodes of the input element, and creates one or more new elements with these
-  nodes. The data field is a list of tuples defining for each created element
-  which node numbers from the source element should be included. This method
-  will usually decrease the plexitude of the elements.
-
-- 'a' (average): Creates new nodes, the position of which is computed as
-  an average of existing nodes. The data field is a list of tuples with
-  the numbers of the nodes that should be averaged for each new node. The
-  resulting new nodes are added in order at the end of the existing nodes.
-  If this order is not the proper local node numbering, an 's' step should
-  follow to put the (old and new) nodes in the proper order.
-  This method will usually increase the plexitude of the elements.
-
-- 'v' (via): The conversion is made via an intermediate element type. The source
-  Mesh is first converted to this intermediate type, and the result is then
-  transformed to the target type.
-
-- 'x' (execute): Calls a function to do the conversion. The function takes
-  the input Mesh as argument and returns the converted Mesh. Currently this
-  function should be a global function in the mesh module. Its name is
-  specified as data in the conversion rule.
-
-- 'r' (random): Chooses a random method between a list of alternatives. The data
-  field is a list of conversion method names defined for the same element
-  (and thus inside the same dictionary). While this could be considered
-  an amusement (e.g. used in the Carpetry example), there are serious
-  applications for this, e.g. when transforming a Mesh of squares or rectangles
-  into a Mesh of triangles, by adding one diagonal in each element.
-  Results with such a Mesh may however be different dependent on the choice
-  of diagonal. The converted Mesh has directional preferences, not present
-  in the original. The Quad4 to Tri3 conversion therefore has the choice to
-  use either 'up' or 'down' diagonals. But a better choice is often the
-  'random' method, which will put the diagonals in a random direction, thus
-  reducing the effect.
-
-"""
 Line2.conversions = {
     'line3': [('a', [(0, 1)]),
                ('s', [(0, 2, 1)]),
@@ -1380,8 +1470,10 @@ Quad6.conversions = {
 }
 Quad8.conversions = {
     'tri3': [('v', 'quad9'), ],
-    'tri3-v': [('s', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6), (5, 6, 4), (7, 4, 6)]), ],
-    'tri3-h': [('s', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6), (4, 5, 7), (6, 7, 5)]), ],
+    'tri3-v': [('s', [(0, 4, 7), (1, 5, 4), (2, 6, 5),
+                      (3, 7, 6), (5, 6, 4), (7, 4, 6)]), ],
+    'tri3-h': [('s', [(0, 4, 7), (1, 5, 4), (2, 6, 5),
+                      (3, 7, 6), (4, 5, 7), (6, 7, 5)]), ],
     'quad4': [('s', [(0, 1, 2, 3)]), ],
     'quad4-4': [('v', 'quad9'), ],
     'quad9': [('a', [(4, 5, 6, 7)]), ],
@@ -1389,7 +1481,8 @@ Quad8.conversions = {
 Quad9.conversions = {
     'quad8': [('s', [(0, 1, 2, 3, 4, 5, 6, 7)]), ],
     'quad4': [('v', 'quad8'), ],
-    'quad4-4': [('s', [(0, 4, 8, 7), (4, 1, 5, 8), (7, 8, 6, 3), (8, 5, 2, 6)]), ],
+    'quad4-4': [
+        ('s', [(0, 4, 8, 7), (4, 1, 5, 8), (7, 8, 6, 3), (8, 5, 2, 6)]), ],
     'tri3': 'tri3-d',
     'tri3-d': [('s', [(0, 4, 7), (4, 1, 5), (5, 2, 6), (6, 3, 7),
                         (7, 4, 8), (4, 5, 8), (5, 6, 8), (6, 7, 8)]), ],
@@ -1397,8 +1490,9 @@ Quad9.conversions = {
                         (2, 6, 8), (6, 3, 8), (3, 7, 8), (7, 0, 8)]), ],
 }
 Tet4.conversions = {
-    'tet4-4': [('a', [(0, 1, 2, 3)]),\
-                ('s', [(0, 1, 2, 4), (0, 3, 1, 4), (1, 3, 2, 4), (2, 3, 0, 4)]), ],
+    'tet4-4': [
+        ('a', [(0, 1, 2, 3)]),
+        ('s', [(0, 1, 2, 4), (0, 3, 1, 4), (1, 3, 2, 4), (2, 3, 0, 4)]), ],
     'tet10': [('a', [(0, 1), (0, 2), (0, 3), (1, 2), (2, 3), (1, 3)]), ],
     'tet14': [('v', 'tet10'), ],
     'tet15': [('v', 'tet14'), ],
@@ -1420,11 +1514,12 @@ Tet15.conversions = {
     'tet14':  [('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)]), ],
     'tet10':  [('v', 'tet14'), ],
     'tet4':  [('v', 'tet10'), ],
-    'hex8':  [('s', [(0, 4, 10, 5, 6, 12, 14, 11), (4, 1, 7, 10, 12, 9, 13, 14),
-                       (5, 10, 7, 2, 11, 14, 13, 8), (6, 12, 14, 11, 3, 9, 13, 8)]), ],
+    'hex8':  [
+        ('s', [(0, 4, 10, 5, 6, 12, 14, 11), (4, 1, 7, 10, 12, 9, 13, 14),
+               (5, 10, 7, 2, 11, 14, 13, 8), (6, 12, 14, 11, 3, 9, 13, 8)]), ],
 }
 Wedge6.conversions = {
-    'tet4': 'tet4-11',  # tet4-11 is default because tet4-3 is non-conforming
+    'tet4': 'tet4-3',
     # tet4-3 is a compatible tet4-3 scheme
     'tet4-3': [('x', 'wedge6_tet4'), ],
     # tet4-3? has quad diagonals that meet at the same node
@@ -1435,187 +1530,143 @@ Wedge6.conversions = {
     'tet4-3r': [('s', [(1, 2, 0, 4), (2, 0, 4, 5), (0, 4, 5, 3)]), ],
     # tet4-8 has no quad diagonals that meet at the same node
     # this case requires a Steiner point
-    'tet4-8': [('a', [(0, 1, 2, 3, 4, 5), ]),
-                ('s', [(2, 0, 1, 6), (5, 1, 6, 2), (0, 4, 1, 6), (4, 0, 3, 6), (2, 3, 0, 6), (5, 4, 3, 6), (5, 1, 4, 6), (3, 2, 5, 6)]), ],
-    'tet4-11': [('a', [(0, 1, 4, 3), (1, 2, 5, 4), (0, 2, 5, 3)]),
-                 ('s', [(0, 1, 2, 6), (0, 6, 2, 8), (1, 2, 6, 7), (2, 6, 7, 8), (1, 7, 6, 4), (0, 6, 8, 3), (2, 8, 7, 5), (6, 7, 8, 3), (3, 7, 8, 5), (3, 4, 7, 5), (3, 6, 7, 4)]), ],
+    'tet4-8': [
+        ('a', [(0, 1, 2, 3, 4, 5), ]),
+        ('s', [(2, 0, 1, 6), (5, 1, 6, 2), (0, 4, 1, 6), (4, 0, 3, 6),
+               (2, 3, 0, 6), (5, 4, 3, 6), (5, 1, 4, 6), (3, 2, 5, 6)]), ],
+    # tet4-11 has two diagonals, so is always conforming
+    'tet4-11': [
+        ('a', [(0, 1, 4, 3), (1, 2, 5, 4), (0, 2, 5, 3)]),
+        ('s', [(0, 1, 2, 6), (0, 6, 2, 8), (1, 2, 6, 7), (2, 6, 7, 8),
+               (1, 7, 6, 4), (0, 6, 8, 3), (2, 8, 7, 5), (6, 7, 8, 3),
+               (3, 7, 8, 5), (3, 4, 7, 5), (3, 6, 7, 4)]), ],
 }
 Hex8.conversions = {
     'wedge6': [('s', [(0, 1, 2, 4, 5, 6), (2, 3, 0, 6, 7, 4)]), ],
     'wedge6-r': [('s', [(0, 4, 5, 3, 7, 6), (0, 5, 1, 3, 6, 2)]), ],
     'tet4': 'tet4-24',
-    'tet4-5': [('s', [(0, 1, 2, 5), (2, 3, 0, 7), (5, 7, 6, 2), (7, 5, 4, 0), (0, 5, 2, 7)]), ],
+    'tet4-5': [
+        ('s', [(0, 1, 2, 5), (2, 3, 0, 7), (5, 7, 6, 2),
+               (7, 5, 4, 0), (0, 5, 2, 7)]), ],
     # tet4-6 producing compatible triangles on opposite faces
-    'tet4-6': [('s', [
-        (0, 2, 3, 7),
-        (0, 2, 7, 6),
-        (0, 4, 6, 7),
-        (0, 6, 1, 2),
-        (0, 6, 4, 1),
-        (5, 6, 1, 4),
-    ])],
-    'tet4-8': [('s', [(0, 1, 3, 4), (1, 2, 0, 5), (2, 3, 1, 6), (3, 0, 2, 7),
-                        (4, 7, 5, 0), (5, 4, 6, 1), (6, 5, 7, 2), (7, 6, 4, 3), ]), ],
-    'tet4-24': [('a', [(0, 3, 2, 1), (0, 1, 5, 4), (0, 4, 7, 3), (1, 2, 6, 5), (2, 3, 7, 6), (4, 5, 6, 7)]),
-                 ('a', [(0, 1, 2, 3, 4, 5, 6, 7)]),
-                 ('s', [(0, 1, 8, 14), (1, 2, 8, 14), (2, 3, 8, 14), (3, 0, 8, 14),
-                        (0, 4, 9, 14), (4, 5, 9, 14), (5, 1, 9, 14), (1, 0, 9, 14),
-                        (0, 3, 10, 14), (3, 7, 10, 14), (7, 4, 10, 14), (4, 0, 10, 14),
-                        (1, 5, 11, 14), (5, 6, 11, 14), (6, 2, 11, 14), (2, 1, 11, 14),
-                        (2, 6, 12, 14), (6, 7, 12, 14), (7, 3, 12, 14), (3, 2, 12, 14),
-                        (4, 7, 13, 14), (7, 6, 13, 14), (6, 5, 13, 14), (5, 4, 13, 14), ]), ],
+    'tet4-6': [
+        ('s', [(0, 2, 3, 7), (0, 2, 7, 6), (0, 4, 6, 7),
+               (0, 6, 1, 2), (0, 6, 4, 1), (5, 6, 1, 4), ]), ],
+    'tet4-8': [
+        ('s', [(0, 1, 3, 4), (1, 2, 0, 5), (2, 3, 1, 6), (3, 0, 2, 7),
+               (4, 7, 5, 0), (5, 4, 6, 1), (6, 5, 7, 2), (7, 6, 4, 3), ]), ],
+    'tet4-24': [
+        ('a', [(0, 3, 2, 1), (0, 1, 5, 4), (0, 4, 7, 3), (1, 2, 6, 5),
+               (2, 3, 7, 6), (4, 5, 6, 7)]),
+        ('a', [(0, 1, 2, 3, 4, 5, 6, 7)]),
+        ('s', [(0, 1, 8, 14), (1, 2, 8, 14), (2, 3, 8, 14), (3, 0, 8, 14),
+               (0, 4, 9, 14), (4, 5, 9, 14), (5, 1, 9, 14), (1, 0, 9, 14),
+               (0, 3, 10, 14), (3, 7, 10, 14), (7, 4, 10, 14), (4, 0, 10, 14),
+               (1, 5, 11, 14), (5, 6, 11, 14), (6, 2, 11, 14), (2, 1, 11, 14),
+               (2, 6, 12, 14), (6, 7, 12, 14), (7, 3, 12, 14), (3, 2, 12, 14),
+               (4, 7, 13, 14), (7, 6, 13, 14), (6, 5, 13, 14), (5, 4, 13, 14),
+        ]), ],
     'hex8-8': [('v', 'hex20'), ],
     'hex20': [('a', [(0, 1), (1, 2), (2, 3), (3, 0),
-                       (4, 5), (5, 6), (6, 7), (7, 4),
-                       (0, 4), (1, 5), (2, 6), (3, 7), ]), ],
+                     (4, 5), (5, 6), (6, 7), (7, 4),
+                     (0, 4), (1, 5), (2, 6), (3, 7), ]), ],
     'hex27': [('v', 'hex20'), ],
 }
 Hex16.conversions = {
     'hex20': [('a', [(0, 4), (1, 5), (2, 6), (3, 7)]),
-               ('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)])],
+               ('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+                       10, 11, 12, 13, 14, 15, 16, 17, 18, 19)])],
 }
 Hex20.conversions = {
     'hex8': [('s', [(0, 1, 2, 3, 4, 5, 6, 7)]), ],
     'hex8-8': [('v', 'hex27'), ],
-    'hex27': [('a', [(8, 9, 10, 11), (8, 17, 12, 16), (11, 19, 15, 16), (18, 13, 17, 9), (18, 14, 19, 10), (12, 13, 14, 15), ]),
-                ('a', [(20, 21, 22, 23, 24, 25), ]),
-                ('s', [(0, 8, 1, 11, 20, 9, 3, 10, 2, 16, 21, 17, 22, 26, 23, 19, 24, 18, 4, 12, 5, 15, 25, 13, 7, 14, 6), ]),
+    'hex27': [('a', [(8, 9, 10, 11), (8, 17, 12, 16), (11, 19, 15, 16),
+                     (18, 13, 17, 9), (18, 14, 19, 10), (12, 13, 14, 15), ]),
+              ('a', [(20, 21, 22, 23, 24, 25), ]),
+              ('s', [(0, 8, 1, 11, 20, 9, 3, 10, 2, 16, 21, 17, 22, 26, 23,
+                      19, 24, 18, 4, 12, 5, 15, 25, 13, 7, 14, 6), ]),
     ],
     'tet4': [('v', 'hex8'), ],
 }
 Hex27.conversions = {
     'hex8-8': [('s', [(0, 1, 4, 3, 9, 10, 13, 12),
-                        (1, 2, 5, 4, 10, 11, 14, 13),
-                        (3, 4, 7, 6, 12, 13, 16, 15),
-                        (4, 5, 8, 7, 13, 14, 17, 16),
-                        (9, 10, 13, 12, 18, 19, 22, 21),
-                        (10, 11, 14, 13, 19, 20, 23, 22),
-                        (12, 13, 16, 15, 21, 22, 25, 24),
-                        (13, 14, 17, 16, 22, 23, 26, 25),
-    ]), ],
+                      (1, 2, 5, 4, 10, 11, 14, 13),
+                      (3, 4, 7, 6, 12, 13, 16, 15),
+                      (4, 5, 8, 7, 13, 14, 17, 16),
+                      (9, 10, 13, 12, 18, 19, 22, 21),
+                      (10, 11, 14, 13, 19, 20, 23, 22),
+                      (12, 13, 16, 15, 21, 22, 25, 24),
+                      (13, 14, 17, 16, 22, 23, 26, 25), ]), ],
 }
 
 ##########################################################
-############ Extrusions ##################################
-#
 # Extrusion database
-#
-# For each element, extruded is a dictionary with
-#
-#    key = degree of extrusion (1 or 2)
-#  value = tuple (Target element type, Node reordering)
-# If no Node reordering is specified, the nodes of the translated entity
-# are jus append to those of the original entity.
+####################
 #
 # NEED TO CHECK THIS !!!!:
 # For degree 2, the default order is:
 #   first plane, intermediate plane, last plane.
 
 Point.extruded = {1: (Line2, []),
-                   2: (Line3, [0, 2, 1])}
+                  2: (Line3, [0, 2, 1])}
 Line2.extruded = {1: (Quad4, [0, 1, 3, 2])}
 Line3.extruded = {1: (Quad6, [0, 2, 5, 3, 1, 4]),
-                   2: (Quad9, [0, 2, 8, 6, 1, 5, 7, 3, 4]), }
+                  2: (Quad9, [0, 2, 8, 6, 1, 5, 7, 3, 4]), }
 Tri3.extruded = {1: (Wedge6, [])}
 Quad4.extruded = {1: (Hex8, [])}
-Quad8.extruded = {1: (Hex16, [0, 1, 2, 3, 8, 9, 10, 11, 4, 5, 6, 7, 12, 13, 14, 15]),
-                   2: (Hex20, [0, 1, 2, 3, 16, 17, 18, 19, 4, 5, 6, 7, 20, 21, 22, 23, 8, 9, 10, 11])}
+Quad8.extruded = {
+    1: (Hex16, [0, 1, 2, 3, 8, 9, 10, 11, 4, 5, 6, 7, 12, 13, 14, 15]),
+    2: (Hex20, [0, 1, 2, 3, 16, 17, 18, 19, 4, 5, 6, 7,
+                20, 21, 22, 23, 8, 9, 10, 11])}
 # BV: If Quad9 would be numbered consecutively, extrusion would be as easy as
 #Quad9.extruded = { 2: (Hex27, [] }
 Quad9.extruded = {2: (Hex27, [0, 4, 1, 7, 8, 5, 3, 6, 2,
-                                9, 13, 10, 16, 17, 14, 12, 15, 11,
-                               18, 22, 19, 25, 26, 23, 21, 24, 20,
-                                ])}
+                              9, 13, 10, 16, 17, 14, 12, 15, 11,
+                              18, 22, 19, 25, 26, 23, 21, 24, 20, ])}
 
 ############################################################
-############ Reduction of degenerate elements ##############
+# Reduction of degenerate elements
+##################################
 
 Line3.degenerate = {
     'line2': [([[0, 1]], [0, 2]),
-                ([[1, 2]], [0, 2]),
-                ],
-    }
+              ([[1, 2]], [0, 2]), ],
+}
 
 Quad4.degenerate = {
     'tri3': [([[0, 1]], [0, 2, 3]),
-               ([[1, 2]], [0, 1, 3]),
-               ([[2, 3]], [0, 1, 2]),
-               ([[3, 0]], [0, 1, 2]),
-               ],
-    }
+             ([[1, 2]], [0, 1, 3]),
+             ([[2, 3]], [0, 1, 2]),
+             ([[3, 0]], [0, 1, 2]), ],
+}
 
 Hex8.degenerate = {
     'wedge6': [([[0, 1], [4, 5]], [0, 2, 3, 4, 6, 7]),
-                 ([[1, 2], [5, 6]], [0, 1, 3, 4, 5, 7]),
-                 ([[2, 3], [6, 7]], [0, 1, 2, 4, 5, 6]),
-                 ([[3, 0], [7, 4]], [0, 1, 2, 4, 5, 6]),
-                 ([[0, 1], [3, 2]], [0, 4, 5, 3, 7, 6]),
-                 ([[1, 5], [2, 6]], [0, 4, 5, 3, 7, 6]),
-                 ([[5, 4], [6, 7]], [0, 4, 1, 3, 7, 2]),
-                 ([[4, 0], [7, 3]], [0, 5, 1, 3, 6, 2]),
-                 ([[0, 3], [1, 2]], [0, 7, 4, 1, 6, 5]),
-                 ([[3, 7], [2, 6]], [0, 3, 4, 1, 2, 5]),
-                 ([[7, 4], [6, 5]], [0, 3, 4, 1, 2, 5]),
-                 ([[4, 0], [5, 1]], [0, 3, 7, 1, 2, 6]),
-                 ],
-    }
+               ([[1, 2], [5, 6]], [0, 1, 3, 4, 5, 7]),
+               ([[2, 3], [6, 7]], [0, 1, 2, 4, 5, 6]),
+               ([[3, 0], [7, 4]], [0, 1, 2, 4, 5, 6]),
+               ([[0, 1], [3, 2]], [0, 4, 5, 3, 7, 6]),
+               ([[1, 5], [2, 6]], [0, 4, 5, 3, 7, 6]),
+               ([[5, 4], [6, 7]], [0, 4, 1, 3, 7, 2]),
+               ([[4, 0], [7, 3]], [0, 5, 1, 3, 6, 2]),
+               ([[0, 3], [1, 2]], [0, 7, 4, 1, 6, 5]),
+               ([[3, 7], [2, 6]], [0, 3, 4, 1, 2, 5]),
+               ([[7, 4], [6, 5]], [0, 3, 4, 1, 2, 5]),
+               ([[4, 0], [5, 1]], [0, 3, 7, 1, 2, 6]), ],
+}
 
 Wedge6.degenerate = {
     'tet4': [([[0, 1], [0, 2]], [0, 3, 4, 5]),
-                 ([[3, 4], [3, 5]], [0, 1, 2, 3, ]),
-                 ([[0, 3], [1, 4]], [0, 1, 2, 5, ]),
-                 ([[0, 3], [2, 5]], [0, 1, 2, 4, ]),
-                 ([[1, 4], [2, 5]], [0, 1, 2, 3, ]),
-                 ],
-    }
+             ([[3, 4], [3, 5]], [0, 1, 2, 3]),
+             ([[0, 3], [1, 4]], [0, 1, 2, 5]),
+             ([[0, 3], [2, 5]], [0, 1, 2, 4]),
+             ([[1, 4], [2, 5]], [0, 1, 2, 3]), ],
+}
 
 
-
-# list of default element type per plexitude
-_default_eltype = {
-    1: Point,
-    2: Line2,
-    3: Tri3,
-    4: Quad4,
-    6: Wedge6,
-    8: Hex8,
-    }
-
-_default_facetype = {
-    3: 'tri3',
-    4: 'quad4',
-    6: 'tri6',
-    8: 'quad8',
-    9: 'quad9',
-    }
-
-
-def elementTypes(ndim=None):
-    """Return the available ElementTypes matching the criteria.
-
-    If a value is specified for ndim, only the elements with the matching
-    dimensionality are returned.
-    """
-    eltypes = list(ElementType.register.values())
-    if ndim is not None:
-        eltypes = [e for e in eltypes if e.ndim == ndim]
-    return eltypes
-
-
-def elementNames(ndim=None):
-    """Return the list of element names matching the criteria"""
-    return [e.name() for e in elementTypes(ndim=ndim)]
-
-
-def printElementTypes(lower=False):
-    """Print all available element types.
-
-    Prints a list of the names of all available element types,
-    grouped by their dimensionality.
-    """
-    print("Available Element Types:")
-    for ndim in range(4):
-        print("  %s-dimensional elements: %s" % (ndim, elementNames(ndim)))
-
+from pyformex import utils
+@utils.deprecated_by("elementType","ElementType.get")
+def elementType(*args,**kargs):
+    return ElementType.get(*args,**kargs)
 
 # End
