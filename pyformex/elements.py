@@ -143,8 +143,14 @@ class ElementType(object):
         (an existing ElementType instance) and nodes is a list of nodes numbers
         as they will appear in the new node planes. If nodes is left out of the
         tuple,  they will be ordered exactly like in the original element.
-    degenerate:
-
+    degenerate: dict
+        A dict with data for how to replace a degenerate element with
+        a reduced element. A degenerate element has one or more coinciding
+        nodes. The reduced elements replaces coinciding nodes with a single
+        node yielding an element with lower plexitude.
+        The keys in the dict are reduced element types. The values are lists
+        of coinciding node conditions and matching reduction schemes: see
+        the section **Degenerate element reduction** below for more details.
 
 
     Notes
@@ -168,7 +174,7 @@ class ElementType(object):
     needed ElementTypes have been initialized.
 
 
-    *List of elements*
+    **List of elements**
 
     The list of available element types can be found from:
 
@@ -180,6 +186,7 @@ class ElementType(object):
         'quad9', 'quad12']
       3-dimensional elements: ['tet4', 'tet10', 'tet14', 'tet15', 'wedge6', \
         'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
+
 
     **Element type conversion**
 
@@ -263,11 +270,90 @@ class ElementType(object):
       reducing the effect.
 
 
+    **Degenerate element reduction**
+
+    Each element can have an attribute :attr:`degenerate`, defining some
+    rules of how the element can be reduced to a lower plexitude element
+    in case it becomes degenerate. An element is said to be degenerate if
+    the same node number is used more than once in the connectivity of a
+    single element.
+    Reduction of degenerate elements is usually only done if the element
+    can be reduced to another element of the same level. For example,
+    if two node of a quadrilateral element are coinciding, it could be
+    replaced with a triangle. Both are level 2 elements.
+    When the triangle has two coinciding nodes however, the element is
+    normally not reduced to a line (level 1), but rather completely removed
+    from the (level 2) model. However, nothing prohibits cross-level reductions.
+
+    The :attr:`degenerate` attribute of an element is a dict where the key
+    is a target element and the corresponding value is a list of reduction
+    rules. Each rule is a tuple of two items: a set of conditions and
+    a node selector to reduce the element.
+    The conditions items is itself a tuple of any number of conditions, where
+    each condition is a tuple of two node indices. If these nodes are equal,
+    the condition is met. If all conditions in a rule are met, the reduction
+    rule is applied. The second item in a rule, the node selector, is an index
+    specifying the indices of the nodes that should be retained in the new
+    (reduced) elements.
+
+    As an example, take the Line3 element, which has 3 nodes defining
+    a curved line element. Node 1 is the middle node, and nodes 0 and 2 are
+    the end nodes. The element has four ways of being degenerate: nodes 0 and
+    1 are the same, nodes 1 and 2 are the same, nodes 0 and 2 are the same,
+    and all three nodes are the same. For the first two of them, a reduction
+    scheme is defined, reducing the element to a straight line segment (Line2)
+    between the two end points::
+
+        Line3.degenerate = {
+            Line2: [(((0, 1), ), (0, 2)),
+                    (((1, 2), ), (0, 2)), ],
+        }
+
+    In this case each of the reduction rules contains only a single
+    condition, but there exist cases where multiple conditions have to
+    be net at the same time, which is why the condition (0, 1) is itself
+    enclosed in a tuple.
+    But what about the other degenerate cases. If both end points coincide,
+    it is not clear what to do: reduce to a line segment between the
+    coincident end points, or between an end point and the middle.
+    Here pyFormex made the choice to not reduce such case and leave the
+    degenerate Line3 element. But the user could add a rule to e.g.
+    reduce the case to a line segment between end point and middle point::
+
+        Line3.degenerate[Line2].append((((0, 2), ), (0, 1)))
+
+    Also the case of three coinciding points is left unhandled. But the user
+    could reduce such cases to a Point::
+
+        Line3.degenerate[Point] = [(((0, 1), (1, 2)), (0, ))]
+
+    Here we need two conditions to check that nodes 0, 1 and 2 are equal.
+    However, in this case the user probably also wants the third degenerate
+    case (nodes 0 and 2 are equal) to be reduced to a Point. So he could
+    just use::
+
+        Line3.degenerate[Point] = [(((0, 2), ), (0, ))]
+
+
+
     Attributes
     ----------
     register: dict
-        This class attribute is a dict collecting all the created ElementType
+        This is a class attribute collecting all the created ElementType
         instances with their name in lower case as key.
+    default: dict
+        A class attribute providing the default ElementType for a given
+        plexitude.
+
+
+    Examples
+    --------
+    >>> print(list(ElementType.register.keys()))
+    ['point', 'line2', 'line3', 'line4', 'tri3', 'tri6', 'quad4', 'quad6',
+    'quad8', 'quad9', 'quad12', 'tet4', 'tet10', 'tet14', 'tet15', 'wedge6',
+    'hex8', 'hex16', 'hex20', 'hex27', 'octa', 'icosa']
+    >>> print(ElementType.default)
+    {1: Point, 2: Line2, 3: Tri3, 4: Quad4, 6: Wedge6, 8: Hex8}
 
     """
     # Register of the created element types
@@ -473,7 +559,7 @@ class ElementType(object):
         return self._name
 
     def __repr__(self):
-        return "ElementType('%s')" % self._name
+        return self._name
 
     def report(self):
         return "ElementType %s: ndim=%s, nplex=%s, nedges=%s, nfaces=%s" % (
@@ -505,7 +591,7 @@ class ElementType(object):
         >>> ElementType.list(ndim=1)
         ['line2', 'line3', 'line4']
         >>> ElementType.list(ndim=1, types=True)
-        [ElementType('Line2'), ElementType('Line3'), ElementType('Line4')]
+        [Line2, Line3, Line4]
 
         """
         eltypes = list(clas.register.values())
@@ -556,11 +642,11 @@ class ElementType(object):
         Examples
         --------
         >>> ElementType.get('tri3')
-        ElementType('Tri3')
+        Tri3
         >>> ElementType.get(nplex=2).name()
         'line2'
         >>> ElementType.get('QUAD4')
-        ElementType('Quad4')
+        Quad4
         """
         if isinstance(eltype, ElementType):
             return eltype
@@ -814,11 +900,10 @@ class Elems(Connectivity):
     def reduceDegenerate(self, target=None, return_indices=False):
         """Reduce degenerate elements to lower plexitude elements.
 
-        This will try to reduce the degenerate elements of the Connectivity
-        to a lower plexitude. This is only possible if an element type
-        was set in the Connectivity. This function uses the data of
-        the Element database in :mod:`elements` to reduce certain element
-        types to other types depending on the kind of degeneracy.
+        This will try to reduce the degenerate elements of the Elems
+        to lower plexitude elements. This is only possible if the ElementType
+        has an attribute :attr:`degenerate` containing the proper reduction
+        rules.
 
         Parameters
         ----------
@@ -828,32 +913,31 @@ class Elems(Connectivity):
             a reduction scheme is available, will be tried.
         return_indices: bool, optional
             If True, also returns the indices of the elements in the
-            input Connectivity that are contained in each of the parts.
+            input Elems that are contained in each of the parts returned.
 
         Returns
         -------
-        conn: list of Connectivity objects
-            A list of Connectivities of which the first one contains
-            the originally non-degenerate elements, the next one(s) contain
-            the reduced elements (per reduced element type) and the last one
-            contains elements that could not be reduced (may be absent).
+        conn: list of Elems instances
+            A list of Elems of which the first one contains the originally
+            non-degenerate elements, the next one(s) contain the reduced
+            elements (per reduced element type) and the last one contains
+            elements that could not be reduced (this may be absent).
             In the following cases a list with only the original is returned:
 
-            - there are no degenerate elements in the Connectivity;
-            - the Connectivity does not have an element type;
-            - the element type of the Connectivity does not have any reduction
-              scheme defined.
+            - there are no degenerate elements in the Elems;
+            - the ElementType does not have any reduction scheme defined;
+            - the ElementType does not have a reduction scheme fot the target.
         ind: list of indices, optional
             Only returned if ``return_indices`` is True: the indices of the
             elements of ``self`` contained in each item in ``conn``.
 
         Note
         ----
-        If the Connectivity is part of a :class:`~mesh.Mesh`, you should
+        If the Elems is part of a :class:`~mesh.Mesh`, you should
         use the :meth:`mesh.Mesh.splitDegenerate` method instead, as that
         will preserve the property numbers in the resulting Meshes.
 
-        The resulting reduced Connectivities may still be degenerate for
+        The returned reduced Elems may still be degenerate for
         their own element type.
 
         See Also
@@ -864,43 +948,44 @@ class Elems(Connectivity):
         --------
         >>> Elems([[0,1,2],[0,1,3]],eltype=Line3).reduceDegenerate()
         [Elems([[0, 1, 2],
-               [0, 1, 3]], eltype=Line3)]
+                [0, 1, 3]], eltype=Line3)]
         >>> C = Elems([[0,1,2],[0,1,1],[0,3,2]],eltype='line3')
         >>> C.reduceDegenerate()
         [Elems([[0, 1, 2],
-               [0, 3, 2]], eltype=Line3), \
-        Connectivity([[0, 1]], eltype='line2')]
+                [0, 3, 2]], eltype=Line3), \
+        Elems([[0, 1]], eltype=Line2)]
         >>> C = Elems([[0,1,2],[0,1,1],[0,3,2],[1,1,1],[0,0,2]],eltype=Line3)
         >>> C.reduceDegenerate()
         [Elems([[0, 1, 2],
-               [0, 3, 2]], eltype=Line3), \
-        Connectivity([[1, 1],
-                      [0, 2],
-                      [0, 1]], eltype='line2')]
-
-        >>> C.reduceDegenerate(return_indices=True)
-        ([Elems([[0, 1, 2],
-               [0, 3, 2]], eltype=Line3), Connectivity([[1, 1],
-                      [0, 2],
-                      [0, 1]], eltype='line2')], \
-        [array([0, 2]), array([3, 4, 1])])
+                [0, 3, 2]], eltype=Line3), \
+        Elems([[1, 1],
+               [0, 2],
+               [0, 1]], eltype=Line2)]
+        >>> conn, ind = C.reduceDegenerate(return_indices=True)
+        >>> conn
+        [Elems([[0, 1, 2],
+                [0, 3, 2]], eltype=Line3),
+        Elems([[1, 1],
+               [0, 2],
+               [0, 1]], eltype=Line2)]
+        >>> ind
+        [array([0, 2]), array([3, 4, 1])]
         """
-        if self.eltype is None:
-           return [self]
-
-        eltype = ElementType.get(self.eltype)
-        if not hasattr(eltype, 'degenerate'):
+        if not hasattr(self.eltype, 'degenerate'):
+            # Can not reduce
             return [self]
 
         degen = self.testDegenerate()
         if not degen.any():
+            # Nothing to reduce
             return [self]
 
         # get all reductions for this eltype
-        strategies = eltype.degenerate
+        strategies = self.eltype.degenerate
 
         # if target, keep only those leading to target
         if target is not None:
+            target = ElementType.get(target)
             s = strategies.get(target, [])
             if s:
                 strategies = {target: s}
@@ -908,6 +993,7 @@ class Elems(Connectivity):
                 strategies = {}
 
         if not strategies:
+            # No matching strategies
             return [self]
 
         # non-degenerate: keep
@@ -925,8 +1011,14 @@ class Elems(Connectivity):
 
             for conditions, selector in strategies[totype]:
                 cond = np.array(conditions)
-                w = (e[:, cond[:, 0]] == e[:, cond[:, 1]]).all(axis=1)
-                sel = np.where(w)[0]
+                try:
+                    w = (e[:, cond[:, 0]] == e[:, cond[:, 1]]).all(axis=1)
+                    sel = np.where(w)[0]
+                except:
+                    raise ValueError(
+                        "Invalid data in %s.degenerate:\n%s = %s" % (
+                            self.eltype, totype, (conditions, selector)))
+                    sel = []
                 if len(sel) > 0:
                     elems.append(e[sel][:, selector])
                     ids = np.concatenate([ids, i[sel]])
@@ -938,7 +1030,7 @@ class Elems(Connectivity):
 
             if elems:
                 elems = np.concatenate(elems)
-                conn.append(Connectivity(elems, eltype=totype))
+                conn.append(Elems(elems, eltype=totype))
                 ind.append(ids)
 
             if e.nelems() == 0:
@@ -1629,38 +1721,38 @@ Quad9.extruded = {2: (Hex27, [0, 4, 1, 7, 8, 5, 3, 6, 2,
 ##################################
 
 Line3.degenerate = {
-    'line2': [([[0, 1]], [0, 2]),
-              ([[1, 2]], [0, 2]), ],
+    Line2: [(((0, 1), ), (0, 2)),
+            (((1, 2), ), (0, 2)), ],
 }
 
 Quad4.degenerate = {
-    'tri3': [([[0, 1]], [0, 2, 3]),
-             ([[1, 2]], [0, 1, 3]),
-             ([[2, 3]], [0, 1, 2]),
-             ([[3, 0]], [0, 1, 2]), ],
+    Tri3: [(((0, 1), ), (0, 2, 3)),
+           (((1, 2), ), (0, 1, 3)),
+           (((2, 3), ), (0, 1, 2)),
+           (((3, 0), ), (0, 1, 2)), ],
 }
 
 Hex8.degenerate = {
-    'wedge6': [([[0, 1], [4, 5]], [0, 2, 3, 4, 6, 7]),
-               ([[1, 2], [5, 6]], [0, 1, 3, 4, 5, 7]),
-               ([[2, 3], [6, 7]], [0, 1, 2, 4, 5, 6]),
-               ([[3, 0], [7, 4]], [0, 1, 2, 4, 5, 6]),
-               ([[0, 1], [3, 2]], [0, 4, 5, 3, 7, 6]),
-               ([[1, 5], [2, 6]], [0, 4, 5, 3, 7, 6]),
-               ([[5, 4], [6, 7]], [0, 4, 1, 3, 7, 2]),
-               ([[4, 0], [7, 3]], [0, 5, 1, 3, 6, 2]),
-               ([[0, 3], [1, 2]], [0, 7, 4, 1, 6, 5]),
-               ([[3, 7], [2, 6]], [0, 3, 4, 1, 2, 5]),
-               ([[7, 4], [6, 5]], [0, 3, 4, 1, 2, 5]),
-               ([[4, 0], [5, 1]], [0, 3, 7, 1, 2, 6]), ],
+    Wedge6: [(((0, 1), (4, 5)), (0, 2, 3, 4, 6, 7)),
+             (((1, 2), (5, 6)), (0, 1, 3, 4, 5, 7)),
+             (((2, 3), (6, 7)), (0, 1, 2, 4, 5, 6)),
+             (((3, 0), (7, 4)), (0, 1, 2, 4, 5, 6)),
+             (((0, 1), (3, 2)), (0, 4, 5, 3, 7, 6)),
+             (((1, 5), (2, 6)), (0, 4, 5, 3, 7, 6)),
+             (((5, 4), (6, 7)), (0, 4, 1, 3, 7, 2)),
+             (((4, 0), (7, 3)), (0, 5, 1, 3, 6, 2)),
+             (((0, 3), (1, 2)), (0, 7, 4, 1, 6, 5)),
+             (((3, 7), (2, 6)), (0, 3, 4, 1, 2, 5)),
+             (((7, 4), (6, 5)), (0, 3, 4, 1, 2, 5)),
+             (((4, 0), (5, 1)), (0, 3, 7, 1, 2, 6)), ],
 }
 
 Wedge6.degenerate = {
-    'tet4': [([[0, 1], [0, 2]], [0, 3, 4, 5]),
-             ([[3, 4], [3, 5]], [0, 1, 2, 3]),
-             ([[0, 3], [1, 4]], [0, 1, 2, 5]),
-             ([[0, 3], [2, 5]], [0, 1, 2, 4]),
-             ([[1, 4], [2, 5]], [0, 1, 2, 3]), ],
+    Tet4: [(((0, 1), (0, 2)), (0, 3, 4, 5)),
+           (((3, 4), (3, 5)), (0, 1, 2, 3)),
+           (((0, 3), (1, 4)), (0, 1, 2, 5)),
+           (((0, 3), (2, 5)), (0, 1, 2, 4)),
+           (((1, 4), (2, 5)), (0, 1, 2, 3)), ],
 }
 
 

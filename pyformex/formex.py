@@ -551,7 +551,8 @@ class Formex(Geometry):
         --------
         >>> Formex('l:1234').elType()
         >>> Formex('l:1234',eltype='line2').elType()
-        ElementType('Line2')
+        Line2
+
         """
         from pyformex.elements import ElementType
         if self.eltype is not None:

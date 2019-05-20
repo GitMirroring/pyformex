@@ -219,7 +219,13 @@ is a tuple (eltype, nodes), where eltype is the target element type
 (an existing ElementType instance) and nodes is a list of nodes numbers
 as they will appear in the new node planes. If nodes is left out of the
 tuple,  they will be ordered exactly like in the original element.</li>
-<li><strong>degenerate</strong> – </li>
+<li><strong>degenerate</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – A dict with data for how to replace a degenerate element with
+a reduced element. A degenerate element has one or more coinciding
+nodes. The reduced elements replaces coinciding nodes with a single
+node yielding an element with lower plexitude.
+The keys in the dict are reduced element types. The values are lists
+of coinciding node conditions and matching reduction schemes: see
+the section <strong>Degenerate element reduction</strong> below for more details.</li>
 </ul>
 </td>
 </tr>
@@ -242,7 +248,7 @@ are of a lower level than the element itself, and will have been defined
 before. For other attributes however this might not always be the case.
 These attributes can then be defined by direct assignment, after the
 needed ElementTypes have been initialized.</p>
-<p><em>List of elements</em></p>
+<p><strong>List of elements</strong></p>
 <p>The list of available element types can be found from:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">listall</span><span class="p">()</span>
 <span class="go">Available Element Types:</span>
@@ -341,10 +347,71 @@ use either ‘up’ or ‘down’ diagonals. But a better choice is often the
 ‘random’ method, which will put the diagonals in a random direction, thus
 reducing the effect.</li>
 </ul>
+<p><strong>Degenerate element reduction</strong></p>
+<p>Each element can have an attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">degenerate</span></code>, defining some
+rules of how the element can be reduced to a lower plexitude element
+in case it becomes degenerate. An element is said to be degenerate if
+the same node number is used more than once in the connectivity of a
+single element.
+Reduction of degenerate elements is usually only done if the element
+can be reduced to another element of the same level. For example,
+if two node of a quadrilateral element are coinciding, it could be
+replaced with a triangle. Both are level 2 elements.
+When the triangle has two coinciding nodes however, the element is
+normally not reduced to a line (level 1), but rather completely removed
+from the (level 2) model. However, nothing prohibits cross-level reductions.</p>
+<p>The <code class="xref py py-attr docutils literal notranslate"><span class="pre">degenerate</span></code> attribute of an element is a dict where the key
+is a target element and the corresponding value is a list of reduction
+rules. Each rule is a tuple of two items: a set of conditions and
+a node selector to reduce the element.
+The conditions items is itself a tuple of any number of conditions, where
+each condition is a tuple of two node indices. If these nodes are equal,
+the condition is met. If all conditions in a rule are met, the reduction
+rule is applied. The second item in a rule, the node selector, is an index
+specifying the indices of the nodes that should be retained in the new
+(reduced) elements.</p>
+<p>As an example, take the Line3 element, which has 3 nodes defining
+a curved line element. Node 1 is the middle node, and nodes 0 and 2 are
+the end nodes. The element has four ways of being degenerate: nodes 0 and
+1 are the same, nodes 1 and 2 are the same, nodes 0 and 2 are the same,
+and all three nodes are the same. For the first two of them, a reduction
+scheme is defined, reducing the element to a straight line segment (Line2)
+between the two end points:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">Line2</span><span class="p">:</span> <span class="p">[(((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
+            <span class="p">(((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="p">],</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In this case each of the reduction rules contains only a single
+condition, but there exist cases where multiple conditions have to
+be net at the same time, which is why the condition (0, 1) is itself
+enclosed in a tuple.
+But what about the other degenerate cases. If both end points coincide,
+it is not clear what to do: reduce to a line segment between the
+coincident end points, or between an end point and the middle.
+Here pyFormex made the choice to not reduce such case and leave the
+degenerate Line3 element. But the user could add a rule to e.g.
+reduce the case to a line segment between end point and middle point:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span><span class="p">[</span><span class="n">Line2</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Also the case of three coinciding points is left unhandled. But the user
+could reduce such cases to a Point:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span><span class="p">[</span><span class="n">Point</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">))]</span>
+</pre></div>
+</div>
+<p>Here we need two conditions to check that nodes 0, 1 and 2 are equal.
+However, in this case the user probably also wants the third degenerate
+case (nodes 0 and 2 are equal) to be reduced to a Point. So he could
+just use:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span><span class="p">[</span><span class="n">Point</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">))]</span>
+</pre></div>
+</div>
 <dl class="attribute">
 <dt id="elements.ElementType.register">
 <code class="descname">register</code><a class="headerlink" href="#elements.ElementType.register" title="Permalink to this definition">¶</a></dt>
-<dd><p>This class attribute is a dict collecting all the created ElementType
+<dd><p>This is a class attribute collecting all the created ElementType
 instances with their name in lower case as key.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -356,6 +423,30 @@ instances with their name in lower case as key.</p>
 </table>
 </dd></dl>
 
+<dl class="attribute">
+<dt id="elements.ElementType.default">
+<code class="descname">default</code><a class="headerlink" href="#elements.ElementType.default" title="Permalink to this definition">¶</a></dt>
+<dd><p>A class attribute providing the default ElementType for a given
+plexitude.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)">dict</a></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<span class="go">[&#39;point&#39;, &#39;line2&#39;, &#39;line3&#39;, &#39;line4&#39;, &#39;tri3&#39;, &#39;tri6&#39;, &#39;quad4&#39;, &#39;quad6&#39;,</span>
+<span class="go">&#39;quad8&#39;, &#39;quad9&#39;, &#39;quad12&#39;, &#39;tet4&#39;, &#39;tet10&#39;, &#39;tet14&#39;, &#39;tet15&#39;, &#39;wedge6&#39;,</span>
+<span class="go">&#39;hex8&#39;, &#39;hex16&#39;, &#39;hex20&#39;, &#39;hex27&#39;, &#39;octa&#39;, &#39;icosa&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ElementType</span><span class="o">.</span><span class="n">default</span><span class="p">)</span>
+<span class="go">{1: Point, 2: Line2, 3: Tri3, 4: Quad4, 6: Wedge6, 8: Hex8}</span>
+</pre></div>
+</div>
 <dl class="method">
 <dt id="elements.ElementType.nplex">
 <code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.nplex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.nplex" title="Permalink to this definition">¶</a></dt>
@@ -524,7 +615,7 @@ element names.</li>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">[&#39;line2&#39;, &#39;line3&#39;, &#39;line4&#39;]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">[ElementType(&#39;Line2&#39;), ElementType(&#39;Line3&#39;), ElementType(&#39;Line4&#39;)]</span>
+<span class="go">[Line2, Line3, Line4]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -566,11 +657,11 @@ provided, the default element type for this plexitude is returned.</li>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
-<span class="go">ElementType(&#39;Tri3&#39;)</span>
+<span class="go">Tri3</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nplex</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
 <span class="go">&#39;line2&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;QUAD4&#39;</span><span class="p">)</span>
-<span class="go">ElementType(&#39;Quad4&#39;)</span>
+<span class="go">Quad4</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -776,11 +867,10 @@ will be Elems, else Connectivity.</li>
 <dt id="elements.Elems.reduceDegenerate">
 <code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#Elems.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reduce degenerate elements to lower plexitude elements.</p>
-<p>This will try to reduce the degenerate elements of the Connectivity
-to a lower plexitude. This is only possible if an element type
-was set in the Connectivity. This function uses the data of
-the Element database in <a class="reference internal" href="#module-elements" title="elements: Definition of elements for the :class:`~mesh.Mesh` model"><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> to reduce certain element
-types to other types depending on the kind of degeneracy.</p>
+<p>This will try to reduce the degenerate elements of the Elems
+to lower plexitude elements. This is only possible if the ElementType
+has an attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">degenerate</span></code> containing the proper reduction
+rules.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -790,20 +880,19 @@ types to other types depending on the kind of degeneracy.</p>
 type are performed. Else, all the target element types for which
 a reduction scheme is available, will be tried.</li>
 <li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the elements in the
-input Connectivity that are contained in each of the parts.</li>
+input Elems that are contained in each of the parts returned.</li>
 </ul>
 </td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
-<li><strong>conn</strong> (<em>list of Connectivity objects</em>) – A list of Connectivities of which the first one contains
-the originally non-degenerate elements, the next one(s) contain
-the reduced elements (per reduced element type) and the last one
-contains elements that could not be reduced (may be absent).
+<li><strong>conn</strong> (<em>list of Elems instances</em>) – A list of Elems of which the first one contains the originally
+non-degenerate elements, the next one(s) contain the reduced
+elements (per reduced element type) and the last one contains
+elements that could not be reduced (this may be absent).
 In the following cases a list with only the original is returned:<ul>
-<li>there are no degenerate elements in the Connectivity;</li>
-<li>the Connectivity does not have an element type;</li>
-<li>the element type of the Connectivity does not have any reduction
-scheme defined.</li>
+<li>there are no degenerate elements in the Elems;</li>
+<li>the ElementType does not have any reduction scheme defined;</li>
+<li>the ElementType does not have a reduction scheme fot the target.</li>
 </ul>
 </li>
 <li><strong>ind</strong> (<em>list of indices, optional</em>) – Only returned if <code class="docutils literal notranslate"><span class="pre">return_indices</span></code> is True: the indices of the
@@ -816,10 +905,10 @@ elements of <code class="docutils literal notranslate"><span class="pre">self</s
 </table>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p>If the Connectivity is part of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>, you should
+<p>If the Elems is part of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>, you should
 use the <a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a> method instead, as that
 will preserve the property numbers in the resulting Meshes.</p>
-<p class="last">The resulting reduced Connectivities may still be degenerate for
+<p class="last">The returned reduced Elems may still be degenerate for
 their own element type.</p>
 </div>
 <div class="admonition seealso">
@@ -832,24 +921,26 @@ their own element type.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line3</span><span class="p">)</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
 <span class="go">[Elems([[0, 1, 2],</span>
-<span class="go">       [0, 1, 3]], eltype=Line3)]</span>
+<span class="go">        [0, 1, 3]], eltype=Line3)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
 <span class="go">[Elems([[0, 1, 2],</span>
-<span class="go">       [0, 3, 2]], eltype=Line3),         Connectivity([[0, 1]], eltype=&#39;line2&#39;)]</span>
+<span class="go">        [0, 3, 2]], eltype=Line3),         Elems([[0, 1]], eltype=Line2)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
 <span class="go">[Elems([[0, 1, 2],</span>
-<span class="go">       [0, 3, 2]], eltype=Line3),         Connectivity([[1, 1],</span>
-<span class="go">              [0, 2],</span>
-<span class="go">              [0, 1]], eltype=&#39;line2&#39;)]</span>
-</pre></div>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">(</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">([Elems([[0, 1, 2],</span>
-<span class="go">       [0, 3, 2]], eltype=Line3), Connectivity([[1, 1],</span>
-<span class="go">              [0, 2],</span>
-<span class="go">              [0, 1]], eltype=&#39;line2&#39;)],         [array([0, 2]), array([3, 4, 1])])</span>
+<span class="go">        [0, 3, 2]], eltype=Line3),         Elems([[1, 1],</span>
+<span class="go">       [0, 2],</span>
+<span class="go">       [0, 1]], eltype=Line2)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">conn</span><span class="p">,</span> <span class="n">ind</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">(</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">conn</span>
+<span class="go">[Elems([[0, 1, 2],</span>
+<span class="go">        [0, 3, 2]], eltype=Line3),</span>
+<span class="go">Elems([[1, 1],</span>
+<span class="go">       [0, 2],</span>
+<span class="go">       [0, 1]], eltype=Line2)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ind</span>
+<span class="go">[array([0, 2]), array([3, 4, 1])]</span>
 </pre></div>
 </div>
 </dd></dl>

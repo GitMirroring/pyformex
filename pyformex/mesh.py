@@ -352,10 +352,10 @@ class Mesh(Geometry):
         --------
         >>> M = Mesh(eltype='tri3')
         >>> M.eltype
-        ElementType('Tri3')
+        Tri3
         >>> M.eltype = 'line3'
         >>> M.eltype
-        ElementType('Line3')
+        Line3
         >>> print(M)
         Mesh: nnodes: 3, nelems: 1, nplex: 3, level: 1, eltype: line3
         BBox: [ 0.  0.  0.], [ 1.  1.  0.]
@@ -422,7 +422,7 @@ class Mesh(Geometry):
         Examples
         --------
         >>> Mesh(eltype='tri3').setEltype('line3').eltype
-        ElementType('Line3')
+        Line3
         """
         self.eltype = eltype
         return self
@@ -444,7 +444,7 @@ class Mesh(Geometry):
         Examples
         --------
         >>> Formex('4:0123').toMesh().elType()
-        ElementType('Quad4')
+        Quad4
         """
         return self.elems.eltype
 
