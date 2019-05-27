@@ -42,7 +42,6 @@ from pyformex.plugins import (
     )
 from pyformex.gui import menu
 
-from pyformex.connectivity import connectedLineElems
 from pyformex.gui.draw import *
 from pyformex.plugins.fe import mergedModel
 from pyformex.trisurface import fillBorder
@@ -197,21 +196,21 @@ def meshList(coords, elems):
 
 
 def meshToPolyLine1(m):
-    "Convert a 2-plex mesh with ordered segments to a PolyLine."""
+    """Convert a 2-plex mesh with ordered segments to a PolyLine."""
     pts = m.elems[:, 0]
     if m.elems[-1, -1] != m.elems[0, 0]:
         pts = concatenate([pts, m.elems[-1:, -1]])
     return PolyLine(m.coords[pts])
 
 def meshToPolyLine2(m2):
-    "Convert a 2-plex mesh with ordered segments to a PolyLine."""
-    'order line elements from boundary points'
+    """Convert a 2-plex mesh with ordered segments to a PolyLine."""
+    #'order line elements from boundary points'
     # Remove degenerate and doubles
     m2=m2.fuse().compact()
     ##m2 = Mesh(m2.coords,m2.elems.removeDegenerate().removeDoubles())
     m2 = Mesh(m2.coords, m2.elems.removeDegenerate().removeDuplicate())
     # Split in connected loops
-    parts = connectedLineElems(m2.elems)
+    parts = m2.elems.chained()
     prop = concatenate([[i]*p.nelems() for i, p in enumerate(parts)])
     elems = concatenate(parts, axis=0)
     m2= Mesh(m2.coords, elems, prop=prop)

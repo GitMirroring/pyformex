@@ -804,10 +804,7 @@ class Mesh(Geometry):
         """
         if self.elName() in ['line2', 'line3', 'line4']:
             if connect:
-                # BV: Does this work for all types?
-                from pyformex.connectivity import connectedLineElems
-
-                elems = connectedLineElems(self.elems)
+                elems = self.elems.chained()
                 if len(elems)!=1:
                     # BV: We should return all connected parts
                     raise ValueError("Can not convert a Mesh to a single continuos curve")

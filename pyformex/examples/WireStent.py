@@ -121,10 +121,9 @@ class DoubleHelixStent(object):
         The return value is two lists of curves (PolyLines), representing the
         individual wire axes for each wire direction.
         """
-        from pyformex import connectivity
         M = self.F.toMesh()
         ML = [M.selectProp(i) for i in [1, 3]]
-        wires = [connectivity.connectedLineElems(Mi.elems) for Mi in ML]
+        wires = [Mi.elems.chained() for Mi in ML]
         wireaxes = [[Formex(Mi.coords[wi]) for wi in wiresi] for Mi, wiresi in zip(ML, wires)]
         wireaxes = [[w.toCurve() for w in wi] for wi in wireaxes]
         return wireaxes

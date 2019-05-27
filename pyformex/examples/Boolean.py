@@ -34,7 +34,6 @@ _techniques = ['boolean', 'intersection']
 
 from pyformex.gui.draw import *
 from pyformex.simple import cylinder
-from pyformex.connectivity import connectedLineElems
 from pyformex.trisurface import fillBorder
 
 
@@ -71,14 +70,12 @@ def drawResults(**res):
     else:
         if ack('Create a surface inside the curve ?'):
             I = I.toMesh()
-            e = connectedLineElems(I.elems)
-            I = Mesh(I.coords, connectedLineElems(I.elems)[0])
+            e = I.elems.chained()
+            I = Mesh(I.coords, I.elems.chained()[0])
             clear()
             draw(I, color=red, linewidth=3)
             S = fillBorder(I, method='planar')
             draw(S)
-
-
 
 
 def close():

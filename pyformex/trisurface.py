@@ -36,7 +36,7 @@ from pyformex import Path
 from pyformex import arraytools as at
 from pyformex import fileread, filewrite, geomtools, inertia, utils
 from pyformex.coords import Coords
-from pyformex.connectivity import Connectivity, connectedLineElems
+from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh
 from pyformex.formex import Formex
 from pyformex.geometry import Geometry
@@ -969,7 +969,7 @@ class TriSurface(Mesh):
         """
         border = self.getEdges()[self.borderEdges()]
         if len(border) > 0:
-            return connectedLineElems(border)
+            return border.chained()
         else:
             return []
 
@@ -1930,7 +1930,7 @@ Quality: %s .. %s
             M = Mesh(M.coords, M.elems.removeDegenerate().removeDuplicate())
 
             # Split in connected loops
-            parts = connectedLineElems(M.elems)
+            parts = M.elems.chained()
             prop = concatenate([[i]*part.nelems() for i, part in enumerate(parts)])
             elems = concatenate(parts, axis=0)
             if sort == 'distance':

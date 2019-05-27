@@ -37,7 +37,7 @@ _techniques = []
 
 from pyformex.gui.draw import *
 from pyformex.plugins.section2d import *
-from pyformex import simple, connectivity
+from pyformex import simple
 from pyformex.mydict import CDict
 
 
@@ -65,7 +65,7 @@ def close_loop_example():
     drawNumbers(M.coords, color=blue)
 
     print("Original elements:", M.elems)
-    conn = connectivity.connectedLineElems(M.elems)
+    conn = M.elems.chained()
     if len(conn) > 1:
         print("This curve is not a closed circumference")
         return None
