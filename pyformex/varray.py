@@ -186,25 +186,29 @@ class Varray(object):
     >>> print(Va.row(1))
     [1 2]
 
-    Negative numbers are allowed:
-
     >>> print(Va.row(-1))
     [0 2]
+
+    Change elements:
+
+    >>> Va[1][0] = 3
+    >>> print(Va[1])
+    [3 2]
+
+    Full row can be changed with matching length:
+
+    >>> Va[1] = [1, 2]
+    >>> print(Va[1])
+    [1 2]
+
+    Negative indices are allowed:
 
     Extracted columns are filled with -1 values where needed
 
     >>> print(Va.col(1))
     [-1  2  2  2]
 
-    Indexing with an iterable of integers returns a new Varray:
-
-    >>> print(Va[[1,3]])
-    Varray (2,2)
-      [1 2]
-      [0 2]
-    <BLANKLINE>
-
-    Select takes row numbers or bool:
+    Select takes multiple rows using indices or bool:
 
     >>> print(Va.select([1,3]))
     Varray (2,2)
@@ -349,11 +353,81 @@ class Varray(object):
         return self.ind[i + 1] - self.ind[i]
 
 
-    def row(self, i):
-        """Return the data for row i"""
+    def __getitem__(self, i):
+        """Return the data for the row i.
+
+        Parameters
+        ----------
+        i: int
+            The index of the row to return.
+
+        Returns
+        -------
+        1-dim int array
+            An array with the values of row i
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> print(Va[1])
+        [1 2]
+
+        """
+        if not at.isInt(i):
+            raise ValueError("Varray index should be an single int")
         if i < 0:
             i += self.nrows
         return self.data[self.ind[i]:self.ind[i + 1]]
+
+
+    def __setitem__(self, i, data):
+        """Set the data for the row i.
+
+        Parameters
+        ----------
+        i: int
+            The index of the row to change.
+        data: int or int :term:`array_like`
+            Data to replace the row i.
+            If a single int, all items in the row are set to this value.
+            If an array, it should match the row length.
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> Va[1] = 0
+        >>> Va[2] = [1,3,5]
+        >>> Va[3][1] = 1
+        >>> print(Va)
+        Varray (4,3)
+          [0]
+          [0 0]
+          [1 3 5]
+          [0 1]
+        <BLANKLINE>
+
+        """
+        if not at.isInt(i):
+            raise ValueError("Varray index should be an single int")
+        if i < 0:
+            i += self.nrows
+        self.data[self.ind[i]:self.ind[i + 1]] = data
+
+
+    def row(self, i):
+        """Return the data for row i
+
+        This returns self[i].
+        """
+        return self[i]
+
+
+    def setRow(self, i, data):
+        """Replace the data of row i
+
+        This is equivalent to self[i] = data.
+        """
+        self[i] = data
 
 
     def col(self, i):
@@ -364,45 +438,6 @@ class Varray(object):
         """
         return np.array([r[i] if i in range(-len(r), len(r)) else -1
                          for r in self])
-
-
-    def __getitem__(self, i):
-        """Return the data for the row or rows i.
-
-        Parameters
-        ----------
-        i: int ot list of ints
-            The index of the row(s) to return.
-
-        Returns
-        -------
-        1-dim array or Varray
-            If ``i`` is a single int, the return value is a 1-dim array
-            with the contents of row ``i``.
-            If ``i`` is a list of ints,
-        - if `i` is a single integer: a 1D integer array with the values of
-          row i,
-        - if `i` is an iterable of integers: a Varray only containing the rows
-          whose index occurs in `i`.
-
-        Examples
-        --------
-        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
-        >>> print(Va[1])
-        [1 2]
-        >>> print(Va[[1,3]])
-        Varray (2,2)
-          [1 2]
-          [0 2]
-        <BLANKLINE>
-
-        """
-        if at.isInt(i):
-            return self.row(i)
-        elif isinstance(i, tuple):
-            raise ValueError("Varray does not accept tuples as index (yet).")
-        else:
-            return self.select(i)
 
 
     def select(self, sel):
