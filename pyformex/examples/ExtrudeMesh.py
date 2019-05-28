@@ -76,7 +76,7 @@ def run():
     print(c.elName())
     draw(c.coords, wait=False)
     draw(c, color='blue')
-    return
+    #return
 
     #c1 = c.trl(2,1.)
     #d = c.connect(c1,degree=2)
@@ -113,7 +113,7 @@ def run():
     a = a[a>=0]
     d.prop[a] = 1
     clear()
-    draw(d)
+    draw(d.getBorderMesh())
     export({'ExtrudeMesh': d})
 
 if __name__ == '__draw__':

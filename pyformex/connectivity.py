@@ -1454,7 +1454,6 @@ class Connectivity(np.ndarray):
             np.concatenate([self+i*inc for i in range(n)]), eltype=self.eltype)
 
 
-    # TODO: add 'branch' as special value for disconnect
     def chain(self, disconnect=None, return_conn=False):
         """Reorder the elements into simply connected chains.
 
@@ -1650,68 +1649,6 @@ class Connectivity(np.ndarray):
         """
         return self.chain(disconnect, return_conn=True)[1]
 
-
-    # TODO: Make this an Elems method
-    def extrude(self, nnod, degree):
-        """Extrude a Connectivity to a higher level Connectivity.
-
-        This method is only available if the Connectivity has an
-        element type and the element type is extrudable. See
-        :mod:`elements` for more details.
-
-        Parameters
-        ----------
-        nnod: int
-            Node increment for each new node plane. It should be
-            higher than the highest node number in self.
-        degree: int
-            Number of node planes to add. This is also the degree of
-            the extrusion. Currently it is limited to 1 or 2.
-
-        The extrusion adds ``degree`` planes of nodes, each with a node
-        increment ``nnod``, to the original Connectivity and then selects
-        the target nodes from it as defined by the
-        ``self.eltype.extruded[degree]`` value.
-
-        Returns
-        -------
-        Connectivity
-            A Connectivity for the extruded element.
-
-        Examples
-        --------
-        >>> from pyformex.elements import Line2,Line3
-        >>> a = Connectivity([[0,1],[1,2]],eltype=Line2).extrude(3,1)
-        >>> print(a)
-        [[0 1 4 3]
-         [1 2 5 4]]
-        >>> print(a.eltype.name())
-        quad4
-        >>> a = Connectivity([[0,1,2],[0,2,3]],eltype=Line3).extrude(4,2)
-        >>> print(a)
-        [[ 0  2 10  8  1  6  9  4  5]
-         [ 0  3 11  8  2  7 10  4  6]]
-        >>> print(a.eltype.name())
-        quad9
-
-        """
-        try:
-            eltype, reorder = self.eltype.extruded[degree]
-        except:
-            try:
-                eltype = self.eltype.name()
-            except:
-                eltype = None
-            raise ValueError("I don't know how to extrude a Connectivity"
-                             "of eltype '%s' in degree %s" % (eltype, degree))
-        # create hypermesh Connectivity
-        elems = np.concatenate([self+i*nnod for i in range(degree+1)], axis=-1)
-        # Reorder nodes if necessary
-        if len(reorder) > 0:
-            elems = elems[:, reorder]
-        return Connectivity(elems, eltype=eltype)
-
-
     #################################################################
     # class and static methods #
 
@@ -1821,8 +1758,8 @@ def _elem_adj_multi(inv, els, nproc=-1):
 # Deprecated
 
 @utils.deprecated_by("connectivity.connectedLineElems","Connectivity.chained")
-def connectedLineElems(*args,**kargs):
-    pass
+def connectedLineElems(elems, *args,**kargs):
+    return elems.chained()
 
 
 # End

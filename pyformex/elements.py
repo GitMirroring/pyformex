@@ -1046,6 +1046,61 @@ class Elems(Connectivity):
             return conn
 
 
+    def extrude(self, nnod, degree):
+        """Extrude an Elems to a higher level Elems.
+
+        Parameters
+        ----------
+        nnod: int
+            Node increment for each new node plane. It should be
+            higher than the highest node number in self.
+        degree: int
+            Number of node planes to add. This is also the degree of
+            the extrusion. Currently it is limited to 1 or 2.
+
+        The extrusion adds ``degree`` planes of nodes, each with a node
+        increment ``nnod``, to the original Elems and then selects
+        the target nodes from it as defined by the
+        ``self.eltype.extruded[degree]`` value.
+
+        Returns
+        -------
+        Elems
+            An Elems for the extruded element.
+
+        Examples
+        --------
+        >>> a = Elems([[0,1],[1,2]],eltype=Line2).extrude(3,1)
+        >>> print(a)
+        [[0 1 4 3]
+         [1 2 5 4]]
+        >>> print(a.eltype.name())
+        quad4
+        >>> a = Elems([[0,1,2],[0,2,3]],eltype=Line3).extrude(4,2)
+        >>> print(a)
+        [[ 0  2 10  8  1  6  9  4  5]
+         [ 0  3 11  8  2  7 10  4  6]]
+        >>> print(a.eltype.name())
+        quad9
+
+        """
+        try:
+            eltype, reorder = self.eltype.extruded[degree]
+        except:
+            try:
+                eltype = self.eltype.name()
+            except:
+                eltype = None
+            raise ValueError("I don't know how to extrude an Elems"
+                             "of eltype '%s' in degree %s" % (eltype, degree))
+        # create hypermesh Elems
+        elems = np.concatenate([self+i*nnod for i in range(degree+1)], axis=-1)
+        # Reorder nodes if necessary
+        if len(reorder) > 0:
+            elems = elems[:, reorder]
+        return Elems(elems, eltype=eltype)
+
+
 #######################################################################
 # The collection of default pyFormex elements
 #############################################

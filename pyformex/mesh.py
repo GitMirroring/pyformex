@@ -55,6 +55,8 @@ from pyformex.geometry import Geometry
 
 ##############################################################
 
+# TODO: replace Connectivity with Elems wherever needed
+
 class Mesh(Geometry):
     """
     A Mesh is a discrete geometrical model defined by nodes and elements.
