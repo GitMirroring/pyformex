@@ -842,13 +842,23 @@ class Path(str):
 
     def touch(self):
         """
-        Create an empty file or update the file's timestamp.
+        Create an empty file or update an existing file's timestamp.
 
         If the file does not exist, it is create as an empty file.
         If the file exists, it remains unchanged but its time of last
         modification is set to the current time.
         """
         self.open('a').close()
+
+
+    def truncate(self):
+        """
+        Create an empty file or truncate an existing file.
+
+        If the file does not exist, it is create as an empty file.
+        If the file exists, its contents is erased.
+        """
+        self.open('w').close()
 
 
     def chmod(self, mode):
